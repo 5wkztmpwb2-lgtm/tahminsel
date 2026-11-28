@@ -6,300 +6,381 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahminsel V5</title>
 <style>
-:root {
-  color-scheme: dark;
-  --bg:#080e19;
-  --panel:#111c2e;
-  --panel2:#192740;
-  --line:#293b57;
-  --text:#edf4ff;
-  --muted:#8fa2bd;
-  --green:#55e0b5;
-  --blue:#76a9ff;
-}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--line:#29344d;--muted:#9aa8c2;--green:#36d399;--blue:#69a7ff}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header{
-  padding:18px 20px;background:#101a2b;
-  border-bottom:1px solid var(--line);
-  display:flex;justify-content:space-between;
-  align-items:center;position:sticky;top:0;z-index:5;
-}
-.logo{font-size:23px;font-weight:900}
-.logo span{color:var(--green)}
-.version{font-size:11px;color:var(--green)}
-main{max-width:1100px;margin:25px auto;padding:0 15px}
-h1{font-size:25px;margin:0 0 8px}
-.subtitle{color:var(--muted);font-size:13px;margin-bottom:22px}
-.layout{display:grid;grid-template-columns:280px 1fr;gap:15px}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:15px;overflow:hidden;
-}
-.panel-title{
-  padding:15px;font-weight:bold;
-  border-bottom:1px solid var(--line);
-}
-.league-list{padding:8px}
-.league{
-  width:100%;padding:13px;margin:3px 0;
-  border:0;border-radius:9px;background:transparent;
-  color:var(--text);text-align:left;cursor:pointer;
-}
-.league:hover,.league.active{background:var(--panel2);color:var(--green)}
-.match-list{padding:10px}
-.match{
-  width:100%;padding:15px;margin-bottom:9px;
-  border:1px solid var(--line);border-radius:12px;
-  background:#142137;color:var(--text);
-  text-align:left;cursor:pointer;
-}
-.match:hover,.match.active{border-color:var(--green)}
-.teams{font-size:15px;font-weight:bold}
-.meta{font-size:11px;color:var(--muted);margin-top:7px}
-.detail{padding:15px}
-.back{
-  border:1px solid var(--line);background:var(--panel2);
-  color:var(--text);padding:9px 13px;border-radius:8px;
-  cursor:pointer;margin-bottom:15px;
-}
-.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
-.tab{
-  border:1px solid var(--line);border-radius:25px;
-  background:#142137;color:var(--muted);
-  padding:8px 12px;font-size:12px;cursor:pointer;
-}
-.tab.active{background:#164538;color:var(--green);border-color:var(--green)}
-.market{
-  border:1px solid var(--line);border-radius:11px;
-  overflow:hidden;margin:10px 0;background:#101a2b;
-}
-.market-title{padding:13px;background:#192740;font-weight:bold}
-.selections{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
-  gap:8px;padding:10px;
-}
-.selection{
-  padding:11px;background:#0b1422;
-  border:1px solid var(--line);border-radius:8px;
-}
-.selection-name{font-size:13px;font-weight:bold}
-.odds{color:var(--green);font-weight:bold;margin-top:6px}
-.prob{font-size:11px;color:var(--muted);margin-top:4px}
-.empty{padding:35px;text-align:center;color:var(--muted)}
-.notice{
-  padding:12px;border:1px dashed var(--line);
-  border-radius:9px;color:var(--muted);
-  font-size:12px;margin-top:15px;
-}
-@media(max-width:700px){
- .layout{grid-template-columns:1fr}
- .league-list{display:flex;overflow-x:auto}
- .league{min-width:max-content;width:auto}
-}
+body{margin:0;background:var(--bg);color:#edf2ff;font:15px Arial,sans-serif}
+header{padding:20px 16px;background:#111a2d;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:25px;letter-spacing:.4px}
+header p{margin:7px 0 0;color:var(--muted);font-size:13px}
+main{max-width:1200px;margin:auto;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}
+.stat strong{display:block;font-size:21px;color:var(--green);margin-top:5px}
+.stat span,.muted{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:13px}
+.panel h2{font-size:16px;margin:0 0 12px}
+.search{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#0d1527;color:white;margin-bottom:10px}
+.list{max-height:65vh;overflow:auto}
+.item{display:block;width:100%;text-align:left;padding:11px;margin:5px 0;border:1px solid transparent;border-radius:8px;background:#10192b;color:#eaf0ff;cursor:pointer}
+.item.active{border-color:var(--blue);background:#1b2b49}
+.item small{display:block;color:var(--muted);margin-top:5px}
+.matchrow{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.matchrow b{font-size:13px}
+.matchrow small{font-size:11px}
+button{font:inherit}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.tab{border:1px solid var(--line);background:#10192b;color:#dce6ff;border-radius:20px;padding:8px 12px;cursor:pointer}
+.tab.active{background:#24436c;border-color:var(--blue)}
+.market{background:#10192b;border:1px solid var(--line);border-radius:10px;padding:13px;margin:9px 0}
+.market h3{font-size:14px;margin:0 0 12px}
+.outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.outcome{background:#1a2740;border-radius:8px;padding:10px;text-align:center}
+.outcome b{display:block;font-size:19px;color:var(--green);margin-top:5px}
+.outcome small{color:var(--muted);font-size:11px}
+.hero{text-align:center;padding:20px 8px}
+.hero h2{font-size:20px;margin:8px 0}
+.hero .versus{color:var(--muted);font-size:12px;margin:7px}
+.notice{padding:11px;background:#30291a;border:1px solid #65502b;color:#f3d69b;border-radius:8px;font-size:12px;margin:12px 0}
+.good{color:var(--green)}
+.bad{color:#ff9a9a}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.footer{color:var(--muted);font-size:11px;text-align:center;padding:18px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.list{max-height:260px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:17px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">TAHMIN<span>SEL</span></div>
-  <div class="version">V5 FOOTBALL INTELLIGENCE</div>
+  <h1>⚽ TAHMİNSEL <span style="color:var(--green)">V5</span></h1>
+  <p>Bağımsız istatistiksel futbol tahmin motoru</p>
 </header>
 
 <main>
-  <h1>Maç ve Bahis Merkezi</h1>
-  <div class="subtitle">Ligleri seç, maçları incele, bahis pazarlarını görüntüle.</div>
+  <section class="stats">
+    <div class="stat"><span>Toplam maç</span><strong id="totalMatches">—</strong></div>
+    <div class="stat"><span>Skorlu geçmiş maç</span><strong id="pastMatches">—</strong></div>
+    <div class="stat"><span>Güncelleme</span><strong id="updated" style="font-size:13px">—</strong></div>
+  </section>
 
   <div class="layout">
-    <section class="panel">
-      <div class="panel-title">LİGLER</div>
-      <div id="leagueList" class="league-list">
-        <div class="empty">Ligler yükleniyor...</div>
-      </div>
-    </section>
+    <aside class="panel">
+      <h2>Ligler</h2>
+      <input class="search" id="leagueSearch" placeholder="Lig ara...">
+      <div class="list" id="leagueList"><div class="empty">Veriler yükleniyor...</div></div>
+    </aside>
 
     <section class="panel">
-      <div class="panel-title" id="rightTitle">MAÇLAR</div>
-      <div id="content">
-        <div class="empty">Veri bekleniyor...</div>
-      </div>
+      <h2 id="rightTitle">Maçlar</h2>
+      <input class="search" id="matchSearch" placeholder="Takım veya maç ara...">
+      <div class="list" id="matchList"><div class="empty">Bir lig seçin.</div></div>
+      <div id="detail"></div>
     </section>
   </div>
+
+  <div class="footer">Tahminler istatistiksel model çıktısıdır. Kesin sonuç veya kazanç garantisi değildir.</div>
 </main>
 
 <script>
-let database={matches:[]};
-let selectedLeague=null;
-let selectedMatch=null;
-let selectedCategory="Tümü";
+const DATA_URL = "./data/latest.json";
+let allMatches = [];
+let selectedLeague = "";
+let selectedMatch = null;
+let activeCategory = "Genel";
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
+const pct = n => (n * 100).toFixed(1) + "%";
+const safe = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateText = s => {
+  if(!s) return "Tarih bilinmiyor";
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? s : d.toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"});
+};
 
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+async function loadData(){
+  try{
+    const response = await fetch(DATA_URL + "?v=" + Date.now());
+    if(!response.ok) throw new Error("Veri dosyası okunamadı: HTTP " + response.status);
+    const data = await response.json();
+    allMatches = Array.isArray(data.matches) ? data.matches : [];
+
+    $("totalMatches").textContent = allMatches.length.toLocaleString("tr-TR");
+    $("pastMatches").textContent = allMatches.filter(isCompleted).length.toLocaleString("tr-TR");
+    $("updated").textContent = data.updated_at ? new Date(data.updated_at).toLocaleString("tr-TR") : "—";
+
+    renderLeagues();
+  }catch(error){
+    $("leagueList").innerHTML = '<div class="empty">Veri yüklenemedi.<br>'+safe(error.message)+'</div>';
+  }
 }
 
-function getMatches(){
- return Array.isArray(database.matches)?database.matches:[];
-}
-
-function getLeague(match){
- return match.league||"Diğer Ligler";
-}
-
-function getMarkets(match){
- return Array.isArray(match.markets)?match.markets:[];
-}
-
-function render(){
- renderLeagues();
-
- if(selectedMatch!==null){
-  renderMatch();
- }else{
-  renderMatches();
- }
+function isCompleted(m){
+  return m.completed === true &&
+    Number.isFinite(Number(m.home_score)) &&
+    Number.isFinite(Number(m.away_score));
 }
 
 function renderLeagues(){
- const leagues=[...new Set(getMatches().map(getLeague))].sort();
+  const search = $("leagueSearch").value.toLowerCase();
+  const counts = new Map();
 
- $("leagueList").innerHTML=leagues.length
- ?leagues.map(league=>{
-  const count=getMatches().filter(m=>getLeague(m)===league).length;
-  return `
-  <button class="league ${selectedLeague===league?"active":""}"
-   onclick="selectLeague('${safe(league)}')">
-   ${safe(league)} <span style="float:right">${count}</span>
-  </button>`;
- }).join("")
- :'<div class="empty">Henüz lig verisi yok.</div>';
-}
+  allMatches.forEach(m=>{
+    const name = m.league || "Diğer ligler";
+    counts.set(name,(counts.get(name)||0)+1);
+  });
 
-function selectLeague(league){
- selectedLeague=league;
- selectedMatch=null;
- render();
+  const leagues = [...counts.entries()]
+    .filter(([name])=>name.toLowerCase().includes(search))
+    .sort((a,b)=>a[0].localeCompare(b[0]));
+
+  $("leagueList").innerHTML = leagues.map(([name,count])=>`
+    <button class="item ${selectedLeague===name?"active":""}" data-league="${safe(name)}">
+      ${safe(name)}<small>${count} maç</small>
+    </button>`).join("") || '<div class="empty">Lig bulunamadı.</div>';
+
+  $("leagueList").querySelectorAll("[data-league]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      selectedLeague = btn.dataset.league;
+      selectedMatch = null;
+      renderLeagues();
+      renderMatches();
+      $("detail").innerHTML = "";
+    });
+  });
 }
 
 function renderMatches(){
- const matches=getMatches().filter(m=>
-  selectedLeague===null||getLeague(m)===selectedLeague
- );
+  $("rightTitle").textContent = selectedLeague || "Maçlar";
+  const search = $("matchSearch").value.toLowerCase();
 
- $("rightTitle").textContent=selectedLeague||"TÜM MAÇLAR";
+  const matches = allMatches
+    .filter(m=>(m.league||"Diğer ligler")===selectedLeague)
+    .filter(m=>(m.home+" "+m.away).toLowerCase().includes(search))
+    .sort((a,b)=>(a.date||"").localeCompare(b.date||""));
 
- $("content").innerHTML=matches.length
- ?'<div class="match-list">'+matches.map(match=>`
-  <button class="match" onclick="selectMatch('${safe(match.id)}')">
-   <div class="teams">
-    ${safe(match.home)} - ${safe(match.away)}
-   </div>
-   <div class="meta">
-    ${safe(match.date||"Tarih belirtilmedi")}
-    · ${getMarkets(match).length} bahis pazarı
-   </div>
-  </button>
- `).join("")+'</div>'
- :'<div class="empty">Bu ligde maç bulunamadı.</div>';
+  $("matchList").innerHTML = matches.map(m=>`
+    <button class="item ${selectedMatch?.id===m.id?"active":""}" data-match="${safe(m.id)}">
+      <div class="matchrow"><b>${safe(m.home)} – ${safe(m.away)}</b></div>
+      <small>${dateText(m.date)} · ${safe(m.status||"Programda")}</small>
+    </button>`).join("") || '<div class="empty">Bu aramada maç bulunamadı.</div>';
+
+  $("matchList").querySelectorAll("[data-match]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      selectedMatch = matches.find(m=>String(m.id)===btn.dataset.match);
+      renderMatches();
+      renderDetail();
+    });
+  });
 }
 
-function selectMatch(id){
- selectedMatch=String(id);
- selectedCategory="Tümü";
- renderMatch();
+/* Poisson dağılımı */
+function poisson(lambda,k){
+  let p = Math.exp(-lambda);
+  for(let i=1;i<=k;i++) p *= lambda/i;
+  return p;
 }
 
-function renderMatch(){
- const match=getMatches().find(m=>String(m.id)===selectedMatch);
- if(!match)return;
-
- const markets=getMarkets(match);
- const categories=["Tümü",...new Set(
-  markets.map(m=>m.category||"Diğer")
- )];
-
- const filtered=selectedCategory==="Tümü"
- ?markets
- :markets.filter(m=>(m.category||"Diğer")===selectedCategory);
-
- $("rightTitle").textContent="BAHİS PAZARLARI";
-
- $("content").innerHTML=`
- <div class="detail">
-  <button class="back" onclick="goBack()">← Maçlara dön</button>
-
-  <h2>${safe(match.home)} - ${safe(match.away)}</h2>
-  <div class="meta">${safe(getLeague(match))}</div>
-
-  <div class="tabs">
-   ${categories.map(c=>`
-    <button class="tab ${selectedCategory===c?"active":""}"
-     onclick="selectCategory('${safe(c)}')">
-     ${safe(c)}
-    </button>
-   `).join("")}
-  </div>
-
-  ${filtered.length?filtered.map(market=>`
-   <div class="market">
-    <div class="market-title">${safe(market.name||"Bahis pazarı")}</div>
-    <div class="selections">
-     ${(market.outcomes||[]).map(outcome=>`
-      <div class="selection">
-       <div class="selection-name">${safe(outcome.name)}</div>
-       <div class="odds">
-        ${outcome.odds??"—"}
-       </div>
-       <div class="prob">
-        ${outcome.model_probability==null
-         ?"Model tahmini mevcut değil"
-         :"Model: "+safe(outcome.model_probability)+"%"}
-       </div>
-      </div>
-     `).join("")}
-    </div>
-   </div>
-  `).join(""):'<div class="empty">Bu kategoride bahis bulunamadı.</div>'}
-
-  <div class="notice">
-   Bahis oranları ve model tahminleri ayrı tutulur.
-   Yeterli geçmiş veri bulunmayan pazarlarda model olasılığı gösterilmez.
-  </div>
- </div>`;
+function distribution(lambda){
+  const values = [];
+  for(let i=0;i<=10;i++) values.push(poisson(lambda,i));
+  const rest = Math.max(0,1-values.reduce((a,b)=>a+b,0));
+  values[10] += rest;
+  return values;
 }
 
-function selectCategory(category){
- selectedCategory=category;
- renderMatch();
+function getLeagueMatches(target){
+  return allMatches.filter(m=>
+    isCompleted(m) &&
+    m.league===target.league &&
+    m.id!==target.id &&
+    (!target.date || !m.date || new Date(m.date)<new Date(target.date))
+  );
 }
 
-function goBack(){
- selectedMatch=null;
- renderMatches();
+function teamStats(matches,team,venue){
+  const games = matches.filter(m=>{
+    if(venue==="home") return m.home===team;
+    if(venue==="away") return m.away===team;
+    return m.home===team || m.away===team;
+  }).sort((a,b)=>new Date(b.date)-new Date(a.date));
+
+  const last = games.slice(0,10);
+  let scored=0, conceded=0, wins=0, draws=0, losses=0;
+
+  last.forEach(m=>{
+    const isHome=m.home===team;
+    const gf=Number(isHome?m.home_score:m.away_score);
+    const ga=Number(isHome?m.away_score:m.home_score);
+    scored+=gf; conceded+=ga;
+    if(gf>ga) wins++;
+    else if(gf===ga) draws++;
+    else losses++;
+  });
+
+  return {
+    n:last.length,
+    scored:last.length?scored/last.length:0,
+    conceded:last.length?conceded/last.length:0,
+    wins,draws,losses
+  };
 }
 
-async function loadData(){
- try{
-  const response=await fetch("data/latest.json?time="+Date.now());
-  if(!response.ok)throw new Error("Veri dosyası bulunamadı");
-  database=await response.json();
-  render();
- }catch(error){
-  $("content").innerHTML=
-   '<div class="empty">Henüz veri kaynağı bağlanmadı. Maç verileri eklendiğinde burada görünecek.</div>';
-  $("leagueList").innerHTML=
-   '<div class="empty">Veri bekleniyor.</div>';
- }
+function calculateModel(target){
+  const history=getLeagueMatches(target);
+  if(history.length<20) return {error:"Bu ligde güvenilir model oluşturmak için yeterli geçmiş maç bulunamadı.",sample:history.length};
+
+  let homeGoals=0,awayGoals=0;
+  history.forEach(m=>{
+    homeGoals+=Number(m.home_score);
+    awayGoals+=Number(m.away_score);
+  });
+
+  const avgHome=homeGoals/history.length;
+  const avgAway=awayGoals/history.length;
+
+  if(avgHome<=0 || avgAway<=0) return {error:"Lig gol ortalamaları hesaplanamadı.",sample:history.length};
+
+  const hHome=teamStats(history,target.home,"home");
+  const hAll=teamStats(history,target.home,"all");
+  const aAway=teamStats(history,target.away,"away");
+  const aAll=teamStats(history,target.away,"all");
+
+  if(hAll.n<3 || aAll.n<3){
+    return {error:"Takımlardan en az biri için yeterli geçmiş maç bulunamadı.",sample:history.length};
+  }
+
+  // Az sayıdaki takım verisini lig ortalamasına doğru dengeler.
+  function blend(value,base,n){
+    const weight=n/(n+5);
+    return base*(1-weight)+value*weight;
+  }
+
+  const homeAttack=blend(hHome.n?hHome.scored: hAll.scored,avgHome,hHome.n||hAll.n);
+  const homeDefense=blend(hHome.n?hHome.conceded:hAll.conceded,avgAway,hHome.n||hAll.n);
+  const awayAttack=blend(aAway.n?aAway.scored:aAll.scored,avgAway,aAway.n||aAll.n);
+  const awayDefense=blend(aAway.n?aAway.conceded:aAll.conceded,avgHome,aAway.n||aAll.n);
+
+  const lambdaHome=Math.max(.15,Math.min(4.5,avgHome*(homeAttack/avgHome)*(awayDefense/avgHome)));
+  const lambdaAway=Math.max(.15,Math.min(4.5,avgAway*(awayAttack/avgAway)*(homeDefense/avgAway)));
+
+  const ph=distribution(lambdaHome);
+  const pa=distribution(lambdaAway);
+
+  let homeWin=0,draw=0,awayWin=0,over15=0,over25=0,over35=0,btts=0;
+
+  for(let h=0;h<ph.length;h++){
+    for(let a=0;a<pa.length;a++){
+      const p=ph[h]*pa[a];
+      if(h>a) homeWin+=p;
+      else if(h===a) draw+=p;
+      else awayWin+=p;
+      if(h+a>=2) over15+=p;
+      if(h+a>=3) over25+=p;
+      if(h+a>=4) over35+=p;
+      if(h>0 && a>0) btts+=p;
+    }
+  }
+
+  const total=homeWin+draw+awayWin;
+  return {
+    sample:history.length,
+    homeSample:hHome.n,
+    awaySample:aAway.n,
+    lambdaHome,lambdaAway,
+    homeWin:homeWin/total,
+    draw:draw/total,
+    awayWin:awayWin/total,
+    over15,under15:1-over15,
+    over25,under25:1-over25,
+    over35,under35:1-over35,
+    btts,noBtts:1-btts,
+    homeForm:hAll,
+    awayForm:aAll
+  };
 }
 
+function outcome(label,value){
+  return `<div class="outcome"><small>${label}</small><b>${pct(value)}</b></div>`;
+}
+
+function market(title,items){
+  return `<div class="market"><h3>${title}</h3><div class="outcomes">${items.join("")}</div></div>`;
+}
+
+function renderDetail(){
+  if(!selectedMatch) return;
+
+  const m=selectedMatch;
+  const completed=isCompleted(m);
+  const model=completed?null:calculateModel(m);
+
+  let html=`
+    <div class="hero">
+      <div class="muted">${safe(m.league)} · ${dateText(m.date)}</div>
+      <h2>${safe(m.home)} – ${safe(m.away)}</h2>
+      <div class="versus">${completed?"Tamamlanmış maç":"Maç tahmin analizi"}</div>
+      ${completed?`<h2>${m.home_score} – ${m.away_score}</h2>`:""}
+    </div>`;
+
+  if(completed){
+    html+='<div class="notice">Bu maç tamamlandı. Geçmiş sonuç verisi olarak kullanılıyor; tahmin üretilmiyor.</div>';
+    $("detail").innerHTML=html;
+    return;
+  }
+
+  if(model.error){
+    html+=`<div class="notice">${safe(model.error)}<br>Lig geçmişi: ${model.sample} maç</div>`;
+    $("detail").innerHTML=html;
+    return;
+  }
+
+  const categories=["Genel","Maç Sonucu","Gol","Karşılıklı Gol"];
+  html+=`<div class="muted">Model geçmişi: ${model.sample} tamamlanmış maç · İç saha örneği: ${model.homeSample} · Deplasman örneği: ${model.awaySample}</div>`;
+  html+='<div class="tabs">'+categories.map(c=>`<button class="tab ${activeCategory===c?"active":""}" data-cat="${c}">${c}</button>`).join("")+'</div>';
+  html+='<div id="marketContent"></div>';
+
+  $("detail").innerHTML=html;
+  $("detail").querySelectorAll("[data-cat]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      activeCategory=btn.dataset.cat;
+      renderDetail();
+    });
+  });
+
+  const content=$("marketContent");
+  let blocks=[];
+
+  if(activeCategory==="Genel"||activeCategory==="Maç Sonucu"){
+    blocks.push(market("Maç Sonucu (1X2)",[
+      outcome("1 · "+m.home,model.homeWin),
+      outcome("X · Beraberlik",model.draw),
+      outcome("2 · "+m.away,model.awayWin)
+    ]));
+  }
+
+  if(activeCategory==="Genel"||activeCategory==="Gol"){
+    blocks.push(market("Toplam Gol 1.5",[
+      outcome("Üst 1.5",model.over15),outcome("Alt 1.5",model.under15)
+    ]));
+    blocks.push(market("Toplam Gol 2.5",[
+      outcome("Üst 2.5",model.over25),outcome("Alt 2.5",model.under25)
+    ]));
+    blocks.push(market("Toplam Gol 3.5",[
+      outcome("Üst 3.5",model.over35),outcome("Alt 3.5",model.under35)
+    ]));
+  }
+
+  if(activeCategory==="Genel"||activeCategory==="Karşılıklı Gol"){
+    blocks.push(market("Karşılıklı Gol",[
+      outcome("Var",model.btts),outcome("Yok",model.noBtts)
+    ]));
+  }
+
+  content.innerHTML=blocks.join("")+
+    `<div class="notice">Tahmini gol beklentisi: ${model.lambdaHome.toFixed(2)} – ${model.lambdaAway.toFixed(2)}. Bu yüzdeler model hesaplamasıdır; bahis oranı değildir. Örneklem ve veri kalitesi sonucu etkiler.</div>`;
+}
+
+$("leagueSearch").addEventListener("input",renderLeagues);
+$("matchSearch").addEventListener("input",renderMatches);
 loadData();
-setInterval(loadData,300000);
 </script>
 </body>
 </html>
