@@ -5,6 +5,7 @@ const path = require("node:path");
 const BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const CATALOG = "https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=500";
 
+const DAYS_BACK = 30;
 const DAYS_AHEAD = 7;
 const CONCURRENCY = 8;
 
@@ -14,7 +15,7 @@ async function getJSON(url) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const response = await fetch(url, {
-        headers: { "User-Agent": "Tahminsel/5.1" },
+        headers: { "User-Agent": "Tahminsel/5.2" },
         signal: AbortSignal.timeout(20000)
       });
 
@@ -48,8 +49,15 @@ function getSlug(item) {
   return match ? match[1] : null;
 }
 
+function numericScore(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
 async function discoverLeagues() {
   const catalog = await getJSON(CATALOG);
+
   return (catalog.items || [])
     .map(item => ({
       slug: getSlug(item),
@@ -74,13 +82,35 @@ async function getMatches(league, date) {
 
     if (!home || !away) return null;
 
+    const homeScore = numericScore(home.score);
+    const awayScore = numericScore(away.score);
+    const statusType = event.status?.type || {};
+    const completed =
+      statusType.completed === true ||
+      statusType.state === "post";
+
     return {
       id: `${league.slug}-${event.id}`,
+      event_id: String(event.id),
       league: data.leagues?.[0]?.name || league.name,
+      league_slug: league.slug,
       home: home.team?.displayName || home.team?.name || "",
       away: away.team?.displayName || away.team?.name || "",
+      home_team_id: home.team?.id || null,
+      away_team_id: away.team?.id || null,
       date: event.date || "",
-      status: event.status?.type?.description || "",
+      status: statusType.description || "",
+      completed,
+      home_score: homeScore,
+      away_score: awayScore,
+      winner:
+        completed && homeScore !== null && awayScore !== null
+          ? homeScore > awayScore
+            ? "home"
+            : awayScore > homeScore
+              ? "away"
+              : "draw"
+          : null,
       markets: []
     };
   }).filter(match => match && match.home && match.away);
@@ -118,14 +148,14 @@ async function runPool(items, worker) {
 }
 
 async function main() {
-  console.log("Lig kataloğu taranıyor...");
+  console.log("Tahminsel veri toplama başlatıldı...");
 
   const leagues = await discoverLeagues();
   console.log(`Bulunan lig sayısı: ${leagues.length}`);
 
   const dates = [];
 
-  for (let i = 0; i <= DAYS_AHEAD; i++) {
+  for (let i = -DAYS_BACK; i <= DAYS_AHEAD; i++) {
     const day = new Date();
     day.setUTCDate(day.getUTCDate() + i);
     dates.push(dateCode(day));
@@ -139,7 +169,7 @@ async function main() {
     }
   }
 
-  console.log(`Toplam fikstür isteği: ${tasks.length}`);
+  console.log(`Toplam istek: ${tasks.length}`);
 
   const { results, failures } = await runPool(
     tasks,
@@ -150,13 +180,24 @@ async function main() {
     ...new Map(results.map(match => [match.id, match])).values()
   ].sort((a, b) => a.date.localeCompare(b.date));
 
+  const completedMatches = uniqueMatches.filter(
+    match =>
+      match.completed &&
+      match.home_score !== null &&
+      match.away_score !== null
+  );
+
   const output = {
     updated_at: new Date().toISOString(),
     source: "ESPN public soccer API",
     discovered_leagues: leagues.length,
+    days_back: DAYS_BACK,
+    days_ahead: DAYS_AHEAD,
     requests_total: tasks.length,
     requests_failed: failures.length,
     matches_count: uniqueMatches.length,
+    completed_matches_count: completedMatches.length,
+    matches_with_scores_count: completedMatches.length,
     matches: uniqueMatches
   };
 
@@ -168,6 +209,7 @@ async function main() {
   console.log(`Başarılı istek: ${tasks.length - failures.length}`);
   console.log(`Başarısız istek: ${failures.length}`);
   console.log(`Toplam maç: ${uniqueMatches.length}`);
+  console.log(`Skorlu tamamlanmış maç: ${completedMatches.length}`);
 
   if (failures.length) {
     console.log("İlk hata örnekleri:", failures.slice(0, 10));
