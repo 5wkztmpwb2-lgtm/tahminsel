@@ -73,46 +73,62 @@
   }
 
   function definition(model) {
-    const name = normalize(model.name);
+  const name = normalize(model.name);
 
-    if (name === "model karsilikli gol") {
-      return { key: "btts", type: "binary" };
-    }
-
-    if (name === "ilk yari karsilikli gol") {
-      return { key: "btts_h1", type: "binary" };
-    }
-
-    if (name === "ikinci yari karsilikli gol") {
-      return { key: "btts_h2", type: "binary" };
-    }
-
-    if (name === "ilk yari toplam gol") {
-      return { key: "totals_h1", type: "total" };
-    }
-
-    if (name === "ikinci yari toplam gol") {
-      return { key: "totals_h2", type: "total" };
-    }
-
-    if (name === "mac toplam korner") {
-      return { key: "alternate_totals_corners", type: "total" };
-    }
-
-    if (name === "ev sahibi korner") {
-      return { key: "alternate_team_totals_corners", type: "team", team: "home" };
-    }
-
-    if (name === "deplasman korner") {
-      return { key: "alternate_team_totals_corners", type: "team", team: "away" };
-    }
-if (name === "toplam sari kart") {
-  return { key: "alternate_totals_cards", type: "total" };
-}
-    
-    return null;
+  if (name === "model mac sonucu") {
+    return { key: "h2h_3_way", type: "threeway" };
   }
 
+  if (name === "model toplam gol") {
+    return { key: "totals", type: "total" };
+  }
+
+  if (name === "model karsilikli gol") {
+    return { key: "btts", type: "binary" };
+  }
+
+  if (name === "ilk yari karsilikli gol") {
+    return { key: "btts_h1", type: "binary" };
+  }
+
+  if (name === "ikinci yari karsilikli gol") {
+    return { key: "btts_h2", type: "binary" };
+  }
+
+  if (name === "ilk yari toplam gol") {
+    return { key: "totals_h1", type: "total" };
+  }
+
+  if (name === "ikinci yari toplam gol") {
+    return { key: "alternate_totals_h2", type: "total" };
+  }
+
+  if (name === "mac toplam korner") {
+    return { key: "alternate_totals_corners", type: "total" };
+  }
+
+  if (name === "ev sahibi korner") {
+    return {
+      key: "alternate_team_totals_corners",
+      type: "team",
+      team: "home"
+    };
+  }
+
+  if (name === "deplasman korner") {
+    return {
+      key: "alternate_team_totals_corners",
+      type: "team",
+      team: "away"
+    };
+  }
+
+  if (name === "toplam sari kart") {
+    return { key: "alternate_totals_cards", type: "total" };
+  }
+
+  return null;
+}
   function isFresh(stamp, config) {
     if (!stamp) return false;
 
