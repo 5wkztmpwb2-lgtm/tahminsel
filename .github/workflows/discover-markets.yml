@@ -43,5 +43,6 @@ jobs:
             echo "Yeni değişiklik yok."
           else
             git commit -m "Pazar kullanılabilirlik verisini güncelle"
+            git pull --rebase origin main
             git push
           fi
