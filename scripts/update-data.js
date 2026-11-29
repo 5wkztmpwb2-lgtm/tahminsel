@@ -6,20 +6,14 @@ const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const STATS_BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data";
 
 const DAYS_BACK = 30;
-const DAYS_AHEAD = 2;
+const DAYS_AHEAD = 3;
 const CONCURRENCY = 8;
 const ARCHIVE_STATS_RETRY_DAYS = 30;
 
-const LEAGUES = [
-  { slug: "eng.1", name: "Premier League", folder: "ENG_1_premier-league", oddsKey: "soccer_epl" },
-  { slug: "esp.1", name: "La Liga", folder: "ESP_1_la-liga", oddsKey: "soccer_spain_la_liga" },
-  { slug: "ger.1", name: "Bundesliga", folder: "GER_1_bundesliga", oddsKey: "soccer_germany_bundesliga" },
-  { slug: "ita.1", name: "Serie A", folder: "ITA_1_serie-a", oddsKey: "soccer_italy_serie_a" },
-  { slug: "fra.1", name: "Ligue 1", folder: "FRA_1_ligue-1", oddsKey: "soccer_france_ligue_one" },
-  { slug: "ned.1", name: "Eredivisie", folder: "NED_1_eredivisie", oddsKey: "soccer_netherlands_eredivisie" },
-  { slug: "por.1", name: "Primeira Liga", folder: "POR_1_primeira-liga", oddsKey: "soccer_portugal_primeira_liga" },
-  { slug: "bel.1", name: "Belgian Pro League", folder: "BEL_1_pro-league", oddsKey: "soccer_belgium_first_div" }
-];
+const LEAGUE_CONFIG = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "../data/leagues.json"), "utf8")
+);
+const LEAGUES = LEAGUE_CONFIG.leagues.filter(league => league.enabled !== false);
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const LATEST_FILE = path.join(DATA_DIR, "latest.json");
