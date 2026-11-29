@@ -1045,11 +1045,11 @@ function renderMatch() {
   if (!match) return;
 
   const markets = getMarkets(match);
-  const botDecisions = TahminselBotUI.getDecisions(
-    markets,
-    markets,
-    marketOddsData
-  );
+ const botDecisions = TahminselBotUI.getDecisions(
+  match,
+  markets,
+  marketOddsData
+);
   const categories = [
     "Tümü",
     ...new Set(markets.map(market => market.category || "Diğer"))
