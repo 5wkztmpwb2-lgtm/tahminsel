@@ -153,8 +153,13 @@ function findPick(decisions, market, outcome) {
   const outcomeLine = numberIn(outcome.name);
 
   for (const decision of decisions) {
-    if (normalize(decision.market) !== marketName) continue;
     if (!decision.pick) continue;
+
+    const exactName = normalize(decision.market) === marketName;
+    const sameCategory =
+      normalize(decision.category) === normalize(market.category);
+
+    if (!exactName && !sameCategory) continue;
 
     if (decision.point !== null && decision.point !== undefined) {
       if (
