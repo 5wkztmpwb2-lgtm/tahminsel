@@ -1,6 +1,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 
 const API = "https://api.the-odds-api.com/v4";
 const LOOKAHEAD_HOURS = 72;
@@ -193,7 +194,34 @@ async function main() {
     throw new Error("Maç verisi okunamadı.");
   }
 
-  const priorOddsPath = path.join(process.cwd(), "data", "market-odds.json");
+  const dataDir = path.join(process.cwd(), "data");
+  const availabilityPath = path.join(dataDir, "market-availability.json");
+  const priorAvailability = fs.existsSync(availabilityPath)
+    ? JSON.parse(fs.readFileSync(availabilityPath, "utf8"))
+    : {};
+  const oddsPath = path.join(dataDir, "market-odds.json");
+  const priorOdds = fs.existsSync(oddsPath)
+    ? JSON.parse(fs.readFileSync(oddsPath, "utf8"))
+    : {};
+  const quotaSnapshots = [priorAvailability, priorOdds]
+    .filter(item => item.quota && Number.isFinite(Number(item.quota.remaining)))
+    .sort((a, b) => Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0));
+  const priorQuota = quotaSnapshots.length ? Number(quotaSnapshots[0].quota.remaining) : null;
+  const apiKeyFingerprint = crypto.createHash("sha256").update(apiKey).digest("hex");
+  const sameApiKey = priorAvailability.apiKeyFingerprint === apiKeyFingerprint;
+
+  if (priorQuota !== null && priorQuota <= 50 && (sameApiKey || !priorAvailability.apiKeyFingerprint)) {
+    priorAvailability.apiKeyFingerprint = apiKeyFingerprint;
+    priorAvailability.updatedAt = new Date().toISOString();
+    if (quotaSnapshots[0]?.quota) priorAvailability.quota = quotaSnapshots[0].quota;
+    fs.writeFileSync(availabilityPath, JSON.stringify(priorAvailability, null, 2));
+    console.log("API kotası " + priorQuota + " kredi. Aynı anahtarla istekler durduruldu; yeni anahtar eklendiğinde otomatik devam edecek.");
+    return;
+  }
+
+  if (priorQuota !== null && priorQuota <= 50 && !sameApiKey) {
+    console.log("Yeni API anahtarı algılandı; pazar keşfi yeniden başlatılıyor.");
+  }
   let priorQuota = null;
   if (fs.existsSync(priorOddsPath)) {
     try {
@@ -339,6 +367,7 @@ async function main() {
 
   const output = {
     updatedAt: new Date().toISOString(),
+    apiKeyFingerprint,
     totalUpcomingFixtures,
     eligibleFixtures,
     skippedBeyondOddsWindow,
