@@ -19,5 +19,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Bot testlerini çalıştır
+      - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
+
+      - name: Bot arayüz testleri
+        run: node scripts/test-bot-ui.js
