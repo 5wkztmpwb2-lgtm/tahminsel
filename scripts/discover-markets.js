@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const API = "https://api.the-odds-api.com/v4";
-const LOOKAHEAD_DAYS = 7;
+const LOOKAHEAD_HOURS = 48;
 
 const LEAGUES = [
   { slug: "eng.1", oddsKey: "soccer_epl" },
@@ -83,11 +83,7 @@ function findMatchingEvent(fixture, events) {
   const away = normalize(fixture.away);
   const fixtureTime = Date.parse(fixture.date);
 
-  if (
-    !home ||
-    !away ||
-    !Number.isFinite(fixtureTime)
-  ) {
+  if (!home || !away || !Number.isFinite(fixtureTime)) {
     return null;
   }
 
@@ -107,17 +103,13 @@ function findMatchingEvent(fixture, events) {
       item.difference <= 18 * 60 * 60 * 1000
     );
 
-  candidates.sort(
-    (a, b) => a.difference - b.difference
-  );
+  candidates.sort((a, b) => a.difference - b.difference);
 
   return candidates[0]?.event || null;
 }
 
 async function getLeagueEvents(league, apiKey) {
-  const url = new URL(
-    `${API}/sports/${league.oddsKey}/events`
-  );
+  const url = new URL(`${API}/sports/${league.oddsKey}/events`);
 
   url.search = new URLSearchParams({
     apiKey,
@@ -167,10 +159,7 @@ function extractMarkets(data) {
     )
   ];
 
-  return {
-    bookmakers,
-    marketKeys
-  };
+  return { bookmakers, marketKeys };
 }
 
 async function main() {
@@ -199,7 +188,7 @@ async function main() {
   }
 
   const now = Date.now();
-  const horizon = now + LOOKAHEAD_DAYS * 24 * 60 * 60 * 1000;
+  const horizon = now + LOOKAHEAD_HOURS * 60 * 60 * 1000;
 
   const results = [];
   const failures = [];
@@ -234,7 +223,7 @@ async function main() {
 
       if (!fixtures.length) {
         console.log(
-          `${league.slug}: Önümüzdeki ${LOOKAHEAD_DAYS} günde maç yok.`
+          `${league.slug}: Önümüzdeki ${LOOKAHEAD_HOURS} saatte maç yok.`
         );
         continue;
       }
@@ -243,17 +232,11 @@ async function main() {
         `${league.slug}: ${fixtures.length} uygun maç taranacak.`
       );
 
-      const events = await getLeagueEvents(
-        league,
-        apiKey
-      );
+      const events = await getLeagueEvents(league, apiKey);
 
       for (const fixture of fixtures) {
         try {
-          const event = findMatchingEvent(
-            fixture,
-            events
-          );
+          const event = findMatchingEvent(fixture, events);
 
           if (!event) {
             failures.push({
@@ -266,7 +249,6 @@ async function main() {
             console.log(
               `${fixture.home} - ${fixture.away}: Eşleşme yok.`
             );
-
             continue;
           }
 
@@ -285,7 +267,6 @@ async function main() {
               kickoff: fixture.date,
               error: "Bahis şirketlerinden kullanılabilir pazar dönmedi."
             });
-
             continue;
           }
 
@@ -327,9 +308,7 @@ async function main() {
         error: error.message
       });
 
-      console.log(
-        `${league.slug}: ${error.message}`
-      );
+      console.log(`${league.slug}: ${error.message}`);
     }
   }
 
@@ -338,7 +317,7 @@ async function main() {
     totalUpcomingFixtures,
     eligibleFixtures,
     skippedBeyondOddsWindow,
-    lookaheadDays: LOOKAHEAD_DAYS,
+    lookaheadHours: LOOKAHEAD_HOURS,
     testedMatches: results.length,
     failedMatches: failures.length,
     source: "The Odds API",
@@ -360,7 +339,7 @@ async function main() {
   console.log("--------------------------------");
   console.log("PAZAR KEŞFİ TAMAMLANDI");
   console.log(`Toplam yaklaşan maç: ${totalUpcomingFixtures}`);
-  console.log(`7 günlük tarama adayı: ${eligibleFixtures}`);
+  console.log(`48 saatlik tarama adayı: ${eligibleFixtures}`);
   console.log(`İleri tarih nedeniyle atlanan: ${skippedBeyondOddsWindow}`);
   console.log(`Başarılı tarama: ${results.length}`);
   console.log(`Gerçek tarama hatası: ${failures.length}`);
