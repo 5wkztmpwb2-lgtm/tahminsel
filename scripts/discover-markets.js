@@ -5,16 +5,10 @@ const path = require("node:path");
 const API = "https://api.the-odds-api.com/v4";
 const LOOKAHEAD_HOURS = 48;
 
-const LEAGUES = [
-  { slug: "eng.1", oddsKey: "soccer_epl" },
-  { slug: "esp.1", oddsKey: "soccer_spain_la_liga" },
-  { slug: "ger.1", oddsKey: "soccer_germany_bundesliga" },
-  { slug: "ita.1", oddsKey: "soccer_italy_serie_a" },
-  { slug: "fra.1", oddsKey: "soccer_france_ligue_one" },
-  { slug: "ned.1", oddsKey: "soccer_netherlands_eredivisie" },
-  { slug: "por.1", oddsKey: "soccer_portugal_primeira_liga" },
-  { slug: "bel.1", oddsKey: "soccer_belgium_first_div" }
-];
+const LEAGUE_CONFIG = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "../data/leagues.json"), "utf8")
+);
+const LEAGUES = LEAGUE_CONFIG.leagues.filter(league => league.enabled !== false);
 
 const TEAM_ALIASES = {
   afcbournemouth: "bournemouth",
