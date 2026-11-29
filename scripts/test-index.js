@@ -24,4 +24,13 @@ assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\|
 assert.match(html, /end\.setDate\(end\.getDate\(\) \+ 3\)/, "Üç takvim günlük maç penceresi ayarlanmamış.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
 
+
+assert.match(html, /item\.leagueSlug === match\.leagueSlug/, "Arşiv verileri hedef maçın ligine göre sınırlandırılmıyor.");
+assert.match(html, /merged\[field\] = existing\[field\] \?\? null/, "Eksik arşiv değerleri dolu geçmiş istatistikleri ezebilir.");
+assert.match(html, /const bookmakerMarkets = markets\.filter\(market => market\.isOddsOnly\)/, "Kullanıcıya yalnızca gerçek oranlı pazarlar gösterilmiyor.");
+assert.match(html, /const modelMarkets = markets\.filter\(market => !market\.isOddsOnly\)/, "Model tahminleri gerçek oran verisinden ayrı tutulmuyor.");
+assert.match(html, /Oranı bulunmayan pazarlara tahmin veya yorum gösterilmez/, "Oranı bulunmayan pazarlara yorum yapılmasını engelleyen açıklama eksik.");
+assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
+assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
+
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
