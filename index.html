@@ -316,8 +316,8 @@ function refreshQuotaAlert() {
     ? '<button type="button" onclick="enableQuotaNotifications()">Bildirim izni açık</button>'
     : '<button type="button" onclick="enableQuotaNotifications()">Telefon bildirimini etkinleştir</button>';
   alertBox.innerHTML =
-    '<div><strong>⚠ API kotası azalıyor: ' + remaining + ' kredi kaldı</strong>' +
-    '<span>Yeni API anahtarını hazırlaman için önceden uyarıyoruz.</span></div>' + button;
+    '<div><strong>⚠ ' + (remaining <= 0 ? "API kotası tükendi" : "API kotası azalıyor") + ': ' + remaining + ' kredi kaldı</strong>' +
+    '<span>' + (remaining <= 0 ? "Yeni API anahtarı eklenene kadar gerçek bahis oranları güncellenemeyecek." : "Kota bitmeden yeni API anahtarını hazırlayabilirsin.") + '</span></div>' + button;
   alertBox.style.display = "flex";
   sendQuotaNotification(remaining);
 }
