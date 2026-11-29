@@ -1608,7 +1608,7 @@ function renderMatch() {
     (market.outcomes || []).forEach(outcome => {
       const probability = Number(outcome.model_probability);
       if (!Number.isFinite(probability)) return;
-      const lineMatch = String(outcome.name || "").match(/\\d+(?:[.,]\\d+)?/);
+      const lineMatch = String(outcome.name || "").match(/\d+(?:[.,]\d+)?/);
       const point = lineMatch ? Number(lineMatch[0].replace(",", ".")) : null;
       const key = point === null ? "none" : String(point);
       if (!groups.has(key)) groups.set(key, []);
