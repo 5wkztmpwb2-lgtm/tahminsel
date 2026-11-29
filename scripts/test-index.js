@@ -21,7 +21,7 @@ for (const [index, source] of inlineScripts.entries()) {
 assert.match(html, /data\/match-archive\.json\?time=/, "Kalıcı maç arşivi yüklenmiyor.");
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
 assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\| null/, "Arşiv istatistikleri korunmuyor.");
-assert.match(html, /end\.setDate\(end\.getDate\(\) \+ 3\)/, "Üç takvim günlük maç penceresi ayarlanmamış.");
+assert.match(html, /48 \* 60 \* 60 \* 1000/, "Yaklaşan maç listesi kayan 48 saatlik pencereyi kullanmıyor.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
 
 
@@ -31,6 +31,9 @@ assert.match(html, /const bookmakerMarkets = markets\.filter\(market => market\.
 assert.match(html, /const modelMarkets = markets\.filter\(market => !market\.isOddsOnly\)/, "Model tahminleri gerçek oran verisinden ayrı tutulmuyor.");
 assert.match(html, /Oranı bulunmayan pazarlara tahmin veya yorum gösterilmez/, "Oranı bulunmayan pazarlara yorum yapılmasını engelleyen açıklama eksik.");
 assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
+assert.match(html, /data\/leagues\.json\?time=/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
+assert.match(html, /BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ/, "Botun bağımsız pazar seçimleri ekranda gösterilmiyor.");
+assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
 
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
