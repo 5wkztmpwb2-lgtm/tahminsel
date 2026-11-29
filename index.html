@@ -1197,7 +1197,18 @@ async function loadData() {
     }
 
     const data = await response.json();
+    try {
+      const oddsResponse = await fetch(
+        "data/market-odds.json?time=" + Date.now(),
+        { cache: "no-store" }
+      );
 
+      if (oddsResponse.ok) {
+        marketOddsData = await oddsResponse.json();
+      }
+    } catch (oddsError) {
+      marketOddsData = { results: [] };
+    }
     database = {
       ...data,
       matches: Array.isArray(data.matches) ? data.matches : [],
