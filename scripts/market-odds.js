@@ -293,6 +293,13 @@ async function main() {
 
   if (!Array.isArray(availability.results) ||
       !availability.results.length) {
+    const previousPath = path.join(dataDir, "market-odds.json");
+    if (fs.existsSync(previousPath)) {
+      const previous = JSON.parse(fs.readFileSync(previousPath, "utf8"));
+      console.log("Yeni pazar sonucu yok; önceki oran ve kota kaydı korunuyor.");
+      console.log(`Kalan API kotası: ${previous.quota?.remaining ?? "Bilinmiyor"}`);
+      return;
+    }
     throw new Error("İşlenecek maç bulunamadı.");
   }
 
