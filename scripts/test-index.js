@@ -21,7 +21,7 @@ for (const [index, source] of inlineScripts.entries()) {
 assert.match(html, /data\/match-archive\.json\?time=/, "Kalıcı maç arşivi yüklenmiyor.");
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
 assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\| null/, "Arşiv istatistikleri korunmuyor.");
-assert.match(html, /48 \* 60 \* 60 \* 1000/, "Yaklaşan maç listesi kayan 48 saatlik pencereyi kullanmıyor.");
+assert.match(html, /72 \* 60 \* 60 \* 1000/, "Yaklaşan maç listesi kayan 72 saatlik pencereyi kullanmıyor.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
 
 
