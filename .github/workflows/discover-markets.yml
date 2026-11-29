@@ -1,0 +1,38 @@
+
+name: Tahminsel Pazar Keşfi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Pazarları keşfet
+        run: node scripts/discover-markets.js
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+
+      - name: Sonucu kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market-availability.json
+          if git diff --cached --quiet; then
+            echo "Yeni değişiklik yok."
+          else
+            git commit -m "Pazar kullanılabilirlik verisini güncelle"
+            git push
+          fi
