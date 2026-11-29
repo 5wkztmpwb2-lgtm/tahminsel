@@ -41,7 +41,12 @@ const TEAM_ALIASES = {
   acmilan: "milan",
   asroma: "roma",
   olympiquelyon: "lyon",
-  olympiquemarseille: "marseille"
+  olympiquemarseille: "marseille",
+  uslecce: "lecce",
+  fclecce: "lecce",
+  atalantabc: "atalanta",
+  famalicao: "famalicao",
+  fcfamalicao: "famalicao"
 };
 
 function normalize(value) {
