@@ -611,7 +611,65 @@ function calculateGoalModel(match, rows) {
     awaySamples: estimate.nAway
   };
 }
+function buildCorrectScoreMarket(match, rows, half) {
+  if (!Array.isArray(rows) || rows.length < 8) return null;
 
+  const homeField = half === 1 ? "ht_home" : "ft_home";
+  const awayField = half === 1 ? "ht_away" : "ft_away";
+
+  const estimate = estimateMatchStat(
+    match,
+    rows,
+    homeField,
+    awayField
+  );
+
+  if (
+    !estimate ||
+    estimate.nHome < 8 ||
+    estimate.nAway < 8
+  ) {
+    return null;
+  }
+
+  const expectedHome = Math.max(
+    0.05,
+    Math.min(4.5, estimate.home)
+  );
+
+  const expectedAway = Math.max(
+    0.05,
+    Math.min(4.5, estimate.away)
+  );
+
+  const outcomes = [];
+
+  for (let homeGoals = 0; homeGoals <= 8; homeGoals++) {
+    for (let awayGoals = 0; awayGoals <= 8; awayGoals++) {
+      const probability =
+        poisson(expectedHome, homeGoals) *
+        poisson(expectedAway, awayGoals);
+
+      outcomes.push(
+        makeOutcome(
+          `${match.home}:${homeGoals}|${match.away}:${awayGoals}`,
+          probability
+        )
+      );
+    }
+  }
+
+  return {
+    category: half === 1 ? "İlk Yarı Doğru Skor" : "Doğru Skor",
+    name: half === 1
+      ? "Model · İlk Yarı Doğru Skor"
+      : "Model · Doğru Skor",
+    source: "Geçmiş maç skorlarından Poisson modeli",
+    samples: Math.min(estimate.nHome, estimate.nAway),
+    marketKey: half === 1 ? "correct_score_h1" : "correct_score",
+    outcomes
+  };
+}
 function teamVenueRate(rows, team, venue, callback) {
   const key = normalizeTeam(team);
 
