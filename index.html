@@ -287,8 +287,8 @@ function sendQuotaNotification(remaining) {
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   if (quotaStorageGet("tahminselQuotaWarningSent") === "yes") return;
   try {
-    const notification = new Notification("Tahminsel API kotası azalıyor", {
-      body: "Yalnızca " + remaining + " API kredisi kaldı. Yeni anahtar hazırlayabilirsin.",
+    const notification = new Notification(remaining <= 0 ? "Tahminsel API kotası tükendi" : "Tahminsel API kotası azalıyor", {
+      body: remaining <= 0 ? "Yeni API anahtarı eklenene kadar gerçek bahis oranları güncellenemeyecek." : "Yalnızca " + remaining + " API kredisi kaldı. Yeni anahtar hazırlayabilirsin.",
       tag: "tahminsel-api-quota",
       renotify: false
     });
