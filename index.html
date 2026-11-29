@@ -843,6 +843,191 @@ function statsMarkets(match, rows) {
   return markets;
 }
 
+
+function getOddsMarkets(match, modelMarkets) {
+  const results = Array.isArray(marketOddsData?.results)
+    ? marketOddsData.results
+    : [];
+
+  const clean = value => normalizeTeam(value || "");
+
+  const result = results.find(item =>
+    clean(item.match?.split(" - ")[0]) === clean(match.home) &&
+    clean(item.match?.split(" - ")[1]) === clean(match.away) &&
+    (!match.leagueSlug || item.league === match.leagueSlug)
+  );
+
+  if (!result) return [];
+
+  const definitions = {
+    h2h_3_way: ["Maç Sonucu", "Model · Maç Sonucu"],
+    totals: ["Gol", "Model · Toplam Gol"],
+    alternate_totals: ["Gol", "Model · Toplam Gol"],
+    btts: ["KG", "Model · Karşılıklı Gol"],
+    btts_h1: ["İlk Yarı", "İlk Yarı Karşılıklı Gol"],
+    btts_h2: ["İkinci Yarı", "İkinci Yarı Karşılıklı Gol"],
+    totals_h1: ["İlk Yarı", "İlk Yarı Toplam Gol"],
+    alternate_totals_h1: ["İlk Yarı", "İlk Yarı Toplam Gol"],
+    alternate_totals_h2: ["İkinci Yarı", "İkinci Yarı Toplam Gol"],
+    alternate_totals_corners: ["Korner", "Maç Toplam Korner"],
+    alternate_totals_cards: ["Kart", "Toplam Sarı Kart"],
+    alternate_team_totals_corners: ["Korner", null],
+    double_chance: ["Çifte Şans", null]
+  };
+
+  const output = [];
+
+  for (const book of result.bookmakers || []) {
+    for (const realMarket of book.markets || []) {
+      const definition = definitions[realMarket.key];
+      if (!definition) continue;
+
+      const [category, modelName] = definition;
+      const groups = new Map();
+
+      for (const outcome of realMarket.outcomes || []) {
+        let point = outcome.point ?? null;
+        let team = outcome.description || "";
+
+        if (realMarket.key === "alternate_team_totals_corners") {
+          if (!team) continue;
+          team = clean(team);
+        }
+
+        const groupKey = `${point ?? "none"}|${team}`;
+
+        if (!groups.has(groupKey)) {
+          groups.set(groupKey, []);
+        }
+
+        groups.get(groupKey).push(outcome);
+      }
+
+      for (const [groupKey, outcomes] of groups) {
+        const pointText = groupKey.split("|")[0];
+        const point = pointText === "none" ? null : Number(pointText);
+        let displayName = modelName;
+
+        if (realMarket.key === "double_chance") {
+          displayName = "Gerçek Oran · Çifte Şans";
+        } else if (realMarket.key === "alternate_team_totals_corners") {
+          displayName = clean(match.home) === groupKey.split("|")[1]
+            ? "Ev Sahibi Korner"
+            : "Deplasman Korner";
+        }
+
+        const modelMarket = modelName
+          ? modelMarkets.find(item =>
+              normalizeTeam(item.name) === normalizeTeam(modelName)
+            )
+          : null;
+
+        const displayedOutcomes = outcomes.map(real => {
+          const realName = normalizeTeam(real.name);
+          let selectionName = real.name;
+
+          if (realMarket.key === "h2h_3_way") {
+            if (realName === clean(match.home)) {
+              selectionName = "Ev Sahibi";
+            } else if (realName === clean(match.away)) {
+              selectionName = "Deplasman";
+            } else if (["draw", "tie"].includes(realName)) {
+              selectionName = "Beraberlik";
+            }
+          } else if (
+            ["totals", "alternate_totals",
+             "totals_h1", "alternate_totals_h1",
+             "alternate_totals_h2", "alternate_totals_corners",
+             "alternate_totals_cards",
+             "alternate_team_totals_corners"].includes(realMarket.key)
+          ) {
+            const sideName = ["over", "üst"].includes(realName)
+              ? "Üst"
+              : "Alt";
+
+            selectionName = point === null
+              ? sideName
+              : `${sideName} ${point}`;
+          } else if (
+            ["btts", "btts_h1", "btts_h2"].includes(realMarket.key)
+          ) {
+            selectionName = ["yes", "var"].includes(realName)
+              ? "Var"
+              : "Yok";
+          }
+
+          let modelProbability = null;
+
+          if (modelMarket) {
+            const candidate = modelMarket.outcomes.find(item => {
+              const modelNameNormalized = normalizeTeam(item.name);
+
+              if (realMarket.key === "h2h_3_way") {
+                return modelNameNormalized === normalizeTeam(selectionName);
+              }
+
+              if (
+                ["btts", "btts_h1", "btts_h2"].includes(realMarket.key)
+              ) {
+                return modelNameNormalized === normalizeTeam(selectionName);
+              }
+
+              if (
+                ["totals", "alternate_totals",
+                 "totals_h1", "alternate_totals_h1",
+                 "alternate_totals_h2",
+                 "alternate_totals_corners",
+                 "alternate_totals_cards"].includes(realMarket.key)
+              ) {
+                const matchLine = item.name.match(/\d+(?:[.,]\d+)?/);
+                const modelLine = matchLine
+                  ? Number(matchLine[0].replace(",", "."))
+                  : null;
+
+                return modelLine === point &&
+                  modelNameNormalized.startsWith(
+                    selectionName.toLowerCase().startsWith("üst")
+                      ? "ust"
+                      : "alt"
+                  );
+              }
+
+              return false;
+            });
+
+            if (candidate) {
+              modelProbability = candidate.model_probability;
+            }
+          }
+
+          return {
+            name: selectionName,
+            odds: real.price,
+            model_probability: modelProbability,
+            point,
+            description: real.description || null
+          };
+        });
+
+        if (!displayedOutcomes.length) continue;
+
+        output.push({
+          category,
+          name: displayName || `Gerçek Oran · ${realMarket.key}`,
+          source: `Gerçek oran · ${book.name}`,
+          bookmaker: book.name,
+          market_key: realMarket.key,
+          point,
+          isOddsOnly: true,
+          outcomes: displayedOutcomes
+        });
+      }
+    }
+  }
+
+  return output;
+}
+
 function getMarkets(match) {
   const original = Array.isArray(match.markets)
     ? match.markets
@@ -864,6 +1049,43 @@ function getMarkets(match) {
         makeOutcome("Deplasman", model.awayWin)
       ]
     });
+
+    markets.push({
+      category: "Gol",
+      name: "Model · Toplam Gol",
+      source: "Poisson gol modeli",
+      samples: model.samples,
+      outcomes: [
+        makeOutcome("Üst 1.5", model.over15),
+        makeOutcome("Alt 1.5", model.under15),
+        makeOutcome("Üst 2.5", model.over25),
+        makeOutcome("Alt 2.5", model.under25),
+        makeOutcome("Üst 3.5", model.over35),
+        makeOutcome("Alt 3.5", model.under35)
+      ]
+    });
+
+    markets.push({
+      category: "KG",
+      name: "Model · Karşılıklı Gol",
+      source: "Poisson gol modeli",
+      samples: model.samples,
+      outcomes: [
+        makeOutcome("Var", model.btts),
+        makeOutcome("Yok", model.noBtts)
+      ]
+    });
+  }
+
+  markets.push(...statsMarkets(match, rows));
+  markets.push(...original);
+
+  const oddsMarkets = getOddsMarkets(match, markets);
+  markets.push(...oddsMarkets);
+
+  return markets;
+}
+
 
     markets.push({
       category: "Gol",
@@ -1054,7 +1276,7 @@ function renderMatch() {
   const markets = getMarkets(match);
  const botDecisions = TahminselBotUI.getDecisions(
   match,
-  markets,
+  markets.filter(market => !market.isOddsOnly),
   marketOddsData
 );
   const categories = [
