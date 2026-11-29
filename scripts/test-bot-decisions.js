@@ -319,4 +319,27 @@ assert.equal(secondHalfTotals.length, 1);
 assert.equal(secondHalfTotals[0].source_market_key, "totals_h2");
 assert.equal(secondHalfTotals[0].outcomes.length, 2);
 
-console.log("BAŞARILI: 13 bot kontrolü tamamlandı.");
+// 14. Oran avantajı olmasa da modelin bağımsız tercihi görünür olmalı.
+const closeModel = Bot.joinModelAndOdds(
+  [{
+    category: "KG",
+    name: "Model · Karşılıklı Gol",
+    samples: 30,
+    outcomes: [
+      { name: "Var", model_probability: 52 },
+      { name: "Yok", model_probability: 48 }
+    ]
+  }],
+  oddsData("btts", [
+    { name: "Yes", price: 1.90 },
+    { name: "No", price: 1.90 }
+  ]),
+  match
+);
+const closeDecision = Bot.analyzeMarkets(closeModel);
+assert.equal(closeDecision.length, 1);
+assert.ok(closeDecision[0].pick, "Model tercihi gösterilmeli.");
+assert.equal(closeDecision[0].pick.selection, "Var");
+assert.equal(closeDecision[0].valueQualified, false);
+
+console.log("BAŞARILI: 14 bot kontrolü tamamlandı.");
