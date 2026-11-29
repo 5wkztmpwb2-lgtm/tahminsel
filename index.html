@@ -1601,6 +1601,38 @@ function renderMatch() {
     marketOddsData
   );
 
+  // Gerçek oranı henüz gelmeyen maçlarda da geçmiş istatistik modelinin tercihlerini göster.
+  const fallbackDecisions = modelMarkets.flatMap(market => {
+    if ((Number(market.samples) || 0) < 8) return [];
+    const groups = new Map();
+    (market.outcomes || []).forEach(outcome => {
+      const probability = Number(outcome.model_probability);
+      if (!Number.isFinite(probability)) return;
+      const lineMatch = String(outcome.name || "").match(/\\d+(?:[.,]\\d+)?/);
+      const point = lineMatch ? Number(lineMatch[0].replace(",", ".")) : null;
+      const key = point === null ? "none" : String(point);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ outcome, probability });
+    });
+    return [...groups.entries()].map(([key, choices]) => {
+      choices.sort((a, b) => b.probability - a.probability);
+      const best = choices[0];
+      return {
+        category: market.category || "Diğer",
+        market: String(market.name || "Bahis pazarı").replace(/^Model · /, ""),
+        point: key === "none" ? null : Number(key),
+        pick: { selection: best.outcome.name, modelProbability: best.probability },
+        valueQualified: false
+      };
+    });
+  });
+  const visibleBotDecisions = botDecisions.length ? botDecisions : fallbackDecisions;
+  const hasRealOdds = (marketOddsData.results || []).some(result =>
+    result.league === match.leagueSlug &&
+    normalizeTeam(result.home) === normalizeTeam(match.home) &&
+    normalizeTeam(result.away) === normalizeTeam(match.away)
+  );
+
   // Kullanıcıya yalnızca bahis şirketlerinden gerçekten çekilen pazarlar gösterilir.
   const categories = [
     "Tümü",
@@ -1627,6 +1659,10 @@ function renderMatch() {
 
       <div class="meta">
         ${safe(getLeague(match))} · ${safe(formatDate(match.date))}
+      </div>
+
+      <div class="notice">
+        ${hasRealOdds ? "Gerçek bahis oranları mevcut." : "Bu maçın gerçek bahis oranları henüz alınmadı. Geçmiş istatistiklerden hesaplanabilen model tercihleri aşağıda gösterilir; eksik oranlar sonraki API anahtarıyla tamamlanır."}
       </div>
 
       ${
@@ -1663,9 +1699,9 @@ function renderMatch() {
           BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ
         </div>
         ${
-          botDecisions.length
+          visibleBotDecisions.length
             ? `<div class="bot-overview-grid">
-                ${botDecisions.map(decision => `
+                ${visibleBotDecisions.map(decision => `
                   <div class="bot-overview-card">
                     <div class="bot-overview-market">${safe(decision.category)} · ${safe(decision.market.replace(/^Model · /, ""))}${decision.point !== null && decision.point !== undefined ? " · " + safe(decision.point) : ""}</div>
                     ${
