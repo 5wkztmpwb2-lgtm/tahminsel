@@ -209,6 +209,7 @@ async function main() {
   const priorQuota = quotaSnapshots.length ? Number(quotaSnapshots[0].quota.remaining) : null;
   const apiKeyFingerprint = crypto.createHash("sha256").update(apiKey).digest("hex");
   const sameApiKey = priorAvailability.apiKeyFingerprint === apiKeyFingerprint;
+  console.log("API kota ve anahtar değişimi kontrol ediliyor.");
 
   if (priorQuota !== null && priorQuota <= 50 && (sameApiKey || !priorAvailability.apiKeyFingerprint)) {
     priorAvailability.apiKeyFingerprint = apiKeyFingerprint;
