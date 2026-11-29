@@ -18,16 +18,22 @@
     maxOdds: 15,
     maxAgeHours: 24
   };
+
   function num(value) {
-    if (value === null || value === undefined || value === "") return null;
+    if (value === null || value === undefined || value === "") {
+      return null;
+    }
+
     const n = Number(value);
     return Number.isFinite(n) ? n : null;
   }
-    
+
   function probability(value) {
     const p = num(value);
     if (p === null) return null;
+
     const result = p > 1 ? p / 100 : p;
+
     return result >= 0 && result <= 1 ? result : null;
   }
 
@@ -47,6 +53,7 @@
     const match = String(value || "").match(/\d+(?:[.,]\d+)?/);
     return match ? Number(match[0].replace(",", ".")) : null;
   }
+
   function side(value) {
     const v = normalize(value);
 
@@ -58,82 +65,82 @@
 
     return v;
   }
-  
 
   function lineOf(item) {
     const direct = num(item.point ?? item.line);
     if (direct !== null) return direct;
+
     return numberIn(item.name);
   }
 
   function sameNumber(a, b) {
-    return a === null || b === null
-      ? a === b
-      : Math.abs(a - b) < 0.000001;
+    if (a === null || b === null) return a === b;
+    return Math.abs(a - b) < 0.000001;
   }
 
   function definition(model) {
-  const name = normalize(model.name);
+    const name = normalize(model.name);
 
-  if (name === "model mac sonucu") {
-    return { key: "h2h_3_way", type: "threeway" };
-  }
-
-  if (name === "model toplam gol") {
-    return { key: "alternate_totals", type: "total" };
-  }
-  if (name === "model karsilikli gol") {
-    return { key: "btts", type: "binary" };
-  }
-
-  if (name === "ilk yari karsilikli gol") {
-    return { key: "btts_h1", type: "binary" };
-  }
-
-  if (name === "ikinci yari karsilikli gol") {
-    return { key: "btts_h2", type: "binary" };
-  }
-
-  if (name === "ilk yari toplam gol") {
-    return { key: "totals_h1", type: "total" };
-  }
-
-  if (name === "ikinci yari toplam gol") {
-    return { key: "alternate_totals_h2", type: "total" };
-  }
-
-  if (name === "mac toplam korner") {
-    return { key: "alternate_totals_corners", type: "total" };
-  }
-
-  if (name === "ev sahibi korner") {
-    return {
-      key: "alternate_team_totals_corners",
-      type: "team",
-      team: "home"
+    const definitions = {
+      "model mac sonucu": {
+        key: "h2h_3_way",
+        type: "threeway"
+      },
+      "model toplam gol": {
+        key: "alternate_totals",
+        type: "total"
+      },
+      "model karsilikli gol": {
+        key: "btts",
+        type: "binary"
+      },
+      "ilk yari karsilikli gol": {
+        key: "btts_h1",
+        type: "binary"
+      },
+      "ikinci yari karsilikli gol": {
+        key: "btts_h2",
+        type: "binary"
+      },
+      "ilk yari toplam gol": {
+        key: "totals_h1",
+        type: "total"
+      },
+      "ikinci yari toplam gol": {
+        key: "alternate_totals_h2",
+        type: "total"
+      },
+      "mac toplam korner": {
+        key: "alternate_totals_corners",
+        type: "total"
+      },
+      "ev sahibi korner": {
+        key: "alternate_team_totals_corners",
+        type: "team",
+        team: "home"
+      },
+      "deplasman korner": {
+        key: "alternate_team_totals_corners",
+        type: "team",
+        team: "away"
+      },
+      "toplam sari kart": {
+        key: "alternate_totals_cards",
+        type: "total"
+      },
+      "model dogru skor": {
+        key: "correct_score",
+        type: "correctscore"
+      },
+      "model ilk yari dogru skor": {
+        key: "correct_score_h1",
+        type: "correctscore"
+      }
     };
+
+    return definitions[name] || null;
   }
 
-  if (name === "deplasman korner") {
-    return {
-      key: "alternate_team_totals_corners",
-      type: "team",
-      team: "away"
-    };
-  }
-
-  if (name === "toplam sari kart") {
-    return { key: "alternate_totals_cards", type: "total" };
-  }
-  if (name === "model dogru skor") {
-    return { key: "correct_score", type: "correctscore" };
-  }
-
-  if (name === "model ilk yari dogru skor") {
-    return { key: "correct_score_h1", type: "correctscore" };
-  }
-  return null;
-}
   function isFresh(stamp, config) {
     if (!stamp) return false;
 
@@ -141,194 +148,17 @@
     if (!Number.isFinite(time)) return false;
 
     const age = Date.now() - time;
-    return age >= 0 && age <= config.maxAgeHours * 3600000;
+
+    return age >= 0 &&
+      age <= config.maxAgeHours * 3600000;
   }
-
-  
-function evaluateCorrectScoreMarket(market, config) {
-  const samples = num(market.samples) || 0;
-
-  if (samples < config.minSamples) {
-    return { pick: null, reason: "Yetersiz geçmiş maç örneği", samples };
-  }
-
-  if (!isFresh(market.updatedAt, config)) {
-    return { pick: null, reason: "Oran verisi güncel değil", samples };
-  }
-
-  const outcomes = Array.isArray(market.outcomes)
-    ? market.outcomes
-    : [];
-
-  const valid = outcomes.map(item => ({
-    ...item,
-    odds: num(item.odds ?? item.price),
-    modelP: probability(item.model_probability)
-  })).filter(item =>
-    item.odds !== null &&
-    item.odds > 1 &&
-    item.modelP !== null
-  );
-
-  const unique = new Set(valid.map(item => item.name));
-
-  if (valid.length !== 81 || unique.size !== 81) {
-    return {
-      pick: null,
-      reason: "81 skor seçeneğinin tamamı gerekli",
-      samples
-    };
-  }
-
-  const impliedTotal = valid.reduce(
-    (sum, item) => sum + 1 / item.odds,
-    0
-  );
-
-  const modelTotal = valid.reduce(
-    (sum, item) => sum + item.modelP,
-    0
-  );
-
-  if (impliedTotal <= 0 || modelTotal <= 0) {
-    return { pick: null, reason: "Geçersiz olasılık verisi", samples };
-  }
-
-  const confidence = samples / (samples + 10);
-
-  const candidates = valid.map(item => {
-    const marketP = (1 / item.odds) / impliedTotal;
-    const normalizedModelP = item.modelP / modelTotal;
-
-    const adjustedP =
-      marketP + (normalizedModelP - marketP) * confidence;
-
-    const edge = (adjustedP - marketP) * 100;
-    const ev = (adjustedP * item.odds - 1) * 100;
-
-    return {
-      selection: item.name,
-      point: null,
-      description: null,
-      odds: item.odds,
-      modelProbability: Number((adjustedP * 100).toFixed(2)),
-      rawModelProbability: Number((normalizedModelP * 100).toFixed(2)),
-      marketProbability: Number((marketP * 100).toFixed(2)),
-      edge: Number(edge.toFixed(2)),
-      expectedValue: Number(ev.toFixed(2)),
-      bookmaker: market.bookmaker,
-      samples
-    };
-  });
-
-  candidates.sort((a, b) => b.expectedValue - a.expectedValue);
-  const best = candidates[0];
-
-  if (best.edge < config.minEdge) {
-    return { pick: null, reason: "Oran avantajı yetersiz", samples };
-  }
-
-  if (best.expectedValue < config.minExpectedValue) {
-    return { pick: null, reason: "Beklenen değer yetersiz", samples };
-  }
-
-  return { pick: best, reason: "Uygun seçim bulundu", samples };
-}
-
-function evaluateMarket(market, options) {
-  const config = { ...DEFAULTS, ...(options || {}) };
-
-  if (
-    market.market_key === "correct_score" ||
-    market.market_key === "correct_score_h1" ||
-    market.outcomeCount === 81
-  ) {
-    return evaluateCorrectScoreMarket(market, config);
-  }
-
-  const samples = num(market.samples) || 0;
-  const expectedCount = market.outcomeCount === 3 ? 3 : 2;
-
-  if (samples < config.minSamples) {
-    return { pick: null, reason: "Yetersiz geçmiş maç örneği", samples };
-  }
-
-  if (!isFresh(market.updatedAt, config)) {
-    return { pick: null, reason: "Oran verisi güncel değil", samples };
-  }
-
-  const outcomes = Array.isArray(market.outcomes)
-    ? market.outcomes
-    : [];
-
-  const valid = outcomes.map(item => ({
-    ...item,
-    odds: num(item.odds ?? item.price),
-    modelP: probability(item.model_probability)
-  })).filter(item =>
-    item.odds !== null &&
-    item.odds >= config.minOdds &&
-    item.odds <= config.maxOdds &&
-    item.modelP !== null
-  );
-
-  if (valid.length !== expectedCount) {
-    return {
-      pick: null,
-      reason: expectedCount === 3
-        ? "1-X-2 için üç sonucun da gerçek oranı ve model tahmini gerekli"
-        : "İki tarafın gerçek oranı ve model tahmini gerekli",
-      samples
-    };
-  }
-
-  const impliedTotal = valid.reduce(
-    (sum, item) => sum + 1 / item.odds,
-    0
-  );
-
-  const candidates = valid.map(item => {
-    const marketP = (1 / item.odds) / impliedTotal;
-    const confidence = samples / (samples + 10);
-    const adjustedP =
-      marketP + (item.modelP - marketP) * confidence;
-
-    const edge = (adjustedP - marketP) * 100;
-    const ev = (adjustedP * item.odds - 1) * 100;
-
-    return {
-      selection: item.name,
-      point: item.point ?? null,
-      description: item.description || null,
-      odds: item.odds,
-      modelProbability: Number((adjustedP * 100).toFixed(2)),
-      rawModelProbability: Number((item.modelP * 100).toFixed(2)),
-      marketProbability: Number((marketP * 100).toFixed(2)),
-      edge: Number(edge.toFixed(2)),
-      expectedValue: Number(ev.toFixed(2)),
-      bookmaker: market.bookmaker,
-      samples
-    };
-  });
-
-  candidates.sort((a, b) => b.expectedValue - a.expectedValue);
-  const best = candidates[0];
-
-  if (best.edge < config.minEdge) {
-    return { pick: null, reason: "Oran avantajı yetersiz", samples };
-  }
-
-  if (best.expectedValue < config.minExpectedValue) {
-    return { pick: null, reason: "Beklenen değer yetersiz", samples };
-  }
-
-  return { pick: best, reason: "Uygun seçim bulundu", samples };
-}
 
   function matchOddsResult(result, match) {
     if (!match) return true;
 
-    const normalizeTeam = value => normalize(value).replace(/\s/g, "");
+    const normalizeTeam = value =>
+      normalize(value).replace(/\s/g, "");
+
     const parts = String(result.match || "").split(" - ");
 
     if (parts.length !== 2) return false;
@@ -341,261 +171,576 @@ function evaluateMarket(market, options) {
   }
 
   function modelSide(outcome, type, match) {
-  if (type !== "threeway") {
-    return side(outcome.name);
-  }
-
-  const value = normalize(outcome.name);
-
-  if (["beraberlik", "draw", "tie", "x"].includes(value)) {
-    return "draw";
-  }
-
-  if (value === "ev sahibi" || value === normalize(match?.home)) {
-    return "home";
-  }
-
-  if (value === "deplasman" || value === normalize(match?.away)) {
-    return "away";
-  }
-
-  return value;
-}
-function parseCorrectScore(value, match) {
-  const parts = String(value || "").split("|");
-
-  if (parts.length !== 2) return null;
-
-  function parsePart(part) {
-    const index = part.lastIndexOf(":");
-    if (index < 1) return null;
-
-    const team = normalize(part.slice(0, index));
-    const goals = Number(part.slice(index + 1).trim());
-
-    if (!Number.isInteger(goals) || goals < 0 || goals > 20) {
-      return null;
+    if (type !== "threeway") {
+      return side(outcome.name);
     }
 
-    return { team, goals };
+    const value = normalize(outcome.name);
+
+    if (["beraberlik", "draw", "tie", "x"].includes(value)) {
+      return "draw";
+    }
+
+    if (
+      value === "ev sahibi" ||
+      value === normalize(match?.home)
+    ) {
+      return "home";
+    }
+
+    if (
+      value === "deplasman" ||
+      value === normalize(match?.away)
+    ) {
+      return "away";
+    }
+
+    return value;
   }
 
-  const first = parsePart(parts[0]);
-  const second = parsePart(parts[1]);
+  function parseCorrectScore(value, match) {
+    const parts = String(value || "").split("|");
 
-  if (!first || !second) return null;
+    if (parts.length !== 2) return null;
 
-  const home = normalize(match?.home);
-  const away = normalize(match?.away);
+    function parsePart(part) {
+      const index = part.lastIndexOf(":");
+      if (index < 1) return null;
 
-  if (first.team === home && second.team === away) {
-    return {
-      homeGoals: first.goals,
-      awayGoals: second.goals
-    };
-  }
+      const team = normalize(part.slice(0, index));
+      const goals = Number(part.slice(index + 1).trim());
 
-  if (first.team === away && second.team === home) {
-    return {
-      homeGoals: second.goals,
-      awayGoals: first.goals
-    };
-  }
+      if (
+        !Number.isInteger(goals) ||
+        goals < 0 ||
+        goals > 20
+      ) {
+        return null;
+      }
 
-  return null;
-}
-  function joinCorrectScoreMarket(
-  model,
-  realMarket,
-  book,
-  match,
-  def
-) {
-  const modelOutcomes = Array.isArray(model.outcomes)
-    ? model.outcomes
-    : [];
+      return { team, goals };
+    }
 
-  const realOutcomes = Array.isArray(realMarket.outcomes)
-    ? realMarket.outcomes
-    : [];
+    const first = parsePart(parts[0]);
+    const second = parsePart(parts[1]);
 
-  const paired = [];
+    if (!first || !second) return null;
 
-  for (const real of realOutcomes) {
-    const score = parseCorrectScore(real.name, match);
-    const odds = num(real.price);
+    const home = normalize(match?.home);
+    const away = normalize(match?.away);
 
-    if (!score || odds === null || odds <= 1) continue;
+    if (first.team === home && second.team === away) {
+      return {
+        homeGoals: first.goals,
+        awayGoals: second.goals
+      };
+    }
 
-    const prediction = modelOutcomes.find(item => {
-      const modelScore = parseCorrectScore(item.name, match);
+    if (first.team === away && second.team === home) {
+      return {
+        homeGoals: second.goals,
+        awayGoals: first.goals
+      };
+    }
 
-      return modelScore &&
-        modelScore.homeGoals === score.homeGoals &&
-        modelScore.awayGoals === score.awayGoals;
-    });
-
-    if (!prediction) continue;
-
-    paired.push({
-      name: prediction.name,
-      odds,
-      model_probability: prediction.model_probability
-    });
-  }
-
-  const uniqueScores = new Set(paired.map(item => item.name));
-
-  if (paired.length !== 81 || uniqueScores.size !== 81) {
     return null;
   }
 
-  return {
-    category: model.category || "Doğru Skor",
-    name: model.name,
-    market_key: def.key,
-    outcomeCount: 81,
-    samples: num(model.samples) || 0,
-    bookmaker: book.name,
-    updatedAt: realMarket.updatedAt || book.updatedAt,
-    outcomes: paired
-  };
-}
-function joinModelAndOdds(modelMarkets, oddsData, match) {
-  const models = Array.isArray(modelMarkets) ? modelMarkets : [];
-  const results = Array.isArray(oddsData)
-    ? oddsData
-    : (oddsData && Array.isArray(oddsData.results) ? oddsData.results : []);
-
-  const joined = [];
-
-  for (const model of models) {
-    const def = definition(model);
-    if (!def) continue;
-
-    const samples = num(model.samples) || 0;
-    if (samples < DEFAULTS.minSamples) continue;
-
+  function joinCorrectScoreMarket(
+    model,
+    realMarket,
+    book,
+    match,
+    def
+  ) {
     const modelOutcomes = Array.isArray(model.outcomes)
       ? model.outcomes
       : [];
 
-    for (const result of results) {
-      if (!matchOddsResult(result, match)) continue;
+    const realOutcomes = Array.isArray(realMarket.outcomes)
+      ? realMarket.outcomes
+      : [];
 
-      for (const book of result.bookmakers || []) {
-        for (const realMarket of book.markets || []) {
-          if (realMarket.key !== def.key) continue;
-          if (def.type === "correctscore") {
-            const joinedMarket = joinCorrectScoreMarket(
-              model,
-              realMarket,
-              book,
-              match,
-              def
-            );
+    const paired = [];
 
-            if (joinedMarket) {
-              joined.push(joinedMarket);
-            }
+    for (const real of realOutcomes) {
+      const score = parseCorrectScore(real.name, match);
+      const odds = num(real.price);
 
-            continue;
-          }
-          const groups = new Map();
+      if (!score || odds === null || odds <= 1) continue;
 
-          for (const real of realMarket.outcomes || []) {
-            const point = ["binary", "threeway"].includes(def.type)
-              ? null
-              : lineOf(real);
+      const prediction = modelOutcomes.find(item => {
+        const modelScore = parseCorrectScore(item.name, match);
 
-            const team = def.type === "team"
-              ? normalize(real.description)
-              : "";
+        return modelScore &&
+          modelScore.homeGoals === score.homeGoals &&
+          modelScore.awayGoals === score.awayGoals;
+      });
 
-            if (def.type === "team") {
-              const expectedTeam = normalize(
-                def.team === "home" ? match?.home : match?.away
+      if (!prediction) continue;
+
+      paired.push({
+        name: prediction.name,
+        odds,
+        model_probability: prediction.model_probability
+      });
+    }
+
+    const uniqueScores = new Set(
+      paired.map(item => item.name)
+    );
+
+    // Eksik skor listesiyle yapay olasılık hesaplanmaz.
+    if (paired.length !== 81 || uniqueScores.size !== 81) {
+      return null;
+    }
+
+    return {
+      category: model.category || "Doğru Skor",
+      name: model.name,
+      market_key: def.key,
+      outcomeCount: 81,
+      samples: num(model.samples) || 0,
+      bookmaker: book.name,
+      updatedAt: realMarket.updatedAt || book.updatedAt,
+      outcomes: paired
+    };
+  }
+
+  function joinModelAndOdds(modelMarkets, oddsData, match) {
+    const models = Array.isArray(modelMarkets)
+      ? modelMarkets
+      : [];
+
+    const results = Array.isArray(oddsData)
+      ? oddsData
+      : (
+          oddsData && Array.isArray(oddsData.results)
+            ? oddsData.results
+            : []
+        );
+
+    const joined = [];
+
+    for (const model of models) {
+      const def = definition(model);
+      if (!def) continue;
+
+      const samples = num(model.samples) || 0;
+
+      if (samples < DEFAULTS.minSamples) continue;
+
+      const modelOutcomes = Array.isArray(model.outcomes)
+        ? model.outcomes
+        : [];
+
+      for (const result of results) {
+        if (!matchOddsResult(result, match)) continue;
+
+        for (const book of result.bookmakers || []) {
+          for (const realMarket of book.markets || []) {
+            if (realMarket.key !== def.key) continue;
+
+            if (def.type === "correctscore") {
+              const joinedMarket = joinCorrectScoreMarket(
+                model,
+                realMarket,
+                book,
+                match,
+                def
               );
 
-              if (!expectedTeam || team !== expectedTeam) continue;
-            }
+              if (joinedMarket) {
+                joined.push(joinedMarket);
+              }
 
-            const groupKey = `${point ?? "none"}|${team}`;
-
-            if (!groups.has(groupKey)) groups.set(groupKey, []);
-            groups.get(groupKey).push(real);
-          }
-
-          for (const [groupKey, realOutcomes] of groups) {
-            const point = groupKey.split("|")[0] === "none"
-              ? null
-              : Number(groupKey.split("|")[0]);
-
-            const paired = [];
-
-            for (const real of realOutcomes) {
-              const realSide = modelSide(
-                { name: real.name },
-                def.type,
-                match
-              );
-
-              const prediction = modelOutcomes.find(item => {
-                if (modelSide(item, def.type, match) !== realSide) {
-                  return false;
-                }
-
-                if (["binary", "threeway"].includes(def.type)) {
-                  return true;
-                }
-
-                return sameNumber(numberIn(item.name), point);
-              });
-
-              if (!prediction) continue;
-
-              paired.push({
-                name: prediction.name,
-                point,
-                description: real.description || null,
-                odds: num(real.price),
-                model_probability: prediction.model_probability
-              });
-            }
-
-            const expectedCount = def.type === "threeway" ? 3 : 2;
-            const uniqueSides = new Set(
-              paired.map(item =>
-                modelSide({ name: item.name }, def.type, match)
-              )
-            );
-
-            if (
-              paired.length !== expectedCount ||
-              uniqueSides.size !== expectedCount
-            ) {
               continue;
             }
 
-            joined.push({
-              category: model.category || "Diğer",
-              name: model.name,
-              market_key: def.key,
-              point,
-              outcomeCount: expectedCount,
-              samples,
-              bookmaker: book.name,
-              updatedAt: realMarket.updatedAt || book.updatedAt,
-              outcomes: paired
-            });
+            const groups = new Map();
+
+            for (const real of realMarket.outcomes || []) {
+              const point = ["binary", "threeway"].includes(def.type)
+                ? null
+                : lineOf(real);
+
+              const team = def.type === "team"
+                ? normalize(real.description)
+                : "";
+
+              if (def.type === "team") {
+                const expectedTeam = normalize(
+                  def.team === "home"
+                    ? match?.home
+                    : match?.away
+                );
+
+                if (!expectedTeam || team !== expectedTeam) {
+                  continue;
+                }
+              }
+
+              const groupKey = `${point ?? "none"}|${team}`;
+
+              if (!groups.has(groupKey)) {
+                groups.set(groupKey, []);
+              }
+
+              groups.get(groupKey).push(real);
+            }
+
+            for (const [groupKey, realOutcomes] of groups) {
+              const pointText = groupKey.split("|")[0];
+
+              const point = pointText === "none"
+                ? null
+                : Number(pointText);
+
+              const paired = [];
+
+              for (const real of realOutcomes) {
+                const realSide = modelSide(
+                  { name: real.name },
+                  def.type,
+                  match
+                );
+
+                const prediction = modelOutcomes.find(item => {
+                  if (
+                    modelSide(item, def.type, match) !== realSide
+                  ) {
+                    return false;
+                  }
+
+                  if (
+                    ["binary", "threeway"].includes(def.type)
+                  ) {
+                    return true;
+                  }
+
+                  return sameNumber(
+                    numberIn(item.name),
+                    point
+                  );
+                });
+
+                if (!prediction) continue;
+
+                const odds = num(real.price);
+
+                if (odds === null || odds <= 1) continue;
+
+                paired.push({
+                  name: prediction.name,
+                  point,
+                  description: real.description || null,
+                  odds,
+                  model_probability: prediction.model_probability
+                });
+              }
+
+              const expectedCount =
+                def.type === "threeway" ? 3 : 2;
+
+              const uniqueSides = new Set(
+                paired.map(item =>
+                  modelSide(
+                    { name: item.name },
+                    def.type,
+                    match
+                  )
+                )
+              );
+
+              if (
+                paired.length !== expectedCount ||
+                uniqueSides.size !== expectedCount
+              ) {
+                continue;
+              }
+
+              joined.push({
+                category: model.category || "Diğer",
+                name: model.name,
+                market_key: def.key,
+                point,
+                outcomeCount: expectedCount,
+                samples,
+                bookmaker: book.name,
+                updatedAt:
+                  realMarket.updatedAt || book.updatedAt,
+                outcomes: paired
+              });
+            }
           }
         }
       }
     }
+
+    return joined;
   }
 
-  return joined;
-}
+  function evaluateCorrectScoreMarket(market, config) {
+    const samples = num(market.samples) || 0;
+
+    if (samples < config.minSamples) {
+      return {
+        pick: null,
+        reason: "Yetersiz geçmiş maç örneği",
+        samples
+      };
+    }
+
+    if (!isFresh(market.updatedAt, config)) {
+      return {
+        pick: null,
+        reason: "Oran verisi güncel değil",
+        samples
+      };
+    }
+
+    const outcomes = Array.isArray(market.outcomes)
+      ? market.outcomes
+      : [];
+
+    const valid = outcomes.map(item => ({
+      ...item,
+      odds: num(item.odds ?? item.price),
+      modelP: probability(item.model_probability)
+    })).filter(item =>
+      item.odds !== null &&
+      item.odds > 1 &&
+      item.modelP !== null
+    );
+
+    const unique = new Set(
+      valid.map(item => item.name)
+    );
+
+    if (valid.length !== 81 || unique.size !== 81) {
+      return {
+        pick: null,
+        reason: "81 skor seçeneğinin tamamı gerekli",
+        samples
+      };
+    }
+
+    const impliedTotal = valid.reduce(
+      (sum, item) => sum + 1 / item.odds,
+      0
+    );
+
+    const modelTotal = valid.reduce(
+      (sum, item) => sum + item.modelP,
+      0
+    );
+
+    if (impliedTotal <= 0 || modelTotal <= 0) {
+      return {
+        pick: null,
+        reason: "Geçersiz olasılık verisi",
+        samples
+      };
+    }
+
+    const confidence = samples / (samples + 10);
+
+    const candidates = valid.map(item => {
+      const marketP = (1 / item.odds) / impliedTotal;
+      const normalizedModelP = item.modelP / modelTotal;
+
+      const adjustedP =
+        marketP +
+        (normalizedModelP - marketP) * confidence;
+
+      const edge = (adjustedP - marketP) * 100;
+      const ev = (adjustedP * item.odds - 1) * 100;
+
+      return {
+        selection: item.name,
+        point: null,
+        description: null,
+        odds: item.odds,
+        modelProbability: Number(
+          (adjustedP * 100).toFixed(2)
+        ),
+        rawModelProbability: Number(
+          (normalizedModelP * 100).toFixed(2)
+        ),
+        marketProbability: Number(
+          (marketP * 100).toFixed(2)
+        ),
+        edge: Number(edge.toFixed(2)),
+        expectedValue: Number(ev.toFixed(2)),
+        bookmaker: market.bookmaker,
+        samples
+      };
+    });
+
+    candidates.sort(
+      (a, b) => b.expectedValue - a.expectedValue
+    );
+
+    const best = candidates[0];
+
+    if (best.edge < config.minEdge) {
+      return {
+        pick: null,
+        reason: "Oran avantajı yetersiz",
+        samples
+      };
+    }
+
+    if (best.expectedValue < config.minExpectedValue) {
+      return {
+        pick: null,
+        reason: "Beklenen değer yetersiz",
+        samples
+      };
+    }
+
+    return {
+      pick: best,
+      reason: "Uygun seçim bulundu",
+      samples
+    };
+  }
+
+  function evaluateMarket(market, options) {
+    const config = {
+      ...DEFAULTS,
+      ...(options || {})
+    };
+
+    if (
+      market.market_key === "correct_score" ||
+      market.market_key === "correct_score_h1" ||
+      market.outcomeCount === 81
+    ) {
+      return evaluateCorrectScoreMarket(market, config);
+    }
+
+    const samples = num(market.samples) || 0;
+    const expectedCount =
+      market.outcomeCount === 3 ? 3 : 2;
+
+    if (samples < config.minSamples) {
+      return {
+        pick: null,
+        reason: "Yetersiz geçmiş maç örneği",
+        samples
+      };
+    }
+
+    if (!isFresh(market.updatedAt, config)) {
+      return {
+        pick: null,
+        reason: "Oran verisi güncel değil",
+        samples
+      };
+    }
+
+    const outcomes = Array.isArray(market.outcomes)
+      ? market.outcomes
+      : [];
+
+    const valid = outcomes.map(item => ({
+      ...item,
+      odds: num(item.odds ?? item.price),
+      modelP: probability(item.model_probability)
+    })).filter(item =>
+      item.odds !== null &&
+      item.odds >= config.minOdds &&
+      item.odds <= config.maxOdds &&
+      item.modelP !== null
+    );
+
+    if (valid.length !== expectedCount) {
+      return {
+        pick: null,
+        reason: expectedCount === 3
+          ? "1-X-2 için üç sonucun da gerçek oranı ve model tahmini gerekli"
+          : "İki tarafın gerçek oranı ve model tahmini gerekli",
+        samples
+      };
+    }
+
+    const impliedTotal = valid.reduce(
+      (sum, item) => sum + 1 / item.odds,
+      0
+    );
+
+    if (impliedTotal <= 0) {
+      return {
+        pick: null,
+        reason: "Geçersiz bahis oranları",
+        samples
+      };
+    }
+
+    const confidence = samples / (samples + 10);
+
+    const candidates = valid.map(item => {
+      const marketP =
+        (1 / item.odds) / impliedTotal;
+
+      const adjustedP =
+        marketP +
+        (item.modelP - marketP) * confidence;
+
+      const edge = (adjustedP - marketP) * 100;
+      const ev = (adjustedP * item.odds - 1) * 100;
+
+      return {
+        selection: item.name,
+        point: item.point ?? null,
+        description: item.description || null,
+        odds: item.odds,
+        modelProbability: Number(
+          (adjustedP * 100).toFixed(2)
+        ),
+        rawModelProbability: Number(
+          (item.modelP * 100).toFixed(2)
+        ),
+        marketProbability: Number(
+          (marketP * 100).toFixed(2)
+        ),
+        edge: Number(edge.toFixed(2)),
+        expectedValue: Number(ev.toFixed(2)),
+        bookmaker: market.bookmaker,
+        samples
+      };
+    });
+
+    candidates.sort(
+      (a, b) => b.expectedValue - a.expectedValue
+    );
+
+    const best = candidates[0];
+
+    if (best.edge < config.minEdge) {
+      return {
+        pick: null,
+        reason: "Oran avantajı yetersiz",
+        samples
+      };
+    }
+
+    if (best.expectedValue < config.minExpectedValue) {
+      return {
+        pick: null,
+        reason: "Beklenen değer yetersiz",
+        samples
+      };
+    }
+
+    return {
+      pick: best,
+      reason: "Uygun seçim bulundu",
+      samples
+    };
+  }
+
   function analyzeMarkets(markets, options) {
     const groups = new Map();
 
@@ -607,7 +752,10 @@ function joinModelAndOdds(modelMarkets, oddsData, match) {
         normalize(market.name || "")
       ].join("|");
 
-      if (!groups.has(key)) groups.set(key, []);
+      if (!groups.has(key)) {
+        groups.set(key, []);
+      }
+
       groups.get(key).push(market);
     }
 
@@ -618,11 +766,18 @@ function joinModelAndOdds(modelMarkets, oddsData, match) {
 
       for (const market of rows) {
         const result = evaluateMarket(market, options);
-        samples = Math.max(samples, result.samples || 0);
+
+        samples = Math.max(
+          samples,
+          result.samples || 0
+        );
 
         if (
           result.pick &&
-          (!best || result.pick.expectedValue > best.expectedValue)
+          (
+            !best ||
+            result.pick.expectedValue > best.expectedValue
+          )
         ) {
           best = result.pick;
           reason = result.reason;
