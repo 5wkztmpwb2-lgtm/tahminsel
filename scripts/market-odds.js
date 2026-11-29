@@ -6,16 +6,21 @@ const API = "https://api.the-odds-api.com/v4";
 
 // İlk denemede yalnızca temel ve ek bahis pazarları.
 const ALLOWED_MARKETS = [
+  "h2h",
+  "h2h_3_way",
+  "double_chance",
+  "totals",
+  "alternate_totals",
+  "totals_h1",
+  "alternate_totals_h1",
+  "alternate_totals_h2",
   "btts",
   "btts_h1",
   "btts_h2",
-  "totals_h1",
-  "totals_h2",
   "alternate_totals_corners",
   "alternate_totals_cards",
   "alternate_team_totals_corners"
 ];
-
 async function getOdds(url) {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(25000)
