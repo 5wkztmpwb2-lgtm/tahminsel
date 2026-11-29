@@ -110,7 +110,6 @@ if (name === "toplam sari kart") {
   return { key: "alternate_totals_cards", type: "total" };
 }
     
-}
     return null;
   }
 
