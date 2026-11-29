@@ -188,6 +188,11 @@ h2{font-size:21px;margin:12px 0 5px}
   .brand-mark{width:38px;height:38px}
   main{padding-top:15px}
 }
+
+.quota-alert{display:none;margin:0 0 16px;padding:14px 16px;border:1px solid rgba(243,201,105,.55);border-radius:12px;background:linear-gradient(100deg,rgba(100,67,20,.32),rgba(35,28,17,.72));color:#f5dda4;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.quota-alert strong{display:block;font-size:13px;letter-spacing:.4px}
+.quota-alert span{display:block;font-size:11px;color:#d4c39e;margin-top:4px;line-height:1.5}
+.quota-alert button{border:1px solid rgba(243,201,105,.55);background:rgba(243,201,105,.13);color:#ffe4a3;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:800;cursor:pointer}
 </style>
 </head>
 
@@ -230,6 +235,8 @@ h2{font-size:21px;margin:12px 0 5px}
     </div>
   </section>
 
+  <div id="quotaAlert" class="quota-alert" role="status" aria-live="polite"></div>
+
   <div class="layout">
     <section class="panel">
       <div class="panel-title">LİGLER</div>
@@ -265,6 +272,71 @@ let selectedCategory = "Tümü";
 let selectedMatchView = "upcoming";
 
 const $ = id => document.getElementById(id);
+const QUOTA_WARNING_THRESHOLD = 50;
+
+function quotaStorageGet(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function quotaStorageSet(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+function sendQuotaNotification(remaining) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  if (quotaStorageGet("tahminselQuotaWarningSent") === "yes") return;
+  try {
+    const notification = new Notification("Tahminsel API kotası azalıyor", {
+      body: "Yalnızca " + remaining + " API kredisi kaldı. Yeni anahtar hazırlayabilirsin.",
+      tag: "tahminsel-api-quota",
+      renotify: false
+    });
+    notification.onclick = () => window.focus();
+    quotaStorageSet("tahminselQuotaWarningSent", "yes");
+  } catch (error) {
+    console.warn("Tarayıcı bildirimi gösterilemedi.", error);
+  }
+}
+function refreshQuotaAlert() {
+  const alertBox = $("quotaAlert");
+  if (!alertBox) return;
+  const remaining = Number(marketOddsData?.quota?.remaining);
+  if (!Number.isFinite(remaining)) {
+    alertBox.style.display = "none";
+    return;
+  }
+  if (remaining > QUOTA_WARNING_THRESHOLD) {
+    quotaStorageSet("tahminselQuotaWarningSent", "no");
+    alertBox.style.display = "none";
+    return;
+  }
+  const permission = ("Notification" in window) ? Notification.permission : "unsupported";
+  const button = permission === "granted"
+    ? '<button type="button" onclick="enableQuotaNotifications()">Bildirim izni açık</button>'
+    : '<button type="button" onclick="enableQuotaNotifications()">Telefon bildirimini etkinleştir</button>';
+  alertBox.innerHTML =
+    '<div><strong>⚠ API kotası azalıyor: ' + remaining + ' kredi kaldı</strong>' +
+    '<span>Yeni API anahtarını hazırlaman için önceden uyarıyoruz.</span></div>' + button;
+  alertBox.style.display = "flex";
+  sendQuotaNotification(remaining);
+}
+async function enableQuotaNotifications() {
+  if (!("Notification" in window)) {
+    window.alert("Bu tarayıcı bildirimleri desteklemiyor. Tahminsel içindeki kota uyarısı görünmeye devam edecek.");
+    return;
+  }
+  if (Notification.permission === "denied") {
+    window.alert("Bildirim izni tarayıcı ayarlarından engellenmiş. İzin ayarını iPhone'dan açman gerekebilir.");
+    return;
+  }
+  const permission = Notification.permission === "granted"
+    ? "granted"
+    : await Notification.requestPermission();
+  if (permission === "granted") {
+    quotaStorageSet("tahminselQuotaWarningSent", "no");
+    sendQuotaNotification(Number(marketOddsData?.quota?.remaining));
+    window.alert("Tahminsel bildirim izni etkinleştirildi.");
+  }
+}
+
 
 let ALLOWED_LEAGUES = [
   "eng.1",
@@ -1774,6 +1846,7 @@ async function loadData() {
     } catch (oddsError) {
       marketOddsData = { results: [] };
     }
+    refreshQuotaAlert();
     database = {
       ...data,
       matches: Array.isArray(data.matches) ? data.matches : [],
