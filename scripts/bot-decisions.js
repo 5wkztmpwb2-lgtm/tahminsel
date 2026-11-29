@@ -234,114 +234,149 @@
     );
   }
 
-  function modelSide(outcome, type) {
-    if (type === "binary") {
-      return side(outcome.name);
-    }
-
+  function modelSide(outcome, type, match) {
+  if (type !== "threeway") {
     return side(outcome.name);
   }
 
-  function joinModelAndOdds(modelMarkets, oddsData, match) {
-    const models = Array.isArray(modelMarkets) ? modelMarkets : [];
-    const results = Array.isArray(oddsData)
-      ? oddsData
-      : (oddsData && Array.isArray(oddsData.results) ? oddsData.results : []);
+  const value = normalize(outcome.name);
 
-    const joined = [];
+  if (["beraberlik", "draw", "tie", "x"].includes(value)) {
+    return "draw";
+  }
 
-    for (const model of models) {
-      const def = definition(model);
-      if (!def) continue;
+  if (value === "ev sahibi" || value === normalize(match?.home)) {
+    return "home";
+  }
 
-      const samples = num(model.samples) || 0;
-      if (samples < DEFAULTS.minSamples) continue;
+  if (value === "deplasman" || value === normalize(match?.away)) {
+    return "away";
+  }
 
-      const modelOutcomes = Array.isArray(model.outcomes)
-        ? model.outcomes
-        : [];
+  return value;
+}
 
-      for (const result of results) {
-        if (!matchOddsResult(result, match)) continue;
+function joinModelAndOdds(modelMarkets, oddsData, match) {
+  const models = Array.isArray(modelMarkets) ? modelMarkets : [];
+  const results = Array.isArray(oddsData)
+    ? oddsData
+    : (oddsData && Array.isArray(oddsData.results) ? oddsData.results : []);
 
-        for (const book of result.bookmakers || []) {
-          for (const realMarket of book.markets || []) {
-            if (realMarket.key !== def.key) continue;
+  const joined = [];
 
-            const groups = new Map();
+  for (const model of models) {
+    const def = definition(model);
+    if (!def) continue;
 
-            for (const real of realMarket.outcomes || []) {
-              const point = def.type === "binary" ? null : lineOf(real);
-              const team = def.type === "team"
-                ? normalize(real.description)
-                : "";
+    const samples = num(model.samples) || 0;
+    if (samples < DEFAULTS.minSamples) continue;
 
-              if (def.type === "team") {
-                const expectedTeam = normalize(
-                  def.team === "home" ? match?.home : match?.away
-                );
+    const modelOutcomes = Array.isArray(model.outcomes)
+      ? model.outcomes
+      : [];
 
-                if (!expectedTeam || team !== expectedTeam) continue;
-              }
+    for (const result of results) {
+      if (!matchOddsResult(result, match)) continue;
 
-              const groupKey = `${point ?? "none"}|${team}`;
+      for (const book of result.bookmakers || []) {
+        for (const realMarket of book.markets || []) {
+          if (realMarket.key !== def.key) continue;
 
-              if (!groups.has(groupKey)) groups.set(groupKey, []);
-              groups.get(groupKey).push(real);
+          const groups = new Map();
+
+          for (const real of realMarket.outcomes || []) {
+            const point = ["binary", "threeway"].includes(def.type)
+              ? null
+              : lineOf(real);
+
+            const team = def.type === "team"
+              ? normalize(real.description)
+              : "";
+
+            if (def.type === "team") {
+              const expectedTeam = normalize(
+                def.team === "home" ? match?.home : match?.away
+              );
+
+              if (!expectedTeam || team !== expectedTeam) continue;
             }
 
-            for (const [groupKey, realOutcomes] of groups) {
-              const point = groupKey.split("|")[0] === "none"
-                ? null
-                : Number(groupKey.split("|")[0]);
+            const groupKey = `${point ?? "none"}|${team}`;
 
-              const paired = [];
+            if (!groups.has(groupKey)) groups.set(groupKey, []);
+            groups.get(groupKey).push(real);
+          }
 
-              for (const real of realOutcomes) {
-                const realSide = side(real.name);
+          for (const [groupKey, realOutcomes] of groups) {
+            const point = groupKey.split("|")[0] === "none"
+              ? null
+              : Number(groupKey.split("|")[0]);
 
-                const prediction = modelOutcomes.find(item => {
-                  if (modelSide(item, def.type) !== realSide) return false;
+            const paired = [];
 
-                  if (def.type === "binary") return true;
+            for (const real of realOutcomes) {
+              const realSide = modelSide(
+                { name: real.name },
+                def.type,
+                match
+              );
 
-                  return sameNumber(numberIn(item.name), point);
-                });
+              const prediction = modelOutcomes.find(item => {
+                if (modelSide(item, def.type, match) !== realSide) {
+                  return false;
+                }
 
-                if (!prediction) continue;
+                if (["binary", "threeway"].includes(def.type)) {
+                  return true;
+                }
 
-                paired.push({
-                  name: prediction.name,
-                  point,
-                  description: real.description || null,
-                  odds: num(real.price),
-                  model_probability: prediction.model_probability
-                });
-              }
+                return sameNumber(numberIn(item.name), point);
+              });
 
-              const uniqueSides = new Set(paired.map(item => side(item.name)));
+              if (!prediction) continue;
 
-              if (paired.length !== 2 || uniqueSides.size !== 2) continue;
-
-              joined.push({
-                category: model.category || "Diğer",
-                name: model.name,
-                market_key: def.key,
+              paired.push({
+                name: prediction.name,
                 point,
-                samples,
-                bookmaker: book.name,
-                updatedAt: realMarket.updatedAt || book.updatedAt,
-                outcomes: paired
+                description: real.description || null,
+                odds: num(real.price),
+                model_probability: prediction.model_probability
               });
             }
+
+            const expectedCount = def.type === "threeway" ? 3 : 2;
+            const uniqueSides = new Set(
+              paired.map(item =>
+                modelSide({ name: item.name }, def.type, match)
+              )
+            );
+
+            if (
+              paired.length !== expectedCount ||
+              uniqueSides.size !== expectedCount
+            ) {
+              continue;
+            }
+
+            joined.push({
+              category: model.category || "Diğer",
+              name: model.name,
+              market_key: def.key,
+              point,
+              outcomeCount: expectedCount,
+              samples,
+              bookmaker: book.name,
+              updatedAt: realMarket.updatedAt || book.updatedAt,
+              outcomes: paired
+            });
           }
         }
       }
     }
-
-    return joined;
   }
 
+  return joined;
+}
   function analyzeMarkets(markets, options) {
     const groups = new Map();
 
