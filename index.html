@@ -1028,6 +1028,7 @@ function getOddsMarkets(match, modelMarkets) {
   return output;
 }
 
+
 function getMarkets(match) {
   const original = Array.isArray(match.markets)
     ? match.markets
@@ -1086,39 +1087,6 @@ function getMarkets(match) {
   return markets;
 }
 
-
-    markets.push({
-      category: "Gol",
-      name: "Model · Toplam Gol",
-      source: "Poisson gol modeli",
-      samples: model.samples,
-      outcomes: [
-        makeOutcome("Üst 1.5", model.over15),
-        makeOutcome("Alt 1.5", model.under15),
-        makeOutcome("Üst 2.5", model.over25),
-        makeOutcome("Alt 2.5", model.under25),
-        makeOutcome("Üst 3.5", model.over35),
-        makeOutcome("Alt 3.5", model.under35)
-      ]
-    });
-
-    markets.push({
-      category: "KG",
-      name: "Model · Karşılıklı Gol",
-      source: "Poisson gol modeli",
-      samples: model.samples,
-      outcomes: [
-        makeOutcome("Var", model.btts),
-        makeOutcome("Yok", model.noBtts)
-      ]
-    });
-  }
-
-  markets.push(...statsMarkets(match, rows));
-  markets.push(...original);
-
-  return markets;
-}
 
 function diagnoseModel(match) {
   const rows = getStatsRows(match);
