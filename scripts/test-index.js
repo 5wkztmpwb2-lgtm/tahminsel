@@ -13,8 +13,8 @@ assert.ok(inlineScripts.length > 0, "index.html içinde uygulama JavaScript'i bu
 
 for (const [index, source] of inlineScripts.entries()) {
   assert.doesNotThrow(
-    () => new vm.Script(source, { filename: \`index.html inline script \${index + 1}\` }),
-    \`index.html inline script \${index + 1} JavaScript sözdizimi hatası içeriyor.\`
+    () => new vm.Script(source, { filename: "index.html inline script " + (index + 1) }),
+    "index.html inline script " + (index + 1) + " JavaScript sözdizimi hatası içeriyor."
   );
 }
 
