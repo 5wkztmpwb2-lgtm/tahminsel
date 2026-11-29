@@ -288,7 +288,10 @@ async function main() {
   const previousFailures = Array.isArray(previous.failures) ? previous.failures : [];
   const results = [...previousResults];
   const failures = [];
-  let quota = availability.quota || previous.quota || null;
+  const quotaSnapshots = [availability, previous]
+    .filter(data => data.quota && Number.isFinite(Number(data.quota.remaining)))
+    .sort((a, b) => Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0));
+  let quota = quotaSnapshots[0]?.quota || null;
 
   const matchKey = item => {
     const parsed = parseMatchName(item.match);
