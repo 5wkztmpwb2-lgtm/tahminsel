@@ -1,7 +1,12 @@
-name: Tahminsel Bot Testleri
+name: Tahminsel Otomatik Testler
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "index.html"
+      - "scripts/**"
+      - ".github/workflows/test-bot.yml"
 
 permissions:
   contents: read
@@ -24,3 +29,6 @@ jobs:
 
       - name: Bot arayüz testleri
         run: node scripts/test-bot-ui.js
+
+      - name: Uygulama ve arşiv testleri
+        run: node scripts/test-index.js
