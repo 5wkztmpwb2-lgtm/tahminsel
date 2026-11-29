@@ -211,12 +211,12 @@ async function main() {
   const sameApiKey = priorAvailability.apiKeyFingerprint === apiKeyFingerprint;
   console.log("API kota ve anahtar değişimi kontrol ediliyor.");
 
-  if (priorQuota !== null && priorQuota <= 50 && (sameApiKey || !priorAvailability.apiKeyFingerprint)) {
+  if (priorQuota !== null && priorQuota <= 0 && (sameApiKey || !priorAvailability.apiKeyFingerprint)) {
     priorAvailability.apiKeyFingerprint = apiKeyFingerprint;
     priorAvailability.updatedAt = new Date().toISOString();
     if (quotaSnapshots[0]?.quota) priorAvailability.quota = quotaSnapshots[0].quota;
     fs.writeFileSync(availabilityPath, JSON.stringify(priorAvailability, null, 2));
-    console.log("API kotası " + priorQuota + " kredi. Aynı anahtarla istekler durduruldu; yeni anahtar eklendiğinde otomatik devam edecek.");
+    console.log("API kotası tükendi. Aynı anahtarla istekler durduruldu; yeni anahtar eklendiğinde eksikler tamamlanacak.");
     return;
   }
 
@@ -227,6 +227,7 @@ async function main() {
   const now = Date.now();
   const horizon = now + LOOKAHEAD_HOURS * 60 * 60 * 1000;
 
+  const previousResults = Array.isArray(priorAvailability.results) ? priorAvailability.results : [];
   const results = [];
   const failures = [];
 
@@ -274,7 +275,7 @@ async function main() {
       for (const fixture of fixtures) {
         try {
           if (Number.isFinite(Number(latestQuota?.remaining)) &&
-              Number(latestQuota.remaining) <= 50) {
+              Number(latestQuota.remaining) <= 0) {
             console.log("API kotası 50 veya altında; yeni pazar isteği durduruldu.");
             break;
           }
@@ -291,6 +292,27 @@ async function main() {
             console.log(
               `${fixture.home} - ${fixture.away}: Eşleşme yok.`
             );
+            continue;
+          }
+
+          const cached = previousResults.find(previous =>
+            previous.league === league.slug &&
+            normalize(previous.home) === normalize(event.home_team) &&
+            normalize(previous.away) === normalize(event.away_team) &&
+            Array.isArray(previous.marketKeys) &&
+            previous.marketKeys.length > 0
+          );
+
+          if (cached) {
+            results.push({
+              ...cached,
+              match: `${event.home_team} - ${event.away_team}`,
+              home: event.home_team,
+              away: event.away_team,
+              kickoff: event.commence_time,
+              eventId: event.id
+            });
+            console.log(`${fixture.home} - ${fixture.away}: önceki pazar keşfi korundu (${cached.marketKeys.length} pazar).`);
             continue;
           }
 
