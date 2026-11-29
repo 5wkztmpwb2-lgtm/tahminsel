@@ -155,7 +155,7 @@ function findPick(decisions, market, outcome) {
 
   return null;
 }
-
+return {
     getDecisions,
 findPick,
 getOutcomeComment,
