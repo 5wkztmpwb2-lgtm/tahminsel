@@ -1613,7 +1613,7 @@ function renderMatch() {
                            <div class="bot-overview-prob">%${Number(decision.pick.modelProbability).toFixed(1)} model olasılığı</div>
                            <div class="bot-overview-status ${decision.valueQualified ? "qualified" : ""}">${decision.valueQualified ? "ORAN AVANTAJI BULUNDU" : "MODELİN TERCİHİ"}</div>
                            `
-                        : `<div class="bot-overview-no-pick">${safe(decision.reason)}</div>`
+                        : `<div class="bot-overview-no-pick">Seçim üretilemedi</div>`
                     }
                   </div>
                 `).join("")}
@@ -1660,9 +1660,6 @@ function renderMatch() {
 }">
                       <div class="selection-name">
                         ${safe(outcome.name)}
-                     ${TahminselBotUI.getOutcomeComment(market, outcome)
-  ? `<div class="bot-comment">${safe(TahminselBotUI.getOutcomeComment(market, outcome))}</div>`
-  : ""}
                       </div>
 ${TahminselBotUI.findPick(botDecisions, market, outcome)
   ? '<div class="bot-pick-label">★ BOTUN SEÇİMİ</div>'
