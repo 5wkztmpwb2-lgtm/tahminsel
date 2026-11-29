@@ -668,6 +668,10 @@ async function main() {
 
   await Promise.all(
     LEAGUES.map(async league => {
+      if (league.statsHistory === false) {
+        statsHistory[league.slug] = [];
+        return;
+      }
       try {
         statsHistory[league.slug] = await getStatsHistory(league);
         console.log(
@@ -793,41 +797,13 @@ async function main() {
   // arşiv kayıtları kaybolmaz.
   writeJSONFile(ARCHIVE_FILE, archive);
 
-  let oddsCalls = 0;
-  let oddsEvents = 0;
-  let oddsMatched = 0;
-  let oddsRemaining = null;
+  // Oran toplama ayrı workflow'da yürütülür. Burada ikinci kez API çağrısı
+  // yapmıyoruz; böylece 500 kredilik kota fikstür güncellemesinde tüketilmez.
+  const oddsCalls = 0;
+  const oddsEvents = 0;
+  const oddsMatched = 0;
+  const oddsRemaining = null;
   const oddsFailures = [];
-
-  const apiKey = process.env.ODDS_API_KEY;
-
-  if (apiKey) {
-    console.log("Odds API anahtarı bulundu.");
-
-    for (const league of LEAGUES) {
-      try {
-        const result = await getOddsForLeague(league, apiKey);
-
-        oddsCalls++;
-        oddsEvents += result.events.length;
-        oddsMatched += attachOddsToMatches(
-          uniqueMatches,
-          result.events
-        );
-
-        if (result.remaining !== null) {
-          oddsRemaining = result.remaining;
-        }
-      } catch (error) {
-        oddsFailures.push({
-          league: league.slug,
-          error: error.message
-        });
-      }
-    }
-  } else {
-    console.log("ODDS_API_KEY bulunamadı; oranlar atlandı.");
-  }
 
   const history = uniqueMatches.filter(match =>
     match.completed &&
