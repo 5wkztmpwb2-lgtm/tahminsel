@@ -1,13 +1,12 @@
-
 (function (root, factory) {
-  const api = factory();
+  const api = factory(root);
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
   }
 
   root.TahminselBotUI = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
   function normalize(value) {
@@ -65,7 +64,6 @@
 
     const marketName = normalize(market.name);
     const outcomeSide = side(outcome.name);
-
     const outcomeLine = numberIn(outcome.name);
 
     for (const decision of decisions) {
