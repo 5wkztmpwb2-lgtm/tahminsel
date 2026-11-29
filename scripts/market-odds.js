@@ -291,6 +291,27 @@ async function main() {
     fs.readFileSync(availabilityPath, "utf8")
   );
 
+  const discoveredRemaining = Number(availability.quota?.remaining);
+  if (Number.isFinite(discoveredRemaining) && discoveredRemaining <= 50) {
+    const previousPath = path.join(dataDir, "market-odds.json");
+    let previous = {
+      updatedAt: new Date().toISOString(),
+      testedMatches: 0,
+      attemptedMatches: 0,
+      source: "The Odds API",
+      results: [],
+      failures: []
+    };
+    if (fs.existsSync(previousPath)) {
+      try { previous = JSON.parse(fs.readFileSync(previousPath, "utf8")); } catch {}
+    }
+    previous.updatedAt = new Date().toISOString();
+    previous.quota = availability.quota;
+    fs.writeFileSync(previousPath, JSON.stringify(previous, null, 2));
+    console.log("API kotası " + discoveredRemaining + "; gerçek oran istekleri durduruldu. Eski oran verileri korundu.");
+    return;
+  }
+
   if (!Array.isArray(availability.results) ||
       !availability.results.length) {
     const previousPath = path.join(dataDir, "market-odds.json");
