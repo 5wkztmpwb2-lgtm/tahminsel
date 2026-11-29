@@ -36,42 +36,87 @@
     return String(value || "")
       .trim()
       .toLowerCase()
-      .replaceAll("ı", "i")
-      .replaceAll("ş", "s")
-      .replaceAll("ğ", "g")
-      .replaceAll("ü", "u")
-      .replaceAll("ö", "o")
-      .replaceAll("ç", "c")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ı/g, "i")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
       .replace(/\s+/g, " ");
   }
 
+  function numberIn(value) {
+    const match = String(value || "").match(/\d+(?:[.,]\d+)?/);
+    return match ? Number(match[0].replace(",", ".")) : null;
+  }
+
+  function side(value) {
+    const v = normalize(value);
+
+    if (["var", "yes", "evet"].includes(v)) return "yes";
+    if (["yok", "no", "hayir"].includes(v)) return "no";
+    if (["ust", "over"].includes(v)) return "over";
+    if (["alt", "under"].includes(v)) return "under";
+
+    return v;
+  }
+
   function lineOf(item) {
-    return num(item.point ?? item.line);
+    const direct = num(item.point ?? item.line);
+    if (direct !== null) return direct;
+    return numberIn(item.name);
   }
 
-  function sameLine(a, b) {
-    const x = lineOf(a);
-    const y = lineOf(b);
-    return x === null && y === null ? true : x === y;
+  function sameNumber(a, b) {
+    return a === null || b === null
+      ? a === b
+      : Math.abs(a - b) < 0.000001;
   }
 
-  function sameSelection(a, b) {
-    return normalize(a.name) === normalize(b.name) &&
-      normalize(a.description) === normalize(b.description) &&
-      sameLine(a, b);
+  function definition(model) {
+    const name = normalize(model.name);
+
+    if (name === "model karsilikli gol") {
+      return { key: "btts", type: "binary" };
+    }
+
+    if (name === "ilk yari karsilikli gol") {
+      return { key: "btts_h1", type: "binary" };
+    }
+
+    if (name === "ikinci yari karsilikli gol") {
+      return { key: "btts_h2", type: "binary" };
+    }
+
+    if (name === "ilk yari toplam gol") {
+      return { key: "totals_h1", type: "total" };
+    }
+
+    if (name === "ikinci yari toplam gol") {
+      return { key: "totals_h2", type: "total" };
+    }
+
+    if (name === "mac toplam korner") {
+      return { key: "alternate_totals_corners", type: "total" };
+    }
+
+    if (name === "ev sahibi korner") {
+      return { key: "alternate_team_totals_corners", type: "team", team: "home" };
+    }
+
+    if (name === "deplasman korner") {
+      return { key: "alternate_team_totals_corners", type: "team", team: "away" };
+    }
+
+    return null;
   }
 
-  function marketKey(market) {
-    return market.market_key || market.key || null;
-  }
+  function isFresh(stamp, config) {
+    if (!stamp) return false;
 
-  function isFresh(market, config) {
-    const stamp = market.updatedAt || market.last_update;
-    if (!stamp) return true;
+    const time = Date.parse(stamp);
+    if (!Number.isFinite(time)) return false;
 
-    const age = Date.now() - Date.parse(stamp);
-    if (!Number.isFinite(age)) return false;
-
+    const age = Date.now() - time;
     return age >= 0 && age <= config.maxAgeHours * 3600000;
   }
 
@@ -83,11 +128,13 @@
       return { pick: null, reason: "Yetersiz geçmiş maç örneği", samples };
     }
 
-    if (!isFresh(market, config)) {
+    if (!isFresh(market.updatedAt, config)) {
       return { pick: null, reason: "Oran verisi güncel değil", samples };
     }
 
-    const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
+    const outcomes = Array.isArray(market.outcomes)
+      ? market.outcomes
+      : [];
 
     const valid = outcomes.map(item => ({
       ...item,
@@ -100,10 +147,10 @@
       item.modelP !== null
     );
 
-    if (valid.length < 2) {
+    if (valid.length !== 2) {
       return {
         pick: null,
-        reason: "Karşılaştırma için gerçek oran ve model tahmini eksik",
+        reason: "İki tarafın gerçek oranı ve model tahmini gerekli",
         samples
       };
     }
@@ -116,7 +163,6 @@
     const candidates = valid.map(item => {
       const marketP = (1 / item.odds) / impliedTotal;
       const confidence = samples / (samples + 10);
-
       const adjustedP =
         marketP + (item.modelP - marketP) * confidence;
 
@@ -125,7 +171,7 @@
 
       return {
         selection: item.name,
-        point: lineOf(item),
+        point: item.point ?? null,
         description: item.description || null,
         odds: item.odds,
         modelProbability: Number((adjustedP * 100).toFixed(2)),
@@ -133,7 +179,7 @@
         marketProbability: Number((marketP * 100).toFixed(2)),
         edge: Number(edge.toFixed(2)),
         expectedValue: Number(ev.toFixed(2)),
-        bookmaker: market.bookmaker || null,
+        bookmaker: market.bookmaker,
         samples
       };
     });
@@ -152,60 +198,121 @@
     return { pick: best, reason: "Uygun seçim bulundu", samples };
   }
 
-  function joinModelAndOdds(modelMarkets, oddsData) {
+  function matchOddsResult(result, match) {
+    if (!match) return true;
+
+    const normalizeTeam = value => normalize(value).replace(/\s/g, "");
+    const parts = String(result.match || "").split(" - ");
+
+    if (parts.length !== 2) return false;
+
+    return (
+      normalizeTeam(parts[0]) === normalizeTeam(match.home) &&
+      normalizeTeam(parts[1]) === normalizeTeam(match.away) &&
+      (!match.leagueSlug || result.league === match.leagueSlug)
+    );
+  }
+
+  function modelSide(outcome, type) {
+    if (type === "binary") {
+      return side(outcome.name);
+    }
+
+    return side(outcome.name);
+  }
+
+  function joinModelAndOdds(modelMarkets, oddsData, match) {
     const models = Array.isArray(modelMarkets) ? modelMarkets : [];
-    const matches = Array.isArray(oddsData) ? oddsData : [];
+    const results = Array.isArray(oddsData)
+      ? oddsData
+      : (oddsData && Array.isArray(oddsData.results) ? oddsData.results : []);
+
     const joined = [];
 
     for (const model of models) {
+      const def = definition(model);
+      if (!def) continue;
+
+      const samples = num(model.samples) || 0;
+      if (samples < DEFAULTS.minSamples) continue;
+
       const modelOutcomes = Array.isArray(model.outcomes)
         ? model.outcomes
         : [];
 
-      const modelKey = marketKey(model);
-      if (!modelKey) continue;
+      for (const result of results) {
+        if (!matchOddsResult(result, match)) continue;
 
-      for (const bookmaker of matches) {
-        const books = Array.isArray(bookmaker.bookmakers)
-          ? bookmaker.bookmakers
-          : [];
-
-        for (const book of books) {
+        for (const book of result.bookmakers || []) {
           for (const realMarket of book.markets || []) {
-            if (realMarket.key !== modelKey) continue;
+            if (realMarket.key !== def.key) continue;
 
-            const realOutcomes = realMarket.outcomes || [];
+            const groups = new Map();
 
-            const outcomes = modelOutcomes
-              .map(prediction => {
-                const real = realOutcomes.find(item =>
-                  sameSelection(prediction, item)
+            for (const real of realMarket.outcomes || []) {
+              const point = def.type === "binary" ? null : lineOf(real);
+              const team = def.type === "team"
+                ? normalize(real.description)
+                : "";
+
+              if (def.type === "team") {
+                const expectedTeam = normalize(
+                  def.team === "home" ? match?.home : match?.away
                 );
 
-                if (!real) return null;
+                if (!expectedTeam || team !== expectedTeam) continue;
+              }
 
-                return {
+              const groupKey = `${point ?? "none"}|${team}`;
+
+              if (!groups.has(groupKey)) groups.set(groupKey, []);
+              groups.get(groupKey).push(real);
+            }
+
+            for (const [groupKey, realOutcomes] of groups) {
+              const point = groupKey.split("|")[0] === "none"
+                ? null
+                : Number(groupKey.split("|")[0]);
+
+              const paired = [];
+
+              for (const real of realOutcomes) {
+                const realSide = side(real.name);
+
+                const prediction = modelOutcomes.find(item => {
+                  if (modelSide(item, def.type) !== realSide) return false;
+
+                  if (def.type === "binary") return true;
+
+                  return sameNumber(numberIn(item.name), point);
+                });
+
+                if (!prediction) continue;
+
+                paired.push({
                   name: prediction.name,
+                  point,
                   description: real.description || null,
-                  point: lineOf(real),
                   odds: num(real.price),
                   model_probability: prediction.model_probability
-                };
-              })
-              .filter(Boolean);
+                });
+              }
 
-            if (!outcomes.length) continue;
+              const uniqueSides = new Set(paired.map(item => side(item.name)));
 
-            joined.push({
-              category: model.category,
-              name: model.name,
-              market_key: modelKey,
-              point: model.point ?? null,
-              samples: model.samples,
-              bookmaker: book.name,
-              updatedAt: realMarket.updatedAt,
-              outcomes
-            });
+              if (paired.length !== 2 || uniqueSides.size !== 2) continue;
+
+              joined.push({
+                category: model.category || "Diğer",
+                name: model.name,
+                market_key: def.key,
+                point,
+                samples,
+                bookmaker: book.name,
+                updatedAt: realMarket.updatedAt || book.updatedAt,
+                outcomes: paired
+              });
+            }
           }
         }
       }
@@ -253,6 +360,7 @@
         key,
         category: rows[0].category || "Diğer",
         market: rows[0].name || "Bahis pazarı",
+        point: rows[0].point ?? null,
         pick: best,
         reason,
         samples
