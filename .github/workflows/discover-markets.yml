@@ -6,12 +6,18 @@ on:
   push:
     paths:
       - "data/latest.json"
+  workflow_run:
+    workflows:
+      - "Tahminsel Otomatik Veri Güncelleme"
+    types:
+      - completed
 
 permissions:
   contents: write
 
 jobs:
   discover:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
 
     steps:
