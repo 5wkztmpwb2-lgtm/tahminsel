@@ -58,7 +58,7 @@ async function main() {
   }
 
   // İlk testte yalnızca bir maç kullanılır.
-  const selectedMatches = availability.results.slice(0, 1);
+  const selectedMatches = availability.results.slice(0, 8);
 
   const results = [];
   const failures = [];
