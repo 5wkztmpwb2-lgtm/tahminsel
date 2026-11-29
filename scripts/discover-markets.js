@@ -8,7 +8,7 @@ const LOOKAHEAD_HOURS = 72;
 const LEAGUE_CONFIG = JSON.parse(
   fs.readFileSync(path.join(__dirname, "../data/leagues.json"), "utf8")
 );
-const LEAGUES = LEAGUE_CONFIG.leagues.filter(league => league.enabled !== false);
+const LEAGUES = LEAGUE_CONFIG.leagues.filter(league => league.enabled !== false && league.oddsKey);
 
 const TEAM_ALIASES = {
   afcbournemouth: "bournemouth",
