@@ -3,6 +3,10 @@ name: Tahminsel Pazar Keşfi
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/discover-markets.js"
+      - "scripts/market-odds.js"
   workflow_run:
     workflows:
       - "Tahminsel Otomatik Veri Güncelleme"
@@ -11,6 +15,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: tahminsel-market-pipeline
+  cancel-in-progress: false
 
 jobs:
   discover:
