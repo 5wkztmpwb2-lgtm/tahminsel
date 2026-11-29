@@ -833,6 +833,7 @@ async function main() {
 
     requests_total: tasks.length,
     requests_failed: failures.length,
+    fixture_failures: failures,
 
     odds_calls: oddsCalls,
     odds_events_count: oddsEvents,
