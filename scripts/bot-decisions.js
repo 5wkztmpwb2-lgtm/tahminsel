@@ -125,7 +125,13 @@
   if (name === "toplam sari kart") {
     return { key: "alternate_totals_cards", type: "total" };
   }
+  if (name === "model dogru skor") {
+    return { key: "correct_score", type: "correctscore" };
+  }
 
+  if (name === "model ilk yari dogru skor") {
+    return { key: "correct_score_h1", type: "correctscore" };
+  }
   return null;
 }
   function isFresh(stamp, config) {
