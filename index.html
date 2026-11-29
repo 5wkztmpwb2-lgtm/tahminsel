@@ -354,7 +354,7 @@ function getMatches() {
 function isWithinUpcomingWindow(match) {
   const kickoff = Date.parse(match.date);
   const now = Date.now();
-  const windowEnd = now + 48 * 60 * 60 * 1000;
+  const windowEnd = now + 72 * 60 * 60 * 1000;
 
   return Number.isFinite(kickoff) &&
     kickoff >= now &&
@@ -1065,7 +1065,7 @@ function getOddsMarkets(match, modelMarkets) {
   btts_h1: ["İlk Yarı", "İlk Yarı Karşılıklı Gol"],
   btts_h2: ["İkinci Yarı", "İkinci Yarı Karşılıklı Gol"],
 
-  correct_score: ["Doğru Skor", null],
+  correct_score: ["Maç Sonu Doğru Skor", null],
   correct_score_h1: ["İlk Yarı Doğru Skor", null],
 
   player_assists: ["Oyuncu Bahisleri", null],
@@ -1123,7 +1123,7 @@ function getOddsMarkets(match, modelMarkets) {
         let displayName = modelName;
 
         if (realMarket.key === "double_chance") {
-          displayName = "Gerçek Oran · Çifte Şans";
+          displayName = "Çifte Şans";
         } else if (realMarket.key === "alternate_team_totals_corners") {
           displayName = clean(match.home) === groupKey.split("|")[1]
             ? "Ev Sahibi Korner"
@@ -1214,8 +1214,14 @@ function getOddsMarkets(match, modelMarkets) {
             }
           }
 
+          const playerMarket = realMarket.key.startsWith("player_");
+          const playerName = String(real.description || "").trim();
+          const visibleSelectionName = playerMarket && playerName
+            ? `${playerName} · ${selectionName}`
+            : selectionName;
+
           return {
-            name: selectionName,
+            name: visibleSelectionName,
             odds: real.price,
             model_probability: modelProbability,
             point,
@@ -1228,8 +1234,8 @@ function getOddsMarkets(match, modelMarkets) {
         output.push({
           category,
           name: displayName || `Gerçek Oran · ${realMarket.key}`,
-          source: `Gerçek oran · ${book.name}`,
-          bookmaker: book.name,
+          source: "Ortalama piyasa oranı",
+          bookmaker: "Ortalama piyasa oranı",
           market_key: realMarket.key,
           point,
           isOddsOnly: true,
@@ -1564,7 +1570,7 @@ function renderMatch() {
                         ? `<div class="bot-overview-pick">${safe(decision.pick.selection)}</div>
                            <div class="bot-overview-prob">%${Number(decision.pick.modelProbability).toFixed(1)} model olasılığı</div>
                            <div class="bot-overview-status ${decision.valueQualified ? "qualified" : ""}">${decision.valueQualified ? "ORAN AVANTAJI BULUNDU" : "MODELİN TERCİHİ"}</div>
-                           <div class="bot-overview-reason">${safe(decision.reason)}</div>`
+                           `
                         : `<div class="bot-overview-no-pick">${safe(decision.reason)}</div>`
                     }
                   </div>
