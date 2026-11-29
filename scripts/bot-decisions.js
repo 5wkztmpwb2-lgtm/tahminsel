@@ -81,7 +81,7 @@
 
   if (name === "model toplam gol") {
     return { key: "alternate_totals", type: "total" };
-
+  }
   if (name === "model karsilikli gol") {
     return { key: "btts", type: "binary" };
   }
