@@ -133,6 +133,22 @@ h2{font-size:21px;margin:12px 0 5px}
   padding:8px 12px;font-size:11px;cursor:pointer;transition:.18s
 }
 .tab.active{background:rgba(218,180,99,.13);color:#f1d18b;border-color:rgba(218,180,99,.55)}
+.bot-overview{
+  margin:16px 0;padding:15px;border:1px solid rgba(231,199,121,.25);
+  border-radius:14px;background:linear-gradient(135deg,rgba(32,40,43,.75),rgba(12,24,36,.92));
+}
+.bot-overview-heading{font-size:11px;letter-spacing:1.5px;font-weight:900;color:#f0d28b;margin-bottom:12px}
+.bot-spark{font-size:16px;margin-right:7px;color:#f3cf78}
+.bot-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px}
+.bot-overview-card{padding:12px;border-radius:10px;border:1px solid rgba(149,177,211,.14);background:rgba(4,12,21,.68)}
+.bot-overview-market{font-size:10px;color:#a9b8ca;line-height:1.4}
+.bot-overview-pick{font-size:17px;font-weight:900;color:#f5d68d;margin-top:8px}
+.bot-overview-prob{font-size:12px;color:#72dfba;margin-top:3px;font-weight:800}
+.bot-overview-status{font-size:9px;color:#e7c16c;font-weight:900;letter-spacing:.8px;margin-top:8px}
+.bot-overview-status.qualified{color:#67e0b8}
+.bot-overview-reason{font-size:10px;color:#91a4bb;margin-top:5px;line-height:1.4}
+.bot-overview-no-pick{font-size:11px;color:#aab8c8;margin-top:8px;line-height:1.5}
+.bot-overview-empty{font-size:12px;color:#aab8c8;line-height:1.6}
 .market{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:11px 0;background:rgba(9,19,31,.85)}
 .market-title{padding:13px;background:linear-gradient(90deg,rgba(27,45,65,.96),rgba(15,29,44,.96));font-weight:800;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .market-source{font-size:10px;color:#91a4bb;font-weight:normal;text-align:right}
@@ -250,7 +266,7 @@ let selectedMatchView = "upcoming";
 
 const $ = id => document.getElementById(id);
 
-const ALLOWED_LEAGUES = [
+let ALLOWED_LEAGUES = [
   "eng.1",
   "esp.1",
   "ger.1",
@@ -336,16 +352,13 @@ function getMatches() {
 }
 
 function isWithinUpcomingWindow(match) {
-  const matchDate = new Date(match.date);
-  if (!Number.isFinite(matchDate.getTime())) return false;
+  const kickoff = Date.parse(match.date);
+  const now = Date.now();
+  const windowEnd = now + 48 * 60 * 60 * 1000;
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const end = new Date(today);
-  end.setDate(end.getDate() + 3);
-
-  return matchDate >= today && matchDate < end;
+  return Number.isFinite(kickoff) &&
+    kickoff >= now &&
+    kickoff <= windowEnd;
 }
 
 function getLeague(match) {
@@ -1531,9 +1544,38 @@ function renderMatch() {
       }
 
       <div class="notice">
-        ${safe(diagnoseModel(match))}.
-        İstatistik geçmişi: ${rows.length} maç.
+        \${safe(diagnoseModel(match))}.
+        İstatistik geçmişi: \${rows.length} maç.
       </div>
+
+      <section class="bot-overview">
+        <div class="bot-overview-heading">
+          <span class="bot-spark">✦</span>
+          BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ
+        </div>
+        \${
+          botDecisions.length
+            ? \`<div class="bot-overview-grid">
+                \${botDecisions.map(decision => \`
+                  <div class="bot-overview-card">
+                    <div class="bot-overview-market">\${safe(decision.category)} · \${safe(decision.market.replace(/^Model · /, ""))}\${decision.point !== null && decision.point !== undefined ? " · " + safe(decision.point) : ""}</div>
+                    \${
+                      decision.pick
+                        ? \`<div class="bot-overview-pick">\${safe(decision.pick.selection)}</div>
+                           <div class="bot-overview-prob">% \${Number(decision.pick.modelProbability).toFixed(1)} model olasılığı</div>
+                           <div class="bot-overview-status \${decision.valueQualified ? "qualified" : ""}">\${decision.valueQualified ? "ORAN AVANTAJI BULUNDU" : "MODELİN TERCİHİ"}</div>
+                           <div class="bot-overview-reason">\${safe(decision.reason)}</div>\`
+                        : \`<div class="bot-overview-no-pick">\${safe(decision.reason)}</div>\`
+                    }
+                  </div>
+                \`).join("")}
+              </div>\`
+            : \`<div class="bot-overview-empty">
+                Bu maçta gerçek oranla eşleşen ve yeterli geçmiş veriye sahip model pazarı bulunamadı.
+                Bot, veri eksikken tahmin uydurmaz.
+              </div>\`
+        }
+      </section>
 
       <div class="tabs">
         ${categories.map(category => `
@@ -1631,6 +1673,26 @@ function render() {
 
 async function loadData() {
   try {
+    try {
+      const leagueResponse = await fetch(
+        "data/leagues.json?time=" + Date.now(),
+        { cache: "no-store" }
+      );
+
+      if (leagueResponse.ok) {
+        const leagueConfig = await leagueResponse.json();
+        const configuredSlugs = (leagueConfig.leagues || [])
+          .filter(league => league && league.slug && league.enabled !== false)
+          .map(league => league.slug);
+
+        if (configuredSlugs.length) {
+          ALLOWED_LEAGUES = configuredSlugs;
+        }
+      }
+    } catch (leagueError) {
+      console.warn("Merkezi lig listesi yüklenemedi; yerleşik lig listesi kullanılacak.", leagueError);
+    }
+
     const response = await fetch(
       "data/latest.json?time=" + Date.now(),
       { cache: "no-store" }
