@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const API = "https://api.the-odds-api.com/v4";
+const LOOKAHEAD_DAYS = 7;
 
 const LEAGUES = [
   { slug: "eng.1", oddsKey: "soccer_epl" },
@@ -15,12 +16,48 @@ const LEAGUES = [
   { slug: "bel.1", oddsKey: "soccer_belgium_first_div" }
 ];
 
+const TEAM_ALIASES = {
+  afcbournemouth: "bournemouth",
+  brightonandhovealbion: "brighton",
+  manutd: "manchesterunited",
+  manchesterunitedfc: "manchesterunited",
+  mancity: "manchestercity",
+  spurs: "tottenhamhotspur",
+  tottenham: "tottenhamhotspur",
+  wolves: "wolverhamptonwanderers",
+  westham: "westhamunited",
+  newcastle: "newcastleunited",
+  leeds: "leedsunited",
+  ipswich: "ipswichtown",
+  coventry: "coventrycity",
+  hull: "hullcity",
+  nottingham: "nottinghamforest",
+  forest: "nottinghamforest",
+  inter: "internazionale",
+  intermilan: "internazionale",
+  bayernmunich: "fcbayernmunchen",
+  psg: "parissaintgermain",
+  ajaxamsterdam: "ajax",
+  psv: "psveindhoven",
+  sportinglisbon: "sportingcp",
+  benfica: "slbenfica",
+  porto: "fcporto",
+  athleticbilbao: "athleticclub",
+  atleticomadrid: "atleticodemadrid",
+  acmilan: "milan",
+  asroma: "roma",
+  olympiquelyon: "lyon",
+  olympiquemarseille: "marseille"
+};
+
 function normalize(value) {
-  return String(value || "")
+  const name = String(value || "")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]/g, "");
+
+  return TEAM_ALIASES[name] || name;
 }
 
 async function getJSON(url) {
@@ -31,9 +68,7 @@ async function getJSON(url) {
   const body = await response.text();
 
   if (!response.ok) {
-    throw new Error(
-      `HTTP ${response.status}: ${body}`
-    );
+    throw new Error(`HTTP ${response.status}: ${body}`);
   }
 
   try {
@@ -48,16 +83,19 @@ function findMatchingEvent(fixture, events) {
   const away = normalize(fixture.away);
   const fixtureTime = Date.parse(fixture.date);
 
-  if (!home || !away) return null;
+  if (
+    !home ||
+    !away ||
+    !Number.isFinite(fixtureTime)
+  ) {
+    return null;
+  }
 
-  const candidates = events.filter(event =>
-    normalize(event.home_team) === home &&
-    normalize(event.away_team) === away
-  );
-
-  if (!candidates.length) return null;
-
-  return candidates
+  const candidates = events
+    .filter(event =>
+      normalize(event.home_team) === home &&
+      normalize(event.away_team) === away
+    )
     .map(event => ({
       event,
       difference: Math.abs(
@@ -66,14 +104,14 @@ function findMatchingEvent(fixture, events) {
     }))
     .filter(item =>
       Number.isFinite(item.difference) &&
-      (
-        !Number.isFinite(fixtureTime) ||
-        item.difference <= 18 * 60 * 60 * 1000
-      )
-    )
-    .sort((a, b) =>
-      a.difference - b.difference
-    )[0]?.event || null;
+      item.difference <= 18 * 60 * 60 * 1000
+    );
+
+  candidates.sort(
+    (a, b) => a.difference - b.difference
+  );
+
+  return candidates[0]?.event || null;
 }
 
 async function getLeagueEvents(league, apiKey) {
@@ -95,11 +133,7 @@ async function getLeagueEvents(league, apiKey) {
   return events;
 }
 
-async function getEventMarkets(
-  league,
-  eventId,
-  apiKey
-) {
+async function getEventMarkets(league, eventId, apiKey) {
   const url = new URL(
     `${API}/sports/${league.oddsKey}/events/${eventId}/markets`
   );
@@ -114,16 +148,16 @@ async function getEventMarkets(
 }
 
 function extractMarkets(data) {
-  const bookmakers = (data.bookmakers || []).map(book => ({
-    name: book.title,
-    key: book.key,
-    markets: (book.markets || []).map(market => ({
-      key: market.key,
-      updatedAt: market.last_update || null
+  const bookmakers = (data.bookmakers || [])
+    .map(book => ({
+      name: book.title,
+      key: book.key,
+      markets: (book.markets || []).map(market => ({
+        key: market.key,
+        updatedAt: market.last_update || null
+      }))
     }))
-  })).filter(book =>
-    book.markets.length > 0
-  );
+    .filter(book => book.markets.length > 0);
 
   const marketKeys = [
     ...new Set(
@@ -165,14 +199,18 @@ async function main() {
   }
 
   const now = Date.now();
+  const horizon = now + LOOKAHEAD_DAYS * 24 * 60 * 60 * 1000;
+
   const results = [];
   const failures = [];
 
-  let totalFixtures = 0;
+  let totalUpcomingFixtures = 0;
+  let eligibleFixtures = 0;
+  let skippedBeyondOddsWindow = 0;
 
   for (const league of LEAGUES) {
     try {
-      const fixtures = database.matches
+      const allUpcoming = database.matches
         .filter(match =>
           match.leagueSlug === league.slug &&
           !match.completed &&
@@ -183,20 +221,28 @@ async function main() {
           Date.parse(a.date) - Date.parse(b.date)
         );
 
+      totalUpcomingFixtures += allUpcoming.length;
+
+      const fixtures = allUpcoming.filter(match =>
+        Date.parse(match.date) <= horizon
+      );
+
+      skippedBeyondOddsWindow +=
+        allUpcoming.length - fixtures.length;
+
+      eligibleFixtures += fixtures.length;
+
       if (!fixtures.length) {
         console.log(
-          `${league.slug}: Yaklaşan maç bulunamadı.`
+          `${league.slug}: Önümüzdeki ${LOOKAHEAD_DAYS} günde maç yok.`
         );
         continue;
       }
 
-      totalFixtures += fixtures.length;
-
       console.log(
-        `${league.slug}: ${fixtures.length} yaklaşan maç bulundu.`
+        `${league.slug}: ${fixtures.length} uygun maç taranacak.`
       );
 
-      // Her lig için güncel maç listesini bir kez al.
       const events = await getLeagueEvents(
         league,
         apiKey
@@ -213,6 +259,7 @@ async function main() {
             failures.push({
               league: league.slug,
               match: `${fixture.home} - ${fixture.away}`,
+              kickoff: fixture.date,
               error: "Güncel API maç eşleşmesi bulunamadı."
             });
 
@@ -235,6 +282,7 @@ async function main() {
             failures.push({
               league: league.slug,
               match: `${fixture.home} - ${fixture.away}`,
+              kickoff: fixture.date,
               error: "Bahis şirketlerinden kullanılabilir pazar dönmedi."
             });
 
@@ -263,6 +311,7 @@ async function main() {
           failures.push({
             league: league.slug,
             match: `${fixture.home} - ${fixture.away}`,
+            kickoff: fixture.date,
             error: error.message
           });
 
@@ -286,7 +335,10 @@ async function main() {
 
   const output = {
     updatedAt: new Date().toISOString(),
-    totalUpcomingFixtures: totalFixtures,
+    totalUpcomingFixtures,
+    eligibleFixtures,
+    skippedBeyondOddsWindow,
+    lookaheadDays: LOOKAHEAD_DAYS,
     testedMatches: results.length,
     failedMatches: failures.length,
     source: "The Odds API",
@@ -307,9 +359,11 @@ async function main() {
 
   console.log("--------------------------------");
   console.log("PAZAR KEŞFİ TAMAMLANDI");
-  console.log(`Yaklaşan maç: ${totalFixtures}`);
+  console.log(`Toplam yaklaşan maç: ${totalUpcomingFixtures}`);
+  console.log(`7 günlük tarama adayı: ${eligibleFixtures}`);
+  console.log(`İleri tarih nedeniyle atlanan: ${skippedBeyondOddsWindow}`);
   console.log(`Başarılı tarama: ${results.length}`);
-  console.log(`Hatalı tarama: ${failures.length}`);
+  console.log(`Gerçek tarama hatası: ${failures.length}`);
   console.log("Çıktı: data/market-availability.json");
 }
 
