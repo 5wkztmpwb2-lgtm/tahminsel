@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const API = "https://api.the-odds-api.com/v4";
-const LOOKAHEAD_HOURS = 48;
+const LOOKAHEAD_HOURS = 72;
 
 const LEAGUE_CONFIG = JSON.parse(
   fs.readFileSync(path.join(__dirname, "../data/leagues.json"), "utf8")
