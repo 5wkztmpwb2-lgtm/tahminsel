@@ -134,6 +134,7 @@ let database={matches:[]};
 let selectedLeague=null;
 let selectedMatch=null;
 let selectedCategory="Tümü";
+let selectedMatchView="upcoming";
 
 const $=id=>document.getElementById(id);
 
@@ -201,27 +202,49 @@ function selectLeague(league){
 }
 
 function renderMatches(){
- const matches=getMatches().filter(m=>
+ const all=getMatches().filter(m=>
   selectedLeague===null||getLeague(m)===selectedLeague
  );
 
+ const upcoming=all.filter(m=>!m.completed);
+ const played=all.filter(m=>m.completed)
+  .sort((a,b)=>new Date(b.date)-new Date(a.date));
+
+ const matches=selectedMatchView==="upcoming"?upcoming:played;
+
  $("rightTitle").textContent=selectedLeague||"TÜM MAÇLAR";
 
- $("content").innerHTML=matches.length
- ?'<div class="match-list">'+matches.map(match=>`
-  <button class="match" onclick="selectMatch('${safe(match.id)}')">
-   <div class="teams">
-    ${safe(match.home)} - ${safe(match.away)}
-   </div>
-   <div class="meta">
-    ${safe(match.date||"Tarih belirtilmedi")}
-    · ${getMarkets(match).length} bahis pazarı
-   </div>
-  </button>
- `).join("")+'</div>'
- :'<div class="empty">Bu ligde maç bulunamadı.</div>';
+ $("content").innerHTML=`
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+   <button onclick="setMatchView('upcoming')"
+    style="flex:1;padding:12px;border-radius:8px;border:1px solid #888;background:${selectedMatchView==="upcoming"?"#16834a":"transparent"};color:inherit">
+    Yaklaşan (${upcoming.length})
+   </button>
+   <button onclick="setMatchView('played')"
+    style="flex:1;padding:12px;border-radius:8px;border:1px solid #888;background:${selectedMatchView==="played"?"#16834a":"transparent"};color:inherit">
+    Oynanmış (${played.length})
+   </button>
+  </div>
+  ${matches.length
+   ?'<div class="match-list">'+matches.map(match=>`
+    <button class="match" onclick="selectMatch('${safe(match.id)}')">
+     <div class="teams">${safe(match.home)} - ${safe(match.away)}</div>
+     <div class="meta">
+      ${match.completed
+       ?safe(match.homeScore)+" - "+safe(match.awayScore)+" · Oynandı"
+       :safe(match.date||"Tarih belirtilmedi")+" · "+getMarkets(match).length+" bahis pazarı"}
+     </div>
+    </button>
+   `).join("")+'</div>'
+   :'<div class="empty">Bu bölümde maç bulunamadı.</div>'
+  }
+ `;
 }
 
+function setMatchView(view){
+ selectedMatchView=view;
+ renderMatches();
+}
 function selectMatch(id){
  selectedMatch=String(id);
  selectedCategory="Tümü";
