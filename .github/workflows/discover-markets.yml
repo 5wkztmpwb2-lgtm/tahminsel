@@ -34,11 +34,63 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
 
+      - name: API kota uyarısı gönder
+        if: always()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          node <<'NODE'
+          import fs from "node:fs";
+          const file = "data/market-availability.json";
+          const stateFile = "data/quota-alert-state.json";
+          if (!fs.existsSync(file)) process.exit(0);
+          const data = JSON.parse(fs.readFileSync(file, "utf8"));
+          const remaining = Number(data.quota?.remaining);
+          const used = Number(data.quota?.used);
+          if (!Number.isFinite(remaining)) {
+            console.log("Kalan API kotası okunamadı; bildirim atlandı.");
+            process.exit(0);
+          }
+          let state = { alerted: false, lastUsed: null };
+          if (fs.existsSync(stateFile)) {
+            try { state = { ...state, ...JSON.parse(fs.readFileSync(stateFile, "utf8")) }; } catch {}
+          }
+          if (remaining > 50) {
+            state.alerted = false;
+            state.lastUsed = used;
+            fs.writeFileSync(stateFile, JSON.stringify(state, null, 2));
+            console.log("Kota 50 kredinin üzerinde; uyarı gerekmiyor.");
+            process.exit(0);
+          }
+          if (state.alerted) {
+            console.log("Bu kota dönemi için uyarı zaten gönderildi.");
+            process.exit(0);
+          }
+          if (!process.env.NTFY_TOPIC) {
+            console.log("NTFY_TOPIC sırrı eklenmedi; uygulama içi uyarı kullanılacak.");
+            process.exit(0);
+          }
+          const response = await fetch("https://ntfy.sh/" + encodeURIComponent(process.env.NTFY_TOPIC), {
+            method: "POST",
+            headers: {
+              "Title": "Tahminsel API kotası azalıyor",
+              "Priority": "urgent",
+              "Tags": "warning,chart_with_downwards_trend"
+            },
+            body: "Yalnızca " + remaining + " API kredisi kaldı. Yeni The Odds API anahtarını hazırlayabilirsin."
+          });
+          if (!response.ok) throw new Error("ntfy bildirimi gönderilemedi: HTTP " + response.status);
+          state.alerted = true;
+          state.lastUsed = used;
+          fs.writeFileSync(stateFile, JSON.stringify(state, null, 2));
+          console.log("API kota bildirimi gönderildi.");
+          NODE
+
       - name: Sonucu kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market-availability.json
+          git add data/market-availability.json data/quota-alert-state.json
           if git diff --cached --quiet; then
             echo "Yeni değişiklik yok."
           else
