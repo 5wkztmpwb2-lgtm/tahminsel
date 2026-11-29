@@ -37,6 +37,56 @@
     return name;
   }
 
+function getOutcomeComment(market, outcome) {
+  if (!market || !outcome || !Array.isArray(market.outcomes)) return null;
+
+  const samples = Number(market.samples);
+  if (!Number.isFinite(samples) || samples < 8) return null;
+
+  const current = Number(outcome.model_probability);
+  if (!Number.isFinite(current) || current < 0 || current > 100) return null;
+
+  const currentSide = side(outcome.name);
+  const currentLine = numberIn(outcome.name);
+
+  const comparable = market.outcomes.filter(item => {
+    if (item === outcome) return false;
+
+    const p = Number(item.model_probability);
+    if (!Number.isFinite(p) || p < 0 || p > 100) return false;
+
+    if (numberIn(item.name) !== currentLine) return false;
+
+    return side(item.name) !== currentSide;
+  });
+
+  if (!comparable.length) return null;
+
+  const opposing = Math.max(
+    ...comparable.map(item => Number(item.model_probability))
+  );
+
+  const difference = current - opposing;
+
+  if (difference >= 12 && current >= 60) {
+    return `Model bu seçeneği güçlü destekliyor (%${current.toFixed(1)}).`;
+  }
+
+  if (difference >= 5) {
+    return `Model bu seçeneğe sınırlı üstünlük veriyor (%${current.toFixed(1)}).`;
+  }
+
+  if (difference <= -12) {
+    return `Karşı seçenek daha güçlü. Bu seçeneğin olasılığı %${current.toFixed(1)}.`;
+  }
+
+  if (difference <= -5) {
+    return `Bu seçenek daha zayıf görünüyor (%${current.toFixed(1)}).`;
+  }
+
+  return `İki seçenek birbirine yakın (%${current.toFixed(1)}). Belirgin üstünlük yok.`;
+}
+
   function getDecisions(match, markets, oddsData, options) {
     const engine = root.TahminselBot;
 
@@ -91,8 +141,9 @@
 
   return {
     getDecisions,
-    findPick,
-    normalize,
-    side
+findPick,
+getOutcomeComment,
+normalize,
+side
   };
 });
