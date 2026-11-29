@@ -5,12 +5,18 @@ on:
   push:
     paths:
       - "data/market-availability.json"
+  workflow_run:
+    workflows:
+      - "Tahminsel Pazar Keşfi"
+    types:
+      - completed
 
 permissions:
   contents: write
 
 jobs:
   collect:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
 
     steps:
