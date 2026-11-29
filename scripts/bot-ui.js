@@ -107,39 +107,55 @@ function getOutcomeComment(market, outcome) {
     return engine.analyzeMarkets(joined, options);
   }
 
-  function findPick(decisions, market, outcome) {
-    if (!Array.isArray(decisions) || !market || !outcome) {
-      return null;
-    }
+function findPick(decisions, market, outcome) {
+  if (!Array.isArray(decisions) || !market || !outcome) {
+    return null;
+  }
 
-    const marketName = normalize(market.name);
-    const outcomeSide = side(outcome.name);
-    const outcomeLine = numberIn(outcome.name);
+  const marketName = normalize(market.name);
 
+  if (marketName.includes("dogru skor")) {
     for (const decision of decisions) {
       if (normalize(decision.market) !== marketName) continue;
       if (!decision.pick) continue;
 
-      if (decision.point !== null && decision.point !== undefined) {
-        if (
-          outcomeLine === null ||
-          Math.abs(outcomeLine - Number(decision.point)) > 0.000001
-        ) {
-          continue;
-        }
-      } else if (outcomeLine !== null) {
-        continue;
+      if (
+        normalize(decision.pick.selection) ===
+        normalize(outcome.name)
+      ) {
+        return decision;
       }
-
-      if (side(decision.pick.selection) !== outcomeSide) continue;
-
-      return decision;
     }
 
     return null;
   }
 
-  return {
+  const outcomeSide = side(outcome.name);
+  const outcomeLine = numberIn(outcome.name);
+
+  for (const decision of decisions) {
+    if (normalize(decision.market) !== marketName) continue;
+    if (!decision.pick) continue;
+
+    if (decision.point !== null && decision.point !== undefined) {
+      if (
+        outcomeLine === null ||
+        Math.abs(outcomeLine - Number(decision.point)) > 0.000001
+      ) {
+        continue;
+      }
+    } else if (outcomeLine !== null) {
+      continue;
+    }
+
+    if (side(decision.pick.selection) !== outcomeSide) continue;
+
+    return decision;
+  }
+
+  return null;
+}
+
     getDecisions,
 findPick,
 getOutcomeComment,
