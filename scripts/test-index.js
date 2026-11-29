@@ -35,5 +35,9 @@ assert.match(html, /data\/leagues\.json\?time=/, "Merkezi lig listesi uygulamaya
 assert.match(html, /BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ/, "Botun bağımsız pazar seçimleri ekranda gösterilmiyor.");
 assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
+assert.match(html, /72 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 72 saat olmalı.");
+assert.match(html, /const averageBook =/, "Oranlar tek ortak piyasa oranına indirgenmiyor.");
+assert.match(html, /visibleSelectionName/, "Oyuncu bahislerinde oyuncu adı görünür olmalı.");
+assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
 
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
