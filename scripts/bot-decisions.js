@@ -106,7 +106,9 @@
     if (name === "deplasman korner") {
       return { key: "alternate_team_totals_corners", type: "team", team: "away" };
     }
-
+if (name === "toplam sari kart") {
+  return { key: "alternate_totals_cards", type: "total" };
+}
     return null;
   }
 
