@@ -1,14 +1,457 @@
 {
-  "updatedAt": "2026-11-29T16:27:44.899Z",
-  "testedMatches": 0,
+  "updatedAt": "2026-11-29T16:36:05.545Z",
+  "testedMatches": 1,
   "source": "The Odds API",
-  "quota": null,
-  "results": [],
-  "failures": [
+  "quota": {
+    "remaining": "437",
+    "used": "63",
+    "lastCost": "7"
+  },
+  "results": [
     {
       "league": "eng.1",
       "match": "Arsenal - Manchester City",
-      "error": "HTTP 403: {\"message\":\"The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.\"}"
+      "eventId": "d20ede55e54ed7b55fdc36ca373727c0",
+      "kickoff": "2026-11-29T16:30:00Z",
+      "requestedMarkets": [
+        "btts",
+        "btts_h1",
+        "btts_h2",
+        "totals_h1",
+        "alternate_totals_corners",
+        "alternate_totals_cards",
+        "alternate_team_totals_corners"
+      ],
+      "bookmakers": [
+        {
+          "name": "Pinnacle",
+          "key": "pinnacle",
+          "updatedAt": null,
+          "markets": [
+            {
+              "key": "alternate_team_totals_corners",
+              "updatedAt": "2026-11-29T16:35:44Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "price": 1.62,
+                  "point": 4.5,
+                  "description": "Arsenal"
+                },
+                {
+                  "name": "Under",
+                  "price": 2.22,
+                  "point": 4.5,
+                  "description": "Arsenal"
+                },
+                {
+                  "name": "Over",
+                  "price": 2.05,
+                  "point": 4.5,
+                  "description": "Manchester City"
+                },
+                {
+                  "name": "Under",
+                  "price": 1.74,
+                  "point": 4.5,
+                  "description": "Manchester City"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_cards",
+              "updatedAt": "2026-11-29T16:35:44Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "price": 1.85,
+                  "point": 5,
+                  "description": null
+                },
+                {
+                  "name": "Over",
+                  "price": 1.32,
+                  "point": 4,
+                  "description": null
+                },
+                {
+                  "name": "Over",
+                  "price": 1.58,
+                  "point": 4.5,
+                  "description": null
+                },
+                {
+                  "name": "Over",
+                  "price": 2.19,
+                  "point": 5.5,
+                  "description": null
+                },
+                {
+                  "name": "Over",
+                  "price": 2.77,
+                  "point": 6,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.98,
+                  "point": 5,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 3.23,
+                  "point": 4,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 2.35,
+                  "point": 4.5,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.67,
+                  "point": 5.5,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.42,
+                  "point": 6,
+                  "description": null
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "updatedAt": "2026-11-29T16:35:44Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "price": 1.88,
+                  "point": 9.5,
+                  "description": null
+                },
+                {
+                  "name": "Over",
+                  "price": 1.53,
+                  "point": 8.5,
+                  "description": null
+                },
+                {
+                  "name": "Over",
+                  "price": 1.66,
+                  "point": 9,
+                  "description": null
+                },
+                {
+                  "name": "Over",
+                  "price": 2.11,
+                  "point": 10,
+                  "description": null
+                },
+                {
+                  "name": "Over",
+                  "price": 2.35,
+                  "point": 10.5,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.97,
+                  "point": 9.5,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 2.47,
+                  "point": 8.5,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 2.22,
+                  "point": 9,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.74,
+                  "point": 10,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.58,
+                  "point": 10.5,
+                  "description": null
+                }
+              ]
+            },
+            {
+              "key": "btts",
+              "updatedAt": "2026-11-29T16:35:44Z",
+              "outcomes": [
+                {
+                  "name": "Yes",
+                  "price": 1.59,
+                  "point": null,
+                  "description": null
+                },
+                {
+                  "name": "No",
+                  "price": 2.48,
+                  "point": null,
+                  "description": null
+                }
+              ]
+            },
+            {
+              "key": "btts_h1",
+              "updatedAt": "2026-11-29T16:35:44Z",
+              "outcomes": [
+                {
+                  "name": "Yes",
+                  "price": 4.05,
+                  "point": null,
+                  "description": null
+                },
+                {
+                  "name": "No",
+                  "price": 1.26,
+                  "point": null,
+                  "description": null
+                }
+              ]
+            },
+            {
+              "key": "totals_h1",
+              "updatedAt": "2026-11-29T16:35:44Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "price": 2.08,
+                  "point": 1.25,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.79,
+                  "point": 1.25,
+                  "description": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "1xBet",
+          "key": "onexbet",
+          "updatedAt": null,
+          "markets": [
+            {
+              "key": "btts",
+              "updatedAt": "2026-11-29T16:29:22Z",
+              "outcomes": [
+                {
+                  "name": "Yes",
+                  "price": 1.56,
+                  "point": null,
+                  "description": null
+                },
+                {
+                  "name": "No",
+                  "price": 2.43,
+                  "point": null,
+                  "description": null
+                }
+              ]
+            },
+            {
+              "key": "btts_h1",
+              "updatedAt": "2026-11-29T16:28:56Z",
+              "outcomes": [
+                {
+                  "name": "Yes",
+                  "price": 3.58,
+                  "point": null,
+                  "description": null
+                },
+                {
+                  "name": "No",
+                  "price": 1.29,
+                  "point": null,
+                  "description": null
+                }
+              ]
+            },
+            {
+              "key": "btts_h2",
+              "updatedAt": "2026-11-29T16:28:56Z",
+              "outcomes": [
+                {
+                  "name": "Yes",
+                  "price": 2.68,
+                  "point": null,
+                  "description": null
+                },
+                {
+                  "name": "No",
+                  "price": 1.47,
+                  "point": null,
+                  "description": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MyBookie.ag",
+          "key": "mybookieag",
+          "updatedAt": null,
+          "markets": [
+            {
+              "key": "alternate_totals_cards",
+              "updatedAt": "2026-11-29T16:35:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "price": 2.1,
+                  "point": 5.5,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.65,
+                  "point": 5.5,
+                  "description": null
+                }
+              ]
+            },
+            {
+              "key": "btts",
+              "updatedAt": "2026-11-29T16:35:00Z",
+              "outcomes": [
+                {
+                  "name": "Yes",
+                  "price": 1.55,
+                  "point": null,
+                  "description": null
+                },
+                {
+                  "name": "No",
+                  "price": 2.35,
+                  "point": null,
+                  "description": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "William Hill",
+          "key": "williamhill",
+          "updatedAt": null,
+          "markets": [
+            {
+              "key": "btts",
+              "updatedAt": "2026-11-29T16:30:39Z",
+              "outcomes": [
+                {
+                  "name": "Yes",
+                  "price": 1.53,
+                  "point": null,
+                  "description": null
+                },
+                {
+                  "name": "No",
+                  "price": 2.38,
+                  "point": null,
+                  "description": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Matchbook",
+          "key": "matchbook",
+          "updatedAt": null,
+          "markets": [
+            {
+              "key": "btts",
+              "updatedAt": "2026-11-29T16:35:39Z",
+              "outcomes": [
+                {
+                  "name": "Yes",
+                  "price": 1.66,
+                  "point": null,
+                  "description": null
+                },
+                {
+                  "name": "No",
+                  "price": 2.48,
+                  "point": null,
+                  "description": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GTbets",
+          "key": "gtbets",
+          "updatedAt": null,
+          "markets": [
+            {
+              "key": "totals_h1",
+              "updatedAt": "2026-11-29T16:28:51Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "price": 2.41,
+                  "point": 1.5,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.54,
+                  "point": 1.5,
+                  "description": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BetOnline.ag",
+          "key": "betonlineag",
+          "updatedAt": null,
+          "markets": [
+            {
+              "key": "totals_h1",
+              "updatedAt": "2026-11-29T16:27:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "price": 2.06,
+                  "point": 1.25,
+                  "description": null
+                },
+                {
+                  "name": "Under",
+                  "price": 1.78,
+                  "point": 1.25,
+                  "description": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "failures": []
 }
