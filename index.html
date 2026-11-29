@@ -1157,6 +1157,31 @@ function setMatchView(view) {
   renderMatches();
 }
 
+function isMatchCompleted(match) {
+  if (match.completed === true || match.completed === "true") {
+    return true;
+  }
+
+  const status = String(match.status || "").toLowerCase();
+
+  if (/final|full time|after extra time|after penalties|maç sona erdi|tamamlandı|bitti/.test(status)) {
+    return true;
+  }
+
+  if (/live|in progress|halftime|half time|extra time|penalty|oynanıyor|canlı|devre arası/.test(status)) {
+    return false;
+  }
+
+  if (/scheduled|postponed|cancelled|canceled|suspended|delayed|ertelendi|iptal/.test(status)) {
+    return false;
+  }
+
+  const kickoff = Date.parse(match.date);
+
+  return Number.isFinite(kickoff) &&
+    Date.now() - kickoff >= 4 * 60 * 60 * 1000;
+}
+
 function renderMatches() {
   const all = getMatches().filter(match =>
     selectedLeague === null ||
@@ -1164,11 +1189,11 @@ function renderMatches() {
   );
 
   const upcoming = all
-    .filter(match => !match.completed)
+    .filter(match => !isMatchCompleted(match))
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 
   const played = all
-    .filter(match => match.completed)
+    .filter(isMatchCompleted)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
   const matches =
@@ -1205,7 +1230,7 @@ function renderMatches() {
 
                 <div class="meta">
                   ${
-                    match.completed
+                    isMatchCompleted(match)
                       ? `${safe(match.homeScore)} - ${safe(match.awayScore)} · Oynandı`
                       : `${safe(formatDate(match.date))} · ${getMarkets(match).length} pazar/model çıktısı`
                   }
@@ -1217,7 +1242,6 @@ function renderMatches() {
     }
   `;
 }
-
 function selectMatch(id) {
   selectedMatch = String(id);
   selectedCategory = "Tümü";
