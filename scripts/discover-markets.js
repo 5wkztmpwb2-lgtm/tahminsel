@@ -151,7 +151,7 @@ function extractMarkets(data) {
     .map(book => ({
       name: book.title,
       key: book.key,
-      markets: (book.markets || []).map(market => ({
+      markets: (book.markets || []).filter(market => !String(market.key).startsWith("player_")).map(market => ({
         key: market.key,
         updatedAt: market.last_update || null
       }))
