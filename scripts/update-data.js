@@ -85,24 +85,25 @@ async function getMatches(league, date) {
     const homeScore = numericScore(home.score);
     const awayScore = numericScore(away.score);
     const statusType = event.status?.type || {};
+
     const completed =
       statusType.completed === true ||
       statusType.state === "post";
 
     return {
       id: `${league.slug}-${event.id}`,
-      event_id: String(event.id),
+      eventId: String(event.id),
       league: data.leagues?.[0]?.name || league.name,
-      league_slug: league.slug,
+      leagueSlug: league.slug,
       home: home.team?.displayName || home.team?.name || "",
       away: away.team?.displayName || away.team?.name || "",
-      home_team_id: home.team?.id || null,
-      away_team_id: away.team?.id || null,
+      homeTeamId: home.team?.id || null,
+      awayTeamId: away.team?.id || null,
       date: event.date || "",
       status: statusType.description || "",
       completed,
-      home_score: homeScore,
-      away_score: awayScore,
+      homeScore,
+      awayScore,
       winner:
         completed && homeScore !== null && awayScore !== null
           ? homeScore > awayScore
@@ -180,11 +181,11 @@ async function main() {
     ...new Map(results.map(match => [match.id, match])).values()
   ].sort((a, b) => a.date.localeCompare(b.date));
 
-  const completedMatches = uniqueMatches.filter(
+  const history = uniqueMatches.filter(
     match =>
       match.completed &&
-      match.home_score !== null &&
-      match.away_score !== null
+      match.homeScore !== null &&
+      match.awayScore !== null
   );
 
   const output = {
@@ -196,9 +197,9 @@ async function main() {
     requests_total: tasks.length,
     requests_failed: failures.length,
     matches_count: uniqueMatches.length,
-    completed_matches_count: completedMatches.length,
-    matches_with_scores_count: completedMatches.length,
-    matches: uniqueMatches
+    completed_matches_count: history.length,
+    matches: uniqueMatches,
+    history
   };
 
   const file = path.join(process.cwd(), "data", "latest.json");
@@ -209,7 +210,7 @@ async function main() {
   console.log(`Başarılı istek: ${tasks.length - failures.length}`);
   console.log(`Başarısız istek: ${failures.length}`);
   console.log(`Toplam maç: ${uniqueMatches.length}`);
-  console.log(`Skorlu tamamlanmış maç: ${completedMatches.length}`);
+  console.log(`Geçmiş sonuç verisi: ${history.length}`);
 
   if (failures.length) {
     console.log("İlk hata örnekleri:", failures.slice(0, 10));
@@ -220,3 +221,4 @@ main().catch(error => {
   console.error("Tahminsel hata:", error);
   process.exit(1);
 });
+
