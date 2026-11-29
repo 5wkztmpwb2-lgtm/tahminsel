@@ -350,47 +350,82 @@ function average(values) {
     : 0;
 }
 
+  
 function calculateModel(match) {
   const history = getModelHistory();
+  const matchDate = Date.parse(match.date);
 
+  if (!Number.isFinite(matchDate)) return null;
+
+  // Yalnızca aynı ligde, tahmin maçından önce oynanmış maçlar.
   const leagueHistory = history.filter(m =>
-    m.leagueSlug === match.leagueSlug
+    m.leagueSlug === match.leagueSlug &&
+    Number.isFinite(Date.parse(m.date)) &&
+    Date.parse(m.date) < matchDate
   );
 
   if (leagueHistory.length < 8) return null;
 
-  const leagueHome = average(leagueHistory.map(m => Number(m.homeScore)));
-  const leagueAway = average(leagueHistory.map(m => Number(m.awayScore)));
+  const leagueHome = average(
+    leagueHistory.map(m => Number(m.homeScore))
+  );
+  const leagueAway = average(
+    leagueHistory.map(m => Number(m.awayScore))
+  );
 
   if (leagueHome <= 0 || leagueAway <= 0) return null;
 
-  const homeGames = leagueHistory.filter(m =>
-    String(m.homeTeamId) === String(match.homeTeamId)
-  );
+  // Takımın hem evinde hem deplasmanda oynadığı bütün maçlar.
+  const getTeamStats = teamId => {
+    const games = leagueHistory.filter(m =>
+      String(m.homeTeamId) === String(teamId) ||
+      String(m.awayTeamId) === String(teamId)
+    );
 
-  const awayGames = leagueHistory.filter(m =>
-    String(m.awayTeamId) === String(match.awayTeamId)
-  );
+    let scored = 0;
+    let conceded = 0;
 
-  const homeConceded = average(homeGames.map(m => Number(m.awayScore)));
-  const homeScored = average(homeGames.map(m => Number(m.homeScore)));
+    games.forEach(m => {
+      if (String(m.homeTeamId) === String(teamId)) {
+        scored += Number(m.homeScore);
+        conceded += Number(m.awayScore);
+      } else {
+        scored += Number(m.awayScore);
+        conceded += Number(m.homeScore);
+      }
+    });
 
-  const awayScored = average(awayGames.map(m => Number(m.awayScore)));
-  const awayConceded = average(awayGames.map(m => Number(m.homeScore)));
+    return {
+      games: games.length,
+      scored: games.length ? scored / games.length : 0,
+      conceded: games.length ? conceded / games.length : 0
+    };
+  };
 
-  // Az maç oynayan takımların ortalamaları lig ortalamasına yaklaştırılır.
-  const shrink = (teamAverage, leagueAverage, count) => {
+  const homeTeam = getTeamStats(match.homeTeamId);
+  const awayTeam = getTeamStats(match.awayTeamId);
+
+  // Az maç oynayan takımların değerlerini lig ortalamasına yaklaştır.
+  const leagueAverage = (leagueHome + leagueAway) / 2;
+
+  const shrink = (teamAverage, count) => {
     if (!count) return leagueAverage;
     return (
       teamAverage * count + leagueAverage * 5
     ) / (count + 5);
   };
 
-  const hAttack = shrink(homeScored, leagueHome, homeGames.length) / leagueHome;
-  const hDefense = shrink(homeConceded, leagueAway, homeGames.length) / leagueAway;
+  const hAttack =
+    shrink(homeTeam.scored, homeTeam.games) / leagueAverage;
 
-  const aAttack = shrink(awayScored, leagueAway, awayGames.length) / leagueAway;
-  const aDefense = shrink(awayConceded, leagueHome, awayGames.length) / leagueHome;
+  const hDefense =
+    shrink(homeTeam.conceded, homeTeam.games) / leagueAverage;
+
+  const aAttack =
+    shrink(awayTeam.scored, awayTeam.games) / leagueAverage;
+
+  const aDefense =
+    shrink(awayTeam.conceded, awayTeam.games) / leagueAverage;
 
   const expectedHome = clamp(
     leagueHome * hAttack * aDefense,
@@ -451,8 +486,8 @@ function calculateModel(match) {
     expectedHome: Number(expectedHome.toFixed(2)),
     expectedAway: Number(expectedAway.toFixed(2)),
     leagueSamples: leagueHistory.length,
-    homeSamples: homeGames.length,
-    awaySamples: awayGames.length
+    homeSamples: homeTeam.games,
+    awaySamples: awayTeam.games
   };
 }
 
