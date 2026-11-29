@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "data/latest.json"
+      - "scripts/discover-markets.js"
   workflow_run:
     workflows:
       - "Tahminsel Otomatik Veri Güncelleme"
@@ -39,7 +40,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          node <<'NODE'
+          node --input-type=module <<'NODE'
           import fs from "node:fs";
           const file = "data/market-availability.json";
           const stateFile = "data/quota-alert-state.json";
@@ -73,11 +74,11 @@ jobs:
           const response = await fetch("https://ntfy.sh/" + encodeURIComponent(process.env.NTFY_TOPIC), {
             method: "POST",
             headers: {
-              "Title": "Tahminsel API kotası azalıyor",
+              "Title": remaining <= 0 ? "Tahminsel API kotası tükendi" : "Tahminsel API kotası azalıyor",
               "Priority": "urgent",
               "Tags": "warning,chart_with_downwards_trend"
             },
-            body: "Yalnızca " + remaining + " API kredisi kaldı. Yeni The Odds API anahtarını hazırlayabilirsin."
+            body: remaining <= 0 ? "Yeni API anahtarı eklenene kadar gerçek bahis oranları güncellenemeyecek." : "Yalnızca " + remaining + " API kredisi kaldı. Yeni The Odds API anahtarını hazırlayabilirsin."
           });
           if (!response.ok) throw new Error("ntfy bildirimi gönderilemedi: HTTP " + response.status);
           state.alerted = true;
