@@ -738,7 +738,8 @@
     if (best.edge < config.minEdge) {
       return {
         pick: null,
-        reason: "Oran avantajı yetersiz",
+        preferred: best,
+        reason: "Model tercihi var; oran avantajı yeterli değil",
         samples
       };
     }
@@ -746,14 +747,16 @@
     if (best.expectedValue < config.minExpectedValue) {
       return {
         pick: null,
-        reason: "Beklenen değer yetersiz",
+        preferred: best,
+        reason: "Model tercihi var; beklenen değer eşiği karşılanmadı",
         samples
       };
     }
 
     return {
       pick: best,
-      reason: "Uygun seçim bulundu",
+      preferred: best,
+      reason: "Oran avantajı ve beklenen değer uygun",
       samples
     };
   }
