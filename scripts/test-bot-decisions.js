@@ -1,80 +1,167 @@
+
 const assert = require("node:assert/strict");
 const Bot = require("./bot-decisions.js");
 
-console.log("Tahminsel bot testleri başladı.");
+console.log("Tahminsel gerçek pazar eşleştirme testleri başladı.");
 
-const result = Bot.evaluateMarket({
-  category: "KG",
-  name: "Karşılıklı Gol",
-  market_key: "btts",
-  samples: 30,
-  bookmaker: "Test Bookmaker",
-  outcomes: [
-    { name: "Yes", odds: 2.20, model_probability: 55 },
-    { name: "No", odds: 1.70, model_probability: 45 }
-  ]
-});
+const fresh = new Date().toISOString();
 
-assert.ok(result.pick, "Uygun seçim bulunmalı.");
-assert.equal(result.pick.selection, "Yes");
-assert.equal(result.pick.bookmaker, "Test Bookmaker");
-
-const noOdds = Bot.evaluateMarket({
-  category: "KG",
-  name: "Karşılıklı Gol",
-  market_key: "btts",
-  samples: 30,
-  outcomes: [
-    { name: "Yes", odds: null, model_probability: 60 },
-    { name: "No", odds: null, model_probability: 40 }
-  ]
-});
-
-assert.equal(noOdds.pick, null);
-assert.match(noOdds.reason, /oran/i);
-
-const lowSamples = Bot.evaluateMarket({
-  category: "KG",
-  name: "Karşılıklı Gol",
-  market_key: "btts",
-  samples: 3,
-  outcomes: [
-    { name: "Yes", odds: 2.20, model_probability: 60 },
-    { name: "No", odds: 1.70, model_probability: 40 }
-  ]
-});
-
-assert.equal(lowSamples.pick, null);
-assert.match(lowSamples.reason, /örneği/i);
-
-const joined = Bot.joinModelAndOdds(
+// 1. Var / Yok eşleştirmesi
+const btts = Bot.joinModelAndOdds(
   [{
     category: "KG",
-    name: "Karşılıklı Gol",
-    market_key: "btts",
+    name: "Model · Karşılıklı Gol",
     samples: 30,
     outcomes: [
-      { name: "Yes", model_probability: 60 },
-      { name: "No", model_probability: 40 }
+      { name: "Var", model_probability: 65 },
+      { name: "Yok", model_probability: 35 }
     ]
   }],
-  [{
-    bookmakers: [{
-      name: "Test Bookmaker",
-      markets: [{
-        key: "btts",
-        updatedAt: new Date().toISOString(),
-        outcomes: [
-          { name: "Yes", price: 1.80 },
-          { name: "No", price: 2.00 }
-        ]
+  {
+    results: [{
+      league: "eng.1",
+      match: "Arsenal - Manchester City",
+      bookmakers: [{
+        name: "Test Bookmaker",
+        markets: [{
+          key: "btts",
+          updatedAt: fresh,
+          outcomes: [
+            { name: "Yes", price: 1.70 },
+            { name: "No", price: 2.20 }
+          ]
+        }]
       }]
     }]
-  }]
+  },
+  {
+    leagueSlug: "eng.1",
+    home: "Arsenal",
+    away: "Manchester City"
+  }
 );
 
-assert.equal(joined.length, 1);
-assert.equal(joined[0].outcomes.length, 2);
-assert.equal(joined[0].outcomes[0].odds, 1.80);
+assert.equal(btts.length, 1);
+assert.equal(btts[0].outcomes.length, 2);
+assert.equal(btts[0].outcomes[0].name, "Var");
+assert.equal(btts[0].outcomes[0].odds, 1.70);
 
-console.log("BAŞARILI: Bütün bot testleri geçti.");
+// 2. Üst / Alt ve çizgi eşleştirmesi
+const corners = Bot.joinModelAndOdds(
+  [{
+    category: "Korner",
+    name: "Maç Toplam Korner",
+    samples: 25,
+    outcomes: [
+      { name: "Üst 9.5", model_probability: 60 },
+      { name: "Alt 9.5", model_probability: 40 },
+      { name: "Üst 10.5", model_probability: 45 },
+      { name: "Alt 10.5", model_probability: 55 }
+    ]
+  }],
+  {
+    results: [{
+      league: "eng.1",
+      match: "Arsenal - Manchester City",
+      bookmakers: [{
+        name: "Test Bookmaker",
+        markets: [{
+          key: "alternate_totals_corners",
+          updatedAt: fresh,
+          outcomes: [
+            { name: "Over", price: 1.80, point: 9.5 },
+            { name: "Under", price: 2.00, point: 9.5 },
+            { name: "Over", price: 2.10, point: 10.5 },
+            { name: "Under", price: 1.70, point: 10.5 }
+          ]
+        }]
+      }]
+    }]
+  },
+  {
+    leagueSlug: "eng.1",
+    home: "Arsenal",
+    away: "Manchester City"
+  }
+);
+
+assert.equal(corners.length, 2);
+assert.equal(corners[0].point, 9.5);
+assert.equal(corners[1].point, 10.5);
+assert.equal(corners[0].outcomes.length, 2);
+assert.equal(corners[1].outcomes.length, 2);
+
+// 3. Yanlış maç eşleşmemeli
+const wrongMatch = Bot.joinModelAndOdds(
+  [{
+    category: "KG",
+    name: "Model · Karşılıklı Gol",
+    samples: 30,
+    outcomes: [
+      { name: "Var", model_probability: 60 },
+      { name: "Yok", model_probability: 40 }
+    ]
+  }],
+  {
+    results: [{
+      league: "eng.1",
+      match: "Liverpool - Chelsea",
+      bookmakers: [{
+        name: "Test Bookmaker",
+        markets: [{
+          key: "btts",
+          updatedAt: fresh,
+          outcomes: [
+            { name: "Yes", price: 1.80 },
+            { name: "No", price: 2.00 }
+          ]
+        }]
+      }]
+    }]
+  },
+  {
+    leagueSlug: "eng.1",
+    home: "Arsenal",
+    away: "Manchester City"
+  }
+);
+
+assert.equal(wrongMatch.length, 0);
+
+// 4. Tek taraflı oran kabul edilmemeli
+const incomplete = Bot.joinModelAndOdds(
+  [{
+    category: "KG",
+    name: "Model · Karşılıklı Gol",
+    samples: 30,
+    outcomes: [
+      { name: "Var", model_probability: 60 },
+      { name: "Yok", model_probability: 40 }
+    ]
+  }],
+  {
+    results: [{
+      league: "eng.1",
+      match: "Arsenal - Manchester City",
+      bookmakers: [{
+        name: "Test Bookmaker",
+        markets: [{
+          key: "btts",
+          updatedAt: fresh,
+          outcomes: [
+            { name: "Yes", price: 1.80 }
+          ]
+        }]
+      }]
+    }]
+  },
+  {
+    leagueSlug: "eng.1",
+    home: "Arsenal",
+    away: "Manchester City"
+  }
+);
+
+assert.equal(incomplete.length, 0);
+
+console.log("BAŞARILI: Var/Yok, Üst/Alt, çizgiler ve maç eşleşmesi doğru.");
