@@ -1,216 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahminsel V5</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#080e19;
+  --panel:#111c2e;
+  --panel2:#192740;
+  --line:#293b57;
+  --text:#edf4ff;
+  --muted:#8fa2bd;
+  --green:#55e0b5;
+  --blue:#76a9ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:18px 20px;background:#101a2b;
+  border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  align-items:center;position:sticky;top:0;z-index:5;
+}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:var(--green)}
+.version{font-size:11px;color:var(--green)}
+main{max-width:1100px;margin:25px auto;padding:0 15px}
+h1{font-size:25px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:22px}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:15px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;overflow:hidden;
+}
+.panel-title{
+  padding:15px;font-weight:bold;
+  border-bottom:1px solid var(--line);
+}
+.league-list{padding:8px}
+.league{
+  width:100%;padding:13px;margin:3px 0;
+  border:0;border-radius:9px;background:transparent;
+  color:var(--text);text-align:left;cursor:pointer;
+}
+.league:hover,.league.active{background:var(--panel2);color:var(--green)}
+.match-list{padding:10px}
+.match{
+  width:100%;padding:15px;margin-bottom:9px;
+  border:1px solid var(--line);border-radius:12px;
+  background:#142137;color:var(--text);
+  text-align:left;cursor:pointer;
+}
+.match:hover,.match.active{border-color:var(--green)}
+.teams{font-size:15px;font-weight:bold}
+.meta{font-size:11px;color:var(--muted);margin-top:7px}
+.detail{padding:15px}
+.back{
+  border:1px solid var(--line);background:var(--panel2);
+  color:var(--text);padding:9px 13px;border-radius:8px;
+  cursor:pointer;margin-bottom:15px;
+}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.tab{
+  border:1px solid var(--line);border-radius:25px;
+  background:#142137;color:var(--muted);
+  padding:8px 12px;font-size:12px;cursor:pointer;
+}
+.tab.active{background:#164538;color:var(--green);border-color:var(--green)}
+.market{
+  border:1px solid var(--line);border-radius:11px;
+  overflow:hidden;margin:10px 0;background:#101a2b;
+}
+.market-title{padding:13px;background:#192740;font-weight:bold}
+.selections{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:8px;padding:10px;
+}
+.selection{
+  padding:11px;background:#0b1422;
+  border:1px solid var(--line);border-radius:8px;
+}
+.selection-name{font-size:13px;font-weight:bold}
+.odds{color:var(--green);font-weight:bold;margin-top:6px}
+.prob{font-size:11px;color:var(--muted);margin-top:4px}
+.empty{padding:35px;text-align:center;color:var(--muted)}
+.notice{
+  padding:12px;border:1px dashed var(--line);
+  border-radius:9px;color:var(--muted);
+  font-size:12px;margin-top:15px;
+}
+@media(max-width:700px){
+ .layout{grid-template-columns:1fr}
+ .league-list{display:flex;overflow-x:auto}
+ .league{min-width:max-content;width:auto}
+}
+</style>
+</head>
+<body>
 
-const fs = require("node:fs");
-const path = require("node:path");
+<header>
+  <div class="logo">TAHMIN<span>SEL</span></div>
+  <div class="version">V5 FOOTBALL INTELLIGENCE</div>
+</header>
 
-const BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
-const CATALOG = "https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=500";
+<main>
+  <h1>Maç ve Bahis Merkezi</h1>
+  <div class="subtitle">Ligleri seç, maçları incele, bahis pazarlarını görüntüle.</div>
 
-const DAYS_BACK = 14;
-const DAYS_AHEAD = 7;
-const CONCURRENCY = 8;
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-title">LİGLER</div>
+      <div id="leagueList" class="league-list">
+        <div class="empty">Ligler yükleniyor...</div>
+      </div>
+    </section>
 
-async function getJSON(url) {
-  let lastError;
+    <section class="panel">
+      <div class="panel-title" id="rightTitle">MAÇLAR</div>
+      <div id="content">
+        <div class="empty">Veri bekleniyor...</div>
+      </div>
+    </section>
+  </div>
+</main>
 
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const response = await fetch(url, {
-        headers: { "User-Agent": "Tahminsel/5.2" },
-        signal: AbortSignal.timeout(20000)
-      });
+<script>
+let database={matches:[]};
+let selectedLeague=null;
+let selectedMatch=null;
+let selectedCategory="Tümü";
 
-      if (!response.ok) {
-        const error = new Error(`HTTP ${response.status}`);
-        if (response.status < 500 && response.status !== 429) throw error;
-        lastError = error;
-      } else {
-        return await response.json();
-      }
-    } catch (error) {
-      if (/HTTP 4\d\d/.test(error.message) && !/HTTP 429/.test(error.message)) {
-        throw error;
-      }
-      lastError = error;
-    }
+const $=id=>document.getElementById(id);
 
-    await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
-  }
-
-  throw lastError;
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-function dateCode(date) {
-  return date.toISOString().slice(0, 10).replace(/-/g, "");
+function getMatches(){
+ return Array.isArray(database.matches)?database.matches:[];
 }
 
-function getSlug(item) {
-  const ref = item.$ref || item.href || "";
-  const match = ref.match(/\/leagues\/([^/?]+)/);
-  return match ? match[1] : null;
+function getLeague(match){
+ return match.league||"Diğer Ligler";
 }
 
-async function discoverLeagues() {
-  const catalog = await getJSON(CATALOG);
-
-  return (catalog.items || [])
-    .map(item => ({
-      slug: getSlug(item),
-      name: item.name || item.abbreviation || getSlug(item)
-    }))
-    .filter(item => item.slug);
+function getMarkets(match){
+ return Array.isArray(match.markets)?match.markets:[];
 }
 
-async function getMatches(league, date) {
-  const url =
-    `${BASE}/${encodeURIComponent(league.slug)}` +
-    `/scoreboard?dates=${date}`;
+function render(){
+ renderLeagues();
 
-  const data = await getJSON(url);
-
-  return (data.events || []).map(event => {
-    const competition = event.competitions?.[0];
-    const competitors = competition?.competitors || [];
-
-    const home = competitors.find(t => t.homeAway === "home");
-    const away = competitors.find(t => t.homeAway === "away");
-
-    if (!home || !away) return null;
-
-    const homeScore = home.score;
-    const awayScore = away.score;
-    const completed = event.status?.type?.completed === true;
-
-    const validScore =
-      homeScore !== undefined &&
-      homeScore !== null &&
-      String(homeScore).trim() !== "" &&
-      awayScore !== undefined &&
-      awayScore !== null &&
-      String(awayScore).trim() !== "" &&
-      Number.isFinite(Number(homeScore)) &&
-      Number.isFinite(Number(awayScore));
-
-    return {
-      id: `${league.slug}-${event.id}`,
-      eventId: String(event.id),
-      league: data.leagues?.[0]?.name || league.name,
-      leagueSlug: league.slug,
-      home: home.team?.displayName || home.team?.name || "",
-      away: away.team?.displayName || away.team?.name || "",
-      homeTeamId: home.team?.id || null,
-      awayTeamId: away.team?.id || null,
-      homeScore: validScore ? Number(homeScore) : null,
-      awayScore: validScore ? Number(awayScore) : null,
-      date: event.date || "",
-      status: event.status?.type?.description || "",
-      completed,
-      markets: []
-    };
-  }).filter(match => match && match.home && match.away);
+ if(selectedMatch!==null){
+  renderMatch();
+ }else{
+  renderMatches();
+ }
 }
 
-async function runPool(items, worker) {
-  const results = [];
-  const failures = [];
-  let index = 0;
+function renderLeagues(){
+ const leagues=[...new Set(getMatches().map(getLeague))].sort();
 
-  async function runWorker() {
-    while (index < items.length) {
-      const item = items[index++];
-
-      try {
-        results.push(...await worker(item));
-      } catch (error) {
-        failures.push({
-          league: item.league.name,
-          date: item.date,
-          error: error.message
-        });
-      }
-    }
-  }
-
-  await Promise.all(
-    Array.from(
-      { length: Math.min(CONCURRENCY, items.length) },
-      () => runWorker()
-    )
-  );
-
-  return { results, failures };
+ $("leagueList").innerHTML=leagues.length
+ ?leagues.map(league=>{
+  const count=getMatches().filter(m=>getLeague(m)===league).length;
+  return `
+  <button class="league ${selectedLeague===league?"active":""}"
+   onclick="selectLeague('${safe(league)}')">
+   ${safe(league)} <span style="float:right">${count}</span>
+  </button>`;
+ }).join("")
+ :'<div class="empty">Henüz lig verisi yok.</div>';
 }
 
-async function main() {
-  console.log("Lig kataloğu taranıyor...");
-
-  const leagues = await discoverLeagues();
-  console.log(`Bulunan lig sayısı: ${leagues.length}`);
-
-  const dates = [];
-
-  for (let i = -DAYS_BACK; i <= DAYS_AHEAD; i++) {
-    const day = new Date();
-    day.setUTCDate(day.getUTCDate() + i);
-    dates.push(dateCode(day));
-  }
-
-  const tasks = [];
-
-  for (const league of leagues) {
-    for (const date of dates) {
-      tasks.push({ league, date });
-    }
-  }
-
-  console.log(`Toplam veri isteği: ${tasks.length}`);
-
-  const { results, failures } = await runPool(
-    tasks,
-    task => getMatches(task.league, task.date)
-  );
-
-  const uniqueMatches = [
-    ...new Map(results.map(match => [match.id, match])).values()
-  ];
-
-  const history = uniqueMatches
-    .filter(match => match.completed &&
-      match.homeScore !== null &&
-      match.awayScore !== null)
-    .sort((a, b) => a.date.localeCompare(b.date));
-
-  const matches = uniqueMatches
-    .filter(match => !match.completed)
-    .sort((a, b) => a.date.localeCompare(b.date));
-
-  const output = {
-    updated_at: new Date().toISOString(),
-    source: "ESPN public soccer API",
-    discovered_leagues: leagues.length,
-    requests_total: tasks.length,
-    requests_failed: failures.length,
-    matches_count: matches.length,
-    history_count: history.length,
-    matches,
-    history
-  };
-
-  const file = path.join(process.cwd(), "data", "latest.json");
-
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(output, null, 2));
-
-  console.log(`Başarılı istek: ${tasks.length - failures.length}`);
-  console.log(`Başarısız istek: ${failures.length}`);
-  console.log(`Gelecek / tamamlanmamış maç: ${matches.length}`);
-  console.log(`Geçmiş sonuç verisi: ${history.length}`);
-
-  if (failures.length) {
-    console.log("İlk hata örnekleri:", failures.slice(0, 10));
-  }
+function selectLeague(league){
+ selectedLeague=league;
+ selectedMatch=null;
+ render();
 }
 
-main().catch(error => {
-  console.error("Tahminsel hata:", error);
-  process.exit(1);
-});
+function renderMatches(){
+ const matches=getMatches().filter(m=>
+  selectedLeague===null||getLeague(m)===selectedLeague
+ );
+
+ $("rightTitle").textContent=selectedLeague||"TÜM MAÇLAR";
+
+ $("content").innerHTML=matches.length
+ ?'<div class="match-list">'+matches.map(match=>`
+  <button class="match" onclick="selectMatch('${safe(match.id)}')">
+   <div class="teams">
+    ${safe(match.home)} - ${safe(match.away)}
+   </div>
+   <div class="meta">
+    ${safe(match.date||"Tarih belirtilmedi")}
+    · ${getMarkets(match).length} bahis pazarı
+   </div>
+  </button>
+ `).join("")+'</div>'
+ :'<div class="empty">Bu ligde maç bulunamadı.</div>';
+}
+
+function selectMatch(id){
+ selectedMatch=String(id);
+ selectedCategory="Tümü";
+ renderMatch();
+}
+
+function renderMatch(){
+ const match=getMatches().find(m=>String(m.id)===selectedMatch);
+ if(!match)return;
+
+ const markets=getMarkets(match);
+ const categories=["Tümü",...new Set(
+  markets.map(m=>m.category||"Diğer")
+ )];
+
+ const filtered=selectedCategory==="Tümü"
+ ?markets
+ :markets.filter(m=>(m.category||"Diğer")===selectedCategory);
+
+ $("rightTitle").textContent="BAHİS PAZARLARI";
+
+ $("content").innerHTML=`
+ <div class="detail">
+  <button class="back" onclick="goBack()">← Maçlara dön</button>
+
+  <h2>${safe(match.home)} - ${safe(match.away)}</h2>
+  <div class="meta">${safe(getLeague(match))}</div>
+
+  <div class="tabs">
+   ${categories.map(c=>`
+    <button class="tab ${selectedCategory===c?"active":""}"
+     onclick="selectCategory('${safe(c)}')">
+     ${safe(c)}
+    </button>
+   `).join("")}
+  </div>
+
+  ${filtered.length?filtered.map(market=>`
+   <div class="market">
+    <div class="market-title">${safe(market.name||"Bahis pazarı")}</div>
+    <div class="selections">
+     ${(market.outcomes||[]).map(outcome=>`
+      <div class="selection">
+       <div class="selection-name">${safe(outcome.name)}</div>
+       <div class="odds">
+        ${outcome.odds??"—"}
+       </div>
+       <div class="prob">
+        ${outcome.model_probability==null
+         ?"Model tahmini mevcut değil"
+         :"Model: "+safe(outcome.model_probability)+"%"}
+       </div>
+      </div>
+     `).join("")}
+    </div>
+   </div>
+  `).join(""):'<div class="empty">Bu kategoride bahis bulunamadı.</div>'}
+
+  <div class="notice">
+   Bahis oranları ve model tahminleri ayrı tutulur.
+   Yeterli geçmiş veri bulunmayan pazarlarda model olasılığı gösterilmez.
+  </div>
+ </div>`;
+}
+
+function selectCategory(category){
+ selectedCategory=category;
+ renderMatch();
+}
+
+function goBack(){
+ selectedMatch=null;
+ renderMatches();
+}
+
+async function loadData(){
+ try{
+  const response=await fetch("data/latest.json?time="+Date.now());
+  if(!response.ok)throw new Error("Veri dosyası bulunamadı");
+  database=await response.json();
+  render();
+ }catch(error){
+  $("content").innerHTML=
+   '<div class="empty">Henüz veri kaynağı bağlanmadı. Maç verileri eklendiğinde burada görünecek.</div>';
+  $("leagueList").innerHTML=
+   '<div class="empty">Veri bekleniyor.</div>';
+ }
+}
+
+loadData();
+setInterval(loadData,300000);
+</script>
+</body>
+</html>
