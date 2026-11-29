@@ -748,7 +748,25 @@ function addHalfBttsMarket(match, rows, half) {
 
 function statsMarkets(match, rows) {
   const markets = [];
+  const correctScoreMarket = buildCorrectScoreMarket(
+    match,
+    rows,
+    0
+  );
 
+  const firstHalfScoreMarket = buildCorrectScoreMarket(
+    match,
+    rows,
+    1
+  );
+
+  if (correctScoreMarket) {
+    markets.push(correctScoreMarket);
+  }
+
+  if (firstHalfScoreMarket) {
+    markets.push(firstHalfScoreMarket);
+  }
   function addTotal(category, name, homeField, awayField, lines) {
     const estimate = estimateMatchStat(
       match,
