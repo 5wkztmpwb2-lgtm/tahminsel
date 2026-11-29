@@ -206,6 +206,10 @@ async function getEventOdds(
 
 function cleanBookmakers(event) {
   const sourceBooks = event.bookmakers || [];
+  const latestUpdate = sourceBooks
+    .flatMap(book => [book.last_update, ...(book.markets || []).map(market => market.last_update)])
+    .filter(Boolean)
+    .sort((a, b) => Date.parse(b) - Date.parse(a))[0] || null;
   const groupedMarkets = new Map();
 
   for (const book of sourceBooks) {
@@ -244,10 +248,10 @@ function cleanBookmakers(event) {
   return [{
     name: "Ortalama piyasa oranı",
     key: "market_average",
-    updatedAt: new Date().toISOString(),
+    updatedAt: latestUpdate,
     markets: [...markets.entries()].map(([key, outcomes]) => ({
       key,
-      updatedAt: null,
+      updatedAt: latestUpdate,
       outcomes
     }))
   }];
@@ -380,7 +384,7 @@ async function main() {
       const event = response.data;
       const bookmakers = cleanBookmakers(event);
 
-      if (!bookmakers.length) {
+      if (!bookmakers.length || !bookmakers[0].markets.length) {
         throw new Error(
           "API bu maç için kullanılabilir gerçek oran döndürmedi."
         );
