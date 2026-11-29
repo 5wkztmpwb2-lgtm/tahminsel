@@ -42,22 +42,7 @@ const ALLOWED_MARKETS = [
   "team_totals",
   "alternate_totals_corners",
   "alternate_totals_cards",
-  "alternate_team_totals_corners",
-  "player_assists",
-  "player_assists_alternate",
-  "player_first_goal_scorer",
-  "player_goal_scorer_anytime",
-  "player_last_goal_scorer",
-  "player_fouls",
-  "player_goalie_saves_alternate",
-  "player_goals_alternate",
-  "player_shots",
-  "player_shots_alternate",
-  "player_shots_on_target",
-  "player_shots_on_target_alternate",
-  "player_to_receive_card",
-  "player_to_receive_red_card",
-  "player_to_score_or_assist"
+  "alternate_team_totals_corners"
 ];
 
 function normalize(value) {
