@@ -2,6 +2,10 @@ name: Tahminsel Gerçek Bahis Oranları
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "data/market-availability.json"
+      - "scripts/market-odds.js"
 
 permissions:
   contents: write
