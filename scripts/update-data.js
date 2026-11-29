@@ -1,23 +1,22 @@
-
 const fs = require("node:fs");
 const path = require("node:path");
 
-const BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
-const CATALOG = "https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=500";
+const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
+const STATS_BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data";
 
 const DAYS_BACK = 30;
-const DAYS_AHEAD = 7;
+const DAYS_AHEAD = 14;
 const CONCURRENCY = 8;
 
-const ODDS_LEAGUES = [
-  { key: "soccer_epl", name: "Premier League" },
-  { key: "soccer_spain_la_liga", name: "La Liga" },
-  { key: "soccer_germany_bundesliga", name: "Bundesliga" },
-  { key: "soccer_italy_serie_a", name: "Serie A" },
-  { key: "soccer_france_ligue_one", name: "Ligue 1" },
-  { key: "soccer_netherlands_eredivisie", name: "Eredivisie" },
-  { key: "soccer_portugal_primeira_liga", name: "Primeira Liga" },
-  { key: "soccer_belgium_first_div", name: "Belgian Pro League" }
+const LEAGUES = [
+  { slug: "eng.1", name: "Premier League", folder: "ENG_1_premier-league", oddsKey: "soccer_epl" },
+  { slug: "esp.1", name: "La Liga", folder: "ESP_1_la-liga", oddsKey: "soccer_spain_la_liga" },
+  { slug: "ger.1", name: "Bundesliga", folder: "GER_1_bundesliga", oddsKey: "soccer_germany_bundesliga" },
+  { slug: "ita.1", name: "Serie A", folder: "ITA_1_serie-a", oddsKey: "soccer_italy_serie_a" },
+  { slug: "fra.1", name: "Ligue 1", folder: "FRA_1_ligue-1", oddsKey: "soccer_france_ligue_one" },
+  { slug: "ned.1", name: "Eredivisie", folder: "NED_1_eredivisie", oddsKey: "soccer_netherlands_eredivisie" },
+  { slug: "por.1", name: "Primeira Liga", folder: "POR_1_primeira-liga", oddsKey: "soccer_portugal_primeira_liga" },
+  { slug: "bel.1", name: "Belgian Pro League", folder: "BEL_1_pro-league", oddsKey: "soccer_belgium_first_div" }
 ];
 
 async function getJSON(url) {
@@ -26,60 +25,144 @@ async function getJSON(url) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const response = await fetch(url, {
-        headers: { "User-Agent": "Tahminsel/5.2" },
+        headers: { "User-Agent": "Tahminsel/5.3" },
         signal: AbortSignal.timeout(20000)
       });
 
       if (!response.ok) {
-        const error = new Error(`HTTP ${response.status}`);
-        if (response.status < 500 && response.status !== 429) throw error;
-        lastError = error;
-      } else {
-        return await response.json();
+        throw new Error(`HTTP ${response.status}`);
       }
+
+      return await response.json();
     } catch (error) {
+      lastError = error;
+
       if (/HTTP 4\d\d/.test(error.message) && !/HTTP 429/.test(error.message)) {
         throw error;
       }
-      lastError = error;
-    }
 
-    await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+      await new Promise(resolve =>
+        setTimeout(resolve, 1000 * (attempt + 1))
+      );
+    }
   }
 
   throw lastError;
+}
+
+async function getText(url) {
+  const response = await fetch(url, {
+    headers: { "User-Agent": "Tahminsel/5.3" },
+    signal: AbortSignal.timeout(30000)
+  });
+
+  if (!response.ok) {
+    throw new Error(`CSV HTTP ${response.status}`);
+  }
+
+  return response.text();
+}
+
+function numericScore(value) {
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
 }
 
 function dateCode(date) {
   return date.toISOString().slice(0, 10).replace(/-/g, "");
 }
 
-function getSlug(item) {
-  const ref = item.$ref || item.href || "";
-  const match = ref.match(/\/leagues\/([^/?]+)/);
-  return match ? match[1] : null;
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let value = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') {
+        value += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = false;
+      } else {
+        value += char;
+      }
+    } else if (char === '"') {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(value);
+      value = "";
+    } else if (char === "\n") {
+      row.push(value);
+      rows.push(row);
+      row = [];
+      value = "";
+    } else if (char !== "\r") {
+      value += char;
+    }
+  }
+
+  if (value.length || row.length) {
+    row.push(value);
+    rows.push(row);
+  }
+
+  if (!rows.length) return [];
+
+  const headers = rows.shift();
+
+  return rows
+    .filter(item => item.length > 1)
+    .map(item => {
+      const result = {};
+
+      headers.forEach((header, index) => {
+        result[header] = item[index] ?? "";
+      });
+
+      return result;
+    });
 }
 
-function numericScore(value) {
-  if (value === null || value === undefined || value === "") return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
-}
+function normalizeTeamName(value) {
+  const name = String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
 
-async function discoverLeagues() {
-  const catalog = await getJSON(CATALOG);
+  const aliases = {
+    manutd: "manchesterunited",
+    manchesterunitedfc: "manchesterunited",
+    mancity: "manchestercity",
+    spurs: "tottenhamhotspur",
+    tottenham: "tottenhamhotspur",
+    wolves: "wolverhamptonwanderers",
+    westham: "westhamunited",
+    inter: "internazionale",
+    intermilan: "internazionale",
+    bayernmunich: "fcbayernmunchen",
+    psg: "parissaintgermain",
+    ajaxamsterdam: "ajax",
+    psv: "psveindhoven",
+    sportinglisbon: "sportingcp",
+    benfica: "slbenfica",
+    porto: "fcporto"
+  };
 
-  return (catalog.items || [])
-    .map(item => ({
-      slug: getSlug(item),
-      name: item.name || item.abbreviation || getSlug(item)
-    }))
-    .filter(item => item.slug);
+  return aliases[name] || name;
 }
 
 async function getMatches(league, date) {
   const url =
-    `${BASE}/${encodeURIComponent(league.slug)}` +
+    `${ESPN_BASE}/${encodeURIComponent(league.slug)}` +
     `/scoreboard?dates=${date}`;
 
   const data = await getJSON(url);
@@ -88,33 +171,38 @@ async function getMatches(league, date) {
     const competition = event.competitions?.[0];
     const competitors = competition?.competitors || [];
 
-    const home = competitors.find(t => t.homeAway === "home");
-    const away = competitors.find(t => t.homeAway === "away");
+    const home = competitors.find(item => item.homeAway === "home");
+    const away = competitors.find(item => item.homeAway === "away");
 
     if (!home || !away) return null;
 
     const homeScore = numericScore(home.score);
     const awayScore = numericScore(away.score);
-    const statusType = event.status?.type || {};
+    const status = event.status?.type || {};
 
     const completed =
-      statusType.completed === true ||
-      statusType.state === "post";
+      status.completed === true ||
+      status.state === "post";
 
     return {
       id: `${league.slug}-${event.id}`,
       eventId: String(event.id),
-      league: data.leagues?.[0]?.name || league.name,
+      league: league.name,
       leagueSlug: league.slug,
+
       home: home.team?.displayName || home.team?.name || "",
       away: away.team?.displayName || away.team?.name || "",
+
       homeTeamId: home.team?.id || null,
       awayTeamId: away.team?.id || null,
+
       date: event.date || "",
-      status: statusType.description || "",
+      status: status.description || "",
       completed,
+
       homeScore,
       awayScore,
+
       winner:
         completed && homeScore !== null && awayScore !== null
           ? homeScore > awayScore
@@ -123,6 +211,7 @@ async function getMatches(league, date) {
               ? "away"
               : "draw"
           : null,
+
       markets: []
     };
   }).filter(match => match && match.home && match.away);
@@ -141,7 +230,7 @@ async function runPool(items, worker) {
         results.push(...await worker(item));
       } catch (error) {
         failures.push({
-          league: item.league.name,
+          league: item.league.slug,
           date: item.date,
           error: error.message
         });
@@ -159,12 +248,54 @@ async function runPool(items, worker) {
   return { results, failures };
 }
 
-function normalizeTeamName(value) {
-  return String(value || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]/g, "");
+async function getStatsHistory(league) {
+  const url =
+    `${STATS_BASE}/${league.folder}/results_2627.csv`;
+
+  const csv = await getText(url);
+  const rows = parseCSV(csv);
+
+  return rows
+    .map(row => ({
+      ...row,
+
+      ft_home: numericScore(row.ft_home),
+      ft_away: numericScore(row.ft_away),
+
+      ht_home: numericScore(row.ht_home),
+      ht_away: numericScore(row.ht_away),
+
+      home_shots: numericScore(row.home_shots),
+      away_shots: numericScore(row.away_shots),
+
+      home_target: numericScore(row.home_target),
+      away_target: numericScore(row.away_target),
+
+      home_fouls: numericScore(row.home_fouls),
+      away_fouls: numericScore(row.away_fouls),
+
+      home_corners: numericScore(row.home_corners),
+      away_corners: numericScore(row.away_corners),
+
+      home_corners_1h: numericScore(row.home_corners_1h),
+      away_corners_1h: numericScore(row.away_corners_1h),
+
+      home_corners_2h: numericScore(row.home_corners_2h),
+      away_corners_2h: numericScore(row.away_corners_2h),
+
+      home_yellow: numericScore(row.home_yellow),
+      away_yellow: numericScore(row.away_yellow),
+
+      home_red: numericScore(row.home_red),
+      away_red: numericScore(row.away_red)
+    }))
+    .filter(row =>
+      row.date &&
+      row.home &&
+      row.away &&
+      row.ft_home !== null &&
+      row.ft_away !== null
+    );
 }
 
 async function getOddsForLeague(league, apiKey) {
@@ -177,11 +308,11 @@ async function getOddsForLeague(league, apiKey) {
   });
 
   const url =
-    `https://api.the-odds-api.com/v4/sports/${league.key}/odds?` +
+    `https://api.the-odds-api.com/v4/sports/${league.oddsKey}/odds?` +
     params.toString();
 
   const response = await fetch(url, {
-    headers: { "User-Agent": "Tahminsel/5.2" },
+    headers: { "User-Agent": "Tahminsel/5.3" },
     signal: AbortSignal.timeout(20000)
   });
 
@@ -191,9 +322,7 @@ async function getOddsForLeague(league, apiKey) {
 
   return {
     events: await response.json(),
-    remaining: response.headers.get("x-requests-remaining"),
-    used: response.headers.get("x-requests-used"),
-    cost: response.headers.get("x-requests-last")
+    remaining: response.headers.get("x-requests-remaining")
   };
 }
 
@@ -205,9 +334,14 @@ function buildOddsMarkets(event) {
       if (market.key === "h2h") {
         const outcomes = (market.outcomes || []).map(item => ({
           name:
-            item.name === event.home_team ? "Ev Sahibi" :
-            item.name === event.away_team ? "Deplasman" :
-            item.name === "Draw" ? "Beraberlik" : item.name,
+            item.name === event.home_team
+              ? "Ev Sahibi"
+              : item.name === event.away_team
+                ? "Deplasman"
+                : item.name === "Draw"
+                  ? "Beraberlik"
+                  : item.name,
+
           odds: Number(item.price),
           model_probability: null
         }));
@@ -227,9 +361,11 @@ function buildOddsMarkets(event) {
         const outcomes = (market.outcomes || [])
           .filter(item => Number(item.point) === 2.5)
           .map(item => ({
-            name: String(item.name).toLowerCase() === "over"
-              ? "Üst 2.5"
-              : "Alt 2.5",
+            name:
+              String(item.name).toLowerCase() === "over"
+                ? "Üst 2.5"
+                : "Alt 2.5",
+
             odds: Number(item.price),
             model_probability: null
           }));
@@ -262,13 +398,17 @@ function attachOddsToMatches(matches, events) {
       if (
         normalizeTeamName(item.home) !== home ||
         normalizeTeamName(item.away) !== away
-      ) return false;
+      ) {
+        return false;
+      }
 
       const matchTime = Date.parse(item.date || "");
 
-      return !Number.isFinite(kickoff) ||
+      return (
+        !Number.isFinite(kickoff) ||
         !Number.isFinite(matchTime) ||
-        Math.abs(kickoff - matchTime) <= 18 * 60 * 60 * 1000;
+        Math.abs(kickoff - matchTime) <= 18 * 60 * 60 * 1000
+      );
     });
 
     if (!match) continue;
@@ -285,10 +425,7 @@ function attachOddsToMatches(matches, events) {
 }
 
 async function main() {
-  console.log("Tahminsel veri toplama başlatıldı...");
-
-  const leagues = await discoverLeagues();
-  console.log(`Bulunan lig sayısı: ${leagues.length}`);
+  console.log("Tahminsel veri güncellemesi başladı.");
 
   const dates = [];
 
@@ -300,13 +437,14 @@ async function main() {
 
   const tasks = [];
 
-  for (const league of leagues) {
+  for (const league of LEAGUES) {
     for (const date of dates) {
       tasks.push({ league, date });
     }
   }
 
-  console.log(`Toplam ESPN isteği: ${tasks.length}`);
+  console.log(`Lig sayısı: ${LEAGUES.length}`);
+  console.log(`ESPN isteği: ${tasks.length}`);
 
   const { results, failures } = await runPool(
     tasks,
@@ -316,6 +454,28 @@ async function main() {
   const uniqueMatches = [
     ...new Map(results.map(match => [match.id, match])).values()
   ].sort((a, b) => a.date.localeCompare(b.date));
+
+  console.log("İstatistik geçmişi indiriliyor...");
+
+  const statsHistory = {};
+  const statsFailures = [];
+
+  await Promise.all(
+    LEAGUES.map(async league => {
+      try {
+        statsHistory[league.slug] = await getStatsHistory(league);
+        console.log(
+          `${league.name}: ${statsHistory[league.slug].length} geçmiş maç`
+        );
+      } catch (error) {
+        statsHistory[league.slug] = [];
+        statsFailures.push({
+          league: league.slug,
+          error: error.message
+        });
+      }
+    })
+  );
 
   let oddsCalls = 0;
   let oddsEvents = 0;
@@ -328,84 +488,103 @@ async function main() {
   if (apiKey) {
     console.log("Odds API anahtarı bulundu.");
 
-    for (const league of ODDS_LEAGUES) {
+    for (const league of LEAGUES) {
       try {
         const result = await getOddsForLeague(league, apiKey);
 
         oddsCalls++;
         oddsEvents += result.events.length;
-        oddsMatched += attachOddsToMatches(uniqueMatches, result.events);
+        oddsMatched += attachOddsToMatches(
+          uniqueMatches,
+          result.events
+        );
 
         if (result.remaining !== null) {
           oddsRemaining = result.remaining;
         }
-
-        console.log(
-          `${league.name}: ${result.events.length} maç; kalan kredi: ${result.remaining ?? "bilinmiyor"}`
-        );
       } catch (error) {
         oddsFailures.push({
-          league: league.name,
+          league: league.slug,
           error: error.message
         });
-
-        console.log(`${league.name} oran hatası: ${error.message}`);
       }
     }
   } else {
-    console.log("ODDS_API_KEY bulunamadı; oran verisi atlandı.");
+    console.log("ODDS_API_KEY bulunamadı; oranlar atlandı.");
   }
 
-  const history = uniqueMatches.filter(
-    match =>
-      match.completed &&
-      match.homeScore !== null &&
-      match.awayScore !== null
+  const history = uniqueMatches.filter(match =>
+    match.completed &&
+    match.homeScore !== null &&
+    match.awayScore !== null
   );
+
+  const statsCount = Object.values(statsHistory)
+    .reduce((total, rows) => total + rows.length, 0);
 
   const output = {
     updated_at: new Date().toISOString(),
-    source: "ESPN public soccer API + The Odds API",
-    discovered_leagues: leagues.length,
+
+    source: [
+      "ESPN public soccer API",
+      "Open Matchday historical statistics",
+      "The Odds API when configured"
+    ],
+
+    leagues: LEAGUES.map(league => ({
+      slug: league.slug,
+      name: league.name
+    })),
+
     days_back: DAYS_BACK,
     days_ahead: DAYS_AHEAD,
+
     requests_total: tasks.length,
     requests_failed: failures.length,
-    odds_leagues: ODDS_LEAGUES.map(league => league.key),
+
     odds_calls: oddsCalls,
     odds_events_count: oddsEvents,
     odds_matched_matches: oddsMatched,
     odds_credits_remaining: oddsRemaining,
     odds_failures: oddsFailures,
+
+    stats_history_count: statsCount,
+    stats_failures: statsFailures,
+
     matches_count: uniqueMatches.length,
     completed_matches_count: history.length,
+
     matches: uniqueMatches,
-    history
+    history,
+
+    stats_history: statsHistory
   };
 
-  const file = path.join(process.cwd(), "data", "latest.json");
+  const file = path.join(
+    process.cwd(),
+    "data",
+    "latest.json"
+  );
 
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(output, null, 2));
 
-  console.log(`Başarılı ESPN isteği: ${tasks.length - failures.length}`);
-  console.log(`Başarısız ESPN isteği: ${failures.length}`);
+  fs.writeFileSync(
+    file,
+    JSON.stringify(output, null, 2),
+    "utf8"
+  );
+
+  console.log("--------------------------------");
   console.log(`Toplam maç: ${uniqueMatches.length}`);
-  console.log(`Geçmiş sonuç verisi: ${history.length}`);
-  console.log(`Odds API çağrısı: ${oddsCalls}`);
+  console.log(`Oynanmış maç: ${history.length}`);
+  console.log(`İstatistik geçmişi: ${statsCount}`);
+  console.log(`Başarısız ESPN isteği: ${failures.length}`);
+  console.log(`Başarısız istatistik kaynağı: ${statsFailures.length}`);
   console.log(`Oran eşleşen maç: ${oddsMatched}`);
-  console.log(`Kalan Odds kredisi: ${oddsRemaining ?? "bilinmiyor"}`);
-
-  if (failures.length) {
-    console.log("İlk ESPN hata örnekleri:", failures.slice(0, 10));
-  }
-
-  if (oddsFailures.length) {
-    console.log("Odds API hata örnekleri:", oddsFailures);
-  }
+  console.log("latest.json oluşturuldu.");
 }
 
 main().catch(error => {
-  console.error("Tahminsel hata:", error);
+  console.error("Tahminsel güncelleme hatası:", error);
   process.exit(1);
 });
