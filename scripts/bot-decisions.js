@@ -254,7 +254,49 @@
 
   return value;
 }
+function parseCorrectScore(value, match) {
+  const parts = String(value || "").split("|");
 
+  if (parts.length !== 2) return null;
+
+  function parsePart(part) {
+    const index = part.lastIndexOf(":");
+    if (index < 1) return null;
+
+    const team = normalize(part.slice(0, index));
+    const goals = Number(part.slice(index + 1).trim());
+
+    if (!Number.isInteger(goals) || goals < 0 || goals > 20) {
+      return null;
+    }
+
+    return { team, goals };
+  }
+
+  const first = parsePart(parts[0]);
+  const second = parsePart(parts[1]);
+
+  if (!first || !second) return null;
+
+  const home = normalize(match?.home);
+  const away = normalize(match?.away);
+
+  if (first.team === home && second.team === away) {
+    return {
+      homeGoals: first.goals,
+      awayGoals: second.goals
+    };
+  }
+
+  if (first.team === away && second.team === home) {
+    return {
+      homeGoals: second.goals,
+      awayGoals: first.goals
+    };
+  }
+
+  return null;
+}
 function joinModelAndOdds(modelMarkets, oddsData, match) {
   const models = Array.isArray(modelMarkets) ? modelMarkets : [];
   const results = Array.isArray(oddsData)
