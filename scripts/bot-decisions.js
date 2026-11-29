@@ -54,17 +54,18 @@
     const match = String(value || "").match(/\d+(?:[.,]\d+)?/);
     return match ? Number(match[0].replace(",", ".")) : null;
   }
-
   function side(value) {
     const v = normalize(value);
 
     if (["var", "yes", "evet"].includes(v)) return "yes";
     if (["yok", "no", "hayir"].includes(v)) return "no";
-    if (["ust", "over"].includes(v)) return "over";
-    if (["alt", "under"].includes(v)) return "under";
+
+    if (/^(ust|over)(\s|$)/.test(v)) return "over";
+    if (/^(alt|under)(\s|$)/.test(v)) return "under";
 
     return v;
   }
+  
 
   function lineOf(item) {
     const direct = num(item.point ?? item.line);
