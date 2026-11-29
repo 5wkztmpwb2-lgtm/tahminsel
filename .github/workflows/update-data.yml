@@ -25,6 +25,8 @@ jobs:
           node-version: 20
 
       - name: Maç verilerini güncelle
+        env:
+        ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: node scripts/update-data.js
 
       - name: Güncel verileri kaydet
