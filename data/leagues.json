@@ -1,63 +1,347 @@
 {
-  "updated_at": "2026-11-29T23:16:20.000Z",
-  "description": "Tahminsel lig merkezi. Aktif ligler, 72 saatlik maç penceresi ve ortak piyasa oranı veri hattı.",
+  "updated_at": "2026-11-29T23:31:07.629Z",
+  "description": "Tahminsel lig merkezi. 72 saatlik yaklaşan maç penceresi; odds sağlayıcısında mevcut ligler ve fikstür kaynağında doğrulanacak alt ligler.",
   "leagues": [
     {
       "slug": "eng.1",
+      "country": "İngiltere",
       "name": "Premier League",
+      "league": "Premier League",
       "folder": "ENG_1_premier-league",
       "oddsKey": "soccer_epl",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "eng.2",
+      "country": "İngiltere",
+      "name": "Championship",
+      "league": "Championship",
+      "folder": "ENG_2_championship",
+      "oddsKey": "soccer_efl_champ",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "eng.3",
+      "country": "İngiltere",
+      "name": "League One",
+      "league": "League One",
+      "folder": "ENG_3_league-one",
+      "oddsKey": "soccer_england_league1",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "eng.4",
+      "country": "İngiltere",
+      "name": "League Two",
+      "league": "League Two",
+      "folder": "ENG_4_league-two",
+      "oddsKey": "soccer_england_league2",
+      "statsHistory": false,
       "enabled": true
     },
     {
       "slug": "esp.1",
+      "country": "İspanya",
       "name": "La Liga",
+      "league": "La Liga",
       "folder": "ESP_1_la-liga",
       "oddsKey": "soccer_spain_la_liga",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "esp.2",
+      "country": "İspanya",
+      "name": "La Liga 2",
+      "league": "La Liga 2",
+      "folder": "ESP_2_la-liga-2",
+      "oddsKey": "soccer_spain_segunda_division",
+      "statsHistory": false,
       "enabled": true
     },
     {
       "slug": "ger.1",
+      "country": "Almanya",
       "name": "Bundesliga",
+      "league": "Bundesliga",
       "folder": "GER_1_bundesliga",
       "oddsKey": "soccer_germany_bundesliga",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "ger.2",
+      "country": "Almanya",
+      "name": "2. Bundesliga",
+      "league": "2. Bundesliga",
+      "folder": "GER_2_2-bundesliga",
+      "oddsKey": "soccer_germany_bundesliga2",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "ger.3",
+      "country": "Almanya",
+      "name": "3. Liga",
+      "league": "3. Liga",
+      "folder": "GER_3_3-liga",
+      "oddsKey": "soccer_germany_liga3",
+      "statsHistory": false,
       "enabled": true
     },
     {
       "slug": "ita.1",
+      "country": "İtalya",
       "name": "Serie A",
+      "league": "Serie A",
       "folder": "ITA_1_serie-a",
       "oddsKey": "soccer_italy_serie_a",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "ita.2",
+      "country": "İtalya",
+      "name": "Serie B",
+      "league": "Serie B",
+      "folder": "ITA_2_serie-b",
+      "oddsKey": "soccer_italy_serie_b",
+      "statsHistory": false,
       "enabled": true
     },
     {
       "slug": "fra.1",
+      "country": "Fransa",
       "name": "Ligue 1",
+      "league": "Ligue 1",
       "folder": "FRA_1_ligue-1",
       "oddsKey": "soccer_france_ligue_one",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "fra.2",
+      "country": "Fransa",
+      "name": "Ligue 2",
+      "league": "Ligue 2",
+      "folder": "FRA_2_ligue-2",
+      "oddsKey": "soccer_france_ligue_two",
+      "statsHistory": false,
       "enabled": true
     },
     {
       "slug": "ned.1",
+      "country": "Hollanda",
       "name": "Eredivisie",
+      "league": "Eredivisie",
       "folder": "NED_1_eredivisie",
       "oddsKey": "soccer_netherlands_eredivisie",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "ned.2",
+      "country": "Hollanda",
+      "name": "Eerste Divisie",
+      "league": "Eerste Divisie",
+      "folder": "NED_2_eerste-divisie",
+      "oddsKey": null,
+      "statsHistory": false,
       "enabled": true
     },
     {
       "slug": "por.1",
+      "country": "Portekiz",
       "name": "Primeira Liga",
+      "league": "Primeira Liga",
       "folder": "POR_1_primeira-liga",
       "oddsKey": "soccer_portugal_primeira_liga",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "por.2",
+      "country": "Portekiz",
+      "name": "Liga Portugal 2",
+      "league": "Liga Portugal 2",
+      "folder": "POR_2_liga-portugal-2",
+      "oddsKey": null,
+      "statsHistory": false,
       "enabled": true
     },
     {
       "slug": "bel.1",
-      "name": "Belgian Pro League",
+      "country": "Belçika",
+      "name": "Pro League",
+      "league": "Pro League",
       "folder": "BEL_1_pro-league",
       "oddsKey": "soccer_belgium_first_div",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "nor.1",
+      "country": "Norveç",
+      "name": "Eliteserien",
+      "league": "Eliteserien",
+      "folder": "NOR_1_eliteserien",
+      "oddsKey": "soccer_norway_eliteserien",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "nor.2",
+      "country": "Norveç",
+      "name": "1. Division",
+      "league": "1. Division",
+      "folder": "NOR_2_first-division",
+      "oddsKey": null,
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "nor.3",
+      "country": "Norveç",
+      "name": "3. Division (gruplar)",
+      "league": "3. Division (gruplar)",
+      "folder": "NOR_3_third-division",
+      "oddsKey": null,
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "swe.1",
+      "country": "İsveç",
+      "name": "Allsvenskan",
+      "league": "Allsvenskan",
+      "folder": "SWE_1_allsvenskan",
+      "oddsKey": "soccer_sweden_allsvenskan",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "swe.2",
+      "country": "İsveç",
+      "name": "Superettan",
+      "league": "Superettan",
+      "folder": "SWE_2_superettan",
+      "oddsKey": "soccer_sweden_superettan",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "fin.1",
+      "country": "Finlandiya",
+      "name": "Veikkausliiga",
+      "league": "Veikkausliiga",
+      "folder": "FIN_1_veikkausliiga",
+      "oddsKey": "soccer_finland_veikkausliiga",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "den.1",
+      "country": "Danimarka",
+      "name": "Superliga",
+      "league": "Superliga",
+      "folder": "DEN_1_superliga",
+      "oddsKey": "soccer_denmark_superliga",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "sco.1",
+      "country": "İskoçya",
+      "name": "Premiership",
+      "league": "Premiership",
+      "folder": "SCO_1_premiership",
+      "oddsKey": "soccer_spl",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "irl.1",
+      "country": "İrlanda",
+      "name": "Premier Division",
+      "league": "Premier Division",
+      "folder": "IRL_1_premier-division",
+      "oddsKey": "soccer_league_of_ireland",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "bra.1",
+      "country": "Brezilya",
+      "name": "Serie A",
+      "league": "Serie A",
+      "folder": "BRA_1_serie-a",
+      "oddsKey": "soccer_brazil_campeonato",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "bra.2",
+      "country": "Brezilya",
+      "name": "Serie B",
+      "league": "Serie B",
+      "folder": "BRA_2_serie-b",
+      "oddsKey": "soccer_brazil_serie_b",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "arg.1",
+      "country": "Arjantin",
+      "name": "Primera División",
+      "league": "Primera División",
+      "folder": "ARG_1_primera-division",
+      "oddsKey": "soccer_argentina_primera_division",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "chn.1",
+      "country": "Çin",
+      "name": "Super League",
+      "league": "Super League",
+      "folder": "CHN_1_super-league",
+      "oddsKey": "soccer_china_superleague",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "aut.1",
+      "country": "Avusturya",
+      "name": "Bundesliga",
+      "league": "Bundesliga",
+      "folder": "AUT_1_bundesliga",
+      "oddsKey": "soccer_austria_bundesliga",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "sui.1",
+      "country": "İsviçre",
+      "name": "Super League",
+      "league": "Super League",
+      "folder": "SUI_1_super-league",
+      "oddsKey": "soccer_switzerland_superleague",
+      "statsHistory": false,
+      "enabled": true
+    },
+    {
+      "slug": "tur.1",
+      "country": "Türkiye",
+      "name": "Süper Lig",
+      "league": "Süper Lig",
+      "folder": "TUR_1_super-lig",
+      "oddsKey": "soccer_turkey_super_league",
+      "statsHistory": false,
       "enabled": true
     }
   ],
-  "revision": 4
+  "revision": 5
 }
