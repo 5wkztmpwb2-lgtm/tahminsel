@@ -2,9 +2,6 @@ name: Tahminsel Gerçek Bahis Oranları
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "data/market-availability.json"
   workflow_run:
     workflows:
       - "Tahminsel Pazar Keşfi"
