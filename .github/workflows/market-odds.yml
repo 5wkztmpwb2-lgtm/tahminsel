@@ -40,7 +40,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           node <<'NODE'
-          const fs = require("node:fs");
+          import fs from "node:fs";
           const file = "data/market-odds.json";
           const stateFile = "data/quota-alert-state.json";
           if (!fs.existsSync(file)) process.exit(0);
