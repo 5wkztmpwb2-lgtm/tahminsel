@@ -314,7 +314,7 @@ function renderMatch(){
 
   <h2>${safe(match.home)} - ${safe(match.away)}</h2>
   <div class="meta">${safe(getLeague(match))}</div>
-
+<div class="notice">Model teşhisi: ${safe(diagnoseModel(match))}</div>
   <div class="tabs">
    ${categories.map(c=>`
     <button class="tab ${selectedCategory===c?"active":""}"
@@ -392,7 +392,49 @@ function average(values) {
     : 0;
 }
 
-  
+  function diagnoseModel(match) {
+  const history = getModelHistory();
+  const matchDate = Date.parse(match.date);
+
+  if (!Number.isFinite(matchDate)) {
+    return "Maç tarihi okunamıyor.";
+  }
+
+  const leagueHistory = history.filter(m =>
+    m.leagueSlug === match.leagueSlug &&
+    Number.isFinite(Date.parse(m.date)) &&
+    Date.parse(m.date) < matchDate
+  );
+
+  const homeGames = leagueHistory.filter(m =>
+    String(m.homeTeamId) === String(match.homeTeamId) ||
+    String(m.awayTeamId) === String(match.homeTeamId)
+  );
+
+  const awayGames = leagueHistory.filter(m =>
+    String(m.homeTeamId) === String(match.awayTeamId) ||
+    String(m.awayTeamId) === String(match.awayTeamId)
+  );
+
+  const leagueHome = average(
+    leagueHistory.map(m => Number(m.homeScore))
+  );
+  const leagueAway = average(
+    leagueHistory.map(m => Number(m.awayScore))
+  );
+
+  let reason = "Model hesaplamasında beklenmeyen bir sorun var.";
+
+  if (leagueHistory.length < 8) {
+    reason = "Aynı ligde önceki maç sayısı 8'den az.";
+  } else if (leagueHome <= 0 || leagueAway <= 0) {
+    reason = "Lig gol ortalaması hesaplanamıyor.";
+  } else if (calculateModel(match)) {
+    reason = "Model tahmini başarıyla hesaplandı.";
+  }
+
+  return `Lig: ${match.leagueSlug} | Lig maçları: ${leagueHistory.length} | Ev sahibi maçları: ${homeGames.length} | Deplasman maçları: ${awayGames.length} | Durum: ${reason}`;
+}
 function calculateModel(match) {
   const history = getModelHistory();
   const matchDate = Date.parse(match.date);
