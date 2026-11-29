@@ -303,6 +303,63 @@ function parseCorrectScore(value, match) {
 
   return null;
 }
+  function joinCorrectScoreMarket(
+  model,
+  realMarket,
+  book,
+  match,
+  def
+) {
+  const modelOutcomes = Array.isArray(model.outcomes)
+    ? model.outcomes
+    : [];
+
+  const realOutcomes = Array.isArray(realMarket.outcomes)
+    ? realMarket.outcomes
+    : [];
+
+  const paired = [];
+
+  for (const real of realOutcomes) {
+    const score = parseCorrectScore(real.name, match);
+    const odds = num(real.price);
+
+    if (!score || odds === null || odds <= 1) continue;
+
+    const prediction = modelOutcomes.find(item => {
+      const modelScore = parseCorrectScore(item.name, match);
+
+      return modelScore &&
+        modelScore.homeGoals === score.homeGoals &&
+        modelScore.awayGoals === score.awayGoals;
+    });
+
+    if (!prediction) continue;
+
+    paired.push({
+      name: prediction.name,
+      odds,
+      model_probability: prediction.model_probability
+    });
+  }
+
+  const uniqueScores = new Set(paired.map(item => item.name));
+
+  if (paired.length !== 81 || uniqueScores.size !== 81) {
+    return null;
+  }
+
+  return {
+    category: model.category || "Doğru Skor",
+    name: model.name,
+    market_key: def.key,
+    outcomeCount: 81,
+    samples: num(model.samples) || 0,
+    bookmaker: book.name,
+    updatedAt: realMarket.updatedAt || book.updatedAt,
+    outcomes: paired
+  };
+}
 function joinModelAndOdds(modelMarkets, oddsData, match) {
   const models = Array.isArray(modelMarkets) ? modelMarkets : [];
   const results = Array.isArray(oddsData)
