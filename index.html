@@ -1141,7 +1141,9 @@ function renderMatch() {
                       <div class="selection-name">
                         ${safe(outcome.name)}
                       </div>
-
+${TahminselBotUI.findPick(botDecisions, market, outcome)
+  ? '<div class="bot-pick-label">★ BOTUN SEÇİMİ</div>'
+  : ""}
                       <div class="odds">
                         ${
                           outcome.odds === null ||
