@@ -3,6 +3,10 @@ name: Tahminsel Otomatik Veri Güncelleme
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "data/leagues.json"
+      - "scripts/update-data.js"
   schedule:
     - cron: "0 */6 * * *"
 
