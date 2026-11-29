@@ -50,4 +50,20 @@ assert.equal(
   null
 );
 
+const categoryMatchedDecision = [{
+  category: "Korner",
+  market: "Model · Maç Toplam Korner",
+  point: 9.5,
+  pick: { selection: "Üst 9.5", modelProbability: 64 }
+}];
+
+assert.ok(
+  ui.findPick(
+    categoryMatchedDecision,
+    { name: "Gerçek Oran · Maç Toplam Korner", category: "Korner", point: 9.5 },
+    { name: "Üst 9.5" }
+  ),
+  "Bot seçimi gerçek oran kartında kategori ve çizgi üzerinden eşleşmeli."
+);
+
 console.log("BAŞARILI: Bot arayüzü seçim eşleştirme testleri geçti.");
