@@ -1317,12 +1317,6 @@ function getOddsMarkets(match, modelMarkets) {
             }
           }
 
-          const playerMarket = realMarket.key.startsWith("player_");
-          const playerName = String(real.description || "").trim();
-          const visibleSelectionName = playerMarket && playerName
-            ? `${playerName} · ${selectionName}`
-            : selectionName;
-
           return {
             name: visibleSelectionName,
             odds: real.price,
@@ -1841,6 +1835,21 @@ async function loadData() {
       }
     } catch (oddsError) {
       marketOddsData = { results: [] };
+    }
+    try {
+      const availabilityResponse = await fetch(
+        "data/market-availability.json?time=" + Date.now(),
+        { cache: "no-store" }
+      );
+      if (availabilityResponse.ok) {
+        const availabilityData = await availabilityResponse.json();
+        const quota = availabilityData?.quota;
+        if (quota && Number.isFinite(Number(quota.remaining))) {
+          marketOddsData.quota = quota;
+        }
+      }
+    } catch (availabilityError) {
+      console.warn("Pazar kota bilgisi okunamadı.", availabilityError);
     }
     refreshQuotaAlert();
     database = {
