@@ -1048,6 +1048,48 @@ function getOddsMarkets(match, modelMarkets) {
 
   if (!result) return [];
 
+  // Eski ham veri dosyalarında da tüm şirketler tek ortak fiyata indirilir.
+  const aggregate = new Map();
+  for (const sourceBook of result.bookmakers || []) {
+    for (const sourceMarket of sourceBook.markets || []) {
+      for (const sourceOutcome of sourceMarket.outcomes || []) {
+        const point = sourceOutcome.point ?? null;
+        if (point !== null && Math.abs(point * 2 - Math.round(point * 2)) > 0.000001) continue;
+        if (["totals", "alternate_totals", "totals_h1", "alternate_totals_h1", "alternate_totals_h2"].includes(sourceMarket.key) && ![0.5, 1.5, 2.5, 3.5].includes(Number(point))) continue;
+        const key = [sourceMarket.key, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
+        if (!aggregate.has(key)) aggregate.set(key, {
+          marketKey: sourceMarket.key,
+          point,
+          description: sourceOutcome.description || null,
+          name: sourceOutcome.name,
+          prices: new Map()
+        });
+        const entry = aggregate.get(key);
+        const price = Number(sourceOutcome.price);
+        if (Number.isFinite(price) && price > 1 && !entry.prices.has(sourceBook.key || sourceBook.name)) {
+          entry.prices.set(sourceBook.key || sourceBook.name, price);
+        }
+      }
+    }
+  }
+
+  const averagedMarkets = new Map();
+  for (const entry of aggregate.values()) {
+    if (!averagedMarkets.has(entry.marketKey)) averagedMarkets.set(entry.marketKey, []);
+    const prices = [...entry.prices.values()];
+    if (!prices.length) continue;
+    averagedMarkets.get(entry.marketKey).push({
+      name: entry.name,
+      price: prices.reduce((sum, price) => sum + price, 0) / prices.length,
+      point: entry.point,
+      description: entry.description
+    });
+  }
+  const averageBook = {
+    name: "Ortalama piyasa oranı",
+    markets: [...averagedMarkets.entries()].map(([key, outcomes]) => ({ key, outcomes }))
+  };
+
   const definitions = {
   h2h_3_way: ["Maç Sonucu", "Model · Maç Sonucu"],
   double_chance: ["Çifte Şans", null],
@@ -1091,7 +1133,7 @@ function getOddsMarkets(match, modelMarkets) {
 
   const output = [];
 
-  for (const book of result.bookmakers || []) {
+  for (const book of [averageBook]) {
     for (const realMarket of book.markets || []) {
       const definition = definitions[realMarket.key];
       if (!definition) continue;
