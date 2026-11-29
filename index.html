@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tahminsel V5</title>
+<title>Tahminsel | Football Intelligence</title>
 <style>
 :root{
   color-scheme:dark;
@@ -208,7 +208,7 @@ h2{font-size:21px;margin:12px 0 5px}
       <div class="emblem-label">DATA<br>DRIVEN</div>
     </div>
     <div class="hero-bottom">
-      <div class="hero-metric"><strong id="fixtureCount">—</strong><span>YAKLAŞAN / ARŞİV MAÇI</span></div>
+      <div class="hero-metric"><strong id="fixtureCount">—</strong><span>YAKLAŞAN MAÇ</span></div>
       <div class="hero-metric"><strong id="archiveCount">—</strong><span>ARŞİVDEKİ MAÇ</span></div>
       <div class="hero-metric"><strong id="oddsCount">—</strong><span>ORANLI MAÇ</span></div>
     </div>
@@ -1436,7 +1436,7 @@ function renderMatches() {
                   ${
                     isMatchCompleted(match)
                       ? `${safe(match.homeScore)} - ${safe(match.awayScore)} · Oynandı`
-                      : `${safe(formatDate(match.date))} · ${getMarkets(match).length} pazar/model çıktısı`
+                      : `${safe(formatDate(match.date))} · ${getMarkets(match).filter(market => market.isOddsOnly).length} gerçek bahis pazarı`
                   }
                 </div>
               </button>
@@ -1470,20 +1470,25 @@ function renderMatch() {
   if (!match) return;
 
   const markets = getMarkets(match);
- const botDecisions = TahminselBotUI.getDecisions(
-  match,
-  markets.filter(market => !market.isOddsOnly),
-  marketOddsData
-);
+  const modelMarkets = markets.filter(market => !market.isOddsOnly);
+  const bookmakerMarkets = markets.filter(market => market.isOddsOnly);
+
+  const botDecisions = TahminselBotUI.getDecisions(
+    match,
+    modelMarkets,
+    marketOddsData
+  );
+
+  // Kullanıcıya yalnızca bahis şirketlerinden gerçekten çekilen pazarlar gösterilir.
   const categories = [
     "Tümü",
-    ...new Set(markets.map(market => market.category || "Diğer"))
+    ...new Set(bookmakerMarkets.map(market => market.category || "Diğer"))
   ];
 
   const filtered =
     selectedCategory === "Tümü"
-      ? markets
-      : markets.filter(
+      ? bookmakerMarkets
+      : bookmakerMarkets.filter(
           market => (market.category || "Diğer") === selectedCategory
         );
 
@@ -1597,7 +1602,8 @@ ${TahminselBotUI.findPick(botDecisions, market, outcome)
               </div>
             `).join("")
           : `<div class="empty">
-              Bu kategoride hesaplanabilir veri bulunamadı.
+              Bu maç için bahis şirketlerinden güncel gerçek oranlı pazar verisi alınamadı.
+              Oranı bulunmayan pazarlara tahmin veya yorum gösterilmez.
             </div>`
       }
 
