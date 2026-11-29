@@ -41,12 +41,17 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import fs from "node:fs";
-          const file = "data/market-odds.json";
           const stateFile = "data/quota-alert-state.json";
-          if (!fs.existsSync(file)) process.exit(0);
-          const data = JSON.parse(fs.readFileSync(file, "utf8"));
-          const remaining = Number(data.quota?.remaining);
-          const used = Number(data.quota?.used);
+          const quotaFiles = ["data/market-availability.json", "data/market-odds.json"];
+          const snapshots = quotaFiles
+            .filter(file => fs.existsSync(file))
+            .map(file => JSON.parse(fs.readFileSync(file, "utf8")))
+            .filter(data => data.quota && Number.isFinite(Number(data.quota.remaining)))
+            .sort((a, b) => Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0));
+          if (!snapshots.length) process.exit(0);
+          const data = snapshots[0];
+          const remaining = Number(data.quota.remaining);
+          const used = Number(data.quota.used);
           if (!Number.isFinite(remaining)) {
             console.log("Kalan API kotası okunamadı; bildirim atlandı.");
             process.exit(0);
