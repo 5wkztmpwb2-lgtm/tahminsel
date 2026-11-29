@@ -140,83 +140,85 @@
   }
 
   function evaluateMarket(market, options) {
-    const config = { ...DEFAULTS, ...(options || {}) };
-    const samples = num(market.samples) || 0;
+  const config = { ...DEFAULTS, ...(options || {}) };
+  const samples = num(market.samples) || 0;
+  const expectedCount = market.outcomeCount === 3 ? 3 : 2;
 
-    if (samples < config.minSamples) {
-      return { pick: null, reason: "Yetersiz geçmiş maç örneği", samples };
-    }
-
-    if (!isFresh(market.updatedAt, config)) {
-      return { pick: null, reason: "Oran verisi güncel değil", samples };
-    }
-
-    const outcomes = Array.isArray(market.outcomes)
-      ? market.outcomes
-      : [];
-
-    const valid = outcomes.map(item => ({
-      ...item,
-      odds: num(item.odds ?? item.price),
-      modelP: probability(item.model_probability)
-    })).filter(item =>
-      item.odds !== null &&
-      item.odds >= config.minOdds &&
-      item.odds <= config.maxOdds &&
-      item.modelP !== null
-    );
-
-    if (valid.length !== 2) {
-      return {
-        pick: null,
-        reason: "İki tarafın gerçek oranı ve model tahmini gerekli",
-        samples
-      };
-    }
-
-    const impliedTotal = valid.reduce(
-      (sum, item) => sum + 1 / item.odds,
-      0
-    );
-
-    const candidates = valid.map(item => {
-      const marketP = (1 / item.odds) / impliedTotal;
-      const confidence = samples / (samples + 10);
-      const adjustedP =
-        marketP + (item.modelP - marketP) * confidence;
-
-      const edge = (adjustedP - marketP) * 100;
-      const ev = (adjustedP * item.odds - 1) * 100;
-
-      return {
-        selection: item.name,
-        point: item.point ?? null,
-        description: item.description || null,
-        odds: item.odds,
-        modelProbability: Number((adjustedP * 100).toFixed(2)),
-        rawModelProbability: Number((item.modelP * 100).toFixed(2)),
-        marketProbability: Number((marketP * 100).toFixed(2)),
-        edge: Number(edge.toFixed(2)),
-        expectedValue: Number(ev.toFixed(2)),
-        bookmaker: market.bookmaker,
-        samples
-      };
-    });
-
-    candidates.sort((a, b) => b.expectedValue - a.expectedValue);
-    const best = candidates[0];
-
-    if (best.edge < config.minEdge) {
-      return { pick: null, reason: "Oran avantajı yetersiz", samples };
-    }
-
-    if (best.expectedValue < config.minExpectedValue) {
-      return { pick: null, reason: "Beklenen değer yetersiz", samples };
-    }
-
-    return { pick: best, reason: "Uygun seçim bulundu", samples };
+  if (samples < config.minSamples) {
+    return { pick: null, reason: "Yetersiz geçmiş maç örneği", samples };
   }
 
+  if (!isFresh(market.updatedAt, config)) {
+    return { pick: null, reason: "Oran verisi güncel değil", samples };
+  }
+
+  const outcomes = Array.isArray(market.outcomes)
+    ? market.outcomes
+    : [];
+
+  const valid = outcomes.map(item => ({
+    ...item,
+    odds: num(item.odds ?? item.price),
+    modelP: probability(item.model_probability)
+  })).filter(item =>
+    item.odds !== null &&
+    item.odds >= config.minOdds &&
+    item.odds <= config.maxOdds &&
+    item.modelP !== null
+  );
+
+  if (valid.length !== expectedCount) {
+    return {
+      pick: null,
+      reason: expectedCount === 3
+        ? "1-X-2 için üç sonucun da gerçek oranı ve model tahmini gerekli"
+        : "İki tarafın gerçek oranı ve model tahmini gerekli",
+      samples
+    };
+  }
+
+  const impliedTotal = valid.reduce(
+    (sum, item) => sum + 1 / item.odds,
+    0
+  );
+
+  const candidates = valid.map(item => {
+    const marketP = (1 / item.odds) / impliedTotal;
+    const confidence = samples / (samples + 10);
+    const adjustedP =
+      marketP + (item.modelP - marketP) * confidence;
+
+    const edge = (adjustedP - marketP) * 100;
+    const ev = (adjustedP * item.odds - 1) * 100;
+
+    return {
+      selection: item.name,
+      point: item.point ?? null,
+      description: item.description || null,
+      odds: item.odds,
+      modelProbability: Number((adjustedP * 100).toFixed(2)),
+      rawModelProbability: Number((item.modelP * 100).toFixed(2)),
+      marketProbability: Number((marketP * 100).toFixed(2)),
+      edge: Number(edge.toFixed(2)),
+      expectedValue: Number(ev.toFixed(2)),
+      bookmaker: market.bookmaker,
+      samples
+    };
+  });
+
+  candidates.sort((a, b) => b.expectedValue - a.expectedValue);
+  const best = candidates[0];
+
+  if (best.edge < config.minEdge) {
+    return { pick: null, reason: "Oran avantajı yetersiz", samples };
+  }
+
+  if (best.expectedValue < config.minExpectedValue) {
+    return { pick: null, reason: "Beklenen değer yetersiz", samples };
+  }
+
+  return { pick: best, reason: "Uygun seçim bulundu", samples };
+}
   function matchOddsResult(result, match) {
     if (!match) return true;
 
