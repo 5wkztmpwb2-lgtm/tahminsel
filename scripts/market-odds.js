@@ -4,12 +4,24 @@ const path = require("node:path");
 
 const API = "https://api.the-odds-api.com/v4";
 
-// İlk denemede yalnızca temel ve ek bahis pazarları.
+const LEAGUES = {
+  "eng.1": "soccer_epl",
+  "esp.1": "soccer_spain_la_liga",
+  "ger.1": "soccer_germany_bundesliga",
+  "ita.1": "soccer_italy_serie_a",
+  "fra.1": "soccer_france_ligue_one",
+  "ned.1": "soccer_netherlands_eredivisie",
+  "por.1": "soccer_portugal_primeira_liga",
+  "bel.1": "soccer_belgium_first_div"
+};
+
 const ALLOWED_MARKETS = [
   "h2h",
   "h2h_3_way",
   "double_chance",
+  "draw_no_bet",
   "halftime_fulltime",
+  "h2h_h1",
   "h2h_3_way_h1",
   "h2h_3_way_h2",
   "totals",
@@ -22,6 +34,17 @@ const ALLOWED_MARKETS = [
   "btts_h2",
   "correct_score",
   "correct_score_h1",
+  "odd_even",
+  "odd_even_h1",
+  "spreads",
+  "spreads_h1",
+  "alternate_spreads",
+  "alternate_spreads_h1",
+  "alternate_spreads_h2",
+  "team_totals",
+  "alternate_totals_corners",
+  "alternate_totals_cards",
+  "alternate_team_totals_corners",
   "player_assists",
   "player_assists_alternate",
   "player_first_goal_scorer",
@@ -36,28 +59,167 @@ const ALLOWED_MARKETS = [
   "player_shots_on_target_alternate",
   "player_to_receive_card",
   "player_to_receive_red_card",
-  "player_to_score_or_assist",
-  "alternate_totals_corners",
-  "alternate_totals_cards",
-  "alternate_team_totals_corners"
+  "player_to_score_or_assist"
 ];
-async function getOdds(url) {
-  const response = await fetch(url, {
-    signal: AbortSignal.timeout(25000)
-  });
 
-  const body = await response.text();
+function normalize(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
 
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status}: ${body}`);
+function parseMatchName(value) {
+  const parts = String(value || "").split(" - ");
+
+  if (parts.length < 2) {
+    return { home: "", away: "" };
   }
 
   return {
-    data: JSON.parse(body),
-    remaining: response.headers.get("x-requests-remaining"),
-    used: response.headers.get("x-requests-used"),
-    lastCost: response.headers.get("x-requests-last")
+    home: parts[0].trim(),
+    away: parts.slice(1).join(" - ").trim()
   };
+}
+
+function updateQuota(headers) {
+  return {
+    remaining: headers.get("x-requests-remaining"),
+    used: headers.get("x-requests-used"),
+    lastCost: headers.get("x-requests-last")
+  };
+}
+
+async function requestJSON(url) {
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(30000)
+  });
+
+  const quota = updateQuota(response.headers);
+  const body = await response.text();
+
+  if (!response.ok) {
+    const error = new Error(
+      `HTTP ${response.status}: ${body}`
+    );
+
+    error.quota = quota;
+    throw error;
+  }
+
+  let data;
+
+  try {
+    data = JSON.parse(body);
+  } catch {
+    throw new Error("API geçersiz JSON yanıtı döndürdü.");
+  }
+
+  return { data, quota };
+}
+
+function findCurrentEvent(item, events) {
+  const names = parseMatchName(item.match);
+
+  const home = normalize(names.home);
+  const away = normalize(names.away);
+
+  if (!home || !away) return null;
+
+  const targetTime = Date.parse(item.kickoff);
+
+  const candidates = events.filter(event =>
+    normalize(event.home_team) === home &&
+    normalize(event.away_team) === away
+  );
+
+  if (!candidates.length) return null;
+
+  if (!Number.isFinite(targetTime)) {
+    return candidates[0];
+  }
+
+  return candidates
+    .map(event => ({
+      event,
+      difference: Math.abs(
+        Date.parse(event.commence_time) - targetTime
+      )
+    }))
+    .filter(item =>
+      Number.isFinite(item.difference) &&
+      item.difference <= 18 * 60 * 60 * 1000
+    )
+    .sort((a, b) => a.difference - b.difference)[0]?.event || null;
+}
+
+async function getLeagueEvents(leagueKey, apiKey) {
+  const url = new URL(
+    `${API}/sports/${leagueKey}/events`
+  );
+
+  url.search = new URLSearchParams({
+    apiKey,
+    dateFormat: "iso"
+  }).toString();
+
+  const response = await requestJSON(url.toString());
+
+  return {
+    events: Array.isArray(response.data)
+      ? response.data
+      : [],
+    quota: response.quota
+  };
+}
+
+async function getEventOdds(
+  leagueKey,
+  eventId,
+  markets,
+  apiKey
+) {
+  const url = new URL(
+    `${API}/sports/${leagueKey}/events/${eventId}/odds`
+  );
+
+  url.search = new URLSearchParams({
+    apiKey,
+    regions: "eu",
+    markets: markets.join(","),
+    oddsFormat: "decimal",
+    dateFormat: "iso"
+  }).toString();
+
+  return requestJSON(url.toString());
+}
+
+function cleanBookmakers(event) {
+  return (event.bookmakers || []).map(book => ({
+    name: book.title,
+    key: book.key,
+    updatedAt: book.last_update || null,
+
+    markets: (book.markets || []).map(market => ({
+      key: market.key,
+      updatedAt: market.last_update || null,
+
+      outcomes: (market.outcomes || []).map(outcome => ({
+        name: outcome.name,
+        price: Number(outcome.price),
+        point: outcome.point ?? null,
+        description: outcome.description ?? null
+      })).filter(outcome =>
+        Number.isFinite(outcome.price) &&
+        outcome.price > 1
+      )
+    })).filter(market =>
+      market.outcomes.length > 0
+    )
+  })).filter(book =>
+    book.markets.length > 0
+  );
 }
 
 async function main() {
@@ -74,126 +236,168 @@ async function main() {
     "market-availability.json"
   );
 
+  if (!fs.existsSync(availabilityPath)) {
+    throw new Error("Pazar keşif dosyası bulunamadı.");
+  }
+
   const availability = JSON.parse(
     fs.readFileSync(availabilityPath, "utf8")
   );
 
-  if (!availability.results?.length) {
-    throw new Error("Pazar keşif verisi bulunamadı.");
+  if (!Array.isArray(availability.results) ||
+      !availability.results.length) {
+    throw new Error("İşlenecek maç bulunamadı.");
   }
 
-  // İlk testte yalnızca bir maç kullanılır.
-  const selectedMatches = availability.results.slice(0, 8);
+  // Keşif dosyasındaki bütün maçları işle.
+  const selectedMatches = availability.results;
 
   const results = [];
   const failures = [];
+  const eventCache = new Map();
 
   let quota = null;
 
+  console.log(
+    `Toplam işlenecek maç: ${selectedMatches.length}`
+  );
+
   for (const item of selectedMatches) {
     try {
-      const availableMarkets = ALLOWED_MARKETS.filter(key =>
-        item.marketKeys.includes(key)
-      );
+      const leagueKey = LEAGUES[item.league];
 
-      if (!availableMarkets.length) {
-        console.log(`${item.league}: Uygun ek pazar bulunamadı.`);
-        continue;
+      if (!leagueKey) {
+        throw new Error(
+          `Desteklenmeyen lig: ${item.league}`
+        );
       }
 
-      
-            const leagueMap = {
-        "eng.1": "soccer_epl",
-        "esp.1": "soccer_spain_la_liga",
-        "ger.1": "soccer_germany_bundesliga",
-        "ita.1": "soccer_italy_serie_a",
-        "fra.1": "soccer_france_ligue_one",
-        "ned.1": "soccer_netherlands_eredivisie",
-        "por.1": "soccer_portugal_primeira_liga",
-        "bel.1": "soccer_belgium_first_div"
-      };
+      // Eski eventId yerine güncel maç listesinden kimlik bul.
+      if (!eventCache.has(item.league)) {
+        const fresh = await getLeagueEvents(
+          leagueKey,
+          apiKey
+        );
 
-      const url = new URL(
-        `${API}/sports/${leagueMap[item.league]}/events/${item.eventId}/odds`
+        eventCache.set(item.league, fresh.events);
+        quota = fresh.quota;
+      }
+
+      const events = eventCache.get(item.league);
+
+      const currentEvent = findCurrentEvent(
+        item,
+        events
       );
 
-      url.search = new URLSearchParams({
-        apiKey,
-        regions: "eu",
-        markets: availableMarkets.join(","),
-        oddsFormat: "decimal",
-        dateFormat: "iso"
-      }).toString();
+      if (!currentEvent) {
+        throw new Error(
+          "Maçın güncel API kimliği bulunamadı. Eski kimlik kullanılmadı."
+        );
+      }
 
-      const response = await getOdds(url.toString());
+      const availableMarkets = [
+        ...new Set(
+          (item.marketKeys || []).filter(key =>
+            ALLOWED_MARKETS.includes(key)
+          )
+        )
+      ];
+
+      if (!availableMarkets.length) {
+        throw new Error(
+          "Bu maç için desteklenen bahis pazarı bulunamadı."
+        );
+      }
+
+      const response = await getEventOdds(
+        leagueKey,
+        currentEvent.id,
+        availableMarkets,
+        apiKey
+      );
+
+      quota = response.quota;
+
       const event = response.data;
+      const bookmakers = cleanBookmakers(event);
 
-      quota = {
-        remaining: response.remaining,
-        used: response.used,
-        lastCost: response.lastCost
-      };
+      if (!bookmakers.length) {
+        throw new Error(
+          "API bu maç için kullanılabilir gerçek oran döndürmedi."
+        );
+      }
 
-      const bookmakers = (event.bookmakers || []).map(book => ({
-        name: book.title,
-        key: book.key,
-        updatedAt: book.last_update || null,
-        markets: (book.markets || []).map(market => ({
-          key: market.key,
-          updatedAt: market.last_update || null,
-          outcomes: (market.outcomes || []).map(outcome => ({
-            name: outcome.name,
-            price: outcome.price,
-            point: outcome.point ?? null,
-            description: outcome.description ?? null
-          }))
-        }))
-      }));
+      const returnedMarkets = [
+        ...new Set(
+          bookmakers.flatMap(book =>
+            book.markets.map(market => market.key)
+          )
+        )
+      ];
 
       results.push({
         league: item.league,
-        match: item.match,
-        eventId: item.eventId,
-        kickoff: event.commence_time || item.kickoff,
+        match: `${event.home_team} - ${event.away_team}`,
+        home: event.home_team,
+        away: event.away_team,
+        eventId: event.id,
+        kickoff: event.commence_time,
         requestedMarkets: availableMarkets,
+        returnedMarkets,
+        bookmakerCount: bookmakers.length,
         bookmakers
       });
 
       console.log(
         `${item.match}: ${bookmakers.length} bahis şirketi, ` +
-        `${availableMarkets.length} istenen pazar`
+        `${returnedMarkets.length} gerçek pazar`
       );
 
     } catch (error) {
+      if (error.quota) {
+        quota = error.quota;
+      }
+
       failures.push({
         league: item.league,
         match: item.match,
         error: error.message
       });
 
-      console.log(`${item.league}: ${error.message}`);
+      console.log(
+        `${item.match}: ${error.message}`
+      );
     }
   }
 
   const output = {
     updatedAt: new Date().toISOString(),
     testedMatches: results.length,
+    attemptedMatches: selectedMatches.length,
     source: "The Odds API",
     quota,
     results,
     failures
   };
 
-  const outputPath = path.join(dataDir, "market-odds.json");
+  const outputPath = path.join(
+    dataDir,
+    "market-odds.json"
+  );
 
   fs.writeFileSync(
     outputPath,
     JSON.stringify(output, null, 2)
   );
 
-  console.log("Gerçek oran verisi kaydedildi.");
+  console.log("--------------------------------");
+  console.log("GERÇEK ORAN TOPLAMA TAMAMLANDI");
   console.log(`Başarılı maç: ${results.length}`);
-  console.log(`Hata: ${failures.length}`);
+  console.log(`Hatalı maç: ${failures.length}`);
+  console.log(
+    `Kalan API kotası: ${quota?.remaining ?? "Bilinmiyor"}`
+  );
   console.log("Çıktı: data/market-odds.json");
 }
 
