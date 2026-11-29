@@ -227,6 +227,7 @@ async function main() {
   const now = Date.now();
   const horizon = now + LOOKAHEAD_HOURS * 60 * 60 * 1000;
 
+  // Başarılı pazar keşifleri yeni API anahtarlarında yeniden harcanmaz.
   const previousResults = Array.isArray(priorAvailability.results) ? priorAvailability.results : [];
   const results = [];
   const failures = [];
