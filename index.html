@@ -256,6 +256,7 @@ let database = {
   history: [],
   stats_history: {}
 };
+let archiveDatabase = { matches: [] };
 let marketOddsData = { results: [] };
 let selectedLeague = null;
 let selectedMatch = null;
@@ -321,11 +322,45 @@ function makeOutcome(name, probability) {
 }
 
 function getMatches() {
-  return Array.isArray(database.matches)
-    ? database.matches.filter(match =>
-        ALLOWED_LEAGUES.includes(match.leagueSlug)
-      )
+  const liveMatches = Array.isArray(database.matches)
+    ? database.matches
     : [];
+  const archivedMatches = Array.isArray(archiveDatabase.matches)
+    ? archiveDatabase.matches
+    : [];
+  const merged = new Map();
+
+  archivedMatches.forEach(match => {
+    if (match && match.id) merged.set(String(match.id), match);
+  });
+
+  liveMatches.forEach(match => {
+    if (!match || !match.id) return;
+    const key = String(match.id);
+    const archived = merged.get(key) || {};
+    merged.set(key, {
+      ...archived,
+      ...match,
+      statistics: match.statistics || archived.statistics || null
+    });
+  });
+
+  return [...merged.values()].filter(match =>
+    ALLOWED_LEAGUES.includes(match.leagueSlug)
+  );
+}
+
+function isWithinUpcomingWindow(match) {
+  const matchDate = new Date(match.date);
+  if (!Number.isFinite(matchDate.getTime())) return false;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const end = new Date(today);
+  end.setDate(end.getDate() + 3);
+
+  return matchDate >= today && matchDate < end;
 }
 
 function getLeague(match) {
@@ -1290,7 +1325,10 @@ function renderMatches() {
   );
 
   const upcoming = all
-    .filter(match => !isMatchCompleted(match))
+    .filter(match =>
+      !isMatchCompleted(match) &&
+      isWithinUpcomingWindow(match)
+    )
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 
   const played = all
@@ -1532,6 +1570,20 @@ async function loadData() {
     }
 
     const data = await response.json();
+
+    try {
+      const archiveResponse = await fetch(
+        "data/match-archive.json?time=" + Date.now(),
+        { cache: "no-store" }
+      );
+
+      archiveDatabase = archiveResponse.ok
+        ? await archiveResponse.json()
+        : { matches: [] };
+    } catch (archiveError) {
+      archiveDatabase = { matches: [] };
+    }
+
     try {
       const oddsResponse = await fetch(
         "data/market-odds.json?time=" + Date.now(),
@@ -1561,7 +1613,8 @@ async function loadData() {
       );
 
     $("loadStatus").textContent =
-      `Maç: ${database.matches.length} · ` +
+      `Maç: ${getMatches().length} · ` +
+      `Arşiv: ${archiveDatabase.matches?.length || 0} · ` +
       `İstatistik geçmişi: ${statsCount} · ` +
       `Güncelleme: ${data.updated_at || "bilinmiyor"}`;
 
