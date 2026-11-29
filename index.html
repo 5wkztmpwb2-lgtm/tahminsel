@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahminsel V5</title>
 <style>
-:root {
-  color-scheme: dark;
+:root{
+  color-scheme:dark;
   --bg:#080e19;
   --panel:#111c2e;
   --panel2:#192740;
@@ -18,99 +18,199 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
   font-family:Arial,sans-serif;
 }
 header{
-  padding:18px 20px;background:#101a2b;
+  padding:17px 20px;
+  background:#101a2b;
   border-bottom:1px solid var(--line);
-  display:flex;justify-content:space-between;
-  align-items:center;position:sticky;top:0;z-index:5;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:5;
 }
 .logo{font-size:23px;font-weight:900}
 .logo span{color:var(--green)}
 .version{font-size:11px;color:var(--green)}
-main{max-width:1100px;margin:25px auto;padding:0 15px}
+main{max-width:1200px;margin:24px auto;padding:0 14px}
 h1{font-size:25px;margin:0 0 8px}
-.subtitle{color:var(--muted);font-size:13px;margin-bottom:22px}
-.layout{display:grid;grid-template-columns:280px 1fr;gap:15px}
+h2{font-size:21px;margin:12px 0 5px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:20px}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:14px}
 .panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:15px;overflow:hidden;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
 }
 .panel-title{
-  padding:15px;font-weight:bold;
+  padding:14px;
+  font-weight:bold;
   border-bottom:1px solid var(--line);
 }
 .league-list{padding:8px}
 .league{
-  width:100%;padding:13px;margin:3px 0;
-  border:0;border-radius:9px;background:transparent;
-  color:var(--text);text-align:left;cursor:pointer;
+  width:100%;
+  padding:12px;
+  margin:3px 0;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  cursor:pointer;
 }
-.league:hover,.league.active{background:var(--panel2);color:var(--green)}
+.league:hover,.league.active{
+  background:var(--panel2);
+  color:var(--green);
+}
 .match-list{padding:10px}
 .match{
-  width:100%;padding:15px;margin-bottom:9px;
-  border:1px solid var(--line);border-radius:12px;
-  background:#142137;color:var(--text);
-  text-align:left;cursor:pointer;
+  width:100%;
+  padding:14px;
+  margin-bottom:8px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#142137;
+  color:var(--text);
+  text-align:left;
+  cursor:pointer;
 }
-.match:hover,.match.active{border-color:var(--green)}
+.match:hover{border-color:var(--green)}
 .teams{font-size:15px;font-weight:bold}
 .meta{font-size:11px;color:var(--muted);margin-top:7px}
-.detail{padding:15px}
+.detail{padding:14px}
 .back{
-  border:1px solid var(--line);background:var(--panel2);
-  color:var(--text);padding:9px 13px;border-radius:8px;
-  cursor:pointer;margin-bottom:15px;
+  border:1px solid var(--line);
+  background:var(--panel2);
+  color:var(--text);
+  padding:9px 13px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-bottom:10px;
 }
-.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
 .tab{
-  border:1px solid var(--line);border-radius:25px;
-  background:#142137;color:var(--muted);
-  padding:8px 12px;font-size:12px;cursor:pointer;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:#142137;
+  color:var(--muted);
+  padding:8px 11px;
+  font-size:12px;
+  cursor:pointer;
 }
-.tab.active{background:#164538;color:var(--green);border-color:var(--green)}
+.tab.active{
+  background:#164538;
+  color:var(--green);
+  border-color:var(--green);
+}
 .market{
-  border:1px solid var(--line);border-radius:11px;
-  overflow:hidden;margin:10px 0;background:#101a2b;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  margin:10px 0;
+  background:#101a2b;
 }
-.market-title{padding:13px;background:#192740;font-weight:bold}
+.market-title{
+  padding:12px;
+  background:#192740;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+.market-source{
+  font-size:10px;
+  color:var(--muted);
+  font-weight:normal;
+  text-align:right;
+}
 .selections{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
-  gap:8px;padding:10px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  gap:8px;
+  padding:10px;
 }
 .selection{
-  padding:11px;background:#0b1422;
-  border:1px solid var(--line);border-radius:8px;
+  padding:10px;
+  background:#0b1422;
+  border:1px solid var(--line);
+  border-radius:8px;
 }
 .selection-name{font-size:13px;font-weight:bold}
 .odds{color:var(--green);font-weight:bold;margin-top:6px}
-.prob{font-size:11px;color:var(--muted);margin-top:4px}
-.empty{padding:35px;text-align:center;color:var(--muted)}
+.prob{font-size:11px;color:var(--muted);margin-top:5px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
 .notice{
-  padding:12px;border:1px dashed var(--line);
-  border-radius:9px;color:var(--muted);
-  font-size:12px;margin-top:15px;
+  padding:11px;
+  border:1px dashed var(--line);
+  border-radius:9px;
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0;
+  line-height:1.5;
 }
+.switches{display:flex;gap:8px;margin:10px}
+.switch{
+  flex:1;
+  padding:11px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:#0b1422;
+  color:var(--text);
+  cursor:pointer;
+}
+.switch.active{
+  background:#164538;
+  border-color:var(--green);
+  color:var(--green);
+}
+.summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:12px 0;
+}
+.stat{
+  background:#0b1422;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:10px;
+}
+.stat b{
+  display:block;
+  font-size:18px;
+  color:var(--green);
+}
+.stat span{font-size:10px;color:var(--muted)}
+.status{font-size:11px;color:var(--muted);padding:0 12px 12px}
 @media(max-width:700px){
- .layout{grid-template-columns:1fr}
- .league-list{display:flex;overflow-x:auto}
- .league{min-width:max-content;width:auto}
+  .layout{grid-template-columns:1fr}
+  .league-list{display:flex;overflow-x:auto}
+  .league{min-width:max-content;width:auto}
+  header{padding:13px}
+  .logo{font-size:20px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
   <div class="logo">TAHMIN<span>SEL</span></div>
-  <div class="version">V5 FOOTBALL INTELLIGENCE</div>
+  <div class="version">V5 · FOOTBALL INTELLIGENCE</div>
 </header>
 
 <main>
-  <h1>Maç ve Bahis Merkezi</h1>
-  <div class="subtitle">Ligleri seç, maçları incele, bahis pazarlarını görüntüle.</div>
+  <h1>Maç ve Tahmin Merkezi</h1>
+  <div class="subtitle">
+    Sekiz lig · Geçmiş maç verisi · Model tahminleri · Bahis oranları
+  </div>
 
   <div class="layout">
     <section class="panel">
@@ -118,414 +218,325 @@ h1{font-size:25px;margin:0 0 8px}
       <div id="leagueList" class="league-list">
         <div class="empty">Ligler yükleniyor...</div>
       </div>
+      <div id="loadStatus" class="status">Veriler bekleniyor...</div>
     </section>
 
     <section class="panel">
       <div class="panel-title" id="rightTitle">MAÇLAR</div>
       <div id="content">
-        <div class="empty">Veri bekleniyor...</div>
+        <div class="empty">Maç verisi bekleniyor...</div>
       </div>
     </section>
   </div>
 </main>
 
 <script>
-let database={matches:[]};
-let selectedLeague=null;
-let selectedMatch=null;
-let selectedCategory="Tümü";
-let selectedMatchView="upcoming";
+"use strict";
 
-const $=id=>document.getElementById(id);
+let database = {
+  matches: [],
+  history: [],
+  stats_history: {}
+};
 
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+let selectedLeague = null;
+let selectedMatch = null;
+let selectedCategory = "Tümü";
+let selectedMatchView = "upcoming";
+
+const $ = id => document.getElementById(id);
 
 const ALLOWED_LEAGUES = [
- "eng.1",
- "esp.1",
- "ger.1",
- "ita.1",
- "fra.1",
- "ned.1",
- "por.1",
- "bel.1"
+  "eng.1",
+  "esp.1",
+  "ger.1",
+  "ita.1",
+  "fra.1",
+  "ned.1",
+  "por.1",
+  "bel.1"
 ];
 
-function getMatches(){
- return Array.isArray(database.matches)
-  ? database.matches.filter(m =>
-     ALLOWED_LEAGUES.includes(m.leagueSlug)
-    )
-  : [];
-}
-function getLeague(match){
- return match.league||"Diğer Ligler";
-}
-
- function getMarkets(match) {
-  const original = Array.isArray(match.markets) ? match.markets : [];
-  const model = calculateModel(match);
-
-  const outcome = (name, probability) => ({
-    name,
-    odds: null,
-    model_probability: probability
-  });
-
-  if (!model) return original;
-
-  return [
-    {
-      category: "Maç Sonucu",
-      name: "Model - Maç Sonucu",
-      outcomes: [
-        outcome("Ev Sahibi", model.homeWin),
-        outcome("Beraberlik", model.draw),
-        outcome("Deplasman", model.awayWin)
-      ]
-    },
-    {
-      category: "Gol",
-      name: "Model - Gol",
-      outcomes: [
-        outcome("Üst 1.5", model.over15),
-        outcome("Alt 1.5", model.under15),
-        outcome("Üst 2.5", model.over25),
-        outcome("Alt 2.5", model.under25),
-        outcome("Üst 3.5", model.over35),
-        outcome("Alt 3.5", model.under35)
-      ]
-    },
-    {
-      category: "Karşılıklı Gol",
-      name: "Model - Karşılıklı Gol",
-      outcomes: [
-        outcome("Var", model.btts),
-        outcome("Yok", model.noBtts)
-      ]
-    },
-    ...original
-  ];
-} 
-function render(){
- renderLeagues();
-
- if(selectedMatch!==null){
-  renderMatch();
- }else{
-  renderMatches();
- }
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
 }
 
-function renderLeagues(){
- const leagues=[...new Set(getMatches().map(getLeague))].sort();
-
- $("leagueList").innerHTML=leagues.length
- ?leagues.map(league=>{
-  const count=getMatches().filter(m=>getLeague(m)===league).length;
-  return `
-  <button class="league ${selectedLeague===league?"active":""}"
-   onclick="selectLeague('${safe(league)}')">
-   ${safe(league)} <span style="float:right">${count}</span>
-  </button>`;
- }).join("")
- :'<div class="empty">Henüz lig verisi yok.</div>';
-}
-
-function selectLeague(league){
- selectedLeague=league;
- selectedMatch=null;
- render();
-}
-
-function renderMatches(){
- const all=getMatches().filter(m=>
-  selectedLeague===null||getLeague(m)===selectedLeague
- );
-
- const upcoming=all.filter(m=>!m.completed);
- const played=all.filter(m=>m.completed)
-  .sort((a,b)=>new Date(b.date)-new Date(a.date));
-
- const matches=selectedMatchView==="upcoming"?upcoming:played;
-
- $("rightTitle").textContent=selectedLeague||"TÜM MAÇLAR";
-
- $("content").innerHTML=`
-  <div style="display:flex;gap:8px;margin-bottom:14px">
-   <button onclick="setMatchView('upcoming')"
-    style="flex:1;padding:12px;border-radius:8px;border:1px solid #888;background:${selectedMatchView==="upcoming"?"#16834a":"transparent"};color:inherit">
-    Yaklaşan (${upcoming.length})
-   </button>
-   <button onclick="setMatchView('played')"
-    style="flex:1;padding:12px;border-radius:8px;border:1px solid #888;background:${selectedMatchView==="played"?"#16834a":"transparent"};color:inherit">
-    Oynanmış (${played.length})
-   </button>
-  </div>
-  ${matches.length
-   ?'<div class="match-list">'+matches.map(match=>`
-    <button class="match" onclick="selectMatch('${safe(match.id)}')">
-     <div class="teams">${safe(match.home)} - ${safe(match.away)}</div>
-     <div class="meta">
-      ${match.completed
-       ?safe(match.homeScore)+" - "+safe(match.awayScore)+" · Oynandı"
-       :safe(match.date||"Tarih belirtilmedi")+" · "+getMarkets(match).length+" bahis pazarı"}
-     </div>
-    </button>
-   `).join("")+'</div>'
-   :'<div class="empty">Bu bölümde maç bulunamadı.</div>'
+function num(value) {
+  if (value === null || value === undefined || value === "") {
+    return null;
   }
- `;
-}
 
-function setMatchView(view){
- selectedMatchView=view;
- renderMatches();
-}
-function selectMatch(id){
- selectedMatch=String(id);
- selectedCategory="Tümü";
- renderMatch();
-}
-
-function renderMatch(){
- const match=getMatches().find(m=>String(m.id)===selectedMatch);
- if(!match)return;
-
- const markets=getMarkets(match);
- const categories=["Tümü",...new Set(
-  markets.map(m=>m.category||"Diğer")
- )];
-
- const filtered=selectedCategory==="Tümü"
- ?markets
- :markets.filter(m=>(m.category||"Diğer")===selectedCategory);
-
- $("rightTitle").textContent="BAHİS PAZARLARI";
-
- $("content").innerHTML=`
- <div class="detail">
-  <button class="back" onclick="goBack()">← Maçlara dön</button>
-
-  <h2>${safe(match.home)} - ${safe(match.away)}</h2>
-  <div class="meta">${safe(getLeague(match))}</div>
-<div class="notice">Model teşhisi: ${safe(diagnoseModel(match))}</div>
-  <div class="tabs">
-   ${categories.map(c=>`
-    <button class="tab ${selectedCategory===c?"active":""}"
-     onclick="selectCategory('${safe(c)}')">
-     ${safe(c)}
-    </button>
-   `).join("")}
-  </div>
-
-  ${filtered.length?filtered.map(market=>`
-   <div class="market">
-    <div class="market-title">${safe(market.name||"Bahis pazarı")}</div>
-    <div class="selections">
-     ${(market.outcomes||[]).map(outcome=>`
-      <div class="selection">
-       <div class="selection-name">${safe(outcome.name)}</div>
-       <div class="odds">
-        ${outcome.odds??"—"}
-       </div>
-       <div class="prob">
-        ${outcome.model_probability==null
-         ?"Model tahmini mevcut değil"
-         :"Model: "+safe(outcome.model_probability)+"%"}
-       </div>
-      </div>
-     `).join("")}
-    </div>
-   </div>
-  `).join(""):'<div class="empty">Bu kategoride bahis bulunamadı.</div>'}
-
-  <div class="notice">
-   Bahis oranları ve model tahminleri ayrı tutulur.
-   Yeterli geçmiş veri bulunmayan pazarlarda model olasılığı gösterilmez.
-  </div>
- </div>`;
-}
-
-function selectCategory(category){
- selectedCategory=category;
- renderMatch();
-}
-
-function goBack(){
- selectedMatch=null;
- renderMatches();
-}
-// =====================================
-// TAHMINSEL V5 - BAGIMSIZ TAHMIN MOTORU
-// Poisson modeli / 30 gunluk mac gecmisi
-// =====================================
-
-function poisson(lambda, goals) {
-  let p = Math.exp(-lambda);
-  for (let i = 1; i <= goals; i++) {
-    p *= lambda / i;
-  }
-  return p;
-}
-
-function clamp(value, min, max) {
-  return Math.max(min, Math.min(max, value));
-}
-
-function getModelHistory() {
-  return Array.isArray(database.history) ? database.history.filter(m =>
-    m.completed &&
-    Number.isFinite(Number(m.homeScore)) &&
-    Number.isFinite(Number(m.awayScore))
-  ) : [];
+  const result = Number(value);
+  return Number.isFinite(result) ? result : null;
 }
 
 function average(values) {
-  return values.length
-    ? values.reduce((a, b) => a + b, 0) / values.length
-    : 0;
+  const valid = values.filter(value =>
+    value !== null &&
+    value !== undefined &&
+    Number.isFinite(value)
+  );
+
+  if (!valid.length) return null;
+
+  return valid.reduce((sum, value) => sum + value, 0) / valid.length;
 }
 
-  function diagnoseModel(match) {
-  const history = getModelHistory();
-  const matchDate = Date.parse(match.date);
-
-  if (!Number.isFinite(matchDate)) {
-    return "Maç tarihi okunamıyor.";
-  }
-
-  const leagueHistory = history.filter(m =>
-    m.leagueSlug === match.leagueSlug &&
-    Number.isFinite(Date.parse(m.date)) &&
-    Date.parse(m.date) < matchDate
-  );
-
-  const homeGames = leagueHistory.filter(m =>
-    String(m.homeTeamId) === String(match.homeTeamId) ||
-    String(m.awayTeamId) === String(match.homeTeamId)
-  );
-
-  const awayGames = leagueHistory.filter(m =>
-    String(m.homeTeamId) === String(match.awayTeamId) ||
-    String(m.awayTeamId) === String(match.awayTeamId)
-  );
-
-  const leagueHome = average(
-    leagueHistory.map(m => Number(m.homeScore))
-  );
-  const leagueAway = average(
-    leagueHistory.map(m => Number(m.awayScore))
-  );
-
-  let reason = "Model hesaplamasında beklenmeyen bir sorun var.";
-
-  if (leagueHistory.length < 8) {
-    reason = "Aynı ligde önceki maç sayısı 8'den az.";
-  } else if (leagueHome <= 0 || leagueAway <= 0) {
-    reason = "Lig gol ortalaması hesaplanamıyor.";
-  } else if (calculateModel(match)) {
-    reason = "Model tahmini başarıyla hesaplandı.";
-  }
-
-  return `Lig: ${match.leagueSlug} | Lig maçları: ${leagueHistory.length} | Ev sahibi maçları: ${homeGames.length} | Deplasman maçları: ${awayGames.length} | Durum: ${reason}`;
+function percentage(value) {
+  return value === null || value === undefined
+    ? null
+    : Number((value * 100).toFixed(1));
 }
-function calculateModel(match) {
-  const history = getModelHistory();
-  const matchDate = Date.parse(match.date);
 
-  if (!Number.isFinite(matchDate)) return null;
+function makeOutcome(name, probability) {
+  return {
+    name,
+    odds: null,
+    model_probability: percentage(probability)
+  };
+}
 
-  // Yalnızca aynı ligde, tahmin maçından önce oynanmış maçlar.
-  const leagueHistory = history.filter(m =>
-    m.leagueSlug === match.leagueSlug &&
-    Number.isFinite(Date.parse(m.date)) &&
-    Date.parse(m.date) < matchDate
+function getMatches() {
+  return Array.isArray(database.matches)
+    ? database.matches.filter(match =>
+        ALLOWED_LEAGUES.includes(match.leagueSlug)
+      )
+    : [];
+}
+
+function getLeague(match) {
+  return match.league || match.leagueSlug || "Diğer";
+}
+
+function normalizeTeam(value) {
+  const name = String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+
+  const aliases = {
+    manutd: "manchesterunited",
+    manchesterunitedfc: "manchesterunited",
+    mancity: "manchestercity",
+    spurs: "tottenhamhotspur",
+    tottenham: "tottenhamhotspur",
+    wolves: "wolverhamptonwanderers",
+    westham: "westhamunited",
+    inter: "internazionale",
+    intermilan: "internazionale",
+    bayernmunich: "fcbayernmunchen",
+    psg: "parissaintgermain",
+    ajaxamsterdam: "ajax",
+    psv: "psveindhoven",
+    sportinglisbon: "sportingcp",
+    benfica: "slbenfica",
+    porto: "fcporto"
+  };
+
+  return aliases[name] || name;
+}
+
+function getStatsRows(match) {
+  const rows =
+    database.stats_history?.[match.leagueSlug] || [];
+
+  const matchDate = String(match.date || "").slice(0, 10);
+
+  return rows
+    .filter(row =>
+      row.date &&
+      row.date < matchDate &&
+      num(row.ft_home) !== null &&
+      num(row.ft_away) !== null
+    )
+    .map(row => ({
+      ...row,
+      sh_home:
+        num(row.ft_home) !== null && num(row.ht_home) !== null
+          ? num(row.ft_home) - num(row.ht_home)
+          : null,
+      sh_away:
+        num(row.ft_away) !== null && num(row.ht_away) !== null
+          ? num(row.ft_away) - num(row.ht_away)
+          : null
+    }));
+}
+
+function teamVenueStats(rows, team, venue, forField, againstField) {
+  const key = normalizeTeam(team);
+
+  const games = rows.filter(row =>
+    venue === "home"
+      ? normalizeTeam(row.home) === key
+      : normalizeTeam(row.away) === key
   );
 
-  if (leagueHistory.length < 8) return null;
+  const forValues = [];
+  const againstValues = [];
+
+  games.forEach(row => {
+    const own = num(row[forField]);
+    const against = num(row[againstField]);
+
+    if (own !== null) forValues.push(own);
+    if (against !== null) againstValues.push(against);
+  });
+
+  return {
+    for: average(forValues),
+    against: average(againstValues),
+    n: Math.min(forValues.length, againstValues.length)
+  };
+}
+
+function shrink(value, count, baseline) {
+  if (value === null || baseline === null) return null;
+
+  return (
+    value * count + baseline * 5
+  ) / (count + 5);
+}
+
+function estimateMatchStat(match, rows, homeField, awayField) {
+  const home = teamVenueStats(
+    rows,
+    match.home,
+    "home",
+    homeField,
+    awayField
+  );
+
+  const away = teamVenueStats(
+    rows,
+    match.away,
+    "away",
+    awayField,
+    homeField
+  );
+
+  if (
+    home.n < 3 ||
+    away.n < 3 ||
+    home.for === null ||
+    home.against === null ||
+    away.for === null ||
+    away.against === null
+  ) {
+    return null;
+  }
 
   const leagueHome = average(
-    leagueHistory.map(m => Number(m.homeScore))
+    rows.map(row => num(row[homeField]))
   );
+
   const leagueAway = average(
-    leagueHistory.map(m => Number(m.awayScore))
+    rows.map(row => num(row[awayField]))
   );
 
-  if (leagueHome <= 0 || leagueAway <= 0) return null;
+  if (leagueHome === null || leagueAway === null) {
+    return null;
+  }
 
-  // Takımın hem evinde hem deplasmanda oynadığı bütün maçlar.
-  const getTeamStats = teamId => {
-    const games = leagueHistory.filter(m =>
-      String(m.homeTeamId) === String(teamId) ||
-      String(m.awayTeamId) === String(teamId)
+  const homeFor = shrink(home.for, home.n, leagueHome);
+  const homeAgainst = shrink(home.against, home.n, leagueAway);
+
+  const awayFor = shrink(away.for, away.n, leagueAway);
+  const awayAgainst = shrink(away.against, away.n, leagueHome);
+
+  return {
+    home: (homeFor + awayAgainst) / 2,
+    away: (awayFor + homeAgainst) / 2,
+    total: (homeFor + awayAgainst + awayFor + homeAgainst) / 2,
+    nHome: home.n,
+    nAway: away.n
+  };
+}
+
+function poisson(lambda, goals) {
+  if (lambda < 0 || !Number.isFinite(lambda)) return 0;
+
+  let probability = Math.exp(-lambda);
+
+  for (let i = 1; i <= goals; i++) {
+    probability *= lambda / i;
+  }
+
+  return probability;
+}
+
+function poissonOver(lambda, line) {
+  if (lambda === null || lambda < 0) return null;
+
+  const limit = Math.floor(line);
+  let underOrEqual = 0;
+
+  for (let i = 0; i <= limit; i++) {
+    underOrEqual += poisson(lambda, i);
+  }
+
+  return Math.max(0, Math.min(1, 1 - underOrEqual));
+}
+
+function poissonMarket(category, name, expected, lines, samples) {
+  if (expected === null) return null;
+
+  const outcomes = [];
+
+  lines.forEach(line => {
+    const over = poissonOver(expected, line);
+
+    if (over === null) return;
+
+    outcomes.push(
+      makeOutcome("Üst " + line, over),
+      makeOutcome("Alt " + line, 1 - over)
     );
+  });
 
-    let scored = 0;
-    let conceded = 0;
-
-    games.forEach(m => {
-      if (String(m.homeTeamId) === String(teamId)) {
-        scored += Number(m.homeScore);
-        conceded += Number(m.awayScore);
-      } else {
-        scored += Number(m.awayScore);
-        conceded += Number(m.homeScore);
-      }
-    });
-
-    return {
-      games: games.length,
-      scored: games.length ? scored / games.length : 0,
-      conceded: games.length ? conceded / games.length : 0
-    };
+  return {
+    category,
+    name,
+    source: "Geçmiş istatistik modeli",
+    samples,
+    outcomes
   };
+}
 
-  const homeTeam = getTeamStats(match.homeTeamId);
-  const awayTeam = getTeamStats(match.awayTeamId);
+function calculateGoalModel(match, rows) {
+  if (rows.length < 8) return null;
 
-  // Az maç oynayan takımların değerlerini lig ortalamasına yaklaştır.
-  const leagueAverage = (leagueHome + leagueAway) / 2;
-
-  const shrink = (teamAverage, count) => {
-    if (!count) return leagueAverage;
-    return (
-      teamAverage * count + leagueAverage * 5
-    ) / (count + 5);
-  };
-
-  const hAttack =
-    shrink(homeTeam.scored, homeTeam.games) / leagueAverage;
-
-  const hDefense =
-    shrink(homeTeam.conceded, homeTeam.games) / leagueAverage;
-
-  const aAttack =
-    shrink(awayTeam.scored, awayTeam.games) / leagueAverage;
-
-  const aDefense =
-    shrink(awayTeam.conceded, awayTeam.games) / leagueAverage;
-
-  const expectedHome = clamp(
-    leagueHome * hAttack * aDefense,
-    0.15, 4.5
+  const estimate = estimateMatchStat(
+    match,
+    rows,
+    "ft_home",
+    "ft_away"
   );
 
-  const expectedAway = clamp(
-    leagueAway * aAttack * hDefense,
-    0.15, 4.5
+  if (!estimate) return null;
+
+  const expectedHome = Math.max(
+    0.15,
+    Math.min(4.5, estimate.home)
   );
 
-  const homeP = [];
-  const awayP = [];
+  const expectedAway = Math.max(
+    0.15,
+    Math.min(4.5, estimate.away)
+  );
+
+  const homeProbabilities = [];
+  const awayProbabilities = [];
 
   for (let i = 0; i <= 10; i++) {
-    homeP.push(poisson(expectedHome, i));
-    awayP.push(poisson(expectedAway, i));
+    homeProbabilities.push(poisson(expectedHome, i));
+    awayProbabilities.push(poisson(expectedAway, i));
   }
 
   let homeWin = 0;
@@ -536,63 +547,682 @@ function calculateModel(match) {
   let over35 = 0;
   let btts = 0;
 
-  for (let h = 0; h <= 10; h++) {
-    for (let a = 0; a <= 10; a++) {
-      const p = homeP[h] * awayP[a];
-      const total = h + a;
+  for (let home = 0; home <= 10; home++) {
+    for (let away = 0; away <= 10; away++) {
+      const probability =
+        homeProbabilities[home] * awayProbabilities[away];
 
-      if (h > a) homeWin += p;
-      else if (h === a) draw += p;
-      else awayWin += p;
+      const total = home + away;
 
-      if (total >= 2) over15 += p;
-      if (total >= 3) over25 += p;
-      if (total >= 4) over35 += p;
-      if (h > 0 && a > 0) btts += p;
+      if (home > away) homeWin += probability;
+      else if (home === away) draw += probability;
+      else awayWin += probability;
+
+      if (total >= 2) over15 += probability;
+      if (total >= 3) over25 += probability;
+      if (total >= 4) over35 += probability;
+
+      if (home > 0 && away > 0) {
+        btts += probability;
+      }
     }
   }
 
-  const pct = value => Number((value * 100).toFixed(1));
-
   return {
-    homeWin: pct(homeWin),
-    draw: pct(draw),
-    awayWin: pct(awayWin),
-    over15: pct(over15),
-    under15: pct(1 - over15),
-    over25: pct(over25),
-    under25: pct(1 - over25),
-    over35: pct(over35),
-    under35: pct(1 - over35),
-    btts: pct(btts),
-    noBtts: pct(1 - btts),
-    expectedHome: Number(expectedHome.toFixed(2)),
-    expectedAway: Number(expectedAway.toFixed(2)),
-    leagueSamples: leagueHistory.length,
-    homeSamples: homeTeam.games,
-    awaySamples: awayTeam.games
+    homeWin,
+    draw,
+    awayWin,
+
+    over15,
+    under15: 1 - over15,
+
+    over25,
+    under25: 1 - over25,
+
+    over35,
+    under35: 1 - over35,
+
+    btts,
+    noBtts: 1 - btts,
+
+    expectedHome,
+    expectedAway,
+
+    samples: rows.length,
+    homeSamples: estimate.nHome,
+    awaySamples: estimate.nAway
   };
 }
 
-// Model pazarlarını mevcut maç ekranına ekle.
+function teamVenueRate(rows, team, venue, callback) {
+  const key = normalizeTeam(team);
 
+  const games = rows.filter(row =>
+    venue === "home"
+      ? normalizeTeam(row.home) === key
+      : normalizeTeam(row.away) === key
+  );
 
-async function loadData(){
- try{
-  const response=await fetch("data/latest.json?time="+Date.now());
-  if(!response.ok)throw new Error("Veri dosyası bulunamadı");
-  database=await response.json();
+  const values = games
+    .map(callback)
+    .filter(value => value !== null && value !== undefined);
+
+  return {
+    rate: average(values),
+    n: values.length
+  };
+}
+
+function addHalfBttsMarket(match, rows, half) {
+  const homeField = half === 1 ? "ht_home" : "sh_home";
+  const awayField = half === 1 ? "ht_away" : "sh_away";
+
+  const callback = row => {
+    const home = num(row[homeField]);
+    const away = num(row[awayField]);
+
+    if (home === null || away === null) return null;
+
+    return home > 0 && away > 0 ? 1 : 0;
+  };
+
+  const home = teamVenueRate(
+    rows,
+    match.home,
+    "home",
+    callback
+  );
+
+  const away = teamVenueRate(
+    rows,
+    match.away,
+    "away",
+    callback
+  );
+
+  const leagueRate = average(rows.map(callback));
+
+  if (
+    home.n < 3 ||
+    away.n < 3 ||
+    home.rate === null ||
+    away.rate === null ||
+    leagueRate === null
+  ) {
+    return null;
+  }
+
+  const homeRate = shrink(home.rate, home.n, leagueRate);
+  const awayRate = shrink(away.rate, away.n, leagueRate);
+  const probability = (homeRate + awayRate) / 2;
+
+  return {
+    category: half === 1 ? "İlk Yarı" : "İkinci Yarı",
+    name: half === 1
+      ? "İlk Yarı Karşılıklı Gol"
+      : "İkinci Yarı Karşılıklı Gol",
+    source: "Takımların geçmiş yarı maçları",
+    samples: home.n + away.n,
+    outcomes: [
+      makeOutcome("Var", probability),
+      makeOutcome("Yok", 1 - probability)
+    ]
+  };
+}
+
+function statsMarkets(match, rows) {
+  const markets = [];
+
+  function addTotal(category, name, homeField, awayField, lines) {
+    const estimate = estimateMatchStat(
+      match,
+      rows,
+      homeField,
+      awayField
+    );
+
+    if (!estimate) return;
+
+    const market = poissonMarket(
+      category,
+      name,
+      estimate.total,
+      lines,
+      Math.min(estimate.nHome, estimate.nAway)
+    );
+
+    if (market) markets.push(market);
+  }
+
+  addTotal(
+    "Korner",
+    "Maç Toplam Korner",
+    "home_corners",
+    "away_corners",
+    [7.5, 8.5, 9.5, 10.5, 11.5]
+  );
+
+  addTotal(
+    "Korner",
+    "İlk Yarı Toplam Korner",
+    "home_corners_1h",
+    "away_corners_1h",
+    [3.5, 4.5, 5.5]
+  );
+
+  addTotal(
+    "Korner",
+    "İkinci Yarı Toplam Korner",
+    "home_corners_2h",
+    "away_corners_2h",
+    [3.5, 4.5, 5.5]
+  );
+
+  addTotal(
+    "Şut",
+    "Maç Toplam Şut",
+    "home_shots",
+    "away_shots",
+    [19.5, 21.5, 23.5, 25.5]
+  );
+
+  addTotal(
+    "Şut",
+    "İsabetli Şut",
+    "home_target",
+    "away_target",
+    [5.5, 6.5, 7.5, 8.5, 9.5]
+  );
+
+  addTotal(
+    "Faul",
+    "Maç Toplam Faul",
+    "home_fouls",
+    "away_fouls",
+    [19.5, 21.5, 23.5, 25.5]
+  );
+
+  addTotal(
+    "Kart",
+    "Toplam Sarı Kart",
+    "home_yellow",
+    "away_yellow",
+    [2.5, 3.5, 4.5, 5.5]
+  );
+
+  const homeCorners = estimateMatchStat(
+    match,
+    rows,
+    "home_corners",
+    "away_corners"
+  );
+
+  if (homeCorners) {
+    const homeMarket = poissonMarket(
+      "Korner",
+      "Ev Sahibi Korner",
+      homeCorners.home,
+      [2.5, 3.5, 4.5],
+      homeCorners.nHome
+    );
+
+    const awayMarket = poissonMarket(
+      "Korner",
+      "Deplasman Korner",
+      homeCorners.away,
+      [2.5, 3.5, 4.5],
+      homeCorners.nAway
+    );
+
+    if (homeMarket) markets.push(homeMarket);
+    if (awayMarket) markets.push(awayMarket);
+  }
+
+  const firstHalfGoals = estimateMatchStat(
+    match,
+    rows,
+    "ht_home",
+    "ht_away"
+  );
+
+  if (firstHalfGoals) {
+    const market = poissonMarket(
+      "İlk Yarı",
+      "İlk Yarı Toplam Gol",
+      firstHalfGoals.total,
+      [0.5, 1.5, 2.5],
+      Math.min(firstHalfGoals.nHome, firstHalfGoals.nAway)
+    );
+
+    if (market) markets.push(market);
+  }
+
+  const secondHalfGoals = estimateMatchStat(
+    match,
+    rows,
+    "sh_home",
+    "sh_away"
+  );
+
+  if (secondHalfGoals) {
+    const market = poissonMarket(
+      "İkinci Yarı",
+      "İkinci Yarı Toplam Gol",
+      secondHalfGoals.total,
+      [0.5, 1.5, 2.5],
+      Math.min(secondHalfGoals.nHome, secondHalfGoals.nAway)
+    );
+
+    if (market) markets.push(market);
+  }
+
+  const firstHalfBtts = addHalfBttsMarket(match, rows, 1);
+  const secondHalfBtts = addHalfBttsMarket(match, rows, 2);
+
+  if (firstHalfBtts) markets.push(firstHalfBtts);
+  if (secondHalfBtts) markets.push(secondHalfBtts);
+
+  return markets;
+}
+
+function getMarkets(match) {
+  const original = Array.isArray(match.markets)
+    ? match.markets
+    : [];
+
+  const rows = getStatsRows(match);
+  const model = calculateGoalModel(match, rows);
+  const markets = [];
+
+  if (model) {
+    markets.push({
+      category: "Maç Sonucu",
+      name: "Model · Maç Sonucu",
+      source: "Poisson gol modeli",
+      samples: model.samples,
+      outcomes: [
+        makeOutcome("Ev Sahibi", model.homeWin),
+        makeOutcome("Beraberlik", model.draw),
+        makeOutcome("Deplasman", model.awayWin)
+      ]
+    });
+
+    markets.push({
+      category: "Gol",
+      name: "Model · Toplam Gol",
+      source: "Poisson gol modeli",
+      samples: model.samples,
+      outcomes: [
+        makeOutcome("Üst 1.5", model.over15),
+        makeOutcome("Alt 1.5", model.under15),
+        makeOutcome("Üst 2.5", model.over25),
+        makeOutcome("Alt 2.5", model.under25),
+        makeOutcome("Üst 3.5", model.over35),
+        makeOutcome("Alt 3.5", model.under35)
+      ]
+    });
+
+    markets.push({
+      category: "KG",
+      name: "Model · Karşılıklı Gol",
+      source: "Poisson gol modeli",
+      samples: model.samples,
+      outcomes: [
+        makeOutcome("Var", model.btts),
+        makeOutcome("Yok", model.noBtts)
+      ]
+    });
+  }
+
+  markets.push(...statsMarkets(match, rows));
+  markets.push(...original);
+
+  return markets;
+}
+
+function diagnoseModel(match) {
+  const rows = getStatsRows(match);
+  const model = calculateGoalModel(match, rows);
+
+  if (model) {
+    return `Model hazır · ${model.samples} geçmiş maç · ` +
+      `Ev sahibi örneği: ${model.homeSamples} · ` +
+      `Deplasman örneği: ${model.awaySamples}`;
+  }
+
+  return `Yeterli eşleşen geçmiş veri yok · Lig geçmişi: ${rows.length} maç`;
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+
+  if (!Number.isFinite(date.getTime())) {
+    return value || "Tarih belirtilmedi";
+  }
+
+  return date.toLocaleString("tr-TR", {
+    dateStyle: "short",
+    timeStyle: "short"
+  });
+}
+
+function renderLeagues() {
+  const matches = getMatches();
+
+  const leagues = [
+    ...new Set(matches.map(getLeague))
+  ].sort();
+
+  let html = `
+    <button class="league ${selectedLeague === null ? "active" : ""}"
+      onclick="selectLeague(null)">
+      Tüm Ligler
+      <span style="float:right">${matches.length}</span>
+    </button>
+  `;
+
+  html += leagues.map(league => {
+    const count = matches.filter(
+      match => getLeague(match) === league
+    ).length;
+
+    return `
+      <button class="league ${selectedLeague === league ? "active" : ""}"
+        onclick="selectLeague('${safe(league)}')">
+        ${safe(league)}
+        <span style="float:right">${count}</span>
+      </button>
+    `;
+  }).join("");
+
+  $("leagueList").innerHTML = html;
+}
+
+function selectLeague(league) {
+  selectedLeague = league;
+  selectedMatch = null;
   render();
- }catch(error){
-  $("content").innerHTML=
-   '<div class="empty">Henüz veri kaynağı bağlanmadı. Maç verileri eklendiğinde burada görünecek.</div>';
-  $("leagueList").innerHTML=
-   '<div class="empty">Veri bekleniyor.</div>';
- }
+}
+
+function setMatchView(view) {
+  selectedMatchView = view;
+  renderMatches();
+}
+
+function renderMatches() {
+  const all = getMatches().filter(match =>
+    selectedLeague === null ||
+    getLeague(match) === selectedLeague
+  );
+
+  const upcoming = all
+    .filter(match => !match.completed)
+    .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+
+  const played = all
+    .filter(match => match.completed)
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
+  const matches =
+    selectedMatchView === "upcoming"
+      ? upcoming
+      : played;
+
+  $("rightTitle").textContent =
+    selectedLeague || "TÜM MAÇLAR";
+
+  $("content").innerHTML = `
+    <div class="switches">
+      <button class="switch ${selectedMatchView === "upcoming" ? "active" : ""}"
+        onclick="setMatchView('upcoming')">
+        Yaklaşan (${upcoming.length})
+      </button>
+
+      <button class="switch ${selectedMatchView === "played" ? "active" : ""}"
+        onclick="setMatchView('played')">
+        Oynanmış (${played.length})
+      </button>
+    </div>
+
+    ${
+      matches.length
+        ? `<div class="match-list">
+            ${matches.map(match => `
+              <button class="match"
+                onclick="selectMatch('${safe(match.id)}')">
+
+                <div class="teams">
+                  ${safe(match.home)} – ${safe(match.away)}
+                </div>
+
+                <div class="meta">
+                  ${
+                    match.completed
+                      ? `${safe(match.homeScore)} - ${safe(match.awayScore)} · Oynandı`
+                      : `${safe(formatDate(match.date))} · ${getMarkets(match).length} pazar/model çıktısı`
+                  }
+                </div>
+              </button>
+            `).join("")}
+          </div>`
+        : `<div class="empty">Bu bölümde maç bulunamadı.</div>`
+    }
+  `;
+}
+
+function selectMatch(id) {
+  selectedMatch = String(id);
+  selectedCategory = "Tümü";
+  renderMatch();
+}
+
+function selectCategory(category) {
+  selectedCategory = category;
+  renderMatch();
+}
+
+function goBack() {
+  selectedMatch = null;
+  renderMatches();
+}
+
+function renderMatch() {
+  const match = getMatches().find(
+    item => String(item.id) === selectedMatch
+  );
+
+  if (!match) return;
+
+  const markets = getMarkets(match);
+
+  const categories = [
+    "Tümü",
+    ...new Set(markets.map(market => market.category || "Diğer"))
+  ];
+
+  const filtered =
+    selectedCategory === "Tümü"
+      ? markets
+      : markets.filter(
+          market => (market.category || "Diğer") === selectedCategory
+        );
+
+  const rows = getStatsRows(match);
+  const model = calculateGoalModel(match, rows);
+
+  $("rightTitle").textContent = "MAÇ ANALİZİ";
+
+  $("content").innerHTML = `
+    <div class="detail">
+      <button class="back" onclick="goBack()">← Maçlara dön</button>
+
+      <h2>${safe(match.home)} – ${safe(match.away)}</h2>
+
+      <div class="meta">
+        ${safe(getLeague(match))} · ${safe(formatDate(match.date))}
+      </div>
+
+      ${
+        model
+          ? `
+            <div class="summary">
+              <div class="stat">
+                <b>${model.expectedHome.toFixed(2)}</b>
+                <span>Ev sahibi beklenen gol</span>
+              </div>
+
+              <div class="stat">
+                <b>${model.expectedAway.toFixed(2)}</b>
+                <span>Deplasman beklenen gol</span>
+              </div>
+
+              <div class="stat">
+                <b>${model.samples}</b>
+                <span>Geçmiş lig maçı</span>
+              </div>
+            </div>
+          `
+          : ""
+      }
+
+      <div class="notice">
+        ${safe(diagnoseModel(match))}.
+        İstatistik geçmişi: ${rows.length} maç.
+      </div>
+
+      <div class="tabs">
+        ${categories.map(category => `
+          <button class="tab ${selectedCategory === category ? "active" : ""}"
+            onclick="selectCategory('${safe(category)}')">
+            ${safe(category)}
+          </button>
+        `).join("")}
+      </div>
+
+      ${
+        filtered.length
+          ? filtered.map(market => `
+              <div class="market">
+                <div class="market-title">
+                  <span>${safe(market.name || "Bahis pazarı")}</span>
+
+                  <span class="market-source">
+                    ${safe(
+                      market.source ||
+                      market.bookmaker ||
+                      "Bahis oranı kaynağı"
+                    )}
+                    ${market.samples ? ` · n=${market.samples}` : ""}
+                  </span>
+                </div>
+
+                <div class="selections">
+                  ${(market.outcomes || []).map(outcome => `
+                    <div class="selection">
+                      <div class="selection-name">
+                        ${safe(outcome.name)}
+                      </div>
+
+                      <div class="odds">
+                        ${
+                          outcome.odds === null ||
+                          outcome.odds === undefined
+                            ? "Oran yok"
+                            : "Oran: " + safe(outcome.odds)
+                        }
+                      </div>
+
+                      <div class="prob">
+                        ${
+                          outcome.model_probability === null ||
+                          outcome.model_probability === undefined
+                            ? "Model tahmini yok"
+                            : "Model: " +
+                              safe(outcome.model_probability) +
+                              "%"
+                        }
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")
+          : `<div class="empty">
+              Bu kategoride hesaplanabilir veri bulunamadı.
+            </div>`
+      }
+
+      <div class="notice">
+        Model tahminleri geçmiş maç istatistiklerinden hesaplanır.
+        Bahis oranları ayrı kaynaktan gelir; model olasılığı bahis oranı değildir.
+        Korner, şut, isabetli şut, sarı kart ve faul pazarları için
+        yeterli geçmiş örnek yoksa tahmin gösterilmez.
+        Bu veri kaynağında taç ve ofsayt istatistikleri bulunmadığından
+        bu pazarlar eklenmemiştir.
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  renderLeagues();
+
+  if (selectedMatch !== null) {
+    renderMatch();
+  } else {
+    renderMatches();
+  }
+}
+
+async function loadData() {
+  try {
+    const response = await fetch(
+      "data/latest.json?time=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Veri dosyası HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    database = {
+      ...data,
+      matches: Array.isArray(data.matches) ? data.matches : [],
+      history: Array.isArray(data.history) ? data.history : [],
+      stats_history:
+        data.stats_history &&
+        typeof data.stats_history === "object"
+          ? data.stats_history
+          : {}
+    };
+
+    const statsCount = Object.values(database.stats_history)
+      .reduce((total, rows) =>
+        total + (Array.isArray(rows) ? rows.length : 0), 0
+      );
+
+    $("loadStatus").textContent =
+      `Maç: ${database.matches.length} · ` +
+      `İstatistik geçmişi: ${statsCount} · ` +
+      `Güncelleme: ${data.updated_at || "bilinmiyor"}`;
+
+    render();
+
+  } catch (error) {
+    $("content").innerHTML = `
+      <div class="empty">
+        Veri yüklenemedi: ${safe(error.message)}
+      </div>
+    `;
+
+    $("loadStatus").textContent = "Veri yüklenemedi.";
+  }
 }
 
 loadData();
-setInterval(loadData,300000);
+setInterval(loadData, 300000);
 </script>
 </body>
 </html>
