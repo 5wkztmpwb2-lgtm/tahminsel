@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T23:32:33.988Z",
+  "updatedAt": "2026-11-29T23:33:21.919Z",
   "totalUpcomingFixtures": 61,
   "eligibleFixtures": 51,
   "skippedBeyondOddsWindow": 10,
@@ -103,7 +103,7 @@
       "league": "eng.3",
       "match": "Huddersfield Town - Stevenage",
       "kickoff": "2026-12-01T19:45Z",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
+      "error": "HTTP 429: {\"message\":\"Requests are too frequent\",\"error_code\":\"EXCEEDED_FREQ_LIMIT\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#exceeded-freq-limit\"}\n"
     },
     {
       "league": "eng.3",
@@ -149,14 +149,6 @@
     },
     {
       "league": "ita.1",
-      "match": "Lecce - Atalanta",
-      "kickoff": "2026-11-30T17:30Z",
-      "error": "HTTP 429: {\"message\":\"Requests are too frequent\",\"error_code\":\"EXCEEDED_FREQ_LIMIT\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#exceeded-freq-limit\"}\n"
-    },
-    {
-      "league": "ita.1",
-      "match": "Cagliari - AC Milan",
-      "kickoff": "2026-11-30T19:45Z",
       "error": "HTTP 429: {\"message\":\"Requests are too frequent\",\"error_code\":\"EXCEEDED_FREQ_LIMIT\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#exceeded-freq-limit\"}\n"
     },
     {
@@ -165,13 +157,19 @@
     },
     {
       "league": "por.1",
+      "match": "Benfica - FC Famalicao",
+      "kickoff": "2026-11-30T20:15Z",
+      "error": "HTTP 429: {\"message\":\"Requests are too frequent\",\"error_code\":\"EXCEEDED_FREQ_LIMIT\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#exceeded-freq-limit\"}\n"
+    },
+    {
+      "league": "por.1",
+      "match": "Casa Pia - Braga",
+      "kickoff": "2026-11-30T20:15Z",
       "error": "HTTP 429: {\"message\":\"Requests are too frequent\",\"error_code\":\"EXCEEDED_FREQ_LIMIT\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#exceeded-freq-limit\"}\n"
     },
     {
       "league": "nor.1",
-      "match": "Lillestrom - Hamarkameratene",
-      "kickoff": "2026-11-30T18:00Z",
-      "error": "Güncel API maç eşleşmesi bulunamadı."
+      "error": "HTTP 429: {\"message\":\"Requests are too frequent\",\"error_code\":\"EXCEEDED_FREQ_LIMIT\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#exceeded-freq-limit\"}\n"
     },
     {
       "league": "den.1",
