@@ -166,52 +166,51 @@ function getLeague(match){
  return match.league||"Diğer Ligler";
 }
 
-function getMarkets(match){
- const original = Array.isArray(match.markets)
-  ? match.markets
-  : [];
+ function getMarkets(match) {
+  const original = Array.isArray(match.markets) ? match.markets : [];
+  const model = calculateModel(match);
 
- const model = calculateModel(match);
+  const outcome = (name, probability) => ({
+    name,
+    odds: null,
+    model_probability: probability
+  });
 
- if (!model) return original;
+  if (!model) return original;
 
- const outcome = (name, probability) => ({
-  name,
-  odds: null,
-  model_probability: probability
- });
-
- return [
-  ...original,
-  {
-   category: "Maç Sonucu",
-   name: "Model - Maç Sonucu",
-   outcomes: [
-    outcome("Ev Sahibi", model.homeWin),
-    outcome("Beraberlik", model.draw),
-    outcome("Deplasman", model.awayWin)
-   ]
-  },
-  {
-   category: "Gol",
-   name: "Model - Gol",
-   outcomes: [
-    outcome("Üst 1.5", model.over15),
-    outcome("Üst 2.5", model.over25),
-    outcome("Üst 3.5", model.over35)
-   ]
-  },
-  {
-   category: "Karşılıklı Gol",
-   name: "Model - Karşılıklı Gol",
-   outcomes: [
-    outcome("Var", model.btts),
-    outcome("Yok", model.noBtts)
-   ]
-  }
- ];
-}
-
+  return [
+    {
+      category: "Maç Sonucu",
+      name: "Model - Maç Sonucu",
+      outcomes: [
+        outcome("Ev Sahibi", model.homeWin),
+        outcome("Beraberlik", model.draw),
+        outcome("Deplasman", model.awayWin)
+      ]
+    },
+    {
+      category: "Gol",
+      name: "Model - Gol",
+      outcomes: [
+        outcome("Üst 1.5", model.over15),
+        outcome("Alt 1.5", model.under15),
+        outcome("Üst 2.5", model.over25),
+        outcome("Alt 2.5", model.under25),
+        outcome("Üst 3.5", model.over35),
+        outcome("Alt 3.5", model.under35)
+      ]
+    },
+    {
+      category: "Karşılıklı Gol",
+      name: "Model - Karşılıklı Gol",
+      outcomes: [
+        outcome("Var", model.btts),
+        outcome("Yok", model.noBtts)
+      ]
+    },
+    ...original
+  ];
+} 
 function render(){
  renderLeagues();
 
