@@ -1,0 +1,53 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+
+global.TahminselBot = {
+  joinModelAndOdds: (markets, odds, match) => [
+    { markets, odds, match }
+  ],
+  analyzeMarkets: () => [
+    {
+      market: "Maç Toplam Korner",
+      point: 9.5,
+      pick: {
+        selection: "Üst",
+        expectedValue: 5
+      }
+    }
+  ]
+};
+
+const ui = require("./bot-ui.js");
+
+assert.equal(ui.normalize("İlk Yarı Korner"), "ilk yari korner");
+assert.equal(ui.side("Var"), "yes");
+assert.equal(ui.side("Yok"), "no");
+assert.equal(ui.side("Üst 9.5"), "over");
+assert.equal(ui.side("Alt 9,5"), "under");
+
+const decisions = ui.getDecisions(
+  { home: "Arsenal", away: "Manchester City" },
+  [],
+  []
+);
+
+assert.equal(decisions.length, 1);
+
+const market = { name: "Maç Toplam Korner" };
+
+assert.ok(
+  ui.findPick(decisions, market, { name: "Üst 9.5" })
+);
+
+assert.equal(
+  ui.findPick(decisions, market, { name: "Alt 9.5" }),
+  null
+);
+
+assert.equal(
+  ui.findPick(decisions, market, { name: "Üst 10.5" }),
+  null
+);
+
+console.log("BAŞARILI: Bot arayüzü seçim eşleştirme testleri geçti.");
