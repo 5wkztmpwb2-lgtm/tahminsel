@@ -282,7 +282,204 @@ function goBack(){
  selectedMatch=null;
  renderMatches();
 }
+// =====================================
+// TAHMINSEL V5 - BAGIMSIZ TAHMIN MOTORU
+// Poisson modeli / 30 gunluk mac gecmisi
+// =====================================
 
+function poisson(lambda, goals) {
+  let p = Math.exp(-lambda);
+  for (let i = 1; i <= goals; i++) {
+    p *= lambda / i;
+  }
+  return p;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function getModelHistory() {
+  return Array.isArray(database.history) ? database.history.filter(m =>
+    m.completed &&
+    Number.isFinite(Number(m.homeScore)) &&
+    Number.isFinite(Number(m.awayScore))
+  ) : [];
+}
+
+function average(values) {
+  return values.length
+    ? values.reduce((a, b) => a + b, 0) / values.length
+    : 0;
+}
+
+function calculateModel(match) {
+  const history = getModelHistory();
+
+  const leagueHistory = history.filter(m =>
+    m.leagueSlug === match.leagueSlug
+  );
+
+  if (leagueHistory.length < 8) return null;
+
+  const leagueHome = average(leagueHistory.map(m => Number(m.homeScore)));
+  const leagueAway = average(leagueHistory.map(m => Number(m.awayScore)));
+
+  if (leagueHome <= 0 || leagueAway <= 0) return null;
+
+  const homeGames = leagueHistory.filter(m =>
+    String(m.homeTeamId) === String(match.homeTeamId)
+  );
+
+  const awayGames = leagueHistory.filter(m =>
+    String(m.awayTeamId) === String(match.awayTeamId)
+  );
+
+  const homeConceded = average(homeGames.map(m => Number(m.awayScore)));
+  const homeScored = average(homeGames.map(m => Number(m.homeScore)));
+
+  const awayScored = average(awayGames.map(m => Number(m.awayScore)));
+  const awayConceded = average(awayGames.map(m => Number(m.homeScore)));
+
+  // Az maç oynayan takımların ortalamaları lig ortalamasına yaklaştırılır.
+  const shrink = (teamAverage, leagueAverage, count) => {
+    if (!count) return leagueAverage;
+    return (
+      teamAverage * count + leagueAverage * 5
+    ) / (count + 5);
+  };
+
+  const hAttack = shrink(homeScored, leagueHome, homeGames.length) / leagueHome;
+  const hDefense = shrink(homeConceded, leagueAway, homeGames.length) / leagueAway;
+
+  const aAttack = shrink(awayScored, leagueAway, awayGames.length) / leagueAway;
+  const aDefense = shrink(awayConceded, leagueHome, awayGames.length) / leagueHome;
+
+  const expectedHome = clamp(
+    leagueHome * hAttack * aDefense,
+    0.15, 4.5
+  );
+
+  const expectedAway = clamp(
+    leagueAway * aAttack * hDefense,
+    0.15, 4.5
+  );
+
+  const homeP = [];
+  const awayP = [];
+
+  for (let i = 0; i <= 10; i++) {
+    homeP.push(poisson(expectedHome, i));
+    awayP.push(poisson(expectedAway, i));
+  }
+
+  let homeWin = 0;
+  let draw = 0;
+  let awayWin = 0;
+  let over15 = 0;
+  let over25 = 0;
+  let over35 = 0;
+  let btts = 0;
+
+  for (let h = 0; h <= 10; h++) {
+    for (let a = 0; a <= 10; a++) {
+      const p = homeP[h] * awayP[a];
+      const total = h + a;
+
+      if (h > a) homeWin += p;
+      else if (h === a) draw += p;
+      else awayWin += p;
+
+      if (total >= 2) over15 += p;
+      if (total >= 3) over25 += p;
+      if (total >= 4) over35 += p;
+      if (h > 0 && a > 0) btts += p;
+    }
+  }
+
+  const pct = value => Number((value * 100).toFixed(1));
+
+  return {
+    homeWin: pct(homeWin),
+    draw: pct(draw),
+    awayWin: pct(awayWin),
+    over15: pct(over15),
+    under15: pct(1 - over15),
+    over25: pct(over25),
+    under25: pct(1 - over25),
+    over35: pct(over35),
+    under35: pct(1 - over35),
+    btts: pct(btts),
+    noBtts: pct(1 - btts),
+    expectedHome: Number(expectedHome.toFixed(2)),
+    expectedAway: Number(expectedAway.toFixed(2)),
+    leagueSamples: leagueHistory.length,
+    homeSamples: homeGames.length,
+    awaySamples: awayGames.length
+  };
+}
+
+// Model pazarlarını mevcut maç ekranına ekle.
+function getMarkets(match) {
+  const original = Array.isArray(match.markets) ? match.markets : [];
+  const model = calculateModel(match);
+
+  if (!model) return original;
+
+  const outcome = (name, probability) => ({
+    name,
+    odds: null,
+    model_probability: probability
+  });
+
+  const sampleInfo =
+    `Model tahmini | Lig verisi: ${model.leagueSamples} maç`;
+
+  return [
+    ...original,
+    {
+      category: "Maç Sonucu",
+      name: sampleInfo,
+      outcomes: [
+        outcome("Ev Sahibi", model.homeWin),
+        outcome("Beraberlik", model.draw),
+        outcome("Deplasman", model.awayWin)
+      ]
+    },
+    {
+      category: "Gol",
+      name: "1.5 Gol Alt / Üst",
+      outcomes: [
+        outcome("Üst 1.5", model.over15),
+        outcome("Alt 1.5", model.under15)
+      ]
+    },
+    {
+      category: "Gol",
+      name: "2.5 Gol Alt / Üst",
+      outcomes: [
+        outcome("Üst 2.5", model.over25),
+        outcome("Alt 2.5", model.under25)
+      ]
+    },
+    {
+      category: "Gol",
+      name: "3.5 Gol Alt / Üst",
+      outcomes: [
+        outcome("Üst 3.5", model.over35),
+        outcome("Alt 3.5", model.under35)
+      ]
+    },
+    {
+      category: "Karşılıklı Gol",
+      name: "Karşılıklı Gol",
+      outcomes: [
+        outcome("Var", model.btts),
+        outcome("Yok", model.noBtts)
+      ]
+    }
+  ];
+}
 async function loadData(){
  try{
   const response=await fetch("data/latest.json?time="+Date.now());
