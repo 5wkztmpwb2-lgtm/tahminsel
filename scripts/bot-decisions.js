@@ -19,10 +19,16 @@
     maxAgeHours: 24
   };
 
-  function num(value) {
-    if (value === null || value === undefined || value === "") return null;
-    const n = Number(value);
-    return Number.isFinite(n) ? n : null;
+    function side(value) {
+    const v = normalize(value);
+
+    if (["var", "yes", "evet"].includes(v)) return "yes";
+    if (["yok", "no", "hayir"].includes(v)) return "no";
+
+    if (/^(ust|over)(\s|$)/.test(v)) return "over";
+    if (/^(alt|under)(\s|$)/.test(v)) return "under";
+
+    return v;
   }
 
   function probability(value) {
