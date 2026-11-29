@@ -576,65 +576,6 @@ function calculateModel(match) {
 
 // Model pazarlarını mevcut maç ekranına ekle.
 
-function getMarkets(match) {
-  const original = Array.isArray(match.markets) ? match.markets : [];
-  const model = calculateModel(match);
-
-  const outcome = (name, probability) => ({
-    name,
-    odds: null,
-    model_probability: probability
-  });
-
-  const status = model
-    ? `Model tahmini | Lig verisi: ${model.leagueSamples} maç`
-    : "Yeterli geçmiş veri bulunamadı";
-
-  return [
-    ...original,
-    {
-      category: "Maç Sonucu",
-      name: status,
-      outcomes: [
-        outcome("Ev Sahibi", model ? model.homeWin : null),
-        outcome("Beraberlik", model ? model.draw : null),
-        outcome("Deplasman", model ? model.awayWin : null)
-      ]
-    },
-    {
-      category: "Gol",
-      name: "1.5 Gol Alt / Üst",
-      outcomes: [
-        outcome("Üst 1.5", model ? model.over15 : null),
-        outcome("Alt 1.5", model ? model.under15 : null)
-      ]
-    },
-    {
-      category: "Gol",
-      name: "2.5 Gol Alt / Üst",
-      outcomes: [
-        outcome("Üst 2.5", model ? model.over25 : null),
-        outcome("Alt 2.5", model ? model.under25 : null)
-      ]
-    },
-    {
-      category: "Gol",
-      name: "3.5 Gol Alt / Üst",
-      outcomes: [
-        outcome("Üst 3.5", model ? model.over35 : null),
-        outcome("Alt 3.5", model ? model.under35 : null)
-      ]
-    },
-    {
-      category: "Karşılıklı Gol",
-      name: "Karşılıklı Gol",
-      outcomes: [
-        outcome("Var", model ? model.btts : null),
-        outcome("Yok", model ? model.noBtts : null)
-      ]
-    }
-  ];
-}
 
 async function loadData(){
  try{
