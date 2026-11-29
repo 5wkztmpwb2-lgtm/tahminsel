@@ -3,10 +3,6 @@ name: Tahminsel Pazar Keşfi
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "data/latest.json"
-      - "scripts/discover-markets.js"
   workflow_run:
     workflows:
       - "Tahminsel Otomatik Veri Güncelleme"
