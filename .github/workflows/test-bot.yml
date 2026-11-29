@@ -33,6 +33,9 @@ jobs:
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
 
+      - name: Ortak oran ve Avrupa çizgileri testleri
+        run: node scripts/test-market-odds.js
+
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
 
