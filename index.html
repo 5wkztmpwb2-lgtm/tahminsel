@@ -143,10 +143,24 @@ function safe(value){
  }[c]));
 }
 
-function getMatches(){
- return Array.isArray(database.matches)?database.matches:[];
-}
+const ALLOWED_LEAGUES = [
+ "eng.1",
+ "esp.1",
+ "ger.1",
+ "ita.1",
+ "fra.1",
+ "ned.1",
+ "por.1",
+ "bel.1"
+];
 
+function getMatches(){
+ return Array.isArray(database.matches)
+  ? database.matches.filter(m =>
+     ALLOWED_LEAGUES.includes(m.leagueSlug)
+    )
+  : [];
+}
 function getLeague(match){
  return match.league||"Diğer Ligler";
 }
