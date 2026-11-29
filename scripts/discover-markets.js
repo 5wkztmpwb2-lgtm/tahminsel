@@ -222,18 +222,6 @@ async function main() {
   if (priorQuota !== null && priorQuota <= 50 && !sameApiKey) {
     console.log("Yeni API anahtarı algılandı; pazar keşfi yeniden başlatılıyor.");
   }
-  let priorQuota = null;
-  if (fs.existsSync(priorOddsPath)) {
-    try {
-      const priorOdds = JSON.parse(fs.readFileSync(priorOddsPath, "utf8"));
-      const remaining = Number(priorOdds.quota?.remaining);
-      if (Number.isFinite(remaining)) priorQuota = remaining;
-    } catch {}
-  }
-
-  if (priorQuota !== null && priorQuota <= 50) {
-    console.log("Önceki API kotası " + priorQuota + "; pazar keşfi güvenlik için durduruldu.");
-  }
 
   const now = Date.now();
   const horizon = now + LOOKAHEAD_HOURS * 60 * 60 * 1000;
