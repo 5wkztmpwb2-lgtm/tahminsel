@@ -42,5 +42,6 @@ jobs:
             echo "Yeni değişiklik yok."
           else
             git commit -m "Gerçek bahis oranlarını güncelle"
+            git pull --rebase origin main
             git push
           fi
