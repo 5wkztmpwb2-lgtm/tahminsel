@@ -1555,25 +1555,25 @@ function renderMatch() {
         </div>
         ${
           botDecisions.length
-            ? \`<div class="bot-overview-grid">
-                ${botDecisions.map(decision => \`
+            ? `<div class="bot-overview-grid">
+                ${botDecisions.map(decision => `
                   <div class="bot-overview-card">
                     <div class="bot-overview-market">${safe(decision.category)} · ${safe(decision.market.replace(/^Model · /, ""))}${decision.point !== null && decision.point !== undefined ? " · " + safe(decision.point) : ""}</div>
                     ${
                       decision.pick
-                        ? \`<div class="bot-overview-pick">${safe(decision.pick.selection)}</div>
+                        ? `<div class="bot-overview-pick">${safe(decision.pick.selection)}</div>
                            <div class="bot-overview-prob">%${Number(decision.pick.modelProbability).toFixed(1)} model olasılığı</div>
                            <div class="bot-overview-status ${decision.valueQualified ? "qualified" : ""}">${decision.valueQualified ? "ORAN AVANTAJI BULUNDU" : "MODELİN TERCİHİ"}</div>
-                           <div class="bot-overview-reason">${safe(decision.reason)}</div>\`
-                        : \`<div class="bot-overview-no-pick">${safe(decision.reason)}</div>\`
+                           <div class="bot-overview-reason">${safe(decision.reason)}</div>`
+                        : `<div class="bot-overview-no-pick">${safe(decision.reason)}</div>`
                     }
                   </div>
-                \`).join("")}
-              </div>\`
-            : \`<div class="bot-overview-empty">
+                `).join("")}
+              </div>`
+            : `<div class="bot-overview-empty">
                 Bu maçta gerçek oranla eşleşen ve yeterli geçmiş veriye sahip model pazarı bulunamadı.
                 Bot, veri eksikken tahmin uydurmaz.
-              </div>\`
+              </div>`
         }
       </section>
 
