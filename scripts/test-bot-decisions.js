@@ -29,7 +29,19 @@ function oddsData(key, outcomes, updatedAt = fresh) {
   };
 }
 
-// 1. Karşılıklı gol Var / Yok eşleştirmesi
+function totalModel(name, samples = 30) {
+  return [{
+    category: "Toplam Gol",
+    name,
+    samples,
+    outcomes: [
+      { name: "Üst 1.5", model_probability: 65 },
+      { name: "Alt 1.5", model_probability: 35 }
+    ]
+  }];
+}
+
+// 1. Karşılıklı gol Var / Yok
 const btts = Bot.joinModelAndOdds(
   [{
     category: "KG",
@@ -192,16 +204,8 @@ const staleResult = Bot.evaluateMarket({
   updatedAt: "2020-01-01T00:00:00.000Z",
   outcomeCount: 2,
   outcomes: [
-    {
-      name: "Var",
-      odds: 1.80,
-      model_probability: 65
-    },
-    {
-      name: "Yok",
-      odds: 2.00,
-      model_probability: 35
-    }
+    { name: "Var", odds: 1.80, model_probability: 65 },
+    { name: "Yok", odds: 2.00, model_probability: 35 }
   ]
 });
 
@@ -228,14 +232,8 @@ const incompleteScores = Bot.joinModelAndOdds(
     outcomes: scoreOutcomes
   }],
   oddsData("correct_score", [
-    {
-      name: "Arsenal:0|Manchester City:0",
-      price: 8.50
-    },
-    {
-      name: "Arsenal:1|Manchester City:0",
-      price: 7.00
-    }
+    { name: "Arsenal:0|Manchester City:0", price: 8.50 },
+    { name: "Arsenal:1|Manchester City:0", price: 7.00 }
   ]),
   match
 );
@@ -272,19 +270,53 @@ const noOdds = Bot.evaluateMarket({
   updatedAt: fresh,
   outcomeCount: 2,
   outcomes: [
-    {
-      name: "Var",
-      odds: null,
-      model_probability: 65
-    },
-    {
-      name: "Yok",
-      odds: 2.00,
-      model_probability: 35
-    }
+    { name: "Var", odds: null, model_probability: 65 },
+    { name: "Yok", odds: 2.00, model_probability: 35 }
   ]
 });
 
 assert.equal(noOdds.pick, null);
 
-console.log("BAŞARILI: 10 bot kontrolü tamamlandı.");
+// 11. Normal toplam gol: totals marketi
+const fullTimeTotals = Bot.joinModelAndOdds(
+  totalModel("Model · Toplam Gol"),
+  oddsData("totals", [
+    { name: "Over", price: 1.80, point: 1.5 },
+    { name: "Under", price: 2.00, point: 1.5 }
+  ]),
+  match
+);
+
+assert.equal(fullTimeTotals.length, 1);
+assert.equal(fullTimeTotals[0].source_market_key, "totals");
+assert.equal(fullTimeTotals[0].outcomes.length, 2);
+
+// 12. İlk yarı toplam gol: alternate_totals_h1 marketi
+const firstHalfTotals = Bot.joinModelAndOdds(
+  totalModel("İlk Yarı Toplam Gol"),
+  oddsData("alternate_totals_h1", [
+    { name: "Over", price: 1.85, point: 1.5 },
+    { name: "Under", price: 1.95, point: 1.5 }
+  ]),
+  match
+);
+
+assert.equal(firstHalfTotals.length, 1);
+assert.equal(firstHalfTotals[0].source_market_key, "alternate_totals_h1");
+assert.equal(firstHalfTotals[0].outcomes.length, 2);
+
+// 13. İkinci yarı toplam gol: totals_h2 marketi
+const secondHalfTotals = Bot.joinModelAndOdds(
+  totalModel("İkinci Yarı Toplam Gol"),
+  oddsData("totals_h2", [
+    { name: "Over", price: 1.90, point: 1.5 },
+    { name: "Under", price: 1.90, point: 1.5 }
+  ]),
+  match
+);
+
+assert.equal(secondHalfTotals.length, 1);
+assert.equal(secondHalfTotals[0].source_market_key, "totals_h2");
+assert.equal(secondHalfTotals[0].outcomes.length, 2);
+
+console.log("BAŞARILI: 13 bot kontrolü tamamlandı.");
