@@ -76,14 +76,8 @@ async function main() {
         continue;
       }
 
-      const url = new URL(
-        `${API}/sports/${item.league === "eng.1"
-          ? "soccer_epl"
-          : item.league}/events/${item.eventId}/odds`
-      );
-
-      // Keşif dosyasındaki gerçek Odds API lig anahtarını kullan.
-      const leagueMap = {
+      
+            const leagueMap = {
         "eng.1": "soccer_epl",
         "esp.1": "soccer_spain_la_liga",
         "ger.1": "soccer_germany_bundesliga",
@@ -94,8 +88,9 @@ async function main() {
         "bel.1": "soccer_belgium_first_div"
       };
 
-      url.pathname =
-        `${API}/sports/${leagueMap[item.league]}/events/${item.eventId}/odds`;
+      const url = new URL(
+        `${API}/sports/${leagueMap[item.league]}/events/${item.eventId}/odds`
+      );
 
       url.search = new URLSearchParams({
         apiKey,
