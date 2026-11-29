@@ -39,5 +39,7 @@ assert.match(html, /72 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 72 saat o
 assert.match(html, /const averageBook =/, "Oranlar tek ortak piyasa oranına indirgenmiyor.");
 assert.match(html, /visibleSelectionName/, "Oyuncu bahislerinde oyuncu adı görünür olmalı.");
 assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
+assert.doesNotMatch(html, /getOutcomeComment\(market, outcome\)/, "Bahis seçeneğinde açıklama metni gösterilmemeli.");
+assert.match(html, /Seçim üretilemedi/, "Veri yetersizliğinde sahte tahmin yerine durum gösterilmeli.");
 
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
