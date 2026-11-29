@@ -10,6 +10,8 @@ const LEAGUE_CONFIG = JSON.parse(
 );
 const LEAGUES = LEAGUE_CONFIG.leagues.filter(league => league.enabled !== false && league.oddsKey);
 
+let latestQuota = null;
+
 const TEAM_ALIASES = {
   afcbournemouth: "bournemouth",
   brightonandhovealbion: "brighton",
@@ -64,6 +66,11 @@ async function getJSON(url) {
     signal: AbortSignal.timeout(30000)
   });
 
+  latestQuota = {
+    remaining: response.headers.get("x-requests-remaining"),
+    used: response.headers.get("x-requests-used"),
+    lastCost: response.headers.get("x-requests-last")
+  };
   const body = await response.text();
 
   if (!response.ok) {
@@ -320,6 +327,7 @@ async function main() {
     testedMatches: results.length,
     failedMatches: failures.length,
     source: "The Odds API",
+    quota: latestQuota,
     results,
     failures
   };
@@ -342,6 +350,7 @@ async function main() {
   console.log(`İleri tarih nedeniyle atlanan: ${skippedBeyondOddsWindow}`);
   console.log(`Başarılı tarama: ${results.length}`);
   console.log(`Gerçek tarama hatası: ${failures.length}`);
+  console.log(`Kalan API kotası: ${latestQuota?.remaining ?? "Bilinmiyor"}`);
   console.log("Çıktı: data/market-availability.json");
 }
 
