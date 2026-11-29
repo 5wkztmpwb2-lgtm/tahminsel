@@ -25,6 +25,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Veri hattı JavaScript sözdizimi
+        run: |
+          node --check scripts/update-data.js
+          node --check scripts/discover-markets.js
+          node --check scripts/market-odds.js
+          node --check scripts/bot-decisions.js
+          node --check scripts/bot-ui.js
+
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
 
