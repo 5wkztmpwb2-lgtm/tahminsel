@@ -1133,7 +1133,11 @@ function renderMatch() {
 
                 <div class="selections">
                   ${(market.outcomes || []).map(outcome => `
-                    <div class="selection">
+                   <div class="selection ${
+  TahminselBotUI.findPick(botDecisions, market, outcome)
+    ? "bot-pick"
+    : ""
+}">
                       <div class="selection-name">
                         ${safe(outcome.name)}
                       </div>
