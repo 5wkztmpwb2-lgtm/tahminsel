@@ -84,56 +84,69 @@
     const definitions = {
       "model mac sonucu": {
         key: "h2h_3_way",
+        keys: ["h2h_3_way"],
         type: "threeway"
       },
       "model toplam gol": {
         key: "alternate_totals",
+        keys: ["alternate_totals", "totals"],
         type: "total"
       },
       "model karsilikli gol": {
         key: "btts",
+        keys: ["btts"],
         type: "binary"
       },
       "ilk yari karsilikli gol": {
         key: "btts_h1",
+        keys: ["btts_h1"],
         type: "binary"
       },
       "ikinci yari karsilikli gol": {
         key: "btts_h2",
+        keys: ["btts_h2"],
         type: "binary"
       },
       "ilk yari toplam gol": {
         key: "totals_h1",
+        keys: ["totals_h1", "alternate_totals_h1"],
         type: "total"
       },
       "ikinci yari toplam gol": {
         key: "alternate_totals_h2",
+        keys: ["alternate_totals_h2", "totals_h2"],
         type: "total"
       },
       "mac toplam korner": {
         key: "alternate_totals_corners",
+        keys: ["alternate_totals_corners"],
         type: "total"
       },
       "ev sahibi korner": {
         key: "alternate_team_totals_corners",
+        keys: ["alternate_team_totals_corners"],
         type: "team",
         team: "home"
       },
       "deplasman korner": {
         key: "alternate_team_totals_corners",
+        keys: ["alternate_team_totals_corners"],
         type: "team",
         team: "away"
       },
       "toplam sari kart": {
         key: "alternate_totals_cards",
+        keys: ["alternate_totals_cards"],
         type: "total"
       },
       "model dogru skor": {
         key: "correct_score",
+        keys: ["correct_score"],
         type: "correctscore"
       },
       "model ilk yari dogru skor": {
         key: "correct_score_h1",
+        keys: ["correct_score_h1"],
         type: "correctscore"
       }
     };
@@ -290,7 +303,6 @@
       paired.map(item => item.name)
     );
 
-    // Eksik skor listesiyle yapay olasılık hesaplanmaz.
     if (paired.length !== 81 || uniqueScores.size !== 81) {
       return null;
     }
@@ -326,6 +338,7 @@
       const def = definition(model);
       if (!def) continue;
 
+      const acceptedKeys = def.keys || [def.key];
       const samples = num(model.samples) || 0;
 
       if (samples < DEFAULTS.minSamples) continue;
@@ -339,7 +352,7 @@
 
         for (const book of result.bookmakers || []) {
           for (const realMarket of book.markets || []) {
-            if (realMarket.key !== def.key) continue;
+            if (!acceptedKeys.includes(realMarket.key)) continue;
 
             if (def.type === "correctscore") {
               const joinedMarket = joinCorrectScoreMarket(
@@ -463,6 +476,7 @@
                 category: model.category || "Diğer",
                 name: model.name,
                 market_key: def.key,
+                source_market_key: realMarket.key,
                 point,
                 outcomeCount: expectedCount,
                 samples,
