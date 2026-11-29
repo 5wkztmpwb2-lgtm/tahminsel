@@ -385,7 +385,21 @@ function joinModelAndOdds(modelMarkets, oddsData, match) {
       for (const book of result.bookmakers || []) {
         for (const realMarket of book.markets || []) {
           if (realMarket.key !== def.key) continue;
+          if (def.type === "correctscore") {
+            const joinedMarket = joinCorrectScoreMarket(
+              model,
+              realMarket,
+              book,
+              match,
+              def
+            );
 
+            if (joinedMarket) {
+              joined.push(joinedMarket);
+            }
+
+            continue;
+          }
           const groups = new Map();
 
           for (const real of realMarket.outcomes || []) {
