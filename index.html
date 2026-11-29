@@ -193,6 +193,9 @@ h2{font-size:21px;margin:12px 0 5px}
 .quota-alert strong{display:block;font-size:13px;letter-spacing:.4px}
 .quota-alert span{display:block;font-size:11px;color:#d4c39e;margin-top:4px;line-height:1.5}
 .quota-alert button{border:1px solid rgba(243,201,105,.55);background:rgba(243,201,105,.13);color:#ffe4a3;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:800;cursor:pointer}
+.league-country{display:flex;justify-content:space-between;align-items:center;padding:13px 12px 6px;margin-top:8px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;border-top:1px solid var(--line)}
+.league-country b{font-size:10px;color:var(--muted)}
+.league-child{padding-left:22px!important;font-size:11px!important}
 </style>
 </head>
 
@@ -337,6 +340,8 @@ async function enableQuotaNotifications() {
   }
 }
 
+
+let LEAGUE_META = {};
 
 let ALLOWED_LEAGUES = [
   "eng.1",
@@ -1434,10 +1439,16 @@ function formatDate(value) {
 
 function renderLeagues() {
   const matches = getMatches();
+  const groups = new Map();
 
-  const leagues = [
-    ...new Set(matches.map(getLeague))
-  ].sort();
+  for (const match of matches) {
+    const meta = LEAGUE_META[match.leagueSlug] || {};
+    const country = meta.country || "Diğer";
+    const leagueLabel = getLeague(match);
+    if (!groups.has(country)) groups.set(country, new Map());
+    const leagues = groups.get(country);
+    leagues.set(leagueLabel, (leagues.get(leagueLabel) || 0) + 1);
+  }
 
   let html = `
     <button class="league ${selectedLeague === null ? "active" : ""}"
@@ -1447,19 +1458,19 @@ function renderLeagues() {
     </button>
   `;
 
-  html += leagues.map(league => {
-    const count = matches.filter(
-      match => getLeague(match) === league
-    ).length;
-
-    return `
-      <button class="league ${selectedLeague === league ? "active" : ""}"
-        onclick="selectLeague('${safe(league)}')">
-        ${safe(league)}
-        <span style="float:right">${count}</span>
-      </button>
-    `;
-  }).join("");
+  for (const [country, leagues] of [...groups.entries()].sort((a,b) => a[0].localeCompare(b[0],"tr"))) {
+    const countryCount = [...leagues.values()].reduce((sum,count) => sum + count,0);
+    html += `<div class="league-country"><span>${safe(country)}</span><b>${countryCount}</b></div>`;
+    for (const [league,count] of [...leagues.entries()].sort((a,b) => a[0].localeCompare(b[0],"tr"))) {
+      html += `
+        <button class="league league-child ${selectedLeague === league ? "active" : ""}"
+          onclick="selectLeague('${safe(league)}')">
+          ${safe(league)}
+          <span style="float:right">${count}</span>
+        </button>
+      `;
+    }
+  }
 
   $("leagueList").innerHTML = html;
 }
@@ -1782,9 +1793,10 @@ async function loadData() {
 
       if (leagueResponse.ok) {
         const leagueConfig = await leagueResponse.json();
-        const configuredSlugs = (leagueConfig.leagues || [])
-          .filter(league => league && league.slug && league.enabled !== false)
-          .map(league => league.slug);
+        const activeLeagues = (leagueConfig.leagues || [])
+          .filter(league => league && league.slug && league.enabled !== false);
+        LEAGUE_META = Object.fromEntries(activeLeagues.map(league => [league.slug, league]));
+        const configuredSlugs = activeLeagues.map(league => league.slug);
 
         if (configuredSlugs.length) {
           ALLOWED_LEAGUES = configuredSlugs;
