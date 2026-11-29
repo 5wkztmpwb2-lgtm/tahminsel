@@ -8,6 +8,7 @@ const STATS_BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/ma
 const DAYS_BACK = 30;
 const DAYS_AHEAD = 2;
 const CONCURRENCY = 8;
+const ARCHIVE_STATS_RETRY_DAYS = 30;
 
 const LEAGUES = [
   { slug: "eng.1", name: "Premier League", folder: "ENG_1_premier-league", oddsKey: "soccer_epl" },
@@ -20,14 +21,18 @@ const LEAGUES = [
   { slug: "bel.1", name: "Belgian Pro League", folder: "BEL_1_pro-league", oddsKey: "soccer_belgium_first_div" }
 ];
 
+const DATA_DIR = path.join(process.cwd(), "data");
+const LATEST_FILE = path.join(DATA_DIR, "latest.json");
+const ARCHIVE_FILE = path.join(DATA_DIR, "match-archive.json");
+
 async function getJSON(url) {
   let lastError;
 
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const response = await fetch(url, {
-        headers: { "User-Agent": "Tahminsel/5.3" },
-        signal: AbortSignal.timeout(20000)
+        headers: { "User-Agent": "Tahminsel/5.4" },
+        signal: AbortSignal.timeout(25000)
       });
 
       if (!response.ok) {
@@ -42,9 +47,9 @@ async function getJSON(url) {
         throw error;
       }
 
-      await new Promise(resolve =>
-        setTimeout(resolve, 1000 * (attempt + 1))
-      );
+      if (attempt < 2) {
+        await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+      }
     }
   }
 
@@ -53,7 +58,7 @@ async function getJSON(url) {
 
 async function getText(url) {
   const response = await fetch(url, {
-    headers: { "User-Agent": "Tahminsel/5.3" },
+    headers: { "User-Agent": "Tahminsel/5.4" },
     signal: AbortSignal.timeout(30000)
   });
 
@@ -62,6 +67,21 @@ async function getText(url) {
   }
 
   return response.text();
+}
+
+function readJSONFile(file, fallback) {
+  try {
+    if (!fs.existsSync(file)) return fallback;
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (error) {
+    console.error(`${path.basename(file)} okunamadı: ${error.message}`);
+    throw error;
+  }
+}
+
+function writeJSONFile(file, value) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(value, null, 2), "utf8");
 }
 
 function numericScore(value) {
@@ -218,7 +238,7 @@ async function getMatches(league, date) {
   }).filter(match => match && match.home && match.away);
 }
 
-async function runPool(items, worker) {
+async function runPool(items, worker, concurrency = CONCURRENCY) {
   const results = [];
   const failures = [];
   let index = 0;
@@ -228,11 +248,11 @@ async function runPool(items, worker) {
       const item = items[index++];
 
       try {
-        results.push(...await worker(item));
+        results.push(await worker(item));
       } catch (error) {
         failures.push({
-          league: item.league.slug,
-          date: item.date,
+          id: item.id || null,
+          league: item.league?.slug || item.leagueSlug || null,
           error: error.message
         });
       }
@@ -241,7 +261,7 @@ async function runPool(items, worker) {
 
   await Promise.all(
     Array.from(
-      { length: Math.min(CONCURRENCY, items.length) },
+      { length: Math.min(concurrency, items.length) },
       () => runWorker()
     )
   );
@@ -250,9 +270,7 @@ async function runPool(items, worker) {
 }
 
 async function getStatsHistory(league) {
-  const url =
-    `${STATS_BASE}/${league.folder}/results_2627.csv`;
-
+  const url = `${STATS_BASE}/${league.folder}/results_2627.csv`;
   const csv = await getText(url);
   const rows = parseCSV(csv);
 
@@ -299,6 +317,185 @@ async function getStatsHistory(league) {
     );
 }
 
+function extractTeamStatistics(summary) {
+  const teams = summary.boxscore?.teams || [];
+  const output = [];
+
+  for (const team of teams) {
+    const statistics = (team.statistics || []).map(stat => ({
+      name: stat.name || stat.label || stat.displayName || "",
+      abbreviation: stat.abbreviation || null,
+      displayValue: stat.displayValue ?? null,
+      value: numericScore(stat.value),
+      raw: stat
+    }));
+
+    output.push({
+      teamId: team.team?.id || team.id || null,
+      team: team.team?.displayName || team.team?.name || team.displayName || team.name || "",
+      statistics
+    });
+  }
+
+  return output;
+}
+
+function extractPlayerStatistics(summary) {
+  const groups = summary.boxscore?.players || [];
+  const output = [];
+
+  for (const group of groups) {
+    const teamName =
+      group.team?.displayName ||
+      group.team?.name ||
+      "";
+
+    for (const statisticGroup of group.statistics || []) {
+      const labels = statisticGroup.labels || [];
+      const athletes = statisticGroup.athletes || [];
+
+      for (const athlete of athletes) {
+        const stats = athlete.stats || [];
+
+        output.push({
+          team: teamName,
+          player:
+            athlete.athlete?.displayName ||
+            athlete.athlete?.fullName ||
+            athlete.athlete?.name ||
+            "",
+          playerId: athlete.athlete?.id || null,
+          statistics: stats.map((value, index) => ({
+            name: labels[index] || `stat_${index + 1}`,
+            value
+          }))
+        });
+      }
+    }
+  }
+
+  return output;
+}
+
+async function getMatchStatistics(match) {
+  const league = encodeURIComponent(match.leagueSlug);
+  const event = encodeURIComponent(match.eventId);
+
+  const url = `${ESPN_BASE}/${league}/summary?event=${event}`;
+  const summary = await getJSON(url);
+
+  const teamStatistics = extractTeamStatistics(summary);
+  const playerStatistics = extractPlayerStatistics(summary);
+
+  const hasStatistics =
+    teamStatistics.some(team => team.statistics.length > 0) ||
+    playerStatistics.length > 0;
+
+  return {
+    source: "ESPN public soccer summary API",
+    fetchedAt: new Date().toISOString(),
+    available: hasStatistics,
+    teamStatistics,
+    playerStatistics,
+    statisticsStatus: hasStatistics ? "available" : "not_returned"
+  };
+}
+
+function mergeStatistics(oldStats, newStats) {
+  if (!oldStats) return newStats;
+  if (!newStats) return oldStats;
+
+  const oldTeams = oldStats.teamStatistics || [];
+  const newTeams = newStats.teamStatistics || [];
+
+  const teamMap = new Map();
+
+  for (const team of oldTeams) {
+    const key = String(team.teamId || team.team || "");
+    teamMap.set(key, team);
+  }
+
+  for (const team of newTeams) {
+    const key = String(team.teamId || team.team || "");
+    const previous = teamMap.get(key);
+
+    const statMap = new Map();
+
+    for (const stat of previous?.statistics || []) {
+      statMap.set(String(stat.name), stat);
+    }
+
+    for (const stat of team.statistics || []) {
+      const old = statMap.get(String(stat.name));
+
+      statMap.set(String(stat.name), {
+        ...(old || {}),
+        ...stat
+      });
+    }
+
+    teamMap.set(key, {
+      ...(previous || {}),
+      ...team,
+      statistics: [...statMap.values()]
+    });
+  }
+
+  const playerMap = new Map();
+
+  for (const player of [
+    ...(oldStats.playerStatistics || []),
+    ...(newStats.playerStatistics || [])
+  ]) {
+    const key = `${player.team}|${player.playerId || player.player}`;
+
+    const previous = playerMap.get(key);
+    const stats = new Map();
+
+    for (const stat of previous?.statistics || []) {
+      stats.set(String(stat.name), stat);
+    }
+
+    for (const stat of player.statistics || []) {
+      stats.set(String(stat.name), stat);
+    }
+
+    playerMap.set(key, {
+      ...(previous || {}),
+      ...player,
+      statistics: [...stats.values()]
+    });
+  }
+
+  const hasStatistics =
+    [...teamMap.values()].some(team => team.statistics?.length) ||
+    playerMap.size > 0;
+
+  return {
+    source: newStats.source || oldStats.source,
+    fetchedAt: newStats.fetchedAt || oldStats.fetchedAt,
+    available: hasStatistics,
+    statisticsStatus: hasStatistics ? "available" : "not_returned",
+    teamStatistics: [...teamMap.values()],
+    playerStatistics: [...playerMap.values()]
+  };
+}
+
+function mergeArchivedMatch(previous, current) {
+  const oldStats = previous?.statistics || null;
+  const newStats = current?.statistics || null;
+
+  return {
+    ...(previous || {}),
+    ...current,
+
+    statistics: mergeStatistics(oldStats, newStats),
+
+    firstSeenAt: previous?.firstSeenAt || new Date().toISOString(),
+    lastUpdatedAt: new Date().toISOString()
+  };
+}
+
 async function getOddsForLeague(league, apiKey) {
   const params = new URLSearchParams({
     apiKey,
@@ -313,7 +510,7 @@ async function getOddsForLeague(league, apiKey) {
     params.toString();
 
   const response = await fetch(url, {
-    headers: { "User-Agent": "Tahminsel/5.3" },
+    headers: { "User-Agent": "Tahminsel/5.4" },
     signal: AbortSignal.timeout(20000)
   });
 
@@ -428,6 +625,18 @@ function attachOddsToMatches(matches, events) {
 async function main() {
   console.log("Tahminsel veri güncellemesi başladı.");
 
+  const previousArchive = readJSONFile(ARCHIVE_FILE, {
+    updated_at: null,
+    source: "Tahminsel kalıcı maç arşivi",
+    matches: []
+  });
+
+  const archiveMap = new Map(
+    (Array.isArray(previousArchive.matches) ? previousArchive.matches : [])
+      .filter(match => match && match.id)
+      .map(match => [String(match.id), match])
+  );
+
   const dates = [];
 
   for (let i = -DAYS_BACK; i <= DAYS_AHEAD; i++) {
@@ -445,18 +654,20 @@ async function main() {
   }
 
   console.log(`Lig sayısı: ${LEAGUES.length}`);
-  console.log(`ESPN isteği: ${tasks.length}`);
+  console.log(`ESPN fikstür isteği: ${tasks.length}`);
 
-  const { results, failures } = await runPool(
+  const { results: matchGroups, failures } = await runPool(
     tasks,
     task => getMatches(task.league, task.date)
   );
 
   const uniqueMatches = [
-    ...new Map(results.map(match => [match.id, match])).values()
+    ...new Map(
+      matchGroups.flat().map(match => [match.id, match])
+    ).values()
   ].sort((a, b) => a.date.localeCompare(b.date));
 
-  console.log("İstatistik geçmişi indiriliyor...");
+  console.log("Lig istatistik geçmişi indiriliyor...");
 
   const statsHistory = {};
   const statsFailures = [];
@@ -477,6 +688,116 @@ async function main() {
       }
     })
   );
+
+  const completedMatches = uniqueMatches.filter(match =>
+    match.completed &&
+    match.homeScore !== null &&
+    match.awayScore !== null
+  );
+
+  console.log(`Tamamlanan maç: ${completedMatches.length}`);
+
+  // Önceden arşivlenmiş maçların skor ve kimlik bilgileri korunur.
+  // Güncel ESPN sonuçları mevcutsa eski kayıtlar güncellenir.
+  for (const match of completedMatches) {
+    const previous = archiveMap.get(String(match.id));
+
+    archiveMap.set(
+      String(match.id),
+      mergeArchivedMatch(previous, {
+        ...match,
+        archived: true
+      })
+    );
+  }
+
+  // İstatistikleri henüz alınmamış veya daha önce başarısız olmuş
+  // tamamlanmış maçlar tekrar denenir.
+  const retryCutoff =
+    Date.now() - ARCHIVE_STATS_RETRY_DAYS * 24 * 60 * 60 * 1000;
+
+  const statsCandidates = [...archiveMap.values()].filter(match => {
+    if (!match.completed) return false;
+
+    const hasStats = match.statistics?.available === true;
+
+    if (hasStats) return false;
+
+    const kickoff = Date.parse(match.date || "");
+
+    return !Number.isFinite(kickoff) || kickoff >= retryCutoff;
+  });
+
+  console.log(`Maç istatistikleri denenecek: ${statsCandidates.length}`);
+
+  const statsResult = await runPool(
+    statsCandidates,
+    async match => {
+      const statistics = await getMatchStatistics(match);
+
+      return {
+        id: String(match.id),
+        statistics
+      };
+    },
+    4
+  );
+
+  for (const result of statsResult.results) {
+    const previous = archiveMap.get(result.id);
+
+    if (!previous) continue;
+
+    archiveMap.set(result.id, {
+      ...previous,
+      statistics: mergeStatistics(
+        previous.statistics,
+        result.statistics
+      ),
+      lastUpdatedAt: new Date().toISOString()
+    });
+  }
+
+  // Hata alan maçlar arşivden çıkarılmaz.
+  for (const failure of statsResult.failures) {
+    const previous = archiveMap.get(String(failure.id));
+
+    if (previous) {
+      archiveMap.set(String(failure.id), {
+        ...previous,
+        statistics: previous.statistics || {
+          available: false,
+          statisticsStatus: "pending",
+          teamStatistics: [],
+          playerStatistics: []
+        },
+        statisticsError: failure.error,
+        lastStatisticsAttemptAt: new Date().toISOString()
+      });
+    }
+  }
+
+  const archiveMatches = [...archiveMap.values()]
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  const archiveStatsCount = archiveMatches.filter(
+    match => match.statistics?.available === true
+  ).length;
+
+  const archive = {
+    updated_at: new Date().toISOString(),
+    source: "ESPN public soccer API",
+    description: "Tamamlanmış maçların kalıcı skor ve istatistik arşivi",
+    total_matches: archiveMatches.length,
+    matches_with_statistics: archiveStatsCount,
+    matches_waiting_for_statistics:
+      archiveMatches.length - archiveStatsCount,
+    matches: archiveMatches
+  };
+
+  // Önce arşiv yazılır. Böylece latest.json güncellemesi sırasında
+  // arşiv kayıtları kaybolmaz.
+  writeJSONFile(ARCHIVE_FILE, archive);
 
   let oddsCalls = 0;
   let oddsEvents = 0;
@@ -555,34 +876,29 @@ async function main() {
     matches_count: uniqueMatches.length,
     completed_matches_count: history.length,
 
+    archive_matches_count: archiveMatches.length,
+    archive_matches_with_statistics: archiveStatsCount,
+    archive_statistics_failures: statsResult.failures.length,
+
     matches: uniqueMatches,
     history,
 
     stats_history: statsHistory
   };
 
-  const file = path.join(
-    process.cwd(),
-    "data",
-    "latest.json"
-  );
-
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-
-  fs.writeFileSync(
-    file,
-    JSON.stringify(output, null, 2),
-    "utf8"
-  );
+  writeJSONFile(LATEST_FILE, output);
 
   console.log("--------------------------------");
   console.log(`Toplam maç: ${uniqueMatches.length}`);
   console.log(`Oynanmış maç: ${history.length}`);
-  console.log(`İstatistik geçmişi: ${statsCount}`);
-  console.log(`Başarısız ESPN isteği: ${failures.length}`);
-  console.log(`Başarısız istatistik kaynağı: ${statsFailures.length}`);
+  console.log(`Lig istatistik geçmişi: ${statsCount}`);
+  console.log(`Kalıcı arşiv maç sayısı: ${archiveMatches.length}`);
+  console.log(`İstatistiği bulunan arşiv maçı: ${archiveStatsCount}`);
+  console.log(`İstatistik bekleyen maç: ${archiveMatches.length - archiveStatsCount}`);
+  console.log(`İstatistik isteği başarısız: ${statsResult.failures.length}`);
+  console.log(`Başarısız ESPN fikstür isteği: ${failures.length}`);
   console.log(`Oran eşleşen maç: ${oddsMatched}`);
-  console.log("latest.json oluşturuldu.");
+  console.log("latest.json ve match-archive.json oluşturuldu.");
 }
 
 main().catch(error => {
