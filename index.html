@@ -860,20 +860,45 @@ function getOddsMarkets(match, modelMarkets) {
   if (!result) return [];
 
   const definitions = {
-    h2h_3_way: ["Maç Sonucu", "Model · Maç Sonucu"],
-    totals: ["Gol", "Model · Toplam Gol"],
-    alternate_totals: ["Gol", "Model · Toplam Gol"],
-    btts: ["KG", "Model · Karşılıklı Gol"],
-    btts_h1: ["İlk Yarı", "İlk Yarı Karşılıklı Gol"],
-    btts_h2: ["İkinci Yarı", "İkinci Yarı Karşılıklı Gol"],
-    totals_h1: ["İlk Yarı", "İlk Yarı Toplam Gol"],
-    alternate_totals_h1: ["İlk Yarı", "İlk Yarı Toplam Gol"],
-    alternate_totals_h2: ["İkinci Yarı", "İkinci Yarı Toplam Gol"],
-    alternate_totals_corners: ["Korner", "Maç Toplam Korner"],
-    alternate_totals_cards: ["Kart", "Toplam Sarı Kart"],
-    alternate_team_totals_corners: ["Korner", null],
-    double_chance: ["Çifte Şans", null]
-  };
+  h2h_3_way: ["Maç Sonucu", "Model · Maç Sonucu"],
+  double_chance: ["Çifte Şans", null],
+  halftime_fulltime: ["İY/MS", null],
+  h2h_3_way_h1: ["İlk Yarı", null],
+  h2h_3_way_h2: ["İkinci Yarı", null],
+
+  totals: ["Gol", "Model · Toplam Gol"],
+  alternate_totals: ["Gol", "Model · Toplam Gol"],
+  totals_h1: ["İlk Yarı", "İlk Yarı Toplam Gol"],
+  alternate_totals_h1: ["İlk Yarı", "İlk Yarı Toplam Gol"],
+  alternate_totals_h2: ["İkinci Yarı", "İkinci Yarı Toplam Gol"],
+
+  btts: ["KG", "Model · Karşılıklı Gol"],
+  btts_h1: ["İlk Yarı", "İlk Yarı Karşılıklı Gol"],
+  btts_h2: ["İkinci Yarı", "İkinci Yarı Karşılıklı Gol"],
+
+  correct_score: ["Doğru Skor", null],
+  correct_score_h1: ["İlk Yarı Doğru Skor", null],
+
+  player_assists: ["Oyuncu Bahisleri", null],
+  player_assists_alternate: ["Oyuncu Bahisleri", null],
+  player_first_goal_scorer: ["Oyuncu Bahisleri", null],
+  player_goal_scorer_anytime: ["Oyuncu Bahisleri", null],
+  player_last_goal_scorer: ["Oyuncu Bahisleri", null],
+  player_fouls: ["Oyuncu Bahisleri", null],
+  player_goalie_saves_alternate: ["Oyuncu Bahisleri", null],
+  player_goals_alternate: ["Oyuncu Bahisleri", null],
+  player_shots: ["Oyuncu Bahisleri", null],
+  player_shots_alternate: ["Oyuncu Bahisleri", null],
+  player_shots_on_target: ["Oyuncu Bahisleri", null],
+  player_shots_on_target_alternate: ["Oyuncu Bahisleri", null],
+  player_to_receive_card: ["Oyuncu Bahisleri", null],
+  player_to_receive_red_card: ["Oyuncu Bahisleri", null],
+  player_to_score_or_assist: ["Oyuncu Bahisleri", null],
+
+  alternate_totals_corners: ["Korner", "Maç Toplam Korner"],
+  alternate_totals_cards: ["Kart", "Toplam Sarı Kart"],
+  alternate_team_totals_corners: ["Korner", null]
+};
 
   const output = [];
 
