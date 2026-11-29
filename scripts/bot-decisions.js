@@ -109,6 +109,9 @@
 if (name === "toplam sari kart") {
   return { key: "alternate_totals_cards", type: "total" };
 }
+    if (name === "ikinci yari toplam gol") {
+  return { key: "totals_h2", type: "total" };
+}
     return null;
   }
 
