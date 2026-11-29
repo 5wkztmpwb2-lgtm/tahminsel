@@ -95,6 +95,14 @@ jobs:
             echo "Yeni değişiklik yok."
           else
             git commit -m "Gerçek bahis oranlarını güncelle"
+            for attempt in 1 2 3; do
             git pull --rebase origin main
-            git push
+            if git push; then
+              exit 0
+            fi
+            echo "Push çakışması; tekrar denenecek (${attempt}/3)."
+            sleep $((attempt * 2))
+          done
+          echo "Push üç denemede tamamlanamadı."
+          exit 1
           fi
