@@ -600,7 +600,8 @@
     if (best.edge < config.minEdge) {
       return {
         pick: null,
-        reason: "Oran avantajı yetersiz",
+        preferred: best,
+        reason: "Model tercihi var; oran avantajı yeterli değil",
         samples
       };
     }
@@ -608,14 +609,16 @@
     if (best.expectedValue < config.minExpectedValue) {
       return {
         pick: null,
-        reason: "Beklenen değer yetersiz",
+        preferred: best,
+        reason: "Model tercihi var; beklenen değer eşiği karşılanmadı",
         samples
       };
     }
 
     return {
       pick: best,
-      reason: "Uygun seçim bulundu",
+      preferred: best,
+      reason: "Oran avantajı ve beklenen değer uygun",
       samples
     };
   }
@@ -774,7 +777,8 @@
     }
 
     return Array.from(groups.entries()).map(([key, rows]) => {
-      let best = null;
+      let bestValue = null;
+      let bestPreference = null;
       let reason = "Uygun seçim bulunamadı";
       let samples = 0;
 
@@ -789,13 +793,25 @@
         if (
           result.pick &&
           (
-            !best ||
-            result.pick.expectedValue > best.expectedValue
+            !bestValue ||
+            result.pick.expectedValue > bestValue.expectedValue
           )
         ) {
-          best = result.pick;
+          bestValue = result.pick;
           reason = result.reason;
-        } else if (!best) {
+        }
+
+        const preference = result.pick || result.preferred || null;
+        if (
+          preference &&
+          (
+            !bestPreference ||
+            preference.modelProbability > bestPreference.modelProbability
+          )
+        ) {
+          bestPreference = preference;
+          if (!bestValue) reason = result.reason;
+        } else if (!bestValue && !bestPreference) {
           reason = result.reason;
         }
       }
@@ -804,8 +820,10 @@
         key,
         category: rows[0].category || "Diğer",
         market: rows[0].name || "Bahis pazarı",
+        market_key: rows[0].source_market_key || rows[0].market_key || null,
         point: rows[0].point ?? null,
-        pick: best,
+        pick: bestValue || bestPreference,
+        valueQualified: Boolean(bestValue),
         reason,
         samples
       };
