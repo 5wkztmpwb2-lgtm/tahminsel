@@ -271,178 +271,157 @@ function cleanBookmakers(event) {
 
 async function main() {
   const apiKey = process.env.ODDS_API_KEY;
-
-  if (!apiKey) {
-    throw new Error("ODDS_API_KEY bulunamadı.");
-  }
+  if (!apiKey) throw new Error("ODDS_API_KEY bulunamadı.");
 
   const dataDir = path.join(process.cwd(), "data");
+  const availabilityPath = path.join(dataDir, "market-availability.json");
+  const outputPath = path.join(dataDir, "market-odds.json");
+  if (!fs.existsSync(availabilityPath)) throw new Error("Pazar keşif dosyası bulunamadı.");
 
-  const availabilityPath = path.join(
-    dataDir,
-    "market-availability.json"
-  );
+  const availability = JSON.parse(fs.readFileSync(availabilityPath, "utf8"));
+  const previous = fs.existsSync(outputPath)
+    ? JSON.parse(fs.readFileSync(outputPath, "utf8"))
+    : { results: [], failures: [] };
 
-  if (!fs.existsSync(availabilityPath)) {
-    throw new Error("Pazar keşif dosyası bulunamadı.");
-  }
-
-  const availability = JSON.parse(
-    fs.readFileSync(availabilityPath, "utf8")
-  );
-
-  const discoveredRemaining = Number(availability.quota?.remaining);
-  if (Number.isFinite(discoveredRemaining) && discoveredRemaining <= 50) {
-    const previousPath = path.join(dataDir, "market-odds.json");
-    let previous = {
-      updatedAt: new Date().toISOString(),
-      testedMatches: 0,
-      attemptedMatches: 0,
-      source: "The Odds API",
-      results: [],
-      failures: []
-    };
-    if (fs.existsSync(previousPath)) {
-      try { previous = JSON.parse(fs.readFileSync(previousPath, "utf8")); } catch {}
-    }
-    previous.updatedAt = new Date().toISOString();
-    previous.quota = availability.quota;
-    fs.writeFileSync(previousPath, JSON.stringify(previous, null, 2));
-    console.log("API kotası " + discoveredRemaining + "; gerçek oran istekleri durduruldu. Eski oran verileri korundu.");
-    return;
-  }
-
-  if (!Array.isArray(availability.results) ||
-      !availability.results.length) {
-    const previousPath = path.join(dataDir, "market-odds.json");
-    if (fs.existsSync(previousPath)) {
-      const previous = JSON.parse(fs.readFileSync(previousPath, "utf8"));
-      console.log("Yeni pazar sonucu yok; önceki oran ve kota kaydı korunuyor.");
-      console.log(`Kalan API kotası: ${previous.quota?.remaining ?? "Bilinmiyor"}`);
-      return;
-    }
-    throw new Error("İşlenecek maç bulunamadı.");
-  }
-
-  // Keşif dosyasındaki bütün maçları işle.
-  const selectedMatches = availability.results;
-
-  const results = [];
+  const selectedMatches = Array.isArray(availability.results) ? availability.results : [];
+  const previousResults = Array.isArray(previous.results) ? previous.results : [];
+  const previousFailures = Array.isArray(previous.failures) ? previous.failures : [];
+  const results = [...previousResults];
   const failures = [];
-  const eventCache = new Map();
+  let quota = availability.quota || previous.quota || null;
 
-  let quota = null;
+  const matchKey = item => {
+    const parsed = parseMatchName(item.match);
+    return [
+      item.league || "",
+      normalize(item.home || parsed.home),
+      normalize(item.away || parsed.away)
+    ].join("|");
+  };
+  const findPrevious = item => previousResults.find(row => matchKey(row) === matchKey(item));
 
-  console.log(
-    `Toplam işlenecek maç: ${selectedMatches.length}`
-  );
+  function mergeBookmakers(oldBooks, newBooks) {
+    const merged = new Map();
+    for (const book of [...(oldBooks || []), ...(newBooks || [])]) {
+      const bookKey = book.key || book.name;
+      if (!merged.has(bookKey)) merged.set(bookKey, { ...book, markets: [] });
+      const target = merged.get(bookKey);
+      const marketMap = new Map(target.markets.map(market => [market.key, market]));
+      for (const market of book.markets || []) {
+        if (!marketMap.has(market.key)) {
+          const copy = { ...market, outcomes: [...(market.outcomes || [])] };
+          target.markets.push(copy);
+          marketMap.set(market.key, copy);
+          continue;
+        }
+        const existingMarket = marketMap.get(market.key);
+        const outcomeMap = new Set((existingMarket.outcomes || []).map(outcome =>
+          `${outcome.name}|${outcome.point ?? ""}|${outcome.description ?? ""}`
+        ));
+        for (const outcome of market.outcomes || []) {
+          const key = `${outcome.name}|${outcome.point ?? ""}|${outcome.description ?? ""}`;
+          if (!outcomeMap.has(key)) {
+            existingMarket.outcomes.push(outcome);
+            outcomeMap.add(key);
+          }
+        }
+      }
+    }
+    return [...merged.values()];
+  }
 
-  for (const item of selectedMatches) {
+  const work = selectedMatches.map(item => {
+    const old = findPrevious(item);
+    const available = [...new Set((item.marketKeys || []).filter(key => ALLOWED_MARKETS.includes(key)))];
+    const oldReturned = new Set(
+      old?.returnedMarkets ||
+      (old?.bookmakers || []).flatMap(book => (book.markets || []).map(market => market.key))
+    );
+    const missing = available.filter(key => !oldReturned.has(key));
+    return { item, old, available, missing };
+  }).filter(task => task.missing.length > 0 || !task.old);
+
+  work.sort((a, b) => {
+    if (Boolean(a.old) !== Boolean(b.old)) return a.old ? 1 : -1;
+    return Date.parse(a.item.kickoff || 0) - Date.parse(b.item.kickoff || 0);
+  });
+
+  console.log(`Toplam maç: ${selectedMatches.length}; eksik oran işi: ${work.length}`);
+  console.log(`Önceden alınmış maç verisi korunuyor: ${previousResults.length}`);
+
+  for (let index = 0; index < work.length; index++) {
+    const { item, old, available, missing } = work[index];
+    const leagueKey = LEAGUES[item.league];
+
+    if (!leagueKey) {
+      failures.push({ league: item.league, match: item.match, error: `Desteklenmeyen lig: ${item.league}` });
+      continue;
+    }
+    if (!item.eventId) {
+      failures.push({ league: item.league, match: item.match, error: "Maçın API kimliği bulunamadı; pazar verisi beklemede." });
+      continue;
+    }
+    if (Number.isFinite(Number(quota?.remaining)) && Number(quota.remaining) <= 0) {
+      failures.push({ league: item.league, match: item.match, error: "API kotası tükendi; yeni anahtarla tekrar denenecek." });
+      for (const pending of work.slice(index + 1)) {
+        failures.push({ league: pending.item.league, match: pending.item.match, error: "API kotası tükendi; yeni anahtarla tekrar denenecek." });
+      }
+      break;
+    }
+    if (!missing.length) continue;
+
     try {
-      const leagueKey = LEAGUES[item.league];
-
-      if (!leagueKey) {
-        throw new Error(
-          `Desteklenmeyen lig: ${item.league}`
-        );
-      }
-
-      // Eski eventId yerine güncel maç listesinden kimlik bul.
-      if (!eventCache.has(item.league)) {
-        const fresh = await getLeagueEvents(
-          leagueKey,
-          apiKey
-        );
-
-        eventCache.set(item.league, fresh.events);
-        quota = fresh.quota;
-      }
-
-      const events = eventCache.get(item.league);
-
-      const currentEvent = findCurrentEvent(
-        item,
-        events
-      );
-
-      if (!currentEvent) {
-        throw new Error(
-          "Maçın güncel API kimliği bulunamadı. Eski kimlik kullanılmadı."
-        );
-      }
-
-      const availableMarkets = [
-        ...new Set(
-          (item.marketKeys || []).filter(key =>
-            ALLOWED_MARKETS.includes(key)
-          )
-        )
-      ];
-
-      if (!availableMarkets.length) {
-        throw new Error(
-          "Bu maç için desteklenen bahis pazarı bulunamadı."
-        );
-      }
-
-      const response = await getEventOdds(
-        leagueKey,
-        currentEvent.id,
-        availableMarkets,
-        apiKey
-      );
-
+      const response = await getEventOdds(leagueKey, item.eventId, missing, apiKey);
       quota = response.quota;
-
       const event = response.data;
-      const bookmakers = cleanBookmakers(event);
+      const freshBooks = cleanBookmakers(event);
+      const freshMarkets = [...new Set(freshBooks.flatMap(book => book.markets.map(market => market.key)))];
 
-      if (!bookmakers.length || !bookmakers[0].markets.length) {
-        throw new Error(
-          "API bu maç için kullanılabilir gerçek oran döndürmedi."
-        );
+      if (!freshBooks.length || !freshBooks[0].markets.length) {
+        throw new Error("API bu maç için kullanılabilir gerçek oran döndürmedi.");
       }
 
-      const returnedMarkets = [
-        ...new Set(
-          bookmakers.flatMap(book =>
-            book.markets.map(market => market.key)
-          )
-        )
-      ];
-
-      results.push({
+      const mergedBooks = mergeBookmakers(old?.bookmakers || [], freshBooks);
+      const returnedMarkets = [...new Set([...(old?.returnedMarkets || []), ...freshMarkets])];
+      const record = {
+        ...(old || {}),
         league: item.league,
-        match: `${event.home_team} - ${event.away_team}`,
-        home: event.home_team,
-        away: event.away_team,
-        eventId: event.id,
-        kickoff: event.commence_time,
-        requestedMarkets: availableMarkets,
+        match: `${event.home_team || item.home} - ${event.away_team || item.away}`,
+        home: event.home_team || item.home,
+        away: event.away_team || item.away,
+        eventId: item.eventId,
+        kickoff: event.commence_time || item.kickoff,
+        requestedMarkets: [...new Set([...(old?.requestedMarkets || []), ...available])],
         returnedMarkets,
-        bookmakerCount: (event.bookmakers || []).length,
-        bookmakers
-      });
+        bookmakerCount: Math.max(Number(old?.bookmakerCount || 0), Number(event.bookmakers?.length || 0)),
+        bookmakers: mergedBooks
+      };
 
-      console.log(
-        `${item.match}: ${bookmakers.length} bahis şirketi, ` +
-        `${returnedMarkets.length} gerçek pazar`
-      );
+      const existingIndex = results.findIndex(row => matchKey(row) === matchKey(record));
+      if (existingIndex >= 0) results[existingIndex] = record;
+      else results.push(record);
 
+      console.log(`${item.match}: ${freshMarkets.length} yeni pazar alındı; toplam ${returnedMarkets.length}.`);
     } catch (error) {
-      if (error.quota) {
-        quota = error.quota;
+      if (error.quota) quota = error.quota;
+      failures.push({ league: item.league, match: item.match, error: error.message });
+      console.log(`${item.match}: ${error.message}`);
+
+      if (/OUT_OF_USAGE_CREDITS|quota has been reached/i.test(error.message) ||
+          (Number.isFinite(Number(quota?.remaining)) && Number(quota.remaining) <= 0)) {
+        for (const pending of work.slice(index + 1)) {
+          failures.push({ league: pending.item.league, match: pending.item.match, error: "API kotası tükendi; yeni anahtarla tekrar denenecek." });
+        }
+        break;
       }
+    }
+  }
 
-      failures.push({
-        league: item.league,
-        match: item.match,
-        error: error.message
-      });
-
-      console.log(
-        `${item.match}: ${error.message}`
-      );
+  const attemptedKeys = new Set(work.map(task => matchKey(task.item)));
+  for (const oldFailure of previousFailures) {
+    if (!attemptedKeys.has(matchKey(oldFailure)) &&
+        !failures.some(row => matchKey(row) === matchKey(oldFailure))) {
+      failures.push(oldFailure);
     }
   }
 
@@ -450,30 +429,20 @@ async function main() {
     updatedAt: new Date().toISOString(),
     testedMatches: results.length,
     attemptedMatches: selectedMatches.length,
+    pendingMatches: failures.length,
     source: "The Odds API",
     quota,
     results,
     failures
   };
-
-  const outputPath = path.join(
-    dataDir,
-    "market-odds.json"
-  );
-
-  fs.writeFileSync(
-    outputPath,
-    JSON.stringify(output, null, 2)
-  );
+  fs.writeFileSync(outputPath, JSON.stringify(output, null, 2));
 
   console.log("--------------------------------");
   console.log("GERÇEK ORAN TOPLAMA TAMAMLANDI");
-  console.log(`Başarılı maç: ${results.length}`);
-  console.log(`Hatalı maç: ${failures.length}`);
-  console.log(
-    `Kalan API kotası: ${quota?.remaining ?? "Bilinmiyor"}`
-  );
-  console.log("Çıktı: data/market-odds.json");
+  console.log(`Toplam kayıtlı maç: ${results.length}`);
+  console.log(`Bekleyen/başarısız maç: ${failures.length}`);
+  console.log(`Kalan API kotası: ${quota?.remaining ?? "Bilinmiyor"}`);
+  console.log("Eski oranlar korundu; yalnızca eksik pazarlar istendi.");
 }
 
 if (require.main === module) {
