@@ -4,16 +4,14 @@ const path = require("node:path");
 
 const API = "https://api.the-odds-api.com/v4";
 
-const LEAGUES = {
-  "eng.1": "soccer_epl",
-  "esp.1": "soccer_spain_la_liga",
-  "ger.1": "soccer_germany_bundesliga",
-  "ita.1": "soccer_italy_serie_a",
-  "fra.1": "soccer_france_ligue_one",
-  "ned.1": "soccer_netherlands_eredivisie",
-  "por.1": "soccer_portugal_primeira_liga",
-  "bel.1": "soccer_belgium_first_div"
-};
+const LEAGUE_CONFIG = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "../data/leagues.json"), "utf8")
+);
+const LEAGUES = Object.fromEntries(
+  LEAGUE_CONFIG.leagues
+    .filter(league => league.enabled !== false && league.slug && league.oddsKey)
+    .map(league => [league.slug, league.oddsKey])
+);
 
 const ALLOWED_MARKETS = [
   "h2h",
@@ -63,13 +61,24 @@ const ALLOWED_MARKETS = [
 ];
 
 function normalize(value) {
-  return String(value || "")
+  const name = String(value || "")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]/g, "");
-}
 
+  const aliases = {
+    uslecce: "lecce",
+    fclecce: "lecce",
+    atalantabc: "atalanta",
+    famalicao: "famalicao",
+    fcfamalicao: "famalicao",
+    benfica: "slbenfica",
+    slbenfica: "slbenfica"
+  };
+
+  return aliases[name] || name;
+}
 function parseMatchName(value) {
   const parts = String(value || "").split(" - ");
 
