@@ -39,7 +39,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          node <<'NODE'
+          node --input-type=module <<'NODE'
           import fs from "node:fs";
           const file = "data/market-odds.json";
           const stateFile = "data/quota-alert-state.json";
