@@ -193,6 +193,20 @@ async function main() {
     throw new Error("Maç verisi okunamadı.");
   }
 
+  const priorOddsPath = path.join(process.cwd(), "data", "market-odds.json");
+  let priorQuota = null;
+  if (fs.existsSync(priorOddsPath)) {
+    try {
+      const priorOdds = JSON.parse(fs.readFileSync(priorOddsPath, "utf8"));
+      const remaining = Number(priorOdds.quota?.remaining);
+      if (Number.isFinite(remaining)) priorQuota = remaining;
+    } catch {}
+  }
+
+  if (priorQuota !== null && priorQuota <= 50) {
+    console.log("Önceki API kotası " + priorQuota + "; pazar keşfi güvenlik için durduruldu.");
+  }
+
   const now = Date.now();
   const horizon = now + LOOKAHEAD_HOURS * 60 * 60 * 1000;
 
@@ -242,6 +256,11 @@ async function main() {
 
       for (const fixture of fixtures) {
         try {
+          if (Number.isFinite(Number(latestQuota?.remaining)) &&
+              Number(latestQuota.remaining) <= 50) {
+            console.log("API kotası 50 veya altında; yeni pazar isteği durduruldu.");
+            break;
+          }
           const event = findMatchingEvent(fixture, events);
 
           if (!event) {
