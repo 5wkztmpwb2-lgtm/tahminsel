@@ -1,0 +1,100 @@
+
+(function (root, factory) {
+  const api = factory();
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+
+  root.TahminselBotUI = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  function normalize(value) {
+    return String(value || "")
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ı/g, "i")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+      .replace(/\s+/g, " ");
+  }
+
+  function numberIn(value) {
+    const match = String(value || "").match(/\d+(?:[.,]\d+)?/);
+    return match ? Number(match[0].replace(",", ".")) : null;
+  }
+
+  function side(value) {
+    const name = normalize(value);
+
+    if (["var", "yes", "evet"].includes(name)) return "yes";
+    if (["yok", "no", "hayir"].includes(name)) return "no";
+    if (/^(ust|over)(\s|$)/.test(name)) return "over";
+    if (/^(alt|under)(\s|$)/.test(name)) return "under";
+
+    return name;
+  }
+
+  function getDecisions(match, markets, oddsData, options) {
+    const engine = root.TahminselBot;
+
+    if (
+      !engine ||
+      typeof engine.joinModelAndOdds !== "function" ||
+      typeof engine.analyzeMarkets !== "function"
+    ) {
+      return [];
+    }
+
+    const joined = engine.joinModelAndOdds(
+      markets,
+      oddsData,
+      match
+    );
+
+    return engine.analyzeMarkets(joined, options);
+  }
+
+  function findPick(decisions, market, outcome) {
+    if (!Array.isArray(decisions) || !market || !outcome) {
+      return null;
+    }
+
+    const marketName = normalize(market.name);
+    const outcomeSide = side(outcome.name);
+
+    const outcomeLine = numberIn(outcome.name);
+
+    for (const decision of decisions) {
+      if (normalize(decision.market) !== marketName) continue;
+      if (!decision.pick) continue;
+
+      if (decision.point !== null && decision.point !== undefined) {
+        if (
+          outcomeLine === null ||
+          Math.abs(outcomeLine - Number(decision.point)) > 0.000001
+        ) {
+          continue;
+        }
+      } else if (outcomeLine !== null) {
+        continue;
+      }
+
+      if (side(decision.pick.selection) !== outcomeSide) continue;
+
+      return decision;
+    }
+
+    return null;
+  }
+
+  return {
+    getDecisions,
+    findPick,
+    normalize,
+    side
+  };
+});
