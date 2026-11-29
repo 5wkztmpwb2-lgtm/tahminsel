@@ -1,7 +1,8 @@
 {
-  "updatedAt": "2026-11-29T23:57:45.820Z",
+  "updatedAt": "2026-11-29T23:59:55.824Z",
   "testedMatches": 19,
   "attemptedMatches": 37,
+  "pendingMatches": 29,
   "source": "The Odds API",
   "quota": {
     "remaining": "2",
@@ -24362,94 +24363,149 @@
   ],
   "failures": [
     {
-      "league": "eng.4",
-      "match": "Crawley Town - Port Vale",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
-    },
-    {
-      "league": "eng.4",
-      "match": "Gillingham - Swindon Town",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
-    },
-    {
-      "league": "eng.4",
-      "match": "Grimsby Town - Colchester United",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
-    },
-    {
-      "league": "eng.4",
-      "match": "Newport County - Walsall",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
-    },
-    {
-      "league": "eng.4",
-      "match": "Northampton Town - Fleetwood Town",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
-    },
-    {
-      "league": "eng.4",
-      "match": "Oldham Athletic - Bristol Rovers",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
-    },
-    {
-      "league": "eng.4",
-      "match": "York City - Shrewsbury Town",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
-    },
-    {
-      "league": "esp.1",
-      "match": "Espanyol - Getafe",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
-    },
-    {
-      "league": "esp.1",
-      "match": "Real Sociedad - Real Madrid",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
-    },
-    {
-      "league": "esp.1",
-      "match": "Barcelona - Atlético Madrid",
+      "league": "tur.1",
+      "match": "Goztepe - Trabzonspor",
       "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
     },
     {
       "league": "ita.1",
       "match": "Lecce - Atalanta BC",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
     },
     {
       "league": "ita.1",
       "match": "Cagliari - AC Milan",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "esp.1",
+      "match": "Espanyol - Getafe",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
     },
     {
       "league": "por.1",
       "match": "Benfica - Famalicão",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
     },
     {
       "league": "por.1",
       "match": "Casa Pia - Braga",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "Crawley Town - Port Vale",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "Gillingham - Swindon Town",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "Grimsby Town - Colchester United",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "Newport County - Walsall",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "Northampton Town - Fleetwood Town",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "Oldham Athletic - Bristol Rovers",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "York City - Shrewsbury Town",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "esp.1",
+      "match": "Real Sociedad - Real Madrid",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
     },
     {
       "league": "sco.1",
       "match": "Kilmarnock - Hibernian",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
     },
     {
       "league": "sco.1",
       "match": "Rangers - Dundee United",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
     },
     {
       "league": "sco.1",
       "match": "St Johnstone - St Mirren",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
     },
     {
-      "league": "tur.1",
-      "match": "Goztepe - Trabzonspor",
-      "error": "HTTP 401: {\"message\":\"Usage quota has been reached. See usage plans at https://the-odds-api.com\",\"error_code\":\"OUT_OF_USAGE_CREDITS\",\"details_url\":\"https://the-odds-api.com/liveapi/guides/v4/api-error-codes.html#out-of-usage-credits\"}\n"
+      "league": "esp.1",
+      "match": "Barcelona - Atlético Madrid",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.3",
+      "match": "Leyton Orient - Peterborough United",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.3",
+      "match": "Barnsley - Wycombe Wanderers",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.3",
+      "match": "Bradford City - Milton Keynes Dons",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.3",
+      "match": "Burton Albion - Wigan Athletic",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.3",
+      "match": "Cambridge United - Leicester City",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.3",
+      "match": "Huddersfield Town - Stevenage",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.3",
+      "match": "Oxford United - Sheffield Wednesday",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "Accrington Stanley - Crewe Alexandra",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "Barnet - Rotherham United",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.4",
+      "match": "Cheltenham Town - Rochdale",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
+    },
+    {
+      "league": "eng.3",
+      "match": "Reading - Doncaster Rovers",
+      "error": "API kotası tükendi; yeni anahtarla tekrar denenecek."
     }
   ]
 }
