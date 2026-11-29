@@ -814,6 +814,12 @@ async function main() {
   const statsCount = Object.values(statsHistory)
     .reduce((total, rows) => total + rows.length, 0);
 
+  const fixtureFailuresByLeague = failures.reduce((summary, failure) => {
+    const league = failure.league || "unknown";
+    summary[league] = (summary[league] || 0) + 1;
+    return summary;
+  }, {});
+
   const output = {
     updated_at: new Date().toISOString(),
 
@@ -834,6 +840,7 @@ async function main() {
     requests_total: tasks.length,
     requests_failed: failures.length,
     fixture_failures: failures,
+    fixture_failures_by_league: fixtureFailuresByLeague,
 
     odds_calls: oddsCalls,
     odds_events_count: oddsEvents,
@@ -868,6 +875,7 @@ async function main() {
   console.log(`İstatistik bekleyen maç: ${archiveMatches.length - archiveStatsCount}`);
   console.log(`İstatistik isteği başarısız: ${statsResult.failures.length}`);
   console.log(`Başarısız ESPN fikstür isteği: ${failures.length}`);
+  console.log("Fikstür hataları liglere göre: " + JSON.stringify(fixtureFailuresByLeague));
   console.log(`Oran eşleşen maç: ${oddsMatched}`);
   console.log("latest.json ve match-archive.json oluşturuldu.");
 }
