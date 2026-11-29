@@ -144,8 +144,108 @@
     return age >= 0 && age <= config.maxAgeHours * 3600000;
   }
 
-  function evaluateMarket(market, options) {
+  
+function evaluateCorrectScoreMarket(market, config) {
+  const samples = num(market.samples) || 0;
+
+  if (samples < config.minSamples) {
+    return { pick: null, reason: "Yetersiz geçmiş maç örneği", samples };
+  }
+
+  if (!isFresh(market.updatedAt, config)) {
+    return { pick: null, reason: "Oran verisi güncel değil", samples };
+  }
+
+  const outcomes = Array.isArray(market.outcomes)
+    ? market.outcomes
+    : [];
+
+  const valid = outcomes.map(item => ({
+    ...item,
+    odds: num(item.odds ?? item.price),
+    modelP: probability(item.model_probability)
+  })).filter(item =>
+    item.odds !== null &&
+    item.odds > 1 &&
+    item.modelP !== null
+  );
+
+  const unique = new Set(valid.map(item => item.name));
+
+  if (valid.length !== 81 || unique.size !== 81) {
+    return {
+      pick: null,
+      reason: "81 skor seçeneğinin tamamı gerekli",
+      samples
+    };
+  }
+
+  const impliedTotal = valid.reduce(
+    (sum, item) => sum + 1 / item.odds,
+    0
+  );
+
+  const modelTotal = valid.reduce(
+    (sum, item) => sum + item.modelP,
+    0
+  );
+
+  if (impliedTotal <= 0 || modelTotal <= 0) {
+    return { pick: null, reason: "Geçersiz olasılık verisi", samples };
+  }
+
+  const confidence = samples / (samples + 10);
+
+  const candidates = valid.map(item => {
+    const marketP = (1 / item.odds) / impliedTotal;
+    const normalizedModelP = item.modelP / modelTotal;
+
+    const adjustedP =
+      marketP + (normalizedModelP - marketP) * confidence;
+
+    const edge = (adjustedP - marketP) * 100;
+    const ev = (adjustedP * item.odds - 1) * 100;
+
+    return {
+      selection: item.name,
+      point: null,
+      description: null,
+      odds: item.odds,
+      modelProbability: Number((adjustedP * 100).toFixed(2)),
+      rawModelProbability: Number((normalizedModelP * 100).toFixed(2)),
+      marketProbability: Number((marketP * 100).toFixed(2)),
+      edge: Number(edge.toFixed(2)),
+      expectedValue: Number(ev.toFixed(2)),
+      bookmaker: market.bookmaker,
+      samples
+    };
+  });
+
+  candidates.sort((a, b) => b.expectedValue - a.expectedValue);
+  const best = candidates[0];
+
+  if (best.edge < config.minEdge) {
+    return { pick: null, reason: "Oran avantajı yetersiz", samples };
+  }
+
+  if (best.expectedValue < config.minExpectedValue) {
+    return { pick: null, reason: "Beklenen değer yetersiz", samples };
+  }
+
+  return { pick: best, reason: "Uygun seçim bulundu", samples };
+}
+
+function evaluateMarket(market, options) {
   const config = { ...DEFAULTS, ...(options || {}) };
+
+  if (
+    market.market_key === "correct_score" ||
+    market.market_key === "correct_score_h1" ||
+    market.outcomeCount === 81
+  ) {
+    return evaluateCorrectScoreMarket(market, config);
+  }
+
   const samples = num(market.samples) || 0;
   const expectedCount = market.outcomeCount === 3 ? 3 : 2;
 
@@ -224,6 +324,7 @@
 
   return { pick: best, reason: "Uygun seçim bulundu", samples };
 }
+
   function matchOddsResult(result, match) {
     if (!match) return true;
 
