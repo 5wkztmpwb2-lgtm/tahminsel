@@ -1,11 +1,668 @@
 {
-  "updated_at": "2026-11-29T22:07:32.942Z",
+  "updated_at": "2026-11-29T22:51:34.055Z",
   "source": "ESPN public soccer API",
   "description": "Tamamlanmış maçların kalıcı skor ve istatistik arşivi",
-  "total_matches": 285,
-  "matches_with_statistics": 278,
+  "total_matches": 286,
+  "matches_with_statistics": 279,
   "matches_waiting_for_statistics": 7,
   "matches": [
+    {
+      "id": "por.1-401885387",
+      "eventId": "401885387",
+      "league": "Primeira Liga",
+      "leagueSlug": "por.1",
+      "home": "FC Porto",
+      "away": "Sporting CP",
+      "homeTeamId": "437",
+      "awayTeamId": "2250",
+      "date": "2026-11-29T20:30Z",
+      "status": "Full Time",
+      "completed": true,
+      "homeScore": 2,
+      "awayScore": 0,
+      "winner": "home",
+      "markets": [],
+      "archived": true,
+      "statistics": {
+        "source": "ESPN public soccer summary API",
+        "fetchedAt": "2026-11-29T22:51:34.054Z",
+        "available": true,
+        "teamStatistics": [
+          {
+            "teamId": "437",
+            "team": "FC Porto",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "16",
+                "value": null,
+                "raw": {
+                  "name": "foulsCommitted",
+                  "displayValue": "16",
+                  "label": "Fouls"
+                }
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null,
+                "raw": {
+                  "name": "yellowCards",
+                  "displayValue": "2",
+                  "label": "Yellow Cards"
+                }
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "raw": {
+                  "name": "redCards",
+                  "displayValue": "0",
+                  "label": "Red Cards"
+                }
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "5",
+                "value": null,
+                "raw": {
+                  "name": "offsides",
+                  "displayValue": "5",
+                  "label": "Offsides"
+                }
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null,
+                "raw": {
+                  "name": "wonCorners",
+                  "displayValue": "2",
+                  "label": "Corner Kicks"
+                }
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null,
+                "raw": {
+                  "name": "saves",
+                  "displayValue": "3",
+                  "label": "Saves"
+                }
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "27.4",
+                "value": null,
+                "raw": {
+                  "name": "possessionPct",
+                  "displayValue": "27.4",
+                  "label": "Possession"
+                }
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "16",
+                "value": null,
+                "raw": {
+                  "name": "totalShots",
+                  "displayValue": "16",
+                  "label": "SHOTS"
+                }
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "7",
+                "value": null,
+                "raw": {
+                  "name": "shotsOnTarget",
+                  "displayValue": "7",
+                  "label": "ON GOAL"
+                }
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.4",
+                "value": null,
+                "raw": {
+                  "name": "shotPct",
+                  "displayValue": "0.4",
+                  "label": "On Target %"
+                }
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "raw": {
+                  "name": "penaltyKickGoals",
+                  "displayValue": "0",
+                  "label": "Penalty Goals"
+                }
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "raw": {
+                  "name": "penaltyKickShots",
+                  "displayValue": "0",
+                  "label": "Penalty Kicks Taken"
+                }
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "186",
+                "value": null,
+                "raw": {
+                  "name": "accuratePasses",
+                  "displayValue": "186",
+                  "label": "Accurate Passes"
+                }
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "253",
+                "value": null,
+                "raw": {
+                  "name": "totalPasses",
+                  "displayValue": "253",
+                  "label": "Passes"
+                }
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.7",
+                "value": null,
+                "raw": {
+                  "name": "passPct",
+                  "displayValue": "0.7",
+                  "label": "Pass Completion %"
+                }
+              },
+              {
+                "name": "accurateCrosses",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null,
+                "raw": {
+                  "name": "accurateCrosses",
+                  "displayValue": "2",
+                  "label": "Accurate Crosses"
+                }
+              },
+              {
+                "name": "totalCrosses",
+                "abbreviation": null,
+                "displayValue": "5",
+                "value": null,
+                "raw": {
+                  "name": "totalCrosses",
+                  "displayValue": "5",
+                  "label": "Crosses"
+                }
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.4",
+                "value": null,
+                "raw": {
+                  "name": "crossPct",
+                  "displayValue": "0.4",
+                  "label": "Cross %"
+                }
+              },
+              {
+                "name": "totalLongBalls",
+                "abbreviation": null,
+                "displayValue": "48",
+                "value": null,
+                "raw": {
+                  "name": "totalLongBalls",
+                  "displayValue": "48",
+                  "label": "Long Balls"
+                }
+              },
+              {
+                "name": "accurateLongBalls",
+                "abbreviation": null,
+                "displayValue": "19",
+                "value": null,
+                "raw": {
+                  "name": "accurateLongBalls",
+                  "displayValue": "19",
+                  "label": "Accurate Long Balls"
+                }
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.4",
+                "value": null,
+                "raw": {
+                  "name": "longballPct",
+                  "displayValue": "0.4",
+                  "label": "Long Balls %"
+                }
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "6",
+                "value": null,
+                "raw": {
+                  "name": "blockedShots",
+                  "displayValue": "6",
+                  "label": "Blocked Shots"
+                }
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "16",
+                "value": null,
+                "raw": {
+                  "name": "effectiveTackles",
+                  "displayValue": "16",
+                  "label": "Effective Tackles"
+                }
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "24",
+                "value": null,
+                "raw": {
+                  "name": "totalTackles",
+                  "displayValue": "24",
+                  "label": "Tackles"
+                }
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.7",
+                "value": null,
+                "raw": {
+                  "name": "tacklePct",
+                  "displayValue": "0.7",
+                  "label": "Tackle %"
+                }
+              },
+              {
+                "name": "interceptions",
+                "abbreviation": null,
+                "displayValue": "16",
+                "value": null,
+                "raw": {
+                  "name": "interceptions",
+                  "displayValue": "16",
+                  "label": "Interceptions"
+                }
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "33",
+                "value": null,
+                "raw": {
+                  "name": "effectiveClearance",
+                  "displayValue": "33",
+                  "label": "Effective Clearances"
+                }
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "33",
+                "value": null,
+                "raw": {
+                  "name": "totalClearance",
+                  "displayValue": "33",
+                  "label": "Clearances"
+                }
+              }
+            ]
+          },
+          {
+            "teamId": "2250",
+            "team": "Sporting CP",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "12",
+                "value": null,
+                "raw": {
+                  "name": "foulsCommitted",
+                  "displayValue": "12",
+                  "label": "Fouls"
+                }
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null,
+                "raw": {
+                  "name": "yellowCards",
+                  "displayValue": "1",
+                  "label": "Yellow Cards"
+                }
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "raw": {
+                  "name": "redCards",
+                  "displayValue": "0",
+                  "label": "Red Cards"
+                }
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "raw": {
+                  "name": "offsides",
+                  "displayValue": "0",
+                  "label": "Offsides"
+                }
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "4",
+                "value": null,
+                "raw": {
+                  "name": "wonCorners",
+                  "displayValue": "4",
+                  "label": "Corner Kicks"
+                }
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "5",
+                "value": null,
+                "raw": {
+                  "name": "saves",
+                  "displayValue": "5",
+                  "label": "Saves"
+                }
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "72.6",
+                "value": null,
+                "raw": {
+                  "name": "possessionPct",
+                  "displayValue": "72.6",
+                  "label": "Possession"
+                }
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "8",
+                "value": null,
+                "raw": {
+                  "name": "totalShots",
+                  "displayValue": "8",
+                  "label": "SHOTS"
+                }
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null,
+                "raw": {
+                  "name": "shotsOnTarget",
+                  "displayValue": "3",
+                  "label": "ON GOAL"
+                }
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.4",
+                "value": null,
+                "raw": {
+                  "name": "shotPct",
+                  "displayValue": "0.4",
+                  "label": "On Target %"
+                }
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "raw": {
+                  "name": "penaltyKickGoals",
+                  "displayValue": "0",
+                  "label": "Penalty Goals"
+                }
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "raw": {
+                  "name": "penaltyKickShots",
+                  "displayValue": "0",
+                  "label": "Penalty Kicks Taken"
+                }
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "586",
+                "value": null,
+                "raw": {
+                  "name": "accuratePasses",
+                  "displayValue": "586",
+                  "label": "Accurate Passes"
+                }
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "673",
+                "value": null,
+                "raw": {
+                  "name": "totalPasses",
+                  "displayValue": "673",
+                  "label": "Passes"
+                }
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.9",
+                "value": null,
+                "raw": {
+                  "name": "passPct",
+                  "displayValue": "0.9",
+                  "label": "Pass Completion %"
+                }
+              },
+              {
+                "name": "accurateCrosses",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null,
+                "raw": {
+                  "name": "accurateCrosses",
+                  "displayValue": "2",
+                  "label": "Accurate Crosses"
+                }
+              },
+              {
+                "name": "totalCrosses",
+                "abbreviation": null,
+                "displayValue": "13",
+                "value": null,
+                "raw": {
+                  "name": "totalCrosses",
+                  "displayValue": "13",
+                  "label": "Crosses"
+                }
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.2",
+                "value": null,
+                "raw": {
+                  "name": "crossPct",
+                  "displayValue": "0.2",
+                  "label": "Cross %"
+                }
+              },
+              {
+                "name": "totalLongBalls",
+                "abbreviation": null,
+                "displayValue": "43",
+                "value": null,
+                "raw": {
+                  "name": "totalLongBalls",
+                  "displayValue": "43",
+                  "label": "Long Balls"
+                }
+              },
+              {
+                "name": "accurateLongBalls",
+                "abbreviation": null,
+                "displayValue": "20",
+                "value": null,
+                "raw": {
+                  "name": "accurateLongBalls",
+                  "displayValue": "20",
+                  "label": "Accurate Long Balls"
+                }
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.5",
+                "value": null,
+                "raw": {
+                  "name": "longballPct",
+                  "displayValue": "0.5",
+                  "label": "Long Balls %"
+                }
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null,
+                "raw": {
+                  "name": "blockedShots",
+                  "displayValue": "2",
+                  "label": "Blocked Shots"
+                }
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "13",
+                "value": null,
+                "raw": {
+                  "name": "effectiveTackles",
+                  "displayValue": "13",
+                  "label": "Effective Tackles"
+                }
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "19",
+                "value": null,
+                "raw": {
+                  "name": "totalTackles",
+                  "displayValue": "19",
+                  "label": "Tackles"
+                }
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.7",
+                "value": null,
+                "raw": {
+                  "name": "tacklePct",
+                  "displayValue": "0.7",
+                  "label": "Tackle %"
+                }
+              },
+              {
+                "name": "interceptions",
+                "abbreviation": null,
+                "displayValue": "6",
+                "value": null,
+                "raw": {
+                  "name": "interceptions",
+                  "displayValue": "6",
+                  "label": "Interceptions"
+                }
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "13",
+                "value": null,
+                "raw": {
+                  "name": "effectiveClearance",
+                  "displayValue": "13",
+                  "label": "Effective Clearances"
+                }
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "13",
+                "value": null,
+                "raw": {
+                  "name": "totalClearance",
+                  "displayValue": "13",
+                  "label": "Clearances"
+                }
+              }
+            ]
+          }
+        ],
+        "playerStatistics": [],
+        "statisticsStatus": "available"
+      },
+      "firstSeenAt": "2026-11-29T22:51:34.010Z",
+      "lastUpdatedAt": "2026-11-29T22:51:34.054Z"
+    },
     {
       "id": "esp.1-401882788",
       "eventId": "401882788",
@@ -661,7 +1318,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "ita.1-401874994",
@@ -1318,7 +1975,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "fra.1-401876389",
@@ -1975,7 +2632,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "ned.1-401875533",
@@ -2632,7 +3289,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "ger.1-401884727",
@@ -3289,7 +3946,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "bel.1-401878925",
@@ -3836,7 +4493,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "por.1-401885390",
@@ -4493,7 +5150,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "esp.1-401882795",
@@ -5150,7 +5807,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "bel.1-401878927",
@@ -5697,7 +6354,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "ita.1-401874769",
@@ -6354,7 +7011,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "eng.1-401878753",
@@ -7011,7 +7668,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "ger.1-401884725",
@@ -7668,7 +8325,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "fra.1-401876386",
@@ -8325,7 +8982,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.010Z"
     },
     {
       "id": "ned.1-401875532",
@@ -8982,7 +9639,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882794",
@@ -9639,7 +10296,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878928",
@@ -10186,7 +10843,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884724",
@@ -10843,7 +11500,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879231",
@@ -11500,7 +12157,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879230",
@@ -12157,7 +12814,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879228",
@@ -12814,7 +13471,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879224",
@@ -13471,7 +14128,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874992",
@@ -14128,7 +14785,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876393",
@@ -14785,7 +15442,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875535",
@@ -15442,7 +16099,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875534",
@@ -16099,7 +16756,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882787",
@@ -16756,7 +17413,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878926",
@@ -17303,7 +17960,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879229",
@@ -17960,7 +18617,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875031",
@@ -18617,7 +19274,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875538",
@@ -19274,7 +19931,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885385",
@@ -19931,7 +20588,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882789",
@@ -20588,7 +21245,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875530",
@@ -21245,7 +21902,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874977",
@@ -21902,7 +22559,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876391",
@@ -22559,7 +23216,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876390",
@@ -23216,7 +23873,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876388",
@@ -23873,7 +24530,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876387",
@@ -24530,7 +25187,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878931",
@@ -25077,7 +25734,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878933",
@@ -25624,7 +26281,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885393",
@@ -26281,7 +26938,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875531",
@@ -26938,7 +27595,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401878752",
@@ -27595,7 +28252,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882793",
@@ -28252,7 +28909,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884726",
@@ -28909,7 +29566,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.942Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878932",
@@ -29456,7 +30113,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874826",
@@ -30113,7 +30770,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876394",
@@ -30770,7 +31427,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875537",
@@ -31427,7 +32084,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885392",
@@ -32084,7 +32741,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885388",
@@ -32741,7 +33398,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882790",
@@ -33398,7 +34055,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879227",
@@ -34055,7 +34712,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879226",
@@ -34712,7 +35369,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878929",
@@ -35259,7 +35916,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884721",
@@ -35916,7 +36573,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884722",
@@ -36573,7 +37230,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884723",
@@ -37230,7 +37887,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884719",
@@ -37887,7 +38544,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875081",
@@ -38544,7 +39201,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882796",
@@ -39201,7 +39858,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885389",
@@ -39858,7 +40515,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879225",
@@ -40515,7 +41172,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882791",
@@ -41172,7 +41829,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875004",
@@ -41829,7 +42486,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876392",
@@ -42486,7 +43143,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878930",
@@ -43033,7 +43690,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884720",
@@ -43690,7 +44347,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875536",
@@ -44347,7 +45004,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879237",
@@ -45004,7 +45661,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882802",
@@ -45661,7 +46318,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875009",
@@ -46318,7 +46975,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882803",
@@ -46975,7 +47632,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875001",
@@ -47632,7 +48289,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876400",
@@ -48289,7 +48946,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878934",
@@ -48836,7 +49493,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882801",
@@ -49493,7 +50150,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878941",
@@ -50040,7 +50697,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874989",
@@ -50697,7 +51354,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401878755",
@@ -51354,7 +52011,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884730",
@@ -52011,7 +52668,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876401",
@@ -52668,7 +53325,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875542",
@@ -53325,7 +53982,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882800",
@@ -53982,7 +54639,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878936",
@@ -54529,7 +55186,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884733",
@@ -55186,7 +55843,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879234",
@@ -55843,7 +56500,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875047",
@@ -56500,7 +57157,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874960",
@@ -57157,7 +57814,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876397",
@@ -57814,7 +58471,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875547",
@@ -58471,7 +59128,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875540",
@@ -59128,7 +59785,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882804",
@@ -59785,7 +60442,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878942",
@@ -60332,7 +60989,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875008",
@@ -60989,7 +61646,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875545",
@@ -61646,7 +62303,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882798",
@@ -62303,7 +62960,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875546",
@@ -62960,7 +63617,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875539",
@@ -63617,7 +64274,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875067",
@@ -64274,7 +64931,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876399",
@@ -64931,7 +65588,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876403",
@@ -65588,7 +66245,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876402",
@@ -66245,7 +66902,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876396",
@@ -66902,7 +67559,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878935",
@@ -67449,7 +68106,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878938",
@@ -67996,7 +68653,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875544",
@@ -68653,7 +69310,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875543",
@@ -69310,7 +69967,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879232",
@@ -69967,7 +70624,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882797",
@@ -70624,7 +71281,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884729",
@@ -71281,7 +71938,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878939",
@@ -71828,7 +72485,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874967",
@@ -72485,7 +73142,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876398",
@@ -73142,7 +73799,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875541",
@@ -73799,7 +74456,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882799",
@@ -74456,7 +75113,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879238",
@@ -75113,7 +75770,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401878756",
@@ -75770,7 +76427,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879236",
@@ -76427,7 +77084,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879235",
@@ -77084,7 +77741,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401878754",
@@ -77741,7 +78398,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878940",
@@ -78288,7 +78945,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884732",
@@ -78945,7 +79602,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884735",
@@ -79602,7 +80259,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884731",
@@ -80259,7 +80916,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884734",
@@ -80916,7 +81573,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884728",
@@ -81573,7 +82230,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875056",
@@ -82230,7 +82887,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874981",
@@ -82887,7 +83544,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882806",
@@ -83544,7 +84201,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879233",
@@ -84201,7 +84858,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882805",
@@ -84858,7 +85515,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876395",
@@ -85515,7 +86172,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878937",
@@ -86062,7 +86719,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884736",
@@ -86719,7 +87376,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885401",
@@ -87376,7 +88033,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885397",
@@ -88033,7 +88690,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.562Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882816",
@@ -88690,7 +89347,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875003",
@@ -89347,7 +90004,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876404",
@@ -90004,7 +90661,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875549",
@@ -90661,7 +91318,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884742",
@@ -91318,7 +91975,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878944",
@@ -91865,7 +92522,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885394",
@@ -92522,7 +93179,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882815",
@@ -93179,7 +93836,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882807",
@@ -93836,7 +94493,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878943",
@@ -94383,7 +95040,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874808",
@@ -95040,7 +95697,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879240",
@@ -95697,7 +96354,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884741",
@@ -96354,7 +97011,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876412",
@@ -97011,7 +97668,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876410",
@@ -97668,7 +98325,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876409",
@@ -98325,7 +98982,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876408",
@@ -98982,7 +99639,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875548",
@@ -99639,7 +100296,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875553",
@@ -100296,7 +100953,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885398",
@@ -100953,7 +101610,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885396",
@@ -101610,7 +102267,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882810",
@@ -102267,7 +102924,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878945",
@@ -102814,7 +103471,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884738",
@@ -103471,7 +104128,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879244",
@@ -104128,7 +104785,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879243",
@@ -104785,7 +105442,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401878759",
@@ -105442,7 +106099,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879239",
@@ -106099,7 +106756,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875018",
@@ -106756,7 +107413,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874800",
@@ -107413,7 +108070,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876406",
@@ -108070,7 +108727,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875550",
@@ -108727,7 +109384,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882814",
@@ -109384,7 +110041,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878946",
@@ -109931,7 +110588,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874810",
@@ -110588,7 +111245,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875551",
@@ -111245,7 +111902,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885395",
@@ -111902,7 +112559,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876407",
@@ -112559,7 +113216,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882808",
@@ -113216,7 +113873,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875554",
@@ -113873,7 +114530,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874803",
@@ -114530,7 +115187,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878950",
@@ -115077,7 +115734,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878948",
@@ -115624,7 +116281,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876411",
@@ -116281,7 +116938,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885402",
@@ -116938,7 +117595,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875552",
@@ -117595,7 +118252,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401878757",
@@ -118252,7 +118909,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882811",
@@ -118909,7 +119566,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884743",
@@ -119566,7 +120223,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878949",
@@ -120113,7 +120770,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874974",
@@ -120770,7 +121427,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875555",
@@ -121427,7 +122084,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882813",
@@ -122084,7 +122741,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401878760",
@@ -122741,7 +123398,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879241",
@@ -123398,7 +124055,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878947",
@@ -123945,7 +124602,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884745",
@@ -124602,7 +125259,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884740",
@@ -125259,7 +125916,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884744",
@@ -125916,7 +126573,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884737",
@@ -126573,7 +127230,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874791",
@@ -127230,7 +127887,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874811",
@@ -127887,7 +128544,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882812",
@@ -128544,7 +129201,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401878758",
@@ -129201,7 +129858,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885399",
@@ -129858,7 +130515,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879242",
@@ -130515,7 +131172,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882809",
@@ -131172,7 +131829,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874815",
@@ -131829,7 +132486,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876405",
@@ -132486,7 +133143,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878951",
@@ -133033,7 +133690,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884739",
@@ -133690,7 +134347,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875556",
@@ -134347,7 +135004,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878967",
@@ -134894,7 +135551,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885403",
@@ -135551,7 +136208,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885407",
@@ -136208,7 +136865,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401878762",
@@ -136865,7 +137522,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882824",
@@ -137522,7 +138179,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874971",
@@ -138179,7 +138836,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876419",
@@ -138836,7 +139493,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874963",
@@ -139493,7 +140150,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885409",
@@ -140150,7 +140807,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882826",
@@ -140807,7 +141464,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874949",
@@ -141464,7 +142121,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876417",
@@ -142121,7 +142778,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878955",
@@ -142668,7 +143325,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885411",
@@ -143325,7 +143982,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885406",
@@ -143982,7 +144639,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882823",
@@ -144639,7 +145296,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878954",
@@ -145186,7 +145843,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874968",
@@ -145843,7 +146500,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879246",
@@ -146500,7 +147157,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884752",
@@ -147157,7 +147814,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876418",
@@ -147814,7 +148471,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876415",
@@ -148471,7 +149128,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875557",
@@ -149128,7 +149785,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885410",
@@ -149785,7 +150442,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882819",
@@ -150442,7 +151099,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878952",
@@ -150989,7 +151646,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ger.1-401884750",
@@ -151646,7 +152303,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874782",
@@ -152303,7 +152960,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874983",
@@ -152960,7 +153617,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "fra.1-401876414",
@@ -153617,7 +154274,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875559",
@@ -154274,7 +154931,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875558",
@@ -154931,7 +155588,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882821",
@@ -155588,7 +156245,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "bel.1-401878959",
@@ -156135,7 +156792,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401875002",
@@ -156792,7 +157449,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875560",
@@ -157449,7 +158106,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "por.1-401885404",
@@ -158106,7 +158763,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "eng.1-401879250",
@@ -158763,7 +159420,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "esp.1-401882822",
@@ -159420,7 +160077,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875562",
@@ -160077,7 +160734,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875561",
@@ -160734,7 +161391,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ita.1-401874795",
@@ -161391,7 +162048,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "fra.1-401876413",
@@ -162048,7 +162705,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "bel.1-401878960",
@@ -162595,7 +163252,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "bel.1-401878957",
@@ -163142,7 +163799,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.009Z"
     },
     {
       "id": "ned.1-401875563",
@@ -163799,7 +164456,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ned.1-401875564",
@@ -164456,7 +165113,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "eng.1-401878761",
@@ -165113,7 +165770,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "esp.1-401882825",
@@ -165770,7 +166427,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ger.1-401884754",
@@ -166427,7 +167084,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "bel.1-401878953",
@@ -166974,7 +167631,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ita.1-401874990",
@@ -167631,7 +168288,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ned.1-401875565",
@@ -168288,7 +168945,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "por.1-401885405",
@@ -168945,7 +169602,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "esp.1-401882818",
@@ -169602,7 +170259,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "eng.1-401879251",
@@ -170259,7 +170916,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "eng.1-401879249",
@@ -170916,7 +171573,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "eng.1-401879247",
@@ -171573,7 +172230,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "eng.1-401878763",
@@ -172230,7 +172887,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "eng.1-401879245",
@@ -172887,7 +173544,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "bel.1-401878958",
@@ -173434,7 +174091,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ger.1-401884753",
@@ -174091,7 +174748,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ger.1-401884749",
@@ -174748,7 +175405,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ger.1-401884751",
@@ -175405,7 +176062,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ger.1-401884747",
@@ -176062,7 +176719,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ger.1-401884748",
@@ -176719,7 +177376,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ita.1-401874798",
@@ -177376,7 +178033,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "esp.1-401882820",
@@ -178033,7 +178690,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "eng.1-401879248",
@@ -178690,7 +179347,7 @@
         "statisticsStatus": "available"
       },
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:32.941Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "por.1-401885408",
@@ -178711,7 +179368,7 @@
       "archived": true,
       "statistics": null,
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:27.561Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "fra.1-401876420",
@@ -178732,7 +179389,7 @@
       "archived": true,
       "statistics": null,
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:27.561Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "esp.1-401882817",
@@ -178753,7 +179410,7 @@
       "archived": true,
       "statistics": null,
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:27.561Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "bel.1-401878956",
@@ -178774,7 +179431,7 @@
       "archived": true,
       "statistics": null,
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:27.561Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "ger.1-401884746",
@@ -178795,7 +179452,7 @@
       "archived": true,
       "statistics": null,
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:27.561Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "fra.1-401876421",
@@ -178816,7 +179473,7 @@
       "archived": true,
       "statistics": null,
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:27.561Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     },
     {
       "id": "fra.1-401876416",
@@ -178837,7 +179494,7 @@
       "archived": true,
       "statistics": null,
       "firstSeenAt": "2026-11-29T22:07:27.561Z",
-      "lastUpdatedAt": "2026-11-29T22:07:27.561Z"
+      "lastUpdatedAt": "2026-11-29T22:51:34.008Z"
     }
   ]
 }
