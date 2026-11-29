@@ -27,10 +27,10 @@ jobs:
       - name: Maç verilerini güncelle
         run: node scripts/update-data.js
 
-      - name: Güncel verileri kaydet
+      - name: Güncel verileri ve arşivi kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json
-          git diff --cached --quiet || git commit -m "Otomatik maç verisi güncellemesi"
+          git add data/latest.json data/match-archive.json
+          git diff --cached --quiet || git commit -m "Tahminsel maç verileri ve kalıcı arşiv güncellemesi"
           git push
