@@ -13,7 +13,7 @@ const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,gen
 if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
 const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
 const clamp=(v,max)=>Math.max(.01,Math.min(max,v));
-function norm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");}
+function norm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");}
 function avg(values){const v=values.filter(Number.isFinite);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;}
 function weighted(values){const v=values.filter(Number.isFinite);if(!v.length)return null;let s=0,w=0;v.forEach((x,i)=>{const k=1+i/Math.max(1,v.length-1)*.75;s+=x*k;w+=k;});return s/w;}
 function estimate(match,rows,hf,af){
