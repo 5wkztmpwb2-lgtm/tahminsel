@@ -57,12 +57,12 @@ function countryOf(event) {
   }
   return null;
 }
-function hasExistingOddsForMatch(rows, match, kickoff) {
+function hasExistingOddsForMatch(rows, match, kickoff, provider = "Nesine") {
   return (rows || []).some(row => {
     const markets = (row.bookmakers || []).flatMap(book => book.markets || []);
     const hasSelections = markets.some(market => (market.outcomes || []).length > 0);
     const rowKickoff = Date.parse(row.kickoff || "");
-    return hasSelections &&
+    return row.sourceProvider === provider && hasSelections &&
       normalize(row.home) === normalize(match.home) &&
       normalize(row.away) === normalize(match.away) &&
       Number.isFinite(rowKickoff) &&
@@ -180,7 +180,7 @@ async function main() {
       addedFixtures++;
     }
     match.nesineEventId = String(event.C || event.NID);
-    if (existingNesineIds.has(String(event.C || event.NID)) || hasExistingOddsForMatch(odds.results, match, kickoff)) continue;
+    if (existingNesineIds.has(String(event.C || event.NID)) || hasExistingOddsForMatch(odds.results, match, kickoff, "Nesine")) continue;
     if (!match.country && countryOf(event)) match.country = countryOf(event);
     const markets = buildMarkets(event, marketGroups);
     if (!markets.length) continue;
