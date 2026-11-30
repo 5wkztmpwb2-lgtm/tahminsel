@@ -999,7 +999,7 @@
       point: best.item.point ?? null,
       description: best.item.description || null,
       odds: best.item.odds,
-      modelProbability: Number((best.probability * 100).toFixed(2)),
+      modelProbability: null,
       rawModelProbability: null,
       marketProbability: Number((best.probability * 100).toFixed(2)),
       edge: null,
