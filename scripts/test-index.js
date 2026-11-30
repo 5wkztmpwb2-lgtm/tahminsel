@@ -180,10 +180,10 @@ assert.ok(html.includes(".filter(isVisibleInMainMatchList)"), "Ana maç listesi 
 assert.ok(updater.includes("completedAt: previous?.completedAt || new Date().toISOString()"), "Maç tamamlandığı ilk anda zaman damgası kaydedilmeli.");
 assert.match(updater, /completedAt: match\.completedAt \|\| null/, "Tamamlanma zamanı hafif arşivde istemciye aktarılmalı.");
 assert.ok(html.includes("24 SAATLİK İNCELEME"), "Tamamlanan maç kartında 24 saatlik inceleme durumu gösterilmeli.");
-assert.match(html, /const countryGroups = new Map\\(\\)/, "Maçlar ülke ve lig bazında gruplanmalı.");
-assert.match(html, /function getTeamLeagueIdentity\\(match\\)/, "Takım adlarından doğrulanmış ülke ve lig eşleştirmesi yapılmalı.");
-assert.match(html, /const shared = homeValues\\.filter\\(item => away\\.has\\(item\\.key\\)\\)/, "İki takımın ortak ülke ve lig kimliği eşleşmeden tahmin yürütülmemeli.");
-assert.match(html, /sortedCountries\\.map/, "Ülkeler alfabetik sıralanarak gösterilmeli.");
+assert.match(html, /const countryGroups = new Map\(\)/, "Maçlar ülke ve lig bazında gruplanmalı.");
+assert.match(html, /function getTeamLeagueIdentity\(match\)/, "Takım adlarından doğrulanmış ülke ve lig eşleştirmesi yapılmalı.");
+assert.match(html, /const shared = homeValues\.filter\(item => away\.has\(item\.key\)\)/, "İki takımın ortak ülke ve lig kimliği eşleşmeden tahmin yürütülmemeli.");
+assert.match(html, /sortedCountries\.map/, "Ülkeler alfabetik sıralanarak gösterilmeli.");
 assert.match(html, /league-match-group/, "Her ülkenin altında lig grupları gösterilmeli.");
 assert.match(html, /upcoming-day-heading/, "Farklı tarihlerdeki aynı saatli maçlar aynı grupta karışmamalı.");
 assert.match(html, /countryFlag\(getMatchCountry\(match\)\).*safe\(getMatchCountry\(match\)\).*safe\(getLeague\(match\)\)/, "Her maçta ülke bayrağı, ülke ve gerçek lig adı görünmeli.");
@@ -203,7 +203,7 @@ assert.match(matchListSource, /homeScore \?\? "—"/, "24 saatlik inceleme pence
 
 assert.match(html, /\.filter\(decision => decision\.pick && decision\.pick\.selection\)/, "Bot yalnızca gerçek seçim üretilen pazarları göstermeli.");
 assert.match(html, /BOTUN SON SEÇİMİ/, "Bot tercih ekranında her pazar için son karar açıkça gösterilmeli.");
-assert.doesNotMatch(html, /%\\$\\{Number\(decision\.pick\.modelProbability\)/, "Bot tercih kartlarında model olasılığı yüzdesi gösterilmemeli.");
+assert.doesNotMatch(html, /%\$\{Number\(decision\.pick\.modelProbability\)/, "Bot tercih kartlarında model olasılığı yüzdesi gösterilmemeli.");
 assert.doesNotMatch(html, /model olasılığı|Gerçekleşmeme riski:/i, "Bot son seçim ekranında alt alta yüzde verisi bulunmamalı.");
 const leagueConfig = JSON.parse(fs.readFileSync("data/leagues.json", "utf8"));
 for (const slug of ["den.1", "nor.1", "ita.2", "fra.2", "ned.2", "por.2", "swe.1", "fin.1"]) {
