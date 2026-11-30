@@ -1,0 +1,48 @@
+name: Tahminsel Gece Yedekleme
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 21 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tahminsel-nightly-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Tam veri yedeğini oluştur ve geri yüklemeyi doğrula
+        id: backup
+        run: |
+          mkdir -p backups
+          stamp=$(date -u +%Y%m%dT%H%M%SZ)
+          archive="backups/tahminsel-data-${stamp}.tar.gz"
+          tar -czf "$archive" data
+          sha256sum "$archive" > "$archive.sha256"
+          tar -tzf "$archive" >/dev/null
+          mkdir -p /tmp/tahminsel-restore-test
+          tar -xzf "$archive" -C /tmp/tahminsel-restore-test
+          node scripts/verify-data-backup.js /tmp/tahminsel-restore-test/data
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+      - name: Yedeği ve SHA-256 doğrulama dosyasını sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: tahminsel-data-backup
+          path: |
+            ${{ steps.backup.outputs.archive }}
+            ${{ steps.backup.outputs.archive }}.sha256
+          if-no-files-found: error
+          retention-days: 30
