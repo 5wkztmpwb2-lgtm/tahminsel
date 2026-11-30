@@ -96,6 +96,12 @@
     writeStore();
     renderCoupons();
   }
+  function couponMarketLabel(pick){
+    const key = String(pick.marketKey || pick.market || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");
+    if (key.includes("firsthalfgoalhome") || key.includes("ilkyarigolvar1") || key.includes("evsahibi1yari")) return "İlk yarı gol var 1";
+    if (key.includes("firsthalfgoalaway") || key.includes("ilkyarigolvar2") || key.includes("deplasman1yari")) return "İlk yarı gol var 2";
+    return pick.market || "Bahis";
+  }
   function dateInIstanbul(value){
     const date = new Date(value);
     if (!Number.isFinite(date.getTime())) return "";
@@ -159,7 +165,7 @@
         let picksHtml = "";
         if(activeCouponTab === "ready"){
           picksHtml = '<div class="coupon-picks">'+(coupon.picks||[]).map(pick=>
-            '<div class="coupon-pick"><b>'+safe(pick.home)+' – '+safe(pick.away)+'</b>'+safe(pick.market)+' · '+safe(pick.selection)+
+            '<div class="coupon-pick"><b>'+safe(pick.home)+' – '+safe(pick.away)+'</b>'+safe(couponMarketLabel(pick))+' · '+safe(pick.selection)+
             '<br>Olasılık: %'+(Number(pick.probability)*100).toFixed(1)+' · Oran: '+Number(pick.odds).toFixed(2)+
             '<br><span style="color:#91a4bb">'+safe(pick.provider)+' · '+safe(pick.probabilitySource||"Olasılık kaynağı doğrulanıyor")+'</span></div>'
           ).join("")+'</div>';
