@@ -228,15 +228,36 @@ function buildFeatures(latest, archive) {
     const archiveRows = (archive.matches || []).filter(item =>
       item.leagueSlug === match.leagueSlug && item.completed &&
       item.home && item.away && item.homeScore !== null && item.awayScore !== null
-    ).map(item => ({
-      date: item.date,
-      home: item.home,
-      away: item.away,
-      ft_home: item.homeScore,
-      ft_away: item.awayScore,
-      ht_home: item.halfTimeHomeScore ?? item.htHomeScore ?? null,
-      ht_away: item.halfTimeAwayScore ?? item.htAwayScore ?? null
-    }));
+    ).map(item => {
+      const teams = item.statistics?.teamStatistics || [];
+      const homeStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.home));
+      const awayStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.away));
+      const statValue = (team, name) => {
+        const stat = (team?.statistics || []).find(value => value.name === name);
+        return stat ? number(stat.displayValue ?? stat.value) : null;
+      };
+      return {
+        date: item.date,
+        home: item.home,
+        away: item.away,
+        ft_home: item.homeScore,
+        ft_away: item.awayScore,
+        ht_home: item.halfTimeHomeScore ?? item.htHomeScore ?? null,
+        ht_away: item.halfTimeAwayScore ?? item.htAwayScore ?? null,
+        home_shots: statValue(homeStats, "totalShots"),
+        away_shots: statValue(awayStats, "totalShots"),
+        home_target: statValue(homeStats, "shotsOnTarget"),
+        away_target: statValue(awayStats, "shotsOnTarget"),
+        home_fouls: statValue(homeStats, "foulsCommitted"),
+        away_fouls: statValue(awayStats, "foulsCommitted"),
+        home_corners: statValue(homeStats, "wonCorners"),
+        away_corners: statValue(awayStats, "wonCorners"),
+        home_yellow: statValue(homeStats, "yellowCards"),
+        away_yellow: statValue(awayStats, "yellowCards"),
+        home_red: statValue(homeStats, "redCards"),
+        away_red: statValue(awayStats, "redCards")
+      };
+    });
     const mergedHistory = [...leagueHistory, ...archiveRows];
     const dedupe = new Map();
     for (const row of mergedHistory) {
@@ -294,7 +315,7 @@ function buildFeatures(latest, archive) {
   }
   return {
     generatedAt: new Date().toISOString(),
-    engineVersion: "1.2.0-expanded",
+    engineVersion: "1.3.0-archive-enriched",
     fixtureCount: fixtures.length,
     leagues: Object.keys(coverage).length,
     fixturesByLeague: coverage,
