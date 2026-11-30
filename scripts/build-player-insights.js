@@ -92,7 +92,7 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
       continue;
     }
     const players = new Map();
-    for (const player of [...(previous.players || []), ...event.players]) {
+    for (const player of [...(previous.players || []), ...(event.players || [])]) {
       players.set(String(player.id || normalize(player.name)) + "|" + normalize(player.team), player);
     }
     eventMap.set(key, {
@@ -103,136 +103,142 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
     });
   }
   const events = [...eventMap.values()];
-  const output = {};
-
+  const now = Date.now();
+  const teamNames = new Map();
   for (const fixture of fixtures) {
-    const kickoff = Date.parse(fixture.date);
-    const teams = [fixture.home, fixture.away];
-    const teamResults = {};
+    teamNames.set(normalize(fixture.home), fixture.home);
+    teamNames.set(normalize(fixture.away), fixture.away);
+  }
 
-    for (const team of teams) {
-      const history = events.filter(event =>
-        Date.parse(event.date) < kickoff &&
-        (normalize(event.home) === normalize(team) || normalize(event.away) === normalize(team))
-      ).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 5);
+  const teams = {};
+  for (const [teamKey, team] of teamNames) {
+    const history = events.filter(event =>
+      Date.parse(event.date) < now &&
+      (normalize(event.home) === teamKey || normalize(event.away) === teamKey)
+    ).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 5);
 
-      const players = new Map();
-      for (const event of history) {
-        const teamPlayers = event.players.filter(player =>
-          normalize(player.team) === normalize(team) &&
-          (player.minutes === null ? player.started !== false : player.minutes > 0)
-        );
-        for (const source of teamPlayers) {
-          const record = playerMatchRecord(event, source);
-          const key = String(source.id || normalize(source.name));
-          if (!players.has(key)) players.set(key, { id: source.id, name: source.name, team, appearances: [] });
-          players.get(key).appearances.push({
-            date: event.date,
-            minutes: record.minutes,
-            goals: record.goals,
-            assists: record.assists,
-            yellowCards: record.yellowCards,
-            redCards: record.redCards,
-            shots: record.shots,
-            shotsOnTarget: record.shotsOnTarget,
-            expectedGoals: record.expectedGoals,
-            expectedAssists: record.expectedAssists,
-            fouls: record.fouls,
-            rating: record.rating
-          });
-        }
-      }
-
-      const profiles = [...players.values()].map(player => {
-        const apps = player.appearances;
-        const minutes = apps.reduce((sum, item) => sum + (item.minutes || 0), 0);
-        const goals = apps.reduce((sum, item) => sum + item.goals, 0);
-        const assists = apps.reduce((sum, item) => sum + item.assists, 0);
-        const yellowCards = apps.reduce((sum, item) => sum + item.yellowCards, 0);
-        const redCards = apps.reduce((sum, item) => sum + item.redCards, 0);
-        const shotsOnTarget = apps.reduce((sum, item) => sum + item.shotsOnTarget, 0);
-        const fouls = apps.reduce((sum, item) => sum + item.fouls, 0);
-        const avgRating = apps.map(item => item.rating).filter(Number.isFinite);
-        const goalProbability = probabilityRate(apps, "goals", "expectedGoals");
-        const assistProbability = probabilityRate(apps, "assists", "expectedAssists");
-        const cardProbability = Number((Math.max(0, Math.min(0.9, (yellowCards + redCards + 0.15) / (apps.length + 2))) * 100).toFixed(1));
-        return {
-          id: player.id,
-          name: player.name,
-          team,
-          appearances: apps.length,
-          minutes,
-          goals,
-          assists,
-          yellowCards,
-          redCards,
-          shotsOnTarget,
-          fouls,
-          averageRating: avgRating.length ? Number((avgRating.reduce((a, b) => a + b, 0) / avgRating.length).toFixed(2)) : null,
-          goalProbability,
-          assistProbability,
-          cardProbability
-        };
-      }).filter(player => player.appearances >= 2);
-
-      const goalCandidates = profiles.filter(player =>
-        player.goals > 0 || player.shotsOnTarget > 0 || player.goalProbability >= 8
-      ).sort((a, b) => (b.goalProbability || 0) - (a.goalProbability || 0)).slice(0, 3);
-      const assistCandidates = profiles.filter(player =>
-        player.assists > 0 || player.assistProbability >= 8
-      ).sort((a, b) => (b.assistProbability || 0) - (a.assistProbability || 0)).slice(0, 4);
-      const cardCandidates = profiles.filter(player =>
-        player.yellowCards + player.redCards > 0 || player.fouls >= 4
-      ).sort((a, b) => (b.cardProbability || 0) - (a.cardProbability || 0)).slice(0, 4);
-
-      const recentMatches = history.slice(0, 1).map(event => {
-        const teamIsHome = normalize(event.home) === normalize(team);
-        const highlights = (event.incidents || []).filter(item => {
-          const type = eventType(item);
-          return (item.player || item.assist) &&
-            /(goal|yellow|red|card|penalty)/.test(type) &&
-            !/substitution/.test(type);
-        }).slice(0, 4).map(item => ({
-          type: item.type || item.incidentType || item.class || "",
-          minute: item.minute,
-          player: item.player,
-          assist: item.assist,
-          isHome: item.isHome
-        }));
-        return {
+    const players = new Map();
+    for (const event of history) {
+      const teamPlayers = (event.players || []).filter(player =>
+        normalize(player.team) === teamKey &&
+        (player.minutes === null || player.minutes === undefined
+          ? player.started !== false
+          : player.minutes > 0)
+      );
+      for (const source of teamPlayers) {
+        const record = playerMatchRecord(event, source);
+        const key = String(source.id || normalize(source.name));
+        if (!players.has(key)) players.set(key, { id: source.id, name: source.name, team, appearances: [] });
+        players.get(key).appearances.push({
           date: event.date,
-          opponent: teamIsHome ? event.away : event.home,
-          score: String(event.homeScore ?? "?") + "-" + String(event.awayScore ?? "?"),
-          venue: teamIsHome ? "Ev sahibi" : "Deplasman",
-          highlights
-        };
-      }).filter(event => event.highlights.length);
-
-      teamResults[normalize(team)] = {
-        team,
-        matchesAnalyzed: history.length,
-        playerSamples: profiles.length,
-        goalCandidates,
-        assistCandidates,
-        cardCandidates,
-        recentMatches
-      };
+          minutes: record.minutes,
+          goals: record.goals,
+          assists: record.assists,
+          yellowCards: record.yellowCards,
+          redCards: record.redCards,
+          shots: record.shots,
+          shotsOnTarget: record.shotsOnTarget,
+          expectedGoals: record.expectedGoals,
+          expectedAssists: record.expectedAssists,
+          fouls: record.fouls,
+          rating: record.rating
+        });
+      }
     }
 
-    const home = teamResults[normalize(fixture.home)];
-    const away = teamResults[normalize(fixture.away)];
-    const useful = team => Boolean(team &&
-      (team.playerSamples > 0 || (team.recentMatches || []).length > 0));
-    if (!useful(home) && !useful(away)) continue;
-    output[String(fixture.id)] = {
-      matchId: String(fixture.id),
-      home: useful(home) ? home : null,
-      away: useful(away) ? away : null,
-      source: "ESPN/SofaScore maç kadroları ve gol/kart/asist olay kayıtları",
-      updatedAt: sofaData.updatedAt || null,
-      available: useful(home) || useful(away)
+    const profiles = [...players.values()].map(player => {
+      const apps = player.appearances;
+      const minutes = apps.reduce((sum, item) => sum + (item.minutes || 0), 0);
+      const goals = apps.reduce((sum, item) => sum + item.goals, 0);
+      const assists = apps.reduce((sum, item) => sum + item.assists, 0);
+      const yellowCards = apps.reduce((sum, item) => sum + item.yellowCards, 0);
+      const redCards = apps.reduce((sum, item) => sum + item.redCards, 0);
+      const shotsOnTarget = apps.reduce((sum, item) => sum + item.shotsOnTarget, 0);
+      const fouls = apps.reduce((sum, item) => sum + item.fouls, 0);
+      const avgRating = apps.map(item => item.rating).filter(Number.isFinite);
+      const goalProbability = probabilityRate(apps, "goals", "expectedGoals");
+      const assistProbability = probabilityRate(apps, "assists", "expectedAssists");
+      const cardProbability = Number((Math.max(0, Math.min(0.9, (yellowCards + redCards + 0.15) / (apps.length + 2))) * 100).toFixed(1));
+      return {
+        id: player.id,
+        name: player.name,
+        team,
+        appearances: apps.length,
+        minutes,
+        goals,
+        assists,
+        yellowCards,
+        redCards,
+        shotsOnTarget,
+        fouls,
+        averageRating: avgRating.length ? Number((avgRating.reduce((a, b) => a + b, 0) / avgRating.length).toFixed(2)) : null,
+        goalProbability,
+        assistProbability,
+        cardProbability
+      };
+    }).filter(player => player.appearances >= 2);
+
+    const goalCandidates = profiles.filter(player =>
+      player.goals > 0 || player.shotsOnTarget > 0 || player.goalProbability >= 8
+    ).sort((a, b) => (b.goalProbability || 0) - (a.goalProbability || 0)).slice(0, 3);
+    const assistCandidates = profiles.filter(player =>
+      player.assists > 0 || player.assistProbability >= 8
+    ).sort((a, b) => (b.assistProbability || 0) - (a.assistProbability || 0)).slice(0, 3);
+    const cardCandidates = profiles.filter(player =>
+      player.yellowCards + player.redCards > 0 || player.fouls >= 4
+    ).sort((a, b) => (b.cardProbability || 0) - (a.cardProbability || 0)).slice(0, 3);
+
+    const recentMatches = history.slice(0, 3).map(event => {
+      const teamIsHome = normalize(event.home) === teamKey;
+      const highlights = (event.incidents || []).filter(item => {
+        const type = eventType(item);
+        return (item.player || item.assist) &&
+          /(goal|yellow|red|card|penalty)/.test(type) &&
+          !/substitution/.test(type);
+      }).slice(0, 5).map(item => ({
+        type: item.type || item.incidentType || item.class || "",
+        minute: item.minute,
+        player: item.player,
+        assist: item.assist,
+        isHome: item.isHome
+      }));
+      return {
+        date: event.date,
+        opponent: teamIsHome ? event.away : event.home,
+        score: String(event.homeScore ?? "?") + "-" + String(event.awayScore ?? "?"),
+        venue: teamIsHome ? "Ev sahibi" : "Deplasman",
+        highlights
+      };
+    }).filter(event => event.highlights.length).slice(0, 2);
+
+    const teamInsight = {
+      team,
+      matchesAnalyzed: history.length,
+      playerSamples: profiles.length,
+      goalCandidates,
+      assistCandidates,
+      cardCandidates,
+      recentMatches
+    };
+    if (teamInsight.playerSamples > 0 || recentMatches.length > 0) {
+      teams[teamKey] = teamInsight;
+    }
+  }
+
+  const matches = {};
+  for (const fixture of fixtures) {
+    const homeKey = normalize(fixture.home);
+    const awayKey = normalize(fixture.away);
+    const homeAvailable = Boolean(teams[homeKey]);
+    const awayAvailable = Boolean(teams[awayKey]);
+    if (!homeAvailable && !awayAvailable) continue;
+    matches[String(fixture.id)] = {
+      homeKey: homeAvailable ? homeKey : null,
+      awayKey: awayAvailable ? awayKey : null,
+      available: homeAvailable || awayAvailable
     };
   }
+
   const hasEspnData = espnEvents.some(event => event.players.length || event.incidents.length);
   const hasSofaData = (sofaData.events || []).some(event => event.players?.length || event.incidents?.length);
   return {
@@ -240,8 +246,10 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
     source: hasEspnData ? "ESPN maç kadroları ve gol/kart/asist olayları" : "SofaScore maç geçmişi",
     sourceStatus: hasEspnData || hasSofaData ? "available" : (sofaData.status || "unavailable"),
     sourceErrors: (sofaData.scheduleErrors || []).length + (sofaData.detailErrors || []).length,
-    fixtures: Object.keys(output).length,
-    matches: output
+    fixtures: Object.keys(matches).length,
+    teamCount: Object.keys(teams).length,
+    teams,
+    matches
   };
 }
 function loadEspnEvents() {
