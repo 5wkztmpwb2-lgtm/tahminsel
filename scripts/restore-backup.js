@@ -9,6 +9,27 @@ function verifyBackup(backupDir) {
   if (!fs.existsSync(manifestPath) || !fs.existsSync(dataDir)) throw new Error("Yedek manifesti veya data klasörü eksik.");
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   if (manifest.schemaVersion !== 1 || !Array.isArray(manifest.files) || manifest.fileCount !== manifest.files.length) throw new Error("Yedek manifesti geçersiz.");
+  const expectedPaths = new Set();
+  let totalBytes = 0;
+  for (const item of manifest.files) {
+    if (expectedPaths.has(item.path)) throw new Error("Yedek manifestinde yinelenen dosya var: " + item.path);
+    expectedPaths.add(item.path);
+    totalBytes += Number(item.size) || 0;
+  }
+  if (totalBytes !== manifest.totalBytes) throw new Error("Yedek toplam boyutu manifest ile uyuşmuyor.");
+  const actualPaths = [];
+  const walk = directory => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name);
+      if (entry.isSymbolicLink()) throw new Error("Yedekte sembolik bağlantı kabul edilmez.");
+      if (entry.isDirectory()) walk(full);
+      else if (entry.isFile()) actualPaths.push(path.relative(dataDir, full).split(path.sep).join("/"));
+    }
+  };
+  walk(dataDir);
+  actualPaths.sort();
+  const listedPaths = [...expectedPaths].sort();
+  if (JSON.stringify(actualPaths) !== JSON.stringify(listedPaths)) throw new Error("Yedek dosya listesi manifest ile uyuşmuyor.");
   for (const item of manifest.files) {
     if (!item || typeof item.path !== "string" || path.isAbsolute(item.path) || item.path.split(/[\\/]/).includes("..")) throw new Error("Yedek içinde güvenli olmayan dosya yolu var.");
     const full = path.join(dataDir, item.path);
