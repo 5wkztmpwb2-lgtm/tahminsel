@@ -87,6 +87,10 @@ assert.equal(odense.statistics.find(stat => stat.name === "fouls").value, null, 
 assert.equal(odense.statistics.find(stat => stat.name === "corner_kicks").value, 0);
 
 assert.equal(api.providerLeagueMatch({ country: { name: "Norway" }, name: "OBOS-ligaen" }, { slug: "nor.2" }), true);
+assert.equal(api.providerLeagueMatch({ country: { name: "Norway" }, name: "1. divisjon" }, { slug: "nor.2" }), true, "Norveç 1. divisjon adı da OBOS-ligaen ile eşleşmeli.");
+assert.equal(api.providerLeagueMatch({ country: { name: "Norway" }, name: "2. divisjon" }, { slug: "nor.3" }), true, "Norveç 2. divisjon adı üçüncü kademe lig olarak eşleşmeli.");
+assert.equal(api.providerLeagueMatch({ country: { name: "Norway" }, name: "PostNord-ligaen" }, { slug: "nor.3" }), true, "PostNord-ligaen adı da Norveç üçüncü kademeye bağlanmalı.");
+
 assert.equal(api.providerLeagueMatch({ country: { name: "Norway" }, name: "3. Division Group 1" }, { slug: "nor.3" }), true);
 assert.equal(api.providerLeagueMatch({ country: { name: "Sweden" }, name: "Superettan" }, { slug: "swe.2" }), true);
 assert.equal(api.providerLeagueMatch({ country: { name: "Netherlands" }, name: "Eerste Divisie" }, { slug: "ned.2" }), true);
