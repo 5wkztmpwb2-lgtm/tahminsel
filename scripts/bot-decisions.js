@@ -174,6 +174,11 @@
         keys: ["alternate_totals_cards"],
         type: "total"
       },
+      "toplam kirmizi kart": {
+        key: "model_only_total_red_cards",
+        keys: [],
+        type: "total"
+      },
       "mac toplam sut": {
         key: "model_only_total_shots",
         keys: [],
