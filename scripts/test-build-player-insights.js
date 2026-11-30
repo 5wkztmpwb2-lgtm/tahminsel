@@ -63,6 +63,7 @@ assert.equal(homeInsight.goalCandidates[0].appearances, 2);
 assert.ok(homeInsight.cardCandidates.some(player => player.name === "Lucas Torreira"));
 assert.ok(homeInsight.assistCandidates.some(player => player.name === "Player Assist"));
 assert.equal(homeInsight.recentMatches.length, 2);
+assert.equal(homeInsight.recentMatches[0].teamIsHome, true);
 assert.equal(homeInsight.recentMatches[0].highlights[0].player, "Lucas Torreira");
 
 const noData = buildPlayerInsights(latest, { events: [] });
