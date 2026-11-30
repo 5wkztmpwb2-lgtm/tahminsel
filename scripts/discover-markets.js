@@ -16,6 +16,10 @@ async function main() {
   console.log("NESİNE KAYNAK KEŞFİ BAŞLADI");
   const html = await fetchText(PAGE);
   console.log("Sayfa alındı:", html.length, "karakter");
+  for (const key of ["FullBultenUrl", "SGBultenUrl", "NewBulletinApiEnabled"]) {
+    const at = html.indexOf(key);
+    if (at >= 0) console.log("NESİNE HTML CONFIG " + key + ":", html.slice(Math.max(0, at - 180), Math.min(html.length, at + 420)).replace(/\\s+/g, " "));
+  }
   const scripts = [...html.matchAll(/<script[^>]+src=["\']([^"\']+)["\']/gi)]
     .map(match => new URL(match[1], PAGE).href)
     .filter((url, index, all) => all.indexOf(url) === index).slice(0, 80);
