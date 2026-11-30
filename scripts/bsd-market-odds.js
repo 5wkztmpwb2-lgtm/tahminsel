@@ -16,6 +16,19 @@ function read(file, fallback = {}) {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : fallback;
 }
 
+function hasExistingOddsForMatch(rows, match, kickoff) {
+  return (rows || []).some(row => {
+    const markets = (row.bookmakers || []).flatMap(book => book.markets || []);
+    const hasSelections = markets.some(market => (market.outcomes || []).length > 0);
+    const rowKickoff = Date.parse(row.kickoff || "");
+    return hasSelections &&
+      normalize(row.home) === normalize(match.home) &&
+      normalize(row.away) === normalize(match.away) &&
+      Number.isFinite(rowKickoff) &&
+      Math.abs(rowKickoff - kickoff) < 4 * 60 * 60 * 1000;
+  });
+}
+
 function parseQuota(value) {
   const match = String(value || "").match(/r=(\d+)/);
   return match ? Number(match[1]) : null;
@@ -232,7 +245,7 @@ async function main() {
     const priorFailure = failureMap.get(eventId);
     const lastAttempt = Date.parse(priorFailure?.attemptedAt || "");
     const hasExistingMarkets = Boolean(old?.bookmakers?.some(book => (book.markets || []).some(market => (market.outcomes || []).length)));
-    if (hasExistingMarkets) {
+    if (hasExistingMarkets || hasExistingOddsForMatch(previousOdds.results, match, kickoff)) {
       availabilityResults.push({ league: match.leagueSlug, match: old.match, home: match.home, away: match.away, eventId, kickoff: match.date, marketKeys: old.returnedMarkets || [] });
       continue;
     }
