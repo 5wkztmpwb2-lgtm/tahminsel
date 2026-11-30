@@ -1,0 +1,110 @@
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+
+const REQUIRED = [
+  "latest.json",
+  "match-archive.json",
+  "market-odds.json",
+  "leagues.json",
+  "bot-performance.json",
+  "bot-performance-summary.json"
+];
+
+function collectJsonFiles(root, relative = "") {
+  return fs.readdirSync(path.join(root, relative), { withFileTypes: true }).flatMap(entry => {
+    const child = path.posix.join(relative, entry.name);
+    const absolute = path.join(root, child);
+    if (entry.isSymbolicLink()) throw new Error("Veri klasöründe sembolik bağlantı bulundu: " + child);
+    if (entry.isDirectory()) return collectJsonFiles(root, child);
+    return entry.isFile() && entry.name.endsWith(".json") ? [child] : [];
+  }).sort();
+}
+
+function validateDataDir(directory) {
+  const root = path.resolve(directory);
+  if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) throw new Error("Veri klasörü bulunamadı.");
+  const errors = [];
+  const warnings = [];
+  const parsed = new Map();
+  for (const relative of collectJsonFiles(root)) {
+    try {
+      const raw = fs.readFileSync(path.join(root, relative), "utf8");
+      if (!raw.trim()) throw new Error("Dosya boş.");
+      parsed.set(relative, JSON.parse(raw));
+    } catch (error) {
+      errors.push(relative + ": " + error.message);
+    }
+  }
+  for (const file of REQUIRED) {
+    if (!parsed.has(file)) errors.push("Zorunlu veri dosyası eksik veya okunamadı: " + file);
+  }
+  const latest = parsed.get("latest.json");
+  const archive = parsed.get("match-archive.json");
+  const odds = parsed.get("market-odds.json");
+  const leagues = parsed.get("leagues.json");
+  const performance = parsed.get("bot-performance.json");
+  const summary = parsed.get("bot-performance-summary.json");
+
+  if (latest) {
+    if (!Array.isArray(latest.matches)) errors.push("latest.json içinde matches dizisi bulunamadı.");
+    if (!latest.stats_history || typeof latest.stats_history !== "object" || Array.isArray(latest.stats_history)) errors.push("latest.json stats_history nesnesi geçersiz.");
+    if (!Number.isFinite(Date.parse(latest.updated_at))) warnings.push("latest.json updated_at alanı eksik veya geçersiz.");
+    if (Array.isArray(latest.matches)) {
+      const ids = new Set();
+      for (const [index, match] of latest.matches.entries()) {
+        if (!match || match.id === null || match.id === undefined || !match.home || !match.away || !match.date) {
+          errors.push("latest.matches[" + index + "] maç kimliği/takım/tarih alanları eksik.");
+          continue;
+        }
+        const id = String(match.id);
+        if (ids.has(id)) errors.push("latest.matches içinde yinelenen maç kimliği: " + id);
+        ids.add(id);
+        if (!Number.isFinite(Date.parse(match.date))) warnings.push("Geçersiz maç tarihi: " + id);
+      }
+    }
+  }
+  if (archive && !Array.isArray(archive.matches)) errors.push("match-archive.json matches dizisi geçersiz.");
+  if (odds && !Array.isArray(odds.results)) errors.push("market-odds.json results dizisi geçersiz.");
+  if (leagues && !Array.isArray(leagues.leagues)) errors.push("leagues.json leagues dizisi geçersiz.");
+  if (performance && !Array.isArray(performance.snapshots)) errors.push("bot-performance.json snapshots dizisi geçersiz.");
+  if (summary && typeof summary !== "object") errors.push("bot-performance-summary.json nesnesi geçersiz.");
+
+  if (archive && Array.isArray(archive.matches)) {
+    const keys = archive.matches.map(match =>
+      [match.leagueSlug || "", String(match.home || "").toLowerCase(), String(match.away || "").toLowerCase(), String(match.date || "").slice(0, 10)].join("|")
+    );
+    const duplicates = keys.length - new Set(keys).size;
+    if (duplicates) warnings.push("Arşivde " + duplicates + " olası eşleşme tekrarı var.");
+  }
+
+  const report = {
+    valid: errors.length === 0,
+    checkedJsonFiles: parsed.size,
+    latestMatches: Array.isArray(latest?.matches) ? latest.matches.length : 0,
+    archiveMatches: Array.isArray(archive?.matches) ? archive.matches.length : 0,
+    oddsRecords: Array.isArray(odds?.results) ? odds.results.length : 0,
+    leagues: Array.isArray(leagues?.leagues) ? leagues.leagues.length : 0,
+    errors,
+    warnings
+  };
+  if (errors.length) {
+    const error = new Error("Veri doğrulaması başarısız: " + errors.join(" | "));
+    error.report = report;
+    throw error;
+  }
+  return report;
+}
+
+if (require.main === module) {
+  try {
+    const report = validateDataDir(process.argv[2] || "data");
+    console.log("TAHMİNSEL VERİ DOĞRULAMA BAŞARILI");
+    console.log(JSON.stringify(report, null, 2));
+  } catch (error) {
+    console.error(error.message);
+    if (error.report) console.error(JSON.stringify(error.report, null, 2));
+    process.exit(1);
+  }
+}
+module.exports = { validateDataDir, REQUIRED };
