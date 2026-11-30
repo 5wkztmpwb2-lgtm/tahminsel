@@ -3278,6 +3278,15 @@ function writeCouponRows(key, rows) {
   try { localStorage.setItem(key, JSON.stringify(rows)); return true; }
   catch (error) { console.error("Kupon kaydı yapılamadı", error); return false; }
 }
+function readAllCouponRows() {
+  const current = readCouponRows(COUPON_STORAGE_KEY);
+  const archived = readCouponRows(COUPON_ARCHIVE_KEY).flatMap(item =>
+    Array.isArray(item.coupons) ? item.coupons : []
+  );
+  const unique = new Map();
+  [...archived, ...current].forEach(row => { if (row?.id) unique.set(row.id, row); });
+  return [...unique.values()].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+}
 function openCoupons() { activeMainView = "coupons"; selectedMatch = null; render(); }
 function openSettledCoupons() { activeMainView = "settledCoupons"; selectedMatch = null; render(); }
 function closeCoupons() { activeMainView = "matches"; render(); }
