@@ -48,4 +48,39 @@ assert.equal(picks("iyms").length,9,"all nine HT/FT odds selections must map");
 assert.ok(picks("first_half_other").some(row=>row.scoreOutcomes?.length>=2), "first-half other must retain score outcomes");
 assert.ok(picks("over_six_goals").some(row=>row.selection.startsWith("Üst")), "over 5.5 must map to six-plus goals");
 assert.ok(!picks("first_half_btts").some(row=>row.selection==="Yok"), "first-half BTTS Yok must not enter coupon candidates");
-console.log("BAŞARILI: yedi sağlayıcı pazar eşleştirmesi ve dokuz İY/MS sonucu doğrulandı.");
+
+const picksStart = source.indexOf("function picksFor(match,feature,rows,insights){");
+const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
+assert.ok(picksStart >= 0 && picksEnd > picksStart, "picksFor source block must exist");
+const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","return (" + source.slice(picksStart,picksEnd) + ");")(
+  () => ({
+    n:10,
+    cells:[
+      {hh:2,ha:1,sh:2,sa:1,p:.7},
+      {hh:0,ha:0,sh:1,sa:0,p:.3}
+    ]
+  }),
+  () => [],
+  oddsPicksFor(oddsData,couponEngine,norm),
+  couponEngine,
+  norm,
+  () => "Orta"
+);
+const matchPicks = picksFor({id:"m1",home:"Home",away:"Away",date:kickoff},null,[],null);
+const modelProviderPicks = matchPicks.filter(row =>
+  row.probabilitySource==="Tahminsel istatistik modeli" && row.sourceProvider==="Nesine"
+);
+const decisions = modelProviderPicks.map(row=>({
+  market:row.market,
+  market_key:row.marketKey,
+  point:row.point,
+  sourceProvider:row.sourceProvider,
+  pick:{selection:row.selection,modelProbability:row.probability,odds:row.odds}
+}));
+const couponCandidates = couponEngine.collectCandidates([{id:"m1",home:"Home",away:"Away",date:kickoff}],()=>decisions);
+const candidateTypes = new Set(couponCandidates.map(row=>row.type));
+for (const type of ["first_half_btts","both_halves_btts","first_half_goal_1_2","iyms","first_half_other","over_six_goals"]) {
+  assert.ok(candidateTypes.has(type),"real provider odds must map to model coupon market: "+type);
+}
+
+console.log("BAŞARILI: altı kupon pazarında model-oran eşleşmesi ve dokuz İY/MS sonucu doğrulandı.");
