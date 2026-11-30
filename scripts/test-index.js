@@ -76,6 +76,14 @@ assert.match(html, /visibleSelectionName/, "Oyuncu bahislerinde oyuncu adı gör
 assert.match(html, /const visibleSelectionName = selectionName/, "Türkçe bahis seçimi görüntüleme değişkenine aktarılmıyor.");
 assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana aktarılmıyor.");
 assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
+assert.match(html, /<nav class="detail-section-tabs"/, "Maç detayında ana bölümler yatay sekmeler halinde görünmeli.");
+assert.match(html, /BAHİS KATEGORİLERİ[\\s\\S]*BAHİS BOTU TERCİHLERİ[\\s\\S]*TAHMİNSEL VERİ ANALİZİ/, "Üç ana maç detay bölümü istenen sırada gösterilmeli.");
+assert.match(html, /let selectedDetailSection = null/, "Maç açıldığında bahis seçenekleri otomatik açılmamalı; önce bölüm seçimi gösterilmeli.");
+assert.match(html, /function selectDetailSection\\(section\\)/, "Ana bölüm sekmeleri tıklanabilir olmalı.");
+assert.match(html, /selectedDetailSection === "markets" \\? "block" : "none"/, "Bahis seçenekleri yalnızca bahis kategorileri sekmesi açıldığında görünmeli.");
+assert.match(html, /selectedDetailSection === "bot" \\? "block" : "none"/, "Bot tercihleri yalnızca kendi sekmesinde görünmeli.");
+assert.match(html, /selectedDetailSection === "analysis" \\? "block" : "none"/, "Tahminsel analiz yalnızca kendi sekmesinde görünmeli.");
+assert.match(html, /\\.detail-section-tabs\\{display:grid;grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)/, "Ana bölümler mobilde de yan yana üç sütun olmalı.");
 assert.match(html, /const visibleMarkets = bookmakerMarkets/, "Ekranda yalnızca API sağlayıcısının gerçek pazarları gösterilmelidir.");
 assert.match(html, /corner\|korner/, "Korner pazarları ayrı kategoride olmalı.");
 assert.match(html, /throw\.\?in\|throwins\|taç/, "Taç pazarları ayrı kategoride olmalı.");
