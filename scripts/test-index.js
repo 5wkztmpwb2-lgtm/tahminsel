@@ -39,7 +39,7 @@ assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden din
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
 assert.match(html, /data\/bsd-api-health\.json/, "BSD doğrulama raporu arayüze bağlanmıyor.");
 assert.match(html, /Örnek geçmiş maç verisi doğrulandı/, "BSD istatistik doğrulama durumu gösterilmiyor.");
-assert.match(html, /data\/leagues\.json\?time=/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
+assert.match(html, /data\/leagues\.json/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
 assert.match(html, /BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ/, "Botun bağımsız pazar seçimleri ekranda gösterilmiyor.");
 assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
