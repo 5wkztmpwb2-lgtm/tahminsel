@@ -4,6 +4,15 @@ const engine = require("./coupon-engine");
 
 assert.equal(engine.MAX_MATCHES, 10);
 assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS" }), "halftime_fulltime");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "1/1" }), "halftime_fulltime");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "1/X" }), "halftime_fulltime");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "1/2" }), "halftime_fulltime");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "X/1" }), "halftime_fulltime");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "X/X" }), "halftime_fulltime");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "X/2" }), "halftime_fulltime");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "2/1" }), "halftime_fulltime");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "2/X" }), "halftime_fulltime");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "2/2" }), "halftime_fulltime");
 assert.equal(engine.marketId({ marketKey: "btts_h1", market: "İlk Yarı Karşılıklı Gol" }), "first_half_btts");
 assert.equal(engine.marketId({ marketKey: "both_halves_btts", market: "Her İki Yarı KG" }), "both_halves_btts");
 assert.equal(engine.marketId({ marketKey: "correct_score_h1", market: "İlk Yarı Doğru Skor", selection: "Diğer" }), "first_half_correct_score_other");
