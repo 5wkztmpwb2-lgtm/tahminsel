@@ -64,7 +64,7 @@ const matchContext = {
   UPCOMING_FIXTURE_DAYS: 30,
   normalizeTeam: value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "")
 };
-vm.runInNewContext(getMatchesSource + "\nthis.getMatchesForTest = getMatches;", matchContext);
+vm.runInNewContext(getMatchesSource + "; this.getMatchesForTest = getMatches;", matchContext);
 const mergedOddsFixtures = matchContext.getMatchesForTest();
 assert.equal(mergedOddsFixtures.length, 2, "Aynı maç iki kez eklenmemeli; oran-only fikstür eklenmeli.");
 assert.ok(mergedOddsFixtures.find(match => match.id === "core-1").oddsSourceLeagues.includes("nesine-england-pl"),
