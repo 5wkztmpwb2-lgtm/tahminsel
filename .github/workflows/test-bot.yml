@@ -31,6 +31,7 @@ jobs:
         run: |
           node --check scripts/update-data.js
           node --check scripts/merge-bsd-fixtures.js
+          node --check scripts/enrich-bsd-league-stats.js
           node --check scripts/discover-markets.js
           node --check scripts/report-market-counts.js
           node --check scripts/market-odds.js
@@ -44,6 +45,9 @@ jobs:
 
       - name: BSD oran toplayıcı sözdizimi testi
         run: node --check scripts/bsd-market-odds.js
+
+      - name: BSD lig istatistik zenginleştirme testleri
+        run: node scripts/test-enrich-bsd-league-stats.js
 
       - name: BSD fikstür lig eşleştirme testleri
         run: node scripts/test-merge-bsd-fixtures.js
