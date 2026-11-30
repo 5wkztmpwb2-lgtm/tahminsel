@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
       - "data/leagues.json"
       - "scripts/**"
       - ".github/workflows/test-bot.yml"
@@ -35,6 +37,7 @@ jobs:
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
           node --check scripts/build-match-features.js
+          node --check sw.js
 
       - name: BSD oran toplayıcı sözdizimi testi
         run: node --check scripts/bsd-market-odds.js
