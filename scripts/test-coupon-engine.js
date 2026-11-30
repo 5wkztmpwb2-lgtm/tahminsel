@@ -45,6 +45,12 @@ const candidates = engine.collectCandidates([match], () => [
   decision("Model · İY/MS","halftime_fulltime","X/2",.75,2.1,"Bilyoner")
 ]);
 assert.equal(candidates.length,2);
+const negativeSides = engine.collectCandidates([match], () => [
+  decision("Model · Her İki Yarı KG","both_halves_btts","Yok"),
+  decision("Model · İlk Yarı Karşılıklı Gol","btts_first_half","Yok"),
+  decision("İlk Yarı Gol Var 1","first_half_goal_home","Yok")
+]);
+assert.equal(negativeSides.length,3,"Allowed Var/Yok goal-market outcomes must both be eligible.");
 const negativeMarket = engine.collectCandidates([match], () => [decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Yok",.8,2.0,"Nesine")]);
 assert.equal(negativeMarket.length,0,"İzinli KG var pazarında KG yok seçimi kupona alınmamalı.");
 const negativeHalfGoal = engine.collectCandidates([match], () => [decision("Model · İlk Yarı Gol Var 1","first_half_goal_home","Yok",.8,2.0,"Nesine")]);
