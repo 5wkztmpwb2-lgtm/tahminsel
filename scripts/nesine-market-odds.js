@@ -390,6 +390,15 @@ async function main() {
   console.log("Nesine ülke/lig metadata:", nesineFixtures.length,
     "fikstür | ülke eksik:", missingNesineCountry,
     "| lig adı eksik:", missingNesineLeague);
+  if (missingNesineCountry || missingNesineLeague) {
+    console.log("Nesine çözülemeyen metadata örnekleri:", JSON.stringify(
+      nesineFixtures.filter(match => !match.country || !match.leagueName)
+        .slice(0, 20).map(match => ({
+          home: match.home, away: match.away, country: match.country || null,
+          league: match.leagueName || match.league || null, leagueSlug: match.leagueSlug
+        })), null, 2
+    ));
+  }
   console.log("NESİNE GERÇEK BÜLTEN VERİSİ TAMAMLANDI");
   console.log("Bültendeki gelecek futbol etkinliği:", footballEvents);
   console.log("Daha önce oranı alınmış maçlar atlandı:", existingNesine.length);
