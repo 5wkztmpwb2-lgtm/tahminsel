@@ -9,6 +9,10 @@ const decision = (market, market_key, selection, p=.72, odds=1.9, sourceProvider
 });
 
 assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime","X/2")), "iyms");
+const halftimeFulltimeSelections = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
+for (const selection of halftimeFulltimeSelections) {
+  assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime",selection)), "iyms", "Missing HT/FT: " + selection);
+}
 assert.equal(engine.classify(decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var")), "first_half_btts");
 assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var")), "both_halves_btts");
 assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1","Diğer")), "first_half_other");
@@ -73,6 +77,8 @@ const coupon=engine.makeCoupon([candidates[0],
 ],"2026-12-01","test");
 assert.equal(coupon.frozen,true);
 assert.ok(coupon.picks.length<=10);
+const twelvePicks = Array.from({length:12},(_,i)=>({matchId:"cap-"+i,home:"H"+i,away:"A"+i,type:"iyms",market:"İY/MS",selection:"1/1",probability:.65,odds:2,provider:"Nesine",expectedValue:.3}));
+assert.equal(engine.makeCoupon(twelvePicks,"2026-12-01","cap").picks.length,10,"Kupon on maç sınırını aşmamalı.");
 const simulated=engine.settleFromPickResults(coupon,{m1:"correct",m2:"correct"});
 assert.equal(simulated.status,"settled");
 const settled=engine.settleByReturn(coupon,200,1200);
