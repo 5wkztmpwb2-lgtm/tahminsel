@@ -120,8 +120,7 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
         incident.minute ?? incident.time ?? "",
         normalize(incident.type || incident.incidentType || incident.class),
         normalize(incident.player),
-        normalize(incident.assist),
-        normalize(incident.team)
+        normalize(incident.assist)
       ].join("|");
       incidents.set(incidentKey, incident);
     }
