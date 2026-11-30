@@ -12,6 +12,11 @@ for (const selection of halftimeFulltimeSelections) {
   assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime",selection)), "iyms", "İY/MS selection missing: " + selection);
 }
 assert.equal(engine.classify(decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var")), "first_half_btts");
+assert.equal(engine.classify(decision("1. Yarı Karşılıklı Gol","btts","Var")), "first_half_btts");
+assert.equal(engine.classify(decision("1. Yarı / Maç Sonucu","h2h_3_way","X/2")), "iyms");
+assert.equal(engine.classify(decision("Her İki Yarı KG","both_halves_btts","Evet / Evet")), "both_halves_btts");
+assert.equal(engine.classify(decision("1. Yarı ve 2. Yarıda Karşılıklı Gol Olur","btts","Evet / Evet")), "both_halves_btts");
+assert.equal(engine.classify(decision("Toplam Gol","total_goals_5.5","Üst 5.5",.72,2.2)), "over_six_goals");
 assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var")), "both_halves_btts");
 assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1","Diğer")), "first_half_other");
 assert.equal(engine.classify(decision("İlk Yarı Gol Var 1","first_half_goal_yes_home","Var")), "first_half_goal_1_2");
