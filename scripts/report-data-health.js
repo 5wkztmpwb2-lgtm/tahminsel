@@ -100,6 +100,38 @@ const oddsFor72 = fixtures72.filter(m => {
   const key = [m.leagueSlug || "", String(m.home || "").toLowerCase().replace(/[^a-z0-9]/g, ""), String(m.away || "").toLowerCase().replace(/[^a-z0-9]/g, "")].join("|");
   return oddsSet.has(key);
 });
+const providerCoverage = {};
+for (const row of oddsResults) {
+  const provider = row.sourceProvider || "Bilinmeyen";
+  const slug = row.league || "unknown";
+  if (!providerCoverage[provider]) providerCoverage[provider] = { records: 0, byLeague: {} };
+  providerCoverage[provider].records++;
+  providerCoverage[provider].byLeague[slug] = (providerCoverage[provider].byLeague[slug] || 0) + 1;
+}
+const leagueCoverage = Object.fromEntries(leagues.map(league => {
+  const slug = league.slug;
+  const leagueFixtures = fixtures.filter(match => match.leagueSlug === slug);
+  const leagueOdds = oddsResults.filter(row => row.league === slug);
+  const historyRows = Array.isArray(statsHistory[slug]) ? statsHistory[slug] : [];
+  const providers = {};
+  for (const row of leagueOdds) {
+    const provider = row.sourceProvider || "Bilinmeyen";
+    providers[provider] = (providers[provider] || 0) + 1;
+  }
+  return [slug, {
+    country: league.country,
+    name: league.name,
+    fixturesNext30Days: leagueFixtures.length,
+    oddsRecords: leagueOdds.length,
+    oddsProviders: providers,
+    historicalMatches: historyRows.length,
+    status: {
+      fixtures: leagueFixtures.length ? "available" : "no_fixture_in_30d",
+      odds: leagueOdds.length ? "available" : "missing",
+      history: historyRows.length ? "available" : "missing"
+    }
+  }];
+}));
 const report = {
   generatedAt: new Date().toISOString(),
   leaguesConfigured: leagues.filter(x => x.enabled !== false).length,
@@ -108,6 +140,8 @@ const report = {
   leaguesWithFixturesNext30Days: Object.keys(fixtureCounts).length,
   leaguesWithoutFixturesNext30Days: leagues.filter(x => x.enabled !== false && !fixtureCounts[x.slug]).map(x => ({ slug:x.slug, name:x.name })),
   fixturesByLeague: fixtureCounts,
+  leagueCoverage,
+  oddsProviderCoverage: providerCoverage,
   fixtureSource: latest.fixture_sources || null,
   marketDiscovery: {
     updatedAt: availability.updatedAt,
