@@ -56,14 +56,14 @@ function audit(latestData, leagueData, now = Date.now()) {
     const slug = String(match.leagueSlug || "").trim();
     const rawLeague = String(match.leagueName || match.league || "").trim();
     if (!slug) missingSlug.push(match);
-    if (!rawLeague || /^\d+$/.test(rawLeague) || /^(nesine futbol|unknown|other)$/i.test(rawLeague)) {
+    if (!rawLeague || /^\d+$/.test(rawLeague) || /^(nesine futbol|unknown|other|lig adı doğrulanıyor)$/i.test(rawLeague)) {
       missingLeague.push({ slug, match: match.home + " - " + match.away, rawLeague });
     }
     const meta = bySlug.get(slug);
     const prefix = slug.split(/[.-]/)[0].toLowerCase();
     const expectedCountry = COUNTRY_BY_PREFIX[prefix] || null;
     const actualCountry = meta?.country || match.country || match.countryName || expectedCountry;
-    if (!actualCountry || actualCountry === "Ülke bilgisi doğrulanıyor") {
+    if (!actualCountry || /^(ülke bilgisi doğrulanıyor|unknown|other)$/i.test(String(actualCountry).trim())) {
       missingCountry.push({ slug, league: rawLeague, match: match.home + " - " + match.away });
     } else {
       countryCounts.set(actualCountry, (countryCounts.get(actualCountry) || 0) + 1);
