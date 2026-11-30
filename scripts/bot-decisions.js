@@ -605,12 +605,27 @@
       }
     }
 
-    // Her model pazarı, gerçek oran bulunmasa veya sağlayıcı seçenekleri eksik olsa da
-    // kendi istatistiksel tahminini üretir. Gerçek oran varsa ayrıca değer analizi yapılır.
+    // Gerçek oranı eksik, eski veya hiç bulunmayan pazarlar için model-only
+    // tercih üret. Sağlıklı ve tam gerçek oran pazarı varsa gereksiz kopya ekleme.
     for (const model of models) {
       const def = definition(model);
       if (!def || (num(model.samples) || 0) < DEFAULTS.minSamples) continue;
-      joined.push(...buildModelOnlyMarkets(model, def));
+      const fallbacks = buildModelOnlyMarkets(model, def);
+      for (const fallback of fallbacks) {
+        const expected = fallback.outcomeCount;
+        const hasUsableOdds = joined.some(item =>
+          item.market_key === fallback.market_key &&
+          normalize(item.name) === normalize(fallback.name) &&
+          sameNumber(item.point ?? null, fallback.point ?? null) &&
+          isFresh(item.updatedAt, DEFAULTS) &&
+          item.outcomes.length === expected &&
+          item.outcomes.every(outcome =>
+            num(outcome.odds) > 1 &&
+            probability(outcome.model_probability) !== null
+          )
+        );
+        if (!hasUsableOdds) joined.push(fallback);
+      }
     }
 
     return joined;
@@ -840,8 +855,7 @@
       modelP: probability(item.model_probability)
     })).filter(item =>
       item.odds !== null &&
-      item.odds >= config.minOdds &&
-      item.odds <= (market.market_key === "halftime_fulltime" || (market.point === 5.5 && ["totals", "alternate_totals"].includes(market.market_key)) ? 100 : config.maxOdds) &&
+      item.odds > 1 &&
       item.modelP !== null
     );
 
