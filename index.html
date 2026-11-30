@@ -3353,7 +3353,7 @@ function generateAutomaticCoupon() {
   return coupon;
 }
 function renderCoupons(settledOnly) {
-  const rows = readCouponRows(COUPON_STORAGE_KEY);
+  const rows = readAllCouponRows();
   const settled = rows.filter(row => row.status === "won" || row.status === "lost");
   const visible = settledOnly ? settled : rows.filter(row => row.status === "prepared");
   const stats = window.TahminselCouponEngine.summarize(rows);
