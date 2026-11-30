@@ -36,6 +36,8 @@ jobs:
           node --check scripts/report-market-counts.js
           node --check scripts/market-odds.js
           node --check scripts/the-odds-api.js
+          node --check scripts/nesine-market-odds.js
+          node --check scripts/iddaa-market-odds.js
           node --check scripts/bilyoner-market-odds.js
           node --check scripts/test-bilyoner-market-odds.js
           node --check scripts/test-the-odds-api.js
@@ -63,6 +65,9 @@ jobs:
 
       - name: Ülke ve lig metadata denetimi
         run: node scripts/audit-league-metadata.js
+
+      - name: Sağlayıcı ülke ve lig eşleştirme testleri
+        run: node scripts/test-provider-league-metadata.js
 
       - name: BSD çok dilli ve geniş pazar normalizasyonu testleri
         run: node scripts/test-bsd-market-odds.js
