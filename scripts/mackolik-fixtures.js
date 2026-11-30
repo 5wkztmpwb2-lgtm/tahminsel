@@ -123,7 +123,11 @@ function applyFixtures(args){
   const key=[String(item.date).slice(0,10),normalize(item.home),normalize(item.away)].join("|");
   if(!rows.some(row=>[String(row.date||"").slice(0,10),normalize(row.home),normalize(row.away)].join("|")===key))rows.push(item);
  }
- latest.history=latest.matches.filter(item=>item.completed&&item.homeScore!==null&&item.awayScore!==null);
+ latest.history=Array.isArray(latest.history)?latest.history:[];
+ for(const item of completedHistory){
+  const record=matches.find(match=>match.leagueSlug===item.leagueSlug&&normalize(match.home)===normalize(item.home)&&normalize(match.away)===normalize(item.away)&&String(match.date||"").slice(0,10)===String(item.date||"").slice(0,10));
+  if(record&&!latest.history.some(history=>sameFixture(history,record)))latest.history.push(record);
+ }
  archive.matches=archived;archive.total_matches=archived.length;archive.matches_with_statistics=archived.filter(item=>item.statistics&&item.statistics.available===true).length;
  publicArchive.matches=publicRows;publicArchive.total_matches=publicRows.length;
  return {latest,archive,publicArchive,mapped,merged,added,archivedAdded,unmapped};
