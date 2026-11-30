@@ -180,11 +180,11 @@ assert.ok(html.includes(".filter(isVisibleInMainMatchList)"), "Ana maç listesi 
 assert.ok(updater.includes("completedAt: previous?.completedAt || new Date().toISOString()"), "Maç tamamlandığı ilk anda zaman damgası kaydedilmeli.");
 assert.match(updater, /completedAt: match\.completedAt \|\| null/, "Tamamlanma zamanı hafif arşivde istemciye aktarılmalı.");
 assert.ok(html.includes("24 SAATLİK İNCELEME"), "Tamamlanan maç kartında 24 saatlik inceleme durumu gösterilmeli.");
-assert.match(html, /const countryGroups = new Map\\(\\)/, "Maçlar ülke ve lig bazında gruplanmalı.");
-assert.match(html, /function getTeamLeagueIdentity\\(match\\)/, "Takım adlarından doğrulanmış ülke ve lig eşleştirmesi yapılmalı.");
-assert.match(html, /const shared = homeValues\\.filter\\(item => away\\.has\\(item\\.key\\)\\)/, "İki takımın ortak ülke ve lig kimliği eşleşmeden tahmin yürütülmemeli.");
-assert.match(html, /sortedCountries\\.map/, "Ülkeler alfabetik sıralanarak gösterilmeli.");
-assert.match(html, /league-match-group/, "Her ülkenin altında lig grupları gösterilmeli.");
+assert.ok(html.includes("const countryGroups = new Map()"), "Maçlar ülke ve lig bazında gruplanmalı.");
+assert.ok(html.includes("function getTeamLeagueIdentity(match)"), "Takım adlarından doğrulanmış ülke ve lig eşleştirmesi yapılmalı.");
+assert.ok(html.includes("const shared = homeValues.filter(item => away.has(item.key))"), "İki takımın ortak ülke ve lig kimliği eşleşmeden tahmin yürütülmemeli.");
+assert.ok(html.includes("sortedCountries.map"), "Ülkeler alfabetik sıralanarak gösterilmeli.");
+assert.ok(html.includes("league-match-group"), "Her ülkenin altında lig grupları gösterilmeli.");
 assert.match(html, /upcoming-day-heading/, "Farklı tarihlerdeki aynı saatli maçlar aynı grupta karışmamalı.");
 assert.match(html, /countryFlag\(getMatchCountry\(match\)\).*safe\(getMatchCountry\(match\)\).*safe\(getLeague\(match\)\)/, "Her maçta ülke bayrağı, ülke ve gerçek lig adı görünmeli.");
 assert.match(html, /function getLeagueCountryFromName\(value\)/, "Kaynak lig adından ülke ve lig kimliği çıkarılmalı.");
