@@ -94,6 +94,8 @@ const event = {
   away_team: { id: 11, name: "Viborg" }
 };
 assert.equal(api.sameFixture(archiveMatch, event), true);
+assert.equal(api.hasRecentAttempt({}, Date.parse("2026-11-30T12:00:00Z"), { attemptedAt: "2026-11-30T11:00:00Z" }), true, "Son 24 saatte sorgulanan maç tekrar çağrılmamalı.");
+assert.equal(api.hasRecentAttempt({}, Date.parse("2026-11-30T12:00:00Z"), { attemptedAt: "2026-11-29T10:00:00Z" }), false, "24 saat geçince maç tekrar denenebilmeli.");
 assert.equal(api.sameFixture({ ...archiveMatch, home: "Odense", away: "Viborg", date: "2026-11-22" }, { ...event, event_date: "2026-11-23T01:00:00Z", home_team: { name: "Odense Boldklub" }, away_team: { name: "Viborg FF" } }), true, "Lig içi takım adı varyantı ve bir günlük saat farkı eşleşmeli.");
 assert.equal(api.mergeArchiveStatistics(archiveMatch, event, values, "2026-11-30T00:00:00.000Z"), true);
 assert.equal(archiveMatch.statistics.available, true);
