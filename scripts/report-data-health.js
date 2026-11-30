@@ -30,6 +30,58 @@ for (const match of archiveMatches) {
   if (match.statistics?.available === true) archiveByLeague[slug].withStats++;
   else archiveByLeague[slug].withoutStats++;
 }
+const statsHistory = latest.stats_history || {};
+const statsMetricFields = {
+  halfTimeScore: ["ht_home", "ht_away"],
+  shots: ["home_shots", "away_shots"],
+  shotsOnTarget: ["home_target", "away_target"],
+  fouls: ["home_fouls", "away_fouls"],
+  corners: ["home_corners", "away_corners"],
+  yellowCards: ["home_yellow", "away_yellow"],
+  redCards: ["home_red", "away_red"]
+};
+const summarizeStatsRows = rows => {
+  const validRows = Array.isArray(rows) ? rows : [];
+  const metrics = {};
+  for (const [metric, fields] of Object.entries(statsMetricFields)) {
+    const available = validRows.filter(row =>
+      fields.every(field => row[field] !== null && row[field] !== undefined && row[field] !== "")
+    ).length;
+    metrics[metric] = {
+      available,
+      missing: validRows.length - available,
+      coveragePercent: validRows.length
+        ? Number((available * 100 / validRows.length).toFixed(2))
+        : 0
+    };
+  }
+  const rowsWithAnyMatchStats = validRows.filter(row =>
+    Object.values(statsMetricFields).some(fields =>
+      fields.every(field => row[field] !== null && row[field] !== undefined && row[field] !== "")
+    )
+  ).length;
+  return {
+    total: validRows.length,
+    rowsWithAnyMatchStats,
+    rowsWithAnyMatchStatsPercent: validRows.length
+      ? Number((rowsWithAnyMatchStats * 100 / validRows.length).toFixed(2))
+      : 0,
+    metrics
+  };
+};
+const statsHistoryByLeague = Object.fromEntries(
+  Object.entries(statsHistory).map(([slug, rows]) => [slug, summarizeStatsRows(rows)])
+);
+const allStatsHistoryRows = Object.values(statsHistory).flatMap(rows =>
+  Array.isArray(rows) ? rows : []
+);
+const statsHistoryCoverage = {
+  totalRows: allStatsHistoryRows.length,
+  leaguesWithHistory: Object.values(statsHistory).filter(rows => Array.isArray(rows) && rows.length).length,
+  byMetric: summarizeStatsRows(allStatsHistoryRows).metrics,
+  byLeague: statsHistoryByLeague
+};
+
 const archiveKeys = archiveMatches.map(match => [match.leagueSlug || "", String(match.home || "").toLowerCase(), String(match.away || "").toLowerCase(), String(match.date || "").slice(0,10)].join("|"));
 const archiveDuplicates = archiveKeys.length - new Set(archiveKeys).size;
 const archiveDates = archiveMatches.map(match => Date.parse(match.date)).filter(Number.isFinite);
@@ -72,6 +124,7 @@ const report = {
     quotaRemaining: odds.quota?.remaining ?? availability.quota?.remaining ?? null,
     pendingDetails: oddsFailures.map(x => ({ league:x.league, match:x.match, error:x.error }))
   },
+  statsHistoryCoverage,
   archive: {
     total: archiveMatches.length,
     withStatistics: archiveWithStats.length,
