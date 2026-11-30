@@ -1217,6 +1217,38 @@ function addHalfBttsMarket(match, rows, half) {
   };
 }
 
+function buildHalfResultMarket(match, rows, half) {
+  const homeField = half === 1 ? "ht_home" : "sh_home";
+  const awayField = half === 1 ? "ht_away" : "sh_away";
+  const estimate = estimateMatchStat(match, rows, homeField, awayField);
+  if (!estimate || Math.min(estimate.nHome, estimate.nAway) < 8) return null;
+
+  const homeLambda = Math.max(0.05, Math.min(4.5, estimate.home));
+  const awayLambda = Math.max(0.05, Math.min(4.5, estimate.away));
+  let homeWin = 0, draw = 0, awayWin = 0;
+  for (let home = 0; home <= 10; home++) {
+    for (let away = 0; away <= 10; away++) {
+      const p = poisson(homeLambda, home) * poisson(awayLambda, away);
+      if (home > away) homeWin += p;
+      else if (home === away) draw += p;
+      else awayWin += p;
+    }
+  }
+  const total = homeWin + draw + awayWin;
+  if (!total) return null;
+  return {
+    category: half === 1 ? "İlk Yarı" : "İkinci Yarı",
+    name: half === 1 ? "Model · İlk Yarı Maç Sonucu" : "Model · İkinci Yarı Maç Sonucu",
+    source: "Geçmiş yarı skorlarından Poisson modeli",
+    samples: Math.min(estimate.nHome, estimate.nAway),
+    outcomes: [
+      makeOutcome("Ev Sahibi", homeWin / total),
+      makeOutcome("Beraberlik", draw / total),
+      makeOutcome("Deplasman", awayWin / total)
+    ]
+  };
+}
+
 function statsMarkets(match, rows) {
   const markets = [];
   const correctScoreMarket = buildCorrectScoreMarket(
@@ -1241,6 +1273,10 @@ function statsMarkets(match, rows) {
 
   const halfTimeFullTimeMarket = buildHalfTimeFullTimeMarket(match, rows);
   if (halfTimeFullTimeMarket) markets.push(halfTimeFullTimeMarket);
+  const firstHalfResult = buildHalfResultMarket(match, rows, 1);
+  const secondHalfResult = buildHalfResultMarket(match, rows, 2);
+  if (firstHalfResult) markets.push(firstHalfResult);
+  if (secondHalfResult) markets.push(secondHalfResult);
 
   function addTotal(category, name, homeField, awayField, lines) {
     const estimate = estimateMatchStat(
@@ -1455,26 +1491,22 @@ function getOddsMarkets(match, modelMarkets) {
 
   const definitions = {
   h2h_3_way: ["Maç Sonucu", "Model · Maç Sonucu"],
+  h2h_3_way_h1: ["İlk Yarı", "Model · İlk Yarı Maç Sonucu"],
+  h2h_3_way_h2: ["İkinci Yarı", "Model · İkinci Yarı Maç Sonucu"],
   double_chance: ["Çifte Şans", "Model · Çifte Şans"],
+  draw_no_bet: ["Maç Sonucu", "Model · Beraberlikte İade"],
+  clean_sheet: ["Gol", "Model · Gol Yemeden Kalır"],
+  win_to_nil: ["Gol", "Model · Gol Yemeden Kazanır"],
   halftime_fulltime: ["İY/MS", "Model · İY/MS"],
-  h2h_3_way_h1: ["İlk Yarı", null],
-  h2h_3_way_h2: ["İkinci Yarı", null],
-
   totals: ["Gol", "Model · Toplam Gol"],
   alternate_totals: ["Gol", "Model · Toplam Gol"],
   totals_h1: ["İlk Yarı", "İlk Yarı Toplam Gol"],
   alternate_totals_h1: ["İlk Yarı", "İlk Yarı Toplam Gol"],
   alternate_totals_h2: ["İkinci Yarı", "İkinci Yarı Toplam Gol"],
-
   btts: ["KG", "Model · Karşılıklı Gol"],
   btts_h1: ["İlk Yarı", "İlk Yarı Karşılıklı Gol"],
   btts_h2: ["İkinci Yarı", "İkinci Yarı Karşılıklı Gol"],
-
-  correct_score: ["Maç Sonu Doğru Skor", null],
-  correct_score_h1: ["İlk Yarı Doğru Skor", null],
-
   alternate_totals_corners: ["Korner", "Maç Toplam Korner"],
-  alternate_totals_cards: ["Kart", "Toplam Sarı Kart"],
   alternate_team_totals_corners: ["Korner", null]
 };
 
@@ -1513,6 +1545,8 @@ function getOddsMarkets(match, modelMarkets) {
 
         if (realMarket.key === "double_chance") {
           displayName = "Çifte Şans";
+        } else if (realMarket.key === "draw_no_bet") {
+          displayName = "Beraberlikte İade";
         } else if (realMarket.key === "alternate_team_totals_corners") {
           displayName = clean(match.home) === groupKey.split("|")[1]
             ? "Ev Sahibi Korner"
@@ -1529,7 +1563,7 @@ function getOddsMarkets(match, modelMarkets) {
           const realName = normalizeTeam(real.name);
           let selectionName = real.name;
 
-          if (realMarket.key === "h2h_3_way") {
+          if (["h2h_3_way", "h2h_3_way_h1", "h2h_3_way_h2", "draw_no_bet", "clean_sheet", "win_to_nil"].includes(realMarket.key)) {
             if (realName === clean(match.home)) {
               selectionName = "Ev Sahibi";
             } else if (realName === clean(match.away)) {
@@ -1579,7 +1613,7 @@ function getOddsMarkets(match, modelMarkets) {
             const candidate = modelMarket.outcomes.find(item => {
               const modelNameNormalized = normalizeTeam(item.name);
 
-              if (["h2h_3_way", "halftime_fulltime", "double_chance"].includes(realMarket.key)) {
+              if (["h2h_3_way", "h2h_3_way_h1", "h2h_3_way_h2", "halftime_fulltime", "double_chance", "draw_no_bet", "clean_sheet", "win_to_nil"].includes(realMarket.key)) {
                 return modelNameNormalized === normalizeTeam(selectionName);
               }
 
@@ -1637,6 +1671,8 @@ function getOddsMarkets(match, modelMarkets) {
           bookmaker: "Ortalama piyasa oranı",
           market_key: realMarket.key,
           point,
+          samples: modelMarket?.samples || 0,
+          updatedAt: realMarket.updatedAt || null,
           isOddsOnly: true,
           outcomes: displayedOutcomes
         });
@@ -1709,6 +1745,50 @@ function getMarkets(match) {
       outcomes: [
         makeOutcome("Var", model.btts),
         makeOutcome("Yok", model.noBtts)
+      ]
+    });
+
+    const nonDrawProbability = model.homeWin + model.awayWin;
+    if (nonDrawProbability > 0) {
+      markets.push({
+        category: "Maç Sonucu",
+        name: "Model · Beraberlikte İade",
+        source: "Poisson modeli · beraberlik dışı olasılık",
+        samples: model.samples,
+        outcomeCount: 2,
+        outcomes: [
+          makeOutcome("Ev Sahibi", model.homeWin / nonDrawProbability),
+          makeOutcome("Deplasman", model.awayWin / nonDrawProbability)
+        ]
+      });
+    }
+
+    let homeWinToNil = 0;
+    let awayWinToNil = 0;
+    for (let goals = 1; goals <= 10; goals++) {
+      homeWinToNil += poisson(model.expectedHome, goals) * poisson(model.expectedAway, 0);
+      awayWinToNil += poisson(model.expectedAway, goals) * poisson(model.expectedHome, 0);
+    }
+    markets.push({
+      category: "Gol",
+      name: "Model · Gol Yemeden Kazanır",
+      source: "Poisson modeli · sıfır gol yeme koşulu",
+      samples: model.samples,
+      outcomeCount: 2,
+      outcomes: [
+        makeOutcome("Ev Sahibi", homeWinToNil),
+        makeOutcome("Deplasman", awayWinToNil)
+      ]
+    });
+    markets.push({
+      category: "Gol",
+      name: "Model · Gol Yemeden Kalır",
+      source: "Poisson modeli · rakibin gol atamama olasılığı",
+      samples: model.samples,
+      outcomeCount: 2,
+      outcomes: [
+        makeOutcome("Ev Sahibi", Math.exp(-model.expectedAway)),
+        makeOutcome("Deplasman", Math.exp(-model.expectedHome))
       ]
     });
   }
