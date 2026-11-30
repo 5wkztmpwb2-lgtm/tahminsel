@@ -17,8 +17,16 @@
       const response = await fetch("data/coupons.json", {cache:"no-store"});
       if(!response.ok)return;
       const fresh = await response.json();
-      const previous = new Set((couponData.coupons || []).map(item=>String(item.id)));
-      const newlyCreated = (fresh.coupons || []).filter(item=>!previous.has(String(item.id)));
+      const freshIds = (fresh.coupons || []).map(item=>String(item.id));
+      let knownIds = null;
+      try {
+        const savedIds = localStorage.getItem("tahminselKnownCouponIdsV1");
+        knownIds = savedIds ? JSON.parse(savedIds) : null;
+      } catch { knownIds = null; }
+      const newlyCreated = Array.isArray(knownIds)
+        ? (fresh.coupons || []).filter(item=>!knownIds.includes(String(item.id)))
+        : [];
+      localStorage.setItem("tahminselKnownCouponIdsV1", JSON.stringify(freshIds));
       couponData = fresh;
       if(newlyCreated.length && "Notification" in window && Notification.permission === "granted"){
         new Notification("Tahminsel yeni sistem kuponu hazırladı", {
