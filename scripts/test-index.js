@@ -61,6 +61,7 @@ assert.match(html, /function weightedRecentAverage\(values\)/, "Bot son maçlara
 assert.match(html, /function buildHalfTimeFullTimeMarket\(match, rows\)/, "İY/MS sürpriz kombinasyon modeli eksik.");
 assert.match(html, /"2\/1": 0/, "İY/MS 2/1 sürpriz sonucu modellenmiyor.");
 assert.match(html, /Üst 0\.5/, "0.5 gol çizgisi modelde eksik.");
+assert.match(html, /Model · Çifte Şans/, "Çifte şans için bağımsız model seçimi eksik.");
 assert.match(html, /Üst 5\.5 · 6\+ Gol/, "6+ gol sürpriz pazarı modele eklenmemiş.");
 assert.match(html, /Gerçekleşmeme riski:/, "Bot risk yüzdesini göstermiyor.");
 assert.match(html, /\.slice\(-12\)/, "Bot saha bazlı performansta son 12 karşılaşmayı esas almıyor.");
