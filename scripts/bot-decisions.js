@@ -92,6 +92,11 @@
         keys: ["alternate_totals", "totals"],
         type: "total"
       },
+      "model iy ms": {
+        key: "halftime_fulltime",
+        keys: ["halftime_fulltime"],
+        type: "combo"
+      },
       "model karsilikli gol": {
         key: "btts",
         keys: ["btts"],
@@ -373,7 +378,7 @@
             const groups = new Map();
 
             for (const real of realMarket.outcomes || []) {
-              const point = ["binary", "threeway"].includes(def.type)
+              const point = ["binary", "threeway", "combo"].includes(def.type)
                 ? null
                 : lineOf(real);
 
@@ -426,7 +431,7 @@
                   }
 
                   if (
-                    ["binary", "threeway"].includes(def.type)
+                    ["binary", "threeway", "combo"].includes(def.type)
                   ) {
                     return true;
                   }
@@ -453,7 +458,7 @@
               }
 
               const expectedCount =
-                def.type === "threeway" ? 3 : 2;
+                def.type === "threeway" ? 3 : def.type === "combo" ? 9 : 2;
 
               const uniqueSides = new Set(
                 paired.map(item =>
@@ -586,6 +591,9 @@
         ),
         edge: Number(edge.toFixed(2)),
         expectedValue: Number(ev.toFixed(2)),
+        riskPercent: Number(((1 - adjustedP) * 100).toFixed(1)),
+        riskLevel: (1 - adjustedP) >= 0.8 ? "Rất cao" : (1 - adjustedP) >= 0.65 ? "Cao" : (1 - adjustedP) >= 0.4 ? "Orta" : "Düşük",
+        surpriseCandidate: item.odds >= 3.5 && edge > 0 && ev > 0,
         bookmaker: market.bookmaker,
         samples
       };
@@ -639,7 +647,7 @@
 
     const samples = num(market.samples) || 0;
     const expectedCount =
-      market.outcomeCount === 3 ? 3 : 2;
+      market.outcomeCount === 9 ? 9 : market.outcomeCount === 3 ? 3 : 2;
 
     if (samples < config.minSamples) {
       return {
@@ -668,7 +676,7 @@
     })).filter(item =>
       item.odds !== null &&
       item.odds >= config.minOdds &&
-      item.odds <= config.maxOdds &&
+      item.odds <= (market.market_key === "halftime_fulltime" ? 100 : config.maxOdds) &&
       item.modelP !== null
     );
 
@@ -724,6 +732,9 @@
         ),
         edge: Number(edge.toFixed(2)),
         expectedValue: Number(ev.toFixed(2)),
+        riskPercent: Number(((1 - adjustedP) * 100).toFixed(1)),
+        riskLevel: (1 - adjustedP) >= 0.8 ? "Rất cao" : (1 - adjustedP) >= 0.65 ? "Cao" : (1 - adjustedP) >= 0.4 ? "Orta" : "Düşük",
+        surpriseCandidate: item.odds >= 3.5 && edge > 0 && ev > 0,
         bookmaker: market.bookmaker,
         samples
       };
@@ -781,6 +792,7 @@
 
     return Array.from(groups.entries()).map(([key, rows]) => {
       let bestValue = null;
+      let bestSurprise = null;
       let bestPreference = null;
       let reason = "Uygun seçim bulunamadı";
       let samples = 0;
@@ -806,6 +818,15 @@
 
         const preference = result.pick || result.preferred || null;
         if (
+          preference?.surpriseCandidate &&
+          (
+            !bestSurprise ||
+            preference.expectedValue > bestSurprise.expectedValue
+          )
+        ) {
+          bestSurprise = preference;
+        }
+        if (
           preference &&
           (
             !bestPreference ||
@@ -825,8 +846,9 @@
         market: rows[0].name || "Bahis pazarı",
         market_key: rows[0].source_market_key || rows[0].market_key || null,
         point: rows[0].point ?? null,
-        pick: bestValue || bestPreference,
+        pick: bestValue || bestSurprise || bestPreference,
         valueQualified: Boolean(bestValue),
+        surpriseCandidate: Boolean(!bestValue && bestSurprise),
         reason,
         samples
       };
