@@ -95,6 +95,13 @@ assert.equal(weak.stars, "★☆☆");
 assert.ok(strong.comment.length > 20);
 assert.ok(weak.comment.length > 20);
 
+const modelOnly = ui.getOutcomeAnalysis(
+  { samples: 20, outcomes: [{ name: "Üst 2.5", odds: null, model_probability: 61 }] },
+  { name: "Üst 2.5", odds: null, model_probability: 61 }
+);
+assert.equal(modelOnly.label, "MODEL TAHMİNİ · ORAN YOK");
+assert.ok(modelOnly.comment.includes("%61.0"));
+
 const missingModel = ui.getOutcomeAnalysis(
   { samples: 30, outcomes: [{ name: "Var", odds: 1.8, model_probability: null }] },
   { name: "Var", odds: 1.8, model_probability: null }
