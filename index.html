@@ -2195,8 +2195,8 @@ function renderMatch() {
     marketOddsData
   );
 
-  // Gerçek oranı henüz gelmeyen maçlarda da geçmiş istatistik modelinin tercihlerini göster.
-  // Bot yalnızca sağlayıcının sunduğu gerçek pazarlarla eşleşen seçimleri gösterebilir.
+  // Bot kararları yalnızca API'nin sunduğu gerçek pazarların seçimlerini işaretlemek için kullanılır.
+  // Bot kararları, API pazarlarının veya seçeneklerinin ekranda görünmesini filtrelemez.
   const visibleBotDecisions = botDecisions;
   const hasRealOdds = (marketOddsData.results || []).some(result =>
     result.league === match.leagueSlug &&
@@ -2386,13 +2386,10 @@ function renderMatch() {
       }
 
       <div class="notice">
-        Gerçek oran bulunan pazarlar ortalama piyasa oranıyla gösterilir.
-        Oranı henüz bulunmayan pazarlar geçmiş istatistik modeliyle ayrı gösterilir.
-        Model olasılığı bahis oranı değildir.
-        Korner, şut, isabetli şut, sarı kart ve faul pazarları için
-        yeterli geçmiş örnek yoksa tahmin gösterilmez.
-        Bu veri kaynağında taç ve ofsayt istatistikleri bulunmadığından
-        bu pazarlar eklenmemiştir.
+        Bu ekranda yalnızca BSD API'nin maç için gönderdiği gerçek pazarlar ve seçenekler gösterilir.
+        Oranlar, desteklenen bahis şirketlerinden alınan ortalama değerlerdir.
+        Botun model verisi veya seçim kararı, API'den gelen pazarları ve seçenekleri gizlemez.
+        Model verisi yetersiz olan seçeneklerde bot tahmin uydurmaz.
       </div>
     </div>
   `;
