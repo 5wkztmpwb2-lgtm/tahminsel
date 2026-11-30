@@ -116,6 +116,9 @@ assert.match(html, /data\/leagues\.json/, "Merkezi lig listesi uygulamaya yükle
 assert.match(html, /match && match\.id && match\.leagueSlug && match\.home && match\.away/, "Merkezi listede olmayan yeni kaynak fikstürleri gizlenmemeli.");
 assert.match(html, /counts\.has\(String\(league\.slug\)\)/, "Oranı olmayan ancak fikstürü bulunan ligler katalogda kalmalı.");
 assert.match(html, /allVisibleLeagues\.length/, "Dinamik keşfedilen ligler toplam lig sayısına katılmalı.");
+assert.match(html, /const visibleBySlug = new Map\(configured\.map/, "Merkezi katalog dışındaki kaynak ligleri de keşfedilerek eklenmeli.");
+assert.match(html, /visibleBySlug\.set\(slug, \{ slug, country, name, league: name, enabled: true, discovered: true \}\)/, "Kaynakta doğrulanan ülke ve lig bilgisi katalogda görünmeli.");
+assert.match(html, /const allVisibleLeagues = \[\.\.\.visibleBySlug\.values\(\)\]/, "Lig sayısı merkezi ve keşfedilen liglerin tamamından hesaplanmalı.");
 assert.match(html, /function getMatchCountry\(match\)/, "Yeni ligler ülke alanına göre gruplanmalı.");
 assert.match(html, /const countryGroups = new Map\(\)/, "Maçlar ülke, lig ve takım sırasıyla gruplanmalı.");
 assert.match(html, /getMatchCountry\(match\)[\s\S]*getLeague\(match\)/, "Ülke ve lig bilgisi maç verisinden sınıflandırılmalı.");
