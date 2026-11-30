@@ -19,7 +19,11 @@ async function main() {
   const scripts = [...html.matchAll(/<script[^>]+src=["\']([^"\']+)["\']/gi)]
     .map(match => new URL(match[1], PAGE).href)
     .filter((url, index, all) => all.indexOf(url) === index).slice(0, 80);
-  console.log("JavaScript dosyası:", scripts.length);
+  // Nesine bülten uygulaması ana sayfadan dinamik yüklenen React paketlerinde.
+  const bulletinBundles = [...html.matchAll(/(?:https?:)?\/\/cdnsc\.nesine\.com\/[^"']+\/www\/nsn-react\/public\/js\/[^"']+\.js/gi)]
+    .map(match => new URL(match[0].startsWith("//") ? "https:" + match[0] : match[0]).href);
+  const allScripts = [...new Set([...scripts, ...bulletinBundles])].slice(0, 120);
+  console.log("JavaScript dosyası + bülten paketleri:", allScripts.length);
   const candidates = new Set();
   const routePattern = /["\']([^"\']{0,180}(?:\/api\/|api\/|bulten|bulletin|event|market|odd|coupon|iddaa|sportsbook|prematch)[^"\']{0,180})["\']/gi;
   const inspect = (source, label) => {
@@ -30,7 +34,7 @@ async function main() {
   };
   inspect(html, "HTML");
   let scanned = 0;
-  for (const url of scripts) {
+  for (const url of allScripts) {
     try { const source = await fetchText(url); scanned++; inspect(source, new URL(url).pathname.split("/").pop()); }
     catch (error) { console.log("JS okunamadı:", url, error.message); }
   }
