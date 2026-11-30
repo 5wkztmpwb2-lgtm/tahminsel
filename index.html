@@ -836,6 +836,7 @@ function calculateGoalModel(match, rows) {
   let homeWin = 0;
   let draw = 0;
   let awayWin = 0;
+  let over05 = 0;
   let over15 = 0;
   let over25 = 0;
   let over35 = 0;
@@ -853,6 +854,7 @@ function calculateGoalModel(match, rows) {
       else if (home === away) draw += probability;
       else awayWin += probability;
 
+      if (total >= 1) over05 += probability;
       if (total >= 2) over15 += probability;
       if (total >= 3) over25 += probability;
       if (total >= 4) over35 += probability;
@@ -868,6 +870,9 @@ function calculateGoalModel(match, rows) {
     homeWin,
     draw,
     awayWin,
+
+    over05,
+    under05: 1 - over05,
 
     over15,
     under15: 1 - over15,
@@ -1533,6 +1538,8 @@ function getMarkets(match) {
       source: "Poisson gol modeli",
       samples: model.samples,
       outcomes: [
+        makeOutcome("Üst 0.5", model.over05),
+        makeOutcome("Alt 0.5", model.under05),
         makeOutcome("Üst 1.5", model.over15),
         makeOutcome("Alt 1.5", model.under15),
         makeOutcome("Üst 2.5", model.over25),
