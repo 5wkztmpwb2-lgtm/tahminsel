@@ -14,6 +14,7 @@ const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
 assert.ok(normStart >= 0 && normEnd > normStart, "Takım/oyuncu normalizasyonu bulunamadı.");
 assert.ok(start >= 0 && end > start, "Oyuncu bahis üretim ve sonuç fonksiyonları bulunamadı.");
 assert.ok(picksStart > 0 && picksEnd > picksStart, "Oyuncu tercihlerini ana performans akışına ekleyen fonksiyon bulunamadı.");
+assert.match(source, /const PICK_CUTOFF_MS=0;/, "Başlamamış hiçbir maç 12 saat sınırı nedeniyle bot tercihinden dışlanmamalı.");
 
 const context = { distribution: () => null, oddsPicksFor: () => [] };
 vm.createContext(context);
