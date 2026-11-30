@@ -236,7 +236,7 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
       ...eventOnlyProfiles.filter(player => player.goals > 0)
     ].sort((a, b) =>
       ((b.goalProbability ?? b.goals * 10) - (a.goalProbability ?? a.goals * 10))
-    ).slice(0, 2);
+    ).slice(0, 3);
     const assistCandidates = [
       ...profiles.filter(player => player.assists > 0 || player.assistProbability >= 8),
       ...eventOnlyProfiles.filter(player => player.assists > 0)
@@ -270,6 +270,7 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
         opponent: teamIsHome ? event.away : event.home,
         score: String(event.homeScore ?? "?") + "-" + String(event.awayScore ?? "?"),
         venue: teamIsHome ? "Ev sahibi" : "Deplasman",
+        teamIsHome,
         highlights
       };
     }).filter(event => event.highlights.length).slice(0, 2);
