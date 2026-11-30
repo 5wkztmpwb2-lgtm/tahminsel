@@ -5,6 +5,7 @@ const crypto = require("node:crypto");
 function filesUnder(root, base = root) {
   return fs.readdirSync(root, { withFileTypes: true }).flatMap(entry => {
     const absolute = path.join(root, entry.name);
+    if (entry.isSymbolicLink()) throw new Error("Yedekleme sembolik bağlantıları kabul etmez: " + absolute);
     if (entry.isDirectory()) return filesUnder(absolute, base);
     if (!entry.isFile()) return [];
     return [path.relative(base, absolute).split(path.sep).join("/")];
