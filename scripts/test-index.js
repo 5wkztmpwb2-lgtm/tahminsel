@@ -52,6 +52,9 @@ const performanceWorkflow = fs.readFileSync(".github/workflows/bot-performance.y
 assert.match(fs.readFileSync(".github/workflows/discover-markets.yml", "utf8"), /push:\n    branches: \[main\]/, "Oran toplayıcıları özellik dallarındaki her committe gereksiz yere çalışmamalı.");
 assert.ok(performanceWorkflow.includes('cron: "7,22,37,52 * * * *"'), "Bot başarı hattı 15 dakikada bir çalışmalı.");
 assert.ok(performanceWorkflow.includes("run: node scripts/nesine-market-odds.js"), "Nesine ana oranları 15 dakikalık bot hattında yenilenmeli.");
+for (const workflow of ["provider-connectivity-audit.yml","test-bsd-api.yml","test-provider-registry.yml","update-data.yml"]) {
+  assert.ok(fs.readFileSync(".github/workflows/" + workflow, "utf8").includes("push:\n    branches: [main]"), workflow + " yalnızca main pushlarında tetiklenmeli.");
+}
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /function couponMarketLabel/, "İlk yarı ev/deplasman gol kuponu doğru taraf adıyla gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /registration\.showNotification\(title, options\)/, "PWA kupon bildirimleri Service Worker üzerinden gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /önümüzdeki 7 günün maçlarında/, "Kupon arayüzü yedi günlük hazırlık penceresini açıklamalı.");

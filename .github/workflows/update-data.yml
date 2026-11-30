@@ -4,6 +4,7 @@ name: Tahminsel Otomatik Veri Güncelleme
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "data/leagues.json"
       - "data/bsd-stats-attempts.json"

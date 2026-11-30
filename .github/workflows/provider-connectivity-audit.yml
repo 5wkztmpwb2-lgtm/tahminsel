@@ -3,6 +3,7 @@ name: Tahminsel Harici Veri Kaynakları Bağlantı Denetimi
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "scripts/provider-connectivity-audit.js"
       - ".github/workflows/provider-connectivity-audit.yml"

@@ -3,6 +3,7 @@ name: Tahminsel Veri Kaynağı Güvenlik Testleri
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "scripts/provider-registry.js"
       - "scripts/test-provider-registry.js"
