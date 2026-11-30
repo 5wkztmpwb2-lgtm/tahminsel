@@ -544,6 +544,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
     <span class="version">VERİ MERKEZİ AKTİF</span>
     <button class="install-app" type="button" onclick="openCoupons()">HAZIR KUPONLAR</button>
     <button class="install-app" type="button" onclick="openSettledCoupons()">SONUÇLANMIŞ KUPONLAR</button>
+    <button class="install-app" type="button" onclick="openSystemStatus()">SİSTEM DURUMU</button>
     <button class="install-app" type="button" onclick="openPerformance()">BOT BAŞARI YÜZDESİ</button>
     <button class="install-app" id="installApp" type="button">UYGULAMAYI YÜKLE</button>
   </div>
@@ -621,6 +622,7 @@ let playerInsightData = { matches: {} };
 let matchFeatureDataLoadedAt = 0;
 let bsdHealthData = null;
 let botPerformanceData = { snapshots: [], summary: {} };
+let systemStatusData = { latest: null, history: [] };
 let statsHistoryTeamIndex = null;
 let statsHistoryTeamIndexSource = null;
 let archiveTeamHistoryIndex = null;
@@ -3287,6 +3289,24 @@ function readAllCouponRows() {
   [...archived, ...current].forEach(row => { if (row?.id) unique.set(row.id, row); });
   return [...unique.values()].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
+
+function openSystemStatus() { activeMainView = "systemStatus"; selectedMatch = null; render(); }
+function closeSystemStatus() { activeMainView = "matches"; render(); }
+function renderSystemStatus() {
+  $("rightTitle").textContent = "SİSTEM DURUMU";
+  const latest = systemStatusData?.latest || null;
+  const history = Array.isArray(systemStatusData?.history) ? systemStatusData.history.slice().reverse() : [];
+  const statusLabel = value => value === "success" ? "BAŞARILI" : value === "failure" ? "HATA" : value === "cancelled" ? "İPTAL" : "BEKLENİYOR";
+  const statusColor = value => value === "success" ? "#37c98a" : value === "failure" ? "#ff7373" : "#d6b76b";
+  const latestHtml = latest
+    ? '<div class="bot-overview-grid" style="margin:16px 0"><div class="bot-overview-card"><div class="bot-overview-market">SON İŞLEM</div><div class="bot-overview-pick">' + safe(statusLabel(latest.status)) + '</div></div><div class="bot-overview-card"><div class="bot-overview-market">İŞ AKIŞI</div><div class="bot-overview-pick">' + safe(latest.workflow) + '</div></div><div class="bot-overview-card"><div class="bot-overview-market">SON GÜNCELLEME</div><div class="bot-overview-pick">' + safe(formatDate(latest.updatedAt)) + '</div></div></div>'
+    : '<div class="player-insight-empty">Henüz otomasyon işlem kaydı bulunmuyor. İlk kayıt, ana dalda çalışan veri iş akışından sonra oluşacak.</div>';
+  const rows = history.map(item =>
+    '<div class="player-insight-match"><b>' + safe(item.workflow) + '</b><small><span style="color:' + statusColor(item.status) + '">' + safe(statusLabel(item.status)) + '</span> · ' + safe(formatDate(item.updatedAt)) + ' · ' + safe(item.event || "—") + '</small></div>'
+  ).join("");
+  $("content").innerHTML = '<section class="detail"><button class="back" onclick="closeSystemStatus()">← Maçlara dön</button><h2>SİSTEM DURUMU VE İŞLEM GEÇMİŞİ</h2>' + latestHtml + '<div class="market-browser-heading"><span>SON OTOMASYON İŞLEMLERİ</span><b>' + history.length + '</b></div><div class="player-insight-empty">' + (rows || "İşlem geçmişi bulunmuyor.") + '</div></section>';
+}
+
 function openCoupons() { activeMainView = "coupons"; selectedMatch = null; render(); }
 function openSettledCoupons() { activeMainView = "settledCoupons"; selectedMatch = null; render(); }
 function closeCoupons() { activeMainView = "matches"; render(); }
@@ -3440,6 +3460,7 @@ archivePreviousCouponMonth();
 
 function render() {
   if (activeMainView === "performance") { renderPerformance(); return; }
+  if (activeMainView === "systemStatus") { renderSystemStatus(); return; }
   if (activeMainView === "coupons") { renderCoupons(false); return; }
   if (activeMainView === "settledCoupons") { renderCoupons(true); return; }
   renderLeagues();
@@ -3600,6 +3621,12 @@ async function loadData() {
       }
     } catch (availabilityError) {
       console.warn("Pazar kota bilgisi okunamadı.", availabilityError);
+    }
+    try {
+      const systemStatusResponse = await fetch("data/system-status.json", { cache: "no-cache" });
+      if (systemStatusResponse.ok) systemStatusData = await systemStatusResponse.json();
+    } catch (statusError) {
+      console.warn("Sistem işlem geçmişi yüklenemedi.", statusError);
     }
     try {
       const bsdResponse = await fetch(
