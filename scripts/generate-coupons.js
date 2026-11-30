@@ -58,12 +58,13 @@ const candidates = engine.collectCandidates([...matchMap.values()], match => {
   }));
 });
 
-const hasToday = store.coupons.some(coupon => coupon.date === today);
-let created = [];
-if (!hasToday) {
-  created = engine.generateDailyCoupons(candidates, today);
-  store.coupons.push(...created);
-}
+const existingIds = new Set([
+  ...store.coupons.map(coupon => String(coupon.id)),
+  ...store.archive.map(coupon => String(coupon.id))
+]);
+const created = engine.generateDailyCoupons(candidates, today)
+  .filter(coupon => !existingIds.has(String(coupon.id)));
+if (created.length) store.coupons.push(...created);
 
 let settled = 0;
 for (const collection of [store.coupons, store.archive]) {
