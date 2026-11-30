@@ -1,0 +1,354 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const BASE = "https://sports.bzzoiro.com/api/v2";
+const KEY = process.env.BSD_API_KEY;
+const DATA = path.join(process.cwd(), "data");
+const TARGETS = ["den.1", "nor.1"];
+const RETRY_MS = 24 * 60 * 60 * 1000;
+
+const FIELD_DEFS = [
+  ["home_shots", "home", "total_shots", "S"],
+  ["away_shots", "away", "total_shots", "S"],
+  ["home_target", "home", "shots_on_target", "SOT"],
+  ["away_target", "away", "shots_on_target", "SOT"],
+  ["home_fouls", "home", "fouls", "F"],
+  ["away_fouls", "away", "fouls", "F"],
+  ["home_corners", "home", "corner_kicks", "COR"],
+  ["away_corners", "away", "corner_kicks", "COR"],
+  ["home_yellow", "home", "yellow_cards", "YC"],
+  ["away_yellow", "away", "yellow_cards", "YC"],
+  ["home_red", "home", "red_cards", "RC"],
+  ["away_red", "away", "red_cards", "RC"],
+  ["home_possession", "home", "ball_possession", "POS"],
+  ["away_possession", "away", "ball_possession", "POS"],
+  ["home_xg", "home", "xg.actual", "xG"],
+  ["away_xg", "away", "xg.actual", "xG"],
+  ["home_corners_1h", "first_half.home", "corner_kicks", "COR1H"],
+  ["away_corners_1h", "first_half.away", "corner_kicks", "COR1H"],
+  ["home_corners_2h", "second_half.home", "corner_kicks", "COR2H"],
+  ["away_corners_2h", "second_half.away", "corner_kicks", "COR2H"]
+];
+
+function read(file, fallback) {
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : fallback;
+}
+function write(file, value) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n", "utf8");
+}
+function normalize(value) {
+  return String(value || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i")
+    .replace(/[^a-z0-9]/g, "");
+}
+function number(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+function getPath(value, pathText) {
+  return pathText.split(".").reduce((current, key) => current == null ? null : current[key], value);
+}
+function eventTeam(event, side) {
+  const value = event[side + "_team"] || event[side];
+  return typeof value === "object"
+    ? value.name || value.display_name || value.short_name || ""
+    : String(value || "");
+}
+function eventTeamId(event, side) {
+  const value = event[side + "_team"] || event[side];
+  return value && typeof value === "object"
+    ? value.id ?? value.team_id ?? null
+    : event[side + "_team_id"] ?? null;
+}
+function eventDate(event) {
+  return String(event.event_date || event.date || event.kickoff || event.start_time || "").slice(0, 10);
+}
+function sameFixture(row, event) {
+  return normalize(row.home) === normalize(eventTeam(event, "home")) &&
+    normalize(row.away) === normalize(eventTeam(event, "away")) &&
+    String(row.date || "").slice(0, 10) === eventDate(event);
+}
+function statsFields(payload) {
+  const stats = payload?.stats || payload || {};
+  const result = {};
+  for (const [field, side, key] of FIELD_DEFS) {
+    result[field] = number(getPath(stats, side + "." + key));
+  }
+  return result;
+}
+function enrichHistoryRow(row, values, attemptedAt = new Date().toISOString()) {
+  let filled = 0;
+  const next = { ...row };
+  for (const [field, value] of Object.entries(values || {})) {
+    if (value === null || value === undefined) continue;
+    if (next[field] !== null && next[field] !== undefined && next[field] !== "") continue;
+    next[field] = value;
+    filled++;
+  }
+  next.bsd_stats_attempted_at = attemptedAt;
+  if (filled) next.bsd_stats_source = "BSD";
+  return { row: next, filled };
+}
+function buildTeamStats(teamName, teamId, values, side) {
+  const fields = FIELD_DEFS.filter(([, fieldSide]) => fieldSide === side);
+  const statistics = [];
+  for (const [name, , key, abbreviation] of fields) {
+    const value = values[name];
+    if (value === null || value === undefined) continue;
+    statistics.push({
+      name: key,
+      abbreviation,
+      value,
+      displayValue: String(value),
+      sourceProvider: "BSD"
+    });
+  }
+  return { teamId: teamId ?? null, team: teamName, statistics };
+}
+function mergeTeamStatistics(existing, incoming) {
+  const teams = new Map();
+  for (const team of existing || []) {
+    teams.set(normalize(team.team) || String(team.teamId || ""), team);
+  }
+  for (const team of incoming || []) {
+    const key = normalize(team.team) || String(team.teamId || "");
+    const previous = teams.get(key);
+    const stats = new Map((previous?.statistics || []).map(stat => [String(stat.name), stat]));
+    for (const stat of team.statistics || []) {
+      const old = stats.get(String(stat.name));
+      const oldKnown = old && (number(old.value) !== null || (old.displayValue !== null && old.displayValue !== undefined && old.displayValue !== ""));
+      if (!oldKnown) stats.set(String(stat.name), stat);
+    }
+    teams.set(key, {
+      ...(previous || {}),
+      ...team,
+      statistics: [...stats.values()]
+    });
+  }
+  return [...teams.values()];
+}
+function mergeArchiveStatistics(match, event, values, fetchedAt) {
+  const existing = match.statistics || {};
+  const incoming = [
+    buildTeamStats(eventTeam(event, "home"), eventTeamId(event, "home"), values, "home"),
+    buildTeamStats(eventTeam(event, "away"), eventTeamId(event, "away"), values, "away")
+  ].filter(team => team.statistics.length);
+  if (!incoming.length) return false;
+  const teamStatistics = mergeTeamStatistics(existing.teamStatistics, incoming);
+  const hasTeamStats = teamStatistics.some(team => (team.statistics || []).some(stat => number(stat.value) !== null));
+  match.statistics = {
+    ...existing,
+    source: existing.source ? existing.source.includes("BSD") ? existing.source : existing.source + " + BSD" : "BSD",
+    sourceProviders: [...new Set([...(existing.sourceProviders || []), "BSD"])],
+    fetchedAt,
+    available: existing.available === true || hasTeamStats,
+    statisticsStatus: hasTeamStats ? "available" : (existing.statisticsStatus || "not_returned"),
+    teamStatistics,
+    playerStatistics: existing.playerStatistics || [],
+    playerEvents: existing.playerEvents || []
+  };
+  match.bsdEventId = String(event.id);
+  match.lastBsdStatisticsAttemptAt = fetchedAt;
+  return true;
+}
+async function getJSON(pathname, params = {}) {
+  const url = new URL(BASE + pathname);
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== null && value !== undefined && value !== "") url.searchParams.set(key, String(value));
+  }
+  const response = await fetch(url, {
+    headers: { Authorization: "Token " + KEY, Accept: "application/json" },
+    signal: AbortSignal.timeout(25000)
+  });
+  const body = await response.text();
+  let payload;
+  try { payload = JSON.parse(body); } catch { throw new Error("BSD JSON geçersiz: HTTP " + response.status); }
+  if (!response.ok) throw new Error("BSD HTTP " + response.status + ": " + (payload.detail || payload.error || "İstek başarısız"));
+  return payload;
+}
+async function getPages(pathname, params = {}) {
+  const rows = [];
+  for (let offset = 0; ; offset += 200) {
+    const payload = await getJSON(pathname, { ...params, limit: 200, offset });
+    const page = Array.isArray(payload) ? payload : payload.results || [];
+    rows.push(...page);
+    if (Array.isArray(payload) || !payload.next || !page.length) break;
+  }
+  return rows;
+}
+function providerLeagueMatch(provider, config) {
+  const country = provider.country?.name || provider.country_name || provider.country || "";
+  const name = provider.name || provider.display_name || "";
+  const c = normalize(country);
+  const n = normalize(name);
+  if (config.slug === "den.1") return c.includes("denmark") && (n === "superliga" || n.includes("danishsuperliga"));
+  if (config.slug === "nor.1") return c.includes("norway") && n === "eliteserien";
+  return false;
+}
+async function runPool(items, worker, concurrency = 4) {
+  const results = [];
+  const failures = [];
+  let index = 0;
+  async function runWorker() {
+    while (index < items.length) {
+      const item = items[index++];
+      try { results.push(await worker(item)); }
+      catch (error) { failures.push({ id: item.id, error: error.message }); }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, runWorker));
+  return { results, failures };
+}
+function hasRecentAttempt(row, now = Date.now()) {
+  const stamp = Date.parse(row.bsd_stats_attempted_at || "");
+  return Number.isFinite(stamp) && now - stamp < RETRY_MS;
+}
+async function main() {
+  if (!KEY) {
+    console.log("BSD_API_KEY bulunamadı; Danimarka/Norveç istatistik zenginleştirmesi atlandı.");
+    return;
+  }
+  const latestPath = path.join(DATA, "latest.json");
+  const archivePath = path.join(DATA, "match-archive.json");
+  const litePath = path.join(DATA, "match-archive-lite.json");
+  const latest = read(latestPath, {});
+  const archive = read(archivePath, { matches: [] });
+  const config = read(path.join(DATA, "leagues.json"), { leagues: [] });
+  const statsHistory = latest.stats_history || {};
+  const archiveMatches = Array.isArray(archive.matches) ? archive.matches : [];
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
+  const from = "2026-01-01";
+  const providerLeagues = await getPages("/leagues/");
+  const summaries = [];
+
+  for (const slug of TARGETS) {
+    const league = (config.leagues || []).find(item => item.slug === slug);
+    if (!league) continue;
+    const providerLeague = providerLeagues.find(item => providerLeagueMatch(item, league));
+    if (!providerLeague?.id) {
+      summaries.push({ league: slug, status: "provider_league_not_found" });
+      continue;
+    }
+    const events = await getPages("/events/", {
+      league_id: providerLeague.id,
+      status: "finished",
+      date_from: from,
+      date_to: today
+    });
+    const rows = Array.isArray(statsHistory[slug]) ? statsHistory[slug] : [];
+    const candidates = events.filter(event => {
+      const row = rows.find(item => sameFixture(item, event));
+      return row && !hasRecentAttempt(row) &&
+        FIELD_DEFS.some(([field]) => row[field] === null || row[field] === undefined || row[field] === "");
+    });
+    const { results, failures } = await runPool(candidates, async event => {
+      const payload = await getJSON("/events/" + encodeURIComponent(event.id) + "/stats/");
+      return { event, values: statsFields(payload) };
+    }, 4);
+    let rowsEnriched = 0;
+    let archiveEnriched = 0;
+    const fetchedAt = new Date().toISOString();
+    for (const result of results) {
+      const row = rows.find(item => sameFixture(item, result.event));
+      if (row) {
+        const updated = enrichHistoryRow(row, result.values, fetchedAt);
+        Object.assign(row, updated.row);
+        rowsEnriched += updated.filled;
+      }
+      const archiveMatch = archiveMatches.find(match =>
+        match.leagueSlug === slug && sameFixture(match, result.event)
+      );
+      if (archiveMatch) {
+        if (mergeArchiveStatistics(archiveMatch, result.event, result.values, fetchedAt)) archiveEnriched++;
+      }
+    }
+    statsHistory[slug] = rows;
+    summaries.push({
+      league: slug,
+      providerLeagueId: providerLeague.id,
+      finishedEvents: events.length,
+      matchedRows: candidates.length,
+      statsRequests: results.length + failures.length,
+      rowsEnriched,
+      archiveMatchesEnriched: archiveEnriched,
+      failures: failures.length
+    });
+  }
+
+  latest.stats_history = statsHistory;
+  latest.stats_history_sources = {
+    ...(latest.stats_history_sources || {}),
+    BSD: { updatedAt: new Date().toISOString(), leagues: TARGETS, summaries }
+  };
+  write(latestPath, latest);
+  archive.updated_at = new Date().toISOString();
+  archive.matches = archiveMatches;
+  archive.total_matches = archiveMatches.length;
+  archive.matches_with_statistics = archiveMatches.filter(match => match.statistics?.available === true).length;
+  write(archivePath, archive);
+
+  const lite = read(litePath, { matches: [] });
+  const fullById = new Map(archiveMatches.map(match => [String(match.id), match]));
+  lite.matches = (lite.matches || []).map(match => {
+    const full = fullById.get(String(match.id));
+    if (!full?.statistics) return match;
+    return {
+      ...match,
+      statistics: {
+        available: full.statistics.available === true,
+        statisticsStatus: full.statistics.statisticsStatus || null,
+        source: full.statistics.source || null,
+        fetchedAt: full.statistics.fetchedAt || null,
+        teamStatistics: (full.statistics.teamStatistics || []).map(team => ({
+          teamId: team.teamId || null,
+          team: team.team || "",
+          statistics: (team.statistics || []).map(stat => ({
+            name: stat.name || "",
+            abbreviation: stat.abbreviation || null,
+            displayValue: stat.displayValue ?? null,
+            value: stat.value ?? null,
+            sourceProvider: stat.sourceProvider || null
+          }))
+        }))
+      }
+    };
+  });
+  write(litePath, lite);
+
+  const poolDir = path.join(DATA, "match-pool");
+  const poolIndexPath = path.join(poolDir, "index.json");
+  const poolIndex = read(poolIndexPath, { matches: [] });
+  const poolById = new Map((poolIndex.matches || []).map(item => [String(item.id), item]));
+  for (const match of archiveMatches) {
+    if (!TARGETS.includes(match.leagueSlug)) continue;
+    const folder = String(match.leagueSlug).replace(/[^a-z0-9._-]/gi, "_");
+    const file = String(match.id).replace(/[^a-z0-9._-]/gi, "_") + ".json";
+    write(path.join(poolDir, folder, file), match);
+    const item = poolById.get(String(match.id));
+    if (item) {
+      item.statisticsAvailable = match.statistics?.available === true;
+      item.teamStatisticsCount = (match.statistics?.teamStatistics || []).length;
+      item.playerStatisticsCount = (match.statistics?.playerStatistics || []).length;
+      item.playerEventsCount = (match.statistics?.playerEvents || []).length;
+    }
+  }
+  poolIndex.updated_at = new Date().toISOString();
+  poolIndex.matches = [...poolById.values()];
+  poolIndex.matches_with_statistics = poolIndex.matches.filter(item => item.statisticsAvailable).length;
+  write(poolIndexPath, poolIndex);
+
+  console.log("BSD LİG İSTATİSTİK ZENGİNLEŞTİRMESİ");
+  console.log(JSON.stringify(summaries, null, 2));
+}
+if (require.main === module) {
+  main().catch(error => { console.error("BSD istatistik zenginleştirme hatası:", error); process.exit(1); });
+}
+module.exports = {
+  normalize, number, getPath, eventDate, sameFixture, statsFields,
+  enrichHistoryRow, buildTeamStats, mergeTeamStatistics, mergeArchiveStatistics
+};
