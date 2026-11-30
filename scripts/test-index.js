@@ -117,6 +117,9 @@ assert.match(html, /match && match\.id && match\.leagueSlug && match\.home && ma
 assert.match(html, /counts\.has\(String\(league\.slug\)\)/, "Oranı olmayan ancak fikstürü bulunan ligler katalogda kalmalı.");
 assert.match(html, /allVisibleLeagues\.length/, "Dinamik keşfedilen ligler toplam lig sayısına katılmalı.");
 assert.match(html, /function getMatchCountry\(match\)/, "Yeni ligler ülke alanına göre gruplanmalı.");
+assert.match(html, /const countryGroups = new Map\(\)/, "Maçlar ülke, lig ve takım sırasıyla gruplanmalı.");
+assert.match(html, /getMatchCountry\(match\)[\s\S]*getLeague\(match\)/, "Ülke ve lig bilgisi maç verisinden sınıflandırılmalı.");
+assert.doesNotMatch(html, /if \(!isKnownLeagueMatch\(match\)\) return false/, "Takımlar yalnızca katalog kaydı yok diye maç listesinden atılmamalı.");
 assert.match(html, /countryByLeagueCode/, "Yeni ligler ülke kodundan ülkeye eşlenmeli.");
 assert.match(html, /"Polonya":"🇵🇱"/, "Yeni ülke bayrakları katalogda bulunmalı.");
 assert.match(html, /String\(match\.leagueSlug\) === String\(selectedLeague\)/, "Aynı isimli ligler slug üzerinden ayrıştırılmalı.");
