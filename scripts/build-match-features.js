@@ -180,9 +180,15 @@ function summarize(records, sampleSize) {
     averagePoints: average(points),
     averages,
     rates,
-    sampleCoverage: selected.length ? Number((Math.min(
-      ...AVERAGE_FIELDS.map(field => selected.filter(row => row[field] !== null).length)
-    ) / selected.length).toFixed(2)) : 0
+    goalCoverage: selected.length ? Number((Math.min(
+      ...["gf", "ga", "htFor", "htAgainst", "secondFor", "secondAgainst"]
+        .map(field => selected.filter(row => row[field] !== null).length)
+    ) / selected.length).toFixed(2)) : 0,
+    statisticsCoverage: selected.length ? Number((
+      AVERAGE_FIELDS.reduce((sum, field) =>
+        sum + selected.filter(row => row[field] !== null).length, 0
+      ) / (selected.length * AVERAGE_FIELDS.length)
+    ).toFixed(2)) : 0
   };
 }
 
@@ -362,7 +368,7 @@ function buildFeatures(latest, archive) {
   }
   return {
     generatedAt: new Date().toISOString(),
-    engineVersion: "1.4.0-league-baseline",
+    engineVersion: "1.5.0-data-coverage",
     fixtureCount: fixtures.length,
     leagues: Object.keys(coverage).length,
     fixturesByLeague: coverage,
