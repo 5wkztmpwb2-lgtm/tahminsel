@@ -2262,6 +2262,49 @@ function getOddsMarkets(match, modelMarkets) {
 }
 
 
+function buildPlayerBetMarkets(match, insightData) {
+  const reference = insightData?.matches?.[String(match?.id)];
+  if (!reference) return [];
+  const definitions = [
+    { key: "player_goal", list: "goalCandidates", field: "goalProbability", title: "Gol Atar", yes: "Gol Atar", no: "Gol Atmaz" },
+    { key: "player_assist", list: "assistCandidates", field: "assistProbability", title: "Asist Yapar", yes: "Asist Yapar", no: "Asist Yapmaz" },
+    { key: "player_card", list: "cardCandidates", field: "cardProbability", title: "Kart Görür", yes: "Kart Görür", no: "Kart Görmez" }
+  ];
+  const output = [];
+  for (const side of ["home", "away"]) {
+    const teamKey = reference[side + "Key"];
+    const team = teamKey ? insightData.teams?.[teamKey] : null;
+    if (!team) continue;
+    for (const definition of definitions) {
+      for (const player of team[definition.list] || []) {
+        const rawProbability = player?.[definition.field];
+        if (rawProbability === null || rawProbability === undefined || !Number.isFinite(Number(rawProbability))) continue;
+        const probability = Math.max(0, Math.min(100, Number(rawProbability)));
+        const samples = Number(player.appearances ?? player.matchesWithEvent) || 0;
+        if (!player.name || samples < 1) continue;
+        output.push({
+          category: "Oyuncu Bahisleri",
+          name: player.name + " · " + definition.title,
+          source: "Oyuncu geçmişi · " + (player.team || team.team),
+          market_key: definition.key,
+          source_market_key: definition.key,
+          description: player.name,
+          playerName: player.name,
+          bookmaker: null,
+          modelOnly: true,
+          samples,
+          outcomeCount: 2,
+          outcomes: [
+            makeOutcome(definition.yes, probability / 100),
+            makeOutcome(definition.no, 1 - probability / 100)
+          ]
+        });
+      }
+    }
+  }
+  return output;
+}
+
 function getMarkets(match) {
   const original = Array.isArray(match.markets)
     ? match.markets
@@ -2380,6 +2423,7 @@ function getMarkets(match) {
   }
 
   markets.push(...statsMarkets(match, rows, feature, goalDistribution));
+  markets.push(...buildPlayerBetMarkets(match, playerInsightData));
   markets.push(...original);
 
   const oddsMarkets = getOddsMarkets(match, markets);
@@ -2791,7 +2835,7 @@ function renderMatch() {
     ...bookmakerMarkets,
     ...modelOnlyMarkets.filter(market =>
       market.market_key === "halftime_fulltime" ||
-      ["Gol", "KG", "İlk Yarı", "İkinci Yarı"].includes(market.category)
+      ["Gol", "KG", "İlk Yarı", "İkinci Yarı", "Oyuncu Bahisleri"].includes(market.category)
     )
   ];
 
