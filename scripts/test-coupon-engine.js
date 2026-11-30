@@ -21,6 +21,7 @@ const performanceSource = fs.readFileSync("scripts/update-bot-performance.js","u
 assert.match(performanceSource,/isHomeFirstHalfGoals/);
 assert.match(performanceSource,/isAwayFirstHalfGoals/);
 assert.match(performanceSource,/sideMatches/);
+assert.match(performanceSource,/archiveHistoryByLeague/,"Arşiv geçmişi lig bazında indekslenmeli; her maç için tüm arşiv tekrar taranmamalı.");
 assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
 assert.match(performanceSource,/modelType === "iyms"/);
 assert.match(performanceSource,/Number\(row\.point\) === 0/);
