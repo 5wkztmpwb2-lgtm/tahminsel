@@ -64,7 +64,7 @@ function countryOf(event) {
   const direct = [
     event.COUNTRYNAME, event.COUNTRY_NAME, event.COUNTRY,
     event.CN, event.COUNTRYTITLE, event.COUNTRY_TITLE,
-    event.COUNTRYDESC, event.COUNTRY_DESC, event.NATION
+    event.COUNTRYDESC, event.COUNTRY_DESC, event.NATION, event.CC
   ];
   for (const raw of direct) {
     if (typeof raw !== "string" || !raw.trim() || /^\d+$/.test(raw.trim())) continue;
