@@ -103,6 +103,13 @@ async function main() {
   }
   console.log("BÜLTEN API AYRINTILARI:", bulletinContexts.length);
   for (const item of bulletinContexts) console.log(item);
+  const chunk = sourceFiles.find(item => /nsnBulletinGlobalChunk/i.test(item.url));
+  if (chunk) {
+    for (const term of ["GetPreBulten", "var u=", "GetFilteredEvents"]) {
+      const at = chunk.source.indexOf(term);
+      if (at >= 0) console.log("NESİNE KOD BLOĞU " + term + ":", chunk.source.slice(Math.max(0, at - 900), Math.min(chunk.source.length, at + 2100)));
+    }
+  }
   console.log("OLASI BAHİS API ROTALARI:", candidates.size);
   for (const item of [...candidates].slice(0, 160)) console.log(item);
   if (!candidates.size) console.log("Açık API rotası bulunamadı; ağ çağrısı keşfi gerekiyor.");
