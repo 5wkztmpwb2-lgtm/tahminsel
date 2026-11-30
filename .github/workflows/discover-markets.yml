@@ -9,6 +9,9 @@ on:
       - "scripts/bsd-market-odds.js"
       - "scripts/discover-markets.js"
       - "scripts/nesine-market-odds.js"
+      - "scripts/merge-bsd-fixtures.js"
+      - "scripts/iddaa-market-odds.js"
+      - "scripts/report-market-counts.js"
       - ".github/workflows/discover-markets.yml"
   workflow_run:
     workflows:
