@@ -33,7 +33,7 @@ const LEAGUE_ALIASES = {
   "ned.1":["eredivisie"],"ned.2":["eerstedivisie"],"ned.3":["tweededivisie"],
   "por.1":["primeiraliga","ligaportugal"],"por.2":["ligaportugal2"],
   "bel.1":["proleague","firstdivisiona"],"nor.1":["eliteserien"],
-  "nor.2":["1division","obosligaen"],"nor.3":["3division"],
+  "nor.2":["1division","1divisjon","firstdivision","obosligaen"],"nor.3":["2division","2divisjon","seconddivision","postnordligaen","3division","thirddivision"],
   "swe.1":["allsvenskan"],"swe.2":["superettan"],"fin.1":["veikkausliiga"],
   "den.1":["superliga","danishsuperliga"],"sco.1":["premiership","scottishpremiership"],
   "sco.2":["championship"],"sco.3":["leagueone"],"sco.4":["leaguetwo"],
