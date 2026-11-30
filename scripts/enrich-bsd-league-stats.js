@@ -67,10 +67,21 @@ function eventTeamId(event, side) {
 function eventDate(event) {
   return String(event.event_date || event.date || event.kickoff || event.start_time || "").slice(0, 10);
 }
+function sameTeam(a, b) {
+  const left = normalize(a);
+  const right = normalize(b);
+  return left === right || (
+    Math.min(left.length, right.length) >= 4 &&
+    (left.includes(right) || right.includes(left))
+  );
+}
 function sameFixture(row, event) {
-  return normalize(row.home) === normalize(eventTeam(event, "home")) &&
-    normalize(row.away) === normalize(eventTeam(event, "away")) &&
-    String(row.date || "").slice(0, 10) === eventDate(event);
+  const rowDate = Date.parse(String(row.date || "").slice(0, 10));
+  const matchDate = Date.parse(eventDate(event));
+  return sameTeam(row.home, eventTeam(event, "home")) &&
+    sameTeam(row.away, eventTeam(event, "away")) &&
+    Number.isFinite(rowDate) && Number.isFinite(matchDate) &&
+    Math.abs(rowDate - matchDate) <= 24 * 60 * 60 * 1000;
 }
 function statsFields(payload) {
   const stats = payload?.stats || payload || {};
@@ -185,7 +196,7 @@ function providerLeagueMatch(provider, config) {
   const name = provider.name || provider.display_name || "";
   const c = normalize(country);
   const n = normalize(name);
-  if (config.slug === "den.1") return c.includes("denmark") && (n === "superliga" || n.includes("danishsuperliga"));
+  if (config.slug === "den.1") return c.includes("denmark") && (n.includes("superliga"));
   if (config.slug === "nor.1") return c.includes("norway") && n === "eliteserien";
   return false;
 }
