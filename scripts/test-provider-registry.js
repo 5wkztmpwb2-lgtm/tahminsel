@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const {
   observationKey, deduplicateObservations, selectObservation,
-  canProviderWriteField, PROVIDERS, FIELD_POLICY
+  canProviderWriteField, PROVIDERS, FIELD_POLICY, LEAGUE_FIELD_POLICY
 } = require("./provider-registry");
 
 const base = {
@@ -52,8 +52,13 @@ assert.equal(missing.status, "missing", "Null is missing, not zero");
 assert.equal(canProviderWriteField("bsd", "odds"), true);
 assert.equal(canProviderWriteField("apiFootball", "odds"), false);
 assert.equal(canProviderWriteField("highlightly", "fixture"), false);
+assert.equal(canProviderWriteField("bsd", "shots", "den.1"), true);
+assert.equal(canProviderWriteField("bsd", "shots", "nor.1"), true);
+assert.equal(canProviderWriteField("bsd", "shots", "nor.2"), false, "BSD stats approval must remain league-scoped.");
+assert.equal(canProviderWriteField("bsd", "shots"), false, "Unapproved leagues must not inherit BSD stats ownership.");
 assert.deepEqual(FIELD_POLICY.odds, ["bsd"]);
 assert.equal(PROVIDERS.bsd.production, true);
-assert.equal(Object.values(PROVIDERS).filter(p => p.production && p.role !== "fixtures_markets_odds").length, 0);
+assert.equal(Object.values(PROVIDERS).filter(p => p.production && !p.role.startsWith("fixtures_markets_odds")).length, 0);
+assert.deepEqual(LEAGUE_FIELD_POLICY["den.1"].shots, ["bsd"]);
 
 console.log("Provider registry tests: PASS");
