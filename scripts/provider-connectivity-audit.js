@@ -53,7 +53,54 @@ async function keyed(name, key, url, headers) {
   return { ...result, status: result.status === "reachable" && result.json ? "api_ok" : result.status };
 }
 
-async function main() {
+
+function normalizeTeamName(value) {
+  return String(value || "").toLowerCase().normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+}
+
+async function benchmarkFootyStatsArchiveLink() {
+  const response = await fetch(
+    "https://api.football-data-api.com/league-matches?key=example&season_id=12325&max_per_page=5",
+    { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) }
+  );
+  if (!response.ok) return { provider: "footyStats_bsd_archive_match_link", status: "http_error", httpStatus: response.status };
+  const payload = await response.json();
+  const rows = Array.isArray(payload?.data) ? payload.data : [];
+  const archive = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "match-archive.json"), "utf8"));
+  const archived = Array.isArray(archive.matches) ? archive.matches : [];
+  const matches = rows.map(row => {
+    const kickoff = numberOrNull(row.date_unix);
+    const home = normalizeTeamName(row.home_name);
+    const away = normalizeTeamName(row.away_name);
+    const found = archived.find(item => {
+      const archivedTime = Date.parse(item.date || "");
+      return home && away &&
+        normalizeTeamName(item.home) === home &&
+        normalizeTeamName(item.away) === away &&
+        kickoff !== null && Number.isFinite(archivedTime) &&
+        Math.abs(archivedTime - kickoff * 1000) <= 36 * 60 * 60 * 1000;
+    });
+    return { home: row.home_name || null, away: row.away_name || null, matched: Boolean(found) };
+  });
+  const matched = matches.filter(item => item.matched).length;
+  return {
+    provider: "footyStats_bsd_archive_match_link",
+    status: "benchmark_completed",
+    sampleCount: matches.length,
+    matchedCount: matched,
+    unmatchedCount: matches.length - matched,
+    matchRatePercent: matches.length ? Number((matched * 100 / matches.length).toFixed(1)) : 0,
+    matchingRule: "home/away orientation + normalized team names + kickoff within 36 hours"
+  };
+}
+
+function numberOrNull(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+\nasync function main() {
   const checks = [];
 
   // Public documented sample key validates response shape; a real account key is optional.
@@ -66,6 +113,7 @@ async function main() {
     "footyStats_demo_match_stats",
     "https://api.football-data-api.com/league-matches?key=example&season_id=12325&max_per_page=5"
   ));
+  checks.push(await benchmarkFootyStatsArchiveLink());
   checks.push(await keyed(
     "footyStats_account",
     process.env.FOOTYSTATS_API_KEY,
