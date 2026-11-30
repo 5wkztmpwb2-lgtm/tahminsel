@@ -305,10 +305,13 @@ const candidateMatches=[...candidateMap.values()];
 const matches=[...(latest.matches||[]),...(archive.matches||[]),...candidateMatches];
 const byId=new Map(matches.map(m=>[String(m.id),m]));
 const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
-let created=0,settled=0;
+const PICK_CUTOFF_MS=12*60*60*1000;
+let created=0,settled=0,skippedInsideCutoff=0;
 for(const m of candidateMatches){
  if(m.completed||!m.id||!m.home||!m.away)continue;
  const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now())continue;
+ // Maç başlamadan en az 12 saat önce tercih havuzu kapanır.
+ if(kickoff-Date.now()<=PICK_CUTOFF_MS){skippedInsideCutoff++;continue;}
  const feature=features.features?.[String(m.id)]||null;
  const baseRows=latest.stats_history?.[m.leagueSlug]||[];
  const archiveRows=(archive.matches||[]).filter(x=>x.completed&&x.leagueSlug===m.leagueSlug&&String(x.date||"").slice(0,10)<String(m.date||"").slice(0,10)&&x.statistics?.statisticsStatus==="available").map(x=>({date:String(x.date).slice(0,10),home:x.home,away:x.away,ft_home:x.homeScore,ft_away:x.awayScore,ht_home:null,ht_away:null}));
@@ -378,7 +381,7 @@ const snapshotsThisScope=file.snapshots.filter(s=>upcoming.some(m=>String(m.id)=
 const snapshotKeys=new Set(snapshotsThisScope.filter(s=>s.sourceProvider!=="Tahminsel").map(s=>[s.matchId,s.sourceIdentity].join("|")));
 const trackedGroups=new Set([...availableGroups].filter(key=>snapshotKeys.has(key)));
 const trackedMatchesWithOdds=new Set([...trackedGroups].map(key=>key.split("|")[0]));
-file.summary={total:file.snapshots.length,pending:file.snapshots.filter(x=>x.status==="pending").length,settled:file.snapshots.filter(x=>x.status==="settled").length,correct:file.snapshots.filter(x=>x.result==="correct").length,wrong:file.snapshots.filter(x=>x.result==="wrong").length,createdThisRun:created,settledThisRun:settled,uniqueMatches:new Set(file.snapshots.map(x=>x.matchId)).size,sourceSummary,oddsMarketsTracked:file.snapshots.filter(x=>x.sourceProvider&&x.sourceProvider!=="Tahminsel").length,oneSidedOddsPicks:file.snapshots.filter(x=>x.oneSidedMarket===true).length,coverage:{upcomingMatches:upcoming.length,matchesWithOdds:matchesWithOddsSet.size,matchesWithTrackedOdds:trackedMatchesWithOdds.size,availableOddsGroups:availableGroups.size,trackedOddsGroups:trackedGroups.size,untrackedOddsGroups:Math.max(0,availableGroups.size-trackedGroups.size),oneSidedOddsGroups:oneSidedGroups.size,matchesWithAnyPick:new Set(snapshotsThisScope.map(s=>s.matchId)).size,matchesWithoutAnyPick:upcoming.filter(m=>!snapshotsThisScope.some(s=>String(s.matchId)===String(m.id))).length}};
+file.summary={total:file.snapshots.length,pending:file.snapshots.filter(x=>x.status==="pending").length,settled:file.snapshots.filter(x=>x.status==="settled").length,correct:file.snapshots.filter(x=>x.result==="correct").length,wrong:file.snapshots.filter(x=>x.result==="wrong").length,createdThisRun:created,settledThisRun:settled,uniqueMatches:new Set(file.snapshots.map(x=>x.matchId)).size,sourceSummary,oddsMarketsTracked:file.snapshots.filter(x=>x.sourceProvider&&x.sourceProvider!=="Tahminsel").length,oneSidedOddsPicks:file.snapshots.filter(x=>x.oneSidedMarket===true).length,coverage:{upcomingMatches:upcoming.length,matchesWithOdds:matchesWithOddsSet.size,matchesWithTrackedOdds:trackedMatchesWithOdds.size,availableOddsGroups:availableGroups.size,trackedOddsGroups:trackedGroups.size,untrackedOddsGroups:Math.max(0,availableGroups.size-trackedGroups.size),oneSidedOddsGroups:oneSidedGroups.size,matchesWithAnyPick:new Set(snapshotsThisScope.map(s=>s.matchId)).size,matchesWithoutAnyPick:upcoming.filter(m=>!snapshotsThisScope.some(s=>String(s.matchId)===String(m.id))).length,matchesInside12HourCutoff:allUpcoming.length-upcoming.length,skippedInsideCutoff}};
 const performanceGroups=new Map();
 for(const row of file.snapshots){
  const key=[row.marketKey,row.point??"",row.sourceProvider||"Tahminsel",row.bookmaker||"",norm(row.description||"")].join("|");
