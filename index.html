@@ -2473,7 +2473,12 @@ function renderMatch() {
   // Bot kararları yalnızca API'nin sunduğu gerçek pazarların seçimlerini işaretlemek için kullanılır.
   // Bot kararları, API pazarlarının veya seçeneklerinin ekranda görünmesini filtrelemez.
   const visibleBotDecisions = botDecisions;
-  const playerInsight = playerInsightData.matches?.[String(match.id)] || null;
+  const playerInsightRef = playerInsightData.matches?.[String(match.id)] || null;
+  const playerInsight = playerInsightRef ? {
+    home: playerInsightRef.homeKey ? playerInsightData.teams?.[playerInsightRef.homeKey] || null : null,
+    away: playerInsightRef.awayKey ? playerInsightData.teams?.[playerInsightRef.awayKey] || null : null,
+    available: playerInsightRef.available === true
+  } : null;
   const showPlayerInsights = selectedCategory === "Tümü" || selectedCategory === "Oyuncu";
   const playerInsightHtml = (() => {
     if (!showPlayerInsights) return "";
