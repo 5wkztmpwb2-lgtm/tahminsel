@@ -2,6 +2,12 @@ name: Tahminsel Bot Başarı Takibi
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update-bot-performance.js"
+      - ".github/workflows/bot-performance.yml"
+      - "data/latest.json"
+      - "data/match-features.json"
   schedule:
     - cron: "17 * * * *"
 
