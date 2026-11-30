@@ -8,6 +8,7 @@ on:
       - ".github/workflows/bot-performance.yml"
       - "data/latest.json"
       - "data/match-features.json"
+      - "data/market-odds.json"
   schedule:
     - cron: "17 * * * *"
 
