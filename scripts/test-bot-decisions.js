@@ -456,6 +456,8 @@ assert.ok(oddsOnlyDecision.pick, "Model geçmişi bulunmayan iki taraflı sağla
 assert.equal(oddsOnlyDecision.pick.selection, "Over");
 assert.equal(oddsOnlyDecision.pick.probabilitySource, "Oranlardan türetilen olasılık");
 assert.equal(oddsOnlyDecision.pick.expectedValue, null, "Model olasılığı yoksa EV uydurulmamalı.");
+assert.equal(oddsOnlyDecision.pick.modelProbability, null, "Oran olasılığı model olasılığı diye gösterilmemeli.");
+assert.ok(oddsOnlyDecision.pick.marketProbability > 0, "Normalize oran olasılığı ayrı alanda korunmalı.");
 
 const oneSidedMarkets = Bot.joinModelAndOdds(
   [],
