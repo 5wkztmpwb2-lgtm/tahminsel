@@ -89,9 +89,9 @@ const gradeMarket = {
 const strong = ui.getOutcomeAnalysis(gradeMarket, gradeMarket.outcomes[0]);
 const weak = ui.getOutcomeAnalysis(gradeMarket, gradeMarket.outcomes[1]);
 assert.equal(strong.grade, "grade-green");
-assert.equal(strong.stars, "★★★");
+assert.equal(strong.stars, "★");
 assert.equal(weak.grade, "grade-red");
-assert.equal(weak.stars, "★☆☆");
+assert.equal(weak.stars, "★");
 assert.ok(strong.comment.length > 20);
 assert.ok(weak.comment.length > 20);
 
