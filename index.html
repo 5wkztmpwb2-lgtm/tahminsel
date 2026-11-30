@@ -1295,8 +1295,10 @@ function buildHalfTimeFullTimeMarket(match, rows) {
   return {
     category: "İY/MS",
     name: "Model · İY/MS",
-    source: "İlk ve ikinci yarı gol dağılımı",
+    market_key: "halftime_fulltime",
     marketKey: "halftime_fulltime",
+    outcomeCount: 9,
+    source: "İlk ve ikinci yarı gol dağılımı",
     samples: Math.min(first.nHome, first.nAway, second.nHome, second.nAway),
     outcomes: Object.entries(result).map(([name, value]) =>
       makeOutcome(name, value / total)
@@ -2518,7 +2520,7 @@ function renderMatch() {
     if (/player|oyuncu|assists|scorer/.test(source)) return "Oyuncu";
     return decision.category || "Diğer";
   }
-  const botCategoryOrder = ["Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
+  const botCategoryOrder = ["İY/MS", "Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
   // Yalnızca modelin gerçek seçim ürettiği pazarlar listeye alınır.
   const botMarketRows = botDecisions
     .filter(decision => decision.pick && decision.pick.selection)
@@ -2544,7 +2546,7 @@ function renderMatch() {
 
   // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
   const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...botDecisionGroups.map(group => group.category), ...(playerInsight?.available ? ["Oyuncu"] : [])])];
-  const priorityCategories = ["Tümü", "Gol", "KG", "Skor", "Oyuncu", "Takım", "Korner", "Kart", "Şut"];
+  const priorityCategories = ["Tümü", "İY/MS", "Gol", "KG", "Skor", "Oyuncu", "Takım", "Korner", "Kart", "Şut"];
   const categories = [...priorityCategories, ...availableCategories.filter(category => !priorityCategories.includes(category)).sort((a,b) => a.localeCompare(b,"tr"))];
   if (!categories.includes(selectedCategory)) selectedCategory = "Tümü";
   const filtered = selectedCategory === "Tümü" ? visibleMarkets : visibleMarkets.filter(market => (market.category || "Diğer") === selectedCategory);
