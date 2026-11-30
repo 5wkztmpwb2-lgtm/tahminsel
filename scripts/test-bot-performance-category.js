@@ -28,6 +28,10 @@ assert.equal(category("Oyuncu Gol Atar mı?", "", "Evet"), "Oyuncu Bahisleri");
 assert.equal(category("Oyuncu Bahisleri", "odds:nesine_market_799", "Dany Jean 1+"), "Oyuncu Bahisleri");
 assert.equal(category("Maç Özel Bahisleri"), "Özel Bahisler");
 assert.equal(category("Kombine İstatistik Bahisleri"), "Özel Bahisler");
+assert.equal(category("Çifte Şans"), "Gol ve Maç Sonucu");
+assert.equal(category("İY", "odds:bilyoner_iy"), "Gol ve Maç Sonucu");
+assert.equal(category("Hangi Takım Tur Atlar?"), "Gol ve Maç Sonucu");
+assert.equal(category("1.Y Puan ({{SOV}})"), "Gol ve Maç Sonucu");
 for (const market of ["Çifte Şans", "ÇŞ / KG", "İY", "1. Yarı Sonucu", "2. Yarı Sonucu", "Tek / Çift", "1. Yarı Tek/Çift", "Hnd. MS ({{AH}})", "asian_handicap", "MS / 2,5", "1. Yarı Skoru", "Maç Skoru", "Hangi Takım Kaç Farkla Kazanır?"]) {
   assert.equal(category(market), "Gol ve Maç Sonucu", market + " gol/maç sonucu kategorisinde sayılmalı.");
 }
