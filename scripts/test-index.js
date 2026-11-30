@@ -57,6 +57,8 @@ const botOverviewMarkup = html.slice(botOverviewStart, botOverviewEnd);
 assert.match(botOverviewMarkup, /BOTUN SON SEÇİMİ/, "Bot ekranında her pazar için son seçim etiketi gösterilmeli.");
 assert.doesNotMatch(botOverviewMarkup, /bot-overview-prob|bot-overview-risk|modelProbability|riskPercent/, "Bot tercih ekranında alt alta olasılık ve risk yüzdeleri gösterilmemeli.");
 assert.match(botOverviewMarkup, /SON SEÇİM YOK/, "Seçim üretilemeyen pazarlarda durum açıkça gösterilmeli.");
+assert.match(botOverviewMarkup, /players\.slice\(0, 1\)/, "Oyuncu pazarlarında yalnızca en üst sıradaki son tercih gösterilmeli.");
+assert.doesNotMatch(botOverviewMarkup, /probabilityLabel = hasProbability|toFixed\(1\).*%/, "Oyuncu tercihleri de yüzde yığını göstermemeli.");
 
 assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
