@@ -41,8 +41,6 @@ jobs:
         run: node scripts/merge-bsd-fixtures.js
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
-      - name: Nesine bahis API rotalarını keşfet
-        run: node scripts/discover-markets.js
       - name: Nesine gerçek futbol bahis pazarlarını ve oranlarını çek
         run: node scripts/nesine-market-odds.js
       - name: BSD gerçek oranlarını ve pazarları çek
