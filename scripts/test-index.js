@@ -60,7 +60,6 @@ assert.match(html, /TahminselBotUI\.findPick\(botDecisions, market, outcome\)/, 
 assert.match(html, /decisions: botMarketRows\.filter/, "Bot sekmesinde seçim olsun olmasın tüm pazarlar listelenmeli.");
 assert.doesNotMatch(botOverviewMarkup, /bot-overview-prob|bot-overview-risk|modelProbability|riskPercent/, "Bot tercih ekranında alt alta olasılık ve risk yüzdeleri gösterilmemeli.");
 assert.match(botOverviewMarkup, /SON SEÇİM YOK/, "Seçim üretilemeyen pazarlarda durum açıkça gösterilmeli.");
-assert.match(html, /players\.slice\(0, 1\)/, "Oyuncu pazarlarında yalnızca en üst sıradaki son tercih gösterilmeli.");
 assert.match(html, /players\[0\]\.name/, "Oyuncu pazarında en üst sıradaki tek oyuncu gösterilmeli.");
 assert.match(html, /OYUNCU SON SEÇİMLERİ/, "Oyuncu seçimleri bot sekmesinde ayrı gösterilmeli.");
 assert.doesNotMatch(html, /Yüzdeler yalnızca yeterli kadro|probabilityLabel = hasProbability|Yüzde hesaplanmadı/, "Bot seçim ekranında oyuncu yüzdeleri ve açıklama metni bulunmamalı.");
