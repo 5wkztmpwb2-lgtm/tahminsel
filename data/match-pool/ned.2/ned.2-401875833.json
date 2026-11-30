@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:47.717Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:47:02.332Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "10597",
+        "teamId": 8001,
         "team": "Jong Ajax",
         "statistics": [
           {
@@ -278,11 +278,67 @@
               "displayValue": "22",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 13,
+            "displayValue": "13",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 8,
+            "displayValue": "8",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 16,
+            "displayValue": "16",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 59,
+            "displayValue": "59",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 2.9,
+            "displayValue": "2.9",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "3708",
+        "teamId": 182,
         "team": "Heracles Almelo",
         "statistics": [
           {
@@ -537,6 +593,62 @@
               "displayValue": "22",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 25,
+            "displayValue": "25",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 18,
+            "displayValue": "18",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 41,
+            "displayValue": "41",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 3.14,
+            "displayValue": "3.14",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -882,10 +994,18 @@
         "period": 2,
         "text": "Fodé Fofana (Heracles Almelo) Goal at 88'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.928Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:47.717Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.717Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.717Z",
+  "bsdEventId": "649531",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:47:02.332Z",
+  "ht_home": 1,
+  "ht_away": 3,
+  "halfTimeScoreSource": "BSD"
 }

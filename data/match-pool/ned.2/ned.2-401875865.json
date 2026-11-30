@@ -16,8 +16,8 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:51:03.278Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:47:02.332Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
@@ -282,7 +282,7 @@
         ]
       },
       {
-        "teamId": "141",
+        "teamId": 173,
         "team": "NAC Breda",
         "statistics": [
           {
@@ -537,6 +537,124 @@
               "displayValue": "13",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 31,
+            "displayValue": "31",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 66,
+            "displayValue": "66",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          }
+        ]
+      },
+      {
+        "teamId": 7891,
+        "team": "Jong PSV Eindhoven",
+        "statistics": [
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 21,
+            "displayValue": "21",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 34,
+            "displayValue": "34",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.21,
+            "displayValue": "0.21",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -826,10 +944,18 @@
         "period": 2,
         "text": "Fredrik Jensen (NAC Breda) Substitution at 83'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.962Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:51:03.278Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.278Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.278Z",
+  "bsdEventId": "649498",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:47:02.332Z",
+  "ht_home": 0,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }

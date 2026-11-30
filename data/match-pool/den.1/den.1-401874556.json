@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:56.801Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:46:35.209Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "572",
+        "teamId": 127,
         "team": "FC Midtjylland",
         "statistics": [
           {
@@ -278,11 +278,67 @@
               "displayValue": "21",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 21,
+            "displayValue": "21",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 64,
+            "displayValue": "64",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 2.46,
+            "displayValue": "2.46",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "8118",
+        "teamId": 1378,
         "team": "Sønderjyske Fodbold",
         "statistics": [
           {
@@ -537,6 +593,62 @@
               "displayValue": "63",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 10,
+            "displayValue": "10",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 20,
+            "displayValue": "20",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 36,
+            "displayValue": "36",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.83,
+            "displayValue": "0.83",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -882,10 +994,18 @@
         "period": 2,
         "text": "Brynjar Bjarnason (Sønderjyske Fodbold) Yellow Card at 89'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:56.801Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.801Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.801Z",
+  "bsdEventId": "221554",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:46:35.209Z",
+  "ht_home": 1,
+  "ht_away": 1,
+  "halfTimeScoreSource": "BSD"
 }

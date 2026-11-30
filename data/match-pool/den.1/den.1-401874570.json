@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:57.780Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:46:35.209Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "7853",
+        "teamId": 2372,
         "team": "AGF",
         "statistics": [
           {
@@ -278,11 +278,67 @@
               "displayValue": "28",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 16,
+            "displayValue": "16",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 10,
+            "displayValue": "10",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 59,
+            "displayValue": "59",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 2.21,
+            "displayValue": "2.21",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "3585",
+        "teamId": 3444,
         "team": "AC Horsens",
         "statistics": [
           {
@@ -537,6 +593,62 @@
               "displayValue": "25",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 12,
+            "displayValue": "12",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 23,
+            "displayValue": "23",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 41,
+            "displayValue": "41",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.61,
+            "displayValue": "0.61",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -826,10 +938,18 @@
         "period": 2,
         "text": "Rasmus Carstensen (AGF) Substitution at 90'+3'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.954Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:57.780Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.780Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.780Z",
+  "bsdEventId": "221552",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:46:35.209Z",
+  "ht_home": 0,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }

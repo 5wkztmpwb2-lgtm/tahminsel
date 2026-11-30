@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:52.694Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:47:02.332Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "3732",
+        "teamId": 3204,
         "team": "FC Eindhoven",
         "statistics": [
           {
@@ -278,11 +278,67 @@
               "displayValue": "34",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 40,
+            "displayValue": "40",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.27,
+            "displayValue": "1.27",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "155",
+        "teamId": 1323,
         "team": "RKC Waalwijk",
         "statistics": [
           {
@@ -537,6 +593,62 @@
               "displayValue": "11",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 18,
+            "displayValue": "18",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 60,
+            "displayValue": "60",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.41,
+            "displayValue": "1.41",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -882,10 +994,18 @@
         "period": 2,
         "text": "Antonio Bazdaric (FC Eindhoven) Goal at 89'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.942Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:52.694Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.694Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.694Z",
+  "bsdEventId": "649528",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:47:02.332Z",
+  "ht_home": 1,
+  "ht_away": 1,
+  "halfTimeScoreSource": "BSD"
 }

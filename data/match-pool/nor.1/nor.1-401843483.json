@@ -16,8 +16,8 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:53.760Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:46:42.645Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
@@ -282,7 +282,7 @@
         ]
       },
       {
-        "teamId": "510",
+        "teamId": 2076,
         "team": "Viking FK",
         "statistics": [
           {
@@ -537,6 +537,124 @@
               "displayValue": "10",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 14,
+            "displayValue": "14",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 56,
+            "displayValue": "56",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.72,
+            "displayValue": "1.72",
+            "sourceProvider": "BSD"
+          }
+        ]
+      },
+      {
+        "teamId": 2086,
+        "team": "Tromsø IL",
+        "statistics": [
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 13,
+            "displayValue": "13",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 21,
+            "displayValue": "21",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 44,
+            "displayValue": "44",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.47,
+            "displayValue": "1.47",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -882,10 +1000,18 @@
         "period": 2,
         "text": "Vetle Skjaervik (Tromso) Own Goal at 90'+4'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:53.760Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.760Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.760Z",
+  "bsdEventId": "207122",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:46:42.645Z",
+  "ht_home": 1,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }

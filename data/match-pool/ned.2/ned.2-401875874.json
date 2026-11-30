@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:51:05.069Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:47:02.332Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "3707",
+        "teamId": 1320,
         "team": "FC Emmen",
         "statistics": [
           {
@@ -278,11 +278,67 @@
               "displayValue": "42",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 11,
+            "displayValue": "11",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 8,
+            "displayValue": "8",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 57,
+            "displayValue": "57",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.87,
+            "displayValue": "0.87",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "271",
+        "teamId": 2052,
         "team": "FC Den Bosch",
         "statistics": [
           {
@@ -537,6 +593,62 @@
               "displayValue": "27",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 21,
+            "displayValue": "21",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 11,
+            "displayValue": "11",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 43,
+            "displayValue": "43",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 3.82,
+            "displayValue": "3.82",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -812,10 +924,18 @@
         "period": 2,
         "text": "Yanis Dedelhomme (FC Emmen) Own Goal at 89'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:51:05.069Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.069Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.069Z",
+  "bsdEventId": "649494",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:47:02.332Z",
+  "ht_home": 0,
+  "ht_away": 2,
+  "halfTimeScoreSource": "BSD"
 }

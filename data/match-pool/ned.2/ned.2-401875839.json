@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:54.573Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:47:02.332Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "3728",
+        "teamId": 3083,
         "team": "TOP Oss",
         "statistics": [
           {
@@ -278,11 +278,67 @@
               "displayValue": "44",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 12,
+            "displayValue": "12",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 34,
+            "displayValue": "34",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.36,
+            "displayValue": "0.36",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "149",
+        "teamId": 2051,
         "team": "Roda JC Kerkrade",
         "statistics": [
           {
@@ -537,6 +593,62 @@
               "displayValue": "11",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 14,
+            "displayValue": "14",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 66,
+            "displayValue": "66",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.81,
+            "displayValue": "0.81",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -770,10 +882,18 @@
         "period": 2,
         "text": "Lars Mol (TOP Oss) Substitution at 87'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.945Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:54.573Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.573Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.573Z",
+  "bsdEventId": "649526",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:47:02.332Z",
+  "ht_home": 1,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }

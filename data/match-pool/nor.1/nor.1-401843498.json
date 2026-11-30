@@ -16,8 +16,8 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:44.278Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:46:42.645Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
@@ -539,6 +539,130 @@
             }
           }
         ]
+      },
+      {
+        "teamId": 2085,
+        "team": "Sandefjord Fotball",
+        "statistics": [
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 15,
+            "displayValue": "15",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 8,
+            "displayValue": "8",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 11,
+            "displayValue": "11",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 51,
+            "displayValue": "51",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.78,
+            "displayValue": "1.78",
+            "sourceProvider": "BSD"
+          }
+        ]
+      },
+      {
+        "teamId": 2086,
+        "team": "Tromsø IL",
+        "statistics": [
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 20,
+            "displayValue": "20",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 49,
+            "displayValue": "49",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.79,
+            "displayValue": "1.79",
+            "sourceProvider": "BSD"
+          }
+        ]
       }
     ],
     "playerStatistics": [
@@ -798,10 +922,18 @@
         "period": 2,
         "text": "Nikolaj Moller (Sandefjord) Substitution at 82'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.836Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:44.278Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.278Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.278Z",
+  "bsdEventId": "207130",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:46:42.645Z",
+  "ht_home": 1,
+  "ht_away": 2,
+  "halfTimeScoreSource": "BSD"
 }

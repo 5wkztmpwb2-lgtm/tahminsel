@@ -16,15 +16,15 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:46.807Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:46:42.645Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "2980",
-        "team": "Bodo/Glimt",
+        "teamId": 121,
+        "team": "Bodø/Glimt",
         "statistics": [
           {
             "name": "foulsCommitted",
@@ -278,11 +278,67 @@
               "displayValue": "12",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 27,
+            "displayValue": "27",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 14,
+            "displayValue": "14",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 10,
+            "displayValue": "10",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 8,
+            "displayValue": "8",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 61,
+            "displayValue": "61",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 2.98,
+            "displayValue": "2.98",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "22165",
+        "teamId": 2082,
         "team": "KFUM Oslo",
         "statistics": [
           {
@@ -537,6 +593,62 @@
               "displayValue": "32",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 14,
+            "displayValue": "14",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 39,
+            "displayValue": "39",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.34,
+            "displayValue": "1.34",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -840,10 +952,18 @@
         "period": 2,
         "text": "Isaiah Skovsgaard (KFUM Oslo) Substitution at 84'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.926Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:46.807Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.807Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.807Z",
+  "bsdEventId": "207124",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:46:42.645Z",
+  "ht_home": 3,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }

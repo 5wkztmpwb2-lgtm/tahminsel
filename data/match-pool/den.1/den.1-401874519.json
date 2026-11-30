@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:51:04.678Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:46:35.209Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "3101",
+        "teamId": 1332,
         "team": "FC Nordsjælland",
         "statistics": [
           {
@@ -278,11 +278,67 @@
               "displayValue": "24",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 24,
+            "displayValue": "24",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 12,
+            "displayValue": "12",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 8,
+            "displayValue": "8",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 51,
+            "displayValue": "51",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 3.67,
+            "displayValue": "3.67",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "572",
+        "teamId": 127,
         "team": "FC Midtjylland",
         "statistics": [
           {
@@ -537,6 +593,62 @@
               "displayValue": "21",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 13,
+            "displayValue": "13",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 15,
+            "displayValue": "15",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 49,
+            "displayValue": "49",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 2.16,
+            "displayValue": "2.16",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -840,10 +952,18 @@
         "period": 2,
         "text": "Sofus Johannesen (FC Midtjylland) Goal at 90'+5'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:51:04.678Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.678Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.678Z",
+  "bsdEventId": "221547",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:46:35.209Z",
+  "ht_home": 2,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }

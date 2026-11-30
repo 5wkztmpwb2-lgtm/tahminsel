@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:50.679Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:46:35.209Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "3101",
+        "teamId": 1332,
         "team": "FC Nordsjælland",
         "statistics": [
           {
@@ -278,12 +278,68 @@
               "displayValue": "18",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 13,
+            "displayValue": "13",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 55,
+            "displayValue": "55",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.31,
+            "displayValue": "1.31",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "909",
-        "team": "F.C. København",
+        "teamId": 124,
+        "team": "FC København",
         "statistics": [
           {
             "name": "foulsCommitted",
@@ -537,6 +593,62 @@
               "displayValue": "17",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 10,
+            "displayValue": "10",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 45,
+            "displayValue": "45",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.48,
+            "displayValue": "0.48",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -868,10 +980,18 @@
         "period": 2,
         "text": "Prince Amoako (FC Nordsjælland) Substitution at 84'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:50.679Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.679Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.679Z",
+  "bsdEventId": "221561",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:46:35.209Z",
+  "ht_home": 1,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }
