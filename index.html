@@ -542,6 +542,8 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
   <div class="header-right">
     <span class="live-dot"></span>
     <span class="version">VERİ MERKEZİ AKTİF</span>
+    <button class="install-app" type="button" onclick="openCoupons()">HAZIR KUPONLAR</button>
+    <button class="install-app" type="button" onclick="openSettledCoupons()">SONUÇLANMIŞ KUPONLAR</button>
     <button class="install-app" type="button" onclick="openPerformance()">BOT BAŞARI YÜZDESİ</button>
     <button class="install-app" id="installApp" type="button">UYGULAMAYI YÜKLE</button>
   </div>
@@ -602,6 +604,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 </main>
 <script src="scripts/bot-decisions.js"></script>
 <script src="scripts/bot-ui.js"></script>
+<script src="scripts/coupon-engine.js"></script>
 <script>
 "use strict";
 
