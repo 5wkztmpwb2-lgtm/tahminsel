@@ -29,6 +29,26 @@ assert.equal(countryFromLeagueName("Kadınlar Dünya Kup. Ön Eleme Gr."), "Ulus
 assert.equal(marketGroupName(index.get("821")), "Toplam Korner",
   "Pazar sözlüğü anahtarı farklı alanda döndürülürse MST takma adıyla da bulunmalı.");
 
+const nestedIndex = buildMarketGroupIndex({
+  data: {
+    sports: [{
+      sportId: 1,
+      pageGroups: [{
+        pages: [{
+          outcomeGroups: [
+            { id: "nested-htft", MST: 604, title: "İlk Yarı / Maç Sonucu" },
+            { code: "nested-corners", marketId: 821, title: "Toplam Korner" }
+          ]
+        }]
+      }]
+    }]
+  }
+});
+assert.equal(marketGroupName(nestedIndex.get("nested-htft")), "İlk Yarı / Maç Sonucu",
+  "Pazar sözlüğü data/sports gibi iç içe sarmalayıcılarda da bulunmalı.");
+assert.equal(marketGroupName(nestedIndex.get("nested-corners")), "Toplam Korner",
+  "İç içe pazar sözlüğündeki marketId alanı da eşleşmeli.");
+
 const rows = [{
   sourceProvider: "Nesine",
   bookmakers: [{
