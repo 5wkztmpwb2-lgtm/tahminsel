@@ -38,7 +38,7 @@ const FIELD_POLICY = Object.freeze({
 // BSD team-stat enrichment is approved only for the two top-flight leagues
 // that have a live, authenticated match-level stats endpoint integration.
 const LEAGUE_FIELD_POLICY = Object.freeze({
-  "den.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"] },
+  "den.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"], halfTimeScore: ["bsd"] },
   "nor.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"] }
 });
 
