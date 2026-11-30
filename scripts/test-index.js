@@ -31,6 +31,10 @@ assert.match(html, /const bookmakerMarkets = markets\.filter\(market => market\.
 assert.match(html, /const modelMarkets = markets\.filter\(market => !market\.isOddsOnly\)/, "Model tahminleri gerçek oran verisinden ayrı tutulmuyor.");
 assert.match(html, /Oranı bulunmayan pazarlara tahmin veya yorum gösterilmez/, "Oranı bulunmayan pazarlara yorum yapılmasını engelleyen açıklama eksik.");
 assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
+assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
+assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
+assert.match(html, /data\/bsd-api-health\.json\?time=/, "BSD doğrulama raporu arayüze bağlanmıyor.");
+assert.match(html, /Geçmiş maç istatistikleri doğrulandı/, "BSD istatistik doğrulama durumu gösterilmiyor.");
 assert.match(html, /data\/leagues\.json\?time=/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
 assert.match(html, /BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ/, "Botun bağımsız pazar seçimleri ekranda gösterilmiyor.");
 assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
