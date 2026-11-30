@@ -204,12 +204,24 @@ async function main() {
   const now = Date.now();
   const matched = [];
   let footballEvents = 0, marketCount = 0, outcomeCount = 0, addedFixtures = 0;
+  const metadataDiagnostics = [];
 
   for (const event of events) {
     if (Number(event.TYPE) !== 1 || !event.HN || !event.AN) continue;
     const kickoff = kickoffOf(event);
     if (!Number.isFinite(kickoff) || kickoff < now - 4 * 60 * 60 * 1000) continue;
     footballEvents++;
+    const eventCountry = countryOf(event);
+    const eventLeagueName = leagueNameOf(event);
+    if ((!eventCountry || !eventLeagueName) && metadataDiagnostics.length < 12) {
+      metadataDiagnostics.push({
+        eventId: event.C || event.NID || null,
+        home: event.HN,
+        away: event.AN,
+        keys: Object.keys(event),
+        metadata: Object.fromEntries(Object.entries(event).filter(([key]) => /country|nation|region|league|competition|tournament|group|series|class|category/i.test(key)))
+      });
+    }
     const home = normalize(event.HN);
     const away = normalize(event.AN);
     let match = matches.find(item =>
@@ -218,8 +230,8 @@ async function main() {
       Math.abs(Date.parse(item.date) - kickoff) < 4 * 60 * 60 * 1000
     );
     if (!match) {
-      const country = countryOf(event);
-      const leagueName = leagueNameOf(event);
+      const country = eventCountry;
+      const leagueName = eventLeagueName;
       const displayLeague = leagueName || "Lig adı doğrulanıyor";
       match = {
         id: "nesine-" + String(event.C || event.NID),
@@ -246,8 +258,8 @@ async function main() {
     match.nesineEventId = String(event.C || event.NID);
     // Metadata her çalışmada güncellenir; mevcut oran bulundu diye ülke/lig
     // eşleştirmesini atlamak, fikstürleri kalıcı "unresolved" bırakıyordu.
-    const resolvedCountry = countryOf(event);
-    const resolvedLeagueName = leagueNameOf(event);
+    const resolvedCountry = eventCountry;
+    const resolvedLeagueName = eventLeagueName;
     if (resolvedCountry) match.country = resolvedCountry;
     if (resolvedLeagueName) match.leagueName = resolvedLeagueName;
     if (match.country || match.leagueName) {
@@ -318,6 +330,7 @@ async function main() {
   console.log("Daha önce oranı alınmış maçlar atlandı:", existingNesine.length);
   console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
   console.log("Oranlı maç:", matched.length, "yeni fikstür:", addedFixtures);
+  if (metadataDiagnostics.length) console.log("NESİNE ÜLKE/LİG ALANI TEŞHİS ÖRNEKLERİ:", JSON.stringify(metadataDiagnostics, null, 2));
   for (const row of matched.slice(0, 12)) {
     const count = row.bookmakers[0].markets.reduce((sum, market) => sum + market.outcomes.length, 0);
     console.log(row.match + " | " + count + " seçenek | " + row.bookmakers[0].markets.length + " pazar | Nesine");
