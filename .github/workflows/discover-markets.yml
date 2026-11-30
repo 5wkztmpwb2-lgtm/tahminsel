@@ -48,6 +48,8 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: iddaa.com tüm futbol pazarlarını ve bahis seçeneklerini çek
         run: node scripts/iddaa-market-odds.js
+      - name: Maç başına benzersiz bahis seçeneklerini raporla
+        run: node scripts/report-market-counts.js
       - name: Oranları ve pazarları kaydet
         run: |
           git config user.name "github-actions[bot]"
