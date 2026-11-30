@@ -69,7 +69,10 @@ assert.match(html, /const visibleSelectionName = selectionName/, "Türkçe bahis
 assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana aktarılmıyor.");
 assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
 assert.match(html, /const visibleMarkets = bookmakerMarkets/, "Ekranda yalnızca API sağlayıcısının gerçek pazarları gösterilmelidir.");
-assert.match(html, /const marketIdentity = entry\.marketKey/, "Aynı bahis pazarı farklı sağlayıcılardan tek havuzda birleştirilmelidir.");
+assert.match(html, /const marketIdentity = entry\.marketKey \+ "\\|" \+ \(entry\.marketIdentity \|\| ""\)/, "Sağlayıcıya özgü farklı bahis başlıkları tek pazarda birleştirilmemelidir.");
+assert.match(html, /const distinctMarketName = providerSpecific \? normalizeTeam\(marketName\) : ""/, "Sağlayıcıya özgü pazar adı birleştirme kimliğine dahil edilmeli.");
+const iddaaCollector = fs.readFileSync("scripts/iddaa-market-odds.js", "utf8");
+assert.match(iddaaCollector, /return "iddaa_market_" \+ slug\(n\)/, "İddaa bilinmeyen pazarları type\/subtype nedeniyle birleştirilmemeli.");
 assert.match(html, /markets: \[\.\.\.averagedMarkets\.values\(\)\]/, "Sağlayıcı pazar adları ve seçenekleri kayıpsız aktarılmalıdır.");
 assert.match(html, /getOutcomeAnalysis\(market, outcome\)/, "Her bahis seçeneğinde botun yıldızlı yorumu gösterilmeli.");
 assert.match(html, /bot-grade-line/, "Bahis seçeneklerinde yıldız ve karar seviyesi görünmeli.");
