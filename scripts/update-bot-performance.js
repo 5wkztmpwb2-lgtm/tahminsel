@@ -402,7 +402,7 @@ function performanceCategory(row){
  if(/offside|ofsayt/.test(value))return "Ofsayt";
  if(/throwin|tac/.test(value))return "Taç";
  if(/goalkick|save|kurtaris/.test(value))return "Kaleci / Kale Vuruşu";
- if(/goal|gol|btts|correctscore|iyms|half|result|h2h|doublechance|totals|macsonucu|ilkyarisonucu|ikinciyarisonucu|1ysonucu|2ysonucu|ilkyarimacsonucu|macsonudogruskor|ilkyaridogruskor|karsilikligol|ust|alt|beraberlik|evsahibi|deplasman/.test(value))return "Gol ve Maç Sonucu";
+ if(/goal|gol|btts|correctscore|iyms|half|result|h2h|doublechance|totals|macsonucu|ilkyarisonucu|ikinciyarisonucu|1ysonucu|2ysonucu|1y[12x]|2y[12x]|ilkyarimacsonucu|macsonudogruskor|ilkyaridogruskor|karsilikligol|ust|alt|beraberlik|evsahibi|deplasman/.test(value))return "Gol ve Maç Sonucu";
  return "Türü Belirlenemeyen";
 }
 const categoryGroups=new Map(["Gol ve Maç Sonucu","Korner","Kart","Oyuncu Bahisleri","Şut","Faul","Ofsayt","Taç","Kaleci / Kale Vuruşu","Türü Belirlenemeyen"].map(category=>[category,{category,total:0,correct:0,wrong:0,pending:0}]));
