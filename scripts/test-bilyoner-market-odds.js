@@ -41,4 +41,22 @@ assert.equal(collected.rows[0].bookmakers[0].markets.length, 2);
 assert.equal(collected.rows[0].bookmakers[0].markets[0].outcomes[0].price, 2.10);
 assert.equal(collected.rows[0].bookmakers[0].markets[1].outcomes.length, 2, "Pasif 0 oranı kaydedilmemeli.");
 assert.equal(api.collectRows({ events: { "1": event } }, []).rows.length, 0, "Ana fikstürde bulunmayan maç oranları havuza eklenmemeli.");
-console.log("BAŞARILI: Bilyoner pazar eşleştirme, oran normalizasyonu ve kaynak ayrımı testleri geçti.");
+async function testHttpErrorDetail() {
+  const originalFetch = global.fetch;
+  global.fetch = async () => ({
+    ok: false,
+    status: 400,
+    text: async () => '{"error":"invalid bulletinType"}'
+  });
+  try {
+    await assert.rejects(api.fetchBilyoner(), /Bilyoner HTTP 400:.*invalid bulletinType/);
+  } finally {
+    global.fetch = originalFetch;
+  }
+}
+testHttpErrorDetail().then(() => {
+  console.log("BAŞARILI: Bilyoner pazar eşleştirme, oran normalizasyonu ve HTTP hata teşhisi testleri geçti.");
+}).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
