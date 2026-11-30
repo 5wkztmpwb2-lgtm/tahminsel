@@ -366,7 +366,7 @@ function extractPlayerStatistics(summary) {
           minutes: numericScore(stats[labels.findIndex(label => /minute/i.test(label))]),
           position: null,
           statistics: stats.map((value, index) => ({
-            name: labels[index] || \`stat_\${index + 1}\`,
+            name: labels[index] || `stat_\${index + 1}`,
             value
           }))
         });
@@ -425,7 +425,7 @@ function extractPlayerStatistics(summary) {
 
   const unique = new Map();
   for (const player of output.filter(item => item.player)) {
-    const key = \`\${player.team}|\${player.playerId || player.player}\`;
+    const key = `\${player.team}|\${player.playerId || player.player}`;
     const previous = unique.get(key);
     const stats = new Map([
       ...(previous?.statistics || []),
