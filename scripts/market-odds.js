@@ -296,7 +296,7 @@ async function main() {
   let quota = quotaSnapshots[0]?.quota || null;
   const blockedByQuotaForSameKey =
     previous.apiKeyFingerprint === apiKeyFingerprint &&
-    Number(quota?.remaining) <= 50 &&
+    Number(quota?.remaining) <= 0 &&
     previousFailures.some(row => /OUT_OF_USAGE_CREDITS|quota has been reached/i.test(row.error || ""));
 
   if (blockedByQuotaForSameKey) {
@@ -356,8 +356,16 @@ async function main() {
       (old?.bookmakers || []).flatMap(book => (book.markets || []).map(market => market.key))
     );
     const missing = available.filter(key => !oldReturned.has(key));
-    return { item, old, available, missing };
-  }).filter(task => task.missing.length > 0 || !task.old);
+    const priorFailure = previousFailures.find(row => matchKey(row) === matchKey(item));
+    const lastAttemptAt = Date.parse(priorFailure?.attemptedAt || previous.updatedAt || "");
+    const coolingDown =
+      Boolean(priorFailure) &&
+      /API bu maç için kullanılabilir gerçek oran döndürmedi/i.test(priorFailure.error || "") &&
+      Number.isFinite(lastAttemptAt) &&
+      Date.now() - lastAttemptAt < 6 * 60 * 60 * 1000 &&
+      missing.every(key => (priorFailure.missingMarkets || missing).includes(key));
+    return { item, old, available, missing, coolingDown };
+  }).filter(task => (task.missing.length > 0 || !task.old) && !task.coolingDown);
 
   work.sort((a, b) => {
     if (Boolean(a.old) !== Boolean(b.old)) return a.old ? 1 : -1;
@@ -422,7 +430,13 @@ async function main() {
       console.log(`${item.match}: ${freshMarkets.length} yeni pazar alındı; toplam ${returnedMarkets.length}.`);
     } catch (error) {
       if (error.quota) quota = error.quota;
-      failures.push({ league: item.league, match: item.match, error: error.message });
+      failures.push({
+        league: item.league,
+        match: item.match,
+        error: error.message,
+        attemptedAt: new Date().toISOString(),
+        missingMarkets: missing
+      });
       console.log(`${item.match}: ${error.message}`);
 
       if (/OUT_OF_USAGE_CREDITS|quota has been reached/i.test(error.message) ||
