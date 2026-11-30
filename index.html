@@ -1665,7 +1665,7 @@ function getOddsMarkets(match, modelMarkets) {
              "alternate_totals_cards",
              "alternate_team_totals_corners"].includes(realMarket.key)
           ) {
-            const sideName = /^(over|ust)(?:\\b|\\s|$)/.test(realName)
+            const sideName = realName.startsWith("over") || realName.startsWith("ust")
               ? "Üst"
               : "Alt";
 
