@@ -2387,25 +2387,14 @@ function renderLeagues() {
   const configured = configuredAll.filter(league =>
     counts.has(String(league.slug)) || nesineLeagueSlugs.has(String(league.slug))
   );
-  const knownSlugs = new Set(configured.map(league => String(league.slug)));
-  const dynamicLeagues = new Map();
-  matches.forEach(match => {
-    const slug = String(match.leagueSlug || "");
-    if (!slug || knownSlugs.has(slug) || (!counts.has(slug) && !nesineLeagueSlugs.has(slug))) return;
-    if (!dynamicLeagues.has(slug)) dynamicLeagues.set(slug, {
-      slug,
-      country: getMatchCountry(match),
-      name: getLeague(match),
-      league: getLeague(match),
-      enabled: true
-    });
-  });
-  const allVisibleLeagues = [...configured, ...dynamicLeagues.values()];
+  // Yalnızca ülke ve lig kataloğunda doğrulanmış ligler gösterilir.
+  const allVisibleLeagues = configured;
   const leagueCountDisplay = $("leagueCount");
   if (leagueCountDisplay) leagueCountDisplay.textContent = allVisibleLeagues.length;
   const groups = new Map();
   allVisibleLeagues.forEach(league => {
-    const country = league.country || "Diğer";
+    const country = String(league.country || "").trim();
+    if (!country || /^(diğer|tanımlanmamış|unknown|unresolved)$/i.test(country)) return;
     if (!groups.has(country)) groups.set(country, []);
     groups.get(country).push(league);
   });
@@ -2499,8 +2488,19 @@ function isMatchCompleted(match) {
     Date.now() - kickoff >= 4 * 60 * 60 * 1000;
 }
 
+function isKnownLeagueMatch(match) {
+  const slug = String(match?.leagueSlug || "");
+  const meta = LEAGUE_META[slug];
+  const country = String(meta?.country || match?.country || "").trim();
+  const leagueName = String(meta?.name || meta?.league || match?.leagueName || "").trim();
+  return Boolean(meta && meta.enabled !== false && country && leagueName &&
+    !/^(diğer|tanımlanmamış|unknown|unresolved)$/i.test(country) &&
+    !/^(lig adı doğrulanıyor|tanımlanmamış|unknown|unresolved)$/i.test(leagueName));
+}
+
 function renderMatches() {
   const all = getMatches().filter(match => {
+    if (!isKnownLeagueMatch(match)) return false;
     if (selectedLeague !== null) return String(match.leagueSlug) === String(selectedLeague);
     if (selectedCountry !== null) return getMatchCountry(match) === selectedCountry;
     return true;
