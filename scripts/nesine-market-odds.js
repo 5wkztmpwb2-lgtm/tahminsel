@@ -523,13 +523,17 @@ async function main() {
   odds.updatedAt = new Date().toISOString();
   odds.source = "BSD + iddaa.com + Nesine";
   odds.results = [...existingNesine, ...results];
+  const genericNesineMarketNamesRemaining = existingNesine.reduce((total, row) =>
+    total + (row.bookmakers || []).reduce((bookTotal, book) =>
+      bookTotal + (book.markets || []).filter(market => isGenericMarketName(market.name || "")).length, 0), 0);
   odds.nesine = {
     fetchedAt: new Date().toISOString(),
     footballEvents,
     matchedEvents: matched.length,
     addedFixtures,
     markets: marketCount,
-    outcomes: outcomeCount
+    outcomes: outcomeCount,
+    genericMarketNamesRemaining: genericNesineMarketNamesRemaining
   };
   fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");
   fs.writeFileSync(ODDS_PATH, JSON.stringify(odds, null, 2) + "\n");
@@ -553,6 +557,7 @@ async function main() {
   console.log("Daha önce oranı alınmış maçlar atlandı:", existingNesine.length);
   console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
   console.log("Önceden kaydedilmiş Nesine pazar adları düzeltildi:", repairedStoredMarketNames);
+  console.log("Gerçek adı çözülemeyen genel Nesine pazar etiketi:", genericNesineMarketNamesRemaining);
   console.log("Pazar sözlüğüyle yeniden işlenen eski Nesine maçları:", refreshedExistingNesine);
   console.log("Oranlı maç:", matched.length, "yeni fikstür:", addedFixtures);
   if (metadataDiagnostics.length) console.log("NESİNE ÜLKE/LİG ALANI TEŞHİS ÖRNEKLERİ:", JSON.stringify(metadataDiagnostics, null, 2));
