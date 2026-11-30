@@ -73,8 +73,10 @@ function countryOfCompetition(competition) {
     SA:"Suudi Arabistan", AE:"BAE", QA:"Katar", AU:"Avustralya",
     NZ:"Yeni Zelanda", CA:"Kanada", US:"ABD", MX:"Meksika"
   };
-  if (flagCodes[iconCode]) return flagCodes[iconCode];
+  // Bayrak dosyası yarışmanın ülkesini daha iyi ayırt eder; INT cid altında
+  // ülke bazlı organizasyonlar (ör. MK) bulunabildiği için önce onu kullan.
   if (flagCodes[iconFile]) return flagCodes[iconFile];
+  if (flagCodes[iconCode]) return flagCodes[iconCode];
   const queue = [{ value: competition, depth: 0 }];
   while (queue.length) {
     const current = queue.shift();
