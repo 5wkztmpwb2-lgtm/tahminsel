@@ -2323,7 +2323,7 @@ function renderMatch() {
           ${windows.map(([label, summary]) => `
             <div class="feature-window">
               <b>${label}</b>
-              <span>${summary?.matches || 0} maç</span>
+              <span>${summary?.matches || 0} maç · Gol verisi ${pct((summary?.goalCoverage || 0) * 100)}</span>
               <div class="feature-main-stat">${avg(metric(summary, "gf"))} <i>atılan</i></div>
               <div class="feature-main-stat">${avg(metric(summary, "ga"))} <i>yenilen</i></div>
               <div class="feature-rates">
