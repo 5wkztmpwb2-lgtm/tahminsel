@@ -17,7 +17,7 @@
 ## Field-level ownership
 - Fixtures, kickoff, match status, markets and bookmaker odds: BSD primary only.
 - Other providers must not create or overwrite fixture/odds records. They may attach enrichment only after canonical fixture matching.
-- Match/team/player statistics: provider-specific field ownership registry. BSD team statistics are enabled only for Denmark Superliga (`den.1`) and Norway Eliteserien (`nor.1`) through the authenticated `/events/{id}/stats/` endpoint; all other leagues remain disabled until their own coverage benchmark passes.
+- Match/team/player statistics: provider-specific field ownership registry. BSD team statistics are enabled only for Denmark Superliga (`den.1`) and Norway Eliteserien (`nor.1`) through the authenticated `/events/{id}/stats/` and `/events/{id}/` endpoints (team stats and half-time scores); all other leagues remain disabled until their own coverage benchmark passes.
 - xG/xA and other model-derived metrics: keep provider/model namespaces separate. Never average unlike models or overwrite one provider's metric with another.
 - Historical event data: research/backtest namespace unless commercial reuse rights are confirmed.
 
