@@ -34,3 +34,12 @@ Ayrıntılı sahiplik, eşleştirme, çakışma çözümü ve yayın güvenliği
 - Günlük kuponlar arka plan iş akışında hazırlanır, sonuçları model performans kayıtlarıyla sonuçlandırılır ve aylık arşive taşınır.
 - Oynama tutarı ve gerçek geri dönüş kaydı statik GitHub Pages sürümünde tarayıcının yerel depolamasında tutulur; cihazlar arasında senkronize değildir.
 - Bildirimler tarayıcı izniyle uygulama açıkken alınabilir. Uygulama kapalıyken push bildirimi için ayrıca sunucu tarafı push altyapısı gerekir.
+
+
+## Otomasyon, sistem durumu ve yedekleme
+
+- Tam maç/veri bakımı Türkiye saatiyle her gün 00:00'da ek olarak çalışır; olağan altı saatlik güncelleme döngüsü de korunur.
+- Bot ve bookmaker oranları 15 dakikalık otomasyonlarla güncellenir; sağlayıcı bağlantı denetimi altı saatte bir çalışır.
+- **Sistem Durumu** ekranı son veri güncelliğini ve GitHub Actions işlemlerini zaman damgaları, başarı/hata durumları ve işlem ayrıntı bağlantılarıyla gösterir.
+- Her gün Türkiye saatiyle 00:30'da data/ klasörünün tam yedeği alınır. Yedek SHA-256 ile doğrulanır, açılarak JSON bütünlüğü test edilir ve 30 gün saklanır.
+- Geri yükleme yalnızca elle başlatılır; RESTORE onayı, yedek bütünlük kontrolü ve mevcut verinin ayrıca geri dönüş kopyası zorunludur.
