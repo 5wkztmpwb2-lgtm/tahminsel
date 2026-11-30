@@ -43,7 +43,7 @@ assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih p
 assert.match(html, /bot-performance-summary\.json/, "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını yüklemeli.");
 assert.match(html, /marketStats/, "Bot başarı ekranında tüm pazar ve çizgilerin toplu performansı gösterilmeli.");
 const getMatchesStart = html.indexOf("function getMatches()");
-const getMatchesEnd = html.indexOf("\\nconst UPCOMING_FIXTURE_DAYS", getMatchesStart);
+const getMatchesEnd = html.indexOf("\nconst UPCOMING_FIXTURE_DAYS", getMatchesStart);
 assert.ok(getMatchesStart >= 0 && getMatchesEnd > getMatchesStart, "Oran sağlayıcısı fikstür birleştirme fonksiyonu bulunmalı.");
 const getMatchesSource = html.slice(getMatchesStart, getMatchesEnd);
 const kickoff = new Date(Date.now() + 60 * 60 * 1000).toISOString();
