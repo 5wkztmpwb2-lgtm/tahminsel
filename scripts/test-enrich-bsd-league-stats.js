@@ -1,0 +1,102 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const api = require("./enrich-bsd-league-stats.js");
+
+const payload = {
+  stats: {
+    home: {
+      total_shots: 12,
+      shots_on_target: 5,
+      fouls: null,
+      corner_kicks: 0,
+      yellow_cards: 2,
+      red_cards: 0,
+      ball_possession: 61,
+      xg: { actual: 1.42 }
+    },
+    away: {
+      total_shots: 7,
+      shots_on_target: 2,
+      fouls: 11,
+      corner_kicks: 4,
+      yellow_cards: 3,
+      red_cards: 1,
+      ball_possession: 39,
+      xg: { actual: 0.68 }
+    },
+    first_half: {
+      home: { corner_kicks: 0 },
+      away: { corner_kicks: 1 }
+    },
+    second_half: {
+      home: { corner_kicks: 0 },
+      away: { corner_kicks: 3 }
+    }
+  }
+};
+const values = api.statsFields(payload);
+assert.equal(values.home_shots, 12);
+assert.equal(values.home_target, 5);
+assert.equal(values.home_fouls, null, "BSD null değeri sıfıra çevrilmemeli.");
+assert.equal(values.home_corners, 0, "Kaynağın gönderdiği gerçek sıfır korunmalı.");
+assert.equal(values.home_xg, 1.42);
+assert.equal(values.away_xg, 0.68);
+assert.equal(values.home_corners_1h, 0);
+assert.equal(values.away_corners_2h, 3);
+
+const row = {
+  date: "2026-11-22",
+  home: "Odense",
+  away: "Viborg",
+  home_shots: 8,
+  away_shots: null,
+  home_target: null,
+  away_target: null,
+  home_fouls: null,
+  away_fouls: null,
+  home_corners: null,
+  away_corners: null
+};
+const enriched = api.enrichHistoryRow(row, values, "2026-11-30T00:00:00.000Z");
+assert.equal(enriched.row.home_shots, 8, "Mevcut kaynak değeri BSD yedeğiyle ezilmemeli.");
+assert.equal(enriched.row.away_shots, 7);
+assert.equal(enriched.row.home_fouls, null);
+assert.equal(enriched.row.home_corners, 0);
+assert.ok(enriched.filled > 0);
+assert.equal(enriched.row.bsd_stats_source, "BSD");
+
+const merged = api.mergeTeamStatistics(
+  [{ team: "Odense", statistics: [
+    { name: "total_shots", value: 8, sourceProvider: "Open Matchday" },
+    { name: "fouls", value: null, sourceProvider: "Open Matchday" }
+  ] }],
+  [api.buildTeamStats("Odense", 10, values, "home")]
+);
+const odense = merged.find(team => team.team === "Odense");
+assert.equal(odense.statistics.find(stat => stat.name === "total_shots").value, 8);
+assert.equal(odense.statistics.find(stat => stat.name === "total_shots").sourceProvider, "Open Matchday");
+assert.equal(odense.statistics.find(stat => stat.name === "fouls").value, null, "Kaynağın bilinmeyen değeri boş kalmalı.");
+assert.equal(odense.statistics.find(stat => stat.name === "corner_kicks").value, 0);
+
+const archiveMatch = {
+  id: "den.1-test",
+  leagueSlug: "den.1",
+  home: "Odense",
+  away: "Viborg",
+  date: "2026-11-22T16:00:00Z",
+  statistics: { available: false, teamStatistics: [], playerStatistics: [], playerEvents: [] }
+};
+const event = {
+  id: 12345,
+  event_date: "2026-11-22T16:00:00Z",
+  home_team: { id: 10, name: "Odense" },
+  away_team: { id: 11, name: "Viborg" }
+};
+assert.equal(api.sameFixture(archiveMatch, event), true);
+assert.equal(api.mergeArchiveStatistics(archiveMatch, event, values, "2026-11-30T00:00:00.000Z"), true);
+assert.equal(archiveMatch.statistics.available, true);
+assert.ok(archiveMatch.statistics.source.includes("BSD"));
+assert.ok(archiveMatch.statistics.teamStatistics[0].statistics.every(stat => stat.sourceProvider === "BSD"));
+
+console.log("BAŞARILI: BSD Danimarka/Norveç istatistik eşleştirme, null koruma ve arşiv zenginleştirme testleri geçti.");
