@@ -173,6 +173,12 @@ async function main() {
   writeJSON(ARCHIVE_FILE, output);
 
   const withPlayers = events.filter(event => event.players?.length).length;
+  if (process.env.LIVESPORT_REQUIRE_MATCH === "1" && fixtures.length === 0) {
+    throw new Error("No latest.json fixture matched the Livesport scoreboard.");
+  }
+  if (process.env.LIVESPORT_REQUIRE_PLAYERS === "1" && withPlayers === 0) {
+    throw new Error("No historical player records were fetched.");
+  }
   console.log(JSON.stringify({
     status: output.status,
     scoreboardEvents: output.scoreboardEvents,
