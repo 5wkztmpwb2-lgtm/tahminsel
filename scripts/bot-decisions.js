@@ -974,7 +974,8 @@
   function evaluateOddsOnlyMarket(market, samples = 0) {
     const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
     const expectedCount = Number(market.outcomeCount) || 2;
-    if (expectedCount < 1 || outcomes.length !== expectedCount) {
+    if (expectedCount < 1 || outcomes.length !== expectedCount ||
+        (outcomes.length === 1 && !/^(1|2|x)$/i.test(String(outcomes[0]?.name || "").trim()))) {
       return { pick: null, preferred: null, reason: "Oran seçenekleri eksik", samples };
     }
     const valid = outcomes.map(item => ({
