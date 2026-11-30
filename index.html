@@ -3024,6 +3024,7 @@ async function loadData() {
         ["⌁", "BSD maç istatistikleri", statsStatus, bsdStatsVerified],
         ["↗", "Nesine", providerStatus("nesine"), providerStats.has("nesine")],
         ["↗", "iddaa.com", providerStatus("iddaa"), providerStats.has("iddaa")],
+        ["↗", "Bilyoner", providerStatus("bilyoner"), providerStats.has("bilyoner")],
         ["↗", "BSD oran ağı", providerStatus("bsd"), providerStats.has("bsd")],
         ["◎", "Oranlı maç havuzu", oddsStatus, oddsMatchCount > 0]
       ].map(([icon, title, status, active]) =>
