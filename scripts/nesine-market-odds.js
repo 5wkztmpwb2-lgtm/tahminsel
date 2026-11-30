@@ -102,14 +102,13 @@ async function main() {
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
   const results = (odds.results || []).filter(row => row.sourceProvider !== "Nesine");
   const now = Date.now();
-  const horizon = now + 7 * 24 * 60 * 60 * 1000;
   const matched = [];
   let footballEvents = 0, marketCount = 0, outcomeCount = 0, addedFixtures = 0;
 
   for (const event of events) {
     if (Number(event.TYPE) !== 1 || !event.HN || !event.AN) continue;
     const kickoff = kickoffOf(event);
-    if (!Number.isFinite(kickoff) || kickoff < now - 4 * 60 * 60 * 1000 || kickoff > horizon) continue;
+    if (!Number.isFinite(kickoff) || kickoff < now - 4 * 60 * 60 * 1000) continue;
     footballEvents++;
     const home = normalize(event.HN);
     const away = normalize(event.AN);
