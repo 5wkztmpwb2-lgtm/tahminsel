@@ -168,7 +168,8 @@ async function main() {
     const old = resultMap.get(eventId);
     const priorFailure = failureMap.get(eventId);
     const lastAttempt = Date.parse(priorFailure?.attemptedAt || old?.checkedAt || "");
-    if (Number.isFinite(lastAttempt) && now - lastAttempt < RETRY_AFTER_MS) {
+    const previousAuthFailure = /HTTP 401|Invalid token/i.test(priorFailure?.error || "");
+    if (!previousAuthFailure && Number.isFinite(lastAttempt) && now - lastAttempt < RETRY_AFTER_MS) {
       if (old) {
         availabilityResults.push({
           league: match.leagueSlug, match: match.home + " - " + match.away,
