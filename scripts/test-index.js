@@ -77,8 +77,8 @@ assert.match(html, /function getMatchCountry\(match\)/, "Yeni ligler ülke alan�
 assert.match(html, /countryByLeagueCode/, "Yeni ligler ülke kodundan ülkeye eşlenmeli.");
 assert.match(html, /"Polonya":"🇵🇱"/, "Yeni ülke bayrakları katalogda bulunmalı.");
 assert.match(html, /String\(match\.leagueSlug\) === String\(selectedLeague\)/, "Aynı isimli ligler slug üzerinden ayrıştırılmalı.");
-assert.match(html, /BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ/, "Botun bağımsız bahis seçimleri ekranda gösterilmiyor.");
-assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
+assert.match(html, /BAHİS BOTU TERCİHLERİ/, "Bot tercihleri ekranı bulunmuyor.");
+assert.match(html, /BOTUN SON SEÇİMİ/, "Bot her desteklenen pazar için son seçimini göstermeli.");
 assert.match(html, /const visibleBotDecisions = botDecisions/, "Bot yalnızca API pazarlarına eşleşen kararları göstermeli.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS \* 24 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 30 gün olmalı.");
