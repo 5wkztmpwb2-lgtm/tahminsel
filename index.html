@@ -2891,6 +2891,7 @@ function renderMatch() {
   })();
   function botDecisionCategory(decision) {
     const source = (String(decision.category || "") + " " + String(decision.market || "")).toLocaleLowerCase("tr");
+    if (/player|oyuncu|assists|scorer/.test(source)) return "Oyuncu";
     if (/corner|korner/.test(source)) return "Korner";
     if (/throw.?in|throwins|taç|taç atışı/.test(source)) return "Taç";
     if (/shots?|shots.?on.?target|sot|şut|sut/.test(source)) return "Şut";
@@ -2901,7 +2902,6 @@ function renderMatch() {
     if (/save|kurtarış/.test(source)) return "Kurtarış";
     if (/btts|both.?teams|karşılıklı.?gol|(^|\s)kg(\s|$)/.test(source)) return "KG";
     if (/goal|gol|score|total|üst|alt/.test(source)) return "Gol";
-    if (/player|oyuncu|assists|scorer/.test(source)) return "Oyuncu";
     return decision.category || "Diğer";
   }
   const botCategoryOrder = ["İY/MS", "Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
