@@ -67,7 +67,7 @@ assert.match(html, /const visibleSelectionName = selectionName/, "Türkçe bahis
 assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana aktarılmıyor.");
 assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
 assert.match(html, /const visibleMarkets = bookmakerMarkets/, "Ekranda yalnızca API sağlayıcısının gerçek pazarları gösterilmelidir.");
-assert.match(html, /const marketIdentity = `\$\{entry\.marketKey\}\|\$\{entry\.marketName\}`/, "Aynı anahtar altındaki farklı API pazar adları birbirine karışmamalıdır.");
+assert.match(html, /const marketIdentity = entry\.marketKey/, "Aynı bahis pazarı farklı sağlayıcılardan tek havuzda birleştirilmelidir.");
 assert.match(html, /markets: \[\.\.\.averagedMarkets\.values\(\)\]/, "Sağlayıcı pazar adları ve seçenekleri kayıpsız aktarılmalıdır.");
 assert.match(html, /getOutcomeAnalysis\(market, outcome\)/, "Her bahis seçeneğinde botun yıldızlı yorumu gösterilmeli.");
 assert.match(html, /bot-grade-line/, "Bahis seçeneklerinde yıldız ve karar seviyesi görünmeli.");
