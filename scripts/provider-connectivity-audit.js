@@ -1,0 +1,137 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const TIMEOUT_MS = 12000;
+const REPORT_FILE = path.join(process.cwd(), "data", "provider-audit.json");
+const today = new Date().toISOString().slice(0, 10);
+
+async function request(name, url, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(url, {
+      ...options,
+      signal: controller.signal,
+      headers: { "Accept": "application/json, text/html;q=0.9, */*;q=0.8", ...(options.headers || {}) }
+    });
+    const text = await response.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch {}
+    return {
+      provider: name,
+      status: response.ok ? "reachable" : "http_error",
+      httpStatus: response.status,
+      contentType: response.headers.get("content-type"),
+      json: Boolean(json),
+      itemCount: Array.isArray(json) ? json.length :
+        Array.isArray(json?.response) ? json.response.length :
+        Array.isArray(json?.data) ? json.data.length :
+        Array.isArray(json?.results) ? json.results.length : null
+    };
+  } catch (error) {
+    return {
+      provider: name,
+      status: "network_error",
+      error: error.name === "AbortError" ? "timeout" : String(error.message || "request failed").slice(0, 180)
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function keyed(name, key, url, headers) {
+  if (!key) return { provider: name, status: "skipped_missing_secret" };
+  const result = await request(name, url, { headers: headers(key) });
+  return { ...result, status: result.status === "reachable" && result.json ? "api_ok" : result.status };
+}
+
+async function main() {
+  const checks = [];
+
+  // Public, documented sample endpoint: validates FootyStats API response shape.
+  checks.push(await request(
+    "footyStats_demo",
+    "https://api.football-data-api.com/league-list?key=example"
+  ));
+
+  // Public research dataset. Do not mirror it into the production match pool.
+  checks.push(await request(
+    "statsbomb_open_data",
+    "https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json"
+  ));
+
+  // Authenticated official API checks. Missing credentials are reported, not treated as success.
+  checks.push(await keyed(
+    "apiFootball",
+    process.env.API_FOOTBALL_KEY,
+    "https://v3.football.api-sports.io/status",
+    key => ({ "x-apisports-key": key })
+  ));
+  checks.push(await keyed(
+    "highlightly",
+    process.env.HIGHLIGHTLY_API_KEY,
+    "https://soccer.highlightly.net/leagues?season=2026",
+    key => ({ "x-rapidapi-key": key })
+  ));
+  checks.push(await keyed(
+    "sportmonks",
+    process.env.SPORTMONKS_API_TOKEN,
+    "https://api.sportmonks.com/v3/football/leagues",
+    key => ({ "Authorization": key })
+  ));
+  checks.push(await keyed(
+    "footballData",
+    process.env.FOOTBALL_DATA_TOKEN,
+    "https://api.football-data.org/v4/competitions",
+    key => ({ "X-Auth-Token": key })
+  ));
+
+  // FootyStats sample key is documented by the provider and is not a user secret.
+  // The demo result is a connection/schema check only, not production coverage.
+  // Public pages are checked only for reachability; no scraping or bulk extraction.
+  checks.push(await request(
+    "understat_site_only",
+    "https://understat.com/"
+  ));
+  checks.push(await request(
+    "xgstats_terms_only",
+    "https://xgstats.com/terms"
+  ));
+  checks.push(await request(
+    "livesport_site_only",
+    "https://www.livesport.com/"
+  ));
+  checks.push(await request(
+    "fotmob_site_only",
+    "https://www.fotmob.com/"
+  ));
+
+  // One low-volume probe of the previously used public SofaScore endpoint.
+  checks.push(await request(
+    "sofaScore_public_endpoint",
+    "https://www.sofascore.com/api/v1/sport/football/scheduled-events/" + today,
+    { headers: { "User-Agent": "Mozilla/5.0", "Referer": "https://www.sofascore.com/" } }
+  ));
+
+  const report = {
+    generatedAt: new Date().toISOString(),
+    purpose: "isolated provider connectivity audit; no production ingestion",
+    productionPoolChanged: false,
+    providers: checks
+  };
+  fs.mkdirSync(path.dirname(REPORT_FILE), { recursive: true });
+  fs.writeFileSync(REPORT_FILE, JSON.stringify(report, null, 2) + "\n");
+  console.log(JSON.stringify({
+    checked: checks.length,
+    apiOk: checks.filter(x => x.status === "api_ok" || (x.provider === "statsbomb_open_data" && x.status === "reachable" && x.json)).length,
+    skippedMissingSecret: checks.filter(x => x.status === "skipped_missing_secret").map(x => x.provider),
+    results: checks
+  }, null, 2));
+}
+
+main().catch(error => {
+  console.error("Provider audit failed:", error.message);
+  process.exitCode = 1;
+});
