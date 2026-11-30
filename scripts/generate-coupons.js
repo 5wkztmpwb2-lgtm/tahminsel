@@ -21,17 +21,21 @@ store.coupons = Array.isArray(store.coupons) ? store.coupons : [];
 store.archive = Array.isArray(store.archive) ? store.archive : [];
 const snapshots = Array.isArray(performance.snapshots) ? performance.snapshots : [];
 const today = dateInIstanbul(new Date());
-
+const now = Date.now();
+const horizon = now + 7 * 24 * 60 * 60 * 1000;
 const matchMap = new Map();
 for (const row of snapshots) {
   if (!row || !row.matchId || !row.kickoff) continue;
-  if (dateInIstanbul(new Date(row.kickoff)) !== today) continue;
   const kickoff = Date.parse(row.kickoff);
-  if (!Number.isFinite(kickoff) || kickoff <= Date.now()) continue;
-  if (!matchMap.has(String(row.matchId))) {
-    matchMap.set(String(row.matchId), {
-      id: String(row.matchId), home: row.home, away: row.away,
-      leagueName: row.league || "", date: row.kickoff
+  if (!Number.isFinite(kickoff) || kickoff <= now || kickoff > horizon) continue;
+  const id = String(row.matchId);
+  const existing = matchMap.get(id);
+  const isModelRow = row.probabilitySource === "Tahminsel istatistik modeli";
+  if (!existing || (isModelRow && !existing.isModelRow)) {
+    matchMap.set(id, {
+      id, home: row.home, away: row.away,
+      leagueName: row.league || "", date: row.kickoff,
+      couponDate: dateInIstanbul(new Date(kickoff)), isModelRow
     });
   }
 }
@@ -60,8 +64,11 @@ const candidates = engine.collectCandidates([...matchMap.values()], match => {
   }));
 });
 
-const todayRows = snapshots.filter(row => row && row.kickoff && dateInIstanbul(new Date(row.kickoff)) === today);
-const modelRows = todayRows.filter(row => row.status === "pending" && row.probabilitySource === "Tahminsel istatistik modeli");
+const windowRows = snapshots.filter(row => {
+  const kickoff = Date.parse(row?.kickoff || "");
+  return Number.isFinite(kickoff) && kickoff > now && kickoff <= horizon;
+});
+const modelRows = windowRows.filter(row => row.status === "pending" && row.probabilitySource === "Tahminsel istatistik modeli");
 const modelRowsWithOdds = modelRows.filter(row => Number(row.odds) > 1);
 const classifiedModelRows = modelRowsWithOdds.filter(row => engine.classify({
   market: row.market, market_key: row.marketKey || row.settlementMarketKey, point: row.point,
@@ -70,23 +77,38 @@ const classifiedModelRows = modelRowsWithOdds.filter(row => engine.classify({
 const providerModelRows = classifiedModelRows.filter(row =>
   ["nesine","oley","bilyoner","iddaa","misli"].some(provider => String(row.sourceProvider || "").toLowerCase().includes(provider))
 );
+const candidatesByDate = new Map();
+for (const candidate of candidates) {
+  const day = dateInIstanbul(new Date(candidate.kickoff));
+  if (!candidatesByDate.has(day)) candidatesByDate.set(day, []);
+  candidatesByDate.get(day).push(candidate);
+}
 const diagnostic = {
   today,
-  snapshotsForToday: todayRows.length,
-  futureMatchesToday: matchMap.size,
+  horizonDays: 7,
+  snapshotsInWindow: windowRows.length,
+  futureMatchesInWindow: matchMap.size,
   modelPending: modelRows.length,
   modelWithOdds: modelRowsWithOdds.length,
   allowedMarket: classifiedModelRows.length,
   allowedProvider: providerModelRows.length,
-  candidatesAfterProbabilityAndSelectionRules: candidates.length
+  candidatesAfterProbabilityAndSelectionRules: candidates.length,
+  candidateDates: Object.fromEntries([...candidatesByDate].map(([day, rows]) => [day, rows.length]))
 };
 console.log("TAHMİNSEL KUPON ADAY TEŞHİSİ", JSON.stringify(diagnostic));
 const existingIds = new Set([
   ...store.coupons.map(coupon => String(coupon.id)),
   ...store.archive.map(coupon => String(coupon.id))
 ]);
-const created = engine.generateDailyCoupons(candidates, today)
-  .filter(coupon => !existingIds.has(String(coupon.id)));
+const created = [];
+for (const [day, dayCandidates] of candidatesByDate) {
+  for (const coupon of engine.generateDailyCoupons(dayCandidates, day)) {
+    if (!existingIds.has(String(coupon.id))) {
+      created.push(coupon);
+      existingIds.add(String(coupon.id));
+    }
+  }
+}
 if (created.length) store.coupons.push(...created);
 
 let settled = 0;
@@ -127,6 +149,7 @@ write("coupons.json", store);
 console.log("TAHMİNSEL KUPON ÜRETİMİ");
 console.log(JSON.stringify({
   date: today,
+  horizonDays: 7,
   candidateCount: candidates.length,
   createdCount: created.length,
   settledCount: settled,
