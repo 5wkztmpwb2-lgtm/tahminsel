@@ -476,7 +476,9 @@
               }
 
               const expectedCount =
-                def.type === "threeway" ? 3 : def.type === "combo" ? 9 : 2;
+                ["threeway", "doublechance"].includes(def.type)
+                  ? 3
+                  : def.type === "combo" ? 9 : 2;
 
               const uniqueSides = new Set(
                 paired.map(item =>
