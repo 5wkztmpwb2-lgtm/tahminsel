@@ -62,12 +62,33 @@ async function main() {
       const at = html.indexOf(needle);
       if (at >= 0) context.push(html.slice(Math.max(0, at - 100), at + 180));
     }
+    const tournamentId = (html.match(/tournamentId:\\s*"([A-Za-z0-9]+)"/) || [])[1] || ids.tournamentId || "";
+    const seasonId = (html.match(/seasonId:\\s*(\\d+)/) || [])[1] || "";
+    const feedCandidates = [];
+    for (const candidate of [ids.tournament_id, tournamentId, competition.alternateId].filter(Boolean)) {
+      if (feedCandidates.some(item => item.candidate === candidate)) continue;
+      const feedPath = "/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en_1";
+      const archive = await request(BASE + feedPath);
+      const matchIds = [...archive.body.matchAll(/AA÷([A-Za-z0-9]+)/g)].map(match => match[1]);
+      feedCandidates.push({
+        candidate,
+        feedPath,
+        status: archive.status,
+        bytes: Buffer.byteLength(archive.body),
+        matchCount: matchIds.length,
+        sampleIds: matchIds.slice(0, 5),
+        sample: archive.body.slice(0, 180)
+      });
+    }
     results.push({
       competition,
       pageStatus: page.status,
       pageUrl: page.url,
       htmlBytes: Buffer.byteLength(html),
       ids,
+      tournamentId,
+      seasonId,
+      feedCandidates,
       context
     });
   }
