@@ -69,6 +69,9 @@ jobs:
       - name: İstatistik motoru testleri
         run: node scripts/test-build-match-features.js
 
+      - name: Sistem kuponu motoru testleri
+        run: node scripts/test-coupon-engine.js
+
       - name: Güncel lig ve istatistik kapsama raporu
         run: node scripts/report-data-health.js
 
