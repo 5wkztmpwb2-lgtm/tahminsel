@@ -46,6 +46,9 @@ async function main() {
       return parsed;
     } catch (error) { console.log("NESİNE ENDPOINT HATA", label, error.message); return null; }
   };
+  await probeEndpoint("GetPreBultenFull root", "https://bulten.nesine.com/api/bulten/getprebultenfull");
+  await probeEndpoint("GetPreBultenFull sportId=1", "https://bulten.nesine.com/api/bulten/getprebultenfull?sportId=1");
+  await probeEndpoint("GetPreBultenFull CDN", "https://cdnbulten.nesine.com/api/bulten/getprebultenfull?sportId=1");
   const upcoming = await probeEndpoint("GetUpcomingEvents", "https://bulten.nesine.com/api/bulten/GetUpcomingEvents");
   for (const host of ["https://cdnbulten.nesine.com/api/bulten", "https://bulten.nesine.com/api/bulten"]) {
     await probeEndpoint("GetPreBultenDelta " + host, host + "/v2/Bulten/GetPreBultenDelta?sportId=1&oddVersion=0&eventVersion=0&marketVersion=0&nsnIds=-1");
