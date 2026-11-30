@@ -45,6 +45,14 @@ const candidates = engine.collectCandidates([match], () => [
   decision("Model · İY/MS","halftime_fulltime","X/2",.75,2.1,"Bilyoner")
 ]);
 assert.equal(candidates.length,2);
+const positiveSides = engine.collectCandidates([match], () => [
+  decision("Model · Her İki Yarı KG","both_halves_btts","Var"),
+  decision("Model · İlk Yarı Karşılıklı Gol","btts_first_half","Var"),
+  decision("İlk Yarı Gol Var 1","first_half_goal_home","Var"),
+  decision("İlk Yarı Gol Var 2","first_half_goal_away","Var"),
+  decision("Toplam Gol","total_goals_5.5","Üst 5.5",.4,3.0)
+]);
+assert.equal(positiveSides.length,5,"The six permitted coupon-market families must accept their positive selections.");
 const negativeSides = engine.collectCandidates([match], () => [
   decision("Model · Her İki Yarı KG","both_halves_btts","Yok"),
   decision("Model · İlk Yarı Karşılıklı Gol","btts_first_half","Yok"),
