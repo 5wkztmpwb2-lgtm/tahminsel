@@ -49,3 +49,17 @@ async function inspectFeeds() {
   }
 }
 inspectFeeds().catch(e=>{console.error(e);process.exit(1)});
+
+async function discoverIddaaRoutes() {
+  const html = await (await fetch("https://www.iddaa.com/program/futbol", {headers:HEADERS,signal:AbortSignal.timeout(25000)})).text();
+  const chunks = [...html.matchAll(/(?:src)=["']([^"']+\\.js(?:\\?[^"']*)?)["']/g)].map(m => new URL(m[1], "https://www.iddaa.com").href);
+  const routes = new Set();
+  for (const url of chunks) {
+    try {
+      const code = await (await fetch(url,{headers:HEADERS,signal:AbortSignal.timeout(20000)})).text();
+      for (const match of code.matchAll(/["'`]([^"'\`]{0,120}sportsbook\\/[^"'\`]{0,180})["'`]/g)) routes.add(match[1]);
+    } catch {}
+  }
+  console.log("DISCOVERED SPORTSBOOK ROUTES:", [...routes].slice(0,250));
+}
+discoverIddaaRoutes().catch(error => console.log("ROUTE DISCOVERY ERROR:",error.message));
