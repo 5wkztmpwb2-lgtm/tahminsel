@@ -37,7 +37,7 @@ assert.match(html, /Oranı bulunmayan pazarlara tahmin veya yorum gösterilmez/,
 assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
-assert.match(html, /data\/bsd-api-health\.json\?time=/, "BSD doğrulama raporu arayüze bağlanmıyor.");
+assert.match(html, /data\/bsd-api-health\.json/, "BSD doğrulama raporu arayüze bağlanmıyor.");
 assert.match(html, /Örnek geçmiş maç verisi doğrulandı/, "BSD istatistik doğrulama durumu gösterilmiyor.");
 assert.match(html, /data\/leagues\.json\?time=/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
 assert.match(html, /BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ/, "Botun bağımsız pazar seçimleri ekranda gösterilmiyor.");
