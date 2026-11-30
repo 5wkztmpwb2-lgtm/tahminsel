@@ -6,6 +6,7 @@ const KEY = process.env.BSD_API_KEY;
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/leagues.json"), "utf8"));
 const LEAGUES = CONFIG.leagues.filter(item => item && item.enabled !== false);
 const LATEST = path.join(process.cwd(), "data", "latest.json");
+const MACKOLIK_HEALTH = path.join(process.cwd(), "data", "mackolik-health.json");
 const DAYS_AHEAD = 30;
 const PAGE_SIZE = 200;
 
@@ -233,9 +234,14 @@ async function main() {
   database.matches = deduplicated.map(enrichMatchLeagueIdentity);
   database.matches_count = database.matches.length;
   database.fixture_horizon_days = DAYS_AHEAD;
+  const mackolikHealth = (() => { try { return JSON.parse(fs.readFileSync(MACKOLIK_HEALTH, "utf8")); } catch { return { status: "not_checked", fallbackActive: true }; } })();
   database.fixture_sources = {
-    primary: "ESPN",
-    fallback: "Bzzoiro Sports Data",
+    primary: "Maçkolik",
+    primary_status: mackolikHealth.status,
+    primary_checked_at: mackolikHealth.checkedAt || null,
+    primary_matches_mapped: mackolikHealth.matchesMapped || 0,
+    fallback_active: mackolikHealth.fallbackActive !== false,
+    fallback: "ESPN + Bzzoiro Sports Data",
     fallback_checked_at: new Date().toISOString(),
     fallback_events_received: events.length,
     fallback_matches_added: Object.values(addedByLeague).reduce((a,b) => a+b,0),
