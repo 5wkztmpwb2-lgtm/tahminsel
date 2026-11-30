@@ -37,6 +37,7 @@ jobs:
           node --check scripts/market-odds.js
           node --check scripts/the-odds-api.js
           node --check scripts/nesine-market-odds.js
+          node --check scripts/test-nesine-market-groups.js
           node --check scripts/iddaa-market-odds.js
           node --check scripts/bilyoner-market-odds.js
           node --check scripts/test-bilyoner-market-odds.js
@@ -70,6 +71,9 @@ jobs:
 
       - name: Takım adı ülke ve lig çözümleme testleri
         run: node scripts/test-team-league-identity.js
+
+      - name: Nesine pazar sözlüğü ve eski kayıt onarımı
+        run: node scripts/test-nesine-market-groups.js
 
       - name: Sağlayıcı ülke ve lig eşleştirme testleri
         run: node scripts/test-provider-league-metadata.js
