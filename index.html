@@ -248,6 +248,142 @@ h2{font-size:21px;margin:12px 0 5px}
 .catalog-empty{padding:22px 10px;text-align:center;color:var(--muted);font-size:11px;line-height:1.5}
 @media(max-width:760px){.league-catalog{padding:10px}.country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.country-card{min-height:76px;padding:10px}}
 
+
+/* TAHMINSEL ELITE — premium visual layer */
+:root{
+  --bg:#070707;
+  --panel:#111111;
+  --panel2:#1b1914;
+  --line:rgba(220,183,103,.19);
+  --text:#f7f2e8;
+  --muted:#aaa18f;
+  --green:#79d7ae;
+  --blue:#c5a66b;
+  --gold:#e8bd68;
+}
+html{background:#070707}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(191,145,59,.16),transparent 42%),
+    radial-gradient(ellipse at 100% 35%,rgba(121,91,36,.09),transparent 32%),
+    linear-gradient(180deg,#11100d 0%,#080808 48%,#0c0b09 100%);
+}
+body:before{
+  opacity:.12;
+  background-image:linear-gradient(rgba(232,189,104,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(232,189,104,.08) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.app-header{
+  background:rgba(9,9,8,.88);
+  border-bottom-color:rgba(232,189,104,.2);
+  box-shadow:0 8px 32px rgba(0,0,0,.22);
+}
+.brand-mark{
+  border:1px solid rgba(255,235,184,.58);
+  background:linear-gradient(145deg,#fff0bd 0%,#e8bd68 46%,#956a2d 100%);
+  box-shadow:0 0 0 4px rgba(232,189,104,.07),0 8px 30px rgba(205,157,69,.23);
+}
+.logo{letter-spacing:2.2px}
+.logo span{color:#e8bd68;text-shadow:0 0 22px rgba(232,189,104,.22)}
+.brand-caption{color:#b4a27f}
+.live-dot{background:#9bd8a8;box-shadow:0 0 14px rgba(155,216,168,.8)}
+.version{color:#c7b78f}
+main{max-width:1460px;padding-top:30px}
+.hero{
+  min-height:310px;
+  border:1px solid rgba(232,189,104,.34);
+  border-radius:26px;
+  padding:42px 44px 0;
+  background:
+    radial-gradient(ellipse at 78% 42%,rgba(193,148,62,.23),transparent 38%),
+    linear-gradient(105deg,rgba(12,12,11,.98) 0%,rgba(25,22,16,.95) 54%,rgba(36,29,17,.88) 100%);
+  box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,235,190,.08);
+}
+.hero:before{
+  opacity:.15;
+  background:repeating-linear-gradient(125deg,transparent 0 22px,rgba(232,189,104,.15) 23px,transparent 24px 48px);
+}
+.hero:after{
+  content:"";position:absolute;inset:auto 0 0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(232,189,104,.7),transparent);
+}
+.hero-kicker{color:#d8bd83;letter-spacing:3px}
+.kicker-line{background:#e8bd68;box-shadow:0 0 14px rgba(232,189,104,.7)}
+.hero h1{letter-spacing:-1.5px;text-shadow:0 5px 28px rgba(0,0,0,.4)}
+.hero h1 span{color:#e8bd68}
+.hero p{color:#c0b8a8;max-width:590px}
+.hero-tags span{
+  border:1px solid rgba(232,189,104,.2);
+  background:rgba(232,189,104,.055);
+  color:#d7c49b;
+  border-radius:999px;
+}
+.hero-emblem{filter:drop-shadow(0 18px 36px rgba(0,0,0,.5))}
+.emblem-ring{border-color:rgba(232,189,104,.34)}
+.emblem-core{
+  background:radial-gradient(circle at 35% 28%,#fff0c0,#d9aa51 48%,#76501f 100%);
+  color:#17120a;
+  box-shadow:0 0 48px rgba(232,189,104,.25),inset 0 1px rgba(255,255,255,.7);
+}
+.emblem-label{color:#d9c18d;letter-spacing:3px}
+.hero-bottom{border-top-color:rgba(232,189,104,.2)}
+.hero-metric strong{color:#f0cf87;text-shadow:0 0 22px rgba(232,189,104,.18)}
+.hero-metric span{color:#b9ad94;letter-spacing:1.5px}
+.source-strip{
+  border:1px solid rgba(232,189,104,.16);
+  border-radius:18px;
+  background:linear-gradient(120deg,rgba(24,22,17,.92),rgba(13,13,12,.96));
+  box-shadow:0 14px 42px rgba(0,0,0,.2);
+}
+.source-strip-heading{color:#d7c18f}
+.source-strip-live{color:#a9cba9}
+.source-card{
+  border:1px solid rgba(232,189,104,.12);
+  border-radius:13px;
+  background:rgba(255,255,255,.025);
+}
+.source-icon{color:#e8bd68}
+.panel{
+  border:1px solid rgba(232,189,104,.17);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(25,23,19,.97),rgba(13,13,12,.98));
+  box-shadow:0 18px 52px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.025);
+}
+.panel-title{color:#e5c987;letter-spacing:2px}
+.match{
+  border:1px solid rgba(232,189,104,.14);
+  border-radius:15px;
+  background:linear-gradient(115deg,rgba(34,30,22,.72),rgba(17,17,16,.94));
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.match:hover{
+  border-color:rgba(232,189,104,.46);
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.tab,.selection,.country-card,.source-card{transition:all .2s ease}
+button,.tab,.selection,.country-card{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,.tab:focus-visible,.selection:focus-visible{
+  outline:2px solid #e8bd68;outline-offset:3px;
+}
+@media(max-width:760px){
+  main{padding:16px 12px 36px}
+  .hero{min-height:290px;padding:28px 22px 0;border-radius:20px}
+  .hero-emblem{opacity:.2;transform:scale(.78);transform-origin:right center}
+  .hero-copy{position:relative;z-index:1;max-width:88%}
+  .hero h1{font-size:clamp(27px,7vw,38px);line-height:1.12}
+  .hero p{font-size:12px;line-height:1.6}
+  .hero-tags{gap:6px}
+  .hero-tags span{font-size:8px;padding:6px 8px}
+  .hero-bottom{gap:8px}
+  .hero-metric strong{font-size:22px}
+  .source-strip{padding:13px;border-radius:15px}
+  .panel{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 
