@@ -42,7 +42,8 @@ const candidates = engine.collectCandidates([...matchMap.values()], match => {
     row.status === "pending" &&
     row.probabilitySource === "Tahminsel istatistik modeli" &&
     Number(row.odds) > 1 &&
-    String(row.kickoff) === String(match.date)
+    Number.isFinite(Date.parse(row.kickoff)) &&
+    Math.abs(Date.parse(row.kickoff) - Date.parse(match.date)) <= 4 * 60 * 60 * 1000
   ).map(row => ({
     market: row.market,
     market_key: row.marketKey || row.settlementMarketKey,
@@ -59,6 +60,27 @@ const candidates = engine.collectCandidates([...matchMap.values()], match => {
   }));
 });
 
+const todayRows = snapshots.filter(row => row && row.kickoff && dateInIstanbul(new Date(row.kickoff)) === today);
+const modelRows = todayRows.filter(row => row.status === "pending" && row.probabilitySource === "Tahminsel istatistik modeli");
+const modelRowsWithOdds = modelRows.filter(row => Number(row.odds) > 1);
+const classifiedModelRows = modelRowsWithOdds.filter(row => engine.classify({
+  market: row.market, market_key: row.marketKey || row.settlementMarketKey, point: row.point,
+  pick: { selection: row.selection }
+}));
+const providerModelRows = classifiedModelRows.filter(row =>
+  ["nesine","oley","bilyoner","iddaa","misli"].some(provider => String(row.sourceProvider || "").toLowerCase().includes(provider))
+);
+const diagnostic = {
+  today,
+  snapshotsForToday: todayRows.length,
+  futureMatchesToday: matchMap.size,
+  modelPending: modelRows.length,
+  modelWithOdds: modelRowsWithOdds.length,
+  allowedMarket: classifiedModelRows.length,
+  allowedProvider: providerModelRows.length,
+  candidatesAfterProbabilityAndSelectionRules: candidates.length
+};
+console.log("TAHMİNSEL KUPON ADAY TEŞHİSİ", JSON.stringify(diagnostic));
 const existingIds = new Set([
   ...store.coupons.map(coupon => String(coupon.id)),
   ...store.archive.map(coupon => String(coupon.id))
