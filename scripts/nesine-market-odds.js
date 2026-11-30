@@ -230,7 +230,7 @@ function marketGroupName(group) {
 
 function isGenericMarketName(value) {
   const key = normalize(value);
-  return /^(?:nesine)?pazari[0-9]+$|^market[0-9]+$/.test(key);
+  return /^(?:nesine)?pazari?[0-9]+$|^market[0-9]+$/.test(key);
 }
 
 function marketNameOf(market, group, fallbackId) {
