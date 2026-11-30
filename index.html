@@ -938,8 +938,14 @@ function getDirectMatchIdentity(match) {
     chi:"Şili", ecu:"Ekvador", per:"Peru", uru:"Uruguay", par:"Paraguay",
     uefa:"Avrupa"
   };
-  const country = meta.country || match?.country || match?.countryName ||
+  let country = meta.country || match?.country || match?.countryName ||
     namedCountry?.country || countryByCode[prefix] || "";
+  if (/^futbol[- ]genel$/i.test(String(country).trim())) {
+    const identityHint = (String(match?.leagueSlug || "") + " " + rawLeague).toLocaleLowerCase("tr");
+    if (/afc|asya/.test(identityHint)) country = "Asya";
+    else if (/uluslararasi|dunya.?kupasi|world.?cup/.test(identityHint)) country = "Uluslararası";
+    else country = "";
+  }
   let league = meta.name || meta.league || rawLeague;
   if (namedCountry && rawLeague) {
     league = rawLeague.slice(namedCountry.prefix.length).replace(/^\\s*[·–—:-]\\s*/, "").trim() || rawLeague;
