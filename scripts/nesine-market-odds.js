@@ -33,6 +33,30 @@ function kickoffOf(event) {
   if (match) return Date.parse(match[3] + "-" + match[2] + "-" + match[1] + "T" + time + ":00+03:00");
   return NaN;
 }
+function countryOf(event) {
+  const values = [
+    event.COUNTRYNAME, event.COUNTRY_NAME, event.COUNTRY,
+    event.CN, event.COUNTRYTITLE
+  ];
+  const codes = {
+    TR: "Türkiye", TUR: "Türkiye", ENG: "İngiltere", GB: "İngiltere",
+    ES: "İspanya", ESP: "İspanya", DE: "Almanya", GER: "Almanya",
+    IT: "İtalya", ITA: "İtalya", FR: "Fransa", FRA: "Fransa",
+    NL: "Hollanda", NED: "Hollanda", PT: "Portekiz", POR: "Portekiz",
+    BE: "Belçika", BEL: "Belçika", BR: "Brezilya", BRA: "Brezilya",
+    AR: "Arjantin", ARG: "Arjantin", CN: "Çin", CHN: "Çin",
+    US: "ABD", USA: "ABD", SC: "İskoçya", SCO: "İskoçya"
+  };
+  for (const raw of values) {
+    if (typeof raw !== "string" || !raw.trim()) continue;
+    const value = raw.trim();
+    const mapped = codes[value.toUpperCase()];
+    if (mapped) return mapped;
+    if (/^[a-z]{2,3}$/i.test(value)) continue;
+    return value;
+  }
+  return "Diğer";
+}
 function marketKey(market, index) {
   const code = market.MST ?? market.MTID ?? market.MT ?? market.NO ?? market.ID ?? index;
   return "nesine_market_" + String(code).replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -125,6 +149,7 @@ async function main() {
         nesineEventId: String(event.C || event.NID),
         sourceProvider: "Nesine",
         league: leagueName,
+        country: countryOf(event),
         leagueSlug: "nesine-" + normalize(leagueName).slice(0, 40),
         home: event.HN,
         away: event.AN,
@@ -140,6 +165,7 @@ async function main() {
       addedFixtures++;
     }
     match.nesineEventId = String(event.C || event.NID);
+    if (!match.country) match.country = countryOf(event);
     const markets = buildMarkets(event, marketGroups);
     if (!markets.length) continue;
     marketCount += markets.length;
