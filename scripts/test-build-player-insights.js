@@ -68,6 +68,20 @@ const noData = buildPlayerInsights(latest, { events: [] });
 assert.equal(noData.matches["gs-fixture"].available, false);
 assert.equal(noData.matches["gs-fixture"].home.goalCandidates.length, 0);
 
+const eventOnly = buildPlayerInsights(latest, { events: [] }, [{
+  id: "event-only",
+  date: "2026-11-27T18:00:00Z",
+  home: "Galatasaray",
+  away: "Trabzonspor",
+  homeScore: 1,
+  awayScore: 0,
+  players: [],
+  incidents: [{ type: "goal", player: "Unknown Lineup Player", minute: 32, team: "Galatasaray", isHome: true }]
+}]);
+assert.equal(eventOnly.matches["gs-fixture"].available, true);
+assert.equal(eventOnly.matches["gs-fixture"].home.goalCandidates.length, 0);
+assert.equal(eventOnly.matches["gs-fixture"].home.recentMatches[0].highlights[0].player, "Unknown Lineup Player");
+
 // ESPN maç arşivinden gelen oyuncu istatistikleri de aynı analiz motoruna girmeli.
 const espnEvents = [
   {
