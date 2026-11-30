@@ -3,7 +3,7 @@ name: Tahminsel BSD Oran ve Pazar Güncelleme
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 * * * *"
+    - cron: "*/15 * * * *"
   push:
     paths:
       - "scripts/bsd-market-odds.js"
