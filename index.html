@@ -2489,13 +2489,11 @@ function isMatchCompleted(match) {
 }
 
 function isKnownLeagueMatch(match) {
-  const slug = String(match?.leagueSlug || "");
-  const meta = LEAGUE_META[slug];
-  const country = String(meta?.country || match?.country || "").trim();
-  const leagueName = String(meta?.name || meta?.league || match?.leagueName || "").trim();
-  return Boolean(meta && meta.enabled !== false && country && leagueName &&
-    !/^(diğer|tanımlanmamış|unknown|unresolved)$/i.test(country) &&
-    !/^(lig adı doğrulanıyor|tanımlanmamış|unknown|unresolved)$/i.test(leagueName));
+  const country = String(getMatchCountry(match) || "").trim();
+  const league = String(getLeague(match) || "").trim();
+  const unknown = /^(diğer|tanımlanmamış|unknown|unresolved|ülke bilgisi doğrulanıyor|lig adı doğrulanıyor)$/i;
+  return Boolean(match?.home && match?.away && country && league &&
+    !unknown.test(country) && !unknown.test(league));
 }
 
 function renderMatches() {
@@ -2520,68 +2518,45 @@ function renderMatches() {
     (selectedLeagueMeta?.name || selectedLeagueMeta?.league || (selectedLeagueMatch ? getLeague(selectedLeagueMatch) : selectedLeague)) ||
     selectedCountry?.toLocaleUpperCase("tr") || "TÜM MAÇLAR";
 
-  const dayGroups = new Map();
+  const countryGroups = new Map();
   upcoming.forEach(match => {
-    const kickoff = new Date(match.date);
-    const dayKey = Number.isFinite(kickoff.getTime())
-      ? [kickoff.getFullYear(), String(kickoff.getMonth() + 1).padStart(2, "0"), String(kickoff.getDate()).padStart(2, "0")].join("-")
-      : "date-unknown";
-    if (!dayGroups.has(dayKey)) dayGroups.set(dayKey, []);
-    dayGroups.get(dayKey).push(match);
+    const country = getMatchCountry(match);
+    const league = getLeague(match);
+    const leagueKey = String(match.leagueSlug || league);
+    if (!countryGroups.has(country)) countryGroups.set(country, new Map());
+    const leagues = countryGroups.get(country);
+    if (!leagues.has(leagueKey)) leagues.set(leagueKey, { name: league, matches: [] });
+    leagues.get(leagueKey).matches.push(match);
   });
-  const sortedDayGroups = [...dayGroups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  const sortedCountries = [...countryGroups.entries()].sort((a,b) => a[0].localeCompare(b[0],"tr"));
 
   $("content").innerHTML = `
     <div class="match-list-heading">
-      <span>MAÇLAR · YAKLAŞANLAR VE SON 24 SAATTE TAMAMLANANLAR</span>
+      <span>ÜLKE → LİG → TAKIMLAR · YAKLAŞANLAR VE SON 24 SAATTE TAMAMLANANLAR</span>
       <b>${upcoming.length} MAÇ</b>
     </div>
-    ${
-      sortedDayGroups.length
-        ? sortedDayGroups.map(([dayKey, dayMatches]) => {
-            const dayLabel = dayKey === "date-unknown"
-              ? "Tarih doğrulanıyor"
-              : new Date(dayKey + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
-            const timeGroups = new Map();
-            dayMatches.forEach(match => {
-              const kickoff = new Date(match.date);
-              const timeKey = Number.isFinite(kickoff.getTime())
-                ? kickoff.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", hour12: false })
-                : "Saat doğrulanıyor";
-              if (!timeGroups.has(timeKey)) timeGroups.set(timeKey, []);
-              timeGroups.get(timeKey).push(match);
-            });
-            const sortedTimeGroups = [...timeGroups.entries()].sort((a, b) => {
-              const toMinutes = value => {
-                const parts = value.split(":").map(Number);
-                return parts.length === 2 && parts.every(Number.isFinite) ? parts[0] * 60 + parts[1] : Number.MAX_SAFE_INTEGER;
-              };
-              return toMinutes(a[0]) - toMinutes(b[0]);
-            });
-            return `
-              <section class="upcoming-day-group">
-                <div class="upcoming-day-heading">${safe(dayLabel)}</div>
-                ${sortedTimeGroups.map(([time, timeMatches]) => `
-                  <section class="upcoming-time-group">
-                    <div class="upcoming-time-heading"><strong>${safe(time)}</strong><span>${timeMatches.length} MAÇ</span></div>
-                    <div class="match-list">
-                      ${timeMatches.map(match => `
-                        <button class="match" onclick="selectMatch('${safe(match.id)}')">
-                          <div class="teams">${safe(match.home)} – ${safe(match.away)}</div>
-                          <div class="meta">
-                            ${isRecentlyCompleted(match) ? "✓ TAMAMLANDI · " + (match.homeScore ?? "—") + " - " + (match.awayScore ?? "—") + " · 24 SAATLİK İNCELEME" : countryFlag(getMatchCountry(match)) + " " + safe(getMatchCountry(match)) + " · " + safe(getLeague(match))} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
-                          </div>
-                        </button>
-                      `).join("")}
-                    </div>
-                  </section>
-                `).join("")}
-              </section>
-            `;
-          }).join("")
-        : `<div class="empty">Bu bölümde maç bulunamadı.</div>`
-    }
+    ${sortedCountries.length ? sortedCountries.map(([country, leagues]) => `
+      <section class="upcoming-day-group country-match-group">
+        <div class="upcoming-day-heading">${countryFlag(country)} ${safe(country.toLocaleUpperCase("tr"))}</div>
+        ${[...leagues.entries()].sort((a,b) => a[1].name.localeCompare(b[1].name,"tr")).map(([leagueKey, group]) => `
+          <section class="upcoming-time-group league-match-group">
+            <div class="upcoming-time-heading"><strong>${safe(group.name)}</strong><span>${group.matches.length} MAÇ</span></div>
+            <div class="match-list">
+              ${group.matches.sort((a,b) => Date.parse(a.date)-Date.parse(b.date)).map(match => `
+                <button class="match" onclick="selectMatch('${safe(match.id)}')">
+                  <div class="teams">${safe(match.home)} – ${safe(match.away)}</div>
+                  <div class="meta">
+                    ${isRecentlyCompleted(match) ? "✓ TAMAMLANDI · " + (match.homeScore ?? "—") + " - " + (match.awayScore ?? "—") + " · 24 SAATLİK İNCELEME" : new Date(match.date).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `).join("")}
+      </section>
+    `).join("") : '<div class="empty">Doğrulanmış ülke ve lig bilgisi olan maç bulunamadı.</div>'}
   `;
+
 }
 function selectMatch(id) {
   selectedMatch = String(id);
