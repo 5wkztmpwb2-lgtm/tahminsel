@@ -40,8 +40,8 @@ async function main() {
       (side === "away" && /AWAY/i.test(JSON.stringify(item.type)))
     );
     const candidates = [];
-    if (slug && participant?.id) candidates.push(BASE + "/team/" + slug + "/" + participant.id + "/results/");
-    if (slug && participant?.id) candidates.push(BASE + "/team/" + slug + "/" + participant.id + "/");
+    if (slug && participant?.id) candidates.push(BASE + "/en/team/" + slug + "/" + participant.id + "/results/");
+    if (slug && participant?.id) candidates.push(BASE + "/en/team/" + slug + "/" + participant.id + "/");
     for (const url of [...new Set(candidates)]) {
       try {
         const page = await get(url, "text/html,*/*");
