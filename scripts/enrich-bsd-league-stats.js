@@ -274,7 +274,7 @@ async function runPool(items, worker, concurrency = 4) {
   return { results, failures };
 }
 function hasRecentAttempt(row, now = Date.now(), storedAttempt = null) {
-  const stamp = Date.parse(storedAttempt?.attemptedAt || row.bsd_stats_attempted_at || "");
+  const stamp = Date.parse(storedAttempt?.attemptedAt || row?.bsd_stats_attempted_at || "");
   return Number.isFinite(stamp) && now - stamp < RETRY_MS;
 }
 function hasRecentDetailAttempt(storedAttempt, now = Date.now()) {
