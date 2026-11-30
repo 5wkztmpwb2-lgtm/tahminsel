@@ -44,8 +44,8 @@ async function getJSON(endpoint) {
 
 function languageKey(value) {
   return String(value || "").trim().toLowerCase()
-    .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-    .replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 }
 
 function normalizeOutcome(rawOutcome, key, match, row = {}) {
