@@ -97,31 +97,31 @@ function countryOf(event) {
 }
 function countryFromLeagueName(value) {
   const name = normalize(value);
-  const countries = [
-    ["north macedonia", "Kuzey Makedonya"], ["kuzey makedonya", "Kuzey Makedonya"],
-    ["saudi arabia", "Suudi Arabistan"], ["suudi arabistan", "Suudi Arabistan"],
-    ["south korea", "Güney Kore"], ["guney kore", "Güney Kore"],
-    ["united states", "ABD"], ["united states of america", "ABD"],
-    ["united kingdom", "İngiltere"], ["england", "İngiltere"], ["ingiltere", "İngiltere"],
-    ["scotland", "İskoçya"], ["iskocya", "İskoçya"], ["wales", "Galler"], ["galler", "Galler"],
-    ["ukraine", "Ukrayna"], ["ukrayna", "Ukrayna"], ["turkey", "Türkiye"], ["turkiye", "Türkiye"],
-    ["spain", "İspanya"], ["ispanya", "İspanya"], ["germany", "Almanya"], ["almanya", "Almanya"],
-    ["italy", "İtalya"], ["italya", "İtalya"], ["france", "Fransa"], ["fransa", "Fransa"],
-    ["netherlands", "Hollanda"], ["hollanda", "Hollanda"], ["portugal", "Portekiz"], ["portekiz", "Portekiz"],
-    ["belgium", "Belçika"], ["belcika", "Belçika"], ["denmark", "Danimarka"], ["danimarka", "Danimarka"],
-    ["norway", "Norveç"], ["norvec", "Norveç"], ["sweden", "İsveç"], ["isvec", "İsveç"],
-    ["finland", "Finlandiya"], ["finlandiya", "Finlandiya"], ["brazil", "Brezilya"], ["brezilya", "Brezilya"],
-    ["argentina", "Arjantin"], ["arjantin", "Arjantin"], ["china", "Çin"], ["cin", "Çin"],
-    ["japan", "Japonya"], ["japonya", "Japonya"], ["australia", "Avustralya"], ["avustralya", "Avustralya"],
-    ["mexico", "Meksika"], ["meksika", "Meksika"], ["canada", "Kanada"], ["kanada", "Kanada"],
-    ["poland", "Polonya"], ["polonya", "Polonya"], ["romania", "Romanya"], ["romanya", "Romanya"],
-    ["croatia", "Hırvatistan"], ["hirvatistan", "Hırvatistan"], ["serbia", "Sırbistan"], ["sirbistan", "Sırbistan"],
-    ["algeria", "Cezayir"], ["cezayir", "Cezayir"], ["morocco", "Fas"], ["fas", "Fas"],
-    ["egypt", "Mısır"], ["misir", "Mısır"], ["uganda", "Uganda"], ["belarus", "Belarus"],
-    ["uruguay", "Uruguay"], ["bulgaria", "Bulgaristan"], ["bulgaristan", "Bulgaristan"]
-  ];
-  for (const [prefix, country] of countries) {
-    if (name === prefix || name.startsWith(prefix + " ")) return country;
+  const countries = {
+    northmacedonia: "Kuzey Makedonya", kuzeymakedonya: "Kuzey Makedonya",
+    saudiarabia: "Suudi Arabistan", suudiarabistan: "Suudi Arabistan",
+    southkorea: "Güney Kore", guneykore: "Güney Kore",
+    unitedstates: "ABD", unitedstatesofamerica: "ABD", usa: "ABD",
+    unitedkingdom: "İngiltere", england: "İngiltere", ingiltere: "İngiltere",
+    scotland: "İskoçya", iskocya: "İskoçya", wales: "Galler", galler: "Galler",
+    ukraine: "Ukrayna", ukrayna: "Ukrayna", turkey: "Türkiye", turkiye: "Türkiye",
+    spain: "İspanya", ispanya: "İspanya", germany: "Almanya", almanya: "Almanya",
+    italy: "İtalya", italya: "İtalya", france: "Fransa", fransa: "Fransa",
+    netherlands: "Hollanda", hollanda: "Hollanda", portugal: "Portekiz", portekiz: "Portekiz",
+    belgium: "Belçika", belcika: "Belçika", denmark: "Danimarka", danimarka: "Danimarka",
+    norway: "Norveç", norvec: "Norveç", sweden: "İsveç", isvec: "İsveç",
+    finland: "Finlandiya", finlandiya: "Finlandiya", brazil: "Brezilya", brezilya: "Brezilya",
+    argentina: "Arjantin", arjantin: "Arjantin", china: "Çin", cin: "Çin",
+    japan: "Japonya", japonya: "Japonya", australia: "Avustralya", avustralya: "Avustralya",
+    mexico: "Meksika", meksika: "Meksika", canada: "Kanada", kanada: "Kanada",
+    poland: "Polonya", polonya: "Polonya", romania: "Romanya", romanya: "Romanya",
+    croatia: "Hırvatistan", hirvatistan: "Hırvatistan", serbia: "Sırbistan", sirbistan: "Sırbistan",
+    algeria: "Cezayir", cezayir: "Cezayir", morocco: "Fas", fas: "Fas",
+    egypt: "Mısır", misir: "Mısır", uganda: "Uganda", belarus: "Belarus",
+    uruguay: "Uruguay", bulgaria: "Bulgaristan", bulgaristan: "Bulgaristan"
+  };
+  for ( (const [prefix, country] of Object.entries(countries)) ) {
+    if (name === prefix || name.startsWith(prefix)) return country;
   }
   return null;
 }
