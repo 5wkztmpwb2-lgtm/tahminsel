@@ -51,11 +51,13 @@
     renderCoupons();
   }
   function saveCouponStake(id){
+    const misli = Number(String(prompt("Kaç misli oynadın?", "1") || "").replace(",", "."));
+    if (!Number.isFinite(misli) || misli <= 0) return;
     const amount = Number(String(prompt("Oynadığın toplam kupon tutarı (TL):", "100") || "").replace(",", "."));
     if (!Number.isFinite(amount) || amount <= 0) return;
     readStore();
     couponUserStore.records[String(id)] = Object.assign({}, couponUserStore.records[String(id)] || {}, {
-      played:true, stakeAmount:amount, playedAt:new Date().toISOString()
+      played:true, misli, stakeAmount:amount, playedAt:new Date().toISOString()
     });
     writeStore();
     renderCoupons();
@@ -97,7 +99,7 @@
     const maxBar = Math.max(1,...chartRows.map(item=>Math.abs(item.net)));
     $("rightTitle").textContent = "KUPON MERKEZİ";
     let html = '<section class="detail"><button class="back" onclick="closeCoupons()">← Maçlara dön</button>';
-    html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kuponları yalnızca Tahminsel botu oluşturur. Kuponlar oluşturulduktan sonra sabitlenir; seçimleri ve olasılıkları değiştirilemez.</div>';
+    html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kuponları yalnızca Tahminsel botu oluşturur. Kuponlar oluşturulduktan sonra sabitlenir; seçimleri ve olasılıkları değiştirilemez. Sistem başarı ihtimali, bağımsız maçlar ve eşit kolon birim tutarı varsayımıyla hesaplanır.</div>';
     html += '<div class="coupon-summary">';
     html += '<div class="coupon-stat"><small>HAZIR KUPON</small><strong>'+ready.length+'</strong></div>';
     html += '<div class="coupon-stat"><small>SONUÇLANAN</small><strong>'+settled.length+'</strong></div>';
