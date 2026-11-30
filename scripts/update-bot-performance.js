@@ -86,8 +86,8 @@ function oddsPicksFor(match){
      let selection=best.item.name;
      if(["yes","var","evet"].includes(normalizedName))selection="Var";
      else if(["no","yok","hayir"].includes(normalizedName))selection="Yok";
-     else if(["over","ust"].includes(normalizedName))selection=point===null?"Üst":"Üst "+point;
-     else if(["under","alt"].includes(normalizedName))selection=point===null?"Alt":"Alt "+point;
+     else if(normalizedName.startsWith("over")||normalizedName.startsWith("ust"))selection=point===null?"Üst":"Üst "+point;
+     else if(normalizedName.startsWith("under")||normalizedName.startsWith("alt"))selection=point===null?"Alt":"Alt "+point;
      else if(["draw","tie","beraberlik","x"].includes(normalizedName))selection="Beraberlik";
      else if(normalizedName===clean(match.home))selection="Ev Sahibi";
      else if(normalizedName===clean(match.away))selection="Deplasman";
