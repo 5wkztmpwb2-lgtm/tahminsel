@@ -84,7 +84,7 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
   );
   const eventMap = new Map();
   for (const event of [...(sofaData.events || []), ...espnEvents]) {
-    if (!event.date || !Array.isArray(event.players) || !event.players.length) continue;
+    if (!event.date || !(event.players?.length || event.incidents?.length)) continue;
     const key = String(event.id || [event.date, event.home, event.away].join("|"));
     const previous = eventMap.get(key);
     if (!previous) {
@@ -270,23 +270,6 @@ function loadEspnEvents() {
       team: event.team || "",
       text: event.text || ""
     }));
-    const known = new Set(players.map(player => normalize(player.team) + "|" + normalize(player.name)));
-    for (const event of incidents) {
-      for (const name of [event.player, event.assist]) {
-        if (!name || !event.team) continue;
-        const key = normalize(event.team) + "|" + normalize(name);
-        if (known.has(key)) continue;
-        known.add(key);
-        players.push({
-          id: null,
-          name,
-          team: event.team,
-          started: true,
-          minutes: null,
-          statistics: {}
-        });
-      }
-    }
     if (!players.length && !incidents.length) continue;
     events.push({
       id: "espn-" + match.id,
