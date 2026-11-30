@@ -190,7 +190,7 @@
 
   function modelSide(outcome, type, match) {
     if (type === "combo") {
-      const value = normalize(outcome.name).replace(/\\s+/g, "");
+      const value = normalize(outcome.name).replace(/\s+/g, "");
       const aliases = {
         "homehome": "11", "homedraw": "1x", "homeaway": "12",
         "drawhome": "x1", "drawdraw": "xx", "drawaway": "x2",
