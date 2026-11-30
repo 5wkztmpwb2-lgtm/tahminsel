@@ -18,9 +18,9 @@ const context = {
   database: { matches: [] },
   archiveDatabase: { matches: [] },
   marketOddsData: { results: [] },
-  getMatches() { return database.matches; }
 };
 vm.createContext(context);
+context.getMatches = () => context.database.matches;
 vm.runInContext(
   html.slice(start, end) +
   "\nthis.identityApi = { getDirectMatchIdentity, getTeamLeagueIdentity, getMatchCountry, normalizeTeam };",
