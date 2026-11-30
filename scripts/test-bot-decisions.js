@@ -616,5 +616,25 @@ for (const [marketKey, modelName] of [
   assert.equal(defensiveMarket[0].outcomes.length, 2);
 }
 
-console.log("BAŞARILI: 20 bot kontrolü tamamlandı.");
+
+for (const [name, key] of [
+  ["Model · Her İki Yarıda Karşılıklı Gol", "model_both_halves_btts"],
+  ["Model · Her İki Yarıda 1.5 Üst", "model_both_halves_over15"],
+  ["Model · Her İki Yarıda KG ve 2.5 Üst", "model_both_halves_btts_over25"]
+]) {
+  const connected = Bot.joinModelAndOdds([{
+    category: "KG",
+    name,
+    samples: 20,
+    outcomes: [
+      { name: "Var", model_probability: 62 },
+      { name: "Yok", model_probability: 38 }
+    ]
+  }], [], match);
+  assert.equal(connected.length, 1, name + " bot karar motoruna bağlanmalı.");
+  assert.equal(connected[0].market_key, key);
+  assert.ok(Bot.analyzeMarkets(connected)[0].pick, name + " için tek tercih üretilmeli.");
+}
+
+console.log("BAŞARILI: 23 bot kontrolü tamamlandı.");
 
