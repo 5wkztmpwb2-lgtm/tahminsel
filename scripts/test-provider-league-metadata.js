@@ -18,6 +18,14 @@ assert.equal(Nesine.countryFromLeagueName("North Macedonia First League"), "Kuze
 assert.equal(Nesine.countryFromLeagueName("Saudi Arabia Pro League"), "Suudi Arabistan");
 assert.equal(Nesine.countryFromLeagueName("Norway Eliteserien"), "Norveç");
 assert.equal(Nesine.countryFromLeagueName("International Friendly"), null);
+assert.equal(Nesine.countryFromLeagueName("Jamaika Premier Lig"), "Jamaika");
+assert.equal(Nesine.countryFromLeagueName("Kuveyt Premier Ligi"), "Kuveyt");
+assert.equal(Nesine.countryFromLeagueName("Kuzey İrlanda Premiership"), "Kuzey İrlanda");
+assert.equal(Nesine.countryFromLeagueName("Kolombiya DIMAYOR Grup B"), "Kolombiya");
+assert.equal(Nesine.countryFromLeagueName("Bolivya Profesyonel Ligi"), "Bolivya");
+assert.equal(Nesine.countryFromLeagueName("Zambiya Süper Lig, Grup A"), "Zambiya");
+assert.equal(Nesine.countryFromLeagueName("BAE - Arap Körfez Ligi"), "BAE");
+assert.equal(Nesine.countryFromLeagueName("Katar Yıldızlar Ligi"), "Katar");
 assert.equal(Nesine.leagueNameOf({ LN: "1", LEAGUE: "Nesine Futbol", COMPETITIONNAME: "Premier League" }), "Premier League");
 assert.equal(Nesine.leagueNameOf({ LN: "2", LEAGUE: "3" }), null);
 const nesineCatalog = new Map([["42", { LID: 42, N: "1", NAME: "Kuzey Makedonya Birinci Ligi" }]]);
