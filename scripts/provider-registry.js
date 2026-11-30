@@ -4,6 +4,7 @@
 // merely by being listed here; promotion requires a passing benchmark and rights review.
 const PROVIDERS = Object.freeze({
   bsd: { enabled: true, role: "fixtures_markets_odds_and_selected_stats", auth: "BSD_API_KEY", production: true },
+  theOddsApi: { enabled: false, role: "secondary_bookmaker_odds", auth: "THE_ODDS_API_KEY", production: false },
   apiFootball: { enabled: false, role: "statistics", auth: "API_FOOTBALL_KEY", production: false },
   highlightly: { enabled: false, role: "statistics_events_lineups", auth: "HIGHLIGHTLY_API_KEY", production: false },
   sportmonks: { enabled: false, role: "statistics_players_referees", auth: "SPORTMONKS_API_TOKEN", production: false },
