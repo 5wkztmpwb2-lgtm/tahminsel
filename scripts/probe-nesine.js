@@ -33,5 +33,7 @@ async function main() {
     }
   }
   inspect(data);
+  console.log("FIRST EVENT SAMPLE:", JSON.stringify(data.sg?.EA?.[0] || {}, null, 2).slice(0, 10000));
+  console.log("FIRST LEAGUE SAMPLE:", JSON.stringify(data.sg?.LA?.[0] || {}, null, 2).slice(0, 3000));
 }
 main().catch(error => { console.error(error.stack || error); process.exit(1); });
