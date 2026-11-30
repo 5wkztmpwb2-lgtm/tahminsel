@@ -18,3 +18,8 @@
 - Sağlayıcıların erişim koşulları, kota ve yeniden kullanım hakları doğrulanmadan üretim bağımlılığı kurulmaz.
 
 Ayrıntılı sahiplik, eşleştirme, çakışma çözümü ve yayın güvenliği kuralları için [DATA_SOURCE_POLICY.md](DATA_SOURCE_POLICY.md) dosyasına bakın.
+
+## Kaynak denetimi
+
+- Son bağlantı denetimi ve üretim kararları: [PROVIDER_AUDIT.md](PROVIDER_AUDIT.md).
+- Kaynak çakışması, tekilleştirme ve alan sahipliği kuralları: [DATA_SOURCE_POLICY.md](DATA_SOURCE_POLICY.md).
