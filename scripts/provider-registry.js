@@ -3,7 +3,7 @@
 // Field-scoped provider registry. No provider is enabled for production ingestion
 // merely by being listed here; promotion requires a passing benchmark and rights review.
 const PROVIDERS = Object.freeze({
-  bsd: { enabled: true, role: "fixtures_markets_odds", auth: "BSD_API_KEY", production: true },
+  bsd: { enabled: true, role: "fixtures_markets_odds_and_selected_stats", auth: "BSD_API_KEY", production: true },
   apiFootball: { enabled: false, role: "statistics", auth: "API_FOOTBALL_KEY", production: false },
   highlightly: { enabled: false, role: "statistics_events_lineups", auth: "HIGHLIGHTLY_API_KEY", production: false },
   sportmonks: { enabled: false, role: "statistics_players_referees", auth: "SPORTMONKS_API_TOKEN", production: false },
@@ -33,6 +33,13 @@ const FIELD_POLICY = Object.freeze({
   possession: [],
   xg: [],
   xa: []
+});
+
+// BSD team-stat enrichment is approved only for the two top-flight leagues
+// that have a live, authenticated match-level stats endpoint integration.
+const LEAGUE_FIELD_POLICY = Object.freeze({
+  "den.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"] },
+  "nor.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"] }
 });
 
 function clean(value) {
@@ -86,14 +93,16 @@ function selectObservation(observations, policy = {}) {
   };
 }
 
-function canProviderWriteField(provider, metric) {
-  const owners = FIELD_POLICY[metric];
+function canProviderWriteField(provider, metric, leagueSlug = null) {
+  const scoped = leagueSlug && LEAGUE_FIELD_POLICY[leagueSlug]?.[metric];
+  const owners = Array.isArray(scoped) ? scoped : FIELD_POLICY[metric];
   return Array.isArray(owners) && owners.includes(provider);
 }
 
 module.exports = {
   PROVIDERS,
   FIELD_POLICY,
+  LEAGUE_FIELD_POLICY,
   observationKey,
   deduplicateObservations,
   selectObservation,
