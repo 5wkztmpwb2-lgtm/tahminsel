@@ -61,7 +61,7 @@ function normalizeLivesportEvent(lineupPayload, pmsPayload, fixture = {}) {
   const players = [];
   for (const participant of event.eventParticipants || []) {
     const side = participant.type?.side;
-    const team = participant.name || (side === "HOME" ? fixture.home : fixture.away) || "";
+    const team = (side === "HOME" ? fixture.home : side === "AWAY" ? fixture.away : "") || participant.name || "";
     const lineup = participant.lineup || {};
     const starters = new Set(
       (lineup.groups || []).filter(group => group.groupType === "STARTERS")
