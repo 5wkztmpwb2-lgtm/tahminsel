@@ -2328,6 +2328,10 @@ function renderMatch() {
                 <span>İY KG ${pct(rateValue(summary, "btts1H"))}</span>
                 <span>2Y KG ${pct(rateValue(summary, "btts2H"))}</span>
                 <span>2.5 Ü ${pct(rateValue(summary, "over25"))}</span>
+                <span>Gol attı ${pct(rateValue(summary, "scored"))}</span>
+                <span>Gol yemedi ${pct(rateValue(summary, "cleanSheet"))}</span>
+                <span>İY 0.5 Ü ${pct(rateValue(summary, "firstHalfOver05"))}</span>
+                <span>2Y 0.5 Ü ${pct(rateValue(summary, "secondHalfOver05"))}</span>
               </div>
               <div class="feature-secondary">
                 İY gol ${avg(metric(summary, "htFor"))} · 2Y gol ${avg(metric(summary, "secondFor"))}
