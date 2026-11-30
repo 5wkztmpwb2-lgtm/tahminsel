@@ -258,6 +258,7 @@ async function main() {
     let rowsEnriched = 0;
     let archiveEnriched = 0;
     // Reapply cached BSD values after update-data rebuilds the CSV-backed history.
+    // The persistent event ledger prevents duplicate API calls on every six-hour refresh.
     for (const event of events) {
       const cached = attempts[String(event.id)];
       if (cached?.status !== "success" || !cached.values) continue;
