@@ -3418,7 +3418,6 @@ function settlePreparedCoupon(id, stake, returned) {
 }
 function archivePreviousCouponMonth(now) {
   const date = now || new Date();
-  if (date.getDate() !== 1) return;
   const rows = readCouponRows(COUPON_STORAGE_KEY);
   const previous = new Date(date.getFullYear(), date.getMonth() - 1, 1);
   const key = previous.getFullYear() + "-" + String(previous.getMonth() + 1).padStart(2, "0");
