@@ -2306,9 +2306,7 @@ function renderMatch() {
   if (selectedCategory !== "Tümü" && !availableCategories.includes(selectedCategory)) {
     selectedCategory = categories[0] === "Tümü" ? "Tümü" : categories[0];
   }
-  const filtered = selectedCategory === "Tümü"
-    ? visibleMarkets
-    : visibleMarkets.filter(market => (market.category || "Diğer") === selectedCategory);
+  const filtered = visibleMarkets;
 
   const rows = getStatsRows(match);
   const model = calculateGoalModel(match, rows);
