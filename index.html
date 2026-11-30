@@ -1735,6 +1735,7 @@ function getOddsMarkets(match, modelMarkets) {
           source: "Ortalama piyasa oranı",
           bookmaker: "Ortalama piyasa oranı",
           market_key: realMarket.key,
+          model_name: modelName,
           point,
           samples: modelMarket?.samples || 0,
           updatedAt: realMarket.updatedAt || null,
@@ -2127,6 +2128,60 @@ function renderMatch() {
   const modelMarkets = markets.filter(market => !market.isOddsOnly);
   const bookmakerMarkets = markets.filter(market => market.isOddsOnly);
 
+  const coveredModelMarkets = new Map();
+  bookmakerMarkets.forEach(market => {
+    if (!market.model_name) return;
+    const key = normalizeTeam(market.model_name);
+    if (!coveredModelMarkets.has(key)) coveredModelMarkets.set(key, new Set());
+    coveredModelMarkets.get(key).add(market.point === null || market.point === undefined
+      ? "none"
+      : String(Number(market.point)));
+  });
+
+  const modelOnlyMarkets = modelMarkets.flatMap(market => {
+    const identity = normalizeTeam(market.name);
+    const covered = coveredModelMarkets.get(identity) || new Set();
+    const isLineMarket =
+      /toplam|korner|şut|kart|faul/i.test(String(market.name || "")) &&
+      !/doğru skor/i.test(String(market.name || ""));
+
+    if (isLineMarket) {
+      const groups = new Map();
+      (market.outcomes || []).forEach(outcome => {
+        const matchLine = String(outcome.name || "").match(/\d+(?:[.,]\d+)?/);
+        if (!matchLine) return;
+        const point = Number(matchLine[0].replace(",", "."));
+        if (!groups.has(String(point))) groups.set(String(point), []);
+        groups.get(String(point)).push({ ...outcome, odds: null });
+      });
+      return [...groups.entries()]
+        .filter(([point]) => !covered.has(point))
+        .map(([point, outcomes]) => ({
+          ...market,
+          point: Number(point),
+          isModelOnly: true,
+          source: (market.source || "Geçmiş istatistik modeli") + " · Gerçek oran henüz yok",
+          outcomes
+        }));
+    }
+
+    if (covered.has("none")) return [];
+    let outcomes = (market.outcomes || []).map(outcome => ({ ...outcome, odds: null }));
+    if (/doğru skor/i.test(String(market.name || ""))) {
+      outcomes = [...outcomes]
+        .sort((a, b) => Number(b.model_probability || 0) - Number(a.model_probability || 0))
+        .slice(0, 12);
+    }
+    return [{
+      ...market,
+      isModelOnly: true,
+      source: (market.source || "Geçmiş istatistik modeli") + " · Gerçek oran henüz yok",
+      outcomes
+    }];
+  });
+
+  const visibleMarkets = [...bookmakerMarkets, ...modelOnlyMarkets];
+
   const botDecisions = TahminselBotUI.getDecisions(
     match,
     modelMarkets,
@@ -2198,16 +2253,16 @@ function renderMatch() {
     normalizeTeam(result.away) === normalizeTeam(match.away)
   );
 
-  // Kullanıcıya yalnızca bahis şirketlerinden gerçekten çekilen pazarlar gösterilir.
+  // Gerçek oranlı pazarlar ve oranı henüz açılmayan model pazarları ayrı gösterilir.
   const categories = [
     "Tümü",
-    ...new Set(bookmakerMarkets.map(market => market.category || "Diğer"))
+    ...new Set(visibleMarkets.map(market => market.category || "Diğer"))
   ];
 
   const filtered =
     selectedCategory === "Tümü"
-      ? bookmakerMarkets
-      : bookmakerMarkets.filter(
+      ? visibleMarkets
+      : visibleMarkets.filter(
           market => (market.category || "Diğer") === selectedCategory
         );
 
@@ -2373,14 +2428,14 @@ function renderMatch() {
               </div>
             `).join("")
           : `<div class="empty">
-              Bu maç için bahis şirketlerinden güncel gerçek oranlı pazar verisi alınamadı.
-              Oranı bulunmayan pazarlara tahmin veya yorum gösterilmez.
+              Bu maç için yeterli geçmiş istatistik veya gerçek oran verisi bulunamadı.
             </div>`
       }
 
       <div class="notice">
-        Model tahminleri geçmiş maç istatistiklerinden hesaplanır.
-        Bahis oranları ayrı kaynaktan gelir; model olasılığı bahis oranı değildir.
+        Gerçek oran bulunan pazarlar ortalama piyasa oranıyla gösterilir.
+        Oranı henüz bulunmayan pazarlar geçmiş istatistik modeliyle ayrı gösterilir.
+        Model olasılığı bahis oranı değildir.
         Korner, şut, isabetli şut, sarı kart ve faul pazarları için
         yeterli geçmiş örnek yoksa tahmin gösterilmez.
         Bu veri kaynağında taç ve ofsayt istatistikleri bulunmadığından
