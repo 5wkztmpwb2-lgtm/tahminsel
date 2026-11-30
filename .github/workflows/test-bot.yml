@@ -47,6 +47,7 @@ jobs:
           node --check scripts/update-bot-performance.js
           node --check scripts/build-match-features.js
           node --check scripts/audit-league-metadata.js
+          node --check scripts/test-team-league-identity.js
           node --check scripts/sofascore-player-data.js
           node --check scripts/test-player-data.js
           node --check scripts/build-player-insights.js
@@ -66,6 +67,9 @@ jobs:
 
       - name: Ülke ve lig metadata denetimi
         run: node scripts/audit-league-metadata.js
+
+      - name: Takım adı ülke ve lig çözümleme testleri
+        run: node scripts/test-team-league-identity.js
 
       - name: Sağlayıcı ülke ve lig eşleştirme testleri
         run: node scripts/test-provider-league-metadata.js
