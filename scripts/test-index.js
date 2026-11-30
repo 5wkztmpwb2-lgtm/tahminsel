@@ -46,6 +46,7 @@ assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(matc
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
 assert.match(html, /bot-performance-summary\.json/, "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını yüklemeli.");
 assert.match(html, /marketStats/, "Bot başarı ekranında tüm pazar ve çizgilerin toplu performansı gösterilmeli.");
+assert.match(html, /row\.description\?" · "\+row\.description/, "Başarı kayıtlarında oyuncu isimleri pazar yanında görünmeli.");
 assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /row\.selection\|\|""/, "Pazar performansı seçim yönüne göre ayrı hesaplanmalı.");
 assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /matchReviews/, "Son 24 saatte tamamlanan maçların bot tercihleri özet verisine eklenmeli.");
 const getMatchesStart = html.indexOf("function getMatches()");
