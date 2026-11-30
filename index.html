@@ -2535,12 +2535,22 @@ function renderMatch() {
     return decision.category || "Diğer";
   }
   const botCategoryOrder = ["Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
+  const botMarketRows = visibleMarkets.map(market => {
+    const selectedOutcome = (market.outcomes || []).find(outcome =>
+      TahminselBotUI.findPick(botDecisions, market, outcome)
+    );
+    return {
+      category: botDecisionCategory({ category: market.category, market: market.name }),
+      market: market.name,
+      pick: selectedOutcome ? { selection: selectedOutcome.name } : null
+    };
+  });
   const botDecisionGroups = [...new Set([
-    ...botCategoryOrder.filter(category => visibleBotDecisions.some(item => botDecisionCategory(item) === category)),
-    ...visibleBotDecisions.map(botDecisionCategory).filter(category => !botCategoryOrder.includes(category))
+    ...botCategoryOrder.filter(category => botMarketRows.some(item => item.category === category)),
+    ...botMarketRows.map(botDecisionCategory).filter(category => !botCategoryOrder.includes(category))
   ])].map(category => ({
     category,
-    decisions: visibleBotDecisions.filter(item => botDecisionCategory(item) === category)
+    decisions: botMarketRows.filter(item => item.category === category)
   }));
   const hasRealOdds = (marketOddsData.results || []).some(result =>
     result.league === match.leagueSlug &&
