@@ -478,6 +478,20 @@ const fourWayMarkets = Bot.joinModelAndOdds(
 assert.ok(Bot.analyzeMarkets(fourWayMarkets)[0].pick,
   "İkiden fazla sonuçlu sağlayıcı pazarları da oran olasılığıyla değerlendirilmelidir.");
 
+const exactScoreOutcomes = [];
+for (let home = 0; home <= 8; home++) {
+  for (let away = 0; away <= 8; away++) {
+    exactScoreOutcomes.push({ name: home + ":" + away, price: 8 + home + away });
+  }
+}
+const oddsOnlyCorrectScores = Bot.joinModelAndOdds(
+  [],
+  oddsData("correct_score", exactScoreOutcomes),
+  match
+);
+assert.ok(Bot.analyzeMarkets(oddsOnlyCorrectScores)[0].pick,
+  "81 sonuçlu doğru skor pazarı da tam oran seti varsa seçim üretebilmelidir.");
+
 // 10d. Sağlayıcı tek taraflı oran döndürürse model tercihi kaybolmamalı.
 const partialOdds = Bot.joinModelAndOdds(
   [{
