@@ -4,6 +4,8 @@ const assert = require("node:assert/strict");
 const {
   buildMarketGroupIndex,
   marketGroupName,
+  marketNameOf,
+  buildMarkets,
   backfillStoredMarketNames,
   countryFromLeagueName
 } = require("./nesine-market-odds.js");
@@ -28,6 +30,16 @@ assert.equal(countryFromLeagueName("Kadınlar Dünya Kup. Ön Eleme Gr."), "Ulus
 
 assert.equal(marketGroupName(index.get("821")), "Toplam Korner",
   "Pazar sözlüğü anahtarı farklı alanda döndürülürse MST takma adıyla da bulunmalı.");
+
+assert.equal(marketNameOf({ MN: "Nesine Pazarı 91" }, index.get("91"), 91), "Maç Sonucu",
+  "Genel Nesine pazar etiketi, sözlükteki gerçek pazar adıyla değiştirilmelidir.");
+assert.equal(marketNameOf({ MN: "Özel Pazar Adı" }, index.get("91"), 91), "Özel Pazar Adı",
+  "Sağlayıcının gerçek pazar adı sözlük etiketiyle ezilmemelidir.");
+const builtMarkets = buildMarkets({
+  MA: [{ MST: 91, MN: "Nesine Pazarı 91", OCA: [{ N: 1, ON: "1", O: "1.75" }] }]
+}, index);
+assert.equal(builtMarkets[0].name, "Maç Sonucu",
+  "Yeni kaydedilen Nesine pazarları da genel etiket yerine gerçek adı kullanmalıdır.");
 
 const nestedIndex = buildMarketGroupIndex({
   data: {
