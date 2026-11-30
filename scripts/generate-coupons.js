@@ -25,6 +25,11 @@ function countryFromLeague(league) {
   const separator = label.indexOf(" · ");
   return separator > 0 ? label.slice(0, separator).trim() : "";
 }
+function leagueWithoutCountry(league, country) {
+  const label = String(league || "").trim();
+  const prefix = String(country || "").trim() + " · ";
+  return country && label.startsWith(prefix) ? label.slice(prefix.length).trim() : label;
+}
 const today = dateInIstanbul(new Date());
 const now = Date.now();
 const horizon = now + 7 * 24 * 60 * 60 * 1000;
@@ -39,8 +44,8 @@ for (const row of snapshots) {
   if (!existing || (isModelRow && !existing.isModelRow)) {
     matchMap.set(id, {
       id, home: row.home, away: row.away,
-      country: row.country || row.countryName || String(row.league || "").split(" · ")[0] || "",
-      leagueName: row.leagueName || row.league || "", date: row.kickoff,
+      country: row.country || row.countryName || countryFromLeague(row.leagueName || row.league),
+      leagueName: leagueWithoutCountry(row.leagueName || row.league, row.country || row.countryName || countryFromLeague(row.leagueName || row.league)), date: row.kickoff,
       couponDate: dateInIstanbul(new Date(kickoff)), isModelRow
     });
   }
@@ -121,9 +126,11 @@ if (created.length) store.coupons.push(...created);
 for (const collection of [store.coupons, store.archive]) {
   for (const coupon of collection) {
     for (const pick of coupon.picks || []) {
-      if (String(pick.country || "").trim()) continue;
       const snapshot = snapshots.find(row => String(row.matchId) === String(pick.matchId));
-      pick.country = countryFromLeague(pick.league || snapshot?.league);
+      const leagueLabel = pick.league || snapshot?.leagueName || snapshot?.league || "";
+      const country = pick.country || snapshot?.country || snapshot?.countryName || countryFromLeague(leagueLabel);
+      if (!String(pick.country || "").trim()) pick.country = country;
+      if (country) pick.league = leagueWithoutCountry(leagueLabel, country);
     }
   }
 }
