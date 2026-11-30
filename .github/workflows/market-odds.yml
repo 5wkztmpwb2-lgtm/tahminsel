@@ -27,12 +27,16 @@ jobs:
         run: node scripts/merge-bsd-fixtures.js
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+      - name: Nesine gerçek futbol bahis pazarlarını ve oranlarını çek
+        run: node scripts/nesine-market-odds.js
       - name: BSD gerçek oranlarını ve pazarları çek
         run: node scripts/bsd-market-odds.js
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: iddaa.com futbol pazarlarını ve seçeneklerini çek
         run: node scripts/iddaa-market-odds.js
+      - name: Maç başına benzersiz bahis seçeneklerini raporla
+        run: node scripts/report-market-counts.js
       - name: Oranları ve pazarları kaydet
         run: |
           git config user.name "github-actions[bot]"
