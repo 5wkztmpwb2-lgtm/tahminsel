@@ -11,6 +11,7 @@ const oddsData=read("market-odds.json",{results:[]});
 const playerInsights=read("player-insights.json",{matches:{},teams:{}});
 const MODEL_VERSION="all-markets-v3";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
+const { picksForMatchReview } = require("./match-review.js");
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
 if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
 const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
@@ -508,7 +509,7 @@ const matchReviews=[...new Map(matches.filter(m=>m&&m.id&&(m.completed===true||m
  .map(match=>{
   const completedAt=Date.parse(match.completedAt||match.archivedAt||"")||((Date.parse(match.date||"")||0)+4*60*60*1000);
   if(!completedAt||completedAt>Date.now()||completedAt<reviewCutoff)return null;
-  const picks=file.snapshots.filter(row=>String(row.matchId)===String(match.id)).map(row=>({
+  const picks=picksForMatchReview(match,file.snapshots).map(row=>({
    marketKey:row.marketKey,market:row.market,point:row.point??null,description:row.description||null,
    selection:row.selection,sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,
    odds:row.odds??null,probability:row.probability,status:row.status,result:row.result||null,
