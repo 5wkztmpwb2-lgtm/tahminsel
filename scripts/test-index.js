@@ -18,7 +18,11 @@ for (const [index, source] of inlineScripts.entries()) {
   );
 }
 
-assert.match(html, /data\/match-archive\.json\?time=/, "Kalıcı maç arşivi yüklenmiyor.");
+assert.match(html, /data\/match-archive-lite\.json/, "Hafif arşiv istemciye yüklenmiyor.");
+assert.match(html, /archiveDatabaseLoadedAt >= 6 \* 60 \* 60 \* 1000/, "Büyük arşiv gereksiz yere sık yenileniyor.");
+const updater = fs.readFileSync("scripts/update-data.js", "utf8");
+assert.match(updater, /writeJSONFile\(ARCHIVE_FILE, archive\)/, "Tam kalıcı arşiv korunmuyor.");
+assert.match(updater, /writeJSONFile\(ARCHIVE_PUBLIC_FILE, publicArchive\)/, "Hafif arşiv üretilmiyor.");
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
 assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\| null/, "Arşiv istatistikleri korunmuyor.");
 assert.match(html, /72 \* 60 \* 60 \* 1000/, "Yaklaşan maç listesi kayan 72 saatlik pencereyi kullanmıyor.");
