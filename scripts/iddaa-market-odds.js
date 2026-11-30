@@ -209,4 +209,5 @@ async function main() {
   console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
   console.log("iddaa oranı bulunan maç:", [...resultMap.values()].filter(row => row.sourceProvider === "iddaa").length);
 }
-main().catch(error => { console.error(error); process.exit(1); });
+if (require.main === module) main().catch(error => { console.error(error); process.exit(1); });
+module.exports = { normalize, marketKey, mapOutcome };
