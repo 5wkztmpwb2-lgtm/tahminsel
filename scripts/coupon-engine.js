@@ -214,7 +214,7 @@
     if (chosen.length < 2) return null;
     const system = suggestSystem(chosen.length, chosen);
     const lines = buildLines(chosen, system);
-    const signature = chosen.map(item => [item.matchId, item.type, normalize(item.selection)].join(":")).join("|");
+    const signature = chosen.map(item => [item.matchId, item.type, normalize(item.selection)].join(":")).sort().join("|");
     return {
       id: "ts-" + date.replace(/-/g, "") + "-" + variant + "-" + stableHash(signature),
       date,
