@@ -87,6 +87,11 @@
         keys: ["h2h_3_way"],
         type: "threeway"
       },
+      "model cifte sans": {
+        key: "double_chance",
+        keys: ["double_chance"],
+        type: "doublechance"
+      },
       "model toplam gol": {
         key: "alternate_totals",
         keys: ["alternate_totals", "totals"],
