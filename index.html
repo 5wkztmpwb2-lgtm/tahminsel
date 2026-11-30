@@ -1687,6 +1687,12 @@ function statsMarkets(match, rows, feature, goalDistribution) {
     summarizeBinary("Model · Her İki Yarıda KG ve 2.5 Üst", "KG",
       cell => cell.hh > 0 && cell.ha > 0 && cell.sh > 0 && cell.sa > 0 &&
         cell.hh + cell.ha + cell.sh + cell.sa >= 3);
+    summarizeBinary("Model · KG Var ve 2.5 Üst", "KG",
+      cell => cell.hh + cell.sh > 0 && cell.ha + cell.sa > 0 &&
+        cell.hh + cell.ha + cell.sh + cell.sa >= 3);
+    summarizeBinary("Model · KG Var ve 3.5 Üst", "KG",
+      cell => cell.hh + cell.sh > 0 && cell.ha + cell.sa > 0 &&
+        cell.hh + cell.ha + cell.sh + cell.sa >= 4);
   }
   return markets;
 }
