@@ -203,7 +203,8 @@ function cleanBookmakers(event) {
       for (const outcome of market.outcomes || []) {
         const point = outcome.point ?? null;
         if (point !== null && Math.abs(point * 2 - Math.round(point * 2)) > 0.000001) continue;
-        if (["totals", "alternate_totals", "totals_h1", "alternate_totals_h1", "alternate_totals_h2"].includes(market.key) && ![0.5, 1.5, 2.5, 3.5].includes(Number(point))) continue;
+        if (["totals", "alternate_totals"].includes(market.key) && ![0.5, 1.5, 2.5, 3.5, 5.5].includes(Number(point))) continue;
+        if (["totals_h1", "alternate_totals_h1", "alternate_totals_h2"].includes(market.key) && ![0.5, 1.5, 2.5, 3.5].includes(Number(point))) continue;
         const marketKey = `${market.key}|${point ?? "none"}|${outcome.description ?? ""}`;
         if (!groupedMarkets.has(marketKey)) groupedMarkets.set(marketKey, { key: market.key, point, description: outcome.description ?? null, updatedAt: market.last_update || book.last_update || null, outcomes: new Map() });
         const group = groupedMarkets.get(marketKey);
