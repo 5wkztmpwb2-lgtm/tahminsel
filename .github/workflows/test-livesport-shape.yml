@@ -11,6 +11,8 @@ on:
       - "scripts/test-livesport-date-feed.js"
       - "scripts/test-livesport-tournament-results.js"
       - "scripts/test-livesport-team-history.js"
+      - "scripts/test-livesport-player-history-pipeline.js"
+      - "scripts/build-player-insights.js"
       - ".github/workflows/test-livesport-shape.yml"
 
 permissions:
@@ -36,3 +38,5 @@ jobs:
         run: node scripts/test-livesport-tournament-results.js
       - name: Livesport takım geçmişi testi
         run: node scripts/test-livesport-team-history.js
+      - name: Livesport geçmişini Tahminsel oyuncu motorunda doğrula
+        run: node scripts/test-livesport-player-history-pipeline.js
