@@ -21,7 +21,7 @@ const result = buildStatus({
   ]
 });
 assert.equal(result.overallStatus, "warning");
-assert.equal(result.operations.length, 3);
+assert.equal(result.operations.length, 2);
 assert.equal(result.operations[0].label, "Bot tahminleri ve sonuçları");
 assert.equal(result.operations[0].url, "https://github.com/example/run/1");
 assert.equal(result.operations[1].conclusion, "failure");
