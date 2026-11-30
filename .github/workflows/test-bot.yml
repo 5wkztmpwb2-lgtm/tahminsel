@@ -81,6 +81,9 @@ jobs:
       - name: BSD çok dilli ve geniş pazar normalizasyonu testleri
         run: node scripts/test-bsd-market-odds.js
 
+      - name: Nesine pazar sözlüğü ve eski pazar adı onarım testleri
+        run: node scripts/test-nesine-market-groups.js
+
       - name: Ortak oran ve Avrupa çizgileri testleri
         run: node scripts/test-market-odds.js
 
