@@ -125,11 +125,21 @@ function toTeamRecord(match, isHome) {
     btts1H: htFor !== null && htAgainst !== null ? htFor > 0 && htAgainst > 0 : null,
     btts2H: gf !== null && ga !== null && htFor !== null && htAgainst !== null
       ? gf - htFor > 0 && ga - htAgainst > 0 : null,
+    scored: gf !== null ? gf > 0 : null,
+    failedToScore: gf !== null ? gf === 0 : null,
+    cleanSheet: ga !== null ? ga === 0 : null,
+    firstHalfOver05: htFor !== null && htAgainst !== null ? htFor + htAgainst > 0 : null,
+    secondHalfOver05: gf !== null && ga !== null && htFor !== null && htAgainst !== null
+      ? (gf - htFor) + (ga - htAgainst) > 0 : null,
     totalGoals: gf !== null && ga !== null ? gf + ga : null,
     totalCorners: cornersFor !== null && cornersAgainst !== null ? cornersFor + cornersAgainst : null,
     over15: gf !== null && ga !== null ? gf + ga > 1.5 : null,
     over25: gf !== null && ga !== null ? gf + ga > 2.5 : null,
-    over35: gf !== null && ga !== null ? gf + ga > 3.5 : null
+    over35: gf !== null && ga !== null ? gf + ga > 3.5 : null,
+    over45: gf !== null && ga !== null ? gf + ga > 4.5 : null,
+    over55: gf !== null && ga !== null ? gf + ga > 5.5 : null,
+    cornersOver75: cornersFor !== null && cornersAgainst !== null ? cornersFor + cornersAgainst > 7.5 : null,
+    cornersOver85: cornersFor !== null && cornersAgainst !== null ? cornersFor + cornersAgainst > 8.5 : null
   };
 }
 
@@ -141,7 +151,9 @@ const AVERAGE_FIELDS = [
   "totalGoals", "totalCorners"
 ];
 const RATE_FIELDS = [
-  "win", "draw", "loss", "btts", "btts1H", "btts2H", "over15", "over25", "over35"
+  "win", "draw", "loss", "btts", "btts1H", "btts2H",
+  "scored", "failedToScore", "cleanSheet", "firstHalfOver05", "secondHalfOver05",
+  "over15", "over25", "over35", "over45", "over55", "cornersOver75", "cornersOver85"
 ];
 
 function average(values) {
@@ -282,7 +294,7 @@ function buildFeatures(latest, archive) {
   }
   return {
     generatedAt: new Date().toISOString(),
-    engineVersion: "1.1.0-compact",
+    engineVersion: "1.2.0-expanded",
     fixtureCount: fixtures.length,
     leagues: Object.keys(coverage).length,
     fixturesByLeague: coverage,
