@@ -1,6 +1,7 @@
 "use strict";
 
-const BASE = "https://www.livesport.com";\nconst HOME_PATH = "/en/";
+const BASE = "https://www.livesport.com";
+const HOME_PATH = "/en/";
 const USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 async function request(url, headers = {}) {
