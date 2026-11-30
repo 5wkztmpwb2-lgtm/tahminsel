@@ -33,6 +33,19 @@ function normalize(value) {
 function slug(value) {
   return normalize(value).slice(0, 48) || "unknown";
 }
+function hasExistingOddsForMatch(rows, match, kickoff) {
+  return (rows || []).some(row => {
+    const markets = (row.bookmakers || []).flatMap(book => book.markets || []);
+    const hasSelections = markets.some(market => (market.outcomes || []).length > 0);
+    const rowKickoff = Date.parse(row.kickoff || "");
+    return hasSelections &&
+      normalize(row.home) === normalize(match.home) &&
+      normalize(row.away) === normalize(match.away) &&
+      Number.isFinite(rowKickoff) &&
+      Math.abs(rowKickoff - kickoff) < 4 * 60 * 60 * 1000;
+  });
+}
+
 function marketKey(name, type, subtype) {
   const n = String(name || "").toLocaleLowerCase("tr");
   if (/maç sonucu|mac sonucu|maç sonucu 1x2/.test(n)) return "h2h_3_way";
@@ -126,7 +139,7 @@ async function main() {
     const eventId = String(event.i);
     const previous = resultMap.get("iddaa|" + eventId);
     const hasStoredMarkets = Boolean(previous?.bookmakers?.some(book => (book.markets || []).some(market => (market.outcomes || []).length)));
-    if (hasStoredMarkets) continue;
+    if (hasStoredMarkets || hasExistingOddsForMatch(odds.results, match, kickoffMs)) continue;
     matchedEvents++;
 
     let eventMarkets = event.m || [];
