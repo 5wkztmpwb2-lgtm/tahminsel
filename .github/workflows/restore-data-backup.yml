@@ -1,31 +1,30 @@
 name: Tahminsel Yedekten Geri Yükleme
-
 on:
   workflow_dispatch:
     inputs:
       backup_run_id:
-        description: "Yedekleme GitHub Actions çalışmasının run ID değeri"
+        description: "Yedek artefaktının bulunduğu GitHub Actions çalıştırma numarası"
         required: true
         type: string
-      confirmation:
-        description: "Geri yüklemeyi onaylamak için RESTORE yaz"
+      confirm_restore:
+        description: "Ana veri klasörünü değiştirmek için açık onay"
         required: true
-        type: string
-
+        type: choice
+        options:
+          - "NO"
+          - "YES"
 permissions:
-  actions: read
   contents: write
-
+  actions: read
 concurrency:
-  group: tahminsel-data-restore
+  group: tahminsel-market-pipeline
   cancel-in-progress: false
-
 jobs:
   restore:
-    if: ${{ inputs.confirmation == 'RESTORE' }}
+    if: ${{ inputs.confirm_restore == 'YES' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Ana dalı indir
+      - name: Depoyu indir
         uses: actions/checkout@v4
         with:
           ref: main
@@ -33,41 +32,31 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Seçilen yedek artifact'ini indir
+      - name: Yedek artefaktını indir
         uses: actions/download-artifact@v4
         with:
-          name: tahminsel-data-backup
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: tahminsel-nightly-backup
+          path: backup-output
           repository: ${{ github.repository }}
           run-id: ${{ inputs.backup_run_id }}
-          path: /tmp/tahminsel-backup
-      - name: Mevcut verinin geri dönüş kopyasını sakla
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Yedek bütünlüğünü doğrula ve geri yükle
+        run: node scripts/restore-backup.js backup-output data
+      - name: Geri yüklenen veriyi doğrula ve raporla
         run: |
-          tar -czf /tmp/tahminsel-before-restore.tar.gz data
-      - name: Geri dönüş kopyasını artifact olarak sakla
-        uses: actions/upload-artifact@v4
-        with:
-          name: tahminsel-pre-restore-${{ github.run_id }}
-          path: /tmp/tahminsel-before-restore.tar.gz
-          retention-days: 30
-      - name: Yedeği doğrula ve geri yüklemeyi hazırla
+          if ! node scripts/validate-data.js data || ! node scripts/report-data-health.js; then
+            rm -rf data
+            if [ -d data.before-restore ]; then mv data.before-restore data; fi
+            echo "Geri yükleme sonrası doğrulama başarısız; önceki veri klasörü geri yüklendi."
+            exit 1
+          fi
+      - name: Başarılı geri yükleme sonrası geçici rollback klasörünü temizle
+        run: rm -rf data.before-restore
+      - name: Geri yüklenen veriyi kaydet
         run: |
-          archive=$(find /tmp/tahminsel-backup -type f -name '*.tar.gz' | head -n 1)
-          test -n "$archive"
-          tar -tzf "$archive" >/dev/null
-          mkdir -p /tmp/tahminsel-restore
-          tar -xzf "$archive" -C /tmp/tahminsel-restore
-          node scripts/verify-data-backup.js /tmp/tahminsel-restore/data
-      - name: Doğrulanmış veriyi geri yükle ve commit et
-        run: |
-          rm -rf data
-          cp -a /tmp/tahminsel-restore/data .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          if git diff --cached --quiet; then
-            echo "Geri yüklenecek veri değişikliği yok."
-            exit 0
-          fi
-          git commit -m "Tahminsel verilerini doğrulanmış yedekten geri yükle"
-          git push origin HEAD:main
+          git diff --cached --quiet || git commit -m "Tahminsel doğrulanmış yedekten geri yükleme"
+          git push origin main
+
