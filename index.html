@@ -2401,7 +2401,7 @@ function renderMatch() {
 
                 <div class="selections">
                   ${(market.outcomes || []).map(outcome => {
-                    const botPick = TahminselBotUI.findPick(botDecisions, market, outcome);
+                    const botPick = TahminselBotUI.findPick(visibleBotDecisions, market, outcome);
                     const analysis = TahminselBotUI.getOutcomeAnalysis(market, outcome);
                     return `
                       <div class="selection ${analysis.grade} ${botPick ? "bot-pick" : ""}">
