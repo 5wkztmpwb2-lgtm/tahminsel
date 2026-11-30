@@ -8,6 +8,7 @@ const latest=read("latest.json",{matches:[],stats_history:{}});
 const features=read("match-features.json",{features:{}});
 const archive=read("match-archive.json",{matches:[]});
 const oddsData=read("market-odds.json",{results:[]});
+const playerInsights=read("player-insights.json",{matches:{},teams:{}});
 const MODEL_VERSION="all-markets-v3";
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
 if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
@@ -116,8 +117,64 @@ function oddsPicksFor(match){
  }
  return output;
 }
-function picksFor(match,feature,rows){
- const dist=distribution(match,feature,rows);if(!dist||dist.n<5)return oddsPicksFor(match);
+function playerPicksFor(match, insights) {
+ const reference = insights?.matches?.[String(match?.id)];
+ if (!reference) return [];
+ const definitions = [
+  { key: "player_goal", market: "Oyuncu Gol Atar", list: "goalCandidates", field: "goalProbability", yes: "Gol Atar", no: "Gol Atmaz" },
+  { key: "player_assist", market: "Oyuncu Asist Yapar", list: "assistCandidates", field: "assistProbability", yes: "Asist Yapar", no: "Asist Yapmaz" },
+  { key: "player_card", market: "Oyuncu Kart Görür", list: "cardCandidates", field: "cardProbability", yes: "Kart Görür", no: "Kart Görmez" }
+ ];
+ const output = [];
+ for (const side of ["home", "away"]) {
+  const teamKey = reference[side + "Key"];
+  const team = teamKey ? insights.teams?.[teamKey] : null;
+  if (!team) continue;
+  for (const definition of definitions) {
+   for (const player of team[definition.list] || []) {
+    const raw = player?.[definition.field];
+    if (raw === null || raw === undefined || !Number.isFinite(Number(raw)) || !player.name) continue;
+    const samples = Number(player.appearances ?? player.matchesWithEvent) || 0;
+    if (samples < 1) continue;
+    const probability = Math.max(0, Math.min(1, Number(raw) / 100));
+    const yes = probability >= 0.5;
+    output.push({
+     marketKey: definition.key,
+     market: definition.market,
+     point: null,
+     selection: yes ? definition.yes : definition.no,
+     probability: Number((Math.max(probability, 1 - probability) * 100).toFixed(2)),
+     description: player.name,
+     probabilitySource: "Oyuncu geçmişi · ESPN",
+     sourceProvider: "Tahminsel",
+     bookmaker: null,
+     sourceIdentity: "player:" + teamKey + ":" + norm(player.name)
+    });
+   }
+  }
+ }
+ return output;
+}
+function playerBetOutcome(snapshot, match) {
+ const key = snapshot.settlementMarketKey || snapshot.marketKey;
+ if (!["player_goal", "player_assist", "player_card"].includes(key)) return null;
+ const playerName = String(snapshot.description || snapshot.playerName || "");
+ const rows = match.statistics?.playerStatistics || [];
+ const player = rows.find(item => norm(item.player || item.name || "") === norm(playerName));
+ if (!player) return null;
+ let actual = null;
+ if (key === "player_goal") actual = Number(player.goals ?? player.totalGoals ?? 0) > 0;
+ else if (key === "player_assist") actual = Number(player.assists ?? player.totalAssists ?? 0) > 0;
+ else actual = Number(player.yellowCards ?? player.yellow_cards ?? 0) + Number(player.redCards ?? player.red_cards ?? 0) > 0;
+ const selection = norm(snapshot.selection);
+ const yes = ["golatar", "asistyapar", "kartgorur", "evet", "var", "yes"].includes(selection);
+ const no = ["golatmaz", "asistyapmaz", "kartgormez", "hayir", "yok", "no"].includes(selection);
+ if (!yes && !no) return null;
+ return yes === actual;
+}
+function picksFor(match,feature,rows,insights){
+ const playerPicks=playerPicksFor(match,insights);
+ const dist=distribution(match,feature,rows);if(!dist||dist.n<5)return [...oddsPicksFor(match),...playerPicks];
  const cells=dist.cells, markets=[];
  const add=(key,name,outs,point=null)=>{const sorted=outs.filter(x=>Number.isFinite(x.p)).sort((a,b)=>b.p-a.p);if(sorted.length)markets.push({marketKey:key,market:name,point,selection:sorted[0].name,probability:+(sorted[0].p*100).toFixed(2)});};
  const sum=(pred)=>cells.reduce((s,c)=>s+(pred(c)?c.p:0),0);
@@ -148,7 +205,7 @@ function picksFor(match,feature,rows){
  const result={home:0,draw:0,away:0};
  for(const c of cells){const h=c.hh+c.sh,a=c.ha+c.sa;result[h>a?"home":h<a?"away":"draw"]+=c.p;}
  add("match_result","Maç Sonucu",[{name:"Ev Sahibi",p:result.home},{name:"Beraberlik",p:result.draw},{name:"Deplasman",p:result.away}]);
- return [...markets,...oddsPicksFor(match)];
+ return [...markets,...oddsPicksFor(match),...playerPicks];
 }
 function numericStat(stat){
  const raw=stat?.value??stat?.displayValue??stat?.display_value;
@@ -246,6 +303,7 @@ function outcome(snapshot,match,historyRows=[]){
   const rawHtH=match.halfTimeHomeScore??match.htHomeScore??history.ht_home,rawHtA=match.halfTimeAwayScore??match.htAwayScore??history.ht_away;
   const htH=rawHtH===null||rawHtH===undefined||rawHtH===""?NaN:Number(rawHtH),htA=rawHtA===null||rawHtA===undefined||rawHtA===""?NaN:Number(rawHtA);
  const key=snapshot.settlementMarketKey||snapshot.marketKey,sel=snapshot.selection,point=snapshot.point;
+ const playerResult=playerBetOutcome(snapshot,match);if(playerResult!==null)return playerResult;
  if(key==="match_result"||key==="h2h_3_way")return sel===(hg>ag?"Ev Sahibi":hg<ag?"Deplasman":"Beraberlik");
  if(key==="double_chance"){
   const result=hg>ag?"1":hg<ag?"2":"X";
@@ -318,7 +376,7 @@ for(const m of candidateMatches){
  const historyMap=new Map();
  for(const row of [...baseRows,...archiveRows]){const k=[String(row.date||"").slice(0,10),norm(row.home),norm(row.away)].join("|");historyMap.set(k,{...(historyMap.get(k)||{}),...row});}
  const historyRows=[...historyMap.values()].filter(row=>String(row.date||"")<String(m.date||"").slice(0,10)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- for(const pick of picksFor(m,feature,historyRows)){
+ for(const pick of picksFor(m,feature,historyRows,playerInsights)){
   const id=[m.id,pick.marketKey,pick.point??"",pick.sourceIdentity||"model"].join("|");
   if(byKey.has(id))continue;
   const row={id,matchId:String(m.id),league:m.league||"",leagueSlug:m.leagueSlug||"",home:m.home,away:m.away,kickoff:m.date,marketKey:pick.marketKey,settlementMarketKey:pick.settlementMarketKey||pick.marketKey,market:pick.market,point:pick.point,selection:pick.selection,originalSelection:pick.originalSelection||null,description:pick.description||null,probability:pick.probability,odds:pick.odds??null,probabilitySource:pick.probabilitySource||"Tahminsel istatistik modeli",oneSidedMarket:pick.oneSidedMarket===true,sourceProvider:pick.sourceProvider||"Tahminsel",bookmaker:pick.bookmaker||null,sourceIdentity:pick.sourceIdentity||"model",status:"pending",createdAt:new Date().toISOString(),result:null};
