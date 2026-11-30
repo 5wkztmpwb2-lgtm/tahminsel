@@ -295,6 +295,19 @@ async function main() {
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
   const existingNesine = (odds.results || []).filter(row => row.sourceProvider === "Nesine");
   const repairedStoredMarketNames = backfillStoredMarketNames(existingNesine, marketGroups);
+  const storedNesineMarketIds = [...new Set(existingNesine.flatMap(row =>
+    (row.bookmakers || []).flatMap(book => (book.markets || []).map(market =>
+      String(market.key || "").replace(/^nesine_market_/, "")
+    ))
+  ))];
+  const matchedNesineMarketIds = storedNesineMarketIds.filter(id => marketGroups.has(id));
+  console.log("Nesine pazar sözlüğü teşhisi:", marketGroups.size, "sözlük grubu |",
+    storedNesineMarketIds.length, "mevcut pazar kimliği |",
+    matchedNesineMarketIds.length, "eşleşen kimlik");
+  if (marketGroups.size && matchedNesineMarketIds.length === 0) {
+    console.log("Sözlük anahtar örnekleri:", JSON.stringify([...marketGroups.keys()].slice(0, 20)));
+    console.log("Kayıt pazar kimliği örnekleri:", JSON.stringify(storedNesineMarketIds.slice(0, 20)));
+  }
   const results = (odds.results || []).filter(row => row.sourceProvider !== "Nesine");
   const existingNesineIds = new Set(existingNesine.map(row => String(row.eventId || "")));
   const now = Date.now();
