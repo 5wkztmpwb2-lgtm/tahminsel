@@ -141,10 +141,29 @@
     return Array.from({length: Math.max(0, count - 1)}, (_, index) => index + 2);
   }
 
-  function suggestSystem(count) {
+  function suggestSystem(count, picks) {
     if (count < 2) return [];
-    if (count >= 4) return [2, 3, 4];
-    return availableSystemSizes(count);
+    if (!Array.isArray(picks) || picks.length !== count) {
+      if (count >= 4) return [2, 3, 4];
+      return availableSystemSizes(count);
+    }
+    const sizes = availableSystemSizes(count);
+    const strategies = [];
+    for (const size of sizes) strategies.push([size]);
+    for (let length = 2; length <= Math.min(4, sizes.length); length++) {
+      for (let start = 0; start <= sizes.length - length; start++) {
+        strategies.push(sizes.slice(start, start + length));
+      }
+    }
+    strategies.push(sizes);
+    const unique = new Map(strategies.map(system => [system.join("-"), system]));
+    const ranked = [...unique.values()].map(system => ({
+      system,
+      probability: systemProfitProbability(picks, system),
+      lines: buildLines(picks, system).length
+    })).filter(item => item.probability !== null);
+    ranked.sort((a,b) => b.probability-a.probability || a.lines-b.lines || a.system.length-b.system.length);
+    return ranked[0]?.system || (count >= 4 ? [2,3,4] : sizes);
   }
 
   function buildLines(picks, systemSizes) {
@@ -184,7 +203,7 @@
   function makeCoupon(picks, date, variant) {
     const chosen = picks.slice(0, MAX_MATCHES);
     if (chosen.length < 2) return null;
-    const system = suggestSystem(chosen.length);
+    const system = suggestSystem(chosen.length, chosen);
     const lines = buildLines(chosen, system);
     return {
       id: "ts-" + date.replace(/-/g, "") + "-" + variant + "-" + chosen.map(item=>item.matchId).join("-").slice(0,48),
