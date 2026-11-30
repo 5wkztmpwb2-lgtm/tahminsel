@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { matchConfiguredLeague, matchesConfiguredLeagueName } = require("./merge-bsd-fixtures");
+const { matchConfiguredLeague, matchesConfiguredLeagueName, enrichMatchLeagueIdentity } = require("./merge-bsd-fixtures");
 
 const turkey = { name: "Süper Lig", slug: "tur.1", country: "Türkiye" };
 const norwaySecond = { name: "1. Division", slug: "nor.2", country: "Norveç" };
@@ -42,4 +42,31 @@ assert.equal(
   "Türkiye 1. Lig yanlışlıkla Süper Lig olarak eşleşmemeli."
 );
 
-console.log("BAŞARILI: Türkiye Süper Lig sağlayıcı adları eşleştirildi.");
+
+const bsd = {
+  id: "por.1-bsd-123",
+  league: "Portekiz · Primeira Liga",
+  leagueSlug: "por.1",
+  home: "Académica Coimbra",
+  away: "Torreense"
+};
+const fixed = enrichMatchLeagueIdentity(bsd);
+assert.equal(fixed.country, "Portekiz");
+assert.equal(fixed.leagueName, "Primeira Liga");
+assert.equal(fixed.league, "Portekiz · Primeira Liga");
+assert.equal(fixed.home, "Académica Coimbra");
+assert.equal(fixed.away, "Torreense");
+
+const known = enrichMatchLeagueIdentity({
+  leagueSlug: "nor.1", country: "wrong", leagueName: "wrong", league: "wrong",
+  home: "Lillestrøm SK", away: "HamKam"
+});
+assert.equal(known.country, "Norveç");
+assert.equal(known.leagueName, "Eliteserien");
+assert.equal(known.league, "Norveç · Eliteserien");
+
+const unknown = { leagueSlug: "unmapped.1", home: "A", away: "B" };
+assert.deepEqual(enrichMatchLeagueIdentity(unknown), unknown,
+  "Eşleştirilemeyen lig için ülke veya lig uydurulmamalı.");
+
+console.log("BAŞARILI: Türkiye, Norveç ve BSD fikstürlerinin ülke/lig eşleştirmesi geçti.");
