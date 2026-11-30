@@ -2500,7 +2500,14 @@ function renderMatch() {
       return '<section class="player-insight-team"><div class="player-insight-team-title">' + safe(team.team) + ' · ' + Number(team.matchesAnalyzed || 0) + ' maç incelendi</div>' +
         groups.map(([heading, players, probabilityKey, kind]) => players.length
           ? '<div class="player-insight-group"><b>' + heading + '</b><div class="player-insight-candidates">' +
-            players.map(player => '<div class="player-insight-candidate"><strong>' + safe(player.name) + '</strong><span>%' + Number(player[probabilityKey] || 0).toFixed(1) + '</span><small>Son ' + player.appearances + ' maç · ' + player.goals + ' gol · ' + player.assists + ' asist · ' + (player.yellowCards + player.redCards) + ' kart</small></div>').join("") +
+            players.map(player => {
+              const hasProbability = Number.isFinite(player[probabilityKey]);
+              const probabilityLabel = hasProbability ? '%' + Number(player[probabilityKey]).toFixed(1) : 'OLAY KAYDI';
+              const detail = player.eventOnly
+                ? 'Son ' + team.matchesAnalyzed + ' takım maçındaki olaylar · ' + player.goals + ' gol · ' + player.assists + ' asist · ' + (player.yellowCards + player.redCards) + ' kart · süre verisi yok, yüzde hesaplanmadı'
+                : 'Son ' + player.appearances + ' maç · ' + player.goals + ' gol · ' + player.assists + ' asist · ' + (player.yellowCards + player.redCards) + ' kart';
+              return '<div class="player-insight-candidate"><strong>' + safe(player.name) + '</strong><span>' + probabilityLabel + '</span><small>' + detail + '</small></div>';
+            }).join("") +
             '</div></div>'
           : '').join("") +
         ((team.recentMatches || []).length
