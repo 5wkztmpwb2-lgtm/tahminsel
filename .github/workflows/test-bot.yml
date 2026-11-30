@@ -51,6 +51,7 @@ jobs:
           node --check scripts/test-the-odds-api.js
           node --check scripts/test-nordic-team-normalization.js
           node --check scripts/bot-decisions.js
+          node --check scripts/validate-data.js
           node --check scripts/bot-ui.js
           node --check scripts/update-bot-performance.js
           node --check scripts/market-name-repair.js
