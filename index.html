@@ -180,6 +180,7 @@ h2{font-size:21px;margin:12px 0 5px}
 .bot-overview-reason{font-size:10px;color:#91a4bb;margin-top:5px;line-height:1.4}
 .bot-overview-no-pick{font-size:11px;color:#aab8c8;margin-top:8px;line-height:1.5}
 .bot-overview-empty{font-size:12px;color:#aab8c8;line-height:1.6}
+.detail-section-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 12px;padding:7px;border:1px solid rgba(232,189,104,.28);border-radius:14px;background:linear-gradient(135deg,rgba(23,31,39,.98),rgba(9,17,27,.98));box-shadow:0 9px 24px rgba(0,0,0,.2)}.detail-section-tab{min-width:0;min-height:54px;padding:9px 7px;border:1px solid rgba(174,190,208,.13);border-radius:10px;background:rgba(16,31,50,.72);color:#aebdd0;font-size:clamp(8px,2.25vw,10px);font-weight:900;line-height:1.35;letter-spacing:.35px;text-align:center;cursor:pointer;transition:.18s}.detail-section-tab.active{border-color:rgba(232,189,104,.75);background:linear-gradient(145deg,rgba(232,189,104,.22),rgba(132,94,37,.12));color:#ffe3a0;box-shadow:inset 0 0 0 1px rgba(232,189,104,.1),0 4px 14px rgba(0,0,0,.18)}.detail-section-content{min-width:0;animation:detailSectionIn .18s ease-out}@keyframes detailSectionIn{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 .market-browser{margin:14px 0 12px;padding:13px 14px;border:1px solid rgba(232,189,104,.3);border-radius:14px;background:linear-gradient(135deg,rgba(35,29,18,.62),rgba(13,13,12,.92));box-shadow:0 10px 28px rgba(0,0,0,.2)}
 .market-browser-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#c7b78f;font-size:9px;font-weight:900;letter-spacing:1.6px}
 .market-browser-heading b{color:#f0d28b;font-size:11px;letter-spacing:.3px;text-align:right}
@@ -616,6 +617,7 @@ let bsdHealthData = null;
 let selectedLeague = null;
 let selectedMatch = null;
 let selectedCategory = "Tümü";
+let selectedDetailSection = null;
 
 const $ = id => document.getElementById(id);
 const QUOTA_WARNING_THRESHOLD = 50;
@@ -2365,6 +2367,12 @@ function renderMatches() {
 function selectMatch(id) {
   selectedMatch = String(id);
   selectedCategory = "Tümü";
+  selectedDetailSection = null;
+  renderMatch();
+}
+
+function selectDetailSection(section) {
+  selectedDetailSection = section;
   renderMatch();
 }
 
@@ -2617,17 +2625,30 @@ function renderMatch() {
         ${hasRealOdds ? "Gerçek bahis oranları mevcut." : "Bu maç için sağlayıcıdan henüz gerçek bahis seçeneği ve oran alınmadı. Yeni seçenek yayımlandığında burada gösterilir."}
       </div>
 
+      <nav class="detail-section-tabs" aria-label="Maç detay bölümleri">
+        <button class="detail-section-tab ${selectedDetailSection === "markets" ? "active" : ""}" onclick="selectDetailSection('markets')">BAHİS KATEGORİLERİ</button>
+        <button class="detail-section-tab ${selectedDetailSection === "bot" ? "active" : ""}" onclick="selectDetailSection('bot')">BAHİS BOTU TERCİHLERİ</button>
+        <button class="detail-section-tab ${selectedDetailSection === "analysis" ? "active" : ""}" onclick="selectDetailSection('analysis')">TAHMİNSEL VERİ ANALİZİ</button>
+      </nav>
+
+      <section class="detail-section-content" style="display:${selectedDetailSection === "markets" ? "block" : "none"}">
       <div class="market-browser">
   <div class="market-browser-heading"><span>BAHİS KATEGORİLERİ</span><b>${visibleMarkets.reduce((n,m) => n + (m.outcomes || []).length,0)} gerçek seçenek</b></div>
   <div class="tabs">${categories.map(category => '<button class="tab ' + (selectedCategory === category ? 'active' : '') + '" onclick="selectCategory(\'' + safe(category) + '\')">' + safe(category) + '</button>').join("")}</div>
 </div>
 <div class="market-note">Nesine gerçek oranları · Bot tercihleri ilgili kategori altında gösterilir. Yalnızca kaynakların sunduğu gerçek bahis seçenekleri listelenir.</div>
+      </section>
+
+      <section class="detail-section-content" style="display:${selectedDetailSection === "bot" ? "block" : "none"}">
 <section class="bot-overview">
   <!-- BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ: tüm tercihleri kategori çatısı altında tut -->
   <div class="bot-overview-heading"><span class="bot-spark">✦</span>BAHİS BOTU TERCİHLERİ</div>
   ${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + (decision.pick ? '<div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div><div class="bot-overview-prob">%'+ Number(decision.pick.modelProbability).toFixed(1) + ' model olasılığı</div><div class="bot-overview-risk">Gerçekleşmeme riski: %' + Number(decision.pick.riskPercent ?? (100 - decision.pick.modelProbability)).toFixed(1) + '</div>' + (decision.pick.surpriseCandidate || decision.surpriseCandidate ? '<div class="bot-overview-surprise">✦ SÜRPRİZ ADAYI</div>' : '') + '<div class="bot-overview-status ' + (decision.valueQualified ? 'qualified' : '') + '">' + (decision.valueQualified ? 'ORAN AVANTAJI BULUNDU' : 'MODELİN TERCİHİ') + '</div>' : '<div class="bot-overview-no-pick">Seçim üretilemedi</div>') + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
 </section>
 
+      </section>
+
+      <section class="detail-section-content" style="display:${selectedDetailSection === "markets" ? "block" : "none"}">
       ${
         filtered.length
           ? filtered.map(market => `
@@ -2666,7 +2687,7 @@ function renderMatch() {
       }
 
 
-      <details class="analysis-drawer"><summary>TAHMİNSEL VERİ ANALİZİ · 4 / 10 / 15 MAÇ TAKIM KIYASLAMASI</summary><div class="analysis-drawer-content">
+      <section class="analysis-drawer"><div class="analysis-drawer-content">
       ${
         model
           ? `
@@ -2709,7 +2730,8 @@ function renderMatch() {
       </div>
 
 
-      </div></details>
+      </div></section>
+      </section>
 
       <div class="notice">
         Bu ekranda yalnızca veri kaynaklarının maç için gönderdiği gerçek bahis seçenekleri ve oranları gösterilir.
