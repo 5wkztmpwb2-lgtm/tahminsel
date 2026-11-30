@@ -55,7 +55,7 @@ assert.doesNotMatch(html, /getOutcomeComment\(market, outcome\)/, "Bahis seçene
 assert.match(html, /Seçim üretilemedi/, "Veri yetersizliğinde sahte tahmin yerine durum gösterilmeli.");
 
 
-assert.match(html, /cache:\\s*"no-cache"/, "Merkezi lig listesi güncel olmayan tarayıcı önbelleğinden okunabilir.");
+assert.match(html, /cache:\s*"no-cache"/, "Merkezi lig listesi güncel olmayan tarayıcı önbelleğinden okunabilir.");
 assert.match(html, /function weightedRecentAverage\\(values\\)/, "Bot son maçlara ağırlık veren form hesabını kullanmıyor.");
 assert.match(html, /\\.slice\\(-12\\)/, "Bot saha bazlı performansta son 12 karşılaşmayı esas almıyor.");
 
