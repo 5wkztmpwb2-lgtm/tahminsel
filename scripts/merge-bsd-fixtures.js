@@ -112,6 +112,17 @@ function sameFixture(a,b,league) {
     Math.abs(Date.parse(a.date) - Date.parse(b.date)) <= 3 * 60 * 60 * 1000;
 }
 
+function enrichMatchLeagueIdentity(match) {
+  const config = LEAGUES.find(item => item.slug === match?.leagueSlug);
+  if (!config) return match;
+  return {
+    ...match,
+    country: config.country,
+    leagueName: config.name,
+    league: config.country + " · " + config.name
+  };
+}
+
 async function main() {
   if (!KEY) {
     console.log("BSD_API_KEY bulunamadı; alternatif fikstür kaynağı atlandı.");
@@ -172,6 +183,8 @@ async function main() {
       sourceProvider: "BSD",
       sourceProviders: ["BSD"],
       league: league.country + " · " + league.name,
+      country: league.country,
+      leagueName: league.name,
       leagueSlug: league.slug,
       home,
       away,
@@ -217,7 +230,7 @@ async function main() {
       ].filter(Boolean))]
     };
   }
-  database.matches = deduplicated;
+  database.matches = deduplicated.map(enrichMatchLeagueIdentity);
   database.matches_count = database.matches.length;
   database.fixture_horizon_days = DAYS_AHEAD;
   database.fixture_sources = {
@@ -253,4 +266,4 @@ if (require.main === module) {
   main().catch(error => { console.error("BSD fikstür birleştirme hatası:", error); process.exitCode = 1; });
 }
 
-module.exports = { norm, countryKey, leagueKey, matchesConfiguredLeagueName, matchConfiguredLeague, LEAGUE_ALIASES };
+module.exports = { norm, countryKey, leagueKey, matchesConfiguredLeagueName, matchConfiguredLeague, enrichMatchLeagueIdentity, LEAGUES, LEAGUE_ALIASES };
