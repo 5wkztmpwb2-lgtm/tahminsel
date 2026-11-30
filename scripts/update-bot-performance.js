@@ -3,7 +3,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const DATA=path.join(process.cwd(),"data");
 const read=(name,fallback)=>fs.existsSync(path.join(DATA,name))?JSON.parse(fs.readFileSync(path.join(DATA,name),"utf8")):fallback;
-const write=(name,value)=>fs.writeFileSync(path.join(DATA,name),JSON.stringify(value,null,2)+"\n");
+const write=(name,value)=>fs.writeFileSync(path.join(DATA,name),JSON.stringify(value)+"\n");
 const latest=read("latest.json",{matches:[],stats_history:{}});
 const features=read("match-features.json",{features:{}});
 const archive=read("match-archive.json",{matches:[]});
@@ -382,6 +382,28 @@ const snapshotKeys=new Set(snapshotsThisScope.filter(s=>s.sourceProvider!=="Tahm
 const trackedGroups=new Set([...availableGroups].filter(key=>snapshotKeys.has(key)));
 const trackedMatchesWithOdds=new Set([...trackedGroups].map(key=>key.split("|")[0]));
 file.summary={total:file.snapshots.length,pending:file.snapshots.filter(x=>x.status==="pending").length,settled:file.snapshots.filter(x=>x.status==="settled").length,correct:file.snapshots.filter(x=>x.result==="correct").length,wrong:file.snapshots.filter(x=>x.result==="wrong").length,createdThisRun:created,settledThisRun:settled,uniqueMatches:new Set(file.snapshots.map(x=>x.matchId)).size,sourceSummary,oddsMarketsTracked:file.snapshots.filter(x=>x.sourceProvider&&x.sourceProvider!=="Tahminsel").length,oneSidedOddsPicks:file.snapshots.filter(x=>x.oneSidedMarket===true).length,coverage:{upcomingMatches:upcoming.length,matchesWithOdds:matchesWithOddsSet.size,matchesWithTrackedOdds:trackedMatchesWithOdds.size,availableOddsGroups:availableGroups.size,trackedOddsGroups:trackedGroups.size,untrackedOddsGroups:Math.max(0,availableGroups.size-trackedGroups.size),oneSidedOddsGroups:oneSidedGroups.size,matchesWithAnyPick:new Set(snapshotsThisScope.map(s=>s.matchId)).size,matchesWithoutAnyPick:upcoming.filter(m=>!snapshotsThisScope.some(s=>String(s.matchId)===String(m.id))).length,matchesInside12HourCutoff:allUpcoming.length-upcoming.length,skippedInsideCutoff}};
+const performanceGroups=new Map();
+for(const row of file.snapshots){
+ const key=[row.marketKey,row.point??"",row.sourceProvider||"Tahminsel",row.bookmaker||"",norm(row.description||"")].join("|");
+ if(!performanceGroups.has(key))performanceGroups.set(key,{marketKey:row.marketKey,market:row.market,point:row.point??null,description:row.description||null,sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,total:0,correct:0,wrong:0,pending:0});
+ const group=performanceGroups.get(key);
+ group.total++;
+ if(row.status==="settled"&&row.result==="correct")group.correct++;
+ else if(row.status==="settled"&&row.result==="wrong")group.wrong++;
+ else group.pending++;
+}
+const marketStats=[...performanceGroups.values()].map(group=>({
+ ...group,
+ accuracy:group.correct+group.wrong?Number((group.correct*100/(group.correct+group.wrong)).toFixed(2)):null
+})).sort((a,b)=>b.total-a.total||String(a.market).localeCompare(String(b.market),"tr"));
+const recent=[...file.snapshots].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,80).map(row=>({
+ matchId:row.matchId,home:row.home,away:row.away,marketKey:row.marketKey,market:row.market,
+ point:row.point??null,description:row.description||null,selection:row.selection,
+ probability:row.probability,odds:row.odds??null,probabilitySource:row.probabilitySource||null,
+ sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,
+ status:row.status,result:row.result||null,finalScore:row.finalScore||null,createdAt:row.createdAt
+}));
+write("bot-performance-summary.json",{version:1,generatedAt:file.generatedAt,summary:file.summary,marketStats,recent});
 write("bot-performance.json",file);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
