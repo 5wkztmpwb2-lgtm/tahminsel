@@ -2484,8 +2484,23 @@ function renderLeagues() {
   const configured = configuredAll.filter(league =>
     counts.has(String(league.slug)) || nesineLeagueSlugs.has(String(league.slug))
   );
-  // Yalnızca ülke ve lig kataloğunda doğrulanmış ligler gösterilir.
-  const allVisibleLeagues = configured;
+  const visibleBySlug = new Map(configured.map(league => [String(league.slug), league]));
+  const pendingIdentity = /^(diğer|tanımlanmamış|unknown|unresolved|ülke bilgisi doğrulanıyor|lig adı doğrulanıyor|futbol-genel)$/i;
+  // Kaynakta bulunan ancak merkezi katalogda henüz tanımlanmayan ligleri de ekle.
+  matches.forEach(match => {
+    if (isMatchCompleted(match) || !isWithinUpcomingWindow(match) || isArchivedMatch(match)) return;
+    const slug = String(match.leagueSlug || "").trim();
+    const country = String(getMatchCountry(match) || "").trim();
+    const name = String(getLeague(match) || "").trim();
+    if (!slug || !country || !name || pendingIdentity.test(country) || pendingIdentity.test(name)) return;
+    if (!visibleBySlug.has(slug)) {
+      visibleBySlug.set(slug, { slug, country, name, league: name, enabled: true, discovered: true });
+    }
+  });
+  const allVisibleLeagues = [...visibleBySlug.values()].sort((a,b) =>
+    String(a.country).localeCompare(String(b.country), "tr") ||
+    String(a.name).localeCompare(String(b.name), "tr")
+  );
   const leagueCountDisplay = $("leagueCount");
   if (leagueCountDisplay) leagueCountDisplay.textContent = allVisibleLeagues.length;
   const groups = new Map();
