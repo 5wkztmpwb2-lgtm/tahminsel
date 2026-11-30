@@ -148,6 +148,9 @@ jobs:
       - name: Kupon üretim hattı testleri
         run: node scripts/test-generate-coupons.js
 
+      - name: Mevcut veri havuzunda kupon üretim denemesi
+        run: node scripts/generate-coupons.js
+
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
 
