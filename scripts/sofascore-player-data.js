@@ -7,7 +7,7 @@ const DATA = path.join(process.cwd(), "data");
 const LATEST_FILE = path.join(DATA, "latest.json");
 const ARCHIVE_FILE = path.join(DATA, "match-archive.json");
 const OUTPUT_FILE = path.join(DATA, "sofascore-archive.json");
-const DAYS_BACK = 7;
+const DAYS_BACK = 14;
 const DAYS_AHEAD = 1;
 const CONCURRENCY = 3;
 
