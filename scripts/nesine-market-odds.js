@@ -390,7 +390,8 @@ async function main() {
   const odds = read(ODDS_PATH, { results: [], failures: [] });
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
   const existingNesine = (odds.results || []).filter(row => row.sourceProvider === "Nesine");
-  const observedMarketNames = buildObservedMarketNameIndex(events, marketGroups);\n  const repairedStoredMarketNames = backfillStoredMarketNames(existingNesine, marketGroups, observedMarketNames);
+  const observedMarketNames = buildObservedMarketNameIndex(events, marketGroups);
+  const repairedStoredMarketNames = backfillStoredMarketNames(existingNesine, marketGroups, observedMarketNames);
   const storedNesineMarketIds = [...new Set(existingNesine.flatMap(row =>
     (row.bookmakers || []).flatMap(book => (book.markets || []).map(market =>
       String(market.key || "").replace(/^nesine_market_/, "")
