@@ -66,6 +66,9 @@ jobs:
       - name: İstatistik motoru testleri
         run: node scripts/test-build-match-features.js
 
+      - name: Güncel lig ve istatistik kapsama raporu
+        run: node scripts/report-data-health.js
+
       - name: Güncel verileri ve arşivi kaydet
         run: |
           git config user.name "github-actions[bot]"
