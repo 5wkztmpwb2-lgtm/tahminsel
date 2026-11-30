@@ -50,6 +50,9 @@ HTTP 200 ana sayfa yanıtı, kullanılabilir futbol API'si veya veri lisansı an
 - Open Matchday 2026/27 CSV dosyalarında Danimarka Superliga için 95, Norveç Eliteserien için 105 skor kaydı vardı; ancak bu dosyalardaki ayrıntılı şut, korner, faul, kart ve devre istatistikleri boştu.
 - BSD lig kimlikleri doğrulandı: Danimarka 84, Norveç 54.
 - Son eşleştirme ve istatistik çekimi: Danimarka 31 maç, Norveç 69 maç; toplam 100 maç isteği, 2.000 alan doldurma ve 25 arşiv maçı zenginleştirme. İstek hatası: 0.
+- Güncel kapsama raporu: 6.448 geçmiş maç satırı / 42 lig; genel şut-fa ul-kart alan kapsaması %38,88, korner %39,04. Norveç Eliteserien bu alanlarda %65,71, Danimarka Superliga %32,63; iki ligde devre skoru hâlâ %0.
+- Kalıcı arşiv: 1.293 maçın 1.211'inde istatistik var (**%93,66**); yinelenen maç anahtarı 0.
 - Takım yönü (ev/deplasman), gerçek sıfır ve bilinmeyen null değerleri korunur. Mevcut dolu Open Matchday değerleri BSD ile ezilmez.
-- Entegrasyon 24 saatlik tekrar deneme aralığı kullanır; her 6 saatlik işte aynı maçlar tekrar sorgulanmaz.
+- Entegrasyon 24 saatlik tekrar deneme aralığı kullanır; BSD yanıt değerleri ayrı deneme dosyasında saklanıp CSV yenilemesinden sonra geri uygulanır.
+- Bahis veri havuzu son kontrolde 508 maç içeriyor. Nesine verisinde Odense–Nordsjælland 284, Lillestrøm–HamKam 282 seçenek; BSD pazar kontrolünde her iki maçta 7 pazar ailesi mevcut. iddaa kaynağında toplam 137 maçta oran kaydı bulunuyor.
 - Norveç 1. Division, Norveç 3. Division, İsveç Superettan, Hollanda Tweede Divisie ve İngiltere Women's Super League için aynı kapsam doğrulanmadı; bunlar otomatik olarak BSD istatistik kaynağına açılmadı.
