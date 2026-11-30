@@ -45,7 +45,9 @@ assert.match(html, /item\.leagueSlug === match\.leagueSlug/, "Arşiv verileri he
 assert.match(html, /merged\[field\] = existing\[field\] \?\? null/, "Eksik arşiv değerleri dolu geçmiş istatistikleri ezebilir.");
 assert.match(html, /const bookmakerMarkets = markets\.filter\(market => market\.isOddsOnly\)/, "Gerçek oranlı pazarlar ayrı tutulmuyor.");
 assert.match(html, /const modelMarkets = markets\.filter\(market => !market\.isOddsOnly\)/, "Model tahminleri gerçek oran verisinden ayrı tutulmuyor.");
-assert.match(html, /Yalnızca BSD API tarafından sunulan gerçek bahis pazarları gösterilir/, "Gerçek API pazarları açıklaması eksik.");
+assert.match(html, /Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir/, "Gerçek bahis seçenekleri açıklaması eksik.");
+assert.match(html, /bahis seçeneği\s*\\n/, "Maç kartında bahis pazarı değil seçenek sayısı gösterilmeli.");
+assert.match(html, /realName\.startsWith\("over"\) \|\| realName\.startsWith\("ust"\)/, "Üst bahis seçenekleri Türkçe normalizasyonda Alt olarak gösterilmemeli.");
 assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
