@@ -54,6 +54,7 @@ jobs:
         run: |
           archive=$(find /tmp/tahminsel-backup -type f -name '*.tar.gz' | head -n 1)
           test -n "$archive"
+          (cd "$(dirname "$archive")" && sha256sum -c "$(basename "$archive").sha256")
           tar -tzf "$archive" >/dev/null
           mkdir -p /tmp/tahminsel-restore
           tar -xzf "$archive" -C /tmp/tahminsel-restore
