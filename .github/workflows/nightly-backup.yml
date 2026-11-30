@@ -1,0 +1,31 @@
+name: Tahminsel Gece Yedeği
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 21 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: tahminsel-nightly-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Veriyi yedekle ve bütünlüğünü doğrula
+        run: node scripts/create-backup.js data backup-output
+      - name: Gece yedeğini 90 gün sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: tahminsel-nightly-backup
+          path: backup-output/
+          if-no-files-found: error
+          retention-days: 90
