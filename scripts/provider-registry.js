@@ -40,7 +40,7 @@ const FIELD_POLICY = Object.freeze({
 // that have a live, authenticated match-level stats endpoint integration.
 const LEAGUE_FIELD_POLICY = Object.freeze({
   "den.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"], halfTimeScore: ["bsd"] },
-  "nor.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"] }
+  "nor.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"], halfTimeScore: ["bsd"] }
 });
 
 function clean(value) {
