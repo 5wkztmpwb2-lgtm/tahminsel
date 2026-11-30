@@ -32,6 +32,18 @@ function normalize(value) {
 }
 function countryOfCompetition(competition) {
   if (!competition || typeof competition !== "object") return null;
+  const names = {
+    turkey:"Türkiye", england:"İngiltere", united kingdom:"İngiltere", spain:"İspanya",
+    germany:"Almanya", italy:"İtalya", france:"Fransa", netherlands:"Hollanda",
+    portugal:"Portekiz", belgium:"Belçika", brazil:"Brezilya", argentina:"Arjantin",
+    china:"Çin", scotland:"İskoçya", denmark:"Danimarka", norway:"Norveç",
+    sweden:"İsveç", finland:"Finlandiya", austria:"Avusturya", switzerland:"İsviçre",
+    poland:"Polonya", czechia:"Çekya", "czech republic":"Çekya", hungary:"Macaristan",
+    ukraine:"Ukrayna", "saudi arabia":"Suudi Arabistan", japan:"Japonya",
+    "south korea":"Güney Kore", australia:"Avustralya", mexico:"Meksika",
+    canada:"Kanada", greece:"Yunanistan", ireland:"İrlanda", russia:"Rusya",
+    romania:"Romanya", croatia:"Hırvatistan", serbia:"Sırbistan"
+  };
   const codes = {
     TR:"Türkiye", TUR:"Türkiye", ENG:"İngiltere", GB:"İngiltere", GBR:"İngiltere",
     ES:"İspanya", ESP:"İspanya", DE:"Almanya", GER:"Almanya", IT:"İtalya", ITA:"İtalya",
@@ -53,7 +65,7 @@ function countryOfCompetition(competition) {
         if (typeof raw === "string" && raw.trim() && !/^\\d+$/.test(raw.trim())) {
           const candidate = raw.trim();
           if (codes[candidate.toUpperCase()]) return codes[candidate.toUpperCase()];
-          if (!/^[a-z]{2,3}$/i.test(candidate)) return candidate;
+          if (!/^[a-z]{2,3}$/i.test(candidate)) return names[candidate.toLowerCase()] || candidate;
         }
       }
       if (value && typeof value === "object") queue.push({ value, depth: current.depth + 1 });
