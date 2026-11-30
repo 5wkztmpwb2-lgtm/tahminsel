@@ -38,6 +38,7 @@ assert.match(updater, /matchPoolIndex/, "Bağımsız maç kayıtları için dizi
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
 assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\| null/, "Arşiv istatistikleri korunmuyor.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS = 30/, "Yaklaşan maç listesi 30 günlük fikstür penceresini kullanmıyor.");
+assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(match\)/, "Lig sayaçlarında biten maçlar sayılmamalı.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
 
 
@@ -60,6 +61,8 @@ assert.match(html, /form\.goalsAgainst/, "Takım formu yenilen gol sayısını h
 assert.match(html, /data\/leagues\.json/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
 assert.match(html, /match && match\.id && match\.leagueSlug && match\.home && match\.away/, "Merkezi listede olmayan yeni kaynak fikstürleri gizlenmemeli.");
 assert.match(html, /counts\.has\(String\(league\.slug\)\)/, "Oranı olmayan ancak fikstürü bulunan ligler katalogda kalmalı.");
+assert.match(html, /allVisibleLeagues\.length/, "Dinamik keşfedilen ligler toplam lig sayısına katılmalı.");
+assert.match(html, /function getMatchCountry\(match\)/, "Yeni ligler ülke alanına göre gruplanmalı.");
 assert.match(html, /String\(match\.leagueSlug\) === String\(selectedLeague\)/, "Aynı isimli ligler slug üzerinden ayrıştırılmalı.");
 assert.match(html, /BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ/, "Botun bağımsız bahis seçimleri ekranda gösterilmiyor.");
 assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
@@ -74,6 +77,7 @@ assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/,
 assert.match(html, /const visibleMarkets = bookmakerMarkets/, "Ekranda yalnızca API sağlayıcısının gerçek pazarları gösterilmelidir.");
 assert.match(html, /corner\|korner/, "Korner pazarları ayrı kategoride olmalı.");
 assert.match(html, /throw\.\?in\|throwins\|taç/, "Taç pazarları ayrı kategoride olmalı.");
+assert.match(html, /goal\.\?kick\|kale vuruş/, "Kale vuruşu pazarları ayrı kategoride olmalı.");
 assert.match(html, /shots\?\|shots\.\?on\.\?target\|sot\|şut/, "Şut pazarları ayrı kategoride olmalı.");
 assert.match(html, /card\|kart\|booking/, "Kart pazarları ayrı kategoride olmalı.");
 assert.match(html, /foul\|faul/, "Faul pazarları ayrı kategoride olmalı.");
