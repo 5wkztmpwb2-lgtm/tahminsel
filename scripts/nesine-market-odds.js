@@ -315,9 +315,9 @@ async function main() {
   console.log("Nesine pazar sözlüğü teşhisi:", marketGroups.size, "sözlük grubu |",
     storedNesineMarketIds.length, "mevcut pazar kimliği |",
     matchedNesineMarketIds.length, "eşleşen kimlik");
-  if (marketGroups.size && matchedNesineMarketIds.length === 0) {
+  if (marketGroups.size && matchedNesineMarketIds.length < storedNesineMarketIds.length) {
     console.log("Sözlük anahtar örnekleri:", JSON.stringify([...marketGroups.keys()].slice(0, 20)));
-    console.log("Kayıt pazar kimliği örnekleri:", JSON.stringify(storedNesineMarketIds.slice(0, 20)));
+    console.log("Kayıt pazar kimliği örnekleri:", JSON.stringify(storedNesineMarketIds.slice(0, 40)));\n    console.log("Eşleşen pazar kimlikleri:", JSON.stringify(matchedNesineMarketIds));
   }
   const results = (odds.results || []).filter(row => row.sourceProvider !== "Nesine");
   const existingNesineIds = new Set(existingNesine.map(row => String(row.eventId || "")));
