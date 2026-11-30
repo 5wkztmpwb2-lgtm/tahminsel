@@ -116,10 +116,10 @@ assert.match(html, /const marketIdentity = entry\.marketKey \+ "\\|" \+ \(entry\
 assert.match(html, /const distinctMarketName = providerSpecific \? normalizeTeam\(marketName\) : ""/, "Sağlayıcıya özgü pazar adı birleştirme kimliğine dahil edilmeli.");
 const iddaaCollector = fs.readFileSync("scripts/iddaa-market-odds.js", "utf8");
 const nesineCollector = fs.readFileSync("scripts/nesine-market-odds.js", "utf8");
-assert.match(nesineCollector, /row\\.sourceProvider === provider/, "Nesine yalnızca kendi daha önce alınmış maç oranlarını atlamalı.");
-assert.match(nesineCollector, /hasExistingOddsForMatch\\(odds\\.results, match, kickoff, "Nesine"\\)/, "Nesine kaynak izolasyonu uygulanmalı.");
-assert.match(iddaaCollector, /row\\.sourceProvider === provider/, "iddaa yalnızca kendi daha önce alınmış maç oranlarını atlamalı.");
-assert.match(iddaaCollector, /hasExistingOddsForMatch\\(odds\\.results, match, kickoffMs, "iddaa"\\)/, "iddaa kaynak izolasyonu uygulanmalı.");
+assert.ok(nesineCollector.includes("row.sourceProvider === provider"), "Nesine yalnızca kendi daha önce alınmış maç oranlarını atlamalı.");
+assert.ok(nesineCollector.includes('hasExistingOddsForMatch(odds.results, match, kickoff, "Nesine")'), "Nesine kaynak izolasyonu uygulanmalı.");
+assert.ok(iddaaCollector.includes("row.sourceProvider === provider"), "iddaa yalnızca kendi daha önce alınmış maç oranlarını atlamalı.");
+assert.ok(iddaaCollector.includes('hasExistingOddsForMatch(odds.results, match, kickoffMs, "iddaa")'), "iddaa kaynak izolasyonu uygulanmalı.");
 
 assert.match(iddaaCollector, /return "iddaa_market_" \+ slug\(n\)/, "İddaa bilinmeyen pazarları type\/subtype nedeniyle birleştirilmemeli.");
 assert.match(html, /markets: \[\.\.\.averagedMarkets\.values\(\)\]/, "Sağlayıcı pazar adları ve seçenekleri kayıpsız aktarılmalıdır.");
