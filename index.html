@@ -1542,10 +1542,11 @@ function getOddsMarkets(match, modelMarkets) {
     const marketIdentity = `${entry.marketKey}|${entry.marketName}`;
     if (!averagedMarkets.has(marketIdentity)) averagedMarkets.set(marketIdentity, { key: entry.marketKey, name: entry.marketName, outcomes: [] });
     const prices = [...entry.prices.values()];
-    if (!prices.length) continue;
     averagedMarkets.get(marketIdentity).outcomes.push({
       name: entry.name,
-      price: prices.reduce((sum, price) => sum + price, 0) / prices.length,
+      price: prices.length
+        ? prices.reduce((sum, price) => sum + price, 0) / prices.length
+        : null,
       point: entry.point,
       description: entry.description
     });
@@ -1599,7 +1600,6 @@ function getOddsMarkets(match, modelMarkets) {
         let team = outcome.description || "";
 
         if (realMarket.key === "alternate_team_totals_corners") {
-          if (!team) continue;
           team = clean(team);
         }
 
@@ -1622,9 +1622,12 @@ function getOddsMarkets(match, modelMarkets) {
         } else if (realMarket.key === "draw_no_bet") {
           displayName = "Beraberlikte İade";
         } else if (realMarket.key === "alternate_team_totals_corners") {
-          displayName = clean(match.home) === groupKey.split("|")[1]
-            ? "Ev Sahibi Korner"
-            : "Deplasman Korner";
+          const teamName = groupKey.split("|")[1];
+          displayName = !teamName
+            ? "Takım Korneri"
+            : clean(match.home) === teamName
+              ? "Ev Sahibi Korner"
+              : "Deplasman Korner";
         }
 
         const modelMarket = modelName
