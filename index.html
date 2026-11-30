@@ -155,6 +155,8 @@ h2{font-size:21px;margin:12px 0 5px}
 .bot-overview-market{font-size:10px;color:#a9b8ca;line-height:1.4}
 .bot-overview-pick{font-size:17px;font-weight:900;color:#f5d68d;margin-top:8px}
 .bot-overview-prob{font-size:12px;color:#72dfba;margin-top:3px;font-weight:800}
+.bot-overview-risk{font-size:10px;color:#e5a7a0;margin-top:5px;font-weight:800}
+.bot-overview-surprise{font-size:9px;color:#f3c969;font-weight:900;letter-spacing:.8px;margin-top:7px}
 .bot-overview-status{font-size:9px;color:#e7c16c;font-weight:900;letter-spacing:.8px;margin-top:8px}
 .bot-overview-status.qualified{color:#67e0b8}
 .bot-overview-reason{font-size:10px;color:#91a4bb;margin-top:5px;line-height:1.4}
@@ -1400,7 +1402,7 @@ function getOddsMarkets(match, modelMarkets) {
             const candidate = modelMarket.outcomes.find(item => {
               const modelNameNormalized = normalizeTeam(item.name);
 
-              if (realMarket.key === "h2h_3_way") {
+              if (["h2h_3_way", "halftime_fulltime"].includes(realMarket.key)) {
                 return modelNameNormalized === normalizeTeam(selectionName);
               }
 
@@ -1908,6 +1910,8 @@ function renderMatch() {
                       decision.pick
                         ? `<div class="bot-overview-pick">${safe(decision.pick.selection)}</div>
                            <div class="bot-overview-prob">%${Number(decision.pick.modelProbability).toFixed(1)} model olasılığı</div>
+                            <div class="bot-overview-risk">Gerçekleşmeme riski: %${Number(decision.pick.riskPercent ?? (100 - decision.pick.modelProbability)).toFixed(1)}</div>
+                            ${decision.pick.surpriseCandidate || decision.surpriseCandidate ? '<div class="bot-overview-surprise">✦ SÜRPRİZ ADAYI</div>' : ""}
                            <div class="bot-overview-status ${decision.valueQualified ? "qualified" : ""}">${decision.valueQualified ? "ORAN AVANTAJI BULUNDU" : "MODELİN TERCİHİ"}</div>
                            `
                         : `<div class="bot-overview-no-pick">Seçim üretilemedi</div>`
