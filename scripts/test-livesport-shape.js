@@ -63,6 +63,21 @@ async function main() {
   console.log("PMS_SHAPE", JSON.stringify(summarize(pmsEvent)));
   console.log("LINEUP_SHAPE", JSON.stringify(summarize(lineupEvent)));
   if (!pmsEvent || !lineupEvent) throw new Error("Expected event payload missing");
+  const { normalizeLivesportEvent } = require("./livesport-player-data.js");
+  const normalized = normalizeLivesportEvent(lineup, pms, { id: EVENT_ID });
+  const withStats = normalized.players.filter(player => Object.keys(player.statistics || {}).length > 0);
+  const withRating = normalized.players.filter(player => Number.isFinite(player.statistics?.rating));
+  console.log("NORMALIZED_LIVE_EVENT", JSON.stringify({
+    players: normalized.players.length,
+    withStats: withStats.length,
+    withRating: withRating.length,
+    starters: normalized.players.filter(player => player.started).length,
+    substitutes: normalized.players.filter(player => !player.started).length,
+    samplePlayer: normalized.players[0] || null
+  }));
+  if (normalized.players.length < 18 || withStats.length < 18 || withRating.length < 18) {
+    throw new Error("Normalized player coverage below expected minimum.");
+  }
   console.log("LIVESPORT_SCHEMA_TEST=PASS");
 }
 main().catch(error => {
