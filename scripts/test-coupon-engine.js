@@ -22,6 +22,8 @@ const candidates = engine.collectCandidates([match], () => [
   decision("Model · İY/MS","halftime_fulltime","X/2",.75,2.1,"Bilyoner")
 ]);
 assert.equal(candidates.length,2);
+const negativeValue = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.3,2.0,"Nesine")]);
+assert.equal(negativeValue.length,0,"Negatif beklenen değerli seçim kupona alınmamalı.");
 assert.equal(candidates.find(x=>x.type==="iyms").provider,"Nesine","Nesine must be preferred over fallback provider");
 assert.deepEqual(engine.suggestSystem(10),[2,3,4]);
 assert.deepEqual(engine.availableSystemSizes(5),[2,3,4,5]);
