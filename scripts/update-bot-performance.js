@@ -519,4 +519,5 @@ write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,sum
 write("bot-performance.json",file);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
-\nconsole.log("Eski Nesine performans kayıtlarında pazar adı düzeltildi:",repairedHistoricalNesineMarketNames);\n
+
+console.log("Eski Nesine performans kayıtlarında pazar adı düzeltildi:",repairedHistoricalNesineMarketNames);
