@@ -144,7 +144,13 @@ async function main() {
   }
 
   const pending = [...historical.values()]
-    .filter(event => !stored.get(String(event.id))?.players?.length)
+    .filter(event => {
+      const previous = stored.get(String(event.id));
+      if (!previous) return true;
+      if (previous.players?.length) return false;
+      const age = Date.now() - Date.parse(previous.fetchedAt || 0);
+      return !Number.isFinite(age) || age > 24 * 60 * 60 * 1000;
+    })
     .slice(0, maxEvents);
 
   const fetched = await runPool(pending, async match => {
@@ -162,6 +168,15 @@ async function main() {
     scoreboardEvents: scoreboard.length,
     fixturesConsidered: (latest.matches || []).length,
     fixturesMatched: fixtures.length,
+    matchedFixtureDetails: fixtures.map(item => ({
+      id: item.fixture.id,
+      home: item.fixture.home,
+      away: item.fixture.away,
+      date: item.fixture.date,
+      league: item.fixture.league,
+      livesportEventId: item.event.id,
+      tournament: item.event.tournament
+    })),
     h2hFeedsFetched: histories.results.length,
     h2hErrors: histories.errors,
     historicalEventsDiscovered: historical.size,
@@ -189,6 +204,7 @@ async function main() {
     newlyFetchedEvents: output.newlyFetchedEvents,
     storedEvents: events.length,
     eventsWithPlayerData: withPlayers,
+    eventsWithoutPlayerData: events.length - withPlayers,
     h2hErrors: output.h2hErrors.length,
     fetchErrors: output.fetchErrors.length,
     output: "data/livesport-player-archive.json"
