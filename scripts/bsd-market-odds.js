@@ -215,6 +215,7 @@ async function main() {
   });
 
   const oldResults = (previousOdds.results || []).filter(row => row.sourceProvider === "BSD");
+  const otherProviderResults = (previousOdds.results || []).filter(row => row.sourceProvider && row.sourceProvider !== "BSD");
   const oldFailures = previousOdds.failures || [];
   const parserChanged = Number(previousOdds.parserVersion || 0) !== PARSER_VERSION;
   const resultMap = new Map(oldResults.map(row => [String(row.eventId), row]));
@@ -319,7 +320,7 @@ async function main() {
     testedMatches: retained.length,
     attemptedMatches: fixtures.length,
     pendingMatches: failures.length,
-    results: retained,
+    results: [...retained, ...otherProviderResults],
     failures
   };
   const outputAvailability = {
