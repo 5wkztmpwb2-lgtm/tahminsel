@@ -34,6 +34,9 @@ jobs:
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
 
+      - name: BSD oran toplayıcı sözdizimi testi
+        run: node --check scripts/bsd-market-odds.js
+
       - name: Fikstür ve bahis verisi kapsam raporu
         run: node scripts/report-data-health.js
 
