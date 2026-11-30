@@ -8,6 +8,8 @@ const source = fs.readFileSync("scripts/update-data.js", "utf8");
 const start = source.indexOf("function enrichLeagueIdentity(match)");
 const end = source.indexOf("\nasync function", start);
 assert.ok(start >= 0 && end > start, "Arşiv lig metadata zenginleştiricisi bulunamadı.");
+assert.match(source, /const archiveMatches = \[\.\.\.archiveMap\.values\(\)\]\s*\.map\(enrichLeagueIdentity\)/, "Eski arşiv kayıtları arşive yazılmadan önce lig kataloğundan tamamlanmalı.");
+assert.match(source, /archive_missing_identity_count:/, "Arşiv metadata eksikliği raporlanmalı.");
 
 const context = {
   LEAGUES: [
