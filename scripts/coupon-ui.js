@@ -1,0 +1,128 @@
+"use strict";
+(function(root){
+  function readStore(){
+    try {
+      const raw = localStorage.getItem("tahminselCouponUserRecordsV1");
+      const value = raw ? JSON.parse(raw) : null;
+      couponUserStore = value && value.records && typeof value.records === "object" ? value : {records:{}};
+    } catch { couponUserStore = {records:{}}; }
+    return couponUserStore;
+  }
+  function writeStore(){
+    try { localStorage.setItem("tahminselCouponUserRecordsV1", JSON.stringify(couponUserStore)); return true; }
+    catch { return false; }
+  }
+  function openCoupons(){
+    activeMainView = "coupons";
+    selectedMatch = null;
+    activeCouponTab = "ready";
+    renderCoupons();
+  }
+  function closeCoupons(){
+    activeMainView = "matches";
+    render();
+  }
+  function setCouponTab(tab){
+    activeCouponTab = tab === "settled" ? "settled" : "ready";
+    renderCoupons();
+  }
+  function saveCouponStake(id){
+    const amount = Number(String(prompt("Oynadığın toplam kupon tutarı (TL):", "100") || "").replace(",", "."));
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    readStore();
+    couponUserStore.records[String(id)] = Object.assign({}, couponUserStore.records[String(id)] || {}, {
+      played:true, stakeAmount:amount, playedAt:new Date().toISOString()
+    });
+    writeStore();
+    renderCoupons();
+  }
+  function saveCouponReturn(id){
+    readStore();
+    const current = couponUserStore.records[String(id)] || {};
+    if (!current.played || !(Number(current.stakeAmount) > 0)) {
+      alert("Önce oynadığın tutarı kaydet."); return;
+    }
+    const amount = Number(String(prompt("Kupondan geri dönen toplam tutar (TL):", "0") || "").replace(",", "."));
+    if (!Number.isFinite(amount) || amount < 0) return;
+    current.returnAmount = amount;
+    current.net = amount - Number(current.stakeAmount);
+    current.actualOutcome = amount > Number(current.stakeAmount) ? "won" : "lost";
+    current.returnedAt = new Date().toISOString();
+    couponUserStore.records[String(id)] = current;
+    writeStore();
+    renderCoupons();
+  }
+  function renderCoupons(){
+    readStore();
+    const coupons = [...(couponData.coupons || []), ...(couponData.archive || [])];
+    const ready = coupons.filter(item => item.status !== "settled");
+    const settled = coupons.filter(item => item.status === "settled");
+    const rows = activeCouponTab === "settled" ? settled : ready;
+    const wins = settled.filter(item => item.outcome === "won").length;
+    const losses = settled.filter(item => item.outcome === "lost").length;
+    const success = settled.length ? "%" + (wins * 100 / settled.length).toFixed(1) : "—";
+    const finance = Object.values(couponUserStore.records).filter(item =>
+      item.played && Number.isFinite(Number(item.returnAmount)) && Number.isFinite(Number(item.stakeAmount))
+    );
+    const totalStake = finance.reduce((sum,item)=>sum+Number(item.stakeAmount),0);
+    const totalReturn = finance.reduce((sum,item)=>sum+Number(item.returnAmount),0);
+    const net = totalReturn-totalStake;
+    const chartRows = finance.slice(-12).map((item,index)=>({label:"Kupon "+(index+1),net:Number(item.net)||0}));
+    const maxBar = Math.max(1,...chartRows.map(item=>Math.abs(item.net)));
+    $("rightTitle").textContent = "KUPON MERKEZİ";
+    let html = '<section class="detail"><button class="back" onclick="closeCoupons()">← Maçlara dön</button>';
+    html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kuponları yalnızca Tahminsel botu oluşturur. Kuponlar oluşturulduktan sonra sabitlenir; seçimleri ve olasılıkları değiştirilemez.</div>';
+    html += '<div class="coupon-summary">';
+    html += '<div class="coupon-stat"><small>HAZIR KUPON</small><strong>'+ready.length+'</strong></div>';
+    html += '<div class="coupon-stat"><small>SONUÇLANAN</small><strong>'+settled.length+'</strong></div>';
+    html += '<div class="coupon-stat"><small>BOT KUPON BAŞARISI</small><strong>'+success+'</strong></div>';
+    html += '<div class="coupon-stat"><small>KÂR / ZARAR</small><strong style="color:'+(net>=0?"#6ce0b1":"#ef9696")+'">'+(net>=0?"+":"")+net.toLocaleString("tr-TR",{maximumFractionDigits:2})+' ₺</strong></div></div>';
+    html += '<div class="coupon-toolbar"><button class="coupon-tab '+(activeCouponTab==="ready"?"active":"")+'" onclick="setCouponTab(\'ready\')">HAZIR KUPONLAR ('+ready.length+')</button>';
+    html += '<button class="coupon-tab '+(activeCouponTab==="settled"?"active":"")+'" onclick="setCouponTab(\'settled\')">SONUÇLANMIŞ KUPONLAR ('+settled.length+')</button></div>';
+    if(rows.length){
+      html += rows.slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map((coupon,index)=>{
+        const user = couponUserStore.records[String(coupon.id)] || {};
+        const outcome = coupon.outcome === "won" ? "TUTTU" : coupon.outcome === "lost" ? "TUTMADI" : "BEKLEMEDE";
+        const pill = coupon.outcome === "won" ? "won" : coupon.outcome === "lost" ? "lost" : "";
+        const system = (coupon.system || []).join("-");
+        const prob = Number(coupon.systemSuccessProbability);
+        let picksHtml = "";
+        if(activeCouponTab === "ready"){
+          picksHtml = '<div class="coupon-picks">'+(coupon.picks||[]).map(pick=>
+            '<div class="coupon-pick"><b>'+safe(pick.home)+' – '+safe(pick.away)+'</b>'+safe(pick.market)+' · '+safe(pick.selection)+
+            '<br>Olasılık: %'+(Number(pick.probability)*100).toFixed(1)+' · Oran: '+Number(pick.odds).toFixed(2)+
+            '<br><span style="color:#91a4bb">'+safe(pick.provider)+'</span></div>'
+          ).join("")+'</div>';
+        }
+        let actionHtml = "";
+        if(user.played && Number.isFinite(Number(user.returnAmount))){
+          actionHtml = '<div class="coupon-meta">Oynanan: '+Number(user.stakeAmount).toLocaleString("tr-TR")+' ₺ · Geri dönüş: '+Number(user.returnAmount).toLocaleString("tr-TR")+' ₺ · Net: <b style="color:'+(Number(user.net)>=0?"#6ce0b1":"#ef9696")+'">'+(Number(user.net)>=0?"+":"")+Number(user.net).toLocaleString("tr-TR")+' ₺</b></div>';
+        } else if(user.played){
+          actionHtml = '<div class="coupon-actions"><button class="coupon-action" onclick="saveCouponReturn(&quot;'+safe(coupon.id)+'&quot;)">GERİ DÖNÜŞÜ GİR</button></div>';
+        } else {
+          actionHtml = '<div class="coupon-actions"><button class="coupon-action" onclick="saveCouponStake(&quot;'+safe(coupon.id)+'&quot;)">BU KUPONU OYNADIM</button></div>';
+        }
+        return '<article class="coupon-card"><div class="coupon-card-head"><div class="coupon-card-title">SİSTEM KUPONU '+(index+1)+'</div><span class="coupon-pill '+pill+'">'+outcome+'</span></div>'+
+          '<div class="coupon-meta">'+new Date(coupon.createdAt).toLocaleString("tr-TR")+' · '+(coupon.picks||[]).length+' maç · '+system+' sistem · '+(coupon.lineCount||0)+' kolon<br>Sistem başarı ihtimali: '+(Number.isFinite(prob)?"%"+(prob*100).toFixed(1):"—")+' · Sabit kupon</div>'+
+          picksHtml+actionHtml+'</article>';
+      }).join("");
+    } else {
+      html += '<div class="coupon-empty">'+(activeCouponTab==="ready"?"Henüz hazır sistem kuponu yok. Bot, bugünün maçlarında yeterli ve doğrulanmış seçim bulduğunda kuponları otomatik oluşturacak.":"Henüz sonuçlanmış kupon bulunmuyor.")+'</div>';
+    }
+    html += '<div class="market-browser-heading" style="margin-top:24px"><span>GERÇEK KÂR / ZARAR GRAFİĞİ</span><b>'+finance.length+' oynanmış kupon</b></div>';
+    html += '<div class="coupon-summary"><div class="coupon-stat"><small>TOPLAM YATIRILAN</small><strong>'+totalStake.toLocaleString("tr-TR",{maximumFractionDigits:2})+' ₺</strong></div>';
+    html += '<div class="coupon-stat"><small>TOPLAM GERİ DÖNÜŞ</small><strong>'+totalReturn.toLocaleString("tr-TR",{maximumFractionDigits:2})+' ₺</strong></div>';
+    html += '<div class="coupon-stat"><small>NET KÂR / ZARAR</small><strong style="color:'+(net>=0?"#6ce0b1":"#ef9696")+'">'+(net>=0?"+":"")+net.toLocaleString("tr-TR",{maximumFractionDigits:2})+' ₺</strong></div></div>';
+    html += '<div class="coupon-chart">'+(chartRows.map(row=>
+      '<div class="coupon-chart-row"><span>'+row.label+'</span><div class="coupon-chart-track"><div class="coupon-chart-bar '+(row.net<0?"negative":"")+'" style="width:'+Math.max(2,Math.abs(row.net)/maxBar*100)+'%"></div></div><b style="color:'+(row.net>=0?"#6ce0b1":"#ef9696")+'">'+(row.net>=0?"+":"")+row.net.toLocaleString("tr-TR",{maximumFractionDigits:2})+' ₺</b></div>'
+    ).join("") || '<div class="coupon-empty">Gerçek kâr-zarar grafiği, oynadığın kuponların tutar ve geri dönüş bilgilerini girdikçe oluşacak.</div>')+'</div>';
+    html += '<div class="notice">Kupon tahminleri ve sonuçları merkezi veri havuzunda tutulur. Oynama tutarı ve gerçek geri dönüş bilgileri şu an bu tarayıcıdaki yerel kayıtta saklanır.</div></section>';
+    $("content").innerHTML = html;
+  }
+  root.openCoupons = openCoupons;
+  root.closeCoupons = closeCoupons;
+  root.setCouponTab = setCouponTab;
+  root.saveCouponStake = saveCouponStake;
+  root.saveCouponReturn = saveCouponReturn;
+  root.TahminselCouponUI = {render:renderCoupons};
+})(typeof globalThis !== "undefined" ? globalThis : this);
