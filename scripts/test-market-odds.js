@@ -15,6 +15,8 @@ const result = cleanBookmakers({
           outcomes: [
             { name: "Over", price: 1.8, point: 1.5 },
             { name: "Under", price: 2.0, point: 1.5 },
+            { name: "Over", price: 3.8, point: 5.5 },
+            { name: "Under", price: 1.25, point: 5.5 },
             { name: "Over", price: 1.5, point: 1.75 }
           ]
         },
@@ -36,6 +38,8 @@ const result = cleanBookmakers({
           outcomes: [
             { name: "Over", price: 2.0, point: 1.5 },
             { name: "Under", price: 1.8, point: 1.5 },
+            { name: "Over", price: 3.6, point: 5.5 },
+            { name: "Under", price: 1.3, point: 5.5 },
             { name: "Over", price: 1.6, point: 1.75 }
           ]
         },
@@ -55,7 +59,9 @@ assert.equal(result[0].name, "Ortalama piyasa oranı");
 const totals = result[0].markets.find(market => market.key === "totals");
 assert.ok(totals);
 assert.equal(totals.outcomes.some(outcome => outcome.point === 1.75), false);
-assert.equal(totals.outcomes.length, 2);
+assert.equal(totals.outcomes.length, 4);
+const sixPlus = totals.outcomes.find(outcome => outcome.point === 5.5 && outcome.name === "over");
+assert.equal(sixPlus.price, 3.7);
 const over = totals.outcomes.find(outcome => outcome.name === "over");
 const under = totals.outcomes.find(outcome => outcome.name === "under");
 assert.equal(over.price, 1.9);
