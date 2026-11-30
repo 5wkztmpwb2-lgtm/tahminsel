@@ -46,6 +46,7 @@ jobs:
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
           node --check scripts/update-bot-performance.js
+          node --check scripts/test-bot-performance-category.js
           node --check scripts/build-match-features.js
           node --check scripts/audit-league-metadata.js
           node --check scripts/test-team-league-identity.js
@@ -74,6 +75,9 @@ jobs:
 
       - name: Nesine pazar sözlüğü ve eski kayıt onarımı
         run: node scripts/test-nesine-market-groups.js
+
+      - name: Bot başarı bahis kategorisi testleri
+        run: node scripts/test-bot-performance-category.js
 
       - name: Sağlayıcı ülke ve lig eşleştirme testleri
         run: node scripts/test-provider-league-metadata.js
