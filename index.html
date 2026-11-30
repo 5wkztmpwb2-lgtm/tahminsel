@@ -132,7 +132,7 @@ h2{font-size:21px;margin:12px 0 5px}
   font-size:12px;font-weight:650;
 }
 .league:hover,.league.active{background:linear-gradient(100deg,rgba(218,180,99,.12),rgba(20,36,58,.65));color:#f0d28b;border-color:rgba(218,180,99,.2)}
-.match-list{padding:10px}.upcoming-time-group{margin:10px 0 14px;border:1px solid rgba(201,166,91,.24);border-radius:13px;overflow:hidden;background:linear-gradient(145deg,rgba(17,32,49,.96),rgba(7,17,29,.98))}.upcoming-time-heading{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;background:linear-gradient(90deg,rgba(201,166,91,.16),rgba(201,166,91,.035));border-bottom:1px solid rgba(201,166,91,.18)}.upcoming-time-heading strong{font-size:17px;letter-spacing:.7px;color:#f0d28b;font-variant-numeric:tabular-nums}.upcoming-time-heading span{font-size:10px;font-weight:900;letter-spacing:1px;color:#aeb8c6}
+.match-list{padding:10px}.upcoming-day-group{margin:12px 0 18px}.upcoming-day-heading{padding:11px 14px;color:#e7eaf0;font-size:12px;font-weight:900;text-transform:capitalize;letter-spacing:.8px;border-bottom:1px solid rgba(201,166,91,.28);background:rgba(201,166,91,.07)}.upcoming-time-group{margin:10px 0 14px;border:1px solid rgba(201,166,91,.24);border-radius:13px;overflow:hidden;background:linear-gradient(145deg,rgba(17,32,49,.96),rgba(7,17,29,.98))}.upcoming-time-heading{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;background:linear-gradient(90deg,rgba(201,166,91,.16),rgba(201,166,91,.035));border-bottom:1px solid rgba(201,166,91,.18)}.upcoming-time-heading strong{font-size:17px;letter-spacing:.7px;color:#f0d28b;font-variant-numeric:tabular-nums}.upcoming-time-heading span{font-size:10px;font-weight:900;letter-spacing:1px;color:#aeb8c6}
 .upcoming-league{margin:10px 0;border:1px solid rgba(149,177,211,.18);border-radius:13px;overflow:hidden;background:linear-gradient(145deg,rgba(17,32,49,.96),rgba(7,17,29,.98))}
 .upcoming-league>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;color:#e9edf4;font-size:13px;font-weight:850}
 .upcoming-league>summary::-webkit-details-marker{display:none}
@@ -806,7 +806,7 @@ function getLeague(match) {
   const known = {"bel.1":"Pro League","tur.1":"Süper Lig","eng.1":"Premier League","eng.2":"Championship","esp.1":"La Liga","ger.1":"Bundesliga","ita.1":"Serie A","fra.1":"Ligue 1","ned.1":"Eredivisie","por.1":"Primeira Liga"};
   if (known[slug]) return known[slug];
   const teamNames = [match?.home, match?.away].map(value => String(value || "").toLowerCase().replace(/[^a-z]/g, ""));
-  if (teamNames.some(name => ["alkholood","alkhalood","alkholoodfc"].includes(name))) return "Roshn Saudi League";
+  if (teamNames.some(name => ["alkholood","alkhalood","alkhalod","alkhlood","alkholoodfc"].includes(name))) return "Roshn Saudi League";
   return "Lig adı doğrulanıyor";
 }
 
@@ -2299,45 +2299,65 @@ function renderMatches() {
     (selectedLeagueMeta?.name || selectedLeagueMeta?.league || (selectedLeagueMatch ? getLeague(selectedLeagueMatch) : selectedLeague)) ||
     selectedCountry?.toLocaleUpperCase("tr") || "TÜM MAÇLAR";
 
-  const timeGroups = new Map();
+  const dayGroups = new Map();
   upcoming.forEach(match => {
     const kickoff = new Date(match.date);
-    const timeKey = Number.isFinite(kickoff.getTime())
-      ? kickoff.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", hour12: false })
-      : "Saat doğrulanıyor";
-    if (!timeGroups.has(timeKey)) timeGroups.set(timeKey, []);
-    timeGroups.get(timeKey).push(match);
+    const dayKey = Number.isFinite(kickoff.getTime())
+      ? [kickoff.getFullYear(), String(kickoff.getMonth() + 1).padStart(2, "0"), String(kickoff.getDate()).padStart(2, "0")].join("-")
+      : "date-unknown";
+    if (!dayGroups.has(dayKey)) dayGroups.set(dayKey, []);
+    dayGroups.get(dayKey).push(match);
   });
-  const sortedTimeGroups = [...timeGroups.entries()].sort((a, b) => {
-    const toMinutes = value => {
-      const parts = value.split(":").map(Number);
-      return parts.length === 2 && parts.every(Number.isFinite) ? parts[0] * 60 + parts[1] : Number.MAX_SAFE_INTEGER;
-    };
-    return toMinutes(a[0]) - toMinutes(b[0]);
-  });
+  const sortedDayGroups = [...dayGroups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 
   $("content").innerHTML = `
     <div class="match-list-heading">
-      <span>YAKLAŞAN KARŞILAŞMALAR · SAAT SIRALI</span>
+      <span>YAKLAŞAN KARŞILAŞMALAR · TARİH VE SAAT SIRALI</span>
       <b>${upcoming.length} MAÇ</b>
     </div>
     ${
-      sortedTimeGroups.length
-        ? sortedTimeGroups.map(([time, timeMatches]) => `
-            <section class="upcoming-time-group">
-              <div class="upcoming-time-heading"><strong>${safe(time)}</strong><span>${timeMatches.length} MAÇ</span></div>
-              <div class="match-list">
-                ${timeMatches.map(match => `
-                  <button class="match" onclick="selectMatch('${safe(match.id)}')">
-                    <div class="teams">${safe(match.home)} – ${safe(match.away)}</div>
-                    <div class="meta">
-                      ${countryFlag(getMatchCountry(match))} ${safe(getMatchCountry(match))} · ${safe(getLeague(match))} · ${safe(new Date(match.date).toLocaleDateString("tr-TR"))} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
+      sortedDayGroups.length
+        ? sortedDayGroups.map(([dayKey, dayMatches]) => {
+            const dayLabel = dayKey === "date-unknown"
+              ? "Tarih doğrulanıyor"
+              : new Date(dayKey + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+            const timeGroups = new Map();
+            dayMatches.forEach(match => {
+              const kickoff = new Date(match.date);
+              const timeKey = Number.isFinite(kickoff.getTime())
+                ? kickoff.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", hour12: false })
+                : "Saat doğrulanıyor";
+              if (!timeGroups.has(timeKey)) timeGroups.set(timeKey, []);
+              timeGroups.get(timeKey).push(match);
+            });
+            const sortedTimeGroups = [...timeGroups.entries()].sort((a, b) => {
+              const toMinutes = value => {
+                const parts = value.split(":").map(Number);
+                return parts.length === 2 && parts.every(Number.isFinite) ? parts[0] * 60 + parts[1] : Number.MAX_SAFE_INTEGER;
+              };
+              return toMinutes(a[0]) - toMinutes(b[0]);
+            });
+            return `
+              <section class="upcoming-day-group">
+                <div class="upcoming-day-heading">${safe(dayLabel)}</div>
+                ${sortedTimeGroups.map(([time, timeMatches]) => `
+                  <section class="upcoming-time-group">
+                    <div class="upcoming-time-heading"><strong>${safe(time)}</strong><span>${timeMatches.length} MAÇ</span></div>
+                    <div class="match-list">
+                      ${timeMatches.map(match => `
+                        <button class="match" onclick="selectMatch('${safe(match.id)}')">
+                          <div class="teams">${safe(match.home)} – ${safe(match.away)}</div>
+                          <div class="meta">
+                            ${countryFlag(getMatchCountry(match))} ${safe(getMatchCountry(match))} · ${safe(getLeague(match))} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
+                          </div>
+                        </button>
+                      `).join("")}
                     </div>
-                  </button>
+                  </section>
                 `).join("")}
-              </div>
-            </section>
-          `).join("")
+              </section>
+            `;
+          }).join("")
         : `<div class="empty">Bu bölümde maç bulunamadı.</div>`
     }
   `;
