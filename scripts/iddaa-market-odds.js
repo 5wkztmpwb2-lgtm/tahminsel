@@ -55,7 +55,7 @@ function countryOfCompetition(competition) {
     GR:"Yunanistan", GRE:"Yunanistan", RU:"Rusya", RUS:"Rusya", UA:"Ukrayna", UKR:"Ukrayna"
   };
   const iconCode = String(competition.cid || "").toUpperCase();
-  const iconFile = String(competition.ic || "").split("/").pop().replace(/\\.png(?:\\?.*)?$/i, "").toUpperCase();
+  const iconFile = String(competition.ic || "").split("/").pop().replace(/\.png(?:\?.*)?$/i, "").toUpperCase();
   const flagCodes = {
     INT:"Uluslararası", MK:"Kuzey Makedonya", UG:"Uganda", BY:"Belarus",
     WAL:"Galler", GB:"İngiltere", UY:"Uruguay", BG:"Bulgaristan",
