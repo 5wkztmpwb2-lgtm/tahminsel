@@ -123,7 +123,8 @@ const wrongMatch = Bot.joinModelAndOdds(
   match
 );
 
-assert.equal(wrongMatch.length, 0);
+assert.equal(wrongMatch.length, 1);
+assert.equal(wrongMatch[0].modelOnly, true, "Yanlış maç oranı bağlanmamalı; yalnızca kendi model tahmini gösterilmeli.");
 
 // 4. Tek taraflı oran kabul edilmemeli
 const incomplete = Bot.joinModelAndOdds(
@@ -142,7 +143,8 @@ const incomplete = Bot.joinModelAndOdds(
   match
 );
 
-assert.equal(incomplete.length, 0);
+assert.equal(incomplete.length, 1);
+assert.equal(incomplete[0].modelOnly, true, "Tek taraflı oran pazarında model tercihi kaybolmamalı.");
 
 // 5. Ev sahibi / deplasman sırası ters maç eşleşmemeli
 const reversedMatch = Bot.joinModelAndOdds(
@@ -175,7 +177,8 @@ const reversedMatch = Bot.joinModelAndOdds(
   match
 );
 
-assert.equal(reversedMatch.length, 0);
+assert.equal(reversedMatch.length, 1);
+assert.equal(reversedMatch[0].modelOnly, true, "Ters fikstür oranı bağlanmamalı; maçın kendi modeli kullanılmalı.");
 
 // 6. Tek bir geçmiş maç verisi bile varsa model eşleşmesi yapılmalı.
 const lowSamples = Bot.joinModelAndOdds(
