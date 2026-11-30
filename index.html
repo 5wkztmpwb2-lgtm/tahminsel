@@ -457,6 +457,35 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 }
 @media(max-width:390px){.selections{grid-template-columns:1fr}.selection{min-height:0}.bot-comment{min-height:0}}
 
+
+.feature-panel{margin:18px 0;padding:17px;border:1px solid rgba(216,190,129,.2);border-radius:16px;background:linear-gradient(145deg,rgba(17,31,47,.98),rgba(7,16,27,.98));box-shadow:0 14px 38px rgba(0,0,0,.2)}
+.feature-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.feature-heading>div{display:grid;gap:5px}
+.feature-heading>div>span{font-size:10px;font-weight:900;letter-spacing:1.7px;color:#e7c779}
+.feature-heading small,.feature-foot{font-size:10px;color:#8298b0}
+.feature-heading>b{font-size:9px;letter-spacing:1px;color:#75dfba;border:1px solid rgba(117,223,186,.25);border-radius:20px;padding:6px 9px}
+.feature-team{padding:13px 0;border-top:1px solid rgba(149,177,211,.12)}
+.feature-team-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.feature-team-head strong{font-size:13px;color:#edf4ff}
+.feature-team-head span{font-size:9px;color:#91a4bd}
+.feature-windows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feature-window{min-width:0;padding:11px;border:1px solid rgba(149,177,211,.13);border-radius:11px;background:rgba(3,10,18,.48)}
+.feature-window>b{display:block;color:#e7c779;font-size:9px;letter-spacing:1.1px}
+.feature-window>span{display:block;color:#8298b0;font-size:9px;margin:4px 0 8px}
+.feature-main-stat{font-size:13px;font-weight:850;color:#edf4ff;margin:4px 0}
+.feature-main-stat i{font-style:normal;font-size:9px;font-weight:500;color:#91a4bd}
+.feature-rates{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:9px}
+.feature-rates span{font-size:9px;color:#9db2c8;background:rgba(110,145,180,.08);padding:5px 4px;border-radius:5px;text-align:center}
+.feature-secondary{font-size:9px;color:#8298b0;margin-top:7px;line-height:1.4}
+.feature-venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.feature-venue-grid>div{display:grid;gap:5px;padding:12px;border-radius:10px;background:rgba(218,180,99,.06);border:1px solid rgba(218,180,99,.13)}
+.feature-venue-grid b{font-size:9px;letter-spacing:.8px;color:#d9c18c}
+.feature-venue-grid span,.feature-venue-grid small{font-size:9px;color:#91a4bd}
+.feature-venue-grid strong{font-size:18px;color:#f1d28c}
+.feature-empty{margin:18px 0;padding:15px;border:1px dashed rgba(149,177,211,.2);border-radius:12px;color:#91a4bd;font-size:11px}
+.feature-foot{margin-top:12px}
+@media(max-width:640px){.feature-panel{padding:12px}.feature-windows{gap:5px}.feature-window{padding:8px 6px}.feature-rates{grid-template-columns:1fr}.feature-main-stat{font-size:11px}.feature-team-head{align-items:flex-start;flex-direction:column}.feature-venue-grid{gap:6px}}
+
 </style>
 </head>
 
@@ -540,6 +569,7 @@ let database = {
 let archiveDatabase = { matches: [] };
 let archiveDatabaseLoadedAt = 0;
 let marketOddsData = { results: [] };
+let matchFeatureData = { features: {} };
 let bsdHealthData = null;
 let selectedLeague = null;
 let selectedMatch = null;
@@ -2249,6 +2279,74 @@ function renderMatch() {
   const model = calculateGoalModel(match, rows);
   const homeForm = getRecentTeamForm(rows, match.home);
   const awayForm = getRecentTeamForm(rows, match.away);
+  const feature = matchFeatureData?.features?.[String(match.id)] || null;
+
+  function pct(value) {
+    return typeof value === "number" ? "%" + Math.round(value) : "—";
+  }
+  function avg(value) {
+    return typeof value === "number" ? value.toFixed(2) : "—";
+  }
+  function renderFeatureProfile(team, profile, venueLabel) {
+    if (!profile) return "";
+    const windows = [
+      ["SON 5", profile.last5],
+      ["SON 10", profile.last10],
+      ["SON 15", profile.last15]
+    ];
+    const metric = (summary, key) => summary?.averages?.[key];
+    const rateValue = (summary, key) => summary?.rates?.[key];
+    return `
+      <div class="feature-team">
+        <div class="feature-team-head">
+          <strong>${safe(team)}</strong>
+          <span>${safe(venueLabel)} · ${profile.totalHistoricalMatches || 0} kayıt</span>
+        </div>
+        <div class="feature-windows">
+          ${windows.map(([label, summary]) => `
+            <div class="feature-window">
+              <b>${label}</b>
+              <span>${summary?.matches || 0} maç</span>
+              <div class="feature-main-stat">${avg(metric(summary, "gf"))} <i>atılan</i></div>
+              <div class="feature-main-stat">${avg(metric(summary, "ga"))} <i>yenilen</i></div>
+              <div class="feature-rates">
+                <span>KG ${pct(rateValue(summary, "btts"))}</span>
+                <span>İY KG ${pct(rateValue(summary, "btts1H"))}</span>
+                <span>2Y KG ${pct(rateValue(summary, "btts2H"))}</span>
+                <span>2.5 Ü ${pct(rateValue(summary, "over25"))}</span>
+              </div>
+              <div class="feature-secondary">
+                İY gol ${avg(metric(summary, "htFor"))} · 2Y gol ${avg(metric(summary, "secondFor"))}
+              </div>
+              <div class="feature-secondary">
+                Korner ${avg(metric(summary, "cornersFor"))} · Şut ${avg(metric(summary, "shotsFor"))}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>`;
+  }
+  function renderFeaturePanel() {
+    if (!feature) {
+      return '<div class="feature-empty">Bu maç için ayrı istatistik profili henüz oluşturulmadı. Temel geçmiş maç analizi kullanılmaya devam ediyor.</div>';
+    }
+    const homeVenue = feature.home?.venueLast10;
+    const awayVenue = feature.away?.venueLast10;
+    return `
+      <section class="feature-panel">
+        <div class="feature-heading">
+          <div><span>TAHMİNSEL İSTATİSTİK MOTORU</span><small>Yalnızca maç öncesi veriler · ${safe(feature.dataQuality?.leagueHistoryRows || 0)} lig kaydı</small></div>
+          <b>${safe(feature.dataQuality?.historicalDataAvailable ? "VERİ HAZIR" : "VERİ SINIRLI")}</b>
+        </div>
+        ${renderFeatureProfile(match.home, feature.home, "Genel form")}
+        ${renderFeatureProfile(match.away, feature.away, "Genel form")}
+        <div class="feature-venue-grid">
+          <div><b>EV SAHİBİ · İÇ SAHA</b><span>${homeVenue?.matches || 0} maç</span><strong>${avg(homeVenue?.averages?.gf)} gol</strong><small>KG ${pct(homeVenue?.rates?.btts)} · 2.5 Ü ${pct(homeVenue?.rates?.over25)}</small></div>
+          <div><b>DEPLASMAN · DIŞ SAHA</b><span>${awayVenue?.matches || 0} maç</span><strong>${avg(awayVenue?.averages?.gf)} gol</strong><small>KG ${pct(awayVenue?.rates?.btts)} · 2.5 Ü ${pct(awayVenue?.rates?.over25)}</small></div>
+        </div>
+        <div class="feature-foot">Veri kesim zamanı: ${safe(formatDate(feature.dataCutoff || feature.kickoff))} · Motor ${safe(feature.engineVersion || matchFeatureData.engineVersion || "1.x")}</div>
+      </section>`;
+  }
 
   function renderFormCard(team, form) {
     const formDots = form.games.map(game =>
@@ -2373,6 +2471,8 @@ function renderMatch() {
           `
           : ""
       }
+
+      ${renderFeaturePanel()}
 
       <section class="form-panel">
         <div class="form-heading">
@@ -2509,6 +2609,19 @@ async function loadData() {
       }
     } catch (oddsError) {
       marketOddsData = { results: [] };
+    }
+
+    try {
+      const featureResponse = await fetch(
+        "data/match-features.json",
+        { cache: "no-cache" }
+      );
+      if (featureResponse.ok) {
+        matchFeatureData = await featureResponse.json();
+      }
+    } catch (featureError) {
+      console.warn("Maç öncesi istatistik profilleri yüklenemedi.", featureError);
+      matchFeatureData = { features: {} };
     }
     try {
       const availabilityResponse = await fetch(
