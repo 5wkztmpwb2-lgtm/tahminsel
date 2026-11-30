@@ -57,6 +57,22 @@ function getOutcomeComment(market, outcome) {
 
   const marketName = normalize(market.name);
 
+  if (marketName.includes("iy ms") || marketName.includes("halftime fulltime")) {
+    for (const decision of decisions) {
+      if (!normalize(decision.market).includes("iy ms") && !normalize(decision.market).includes("halftime fulltime")) continue;
+      if (!decision.pick) continue;
+
+      if (
+        normalize(decision.pick.selection) ===
+        normalize(outcome.name)
+      ) {
+        return decision;
+      }
+    }
+
+    return null;
+  }
+
   if (marketName.includes("dogru skor")) {
     return `Modelin bu skora verdiği olasılık: %${current.toFixed(2)}.`;
   }
