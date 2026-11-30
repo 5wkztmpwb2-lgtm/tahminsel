@@ -5,6 +5,7 @@ const Iddaa = require("./iddaa-market-odds");
 
 assert.equal(Nesine.countryOf({ COUNTRYNAME: "Türkiye" }), "Türkiye");
 assert.equal(Nesine.countryOf({ COUNTRY: "ENG" }), "İngiltere");
+assert.equal(Nesine.countryOf({ CC: "HU" }), "Macaristan");
 assert.equal(Nesine.countryOf({ meta: { country: { name: "Norway" } } }), "Norveç");
 assert.equal(Nesine.countryFromLeagueName("North Macedonia First League"), "Kuzey Makedonya");
 assert.equal(Nesine.countryFromLeagueName("Saudi Arabia Pro League"), "Suudi Arabistan");
