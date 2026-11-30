@@ -6,6 +6,7 @@ const path = require("node:path");
 const TIMEOUT_MS = 12000;
 const REPORT_FILE = path.join(process.cwd(), "data", "provider-audit.json");
 const today = new Date().toISOString().slice(0, 10);
+const { normalizeFootyStatsMatch } = require("./footystats-normalizer");
 
 async function request(name, url, options = {}) {
   const controller = new AbortController();
@@ -67,6 +68,12 @@ async function benchmarkFootyStatsArchiveLink() {
   if (!response.ok) return { provider: "footyStats_bsd_archive_match_link", status: "http_error", httpStatus: response.status };
   const payload = await response.json();
   const rows = Array.isArray(payload?.data) ? payload.data : [];
+  const normalizedRows = [];
+  const normalizationErrors = [];
+  for (const row of rows) {
+    try { normalizedRows.push(normalizeFootyStatsMatch(row)); }
+    catch (error) { normalizationErrors.push(String(error.message || "normalization failed")); }
+  }
   const archive = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "match-archive.json"), "utf8"));
   const archived = Array.isArray(archive.matches) ? archive.matches : [];
   const sampleTimes = rows.map(row => { const seconds = numberOrNull(row.date_unix); return seconds === null ? NaN : seconds * 1000; }).filter(Number.isFinite);
@@ -96,6 +103,9 @@ async function benchmarkFootyStatsArchiveLink() {
     provider: "footyStats_bsd_archive_match_link",
     status: temporalOverlap ? "benchmark_completed" : "no_temporal_overlap",
     sampleCount: matches.length,
+    normalizedCount: normalizedRows.length,
+    normalizationErrorCount: normalizationErrors.length,
+    oddsFieldsExcluded: normalizedRows.reduce((sum, row) => sum + row.oddsExcluded, 0),
     matchedCount: matched,
     unmatchedCount: matches.length - matched,
     matchRatePercent: temporalOverlap && matches.length ? Number((matched * 100 / matches.length).toFixed(1)) : null,
