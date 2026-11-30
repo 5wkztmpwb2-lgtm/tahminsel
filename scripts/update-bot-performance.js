@@ -1,9 +1,9 @@
 "use strict";
-const fs=require("node:fs");
 const path=require("node:path");
 const DATA=path.join(process.cwd(),"data");
-const read=(name,fallback)=>fs.existsSync(path.join(DATA,name))?JSON.parse(fs.readFileSync(path.join(DATA,name),"utf8")):fallback;
-const write=(name,value)=>fs.writeFileSync(path.join(DATA,name),JSON.stringify(value)+"\n");
+const { readJson, writeJson } = require("./performance-storage.js");
+const read=(name,fallback)=>readJson(DATA,name,fallback);
+const write=(name,value)=>writeJson(DATA,name,value,{gzip:name==="bot-performance.json"});
 const latest=read("latest.json",{matches:[],stats_history:{}});
 const features=read("match-features.json",{features:{}});
 const archive=read("match-archive.json",{matches:[]});
