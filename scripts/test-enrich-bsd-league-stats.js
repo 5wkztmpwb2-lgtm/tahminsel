@@ -111,7 +111,8 @@ assert.equal(api.hasRecentAttempt({}, Date.parse("2026-11-30T12:00:00Z"), { atte
 assert.equal(api.hasRecentAttempt({}, Date.parse("2026-11-30T12:00:00Z"), { attemptedAt: "2026-11-29T10:00:00Z" }), false, "24 saat geçince maç tekrar denenebilmeli.");
 assert.equal(api.sameFixture({ ...archiveMatch, home: "Odense", away: "Viborg", date: "2026-11-22" }, { ...event, event_date: "2026-11-23T01:00:00Z", home_team: { name: "Odense Boldklub" }, away_team: { name: "Viborg FF" } }), true, "Lig içi takım adı varyantı ve bir günlük saat farkı eşleşmeli.");
 assert.equal(api.hasArchiveStatsGap(archiveMatch), true, "Eksik arşiv istatistikleri yeniden zenginleştirilmeli.");
-assert.equal(api.mergeArchiveStatistics(archiveMatch, event, values, "2026-11-30T00:00:00.000Z"), true);
+const archiveValues = { ...values, home_fouls: 9, away_fouls: 11 };
+assert.equal(api.mergeArchiveStatistics(archiveMatch, event, archiveValues, "2026-11-30T00:00:00.000Z"), true);
 assert.equal(api.hasArchiveStatsGap(archiveMatch), false, "BSD alanları doldurulduğunda arşiv yeniden sorgulanmamalı.");
 assert.equal(archiveMatch.statistics.available, true);
 assert.ok(archiveMatch.statistics.source.includes("BSD"));
