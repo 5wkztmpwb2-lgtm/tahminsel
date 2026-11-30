@@ -54,7 +54,8 @@ function oddsPicksFor(match){
   const home=result.home||String(result.match||"").split(" - ")[0];
   const away=result.away||String(result.match||"").split(" - ")[1];
   if(clean(home)!==clean(match.home)||clean(away)!==clean(match.away))continue;
-  if(result.league&&match.leagueSlug&&String(result.league)!==String(match.leagueSlug))continue;
+  // Kaynaklar farklı lig slug biçimleri kullanabilir. Ev/deplasman sırası ve
+  // maç saati eşleştiğinde slug farkı gerçek bahis verisini kapsam dışı bırakmamalı.
   const resultKickoff=Date.parse(result.kickoff||"");
   const matchKickoff=Date.parse(match.date||"");
   if(Number.isFinite(resultKickoff)&&Number.isFinite(matchKickoff)&&Math.abs(resultKickoff-matchKickoff)>4*3600000)continue;
@@ -307,7 +308,8 @@ for(const match of upcoming){
   const home=result.home||String(result.match||"").split(" - ")[0];
   const away=result.away||String(result.match||"").split(" - ")[1];
   if(norm(home)!==norm(match.home)||norm(away)!==norm(match.away))continue;
-  if(result.league&&match.leagueSlug&&String(result.league)!==String(match.leagueSlug))continue;
+  // Kaynaklar farklı lig slug biçimleri kullanabilir. Ev/deplasman sırası ve
+  // maç saati eşleştiğinde slug farkı gerçek bahis verisini kapsam dışı bırakmamalı.
   const rk=Date.parse(result.kickoff||""),mk=Date.parse(match.date||"");
   if(Number.isFinite(rk)&&Number.isFinite(mk)&&Math.abs(rk-mk)>4*3600000)continue;
   for(const book of result.bookmakers||[])for(const market of book.markets||[]){
