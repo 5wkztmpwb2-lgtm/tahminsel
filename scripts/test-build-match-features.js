@@ -55,10 +55,39 @@ const latest = {
     home: "Home FC", away: "Away FC", completed: false
   }]
 };
-const features = buildFeatures(latest, { matches: [] });
+const archive = {
+  matches: [{
+    id: "archived-1",
+    leagueSlug: "league-a",
+    date: "2026-11-05",
+    home: "Home FC",
+    away: "Archive FC",
+    completed: true,
+    homeScore: 2,
+    awayScore: 0,
+    statistics: {
+      available: true,
+      teamStatistics: [
+        { team: "Home FC", statistics: [
+          { name: "wonCorners", value: 6 },
+          { name: "totalShots", value: 12 },
+          { name: "shotsOnTarget", value: 5 }
+        ]},
+        { team: "Archive FC", statistics: [
+          { name: "wonCorners", value: 2 },
+          { name: "totalShots", value: 4 },
+          { name: "shotsOnTarget", value: 1 }
+        ]}
+      ]
+    }
+  }]
+};
+const features = buildFeatures(latest, archive);
 const fixture = features.features["fixture-1"];
 assert.ok(fixture);
-assert.equal(fixture.home.last5.matches, 1);
+assert.equal(fixture.home.last5.matches, 2);
+assert.equal(fixture.home.last5.averages.gf, 2.5);
+assert.equal(fixture.home.venueLast10.averages.cornersFor, 6.5);
 assert.equal(fixture.away.last5.matches, 2);
 assert.equal(fixture.dataQuality.historicalDataAvailable, true);
 assert.equal(fixture.dataCutoff, "2026-11-20T18:00:00.000Z");
