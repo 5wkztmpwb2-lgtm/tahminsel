@@ -65,20 +65,33 @@ async function main() {
     const tournamentId = (html.match(/tournamentId:\s*"([A-Za-z0-9]+)"/) || [])[1] || ids.tournamentId || "";
     const seasonId = (html.match(/seasonId:\s*(\d+)/) || [])[1] || "";
     const feedCandidates = [];
-    for (const candidate of [ids.tournament_id, tournamentId, competition.alternateId].filter(Boolean)) {
-      if (feedCandidates.some(item => item.candidate === candidate)) continue;
-      const feedPath = "/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en_1";
-      const archive = await request(BASE + feedPath);
-      const matchIds = [...archive.body.matchAll(/AA÷([A-Za-z0-9]+)/g)].map(match => match[1]);
-      feedCandidates.push({
-        candidate,
-        feedPath,
-        status: archive.status,
-        bytes: Buffer.byteLength(archive.body),
-        matchCount: matchIds.length,
-        sampleIds: matchIds.slice(0, 5),
-        sample: archive.body.slice(0, 180)
-      });
+    const candidate = tournamentId || ids.tournament_id || competition.alternateId;
+    const feedPaths = [
+      "/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en_1",
+      "/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en-us_1",
+      "/500/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en_1",
+      "/2/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en_1"
+    ];
+    const hosts = [
+      BASE,
+      "https://500.flashscore.ninja",
+      "https://2.flashscore.ninja",
+      "https://global.flashscore.ninja"
+    ];
+    for (const host of hosts) {
+      for (const feedPath of feedPaths) {
+        const archive = await request(host + feedPath);
+        const matchIds = [...archive.body.matchAll(/AA÷([A-Za-z0-9]+)/g)].map(match => match[1]);
+        feedCandidates.push({
+          host,
+          feedPath,
+          status: archive.status,
+          bytes: Buffer.byteLength(archive.body),
+          matchCount: matchIds.length,
+          sampleIds: matchIds.slice(0, 5),
+          sample: archive.body.slice(0, 120)
+        });
+      }
     }
     results.push({
       competition,
