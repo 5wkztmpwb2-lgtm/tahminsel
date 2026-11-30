@@ -200,13 +200,23 @@
     return Math.max(0, Math.min(1, successProbability));
   }
 
+  function stableHash(value) {
+    let hash = 2166136261;
+    for (const char of String(value)) {
+      hash ^= char.charCodeAt(0);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(36);
+  }
+
   function makeCoupon(picks, date, variant) {
     const chosen = picks.slice(0, MAX_MATCHES);
     if (chosen.length < 2) return null;
     const system = suggestSystem(chosen.length, chosen);
     const lines = buildLines(chosen, system);
+    const signature = chosen.map(item => [item.matchId, item.type, normalize(item.selection)].join(":")).join("|");
     return {
-      id: "ts-" + date.replace(/-/g, "") + "-" + variant + "-" + chosen.map(item=>item.matchId).join("-").slice(0,48),
+      id: "ts-" + date.replace(/-/g, "") + "-" + variant + "-" + stableHash(signature),
       date,
       createdAt: new Date().toISOString(),
       status: "ready",
