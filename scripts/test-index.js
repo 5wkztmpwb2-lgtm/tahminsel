@@ -173,6 +173,8 @@ assert.match(html, /function weightedRecentAverage\(values\)/, "Bot son maçlara
 assert.match(html, /function buildHalfTimeFullTimeMarket\(match, rows, feature, distribution\)/, "İY/MS modeli ham devre skoru eksikse doğrulanmış maç özelliklerini kullanmalı.");
 
 assert.match(html, /function buildGoalDistribution\(match, rows, feature\)/, "Gol bahisleri ortak skor dağılımından üretilmeli.");
+assert.match(html, /function getCrossLeagueTeamRows\(match\)/, "Lig geçmişi olmayan sağlayıcı fikstürlerinde takımların kendi geçmiş saha maçları kullanılmalı.");
+assert.match(html, /const crossLeagueRows = baseRows\.length < 8 \? getCrossLeagueTeamRows\(match\) : \[\]/, "Lig geçmişi yeterliyse karıştırmadan, yetersizse takım geçmişi kontrollü eklenmeli.");
 assert.match(html, /calculateGoalModel\(match, rows, feature, goalDistribution\)/, "Maç sonucu, KG ve toplam gol ortak dağılımı kullanmalı.");
 assert.match(html, /buildHalfTimeFullTimeMarket\(match, rows, feature, goalDistribution\)/, "İY/MS dokuz sonucu ortak skor dağılımından hesaplanmalı.");
 
