@@ -2564,7 +2564,7 @@ function renderMatch() {
       botMarketRows.push(row);
     }
   });
-  // Bot sekmesi yalnızca karar motorunun gerçek seçim ürettiği satırları gösterir.
+  // Model ve sağlayıcı pazarları aynı listede gruplanır; boş seçimler de görünür.
   const botDecisionGroups = [...new Set([
     ...botCategoryOrder.filter(category => botMarketRows.some(item => item.category === category)),
     ...botMarketRows.map(item => item.category).filter(category => !botCategoryOrder.includes(category))
