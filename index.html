@@ -2961,6 +2961,11 @@ function renderPerformance() {
   const correct = settled.filter(row => row.result === "correct").length;
   const wrong = settled.filter(row => row.result === "wrong").length;
   const accuracy = settled.length ? "%" + (correct * 100 / settled.length).toFixed(2) : "—";
+  const matchCount = new Set(rows.map(row => row.matchId)).size;
+  const coverage = botPerformanceData?.summary?.coverage || {};
+  const coverageText = Number.isFinite(Number(coverage.availableOddsGroups))
+    ? "Güncel oran kapsamı: " + (coverage.trackedOddsGroups || 0) + " / " + coverage.availableOddsGroups + " pazar/çizgi · Tek taraflı oran grubu: " + (coverage.oneSidedOddsGroups || 0)
+    : "Güncel oran kapsamı henüz hesaplanmadı.";
   const groups = new Map();
   rows.forEach(row => {
     const key = [row.marketKey, row.point ?? "", row.sourceProvider || "Tahminsel", row.bookmaker || ""].join("|");
@@ -2984,7 +2989,10 @@ function renderPerformance() {
         <div class="bot-overview-card"><div class="bot-overview-market">DOĞRU TERCİH</div><div class="bot-overview-pick">${correct}</div></div>
         <div class="bot-overview-card"><div class="bot-overview-market">YANLIŞ TERCİH</div><div class="bot-overview-pick">${wrong}</div></div>
         <div class="bot-overview-card"><div class="bot-overview-market">SONUÇ BEKLEYEN</div><div class="bot-overview-pick">${rows.filter(row=>row.status==="pending").length}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">TOPLAM TERCİH</div><div class="bot-overview-pick">${rows.length.toLocaleString("tr-TR")}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">TAKİP EDİLEN MAÇ</div><div class="bot-overview-pick">${matchCount.toLocaleString("tr-TR")}</div></div>
       </div>
+      <div class="notice">${safe(coverageText)} · Sağlayıcıların oran havuzları birbirine karıştırılmaz.</div>
       <div class="market-browser-heading"><span>PAZAR / ÇİZGİ BAZINDA PERFORMANS</span><b>${settled.length} sonuçlanmış tercih</b></div>
       <div class="bot-overview-grid">
         ${sorted.map(group=>{
