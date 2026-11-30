@@ -19,7 +19,7 @@ for (const [index, source] of inlineScripts.entries()) {
 }
 
 assert.match(html, /data\/match-archive-lite\.json/, "Hafif arşiv istemciye yüklenmiyor.");
-assert.match(html, /archiveDatabaseLoadedAt >= 6 \* 60 \* 60 \* 1000/, "Büyük arşiv gereksiz yere sık yenileniyor.");
+assert.match(html, /archiveDatabaseLoadedAt >= 15 \* 60 \* 1000/, "Hafif arşiv 24 saatlik inceleme penceresini güncel tutmak için 15 dakikada bir yenilenmeli.");
 const healthReport = fs.readFileSync("scripts/report-data-health.js", "utf8");
 assert.match(healthReport, /statsHistoryCoverage/, "Sezonluk istatistik kapsamı arşiv istatistiklerinden ayrı raporlanmıyor.");
 assert.match(healthReport, /halfTimeScore/, "Devre skoru veri kapsamı ölçülmüyor.");
