@@ -1,0 +1,98 @@
+"use strict";
+
+const BASE = "https://www.livesport.com";
+const USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+async function request(url, headers = {}) {
+  const response = await fetch(url, {
+    headers: {
+      "User-Agent": USER_AGENT,
+      "Accept": "text/html,application/xhtml+xml,application/json,text/plain,*/*",
+      "Accept-Language": "en-US,en;q=0.9,tr;q=0.8",
+      "Referer": BASE + "/en/football/",
+      "Origin": BASE,
+      ...headers
+    },
+    signal: AbortSignal.timeout(20000),
+    redirect: "follow"
+  });
+  return { status: response.status, url: response.url, text: await response.text() };
+}
+
+async function findSignature(html) {
+  const inline = [...html.matchAll(/(?:x-fsign|xFsign|fsign)[^\w]{0,20}["']([A-Za-z0-9_-]{6,40})["']/gi)]
+    .map(match => match[1]);
+  if (inline.length) return inline[0];
+
+  const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+\.js(?:\?[^"']*)?)["']/gi)]
+    .map(match => new URL(match[1], BASE).href)
+    .slice(0, 25);
+
+  for (const url of scripts) {
+    try {
+      const result = await request(url, { "Accept": "*/*" });
+      if (result.status !== 200) continue;
+      const match = result.text.match(/(?:x-fsign|xFsign|fsign)[^\w]{0,30}["']([A-Za-z0-9_-]{6,40})["']/i)
+        || result.text.match(/["']SW9D1eZo["']/);
+      if (match) return match[1] || match[0].replace(/["']/g, "");
+    } catch (_) {}
+  }
+  return "SW9D1eZo";
+}
+
+async function main() {
+  const homepage = await request(BASE + "/en/football/");
+  console.log("HOMEPAGE", JSON.stringify({
+    status: homepage.status,
+    finalUrl: homepage.url,
+    bytes: Buffer.byteLength(homepage.text),
+    htmlTitle: (homepage.text.match(/<title[^>]*>(.*?)<\/title>/i) || [])[1] || null
+  }));
+
+  if (homepage.status < 200 || homepage.status >= 400) {
+    throw new Error("Livesport ana sayfası erişilemedi: HTTP " + homepage.status);
+  }
+
+  const signature = await findSignature(homepage.text);
+  console.log("SIGNATURE", signature === "SW9D1eZo" ? "known-public-fallback" : "extracted-from-public-site");
+
+  const endpoints = [
+    "/x/feed/f_1_0_3_en-us_1",
+    "/x/feed/f_1_0_3_en_1"
+  ];
+
+  let success = false;
+  for (const endpoint of endpoints) {
+    try {
+      const result = await request(BASE + endpoint, {
+        "x-fsign": signature,
+        "Accept": "*/*",
+        "Cache-Control": "no-cache"
+      });
+      const trimmed = result.text.trim();
+      const looksLikeFeed = result.status === 200 && trimmed.length > 100 &&
+        !/^\s*</.test(trimmed) && !/not found|forbidden|unauthorized/i.test(trimmed.slice(0, 500));
+      console.log("FEED", JSON.stringify({
+        endpoint,
+        status: result.status,
+        bytes: Buffer.byteLength(result.text),
+        contentType: result.text.trim().startsWith("{") ? "json" : "text-feed-or-html",
+        looksLikeFeed,
+        sample: trimmed.slice(0, 180)
+      }));
+      if (looksLikeFeed) success = true;
+    } catch (error) {
+      console.log("FEED_ERROR", endpoint, error.message);
+    }
+  }
+
+  if (!success) {
+    throw new Error("Livesport sayfası açıldı ancak doğrulanabilir maç akışı alınamadı.");
+  }
+  console.log("LIVESPORT_CONNECTIVITY_TEST=PASS");
+}
+
+main().catch(error => {
+  console.error("LIVESPORT_CONNECTIVITY_TEST=FAIL", error.message);
+  process.exit(1);
+});
