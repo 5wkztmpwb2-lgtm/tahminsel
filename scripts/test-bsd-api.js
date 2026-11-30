@@ -84,6 +84,25 @@ async function main() {
 
   const globalResult = await getJSON("/odds/?limit=100");
   const globalSummary = summarizeOdds(globalResult.data);
+  const recentSince = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const recentResult = await getJSON(`/odds/?updated_after=${encodeURIComponent(recentSince)}&limit=100`);
+  const recentSummary = summarizeOdds(recentResult.data);
+  const recentEventChecks = [];
+  const recentEventIds = [...new Set((recentResult.data.results || []).map(row => row.event_id).filter(Boolean))].slice(0, 5);
+  for (const eventId of recentEventIds) {
+    try {
+      const detail = await getJSON(`/events/${encodeURIComponent(eventId)}/`);
+      recentEventChecks.push({
+        eventId,
+        status: detail.data.status || detail.data.event_status || null,
+        eventDate: detail.data.event_date || detail.data.date || detail.data.kickoff || null,
+        home: detail.data.home_team?.name || detail.data.home_team || null,
+        away: detail.data.away_team?.name || detail.data.away_team || null
+      });
+    } catch (error) {
+      recentEventChecks.push({ eventId, error: error.message });
+    }
+  }
   const report = {
     provider: "Bzzoiro Sports Data",
     apiVersion: "v2",
@@ -111,6 +130,15 @@ async function main() {
       sampleRow: globalSummary.sampleRow,
       headers: globalResult.headers
     },
+    recentOddsFeed: {
+      since: recentSince,
+      rowCount: recentSummary.rowCount,
+      totalCount: recentResult.data.count ?? null,
+      markets: recentSummary.markets,
+      sampleRow: recentSummary.sampleRow,
+      recentEventChecks,
+      headers: recentResult.headers
+    },
     rateLimit: latestHeaders.rateLimit,
     rateLimitPolicy: latestHeaders.rateLimitPolicy
   };
@@ -121,7 +149,8 @@ async function main() {
     upcomingMatchesChecked: checked.length,
     pricedUpcomingMatchFound: Boolean(priced),
     globalOddsRows: globalSummary.rowCount,
-    globalMarkets: globalSummary.markets,
+    recentOddsRows: recentSummary.rowCount,
+    recentEventChecks,
     rateLimit: latestHeaders.rateLimit
   }, null, 2));
 }
