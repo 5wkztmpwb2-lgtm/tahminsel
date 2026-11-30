@@ -286,7 +286,7 @@ async function main() {
         try {
           if (Number.isFinite(Number(latestQuota?.remaining)) &&
               Number(latestQuota.remaining) <= 0) {
-            console.log("API kotası 50 veya altında; yeni pazar isteği durduruldu.");
+            console.log("API kotası tükendi; yeni pazar isteği durduruldu.");
             break;
           }
           const event = findMatchingEvent(fixture, events);
