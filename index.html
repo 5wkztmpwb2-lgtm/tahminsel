@@ -3597,8 +3597,9 @@ if ("serviceWorker" in navigator) {
 
 loadData();
 setInterval(refreshOddsData, 60000);
+setInterval(() => TahminselCouponUI.refresh(), 60000);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") refreshOddsData();
+  if (document.visibilityState === "visible") { refreshOddsData(); TahminselCouponUI.refresh(); }
 });
 setInterval(loadData, 300000);
 </script>
