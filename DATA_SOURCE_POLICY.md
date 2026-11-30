@@ -15,7 +15,7 @@
 5. If a match cannot be resolved confidently, quarantine it. Do not create a second fixture automatically.
 
 ## Field-level ownership
-- Fixtures, kickoff, match status, markets and bookmaker odds: BSD primary only.
+- Fixtures, kickoff and match status: BSD primary only. BSD remains the canonical odds reference; separately sourced bookmaker observations (Nesine, iddaa.com and The Odds API) are stored as provider-specific market records and never overwrite or average into BSD rows.
 - Other providers must not create or overwrite fixture/odds records. They may attach enrichment only after canonical fixture matching.
 - Match/team/player statistics: provider-specific field ownership registry. BSD team statistics are enabled only for Denmark Superliga (`den.1`) and Norway Eliteserien (`nor.1`) through the authenticated `/events/{id}/stats/` and `/events/{id}/` endpoints (team stats and half-time scores); all other leagues remain disabled until their own coverage benchmark passes.
 - xG/xA and other model-derived metrics: keep provider/model namespaces separate. Never average unlike models or overwrite one provider's metric with another.
@@ -39,6 +39,8 @@
 
 ## Candidate provider status
 - BSD: primary for fixtures, markets and odds; approved team-stat enrichment for `den.1` and `nor.1` only. Preserve the league-scoped allowlist.
+- Nesine and iddaa.com: independent bookmaker-market observations. A record from one source must never suppress collection from another source for the same fixture.
+- The Odds API: optional secondary bookmaker aggregator for Denmark Superliga (`soccer_denmark_superliga`) and Norway Eliteserien (`soccer_norway_eliteserien`), `h2h` and `totals` markets only. Requires `THE_ODDS_API_KEY`; collector is rate-limited to one refresh per league every 8 hours. Keep all returned bookmaker records under `sourceProvider: TheOddsAPI`.
 - Open Matchday CSV history: score/result history for supported leagues. Its Denmark/Norway rows often lack detailed stats; BSD fills only fields it actually returns, preserving existing values and nulls.
 - API-Football: candidate for structured match/team/player statistics; benchmark coverage and quota.
 - Highlightly: candidate for fixtures/events/lineups/player and match stats; benchmark independently; no odds dependency.
