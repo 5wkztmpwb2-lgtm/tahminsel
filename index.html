@@ -1319,7 +1319,7 @@ function getOddsMarkets(match, modelMarkets) {
 
   const definitions = {
   h2h_3_way: ["Maç Sonucu", "Model · Maç Sonucu"],
-  double_chance: ["Çifte Şans", null],
+  double_chance: ["Çifte Şans", "Model · Çifte Şans"],
   halftime_fulltime: ["İY/MS", "Model · İY/MS"],
   h2h_3_way_h1: ["İlk Yarı", null],
   h2h_3_way_h2: ["İkinci Yarı", null],
@@ -1443,7 +1443,7 @@ function getOddsMarkets(match, modelMarkets) {
             const candidate = modelMarket.outcomes.find(item => {
               const modelNameNormalized = normalizeTeam(item.name);
 
-              if (["h2h_3_way", "halftime_fulltime"].includes(realMarket.key)) {
+              if (["h2h_3_way", "halftime_fulltime", "double_chance"].includes(realMarket.key)) {
                 return modelNameNormalized === normalizeTeam(selectionName);
               }
 
@@ -1529,6 +1529,18 @@ function getMarkets(match) {
         makeOutcome("Ev Sahibi", model.homeWin),
         makeOutcome("Beraberlik", model.draw),
         makeOutcome("Deplasman", model.awayWin)
+      ]
+    });
+
+    markets.push({
+      category: "Çifte Şans",
+      name: "Model · Çifte Şans",
+      source: "Poisson gol modeli · 1-X-2 olasılıklarının birleşimi",
+      samples: model.samples,
+      outcomes: [
+        makeOutcome("1X", model.homeWin + model.draw),
+        makeOutcome("X2", model.draw + model.awayWin),
+        makeOutcome("12", model.homeWin + model.awayWin)
       ]
     });
 
