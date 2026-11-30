@@ -1,6 +1,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
+const { readJson: readStoredJson } = require("./performance-storage.js");
 
 const ROOT = path.join(process.cwd(), "data");
 const LABELS = {
@@ -16,7 +17,7 @@ const LABELS = {
 };
 
 function readJson(file, fallback = {}) {
-  try { return JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8")); }
+  try { return readStoredJson(ROOT, file, fallback); }
   catch { return fallback; }
 }
 
