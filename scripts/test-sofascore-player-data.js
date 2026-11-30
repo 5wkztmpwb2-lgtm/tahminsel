@@ -37,7 +37,7 @@ assert.equal(players[0].team, "Galatasaray");
 assert.equal(players[0].minutes, 88);
 assert.equal(players[0].started, true);
 assert.equal(players[1].name, "Rafa Silva");
-assert.equal(players[1].team, "Besiktas");
+assert.equal(players[1].team, "Beşiktaş");
 assert.equal(players[1].started, false);
 assert.equal(players[1].minutes, 25);
 
