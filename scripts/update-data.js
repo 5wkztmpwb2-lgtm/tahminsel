@@ -7,6 +7,7 @@ const STATS_BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/ma
 
 const DAYS_BACK = 30;
 const DAYS_AHEAD = 30; // Fixtures are cached ahead of the 72-hour odds window.
+// BSD fallback fixtures are merged by the update-data workflow.
 const CONCURRENCY = 8;
 const ARCHIVE_STATS_RETRY_DAYS = 30;
 
