@@ -2111,7 +2111,7 @@ function renderMatches() {
                 </div>
 
                 <div class="meta">
-                  ${safe(formatDate(match.date))} · ${getMarkets(match).filter(market => market.isOddsOnly).length} gerçek bahis pazarı
+                  ${safe(formatDate(match.date))} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
                 </div>
               </button>
             `).join("")}
@@ -2265,7 +2265,7 @@ function renderMatch() {
       </div>
 
       <div class="notice">
-        ${hasRealOdds ? "Gerçek bahis oranları mevcut." : "Bu maç için sağlayıcıdan henüz gerçek bahis pazarı alınmadı. API yeni pazar veya oran yayımladığında burada gösterilir."}
+        ${hasRealOdds ? "Gerçek bahis oranları mevcut." : "Bu maç için sağlayıcıdan henüz gerçek bahis seçeneği ve oran alınmadı. Yeni seçenek yayımlandığında burada gösterilir."}
       </div>
 
       ${
@@ -2310,7 +2310,7 @@ function renderMatch() {
       <section class="bot-overview">
         <div class="bot-overview-heading">
           <span class="bot-spark">✦</span>
-          BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ
+          BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ
         </div>
         ${
           visibleBotDecisions.length
@@ -2332,7 +2332,7 @@ function renderMatch() {
                 `).join("")}
               </div>`
             : `<div class="bot-overview-empty">
-                Bu maçta gerçek oranla eşleşen ve yeterli geçmiş veriye sahip model pazarı bulunamadı.
+                Bu maçta gerçek oranla eşleşen ve yeterli geçmiş veriye sahip bahis seçeneği bulunamadı.
                 Bot, veri eksikken tahmin uydurmaz.
               </div>`
         }
@@ -2400,7 +2400,7 @@ function renderMatch() {
       }
 
       <div class="notice">
-        Bu ekranda yalnızca BSD API'nin maç için gönderdiği gerçek pazarlar ve seçenekler gösterilir.
+        Bu ekranda yalnızca veri kaynaklarının maç için gönderdiği gerçek bahis seçenekleri ve oranları gösterilir.
         Oranlar, eşleşen aynı bahis seçeneği için kaynaklardan alınan ortalama değerlerdir.
         Botun model verisi veya seçim kararı, API'den gelen pazarları ve seçenekleri gizlemez.
         Model verisi yetersiz olan seçeneklerde bot tahmin uydurmaz.
