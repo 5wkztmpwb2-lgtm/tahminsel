@@ -3331,7 +3331,7 @@ function generateAutomaticCoupon() {
   const coupon = window.TahminselCouponEngine.buildCoupon(rawPicks);
   if (!coupon) return null;
   const fingerprint = coupon.picks.map(pick =>
-    [pick.matchId, pick.marketId, pick.selection, pick.probability].join(":")
+    [pick.matchId, pick.marketId, pick.selection].join(":")
   ).sort().join("|");
   const fingerprints = readCouponRows(COUPON_FINGERPRINT_KEY);
   if (fingerprints.includes(fingerprint)) return null;
