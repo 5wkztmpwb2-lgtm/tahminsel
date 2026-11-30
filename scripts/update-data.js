@@ -6,7 +6,7 @@ const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const STATS_BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data";
 
 const DAYS_BACK = 30;
-const DAYS_AHEAD = 3;
+const DAYS_AHEAD = 30;
 const CONCURRENCY = 8;
 const ARCHIVE_STATS_RETRY_DAYS = 30;
 
