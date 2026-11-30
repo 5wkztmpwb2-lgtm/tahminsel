@@ -27,12 +27,21 @@ async function main() {
       let parsed = null;
       try { parsed = JSON.parse(body); } catch {}
       console.log("NESİNE ENDPOINT", label, "HTTP", response.status, "bytes", body.length, "keys", parsed && typeof parsed === "object" ? Object.keys(parsed).join(",") : "non-json");
-      if (parsed) console.log("NESİNE ÖRNEK", label, JSON.stringify(parsed).slice(0, 1800));
-      else console.log("NESİNE ÖRNEK", label, body.slice(0, 500));
+      if (parsed) {
+        console.log("NESİNE ÖRNEK", label, JSON.stringify(parsed).slice(0, 1800));
+        if (label === "GetUpcomingEvents" && Array.isArray(parsed.d)) {
+          const types = {};
+          for (const event of parsed.d) types[event.TYPE] = (types[event.TYPE] || 0) + 1;
+          console.log("NESİNE SPOR TİPİ DAĞILIMI:", JSON.stringify(types));
+          console.log("NESİNE FUTBOL ÖRNEĞİ:", JSON.stringify(parsed.d.filter(event => Number(event.TYPE) === 1).slice(0, 4)));
+        }
+      } else console.log("NESİNE ÖRNEK", label, body.slice(0, 500));
     } catch (error) { console.log("NESİNE ENDPOINT HATA", label, error.message); }
   };
   await probeEndpoint("GetUpcomingEvents", "https://bulten.nesine.com/api/bulten/GetUpcomingEvents");
-  await probeEndpoint("GetPreBulten", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten");
+  await probeEndpoint("GetPreBulten CDN", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten");
+  await probeEndpoint("GetPreBulten SG", "https://bulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten");
+  await probeEndpoint("GetPreBulten with nsnIds", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?nsnIds=-1");
   const scripts = [...html.matchAll(/<script[^>]+src=["\']([^"\']+)["\']/gi)]
     .map(match => new URL(match[1], PAGE).href)
     .filter((url, index, all) => all.indexOf(url) === index).slice(0, 80);
