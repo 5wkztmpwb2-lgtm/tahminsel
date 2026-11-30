@@ -15,7 +15,7 @@ on:
       - "scripts/the-odds-api.js"
       - ".github/workflows/market-odds.yml"
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "17 * * * *"
 
 permissions:
   contents: write
