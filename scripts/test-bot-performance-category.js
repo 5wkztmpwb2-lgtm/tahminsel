@@ -20,10 +20,11 @@ vm.runInContext(source.slice(start, end) + "\nthis.performanceCategory = perform
 const category = (market, marketKey = "", selection = "") =>
   context.performanceCategory({ market, marketKey, selection });
 
-for (const market of ["Maç Sonucu", "İlk Yarı Sonucu", "İkinci Yarı Sonucu", "İY/MS", "İlk Yarı / Maç Sonucu", "Maç Sonu Doğru Skor", "Karşılıklı Gol"]) {
+for (const market of ["Maç Sonucu", "İlk Yarı Sonucu", "İkinci Yarı Sonucu", "1.Y Sonucu", "2.Y Sonucu", "İY/MS", "İlk Yarı / Maç Sonucu", "Maç Sonu Doğru Skor", "Karşılıklı Gol"]) {
   assert.equal(category(market), "Gol ve Maç Sonucu", market + " gol/maç sonucu kategorisine girmeli.");
 }
 assert.equal(category("Toplam Korner", "", "Üst 9.5"), "Korner");
+assert.equal(category("Nesine Pazarı 7", "odds:nesine_market_7", "1.Y 1"), "Gol ve Maç Sonucu");
 assert.equal(category("Toplam Kart", "", "Alt 4.5"), "Kart");
 assert.equal(category("Oyuncu Gol Atar mı?", "", "Evet"), "Oyuncu Bahisleri");
 assert.equal(category("Toplam Şut", "", "Üst 20.5"), "Şut");
