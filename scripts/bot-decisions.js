@@ -1063,7 +1063,9 @@
         market.category || "Diğer",
         market.market_key || "unknown",
         market.point ?? "",
-        normalize(market.name || "")
+        normalize(market.name || ""),
+        market.sourceProvider || "",
+        market.bookmaker || ""
       ].join("|");
 
       if (!groups.has(key)) {
@@ -1128,6 +1130,8 @@
         category: rows[0].category || "Diğer",
         market: rows[0].name || "Bahis pazarı",
         market_key: rows[0].source_market_key || rows[0].market_key || null,
+        sourceProvider: rows[0].sourceProvider || null,
+        bookmaker: rows[0].bookmaker || null,
         point: rows[0].point ?? null,
         pick: bestValue || bestSurprise || bestPreference,
         valueQualified: Boolean(bestValue),
