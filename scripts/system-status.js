@@ -65,7 +65,7 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   ];
 
   const operations = runs
-    .filter(run => run && run.head_branch === "main" && !String(run.name || "").includes("Sistem Durumu Güncellemesi"))
+    .filter(run => run && run.head_branch === "main" && !String(run.name || "").includes("Sistem Durumu Güncellemesi") && !["cancelled", "skipped"].includes(run.conclusion))
     .slice(0, 30)
     .map(run => ({
       id: Number(run.id),
