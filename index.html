@@ -555,6 +555,19 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .coupon-chart-bar.negative{background:linear-gradient(90deg,#a64e57,#e58b8b)}
 .coupon-empty{padding:22px;border:1px dashed rgba(149,177,211,.2);border-radius:11px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
 
+.system-status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:14px 0 20px}
+.system-status-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(12,23,37,.72)}
+.system-status-card b{display:block;font-size:12px;color:var(--text);margin-bottom:6px}
+.system-status-card small{display:block;font-size:10px;color:var(--muted);line-height:1.5}
+.system-status-pill{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:850;letter-spacing:.4px;background:rgba(145,164,189,.12);color:#b7c5d5}
+.system-status-pill.success{background:rgba(85,224,181,.12);color:#6ce0b1}
+.system-status-pill.warning,.system-status-pill.stale{background:rgba(243,201,105,.12);color:#f3c969}
+.system-status-pill.failure{background:rgba(239,150,150,.12);color:#ef9696}
+.system-operation{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.system-operation b{display:block;font-size:11px;color:var(--text)}
+.system-operation small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
+.system-operation a{color:#9fc2ff;font-size:10px;text-decoration:none;white-space:nowrap}
+.system-operation a:hover{text-decoration:underline}
 </style>
 </head>
 
@@ -570,6 +583,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
   <div class="header-right">
     <span class="live-dot"></span>
     <span class="version">VERİ MERKEZİ AKTİF</span>
+    <button class="install-app" type="button" onclick="openSystemStatus()">SİSTEM DURUMU</button>
     <button class="install-app" type="button" onclick="openPerformance()">BOT BAŞARI YÜZDESİ</button>
     <button class="install-app" type="button" onclick="openCoupons()">KUPONLAR</button>
     <button class="install-app" id="installApp" type="button">UYGULAMAYI YÜKLE</button>
@@ -652,6 +666,7 @@ let botPerformanceData = { snapshots: [], summary: {} };
 let couponData = { coupons: [], archive: [] };
 let activeCouponTab = "ready";
 let couponUserStore = { records: {} };
+let systemStatusData = { overallStatus: "unknown", freshness: [], operations: [], generatedAt: null };
 let statsHistoryTeamIndex = null;
 let statsHistoryTeamIndexSource = null;
 let archiveTeamHistoryIndex = null;
@@ -3307,9 +3322,46 @@ function renderPerformance() {
     </section>
   `;
 }
+async function refreshSystemStatus() {
+  try {
+    const response = await fetch("data/system-status.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Sistem durum verisi alınamadı.");
+    systemStatusData = await response.json();
+    if (activeMainView === "systemStatus") renderSystemStatus();
+  } catch (error) {
+    console.warn("Sistem durumu yenilenemedi; son kayıt korunuyor.", error);
+  }
+}
+function openSystemStatus() {
+  activeMainView = "systemStatus";
+  selectedMatch = null;
+  renderSystemStatus();
+  refreshSystemStatus();
+}
+function systemStatusText(status) {
+  return ({ success: "BAŞARILI", warning: "UYARI", stale: "ESKİ VERİ", failure: "HATA", in_progress: "ÇALIŞIYOR", queued: "SIRADA", unknown: "BİLİNMİYOR" })[status] || String(status || "BİLİNMİYOR").toLocaleUpperCase("tr-TR");
+}
+function renderSystemStatus() {
+  const freshness = Array.isArray(systemStatusData.freshness) ? systemStatusData.freshness : [];
+  const operations = Array.isArray(systemStatusData.operations) ? systemStatusData.operations : [];
+  const badge = status => '<span class="system-status-pill ' + safe(status) + '">' + safe(systemStatusText(status)) + '</span>';
+  $("rightTitle").textContent = "SİSTEM DURUMU";
+  $("content").innerHTML = `
+    <section class="detail">
+      <div class="market-browser-heading"><span>TAHMİNSEL OTOMASYON VE SAĞLIK KONTROLÜ</span>${badge(systemStatusData.overallStatus || "unknown")}</div>
+      <p class="form-caption">Son kayıt: ${systemStatusData.generatedAt ? safe(new Date(systemStatusData.generatedAt).toLocaleString("tr-TR")) : "Henüz kayıt yok"} · İşlemler GitHub Actions geçmişinden alınır.</p>
+      <div class="system-status-grid">
+        ${freshness.map(item => '<article class="system-status-card"><b>' + safe(item.label) + '</b><small>Son veri: ' + safe(item.updatedAt ? new Date(item.updatedAt).toLocaleString("tr-TR") : "Kayıt yok") + '</small><small>' + (Number.isFinite(Number(item.ageMinutes)) ? "Güncellik: " + Math.floor(Number(item.ageMinutes) / 60) + " sa " + (Number(item.ageMinutes) % 60) + " dk" : "Güncellik ölçülemedi") + '</small>' + badge(item.status) + '</article>').join("")}
+      </div>
+      <div class="market-browser-heading"><span>ZAMAN DAMGALI İŞLEM GÜNLÜĞÜ</span><b>${operations.length} kayıt</b></div>
+      ${operations.map(item => '<div class="system-operation"><div><b>' + safe(item.label || item.name) + '</b><small>' + safe(item.createdAt ? new Date(item.createdAt).toLocaleString("tr-TR") : "Tarih yok") + ' · ' + safe(item.event || "işlem") + '</small></div><div>' + badge(item.status === "completed" ? item.conclusion : item.status) + (item.url ? '<br><a href="' + safe(item.url) + '" target="_blank" rel="noopener">İşlem ayrıntısı</a>' : '') + '</div></div>').join("") || '<div class="player-insight-empty">Henüz işlem kaydı yok. İlk durum denetimi tamamlandığında burada görünecek.</div>'}
+      <div class="coupon-toolbar"><button class="coupon-tab" type="button" onclick="refreshSystemStatus()">DURUMU YENİLE</button></div>
+    </section>`;
+}
 function render() {
   if (activeMainView === "performance") { renderPerformance(); return; }
   if (activeMainView === "coupons") { TahminselCouponUI.render(); return; }
+  if (activeMainView === "systemStatus") { renderSystemStatus(); return; }
   renderLeagues();
 
   if (selectedMatch !== null) {
@@ -3608,8 +3660,9 @@ if ("serviceWorker" in navigator) {
 loadData();
 setInterval(refreshOddsData, 60000);
 setInterval(() => TahminselCouponUI.refresh(), 60000);
+setInterval(() => { if (activeMainView === "systemStatus") refreshSystemStatus(); }, 60000);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") { refreshOddsData(); TahminselCouponUI.refresh(); }
+  if (document.visibilityState === "visible") { refreshOddsData(); TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); }
 });
 setInterval(loadData, 300000);
 </script>
