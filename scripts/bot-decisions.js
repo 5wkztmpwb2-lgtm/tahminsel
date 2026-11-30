@@ -674,7 +674,7 @@
             const alreadyJoined = joined.some(item =>
               item.source_market_key === realMarket.key &&
               item.bookmaker === book.name &&
-              item.sourceProvider === result.sourceProvider &&
+              String(item.sourceProvider || "unknown") === String(result.sourceProvider || "unknown") &&
               sameNumber(item.point ?? null, point)
             );
             if (alreadyJoined || outcomes.length < 2) continue;
