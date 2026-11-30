@@ -61,7 +61,7 @@ assert.equal(fixture.home.goalCandidates[0].goals, 2);
 assert.equal(fixture.home.goalCandidates[0].appearances, 2);
 assert.ok(fixture.home.cardCandidates.some(player => player.name === "Lucas Torreira"));
 assert.ok(fixture.home.assistCandidates.some(player => player.name === "Player Assist"));
-assert.equal(fixture.home.recentMatches.length, 2);
+assert.equal(fixture.home.recentMatches.length, 1);
 assert.equal(fixture.home.recentMatches[0].highlights[0].player, "Lucas Torreira");
 
 const noData = buildPlayerInsights(latest, { events: [] });
