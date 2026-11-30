@@ -658,6 +658,11 @@
       if (!matchOddsResult(result, match)) continue;
       for (const book of result.bookmakers || []) {
         for (const realMarket of book.markets || []) {
+          const recognizedModel = models.some(model => {
+            const def = definition(model);
+            return def && (def.keys || [def.key]).includes(realMarket.key);
+          });
+          if (recognizedModel) continue;
           const groups = new Map();
           for (const real of realMarket.outcomes || []) {
             const odds = num(real.price);
@@ -677,7 +682,7 @@
               String(item.sourceProvider || "unknown") === String(result.sourceProvider || "unknown") &&
               sameNumber(item.point ?? null, point)
             );
-            if (alreadyJoined || outcomes.length < 2) continue;
+            if (alreadyJoined || outcomes.length < 1) continue;
             const implied = outcomes.map(item => 1 / item.odds);
             const total = implied.reduce((sum, value) => sum + value, 0);
             if (!(total > 0)) continue;
@@ -710,7 +715,7 @@
                 point,
                 description: item.description || null,
                 odds: item.odds,
-                model_probability: Number((implied[index] / total * 100).toFixed(3))
+                model_probability: Number(((outcomes.length > 1 ? implied[index] / total : implied[index]) * 100).toFixed(3))
               };
             });
             const categoryText = normalize(marketKey + " " + String(realMarket.name || ""));
