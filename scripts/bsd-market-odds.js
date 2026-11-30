@@ -5,7 +5,7 @@ const BASE = "https://sports.bzzoiro.com/api/v2";
 const API_KEY = process.env.BSD_API_KEY;
 const HOURS_AHEAD = 72;
 const RETRY_AFTER_MS = 90 * 60 * 1000;
-const PARSER_VERSION = 5;
+const PARSER_VERSION = 6;
 
 const dataDir = path.join(process.cwd(), "data");
 const latestPath = path.join(dataDir, "latest.json");
