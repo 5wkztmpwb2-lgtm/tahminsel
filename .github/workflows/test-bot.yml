@@ -54,6 +54,7 @@ jobs:
           node --check scripts/sofascore-player-data.js
           node --check scripts/test-player-data.js
           node --check scripts/build-player-insights.js
+          node --check scripts/test-player-bet-markets.js
           node --check sw.js
 
       - name: BSD oran toplayıcı sözdizimi testi
@@ -115,6 +116,9 @@ jobs:
 
       - name: Oyuncu gol, asist ve kart tahmin testleri
         run: node scripts/test-build-player-insights.js
+
+      - name: İsimli oyuncu bahis pazarı testleri
+        run: node scripts/test-player-bet-markets.js
 
       - name: Maç öncesi istatistik özellik motoru testleri
         run: node scripts/test-build-match-features.js
