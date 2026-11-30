@@ -382,6 +382,22 @@ const partialOdds = Bot.joinModelAndOdds(
 assert.ok(partialOdds.some(item => item.modelOnly), "Eksik pazar için model-only tahmin eklenmeli.");
 assert.ok(Bot.analyzeMarkets(partialOdds).some(item => item.pick));
 
+const redCardsModel = Bot.joinModelAndOdds(
+  [{
+    category: "Kart",
+    name: "Toplam Kırmızı Kart",
+    samples: 10,
+    outcomes: [
+      { name: "Üst 0.5", model_probability: 22 },
+      { name: "Alt 0.5", model_probability: 78 }
+    ]
+  }],
+  [],
+  match
+);
+assert.equal(redCardsModel[0].market_key, "model_only_total_red_cards");
+assert.equal(Bot.analyzeMarkets(redCardsModel)[0].pick.selection, "Alt 0.5");
+
 // 11. Normal toplam gol: totals marketi
 const fullTimeTotals = Bot.joinModelAndOdds(
   totalModel("Model · Toplam Gol"),
