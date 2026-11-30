@@ -19,7 +19,7 @@ async function main() {
   console.log("NESİNE SG AUTH:", sgAuthMatch ? "public page key found" : "no page key");
 
   console.log("Sayfa alındı:", html.length, "karakter");
-  for (const key of ["FullBultenUrl", "SGBultenUrl", "NewBulletinApiEnabled"]) {
+  for (const key of ["FullBultenUrl", "SGBultenUrl", "NewBulletinApiEnabled", "NewBultenApiV2Enabled", "SGAuthKey"]) {
     const at = html.indexOf(key);
     if (at >= 0) console.log("NESİNE HTML CONFIG " + key + ":", html.slice(Math.max(0, at - 180), Math.min(html.length, at + 420)).replace(/\\s+/g, " "));
   }
