@@ -70,6 +70,38 @@ assert.equal(homeInsight.recentMatches.length, 2);
 assert.equal(homeInsight.recentMatches[0].teamIsHome, true);
 assert.equal(homeInsight.recentMatches[0].highlights[0].player, "Lucas Torreira");
 
+// Aynı karşılaşmanın ESPN ve SofaScore kayıtları tek maçta birleştirilmeli.
+const mergedSources = buildPlayerInsights(latest, sofaData, [{
+  id: "espn-duplicate-of-previous-1",
+  date: "2026-11-27T18:00:00Z",
+  home: "Galatasaray",
+  away: "Trabzonspor",
+  homeScore: 2,
+  awayScore: 1,
+  players: [{
+    id: 1,
+    name: "Lucas Torreira",
+    team: "Galatasaray",
+    minutes: 90,
+    statistics: { goals: "1", totalShots: "3", shotsOnTarget: "2" }
+  }, {
+    id: 77,
+    name: "ESPN Extra Player",
+    team: "Galatasaray",
+    minutes: 15,
+    statistics: { goals: "0", assists: "1" }
+  }],
+  incidents: [
+    { type: "goal", player: "Lucas Torreira", assist: "Player Assist", minute: 32, isHome: true }
+  ]
+}]);
+const mergedHome = mergedSources.teams[mergedSources.matches["gs-fixture"].homeKey];
+assert.equal(mergedHome.matchesAnalyzed, 2, "Aynı maçın iki sağlayıcı kaydı iki ayrı maç sayılmamalı.");
+assert.equal(mergedHome.goalCandidates.find(player => player.name === "Lucas Torreira").goals, 2,
+  "Aynı gol olayı ESPN ve SofaScore kaynaklarından iki kez sayılmamalı.");
+assert.ok(mergedHome.goalCandidates.some(player => player.name === "ESPN Extra Player"),
+  "Kaynaklardan gelen farklı oyuncu istatistikleri birleştirilmeli.");
+
 const unknownStatsRecord = require("./build-player-insights.js").playerMatchRecord(
   { incidents: [] },
   { name: "No Stats", statistics: {} }
