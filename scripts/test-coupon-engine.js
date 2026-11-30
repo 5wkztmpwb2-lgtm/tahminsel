@@ -15,6 +15,9 @@ assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS",
 assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS", selection: "2/2" }), "halftime_fulltime");
 assert.equal(engine.marketId({ marketKey: "btts_h1", market: "İlk Yarı Karşılıklı Gol" }), "first_half_btts");
 assert.equal(engine.marketId({ marketKey: "both_halves_btts", market: "Her İki Yarı KG" }), "both_halves_btts");
+assert.equal(engine.marketId({ marketKey: "model_both_halves_btts", market: "Model · Her İki Yarıda Karşılıklı Gol", selection: "Var" }), "both_halves_btts");
+assert.equal(engine.marketId({ marketKey: "totals_h1", market: "İlk Yarı Toplam Gol", selection: "Üst 0.5" }), "first_half_goal_1_2");
+assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "Model · İY/MS", selection: "X/X" }), "halftime_fulltime");
 assert.equal(engine.marketId({ marketKey: "correct_score_h1", market: "İlk Yarı Doğru Skor", selection: "Diğer" }), "first_half_correct_score_other");
 assert.equal(engine.marketId({ marketKey: "first_half_total_goals", market: "İlk Yarı Toplam Gol", point: 1.5, selection: "Üst" }), "first_half_goal_1_2");
 assert.equal(engine.marketId({ marketKey: "total_goals_6.5", market: "Toplam Gol", selection: "Üst" }), "over_6_goals");
