@@ -150,6 +150,10 @@ async function main() {
   for (const item of bulletinContexts) console.log(item);
   const chunk = sourceFiles.find(item => /nsnBulletinGlobalChunk/i.test(item.url));
   if (chunk) {
+    const configModuleAt = chunk.source.indexOf("14955:function");
+    if (configModuleAt >= 0) {
+      console.log("NESİNE API CONFIG MODÜLÜ:", chunk.source.slice(configModuleAt, configModuleAt + 14000));
+    }
     for (const term of ["GetPreBulten", "var u=", "GetFilteredEvents"]) {
       const at = chunk.source.indexOf(term);
       if (at >= 0) console.log("NESİNE KOD BLOĞU " + term + ":", chunk.source.slice(Math.max(0, at - 900), Math.min(chunk.source.length, at + 2100)));
