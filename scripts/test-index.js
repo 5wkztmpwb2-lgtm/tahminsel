@@ -180,9 +180,11 @@ assert.ok(html.includes(".filter(isVisibleInMainMatchList)"), "Ana maç listesi 
 assert.ok(updater.includes("completedAt: previous?.completedAt || new Date().toISOString()"), "Maç tamamlandığı ilk anda zaman damgası kaydedilmeli.");
 assert.match(updater, /completedAt: match\.completedAt \|\| null/, "Tamamlanma zamanı hafif arşivde istemciye aktarılmalı.");
 assert.ok(html.includes("24 SAATLİK İNCELEME"), "Tamamlanan maç kartında 24 saatlik inceleme durumu gösterilmeli.");
-assert.match(html, /const dayGroups = new Map\(\)/, "Yaklaşan maçlar önce yerel takvim gününe göre ayrılmalı.");
-assert.match(html, /const timeGroups = new Map\(\)/, "Bütün liglerin maçları aynı başlangıç saatinde ortak grupta gösterilmeli.");
-assert.match(html, /upcoming-time-heading/, "Her başlangıç saati ayrı başlık olarak gösterilmeli.");
+assert.match(html, /const countryGroups = new Map\\(\\)/, "Maçlar ülke ve lig bazında gruplanmalı.");
+assert.match(html, /function getTeamLeagueIdentity\\(match\\)/, "Takım adlarından doğrulanmış ülke ve lig eşleştirmesi yapılmalı.");
+assert.match(html, /const shared = homeValues\\.filter\\(item => away\\.has\\(item\\.key\\)\\)/, "İki takımın ortak ülke ve lig kimliği eşleşmeden tahmin yürütülmemeli.");
+assert.match(html, /sortedCountries\\.map/, "Ülkeler alfabetik sıralanarak gösterilmeli.");
+assert.match(html, /league-match-group/, "Her ülkenin altında lig grupları gösterilmeli.");
 assert.match(html, /upcoming-day-heading/, "Farklı tarihlerdeki aynı saatli maçlar aynı grupta karışmamalı.");
 assert.match(html, /countryFlag\(getMatchCountry\(match\)\).*safe\(getMatchCountry\(match\)\).*safe\(getLeague\(match\)\)/, "Her maçta ülke bayrağı, ülke ve gerçek lig adı görünmeli.");
 assert.match(html, /function getLeagueCountryFromName\(value\)/, "Kaynak lig adından ülke ve lig kimliği çıkarılmalı.");
@@ -191,9 +193,6 @@ assert.match(html, /function getLeague\(match\)[\s\S]*LEAGUE_META\[match\?\.leag
 assert.match(html, /BAHİS KATEGORİLERİ/, "Bahis kategorileri seçeneklerden önce gösterilmeli.");
 assert.match(html, /priorityCategories = \["Tümü", "İY\/MS", "Gol", "KG", "Skor", "Oyuncu", "Takım"/, "İY/MS, Gol, KG, skor, oyuncu ve takım filtreleri bulunmalı.");
 assert.match(html, /filteredBotGroups/, "Bot tercihleri aktif bahis kategorisine göre gruplanmalı.");
-assert.match(html, /timeMatches\.length/, "Saat başlığında o saatte başlayacak maç sayısı görünmeli.");
-assert.match(html, /<span>\$\{timeMatches\.length\} MAÇ<\/span>/, "Ortak saat grubunun maç sayısı dinamik hesaplanmalı.");
-assert.match(html, /sortedTimeGroups\.map/, "Her günün maçları başlangıç saatine göre sıralanmalı.");
 assert.match(html, /function isArchivedMatch\(match\)/, "Arşivlenmiş maçlar ana ekrandan ayrıca dışlanmalı.");
 assert.match(html, /!isArchivedMatch\(match\) && !isMatchCompleted\(match\) && isWithinUpcomingWindow\(match\)/, "24 saatlik inceleme süresi biten maçlar ana listeden çıkarılmalı; arşiv verisi korunmalı.");
 const matchListSource = html.slice(
