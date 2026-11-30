@@ -1,0 +1,23 @@
+name: Tahminsel iddaa Kaynak Kontrolü
+
+on:
+  push:
+    paths:
+      - "scripts/probe-iddaa.js"
+      - ".github/workflows/probe-iddaa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: iddaa veri servislerini doğrula
+        run: node scripts/probe-iddaa.js
