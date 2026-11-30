@@ -490,6 +490,9 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .feature-venue-grid span,.feature-venue-grid small{font-size:9px;color:#91a4bd}
 .feature-venue-grid strong{font-size:18px;color:#f1d28c}
 .feature-empty{margin:18px 0;padding:15px;border:1px dashed rgba(149,177,211,.2);border-radius:12px;color:#91a4bd;font-size:11px}
+.feature-league{display:grid;gap:6px;padding:11px 12px;margin-bottom:8px;border:1px solid rgba(117,169,255,.16);border-radius:10px;background:rgba(76,125,190,.07)}
+.feature-league b{font-size:9px;letter-spacing:1px;color:#9fc0f3}
+.feature-league span{font-size:10px;line-height:1.55;color:#a7b8ca}
 .feature-foot{margin-top:12px}
 @media(max-width:640px){.feature-panel{padding:12px}.feature-windows{gap:5px}.feature-window{padding:8px 6px}.feature-rates{grid-template-columns:1fr}.feature-main-stat{font-size:11px}.feature-team-head{align-items:flex-start;flex-direction:column}.feature-venue-grid{gap:6px}}
 
@@ -2355,6 +2358,10 @@ function renderMatch() {
         <div class="feature-heading">
           <div><span>TAHMİNSEL İSTATİSTİK MOTORU</span><small>Yalnızca maç öncesi veriler · ${safe(feature.dataQuality?.leagueHistoryRows || 0)} lig kaydı</small></div>
           <b>${safe(feature.dataQuality?.historicalDataAvailable ? "VERİ HAZIR" : "VERİ SINIRLI")}</b>
+        </div>
+        <div class="feature-league">
+          <b>LİG REFERANSI · ${feature.leagueBaseline?.matches || 0} MAÇ</b>
+          <span>Maç gol ort. ${avg(feature.leagueBaseline?.averages?.totalGoals)} · İlk yarı ${avg(feature.leagueBaseline?.averages?.firstHalfGoals)} · İkinci yarı ${avg(feature.leagueBaseline?.averages?.secondHalfGoals)} · KG ${pct(feature.leagueBaseline?.rates?.btts)} · 2.5 Ü ${pct(feature.leagueBaseline?.rates?.over25)} · Korner ${avg(feature.leagueBaseline?.averages?.totalCorners)}</span>
         </div>
         ${renderFeatureProfile(match.home, feature.home, "Genel form")}
         ${renderFeatureProfile(match.away, feature.away, "Genel form")}
