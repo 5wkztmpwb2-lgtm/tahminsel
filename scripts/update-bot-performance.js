@@ -403,9 +403,9 @@ function performanceCategory(row){
  if(/throwin|tac/.test(value))return "Taç";
  if(/goalkick|save|kurtaris/.test(value))return "Kaleci / Kale Vuruşu";
  if(/goal|gol|btts|correct_score|iyms|half|result|h2h|doublechance|totals/.test(value))return "Gol ve Maç Sonucu";
- return "Diğer Bahisler";
+ return "Türü Belirlenemeyen";
 }
-const categoryGroups=new Map();
+const categoryGroups=new Map(["Gol ve Maç Sonucu","Korner","Kart","Oyuncu Bahisleri","Şut","Faul","Ofsayt","Taç","Kaleci / Kale Vuruşu","Türü Belirlenemeyen"].map(category=>[category,{category,total:0,correct:0,wrong:0,pending:0}]));
 for(const row of file.snapshots){
  const category=performanceCategory(row);
  if(!categoryGroups.has(category))categoryGroups.set(category,{category,total:0,correct:0,wrong:0,pending:0});
