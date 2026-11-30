@@ -971,6 +971,55 @@
     };
   }
 
+  function evaluateOddsOnlyMarket(market, samples = 0) {
+    const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
+    const expectedCount = Number(market.outcomeCount) || 2;
+    if (expectedCount < 2 || outcomes.length !== expectedCount) {
+      return { pick: null, preferred: null, reason: "Oran seçenekleri eksik", samples };
+    }
+    const valid = outcomes.map(item => ({
+      ...item,
+      odds: num(item.odds ?? item.price)
+    })).filter(item => item.name && item.odds !== null && item.odds > 1);
+    if (valid.length !== expectedCount) {
+      return { pick: null, preferred: null, reason: "Oran seçenekleri eksik", samples };
+    }
+    const implied = valid.map(item => 1 / item.odds);
+    const total = implied.reduce((sum, value) => sum + value, 0);
+    if (!(total > 0)) {
+      return { pick: null, preferred: null, reason: "Geçersiz bahis oranları", samples };
+    }
+    const ranked = valid.map((item, index) => ({
+      item,
+      probability: implied[index] / total
+    })).sort((a, b) => b.probability - a.probability);
+    const best = ranked[0];
+    const pick = {
+      selection: best.item.name,
+      point: best.item.point ?? null,
+      description: best.item.description || null,
+      odds: best.item.odds,
+      modelProbability: Number((best.probability * 100).toFixed(2)),
+      rawModelProbability: null,
+      marketProbability: Number((best.probability * 100).toFixed(2)),
+      edge: null,
+      expectedValue: null,
+      riskPercent: Number(((1 - best.probability) * 100).toFixed(1)),
+      riskLevel: (1 - best.probability) >= 0.8 ? "Çok yüksek" : (1 - best.probability) >= 0.65 ? "Yüksek" : (1 - best.probability) >= 0.4 ? "Orta" : "Düşük",
+      surpriseCandidate: false,
+      bookmaker: market.bookmaker || null,
+      sourceProvider: market.sourceProvider || null,
+      probabilitySource: "Oranlardan türetilen olasılık",
+      samples
+    };
+    return {
+      pick,
+      preferred: pick,
+      reason: "Model geçmişi bulunmayan pazarda normalize oran olasılığı kullanıldı",
+      samples
+    };
+  }
+
   function evaluateMarket(market, options) {
     const config = {
       ...DEFAULTS,
@@ -991,16 +1040,10 @@
       return evaluateCorrectScoreMarket(market, config);
     }
 
-    const expectedCount =
-      market.outcomeCount === 9 ? 9 : market.outcomeCount === 3 ? 3 : 2;
-
-    if (samples < config.minSamples) {
-      return {
-        pick: null,
-        reason: "Yetersiz geçmiş maç örneği",
-        samples
-      };
-    }
+    const outcomes = Array.isArray(market.outcomes)
+      ? market.outcomes
+      : [];
+    const expectedCount = Math.max(2, Number(market.outcomeCount) || 2);
 
     if (!isFresh(market.updatedAt, config)) {
       return {
@@ -1010,9 +1053,15 @@
       };
     }
 
-    const outcomes = Array.isArray(market.outcomes)
-      ? market.outcomes
-      : [];
+    if (samples < config.minSamples) {
+      const oddsOnly = evaluateOddsOnlyMarket(market, samples);
+      if (oddsOnly.pick) return oddsOnly;
+      return {
+        pick: null,
+        reason: "Yetersiz geçmiş maç örneği",
+        samples
+      };
+    }
 
     const valid = outcomes.map(item => ({
       ...item,
@@ -1025,6 +1074,8 @@
     );
 
     if (valid.length !== expectedCount) {
+      const oddsOnly = evaluateOddsOnlyMarket(market, samples);
+      if (oddsOnly.pick) return oddsOnly;
       return evaluateModelOnlyMarket(market, samples);
     }
 
