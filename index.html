@@ -583,6 +583,7 @@ let archiveDatabase = { matches: [] };
 let archiveDatabaseLoadedAt = 0;
 let marketOddsData = { results: [] };
 let matchFeatureData = { features: {} };
+let matchFeatureDataLoadedAt = 0;
 let bsdHealthData = null;
 let selectedLeague = null;
 let selectedMatch = null;
@@ -2624,17 +2625,23 @@ async function loadData() {
       marketOddsData = { results: [] };
     }
 
-    try {
-      const featureResponse = await fetch(
-        "data/match-features.json",
-        { cache: "no-cache" }
-      );
-      if (featureResponse.ok) {
-        matchFeatureData = await featureResponse.json();
+    if (
+      !matchFeatureDataLoadedAt ||
+      Date.now() - matchFeatureDataLoadedAt >= 6 * 60 * 60 * 1000
+    ) {
+      try {
+        const featureResponse = await fetch(
+          "data/match-features.json",
+          { cache: "no-cache" }
+        );
+        if (featureResponse.ok) {
+          matchFeatureData = await featureResponse.json();
+          matchFeatureDataLoadedAt = Date.now();
+        }
+      } catch (featureError) {
+        console.warn("Maç öncesi istatistik profilleri yüklenemedi.", featureError);
+        if (!matchFeatureDataLoadedAt) matchFeatureData = { features: {} };
       }
-    } catch (featureError) {
-      console.warn("Maç öncesi istatistik profilleri yüklenemedi.", featureError);
-      matchFeatureData = { features: {} };
     }
     try {
       const availabilityResponse = await fetch(
