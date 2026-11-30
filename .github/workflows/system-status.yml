@@ -2,6 +2,10 @@ name: Tahminsel Sistem Durumu Güncellemesi
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/system-status.json"
   schedule:
     - cron: "*/15 * * * *"
 
