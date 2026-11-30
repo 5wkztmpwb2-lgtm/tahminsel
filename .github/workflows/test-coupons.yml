@@ -1,0 +1,29 @@
+name: Tahminsel Kupon Testleri
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "scripts/coupon-engine.js"
+      - "scripts/test-coupon-engine.js"
+      - "index.html"
+      - ".github/workflows/test-coupons.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "scripts/coupon-engine.js"
+      - "scripts/test-coupon-engine.js"
+      - "index.html"
+      - ".github/workflows/test-coupons.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kupon motoru regresyon testleri
+        run: node scripts/test-coupon-engine.js
+      - name: Ana uygulama JavaScript sözdizimi
+        run: |
+          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const blocks=[...s.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];if(!blocks.length)throw Error('inline script missing');for(const b of blocks)new Function(b[1]);console.log('inline scripts syntax OK')"
