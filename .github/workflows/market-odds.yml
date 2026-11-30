@@ -25,7 +25,7 @@ jobs:
       - name: BSD gerçek oranlarını ve pazarları çek
         run: node scripts/bsd-market-odds.js
         env:
-          BSD_API_KEY: \${{ secrets.BSD_API_KEY }}
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: Oranları ve pazarları kaydet
         run: |
           git config user.name "github-actions[bot]"
