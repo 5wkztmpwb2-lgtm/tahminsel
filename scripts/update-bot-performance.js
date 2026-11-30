@@ -71,11 +71,11 @@ function oddsPicksFor(match){
      groups.get(groupKey).push({...item,price,point,description});
     }
     for(const [groupKey,items] of groups){
-     if(items.length<2)continue;
+     if(items.length<1)continue;
      const implied=items.map(x=>1/x.price);
      const total=implied.reduce((a,b)=>a+b,0);
      if(!(total>0))continue;
-     const ranked=items.map((item,index)=>({item,probability:implied[index]/total}))
+     const ranked=items.map((item,index)=>({item,probability:items.length>1?implied[index]/total:implied[index]}))
       .sort((a,b)=>b.probability-a.probability);
      const best=ranked[0];
      const sourceProvider=String(result.sourceProvider||"unknown");
@@ -103,7 +103,8 @@ function oddsPicksFor(match){
       description:best.item.description||null,
       probability:+(best.probability*100).toFixed(2),
       odds:best.item.price,
-      probabilitySource:"Sağlayıcı oranlarından normalize edilmiş piyasa olasılığı",
+      probabilitySource:items.length>1?"Sağlayıcı oranlarından normalize edilmiş piyasa olasılığı":"Tek taraflı oran; normalize edilmemiş ham ima edilen olasılık",
+      oneSidedMarket:items.length===1,
       sourceProvider,
       bookmaker:sourceBookmaker,
       sourceIdentity
@@ -222,8 +223,16 @@ for(const match of upcoming){
   const rk=Date.parse(result.kickoff||""),mk=Date.parse(match.date||"");
   if(Number.isFinite(rk)&&Number.isFinite(mk)&&Math.abs(rk-mk)>4*3600000)continue;
   for(const book of result.bookmakers||[])for(const market of book.markets||[]){
-   const lines=new Set((market.outcomes||[]).filter(x=>x.name&&Number(x.price)>1).map(x=>x.point==null?"none":String(x.point)));
-   for(const line of lines)groups.add([result.sourceProvider||"unknown",book.name||book.key||"",market.key||market.name||"",line].join("|"));
+   const grouped=new Map();
+   for(const item of market.outcomes||[]){
+    if(!item.name||!(Number(item.price)>1))continue;
+    const point=item.point==null?"none":String(item.point);
+    const description=norm(item.description||"");
+    const groupKey=point+"|"+description;
+    if(!grouped.has(groupKey))grouped.set(groupKey,[]);
+    grouped.get(groupKey).push(item);
+   }
+   for(const groupKey of grouped.keys())groups.add([result.sourceProvider||"unknown",book.name||book.key||"",market.key||market.name||"",groupKey].join("|"));
   }
  }
  oddsCoverage.set(key,groups.size);
@@ -232,7 +241,7 @@ const matchesWithOdds=[...oddsCoverage.values()].filter(n=>n>0).length;
 const availableOddsGroups=[...oddsCoverage.values()].reduce((a,b)=>a+b,0);
 const snapshotsThisScope=file.snapshots.filter(s=>upcoming.some(m=>String(m.id)===String(s.matchId)));
 const trackedGroups=new Set(snapshotsThisScope.filter(s=>s.sourceProvider!=="Tahminsel").map(s=>[s.matchId,s.sourceIdentity].join("|")));
-file.summary={total:file.snapshots.length,pending:file.snapshots.filter(x=>x.status==="pending").length,settled:file.snapshots.filter(x=>x.status==="settled").length,correct:file.snapshots.filter(x=>x.result==="correct").length,wrong:file.snapshots.filter(x=>x.result==="wrong").length,createdThisRun:created,settledThisRun:settled,uniqueMatches:new Set(file.snapshots.map(x=>x.matchId)).size,sourceSummary,oddsMarketsTracked:file.snapshots.filter(x=>x.sourceProvider&&x.sourceProvider!=="Tahminsel").length,coverage:{upcomingMatches:upcoming.length,matchesWithOdds,availableOddsGroups,trackedOddsGroups:trackedGroups.size,matchesWithAnyPick:new Set(snapshotsThisScope.map(s=>s.matchId)).size,matchesWithoutAnyPick:upcoming.filter(m=>!snapshotsThisScope.some(s=>String(s.matchId)===String(m.id))).length}};
+file.summary={total:file.snapshots.length,pending:file.snapshots.filter(x=>x.status==="pending").length,settled:file.snapshots.filter(x=>x.status==="settled").length,correct:file.snapshots.filter(x=>x.result==="correct").length,wrong:file.snapshots.filter(x=>x.result==="wrong").length,createdThisRun:created,settledThisRun:settled,uniqueMatches:new Set(file.snapshots.map(x=>x.matchId)).size,sourceSummary,oddsMarketsTracked:file.snapshots.filter(x=>x.sourceProvider&&x.sourceProvider!=="Tahminsel").length,oneSidedOddsPicks:file.snapshots.filter(x=>x.oneSidedMarket===true).length,coverage:{upcomingMatches:upcoming.length,matchesWithOdds,availableOddsGroups,trackedOddsGroups:trackedGroups.size,matchesWithAnyPick:new Set(snapshotsThisScope.map(s=>s.matchId)).size,matchesWithoutAnyPick:upcoming.filter(m=>!snapshotsThisScope.some(s=>String(s.matchId)===String(m.id))).length}};
 write("bot-performance.json",file);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
