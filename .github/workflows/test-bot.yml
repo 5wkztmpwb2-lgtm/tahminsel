@@ -76,6 +76,9 @@ jobs:
           node --check scripts/test-bot-performance-category.js
           node --check scripts/test-player-bet-performance.js
           node --check scripts/system-status.js
+          node --check scripts/create-backup.js
+          node --check scripts/restore-backup.js
+          node --check scripts/validate-data.js
           node --check scripts/verify-data-backup.js
           node --check scripts/build-match-features.js
           node --check scripts/audit-league-metadata.js
@@ -86,6 +89,12 @@ jobs:
           node --check scripts/build-player-insights.js
           node --check scripts/test-player-bet-markets.js
           node --check sw.js
+
+      - name: Yedekleme ve geri yükleme testleri
+        run: node scripts/test-backup-restore.js
+
+      - name: Veri bütünlüğü doğrulama testleri
+        run: node scripts/test-validate-data.js
 
       - name: BSD oran toplayıcı sözdizimi testi
         run: node --check scripts/bsd-market-odds.js
