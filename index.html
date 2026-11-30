@@ -2473,7 +2473,7 @@ function renderMatch() {
       const sourceBlocked = playerInsightData.sourceStatus === "unavailable";
       return '<div class="player-insight-empty">' +
         (sourceBlocked
-          ? 'SofaScore şu anda oyuncu maç verisini erişime açmadı. Bu nedenle oyuncu gol, asist veya kart tahmini gösterilmiyor.'
+          ? 'ESPN/SofaScore kaynaklarından bu maç için oyuncu kadrosu ve olay kaydı alınamadı. Bu nedenle oyuncu gol, asist veya kart tahmini gösterilmiyor.'
           : 'Bu maç için eşleşen oyuncu geçmişi henüz bulunamadı. Gerçek oyuncu verisi gelmediği için tahmin uydurulmadı.') +
         '</div>';
     }
