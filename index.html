@@ -3343,6 +3343,7 @@ function systemStatusText(status) {
 }
 function renderSystemStatus() {
   const freshness = Array.isArray(systemStatusData.freshness) ? systemStatusData.freshness : [];
+  const sources = Array.isArray(systemStatusData.sources) ? systemStatusData.sources : [];
   const operations = Array.isArray(systemStatusData.operations) ? systemStatusData.operations : [];
   const badge = status => '<span class="system-status-pill ' + safe(status) + '">' + safe(systemStatusText(status)) + '</span>';
   $("rightTitle").textContent = "SİSTEM DURUMU";
@@ -3350,6 +3351,11 @@ function renderSystemStatus() {
     <section class="detail">
       <div class="market-browser-heading"><span>TAHMİNSEL OTOMASYON VE SAĞLIK KONTROLÜ</span>${badge(systemStatusData.overallStatus || "unknown")}</div>
       <p class="form-caption">Son kayıt: ${systemStatusData.generatedAt ? safe(new Date(systemStatusData.generatedAt).toLocaleString("tr-TR")) : "Henüz kayıt yok"} · İşlemler GitHub Actions geçmişinden alınır.</p>
+      <div class="market-browser-heading"><span>VERİ KAYNAĞI SAĞLIĞI</span><b>${sources.length} kaynak</b></div>
+      <div class="system-status-grid">
+        ${sources.map(item => '<article class="system-status-card"><b>' + safe(item.label) + '</b><small>' + safe(item.detail || "") + '</small><small>Son kontrol: ' + safe(item.checkedAt ? new Date(item.checkedAt).toLocaleString("tr-TR") : "Kayıt yok") + '</small>' + badge(item.status) + '</article>').join("")}
+      </div>
+      <div class="market-browser-heading"><span>VERİ GÜNCELLİĞİ</span><b>${freshness.length} kontrol</b></div>
       <div class="system-status-grid">
         ${freshness.map(item => '<article class="system-status-card"><b>' + safe(item.label) + '</b><small>Son veri: ' + safe(item.updatedAt ? new Date(item.updatedAt).toLocaleString("tr-TR") : "Kayıt yok") + '</small><small>' + (item.ageMinutes !== null && Number.isFinite(Number(item.ageMinutes)) ? "Güncellik: " + Math.floor(Number(item.ageMinutes) / 60) + " sa " + (Number(item.ageMinutes) % 60) + " dk" : "Güncellik ölçülemedi") + '</small>' + badge(item.status) + '</article>').join("")}
       </div>
