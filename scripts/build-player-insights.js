@@ -187,9 +187,12 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
 
       const recentMatches = history.slice(0, 3).map(event => {
         const teamIsHome = normalize(event.home) === normalize(team);
-        const highlights = (event.incidents || []).filter(item =>
-          item.player || item.assist
-        ).map(item => ({
+        const highlights = (event.incidents || []).filter(item => {
+          const type = eventType(item);
+          return (item.player || item.assist) &&
+            /(goal|yellow|red|card|penalty)/.test(type) &&
+            !/substitution/.test(type);
+        }).slice(0, 6).map(item => ({
           type: item.type || item.incidentType || item.class || "",
           minute: item.minute,
           player: item.player,
@@ -203,7 +206,7 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
           venue: teamIsHome ? "Ev sahibi" : "Deplasman",
           highlights
         };
-      });
+      }).filter(event => event.highlights.length);
 
       teamResults[normalize(team)] = {
         team,
@@ -218,13 +221,16 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
 
     const home = teamResults[normalize(fixture.home)];
     const away = teamResults[normalize(fixture.away)];
+    const useful = team => Boolean(team &&
+      (team.playerSamples > 0 || (team.recentMatches || []).length > 0));
+    if (!useful(home) && !useful(away)) continue;
     output[String(fixture.id)] = {
       matchId: String(fixture.id),
-      home: home || null,
-      away: away || null,
-      source: "SofaScore maç kadroları ve olay kayıtları",
+      home: useful(home) ? home : null,
+      away: useful(away) ? away : null,
+      source: "ESPN/SofaScore maç kadroları ve gol/kart/asist olay kayıtları",
       updatedAt: sofaData.updatedAt || null,
-      available: Boolean((home?.matchesAnalyzed || 0) + (away?.matchesAnalyzed || 0))
+      available: useful(home) || useful(away)
     };
   }
   const hasEspnData = espnEvents.some(event => event.players.length || event.incidents.length);
