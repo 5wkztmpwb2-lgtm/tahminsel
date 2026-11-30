@@ -6,6 +6,7 @@ const {
   buildMarkets,
   marketGroupName,
   marketNameOf,
+  fallbackMarketName,
   backfillStoredMarketNames,
   countryFromLeagueName
 } = require("./nesine-market-odds.js");
@@ -38,6 +39,15 @@ const resolvedMarkets = buildMarkets({
 assert.equal(resolvedMarkets[0].key, "nesine_market_603");
 assert.equal(resolvedMarkets[0].name, "Maç Sonucu",
   "MST eşleşmezse MTID üzerinden doğru pazar adı bulunmalı.");
+
+for (const id of ["794", "797", "798", "799", "855", "858", "859", "890", "942"]) {
+  assert.equal(fallbackMarketName(id), "Oyuncu Bahisleri",
+    "Oyuncu isimli pazarlar genel Nesine kodu yerine oyuncu kategorisinde gösterilmeli: " + id);
+}
+assert.equal(fallbackMarketName("830"), "Maç Özel Bahisleri");
+assert.equal(fallbackMarketName("937"), "Kombine İstatistik Bahisleri");
+assert.equal(marketNameOf({ MN: "Nesine Pazarı 799" }, null, 799), "Oyuncu Bahisleri");
+assert.equal(marketNameOf({ MN: "Nesine Pazarı 830" }, null, 830), "Maç Özel Bahisleri");
 
 assert.equal(marketGroupName(index.get("821")), "Toplam Korner",
   "Pazar sözlüğü anahtarı farklı alanda döndürülürse MST takma adıyla da bulunmalı.");
@@ -78,14 +88,18 @@ const rows = [{
     markets: [
       { key: "nesine_market_91", name: "Nesine Pazarı 91", outcomes: [] },
       { key: "nesine_market_821", name: "Pazar 821", outcomes: [] },
+      { key: "nesine_market_799", name: "Nesine Pazarı 799", outcomes: [] },
+      { key: "nesine_market_830", name: "Nesine Pazarı 830", outcomes: [] },
       { key: "other_market_1", name: "Korunacak pazar", outcomes: [] }
     ]
   }]
 }];
 const changed = backfillStoredMarketNames(rows, index);
-assert.equal(changed, 2);
+assert.equal(changed, 4);
 assert.equal(rows[0].bookmakers[0].markets[0].name, "Maç Sonucu");
 assert.equal(rows[0].bookmakers[0].markets[1].name, "Toplam Korner");
+assert.equal(rows[0].bookmakers[0].markets[3].name, "Oyuncu Bahisleri");
+assert.equal(rows[0].bookmakers[0].markets[4].name, "Maç Özel Bahisleri");
 assert.equal(rows[0].bookmakers[0].markets[2].name, "Korunacak pazar",
   "Başka sağlayıcıların pazarları değiştirilmemeli.");
 
