@@ -10,15 +10,27 @@ const archive=read("match-archive.json",{matches:[]});
 const file=read("bot-performance.json",{version:1,generatedAt:null,snapshots:[]});
 const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
 const clamp=(v,max)=>Math.max(.01,Math.min(max,v));
-function distribution(match,feature){
+function norm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");}
+function avg(values){const v=values.filter(Number.isFinite);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;}
+function weighted(values){const v=values.filter(Number.isFinite);if(!v.length)return null;let s=0,w=0;v.forEach((x,i)=>{const k=1+i/Math.max(1,v.length-1)*.75;s+=x*k;w+=k;});return s/w;}
+function estimate(match,rows,hf,af){
+ const team=(name,venue,forField,againstField)=>{const games=rows.filter(r=>venue==="home"?norm(r.home)===norm(name):norm(r.away)===norm(name));const own=games.map(r=>r[forField]).filter(Number.isFinite),against=games.map(r=>r[againstField]).filter(Number.isFinite);return {for:weighted(own),against:weighted(against),n:Math.min(own.length,against.length)};};
+ const h=team(match.home,"home",hf,af),a=team(match.away,"away",af,hf);
+ if(h.n<1||a.n<1||h.for===null||h.against===null||a.for===null||a.against===null)return null;
+ const lh=avg(rows.map(r=>r[hf])),la=avg(rows.map(r=>r[af]));if(lh===null||la===null)return null;
+ const shrink=(v,n,b)=>(v*n+b*5)/(n+5);
+ const hfor=shrink(h.for,h.n,lh),hagainst=shrink(h.against,h.n,la),afor=shrink(a.for,a.n,la),aagainst=shrink(a.against,a.n,lh);
+ return {home:(hfor+aagainst)/2,away:(afor+hagainst)/2,nHome:h.n,nAway:a.n};
+}
+function distribution(match,feature,sourceRows){
+ const rows=(sourceRows||[]).map(r=>{const n=v=>v===null||v===undefined||v===""?null:Number(String(v).replace(",","."));return {...r,ft_home:n(r.ft_home),ft_away:n(r.ft_away),ht_home:n(r.ht_home),ht_away:n(r.ht_away),sh_home:n(r.ft_home)-n(r.ht_home),sh_away:n(r.ft_away)-n(r.ht_away)};});
+ const first=estimate(match,rows,"ht_home","ht_away"),second=estimate(match,rows,"sh_home","sh_away"),full=estimate(match,rows,"ft_home","ft_away");
  const h=feature?.home?.venueLast10,a=feature?.away?.venueLast10,ha=h?.averages||{},aa=a?.averages||{};
- const n=Math.min(Number(h?.matches)||0,Number(a?.matches)||0);
- if(n<1)return null;
- const vals={
-  hf:(ha.htFor+aa.htAgainst)/2, af:(aa.htFor+ha.htAgainst)/2,
-  hs:(ha.secondFor+aa.secondAgainst)/2, as:(aa.secondFor+ha.secondAgainst)/2
- };
- if(!Object.values(vals).every(Number.isFinite))return null;
+ let vals=null,n=0;
+ if(first&&second){vals={hf:first.home,af:first.away,hs:second.home,as:second.away};n=Math.min(first.nHome,first.nAway,second.nHome,second.nAway);}
+ if(!vals){const candidate={hf:avg([ha.htFor,aa.htAgainst]),af:avg([aa.htFor,ha.htAgainst]),hs:avg([ha.secondFor,aa.secondAgainst]),as:avg([aa.secondFor,ha.secondAgainst])};const count=Math.min(Number(h?.matches)||0,Number(a?.matches)||0);if(count>0&&Object.values(candidate).every(Number.isFinite)){vals=candidate;n=count;}}
+ if(!vals&&full){const firstAvg=avg(rows.map(r=>r.ht_home!==null&&r.ht_away!==null?r.ht_home+r.ht_away:null));const fullAvg=avg(rows.map(r=>r.ft_home!==null&&r.ft_away!==null?r.ft_home+r.ft_away:null));const share=firstAvg!==null&&fullAvg>0?Math.max(.3,Math.min(.65,firstAvg/fullAvg)):.45;vals={hf:full.home*share,af:full.away*share,hs:full.home*(1-share),as:full.away*(1-share)};n=Math.min(full.nHome,full.nAway);}
+ if(!vals||n<1||!Object.values(vals).every(Number.isFinite))return null;
  const rates={hf:clamp(vals.hf,3.5),af:clamp(vals.af,3.5),hs:clamp(vals.hs,4.5),as:clamp(vals.as,4.5)};
  const cells=[];let total=0;
  for(let hh=0;hh<=8;hh++)for(let ha=0;ha<=8;ha++){
@@ -32,8 +44,8 @@ function distribution(match,feature){
  for(const c of cells)c.p/=total;
  return {cells,n};
 }
-function picksFor(match,feature){
- const dist=distribution(match,feature);if(!dist||dist.n<5)return [];
+function picksFor(match,feature,rows){
+ const dist=distribution(match,feature,rows);if(!dist||dist.n<5)return [];
  const cells=dist.cells, markets=[];
  const add=(key,name,outs,point=null)=>{const sorted=outs.filter(x=>Number.isFinite(x.p)).sort((a,b)=>b.p-a.p);if(sorted.length)markets.push({marketKey:key,market:name,point,selection:sorted[0].name,probability:+(sorted[0].p*100).toFixed(2)});};
  const sum=(pred)=>cells.reduce((s,c)=>s+(pred(c)?c.p:0),0);
@@ -83,7 +95,7 @@ for(const m of latest.matches||[]){
  if(m.completed||!m.id||!m.home||!m.away)continue;
  const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now()-4*3600000)continue;
  const feature=features.features?.[String(m.id)];if(!feature)continue;
- for(const pick of picksFor(m,feature)){
+ for(const pick of picksFor(m,feature,latest.stats_history?.[m.leagueSlug]||[])){
   const id=[m.id,pick.marketKey,pick.point??""].join("|");
   if(byKey.has(id))continue;
   const row={id,matchId:String(m.id),league:m.league||"",leagueSlug:m.leagueSlug||"",home:m.home,away:m.away,kickoff:m.date,marketKey:pick.marketKey,market:pick.market,point:pick.point,selection:pick.selection,probability:pick.probability,status:"pending",createdAt:new Date().toISOString(),result:null};
