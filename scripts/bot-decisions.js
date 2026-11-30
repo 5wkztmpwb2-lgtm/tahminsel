@@ -284,7 +284,7 @@
     return (
       normalizeTeam(parts[0]) === normalizeTeam(match.home) &&
       normalizeTeam(parts[1]) === normalizeTeam(match.away) &&
-      (!match.leagueSlug || result.league === match.leagueSlug)
+      (!match.leagueSlug || result.league === match.leagueSlug || (Array.isArray(match.oddsSourceLeagues) && match.oddsSourceLeagues.includes(result.league)))
     );
   }
 
