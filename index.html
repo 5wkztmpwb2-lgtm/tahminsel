@@ -3355,13 +3355,17 @@ function renderCoupons(settledOnly) {
       '</b><small>' + safe(pick.market) + ' · ' + safe(pick.selection) +
       ' · %' + (Number(pick.probability) * 100).toFixed(1) + '</small></div>'
     ).join("");
+    const settlement = settledOnly
+      ? '<strong>' + (row.status === "won" ? "TUTTU" : "TUTMADI") + '</strong>'
+      : '<div class="form-caption">Sabit kupon · BEKLEMEDE</div>' +
+        '<div class="coupon-settlement">' +
+        '<label>Yatırılan TL <input type="number" min="0.01" step="0.01" id="coupon-stake-' + safe(row.id) + '" placeholder="Tutar"></label>' +
+        '<label>Geri dönen TL <input type="number" min="0" step="0.01" id="coupon-return-' + safe(row.id) + '" placeholder="Tutar"></label>' +
+        '<button type="button" onclick="settleCouponFromInputs(\'' + safe(row.id) + '\')">Sonucu kaydet</button></div>';
     return '<article class="detail-card"><div class="market-browser-heading"><b>' +
       safe(row.system || "Sistem") + '</b><span>' + safe(row.matchCount) +
       ' maç · ' + safe(new Date(row.createdAt).toLocaleString("tr-TR")) +
-      '</span></div>' + picks + (settledOnly
-        ? '<strong>' + (row.status === "won" ? "TUTTU" : "TUTMADI") + '</strong>'
-        : '<div class="form-caption">Sabit kupon · ' + (row.status === "prepared" ? "BEKLEMEDE" : "") + '</div>') +
-      '</article>';
+      '</span></div>' + picks + settlement + '</article>';
   }).join("");
   $("content").innerHTML = `
     <section class="detail">
@@ -3376,6 +3380,15 @@ function renderCoupons(settledOnly) {
       <div class="market-browser-heading"><span>${settledOnly ? "SONUÇLANAN" : "HAZIR"} KUPONLAR</span><b>${visible.length}</b></div>
       ${couponRows || '<div class="player-insight-empty">Henüz kupon kaydı yok. Yeterli uygun tercih oluştuğunda bot otomatik kupon hazırlayacak.</div>'}
     </section>`;
+}
+function settleCouponFromInputs(id) {
+  const stake = Number(document.getElementById("coupon-stake-" + id)?.value);
+  const returned = Number(document.getElementById("coupon-return-" + id)?.value);
+  if (!Number.isFinite(stake) || stake <= 0 || !Number.isFinite(returned) || returned < 0) {
+    alert("Yatırılan ve geri dönen tutarları doğru gir.");
+    return;
+  }
+  if (settlePreparedCoupon(id, stake, returned)) renderCoupons(false);
 }
 function settlePreparedCoupon(id, stake, returned) {
   const rows = readCouponRows(COUPON_STORAGE_KEY);
