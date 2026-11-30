@@ -10,7 +10,7 @@ on:
       - "data/match-features.json"
       - "data/market-odds.json"
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
