@@ -32,7 +32,7 @@ jobs:
       - name: Depoyu indir
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
 
       - name: Node.js kur
         uses: actions/setup-node@v4
