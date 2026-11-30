@@ -7,11 +7,16 @@ const decision = (market, market_key, selection, p=.72, odds=1.9, sourceProvider
   market, market_key, sourceProvider, pick:{selection,modelProbability:p,odds}
 });
 
-assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime","X/2")), "iyms");
+const halftimeFulltimeSelections = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
+for (const selection of halftimeFulltimeSelections) {
+  assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime",selection)), "iyms", "İY/MS selection missing: " + selection);
+}
 assert.equal(engine.classify(decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var")), "first_half_btts");
 assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var")), "both_halves_btts");
 assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1","Diğer")), "first_half_other");
 assert.equal(engine.classify(decision("İlk Yarı Gol Var 1","first_half_goal_yes_home","Var")), "first_half_goal_1_2");
+assert.equal(engine.classify(decision("İlk Yarı Gol Var 2","first_half_goal_yes_away","Var")), "first_half_goal_1_2");
+assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Alt 5.5"),point:5.5}), null, "Alt 5.5 cannot be mistaken for six-plus goals");
 assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Üst 5.5"),point:5.5}), "over_six_goals");
 assert.equal(engine.classify(decision("Maç Sonucu","h2h_3_way","1")), null);
 
@@ -37,6 +42,8 @@ const coupon=engine.makeCoupon([candidates[0],
 ],"2026-12-01","test");
 assert.equal(coupon.frozen,true);
 assert.ok(coupon.picks.length<=10);
+const twelvePicks = Array.from({length:12},(_,i)=>({matchId:"cap-"+i,home:"H"+i,away:"A"+i,type:"iyms",market:"İY/MS",selection:"1/1",probability:.65,odds:2,provider:"Nesine",expectedValue:.3}));
+assert.equal(engine.makeCoupon(twelvePicks,"2026-12-01","cap").picks.length,10,"Kupon on maç sınırını aşmamalı.");
 const simulated=engine.settleFromPickResults(coupon,{m1:"correct",m2:"correct"});
 assert.equal(simulated.status,"settled");
 const settled=engine.settleByReturn(coupon,200,1200);
