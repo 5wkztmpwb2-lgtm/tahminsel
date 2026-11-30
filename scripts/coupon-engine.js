@@ -37,30 +37,43 @@
     const key = normalize(decision?.market_key || decision?.marketKey || decision?.pick?.market_key || "");
     const selection = normalize(decision?.pick?.selection || decision?.selection || "");
     const point = Number(decision?.point ?? decision?.pick?.point);
+    const source = key + " " + market;
+    const compact = source.replace(/[^a-z0-9/+.-]/g, "");
 
-    if (key === "halftime fulltime" || /iy ms|halftime fulltime|ilk yari mac sonucu/.test(market)) {
+    if (
+      key === "halftime fulltime" ||
+      /iy ms|halftime fulltime|ilk yari mac sonucu|ilk yari\/mac sonucu|1 yari\s*\/\s*mac sonucu/.test(market)
+    ) {
       return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "")) ? "iyms" : null;
     }
-    if (/model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg/.test(key + " " + market)) {
-      return /^(var|yes|evet)$/.test(selection) ? "both_halves_btts" : null;
+    if (
+      /model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg|1 yari ve 2 yari(da)? karsilikli gol|1 yari ve 2 yari da karsilikli gol olur/.test(source)
+    ) {
+      return /^(var|yes|evet)$/.test(selection) || /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection)
+        ? "both_halves_btts" : null;
     }
-    if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(key + " " + market)) {
+    if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(source)) {
       return /^(diger|other|diger skor|other score)$/.test(selection) ? "first_half_other" : null;
     }
-    if (/btts h1|btts first half|ilk yari karsilikli gol|ilk yari kg/.test(key + " " + market)) {
+    if (
+      /btts h1|btts first half|ilk yari karsilikli gol|ilk yari kg|1 yari karsilikli gol/.test(source)
+    ) {
       return /^(var|yes|evet)$/.test(selection) ? "first_half_btts" : null;
     }
-    if (/ilk yari gol var/.test(market) || /first half goal yes/.test(market)) {
-      return /^(var|yes|evet)$/.test(selection) ? "first_half_goal_1_2" : null;
+    const teamFirstHalfGoal = /ev sahibi 1 yari|deplasman 1 yari|home 1st half|away 1st half|ilk yari gol var/.test(source);
+    if (teamFirstHalfGoal || /first half goal yes/.test(source)) {
+      return /^(var|yes|evet)$/.test(selection) || /^(ust|over)(\s|$)/.test(selection)
+        ? "first_half_goal_1_2" : null;
     }
-    if (/6\s*\+\s*gol|\+\s*6\s*gol|6\s*gol ve ustu/.test(market)) {
+    if (/6\s*\+\s*gol|\+\s*6\s*gol|6\s*gol ve ustu/.test(source)) {
       return /^(var|yes|evet|ust|over|6\+|6 gol ve ustu)$/.test(selection) ? "over_six_goals" : null;
     }
-    if (/alternate totals|total goals|toplam gol/.test(key + " " + market) &&
-        Number.isFinite(point) && point >= 5.5 &&
-        /^(ust|over)$/.test(selection.split(/\s/)[0])) {
-      return "over_six_goals";
-    }
+    const overSelection = /^(ust|over)(\s|$)/.test(selection);
+    const highGoalLine = Number.isFinite(point) && point >= 5.5;
+    const goalTotalsMarket =
+      /alternate totals|total goals|toplam gol/.test(source) ||
+      (/alt\s*\/\s*ust|altust/.test(source) && !/corner|korner|kart|card/.test(source));
+    if (goalTotalsMarket && highGoalLine && overSelection) return "over_six_goals";
     return null;
   }
 
