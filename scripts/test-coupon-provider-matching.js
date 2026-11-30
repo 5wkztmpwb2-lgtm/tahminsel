@@ -58,7 +58,7 @@ const dist = { n:10, cells:[{hh:2,ha:1,sh:2,sa:1,p:.7},{hh:0,ha:0,sh:1,sa:0,p:.3
 const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","couponMappingDiagnostics","return (" + source.slice(picksStart,picksEnd) + ");")(
   () => dist,
   () => [],
-  oddsPicksFor(oddsData,couponEngine,norm),
+  oddsPicksFor,
   couponEngine,
   norm,
   () => "Orta",
