@@ -241,14 +241,16 @@ async function main() {
 
   for (const match of fixtures) {
     const eventId = String(match.bsdEventId || match.eventId);
+    const kickoff = Date.parse(match.date);
     const old = resultMap.get(eventId);
     const priorFailure = failureMap.get(eventId);
     const lastAttempt = Date.parse(priorFailure?.attemptedAt || "");
     const hasExistingMarkets = Boolean(old?.bookmakers?.some(book => (book.markets || []).some(market => (market.outcomes || []).length)));
-    if (hasExistingMarkets || hasExistingOddsForMatch(previousOdds.results, match, kickoff)) {
+    if (hasExistingMarkets) {
       availabilityResults.push({ league: match.leagueSlug, match: old.match, home: match.home, away: match.away, eventId, kickoff: match.date, marketKeys: old.returnedMarkets || [] });
       continue;
     }
+    if (hasExistingOddsForMatch(previousOdds.results, match, kickoff)) continue;
     const previousAuthFailure = /HTTP 401|Invalid token/i.test(priorFailure?.error || "");
     if (!previousAuthFailure && Number.isFinite(lastAttempt) && now - lastAttempt < RETRY_AFTER_MS) {
       if (old) {
