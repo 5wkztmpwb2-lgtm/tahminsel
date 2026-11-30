@@ -974,7 +974,7 @@
   function evaluateOddsOnlyMarket(market, samples = 0) {
     const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
     const expectedCount = Number(market.outcomeCount) || 2;
-    if (expectedCount < 2 || outcomes.length !== expectedCount) {
+    if (expectedCount < 1 || outcomes.length !== expectedCount) {
       return { pick: null, preferred: null, reason: "Oran seçenekleri eksik", samples };
     }
     const valid = outcomes.map(item => ({
@@ -991,7 +991,7 @@
     }
     const ranked = valid.map((item, index) => ({
       item,
-      probability: implied[index] / total
+      probability: outcomes.length > 1 ? implied[index] / total : implied[index]
     })).sort((a, b) => b.probability - a.probability);
     const best = ranked[0];
     const pick = {
