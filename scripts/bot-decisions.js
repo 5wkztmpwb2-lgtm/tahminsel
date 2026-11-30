@@ -174,6 +174,31 @@
         keys: ["alternate_totals_cards"],
         type: "total"
       },
+      "mac toplam sut": {
+        key: "model_only_total_shots",
+        keys: [],
+        type: "total"
+      },
+      "isabetli sut": {
+        key: "model_only_shots_on_target",
+        keys: [],
+        type: "total"
+      },
+      "mac toplam faul": {
+        key: "model_only_total_fouls",
+        keys: [],
+        type: "total"
+      },
+      "ilk yari toplam korner": {
+        key: "model_only_corners_h1",
+        keys: [],
+        type: "total"
+      },
+      "ikinci yari toplam korner": {
+        key: "model_only_corners_h2",
+        keys: [],
+        type: "total"
+      },
       "model dogru skor": {
         key: "correct_score",
         keys: ["correct_score"],
