@@ -41,7 +41,12 @@
 function getOutcomeAnalysis(market, outcome) {
   const samples = Number(market?.samples);
   const odds = Number(outcome?.odds ?? outcome?.price);
-  const rawProbability = Number(outcome?.model_probability);
+  const rawProbability =
+    outcome?.model_probability === null ||
+    outcome?.model_probability === undefined ||
+    outcome?.model_probability === ""
+      ? NaN
+      : Number(outcome.model_probability);
   const modelP = Number.isFinite(rawProbability)
     ? (rawProbability > 1 ? rawProbability / 100 : rawProbability)
     : null;
