@@ -139,7 +139,7 @@
     html += '<div class="coupon-toolbar"><button class="coupon-tab '+(activeCouponTab==="ready"?"active":"")+'" onclick="setCouponTab(\'ready\')">HAZIR KUPONLAR ('+ready.length+')</button>';
     html += '<button class="coupon-tab '+(activeCouponTab==="settled"?"active":"")+'" onclick="setCouponTab(\'settled\')">SONUÇLANMIŞ KUPONLAR ('+settled.length+')</button></div>';
     if(rows.length){
-      html += rows.slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map((coupon,index)=>{
+      html += rows.slice().sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")) || String(b.createdAt).localeCompare(String(a.createdAt))).map((coupon,index)=>{
         const user = couponUserStore.records[String(coupon.id)] || {};
         const actualOutcome = outcomeFor(coupon);
         const outcome = actualOutcome === "won" ? "TUTTU" : actualOutcome === "lost" ? "TUTMADI" : "BEKLEMEDE";
@@ -162,12 +162,12 @@
         } else {
           actionHtml = '<div class="coupon-actions"><button class="coupon-action" onclick="saveCouponStake(&quot;'+safe(coupon.id)+'&quot;)">OYNADIYSAN KAYDET</button></div>';
         }
-        const metaHtml = activeCouponTab === "ready" ? '<div class="coupon-meta">'+new Date(coupon.createdAt).toLocaleString("tr-TR")+' · '+(coupon.picks||[]).length+' maç · '+system+' sistem · '+(coupon.lineCount||0)+' kolon<br>Sistem başarı ihtimali: '+(Number.isFinite(prob)?"%"+(prob*100).toFixed(1):"—")+' · Sabit kupon</div>' : "";
+        const metaHtml = activeCouponTab === "ready" ? '<div class="coupon-meta">Maç günü: '+new Date(String(coupon.date||"")+"T12:00:00+03:00").toLocaleDateString("tr-TR")+' · Hazırlanma: '+new Date(coupon.createdAt).toLocaleString("tr-TR")+' · '+(coupon.picks||[]).length+' maç · '+system+' sistem · '+(coupon.lineCount||0)+' kolon<br>Sistem başarı ihtimali: '+(Number.isFinite(prob)?"%"+(prob*100).toFixed(1):"—")+' · Sabit kupon</div>' : "";
         return '<article class="coupon-card"><div class="coupon-card-head"><div class="coupon-card-title">SİSTEM KUPONU '+(index+1)+'</div><span class="coupon-pill '+pill+'">'+outcome+'</span></div>'+
           metaHtml+picksHtml+actionHtml+'</article>';
       }).join("");
     } else {
-      html += '<div class="coupon-empty">'+(activeCouponTab==="ready"?"Henüz hazır sistem kuponu yok. Bot, bugünün maçlarında yeterli ve doğrulanmış seçim bulduğunda kuponları otomatik oluşturacak.":"Henüz sonuçlanmış kupon bulunmuyor.")+'</div>';
+      html += '<div class="coupon-empty">'+(activeCouponTab==="ready"?"Henüz hazır sistem kuponu yok. Bot, önümüzdeki 7 günün maçlarında yeterli ve doğrulanmış seçim bulduğunda kuponları otomatik oluşturacak.":"Henüz sonuçlanmış kupon bulunmuyor.")+'</div>';
     }
     html += '<div class="market-browser-heading" style="margin-top:24px"><span>GERÇEK KÂR / ZARAR GRAFİĞİ</span><b>'+finance.length+' oynanmış kupon</b></div>';
     html += '<div class="coupon-summary"><div class="coupon-stat"><small>TOPLAM YATIRILAN</small><strong>'+totalStake.toLocaleString("tr-TR",{maximumFractionDigits:2})+' ₺</strong></div>';
