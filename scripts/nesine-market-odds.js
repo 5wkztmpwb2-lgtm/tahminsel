@@ -350,6 +350,19 @@ async function main() {
   if (!filterResponse.ok) throw new Error("Nesine pazar sözlüğü HTTP " + filterResponse.status);
   const filterData = await filterResponse.json();
   const marketGroups = buildMarketGroupIndex(filterData);
+  const diagnosticIds = new Set(["719", "91", "89", "821", "60", "101", "723"]);
+  const diagnosticMarkets = events.flatMap(event =>
+    (Array.isArray(event.MA) ? event.MA : Array.isArray(event.MSA) ? event.MSA : [])
+      .filter(market => diagnosticIds.has(String(market.MST ?? market.NO ?? "")))
+      .slice(0, 2)
+      .map(market => ({ home: event.HN, away: event.AN, market }))
+  ).slice(0, 12);
+  console.log("Nesine ham pazar alanları:", JSON.stringify(diagnosticMarkets));
+  console.log("Nesine sözlük grup şeması:", JSON.stringify(
+    [...marketGroups.entries()].slice(0, 8).map(([key, group]) => ({
+      key, fields: Object.keys(group), title: marketGroupName(group), sample: group
+    }))
+  ));
   const latest = read(LATEST_PATH, { matches: [] });
   const odds = read(ODDS_PATH, { results: [], failures: [] });
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
