@@ -9,11 +9,11 @@ const start = source.indexOf("function performanceCategory(row)");
 const end = source.indexOf("\nconst categoryGroups", start);
 assert.ok(start >= 0 && end > start, "Performans kategorisi fonksiyonu bulunamadı.");
 const normStart = source.indexOf("function norm(v)");
-const normEnd = source.indexOf("\\nfunction avg", normStart);
+const normEnd = source.indexOf("\nfunction avg", normStart);
 assert.ok(normStart >= 0 && normEnd > normStart, "Gerçek normalizasyon fonksiyonu bulunamadı.");
 const context = {};
 vm.createContext(context);
-vm.runInContext(source.slice(start, end) + "\nthis.performanceCategory = performanceCategory;", context);
+vm.runInContext(source.slice(normStart, normEnd) + "\n" + source.slice(start, end) + "\nthis.performanceCategory = performanceCategory;", context);
 
 const category = (market, marketKey = "", selection = "") =>
   context.performanceCategory({ market, marketKey, selection });
