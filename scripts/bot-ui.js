@@ -52,7 +52,7 @@ function getOutcomeAnalysis(market, outcome) {
     : null;
 
   const neutral = (label, comment) => ({
-    grade: "grade-black", stars: "☆☆☆", label, comment,
+    grade: "grade-black", stars: "★", label, comment,
     edge: null, expectedValue: null
   });
 
@@ -65,7 +65,7 @@ function getOutcomeAnalysis(market, outcome) {
   if (!Number.isFinite(odds) || odds <= 1) {
     return {
       grade: "grade-black",
-      stars: "★★☆",
+      stars: "★",
       label: "MODEL TAHMİNİ · ORAN YOK",
       comment: `Model bu seçeneğe %${(modelP * 100).toFixed(1)} olasılık veriyor. Gerçek oran gelmediği için değer analizi yapılamıyor.`,
       edge: null,
@@ -92,7 +92,7 @@ function getOutcomeAnalysis(market, outcome) {
 
   if (edge >= 3 && expectedValue >= 4) {
     return {
-      grade: "grade-green", stars: "★★★", label: "GÜÇLÜ TERCİH",
+      grade: "grade-green", stars: "★", label: "GÜÇLÜ TERCİH",
       comment: `Model %${modelPercent} olasılık hesaplıyor; piyasa karşılığı %${marketPercent}. Değer avantajı olumlu.`,
       edge: Number(edge.toFixed(2)),
       expectedValue: Number(expectedValue.toFixed(2))
@@ -100,14 +100,14 @@ function getOutcomeAnalysis(market, outcome) {
   }
   if (edge >= -1 && expectedValue >= -1) {
     return {
-      grade: "grade-black", stars: "★★☆", label: "DENGELİ · TEMKİNLİ",
+      grade: "grade-black", stars: "★", label: "DENGELİ · TEMKİNLİ",
       comment: `Model %${modelPercent}, piyasa %${marketPercent}. Belirgin bir avantaj yok; temkinli değerlendirilmelidir.`,
       edge: Number(edge.toFixed(2)),
       expectedValue: Number(expectedValue.toFixed(2))
     };
   }
   return {
-    grade: "grade-red", stars: "★☆☆", label: "ZAYIF TERCİH",
+    grade: "grade-red", stars: "★", label: "ZAYIF TERCİH",
     comment: `Model %${modelPercent}, piyasa %${marketPercent}. Oran/model dengesi bu seçeneği desteklemiyor.`,
     edge: Number(edge.toFixed(2)),
     expectedValue: Number(expectedValue.toFixed(2))
