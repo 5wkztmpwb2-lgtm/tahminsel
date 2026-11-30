@@ -178,7 +178,7 @@ function normalizeTeamName(value) {
     sgdynamodresden: "dynamodresden", redbullsalzburg: "fcredbullsalzburg",
     almerecityfc: "almerecity", jongazalkmaar: "jongaz", usboulognecotedopale: "usboulogne",
     dijon: "dijonfco", sochaux: "fcsochaux", annecyfc: "annecy", stadelavallois: "laval",
-    sctelstar: "telstar", athleticopr: "athleticoparanaense", athletico: "athleticoparanaense",
+    sctelstar: "telstar", athleticopr: "athleticoparanaense",
     kaagentreserveu23: "kaagentu23", ksclokeren: "lokeren"
   };
 
