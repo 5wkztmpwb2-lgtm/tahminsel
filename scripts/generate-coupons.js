@@ -7,9 +7,13 @@ const read = (name, fallback) => fs.existsSync(path.join(DATA, name))
   ? JSON.parse(fs.readFileSync(path.join(DATA, name), "utf8"))
   : fallback;
 const write = (name, value) => fs.writeFileSync(path.join(DATA, name), JSON.stringify(value) + "\n");
-const dateInIstanbul = date => new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit"
-}).format(date);
+const dateInIstanbul = date => {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(date);
+  const get = type => parts.find(part => part.type === type).value;
+  return get("year") + "-" + get("month") + "-" + get("day");
+};
 
 const performance = read("bot-performance.json", { snapshots: [] });
 const store = read("coupons.json", { version: 1, generatedAt: null, coupons: [], archive: [] });
