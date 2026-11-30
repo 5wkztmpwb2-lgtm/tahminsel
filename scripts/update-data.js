@@ -873,6 +873,8 @@ async function main() {
       String(match.id),
       mergeArchivedMatch(previous, {
         ...match,
+        completedAt: previous?.completedAt || new Date().toISOString(),
+        archivedAt: previous?.archivedAt || new Date().toISOString(),
         archived: true
       })
     );
