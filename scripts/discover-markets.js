@@ -20,6 +20,19 @@ async function main() {
     const at = html.indexOf(key);
     if (at >= 0) console.log("NESİNE HTML CONFIG " + key + ":", html.slice(Math.max(0, at - 180), Math.min(html.length, at + 420)).replace(/\\s+/g, " "));
   }
+  const probeEndpoint = async (label, url) => {
+    try {
+      const response = await fetch(url, { headers: { ...HEADERS, referer: PAGE, accept: "application/json, text/plain, */*" }, signal: AbortSignal.timeout(25000) });
+      const body = await response.text();
+      let parsed = null;
+      try { parsed = JSON.parse(body); } catch {}
+      console.log("NESİNE ENDPOINT", label, "HTTP", response.status, "bytes", body.length, "keys", parsed && typeof parsed === "object" ? Object.keys(parsed).join(",") : "non-json");
+      if (parsed) console.log("NESİNE ÖRNEK", label, JSON.stringify(parsed).slice(0, 1800));
+      else console.log("NESİNE ÖRNEK", label, body.slice(0, 500));
+    } catch (error) { console.log("NESİNE ENDPOINT HATA", label, error.message); }
+  };
+  await probeEndpoint("GetUpcomingEvents", "https://bulten.nesine.com/api/bulten/GetUpcomingEvents");
+  await probeEndpoint("GetPreBulten", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten");
   const scripts = [...html.matchAll(/<script[^>]+src=["\']([^"\']+)["\']/gi)]
     .map(match => new URL(match[1], PAGE).href)
     .filter((url, index, all) => all.indexOf(url) === index).slice(0, 80);
