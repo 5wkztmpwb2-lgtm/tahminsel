@@ -2139,6 +2139,7 @@ function renderMatch() {
   });
 
   const modelOnlyMarkets = modelMarkets.flatMap(market => {
+    if ((Number(market.samples) || 0) < 8) return [];
     const identity = normalizeTeam(market.name);
     const covered = coveredModelMarkets.get(identity) || new Set();
     const isLineMarket =
