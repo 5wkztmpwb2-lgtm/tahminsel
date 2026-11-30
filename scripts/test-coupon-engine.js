@@ -42,6 +42,9 @@ const firstHalfHome = engine.collectCandidates([match], () => [decision("İlk Ya
 const firstHalfAway = engine.collectCandidates([match], () => [decision("İlk Yarı Gol Var 2","first_half_goal_away","Var")]);
 assert.equal(firstHalfHome[0].market,"İlk yarı gol var 1");
 assert.equal(firstHalfAway[0].market,"İlk yarı gol var 2");
+const withCountry = engine.collectCandidates([{...match,country:"Türkiye",leagueName:"Süper Lig"}], () => [decision("Model · İY/MS","halftime_fulltime","1/1")]);
+assert.equal(withCountry[0].country,"Türkiye");
+assert.equal(withCountry[0].league,"Süper Lig");
 assert.equal(engine.classify({market:"Alt/Üst 5.5",market_key:"odds:iddaa_market_altust55",point:5.5,pick:{selection:"Üst 5.5"}}),"over_six_goals");
 
 
