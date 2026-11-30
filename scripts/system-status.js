@@ -11,6 +11,7 @@ const LABELS = {
   "Tahminsel Otomatik Testler": "Otomatik testler",
   "Tahminsel Kupon Testleri": "Kupon testleri",
   "Tahminsel Gece Yedekleme": "Gece yedeklemesi",
+  "Tahminsel Gece Yedeği": "Gece yedeklemesi",
   "Tahminsel Yedekten Geri Yükleme": "Yedekten geri yükleme"
 };
 
