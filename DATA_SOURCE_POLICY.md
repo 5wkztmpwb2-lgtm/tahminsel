@@ -3,7 +3,9 @@
 ## Goals
 - Keep one canonical match, team, competition, season, player and statistic record.
 - Prevent duplicate fixture ingestion and double-counted statistics.
-- Keep BSD as the sole authority for fixtures, bookmaker markets and odds unless a deliberate migration is approved.
+- Keep BSD as the canonical fixture, kickoff and match-status source.
+- Use Nesine as the primary bookmaker market/odds source; use Oley, Bilyoner, iddaa.com and Misli as ordered fallbacks only when their collectors are verified.
+- Preserve each bookmaker as a separate observation; never merge or average provider odds.
 - Add other providers only as field-scoped enrichment sources.
 - Preserve provider provenance and raw payloads for audit and debugging.
 
@@ -15,8 +17,9 @@
 5. If a match cannot be resolved confidently, quarantine it. Do not create a second fixture automatically.
 
 ## Field-level ownership
-- Fixtures, kickoff and match status: BSD primary only. BSD remains the canonical odds reference; separately sourced bookmaker observations (Nesine, iddaa.com and The Odds API) are stored as provider-specific market records and never overwrite or average into BSD rows.
-- Other providers must not create or overwrite fixture/odds records. They may attach enrichment only after canonical fixture matching.
+- Fixtures, kickoff and match status: BSD primary only.
+- Bookmaker markets and odds: Nesine primary. Fallback priority is Oley → Bilyoner → iddaa.com → Misli when the relevant collector is enabled and has passed validation. BSD odds observations, when present, remain a separate non-bookmaker feed and cannot replace the Nesine/fallback bookmaker record in coupon selection.
+- No provider may overwrite another provider's odds. Every price and selection retains its own provider and bookmaker identity.
 - Match/team/player statistics: provider-specific field ownership registry. BSD team statistics are enabled only for Denmark Superliga (`den.1`) and Norway Eliteserien (`nor.1`) through the authenticated `/events/{id}/stats/` and `/events/{id}/` endpoints (team stats and half-time scores); all other leagues remain disabled until their own coverage benchmark passes.
 - xG/xA and other model-derived metrics: keep provider/model namespaces separate. Never average unlike models or overwrite one provider's metric with another.
 - Historical event data: research/backtest namespace unless commercial reuse rights are confirmed.
@@ -38,8 +41,10 @@
 5. Never combine provider-specific xG, xA, pressure or rating models as if they were the same metric.
 
 ## Candidate provider status
-- BSD: primary for fixtures, markets and odds; approved team-stat enrichment for `den.1`, `nor.1`, `swe.2`, `ned.2` and `por.2` only. Preserve the league-scoped allowlist.
-- Nesine and iddaa.com: independent bookmaker-market observations. A record from one source must never suppress collection from another source for the same fixture.
+- BSD: primary for fixtures, kickoff and match status; approved team-stat enrichment for `den.1`, `nor.1`, `swe.2`, `ned.2` and `por.2` only. Preserve the league-scoped allowlist.
+- Nesine: primary bookmaker-market collector and preferred odds source.
+- Bilyoner and iddaa.com: enabled independent bookmaker-market fallbacks.
+- Oley and Misli: planned fallbacks; disabled until a stable, permitted collector and coverage tests are completed. A record from one source must never suppress collection from another source for the same fixture.
 - The Odds API: optional secondary bookmaker aggregator for Denmark Superliga (`soccer_denmark_superliga`) and Norway Eliteserien (`soccer_norway_eliteserien`), `h2h`, `spreads` and `totals` markets only. Requires `THE_ODDS_API_KEY`; collector is rate-limited to one refresh per league every 8 hours. Keep all returned bookmaker records under `sourceProvider: TheOddsAPI`.
 - Open Matchday CSV history: score/result history for supported leagues. Its Denmark/Norway rows often lack detailed stats; BSD fills only fields it actually returns, preserving existing values and nulls.
 - API-Football: candidate for structured match/team/player statistics; benchmark coverage and quota.
