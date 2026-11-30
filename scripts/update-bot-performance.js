@@ -232,7 +232,7 @@ function playerBetOutcome(snapshot, match) {
 }
 function picksFor(match,feature,rows,insights){
  const playerPicks=playerPicksFor(match,insights);
- const dist=distribution(match,feature,rows);if(!dist||dist.n<5)return [...oddsPicksFor(match),...playerPicks];
+ const dist=distribution(match,feature,rows);if(!dist||dist.n<1)return [...oddsPicksFor(match),...playerPicks];
  const cells=dist.cells, markets=[];
  const add=(key,name,outs,point=null)=>{const sorted=outs.filter(x=>Number.isFinite(x.p)).sort((a,b)=>b.p-a.p);if(sorted.length)markets.push({marketKey:key,market:name,point,selection:sorted[0].name,probability:+(sorted[0].p*100).toFixed(2)});};
  const sum=(pred)=>cells.reduce((s,c)=>s+(pred(c)?c.p:0),0);
