@@ -51,7 +51,9 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
       url: run.html_url || null
     }));
 
-  const recentFailure = operations.some(item =>
+  const latestByWorkflow = new Map();
+  for (const item of operations) if (!latestByWorkflow.has(item.name)) latestByWorkflow.set(item.name, item);
+  const recentFailure = [...latestByWorkflow.values()].some(item =>
     item.status === "completed" && item.conclusion !== "success" &&
     Date.parse(item.updatedAt || item.createdAt || "") >= now.getTime() - 24 * 3600000
   );
