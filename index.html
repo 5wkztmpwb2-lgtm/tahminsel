@@ -350,8 +350,8 @@ function sendQuotaNotification(remaining) {
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   if (quotaStorageGet("tahminselQuotaWarningSent") === "yes") return;
   try {
-    const notification = new Notification(remaining <= 0 ? "Tahminsel API kotası tükendi" : "Tahminsel API kotası azalıyor", {
-      body: remaining <= 0 ? "Yeni API anahtarı eklenene kadar gerçek bahis oranları güncellenemeyecek." : "Yalnızca " + remaining + " API kredisi kaldı. Yeni anahtar hazırlayabilirsin.",
+    const notification = new Notification(remaining <= 0 ? "Tahminsel BSD günlük isteği doldu" : "Tahminsel BSD isteği azalıyor", {
+      body: remaining <= 0 ? "BSD günlük kotası yenilenene kadar oran güncellemesi bekleyecek." : "Yalnızca " + remaining + " BSD isteği kaldı. Günlük kota yenilenince otomatik devam edecek.",
       tag: "tahminsel-api-quota",
       renotify: false
     });
@@ -379,8 +379,8 @@ function refreshQuotaAlert() {
     ? '<button type="button" onclick="enableQuotaNotifications()">Bildirim izni açık</button>'
     : '<button type="button" onclick="enableQuotaNotifications()">Telefon bildirimini etkinleştir</button>';
   alertBox.innerHTML =
-    '<div><strong>⚠ ' + (remaining <= 0 ? "API kotası tükendi" : "API kotası azalıyor") + ': ' + remaining + ' kredi kaldı</strong>' +
-    '<span>' + (remaining <= 0 ? "Yeni API anahtarı eklenene kadar gerçek bahis oranları güncellenemeyecek." : "Kota bitmeden yeni API anahtarını hazırlayabilirsin.") + '</span></div>' + button;
+    '<div><strong>⚠ ' + (remaining <= 0 ? "BSD günlük kotası doldu" : "BSD günlük kotası azalıyor") + ': ' + remaining + ' istek kaldı</strong>' +
+    '<span>' + (remaining <= 0 ? "BSD günlük kotası yenilenene kadar oran güncellemesi bekleyecek." : "Günlük BSD kotası yenilenince otomatik devam edecek.") + '</span></div>' + button;
   alertBox.style.display = "flex";
   sendQuotaNotification(remaining);
 }
