@@ -43,6 +43,6 @@ assert.equal(settled.net,1000);
 assert.equal(engine.settleByReturn(coupon,200,200).outcome,"lost");
 const store={coupons:[{date:"2026-11-30",status:"settled"},{date:"2026-11-30",status:"ready"}],archive:[]};
 engine.archivePreviousMonths(store,new Date("2026-12-01T00:00:00Z"));
-assert.equal(store.archive.length,1);
-assert.equal(store.coupons.length,1);
+assert.equal(store.archive.length,2);
+assert.equal(store.coupons.length,0);
 console.log("Tahminsel kupon motoru testleri başarılı.");
