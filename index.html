@@ -1638,7 +1638,11 @@ let leagueSearchText = "";
 function renderLeagues() {
   const matches = getMatches();
   const counts = new Map();
+  const now = Date.now();
+  const fixtureHorizon = now + Number(database.fixture_horizon_days || 30) * 24 * 60 * 60 * 1000;
   matches.forEach(match => {
+    const kickoff = Date.parse(match.date || "");
+    if (match.completed || !Number.isFinite(kickoff) || kickoff < now || kickoff > fixtureHorizon) return;
     const label = getLeague(match);
     counts.set(label, (counts.get(label) || 0) + 1);
   });
