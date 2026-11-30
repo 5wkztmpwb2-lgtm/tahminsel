@@ -37,6 +37,7 @@ jobs:
           node --check scripts/market-odds.js
           node --check scripts/the-odds-api.js
           node --check scripts/test-the-odds-api.js
+          node --check scripts/test-nordic-team-normalization.js
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
           node --check scripts/build-match-features.js
@@ -62,6 +63,9 @@ jobs:
 
       - name: Ortak oran ve Avrupa çizgileri testleri
         run: node scripts/test-market-odds.js
+
+      - name: İskandinav takım adı normalizasyon testleri
+        run: node scripts/test-nordic-team-normalization.js
 
       - name: The Odds API normalizasyon testleri
         run: node scripts/test-the-odds-api.js
