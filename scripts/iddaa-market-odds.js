@@ -32,6 +32,7 @@ function normalize(value) {
 }
 function countryOfCompetition(competition) {
   if (!competition || typeof competition !== "object") return null;
+  const competitionCode = String(competition.cid || "").trim().toUpperCase();
   const names = {
     turkey:"Türkiye", england:"İngiltere", "united kingdom":"İngiltere", spain:"İspanya",
     germany:"Almanya", italy:"İtalya", france:"Fransa", netherlands:"Hollanda",
@@ -45,7 +46,7 @@ function countryOfCompetition(competition) {
     romania:"Romanya", croatia:"Hırvatistan", serbia:"Sırbistan"
   };
   const codes = {
-    TR:"Türkiye", TUR:"Türkiye", ENG:"İngiltere", GB:"İngiltere", GBR:"İngiltere",
+    TR:"Türkiye", TUR:"Türkiye", ENG:"İngiltere", GB:"İngiltere", GBR:"İngiltere", INT:"Uluslararası", MK:"Kuzey Makedonya", AL:"Arnavutluk", BA:"Bosna-Hersek", BG:"Bulgaristan", RS:"Sırbistan", HR:"Hırvatistan", RO:"Romanya", SI:"Slovenya", SK:"Slovakya", CY:"Kıbrıs", IS:"İzlanda", EE:"Estonya", LV:"Letonya", LT:"Litvanya", GE:"Gürcistan", AM:"Ermenistan", AZ:"Azerbaycan", IL:"İsrail", SA:"Suudi Arabistan", AE:"BAE", QA:"Katar", MA:"Fas", DZ:"Cezayir", EG:"Mısır", ZA:"Güney Afrika", IN:"Hindistan", IR:"İran", CO:"Kolombiya", CL:"Şili", EC:"Ekvador", PE:"Peru", UY:"Uruguay", PY:"Paraguay", CR:"Kosta Rika", PA:"Panama", JM:"Jamaika", GH:"Gana", NG:"Nijerya", SN:"Senegal", CI:"Fildişi Sahili", CM:"Kamerun", KE:"Kenya", NZ:"Yeni Zelanda", TH:"Tayland", VN:"Vietnam", ID:"Endonezya", MY:"Malezya", SG:"Singapur", HK:"Hong Kong", TW:"Tayvan", UZ:"Özbekistan", KZ:"Kazakistan", KG:"Kırgızistan", TJ:"Tacikistan", MN:"Moğolistan", NP:"Nepal", BD:"Bangladeş", PK:"Pakistan", LK:"Sri Lanka", MM:"Myanmar", KH:"Kamboçya", LA:"Laos", JO:"Ürdün", LB:"Lübnan", KW:"Kuveyt", BH:"Bahreyn", OM:"Umman", IQ:"Irak", SY:"Suriye", YE:"Yemen", TN:"Tunus", LY:"Libya", SD:"Sudan", ET:"Etiyopya", UG:"Uganda", TZ:"Tanzanya", ZM:"Zambiya", ZW:"Zimbabve", AO:"Angola", MZ:"Mozambik", MG:"Madagaskar", BO:"Bolivya", VE:"Venezuela", GT:"Guatemala", HN:"Honduras", SV:"El Salvador", NI:"Nikaragua", DO:"Dominik Cumhuriyeti", HT:"Haiti", TT:"Trinidad ve Tobago", BB:"Barbados", BS:"Bahamalar", CU:"Küba", PR:"Porto Riko", US:"ABD", CA:"Kanada", MX:"Meksika", BR:"Brezilya", AR:"Arjantin", CO:"Kolombiya", JP:"Japonya", KR:"Güney Kore", AU:"Avustralya", NZ:"Yeni Zelanda",
     ES:"İspanya", ESP:"İspanya", DE:"Almanya", GER:"Almanya", IT:"İtalya", ITA:"İtalya",
     FR:"Fransa", FRA:"Fransa", NL:"Hollanda", NED:"Hollanda", PT:"Portekiz", POR:"Portekiz",
     BE:"Belçika", BEL:"Belçika", BR:"Brezilya", BRA:"Brezilya", AR:"Arjantin", ARG:"Arjantin",
@@ -53,6 +54,7 @@ function countryOfCompetition(competition) {
     FI:"Finlandiya", FIN:"Finlandiya", PL:"Polonya", POL:"Polonya", CZ:"Çekya", CZE:"Çekya",
     GR:"Yunanistan", GRE:"Yunanistan", RU:"Rusya", RUS:"Rusya", UA:"Ukrayna", UKR:"Ukrayna"
   };
+  if (codes[competitionCode]) return codes[competitionCode];
   const queue = [{ value: competition, depth: 0 }];
   while (queue.length) {
     const current = queue.shift();
