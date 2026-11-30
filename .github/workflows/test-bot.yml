@@ -105,6 +105,9 @@ jobs:
       - name: BSD fikstür lig eşleştirme testleri
         run: node scripts/test-merge-bsd-fixtures.js
 
+      - name: Mevcut veri havuzu bütünlük kontrolü
+        run: node scripts/validate-data.js data
+
       - name: Fikstür ve bahis verisi kapsam raporu
         run: node scripts/report-data-health.js
 
