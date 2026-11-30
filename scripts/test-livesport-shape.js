@@ -48,6 +48,18 @@ async function main() {
   const [pms, lineup] = await Promise.all([get(pmsUrl), get(lineupUrl)]);
   const pmsEvent = pms?.data?.findEventPMSById || null;
   const lineupEvent = lineup?.data?.findEventById || null;
+  const statsEntries = pmsEvent?.stats?.entries || [];
+  const teams = lineupEvent?.eventParticipants || [];
+  const players = teams.flatMap(team => (team.lineup?.players || []).map(player => ({
+    id: player.id, participantId: player.participantId, name: player.listName || player.fieldName,
+    team: team.name, groups: (team.lineup?.groups || []).filter(group => group.playerIds?.includes(player.id)).map(group => group.groupType)
+  })));
+  const ids = new Set(players.flatMap(player => [player.id, player.participantId]).filter(Boolean));
+  const statIds = new Set(statsEntries.map(entry => entry.playerId).filter(Boolean));
+  const types = [...new Set(statsEntries.map(entry => entry.typeId))].sort();
+  console.log("STAT_TYPE_IDS", JSON.stringify(types));
+  console.log("ID_MATCH", JSON.stringify({ lineupPlayers: players.length, statsPlayerIds: statIds.size, intersection: [...ids].filter(id => statIds.has(id)).length, sampleStats: statsEntries.slice(0, 8) }));
+  console.log("LINEUP_PLAYERS", JSON.stringify(players.slice(0, 8)));
   console.log("PMS_SHAPE", JSON.stringify(summarize(pmsEvent)));
   console.log("LINEUP_SHAPE", JSON.stringify(summarize(lineupEvent)));
   if (!pmsEvent || !lineupEvent) throw new Error("Expected event payload missing");
