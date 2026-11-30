@@ -2502,7 +2502,10 @@ function renderMatch() {
   // dokuz sonuçlu doğrulanmış model pazarı da görünür; oran alanı boş kalır.
   const visibleMarkets = [
     ...bookmakerMarkets,
-    ...modelOnlyMarkets.filter(market => market.market_key === "halftime_fulltime")
+    ...modelOnlyMarkets.filter(market =>
+      market.market_key === "halftime_fulltime" ||
+      ["Gol", "KG", "İlk Yarı", "İkinci Yarı"].includes(market.category)
+    )
   ];
 
   const botDecisions = TahminselBotUI.getDecisions(
