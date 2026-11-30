@@ -97,7 +97,7 @@
     renderCoupons();
   }
   function couponMarketLabel(pick){
-    const key = String(pick.marketKey || pick.market || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");
+    const key = String(pick.marketKey || pick.market || "").toLowerCase().replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");
     if (key.includes("firsthalfgoalhome") || key.includes("ilkyarigolvar1") || key.includes("evsahibi1yari")) return "İlk yarı gol var 1";
     if (key.includes("firsthalfgoalaway") || key.includes("ilkyarigolvar2") || key.includes("deplasman1yari")) return "İlk yarı gol var 2";
     return pick.market || "Bahis";
