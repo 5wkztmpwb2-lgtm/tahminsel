@@ -63,7 +63,7 @@ function countryOf(event) {
   };
   const direct = [
     event.COUNTRYNAME, event.COUNTRY_NAME, event.COUNTRY,
-    event.CN, event.COUNTRYTITLE, event.COUNTRY_TITLE,
+    event.CN, event.CC, event.COUNTRYCODE, event.COUNTRY_CODE, event.COUNTRYTITLE, event.COUNTRY_TITLE,
     event.COUNTRYDESC, event.COUNTRY_DESC, event.NATION, event.CC
   ];
   for (const raw of direct) {
