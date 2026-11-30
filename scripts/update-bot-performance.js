@@ -149,6 +149,94 @@ function picksFor(match,feature,rows){
  add("match_result","Maç Sonucu",[{name:"Ev Sahibi",p:result.home},{name:"Beraberlik",p:result.draw},{name:"Deplasman",p:result.away}]);
  return [...markets,...oddsPicksFor(match)];
 }
+function numericStat(stat){
+ const raw=stat?.value??stat?.displayValue??stat?.display_value;
+ if(raw===null||raw===undefined||raw==="")return null;
+ const value=Number(String(raw).replace(",",".").replace(/[^0-9.+-]/g,""));
+ return Number.isFinite(value)?value:null;
+}
+function statValue(team,patterns){
+ const stats=team?.statistics||[];
+ for(const stat of stats){
+  const name=norm(stat.name||stat.abbreviation||stat.displayName||"");
+  if(patterns.some(pattern=>pattern.test(name))){
+   const value=numericStat(stat);if(value!==null)return value;
+  }
+ }
+ return null;
+}
+function settleStatMarket(snapshot,match,hg,ag,htH,htA){
+ const label=norm([snapshot.market,snapshot.marketKey,snapshot.settlementMarketKey].join(" "));
+ const selection=norm(snapshot.selection);
+ const over=/^(over|ust)/.test(selection),under=/^(under|alt)/.test(selection);
+ const line=Number(snapshot.point);
+ const teams=match.statistics?.teamStatistics||match.statistics?.teams||[];
+ const home=teams.find(t=>norm(t.team||t.name||"")===norm(match.home));
+ const away=teams.find(t=>norm(t.team||t.name||"")===norm(match.away));
+ const isTotalLine=Number.isFinite(line)&&(over||under);
+ const compare=(actual)=>over?actual>line:under?actual<line:null;
+ if(/bothteamstoscore|karsilikligol|btts/.test(label)){
+  const yes=hg>0&&ag>0;return ["var","yes","evet"].includes(selection)?yes:["yok","no","hayir"].includes(selection)?!yes:null;
+ }
+ if(/halftimefulltime|iyms/.test(label)){
+  if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;
+  const side=(h,a)=>h>a?"1":h<a?"2":"X";
+  const actual=side(htH,htA)+"/"+side(hg,ag);
+  return selection===norm(actual)||selection===norm(actual.replace("/",""));
+ }
+ if(/matchwinner|matchresult|1x2|macsonucu/.test(label)){
+  const expected=hg>ag?"1":hg<ag?"2":"x";
+  const value=selection.replace(/[^a-z0-9]/g,"");
+  if(["home","evsahibi","1"].includes(value))return expected==="1";
+  if(["draw","tie","beraberlik","x"].includes(value))return expected==="x";
+  if(["away","deplasman","2"].includes(value))return expected==="2";
+ }
+ if(/totalgoals|macgol|toplamgol|goals/.test(label)&&isTotalLine){
+  if(/firsthalf|1sthalf|iyari/.test(label)){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;return compare(htH+htA);}
+  if(/secondhalf|2ndhalf|2yari/.test(label)){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;return compare(hg+ag-htH-htA);}
+  return compare(hg+ag);
+ }
+ const statDefinitions=[
+  {test:/corner|korner/,patterns:[/cornerkick/,/corners/],name:"corners"},
+  {test:/shotson target|shotson goal|isabetlisut/,patterns:[/shotson target/,/shotsongoal/,/ontarget/],name:"shotsOnTarget"},
+  {test:/shot|sut/,patterns:[/totalshots/,/^shots$/, /shots/],name:"shots"},
+  {test:/foul|faul/,patterns:[/fouls/],name:"fouls"},
+  {test:/yellowcard|sarikart/,patterns:[/yellowcard/],name:"yellow"},
+  {test:/redcard|kirmizikart/,patterns:[/redcard/],name:"red"},
+  {test:/card|kart/,patterns:[/totalcards/,/^cards$/,/yellowcard/],name:"cards"},
+  {test:/offside|ofsayt/,patterns:[/offsides/],name:"offsides"},
+  {test:/throwin|tac/,patterns:[/throwins/],name:"throwIns"},
+  {test:/goalkick/,patterns:[/goalkicks/],name:"goalKicks"},
+  {test:/save|kurtaris/,patterns:[/saves/],name:"saves"}
+ ];
+ const definition=statDefinitions.find(item=>item.test.test(label));
+ if(definition&&isTotalLine){
+  const read=(team)=>{
+   if(!team)return null;
+   if(definition.name==="cards"){
+    const direct=statValue(team,definition.patterns);if(direct!==null)return direct;
+    const yellow=statValue(team,[/yellowcard/]),red=statValue(team,[/redcard/]);
+    return yellow===null&&red===null?null:(yellow||0)+(red||0);
+   }
+   return statValue(team,definition.patterns);
+  };
+  const h=read(home),a=read(away);
+  const desc=norm(snapshot.description||"");
+  let actual=null;
+  if(desc&&home&&desc===norm(match.home))actual=h;
+  else if(desc&&away&&desc===norm(match.away))actual=a;
+  else if(h!==null&&a!==null)actual=h+a;
+  if(actual!==null)return compare(actual);
+ }
+ const playerRows=match.statistics?.playerStatistics||[];
+ const playerName=String(snapshot.description||snapshot.selection||"");
+ const player=playerRows.find(p=>norm(p.player||p.name||"")===norm(playerName));
+ if(player&&isTotalLine&&definition){
+  const actual=statValue(player,definition.patterns);
+  if(actual!==null)return compare(actual);
+ }
+ return null;
+}
 function outcome(snapshot,match,historyRows=[]){
  const completed=match.completed===true||match.status==="post"||match.status==="Final";
  const hg=Number(match.homeScore),ag=Number(match.awayScore);
@@ -178,7 +266,7 @@ function outcome(snapshot,match,historyRows=[]){
  if(key==="btts_first_half")return Number.isFinite(htH)&&Number.isFinite(htA)?(sel==="Var"?(htH>0&&htA>0):!(htH>0&&htA>0)):null;
  if(key==="btts_second_half"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=hg-htH>0&&ag-htA>0;return sel==="Var"?yes:!yes;}
  if(key==="both_halves_btts"||key==="both_halves_over15"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=key==="both_halves_btts"?htH>0&&htA>0&&hg-htH>0&&ag-htA>0:htH+htA>=2&&hg+ag-htH-htA>=2;return sel==="Var"?yes:!yes;}
- return null;
+ return settleStatMarket(snapshot,match,hg,ag,htH,htA);
 }
 const matches=[...(latest.matches||[]),...(archive.matches||[])];
 const byId=new Map(matches.map(m=>[String(m.id),m]));
