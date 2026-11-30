@@ -62,6 +62,9 @@ jobs:
       - name: Bot arayüz testleri
         run: node scripts/test-bot-ui.js
 
+      - name: ESPN oyuncu kadro ve olay çıkarımı testleri
+        run: node scripts/test-player-data.js
+
       - name: Oyuncu gol, asist ve kart tahmin testleri
         run: node scripts/test-build-player-insights.js
 
