@@ -123,7 +123,7 @@ async function main() {
     .filter(item => !item.completed && item.home && item.away && item.date)
     .filter(item => {
       const time = Date.parse(item.date);
-      return Number.isFinite(time) && time >= now - 6 * 60 * 60 * 1000 &&
+      return Number.isFinite(time) && time >= now &&
         time <= now + horizonDays * 24 * 60 * 60 * 1000;
     })
     .map(fixture => ({ fixture, event: matchFixture(fixture, scoreboard) }))
