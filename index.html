@@ -179,10 +179,25 @@ h2{font-size:21px;margin:12px 0 5px}
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .stat{background:rgba(7,15,25,.8);border:1px solid var(--line);border-radius:10px;padding:12px}
 .stat b{display:block;font-size:19px;color:#e9ca83}.stat span{font-size:10px;color:var(--muted)}
+.form-panel{margin:14px 0;padding:14px;border:1px solid rgba(149,177,211,.16);border-radius:13px;background:linear-gradient(125deg,rgba(13,27,43,.94),rgba(7,16,27,.94))}
+.form-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px;color:#e9ce91;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.form-caption{font-size:9px;color:#8399b1;font-weight:600;letter-spacing:.2px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form-team{padding:11px;border:1px solid rgba(149,177,211,.12);border-radius:10px;background:rgba(2,10,19,.48);min-width:0}
+.form-team-name{font-size:12px;font-weight:850;color:#e6edf6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.form-record{font-size:10px;color:#9aacc0;margin-top:5px}
+.form-record strong{color:#f0d28b}
+.form-results{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.form-result{width:25px;height:25px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:900;border:1px solid transparent}
+.form-result.win{background:rgba(72,196,143,.13);border-color:rgba(72,196,143,.25);color:#6ce0b1}
+.form-result.draw{background:rgba(231,189,103,.12);border-color:rgba(231,189,103,.24);color:#e7c16c}
+.form-result.loss{background:rgba(230,104,104,.12);border-color:rgba(230,104,104,.24);color:#ef9696}
+.form-empty{font-size:10px;color:#91a4bd;margin-top:9px}
 .status{font-size:10px;color:#8498af;padding:0 12px 12px;line-height:1.5}
 @media(max-width:760px){
   .layout{grid-template-columns:1fr}
   .source-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
   .source-card{padding:10px 12px}
   .league-list{display:flex;overflow-x:auto;gap:4px}
   .league{min-width:max-content;width:auto;padding:10px 13px}
@@ -1429,6 +1444,46 @@ function getMarkets(match) {
 }
 
 
+function getRecentTeamForm(rows, team, limit = 5) {
+  const key = normalizeTeam(team);
+  const games = (Array.isArray(rows) ? rows : [])
+    .filter(row =>
+      normalizeTeam(row.home) === key ||
+      normalizeTeam(row.away) === key
+    )
+    .slice(-limit)
+    .reverse()
+    .map(row => {
+      const isHome = normalizeTeam(row.home) === key;
+      const goalsFor = num(isHome ? row.ft_home : row.ft_away);
+      const goalsAgainst = num(isHome ? row.ft_away : row.ft_home);
+      if (goalsFor === null || goalsAgainst === null) return null;
+      const result = goalsFor > goalsAgainst
+        ? "G"
+        : goalsFor < goalsAgainst
+          ? "M"
+          : "B";
+      return {
+        date: String(row.date || "").slice(5, 10).replace("-", "."),
+        opponent: isHome ? row.away : row.home,
+        score: `${goalsFor}-${goalsAgainst}`,
+        goalsFor,
+        goalsAgainst,
+        result
+      };
+    })
+    .filter(Boolean);
+
+  return {
+    games,
+    wins: games.filter(game => game.result === "G").length,
+    draws: games.filter(game => game.result === "B").length,
+    losses: games.filter(game => game.result === "M").length,
+    goalsFor: games.reduce((sum, game) => sum + game.goalsFor, 0),
+    goalsAgainst: games.reduce((sum, game) => sum + game.goalsAgainst, 0)
+  };
+}
+
 function diagnoseModel(match) {
   const rows = getStatsRows(match);
   const model = calculateGoalModel(match, rows);
@@ -1679,6 +1734,24 @@ function renderMatch() {
 
   const rows = getStatsRows(match);
   const model = calculateGoalModel(match, rows);
+  const homeForm = getRecentTeamForm(rows, match.home);
+  const awayForm = getRecentTeamForm(rows, match.away);
+
+  function renderFormCard(team, form) {
+    const formDots = form.games.map(game =>
+      '<span class="form-result ' +
+      (game.result === "G" ? "win" : game.result === "B" ? "draw" : "loss") +
+      '" title="' + safe(game.date + " · " + game.opponent + " · " + game.score) +
+      '">' + game.result + '</span>'
+    ).join("");
+    return '<div class="form-team"><div class="form-team-name">' +
+      safe(team) + '</div><div class="form-record">' +
+      '<strong>' + form.wins + 'G</strong> · ' + form.draws + 'B · ' +
+      form.losses + 'M · Gol ' + form.goalsFor + ':' + form.goalsAgainst +
+      '</div><div class="form-results">' + formDots +
+      '</div>' + (form.games.length ? "" : '<div class="form-empty">Yeterli geçmiş maç bulunamadı</div>') +
+      '</div>';
+  }
 
   $("rightTitle").textContent = "MAÇ ANALİZİ";
 
@@ -1718,6 +1791,17 @@ function renderMatch() {
           `
           : ""
       }
+
+      <section class="form-panel">
+        <div class="form-heading">
+          <span>SON 5 MAÇ · TAKIM FORMU</span>
+          <span class="form-caption">En yeni maç solda</span>
+        </div>
+        <div class="form-grid">
+          ${renderFormCard(match.home, homeForm)}
+          ${renderFormCard(match.away, awayForm)}
+        </div>
+      </section>
 
       <div class="notice">
         ${safe(diagnoseModel(match))}.
