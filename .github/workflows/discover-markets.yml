@@ -11,6 +11,7 @@ on:
       - "scripts/nesine-market-odds.js"
       - "scripts/merge-bsd-fixtures.js"
       - "scripts/iddaa-market-odds.js"
+      - "scripts/bilyoner-market-odds.js"
       - "scripts/report-market-counts.js"
       - ".github/workflows/discover-markets.yml"
   workflow_run:
@@ -52,6 +53,8 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: iddaa.com tüm futbol pazarlarını ve bahis seçeneklerini çek
         run: node scripts/iddaa-market-odds.js
+      - name: Bilyoner futbol bahis pazarlarını ve oranlarını çek
+        run: node scripts/bilyoner-market-odds.js
       - name: The Odds API Danimarka ve Norveç oranlarını tamamla
         run: node scripts/the-odds-api.js
         env:
