@@ -115,6 +115,9 @@ assert.match(html, /offside\|ofsayt/, "Ofsayt pazarları ayrı kategoride olmal�
 assert.match(html, /goal\|gol\|score\|total/, "Gol pazarları ayrı kategoride olmalı.");
 assert.match(html, /const marketIdentity = entry\.marketKey \+ "\|" \+ \(entry\.marketIdentity \|\| ""\)/, "Sağlayıcıya özgü farklı bahis başlıkları tek pazarda birleştirilmemelidir.");
 assert.match(html, /const distinctMarketName = providerSpecific \? normalizeTeam\(marketName\) : ""/, "Sağlayıcıya özgü pazar adı birleştirme kimliğine dahil edilmeli.");
+assert.doesNotMatch(html, /if \(hasNesine && normalizeTeam\(sourceBook\.name\)/, "Nesine bulunduğunda diğer sağlayıcılar gizlenmemeli.");
+assert.match(html, /market\.bookmaker \? " · " \+ safe\(market\.bookmaker\)/, "Her bahis seçeneğinde bookmaker adı görünmeli.");
+
 const iddaaCollector = fs.readFileSync("scripts/iddaa-market-odds.js", "utf8");
 const nesineCollector = fs.readFileSync("scripts/nesine-market-odds.js", "utf8");
 assert.ok(nesineCollector.includes("row.sourceProvider === provider"), "Nesine yalnızca kendi daha önce alınmış maç oranlarını atlamalı.");
