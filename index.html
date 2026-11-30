@@ -2189,71 +2189,15 @@ function renderMatch() {
   );
 
   // Gerçek oranı henüz gelmeyen maçlarda da geçmiş istatistik modelinin tercihlerini göster.
-  const fallbackDecisions = modelMarkets.flatMap(market => {
-    if ((Number(market.samples) || 0) < 8) return [];
-
-    if (normalizeTeam(market.name).includes("iyms")) {
-      const choices = (market.outcomes || [])
-        .map(outcome => ({
-          outcome,
-          probability: Number(outcome.model_probability)
-        }))
-        .filter(item => Number.isFinite(item.probability))
-        .sort((a, b) => b.probability - a.probability);
-
-      if (!choices.length) return [];
-      const best = choices[0];
-
-      return [{
-        category: market.category || "İY/MS",
-        market: String(market.name || "İY/MS").replace(/^Model · /, ""),
-        point: null,
-        pick: {
-          selection: best.outcome.name,
-          modelProbability: best.probability
-        },
-        valueQualified: false
-      }];
-    }
-
-    const groups = new Map();
-    (market.outcomes || []).forEach(outcome => {
-      const probability = Number(outcome.model_probability);
-      if (!Number.isFinite(probability)) return;
-      const lineMatch = String(outcome.name || "").match(/\d+(?:[.,]\d+)?/);
-      const point = lineMatch ? Number(lineMatch[0].replace(",", ".")) : null;
-      const key = point === null ? "none" : String(point);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push({ outcome, probability });
-    });
-    return [...groups.entries()].map(([key, choices]) => {
-      choices.sort((a, b) => b.probability - a.probability);
-      const best = choices[0];
-      return {
-        category: market.category || "Diğer",
-        market: String(market.name || "Bahis pazarı").replace(/^Model · /, ""),
-        point: key === "none" ? null : Number(key),
-        pick: { selection: best.outcome.name, modelProbability: best.probability },
-        valueQualified: false
-      };
-    });
-  });
-  const visibleBotDecisions = [
-    ...botDecisions,
-    ...fallbackDecisions.filter(fallback => !botDecisions.some(decision =>
-      decision.pick &&
-      normalizeTeam(String(decision.market || "").replace(/^Model · /, "")) === normalizeTeam(fallback.market) &&
-      normalizeTeam(decision.category) === normalizeTeam(fallback.category) &&
-      Number(decision.point ?? -1) === Number(fallback.point ?? -1)
-    ))
-  ];
+  // Bot yalnızca sağlayıcının sunduğu gerçek pazarlarla eşleşen seçimleri gösterebilir.
+  const visibleBotDecisions = botDecisions;
   const hasRealOdds = (marketOddsData.results || []).some(result =>
     result.league === match.leagueSlug &&
     normalizeTeam(result.home) === normalizeTeam(match.home) &&
     normalizeTeam(result.away) === normalizeTeam(match.away)
   );
 
-  // Gerçek oranlı pazarlar ve oranı henüz açılmayan model pazarları ayrı gösterilir.
+  // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
   const categories = [
     "Tümü",
     ...new Set(visibleMarkets.map(market => market.category || "Diğer"))
@@ -2300,7 +2244,7 @@ function renderMatch() {
       </div>
 
       <div class="notice">
-        ${hasRealOdds ? "Gerçek bahis oranları mevcut." : "Bu maçın gerçek bahis oranları henüz alınmadı. Geçmiş istatistiklerden hesaplanabilen model tercihleri aşağıda gösterilir; eksik oranlar sonraki API anahtarıyla tamamlanır."}
+        ${hasRealOdds ? "Gerçek bahis oranları mevcut." : "Bu maç için sağlayıcıdan henüz gerçek bahis pazarı alınmadı. API yeni pazar veya oran yayımladığında burada gösterilir."}
       </div>
 
       ${
