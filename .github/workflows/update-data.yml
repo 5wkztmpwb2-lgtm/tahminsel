@@ -31,6 +31,11 @@ jobs:
       - name: Maç verilerini güncelle
         run: node scripts/update-data.js
 
+      - name: BSD alternatif fikstürlerini birleştir
+        run: node scripts/merge-bsd-fixtures.js
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+
       - name: Güncel verileri ve arşivi kaydet
         run: |
           git config user.name "github-actions[bot]"
