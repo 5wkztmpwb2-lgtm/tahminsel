@@ -12,6 +12,7 @@ const playerInsights=read("player-insights.json",{matches:{},teams:{}});
 const MODEL_VERSION="all-markets-v3";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
 const { picksForMatchReview } = require("./match-review.js");
+const { isCompletedMatchForSettlement } = require("./match-settlement.js");
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
 if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
 const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
@@ -310,9 +311,8 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
  return null;
 }
 function outcome(snapshot,match,historyRows=[]){
- const completed=match.completed===true||match.status==="post"||match.status==="Final";
  const hg=Number(match.homeScore),ag=Number(match.awayScore);
- if(!completed||!Number.isFinite(hg)||!Number.isFinite(ag))return null;
+ if(!isCompletedMatchForSettlement(match)||!Number.isFinite(hg)||!Number.isFinite(ag))return null;
  const history=(historyRows||[]).find(row=>norm(row.home)===norm(match.home)&&norm(row.away)===norm(match.away)&&Math.abs(Date.parse(row.date||"")-Date.parse(match.date||""))<36*3600000)||{};
   const rawHtH=match.halfTimeHomeScore??match.htHomeScore??history.ht_home,rawHtA=match.halfTimeAwayScore??match.htAwayScore??history.ht_away;
   const htH=rawHtH===null||rawHtH===undefined||rawHtH===""?NaN:Number(rawHtH),htA=rawHtA===null||rawHtA===undefined||rawHtA===""?NaN:Number(rawHtA);
@@ -376,6 +376,15 @@ for(const result of oddsData.results||[]){
 const candidateMatches=[...candidateMap.values()];
 const matches=[...(latest.matches||[]),...(archive.matches||[]),...candidateMatches];
 const byId=new Map(matches.map(m=>[String(m.id),m]));
+let reopenedInvalidSettlements=0;
+for(const snapshot of file.snapshots){
+ if(snapshot.status!=="settled")continue;
+ const match=byId.get(String(snapshot.matchId));
+ if(!match||isCompletedMatchForSettlement(match))continue;
+ snapshot.status="pending";snapshot.result=null;snapshot.settledAt=null;
+ snapshot.finalScore=null;snapshot.halfTimeScore=null;reopenedInvalidSettlements++;
+}
+
 const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
 const repairedHistoricalNesineMarketNames=repairNesineSnapshotMarketNames(file.snapshots,oddsData.results||[]);
 const PICK_CUTOFF_MS=0; // Başlamamış tüm maçlarda, başlama saatine bakılmaksızın tercih üret.
@@ -526,4 +535,5 @@ write("bot-performance.json",file);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
 
+console.log("Yanlış zamanda sonuçlandırıldığı için yeniden açılan tercihler:",reopenedInvalidSettlements);
 console.log("Eski Nesine performans kayıtlarında pazar adı düzeltildi:",repairedHistoricalNesineMarketNames);
