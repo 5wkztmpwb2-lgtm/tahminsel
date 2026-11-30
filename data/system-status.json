@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T23:20:44.794Z",
+  "generatedAt": "2026-11-30T23:23:02.274Z",
   "overallStatus": "success",
   "freshness": [
     {
@@ -9,44 +9,140 @@
       "updatedAt": "2026-11-30T23:10:31.449Z",
       "maxAgeHours": 12,
       "status": "success",
-      "ageMinutes": 10
+      "ageMinutes": 13
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-11-30T23:16:02.333Z",
+      "updatedAt": "2026-11-30T23:19:53.327Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 5
+      "ageMinutes": 3
     },
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-11-30T23:16:33.639Z",
+      "updatedAt": "2026-11-30T23:20:23.467Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 4
+      "ageMinutes": 3
     },
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-11-30T23:16:39.713Z",
+      "updatedAt": "2026-11-30T23:20:30.817Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 4
+      "ageMinutes": 3
     }
   ],
   "operations": [
+    {
+      "id": 46536081524,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-11-30T23:22:49Z",
+      "updatedAt": "2026-11-30T23:22:55Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536081524"
+    },
+    {
+      "id": 46536079974,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-11-30T23:22:49Z",
+      "updatedAt": "2026-11-30T23:22:55Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536079974"
+    },
+    {
+      "id": 46536073850,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "createdAt": "2026-11-30T23:22:46Z",
+      "updatedAt": "2026-11-30T23:22:59Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536073850"
+    },
+    {
+      "id": 46536073796,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "createdAt": "2026-11-30T23:22:46Z",
+      "updatedAt": "2026-11-30T23:22:51Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536073796"
+    },
+    {
+      "id": 46536068021,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "createdAt": "2026-11-30T23:22:44Z",
+      "updatedAt": "2026-11-30T23:22:49Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536068021"
+    },
+    {
+      "id": 46536067955,
+      "name": "Tahminsel BSD Oranlarını Manuel Güncelle",
+      "label": "Bahis oranları",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-11-30T23:22:44Z",
+      "updatedAt": "2026-11-30T23:22:48Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536067955"
+    },
+    {
+      "id": 46536066858,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "createdAt": "2026-11-30T23:22:44Z",
+      "updatedAt": "2026-11-30T23:22:52Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536066858"
+    },
+    {
+      "id": 46535769997,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T23:20:48Z",
+      "updatedAt": "2026-11-30T23:21:44Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535769997"
+    },
     {
       "id": 46535751951,
       "name": "pages build and deployment",
       "label": "pages build and deployment",
       "branch": "main",
       "event": "dynamic",
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "cancelled",
       "createdAt": "2026-11-30T23:20:41Z",
-      "updatedAt": "2026-11-30T23:20:41Z",
+      "updatedAt": "2026-11-30T23:20:52Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535751951"
     },
     {
@@ -55,10 +151,10 @@
       "label": "pages build and deployment",
       "branch": "main",
       "event": "dynamic",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "cancelled",
       "createdAt": "2026-11-30T23:20:22Z",
-      "updatedAt": "2026-11-30T23:20:30Z",
+      "updatedAt": "2026-11-30T23:20:47Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535703273"
     },
     {
@@ -67,10 +163,10 @@
       "label": "Otomatik testler",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-11-30T23:20:13Z",
-      "updatedAt": "2026-11-30T23:20:18Z",
+      "updatedAt": "2026-11-30T23:21:33Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535678002"
     },
     {
@@ -223,10 +319,10 @@
       "label": "Otomatik testler",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-11-30T23:19:18Z",
-      "updatedAt": "2026-11-30T23:19:21Z",
+      "updatedAt": "2026-11-30T23:20:57Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535545036"
     },
     {
@@ -247,10 +343,10 @@
       "label": "Bahis oranları",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-11-30T23:19:16Z",
-      "updatedAt": "2026-11-30T23:19:20Z",
+      "updatedAt": "2026-11-30T23:20:43Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535539918"
     },
     {
@@ -259,10 +355,10 @@
       "label": "Otomatik testler",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-11-30T23:19:16Z",
-      "updatedAt": "2026-11-30T23:19:19Z",
+      "updatedAt": "2026-11-30T23:20:55Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535539639"
     },
     {
@@ -300,103 +396,7 @@
       "createdAt": "2026-11-30T23:18:47Z",
       "updatedAt": "2026-11-30T23:20:32Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535467500"
-    },
-    {
-      "id": 46535459299,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "createdAt": "2026-11-30T23:18:44Z",
-      "updatedAt": "2026-11-30T23:18:49Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535459299"
-    },
-    {
-      "id": 46535458671,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-11-30T23:18:43Z",
-      "updatedAt": "2026-11-30T23:20:13Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535458671"
-    },
-    {
-      "id": 46535454257,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "createdAt": "2026-11-30T23:18:41Z",
-      "updatedAt": "2026-11-30T23:18:46Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535454257"
-    },
-    {
-      "id": 46535453075,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-11-30T23:18:41Z",
-      "updatedAt": "2026-11-30T23:20:01Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535453075"
-    },
-    {
-      "id": 46535447480,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-11-30T23:18:38Z",
-      "updatedAt": "2026-11-30T23:20:15Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535447480"
-    },
-    {
-      "id": 46535446018,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "createdAt": "2026-11-30T23:18:38Z",
-      "updatedAt": "2026-11-30T23:18:44Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535446018"
-    },
-    {
-      "id": 46535392534,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-11-30T23:18:16Z",
-      "updatedAt": "2026-11-30T23:19:35Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535392534"
-    },
-    {
-      "id": 46535391214,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "createdAt": "2026-11-30T23:18:15Z",
-      "updatedAt": "2026-11-30T23:18:45Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535391214"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-11-30T23:10:31.449Z\",\"success\"],[\"odds\",\"2026-11-30T23:16:02.333Z\",\"success\"],[\"bot\",\"2026-11-30T23:16:33.639Z\",\"success\"],[\"coupons\",\"2026-11-30T23:16:39.713Z\",\"success\"]],\"operations\":[[46535751951,\"queued\",null,\"2026-11-30T23:20:41Z\"],[46535703273,\"in_progress\",null,\"2026-11-30T23:20:30Z\"],[46535678002,\"in_progress\",null,\"2026-11-30T23:20:18Z\"],[46535677106,\"completed\",\"cancelled\",\"2026-11-30T23:20:26Z\"],[46535669268,\"completed\",\"cancelled\",\"2026-11-30T23:20:15Z\"],[46535668983,\"completed\",\"cancelled\",\"2026-11-30T23:20:15Z\"],[46535647083,\"completed\",\"cancelled\",\"2026-11-30T23:20:13Z\"],[46535645028,\"completed\",\"cancelled\",\"2026-11-30T23:20:13Z\"],[46535644174,\"completed\",\"cancelled\",\"2026-11-30T23:20:03Z\"],[46535639460,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535638404,\"completed\",\"cancelled\",\"2026-11-30T23:20:01Z\"],[46535598741,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535598415,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535569071,\"completed\",\"cancelled\",\"2026-11-30T23:19:43Z\"],[46535568264,\"completed\",\"cancelled\",\"2026-11-30T23:19:43Z\"],[46535545036,\"in_progress\",null,\"2026-11-30T23:19:21Z\"],[46535544507,\"completed\",\"cancelled\",\"2026-11-30T23:19:31Z\"],[46535539918,\"in_progress\",null,\"2026-11-30T23:19:20Z\"],[46535539639,\"in_progress\",null,\"2026-11-30T23:19:19Z\"],[46535537577,\"completed\",\"cancelled\",\"2026-11-30T23:19:21Z\"],[46535467524,\"completed\",\"cancelled\",\"2026-11-30T23:19:21Z\"],[46535467500,\"completed\",\"success\",\"2026-11-30T23:20:32Z\"],[46535459299,\"completed\",\"cancelled\",\"2026-11-30T23:18:49Z\"],[46535458671,\"completed\",\"success\",\"2026-11-30T23:20:13Z\"],[46535454257,\"completed\",\"cancelled\",\"2026-11-30T23:18:46Z\"],[46535453075,\"completed\",\"success\",\"2026-11-30T23:20:01Z\"],[46535447480,\"completed\",\"success\",\"2026-11-30T23:20:15Z\"],[46535446018,\"completed\",\"cancelled\",\"2026-11-30T23:18:44Z\"],[46535392534,\"completed\",\"success\",\"2026-11-30T23:19:35Z\"],[46535391214,\"completed\",\"cancelled\",\"2026-11-30T23:18:45Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-11-30T23:10:31.449Z\",\"success\"],[\"odds\",\"2026-11-30T23:19:53.327Z\",\"success\"],[\"bot\",\"2026-11-30T23:20:23.467Z\",\"success\"],[\"coupons\",\"2026-11-30T23:20:30.817Z\",\"success\"]],\"operations\":[[46536081524,\"in_progress\",null,\"2026-11-30T23:22:55Z\"],[46536079974,\"in_progress\",null,\"2026-11-30T23:22:55Z\"],[46536073850,\"completed\",\"cancelled\",\"2026-11-30T23:22:59Z\"],[46536073796,\"completed\",\"cancelled\",\"2026-11-30T23:22:51Z\"],[46536068021,\"completed\",\"cancelled\",\"2026-11-30T23:22:49Z\"],[46536067955,\"in_progress\",null,\"2026-11-30T23:22:48Z\"],[46536066858,\"completed\",\"cancelled\",\"2026-11-30T23:22:52Z\"],[46535769997,\"completed\",\"success\",\"2026-11-30T23:21:44Z\"],[46535751951,\"completed\",\"cancelled\",\"2026-11-30T23:20:52Z\"],[46535703273,\"completed\",\"cancelled\",\"2026-11-30T23:20:47Z\"],[46535678002,\"completed\",\"success\",\"2026-11-30T23:21:33Z\"],[46535677106,\"completed\",\"cancelled\",\"2026-11-30T23:20:26Z\"],[46535669268,\"completed\",\"cancelled\",\"2026-11-30T23:20:15Z\"],[46535668983,\"completed\",\"cancelled\",\"2026-11-30T23:20:15Z\"],[46535647083,\"completed\",\"cancelled\",\"2026-11-30T23:20:13Z\"],[46535645028,\"completed\",\"cancelled\",\"2026-11-30T23:20:13Z\"],[46535644174,\"completed\",\"cancelled\",\"2026-11-30T23:20:03Z\"],[46535639460,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535638404,\"completed\",\"cancelled\",\"2026-11-30T23:20:01Z\"],[46535598741,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535598415,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535569071,\"completed\",\"cancelled\",\"2026-11-30T23:19:43Z\"],[46535568264,\"completed\",\"cancelled\",\"2026-11-30T23:19:43Z\"],[46535545036,\"completed\",\"success\",\"2026-11-30T23:20:57Z\"],[46535544507,\"completed\",\"cancelled\",\"2026-11-30T23:19:31Z\"],[46535539918,\"completed\",\"success\",\"2026-11-30T23:20:43Z\"],[46535539639,\"completed\",\"success\",\"2026-11-30T23:20:55Z\"],[46535537577,\"completed\",\"cancelled\",\"2026-11-30T23:19:21Z\"],[46535467524,\"completed\",\"cancelled\",\"2026-11-30T23:19:21Z\"],[46535467500,\"completed\",\"success\",\"2026-11-30T23:20:32Z\"]]}"
 }
