@@ -47,6 +47,7 @@ jobs:
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
 
+# Oyuncu olay adayları ve tekilleştirilmiş takım geçmişi değişince veri seti yeniden üretilir.
       - name: Oyuncu gol, asist ve kart tahminlerini hesapla
         run: node scripts/build-player-insights.js
 
