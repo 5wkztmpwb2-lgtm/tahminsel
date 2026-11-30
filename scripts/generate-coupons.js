@@ -2,6 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const engine = require("./coupon-engine.js");
+const { readJson: readStoredJson } = require("./performance-storage.js");
 const DATA = path.join(process.cwd(), "data");
 const read = (name, fallback) => fs.existsSync(path.join(DATA, name))
   ? JSON.parse(fs.readFileSync(path.join(DATA, name), "utf8"))
@@ -15,7 +16,7 @@ const dateInIstanbul = date => {
   return get("year") + "-" + get("month") + "-" + get("day");
 };
 
-const performance = read("bot-performance.json", { snapshots: [] });
+const performance = readStoredJson(DATA, "bot-performance.json", { snapshots: [] });
 const store = read("coupons.json", { version: 1, generatedAt: null, coupons: [], archive: [] });
 store.coupons = Array.isArray(store.coupons) ? store.coupons : [];
 store.archive = Array.isArray(store.archive) ? store.archive : [];
