@@ -16,6 +16,8 @@ function validData(dir) {
   write(dir, "leagues.json", { leagues: [] });
   write(dir, "bot-performance.json", { snapshots: [] });
   write(dir, "bot-performance-summary.json", { summary: {} });
+  write(dir, "coupons.json", { coupons: [], archive: [] });
+  write(dir, "system-status.json", { overallStatus: "success", generatedAt: "2026-12-01T00:00:00Z" });
 }
 try {
   const good = path.join(root, "good");
