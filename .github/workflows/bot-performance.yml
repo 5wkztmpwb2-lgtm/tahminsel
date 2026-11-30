@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - "scripts/update-bot-performance.js"
+      - "scripts/coupon-engine.js"
+      - "scripts/generate-coupons.js"
       - "scripts/nesine-market-odds.js"
       - "scripts/market-name-repair.js"
       - "scripts/test-player-bet-performance.js"
@@ -37,11 +39,13 @@ jobs:
           node-version: 20
       - name: Bot tercihlerini kaydet ve sonuçları işle
         run: node scripts/update-bot-performance.js
+      - name: Günlük sistem kuponlarını üret ve sonuçlandır
+        run: node scripts/generate-coupons.js
       - name: Merkezi performans verisini kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bot-performance.json data/bot-performance-summary.json
+          git add data/bot-performance.json data/bot-performance-summary.json data/coupons.json
           git diff --cached --quiet || git commit -m "Tahminsel bot başarı takibi güncellemesi"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
