@@ -123,6 +123,10 @@ async function main() {
     } else {
       match.iddaaEventId = String(event.i);
     }
+    const eventId = String(event.i);
+    const previous = resultMap.get("iddaa|" + eventId);
+    const hasStoredMarkets = Boolean(previous?.bookmakers?.some(book => (book.markets || []).some(market => (market.outcomes || []).length)));
+    if (hasStoredMarkets) continue;
     matchedEvents++;
 
     let eventMarkets = event.m || [];
