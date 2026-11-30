@@ -1019,6 +1019,8 @@ async function main() {
     return {
       id: String(match.id),
       league: match.league,
+      country: match.country || null,
+      leagueName: match.leagueName || null,
       leagueSlug: match.leagueSlug,
       home: match.home,
       away: match.away,
@@ -1050,6 +1052,8 @@ async function main() {
       id: match.id,
       eventId: match.eventId,
       league: match.league,
+      country: match.country || null,
+      leagueName: match.leagueName || null,
       leagueSlug: match.leagueSlug,
       home: match.home,
       away: match.away,
