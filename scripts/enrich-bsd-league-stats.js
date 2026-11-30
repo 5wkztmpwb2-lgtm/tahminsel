@@ -6,7 +6,7 @@ const path = require("node:path");
 const BASE = "https://sports.bzzoiro.com/api/v2";
 const KEY = process.env.BSD_API_KEY;
 const DATA = path.join(process.cwd(), "data");
-const TARGETS = ["den.1", "nor.1"];
+const TARGETS = ["den.1", "nor.1", "nor.2", "nor.3", "swe.2", "ned.2", "por.2"];
 const RETRY_MS = 24 * 60 * 60 * 1000;
 
 const FIELD_DEFS = [
@@ -236,9 +236,28 @@ function providerLeagueMatch(provider, config) {
   const name = provider.name || provider.display_name || "";
   const c = normalize(country);
   const n = normalize(name);
-  if (config.slug === "den.1") return c.includes("denmark") && (n.includes("superliga"));
+  if (config.slug === "den.1") return c.includes("denmark") && n.includes("superliga");
   if (config.slug === "nor.1") return c.includes("norway") && n === "eliteserien";
+  if (config.slug === "nor.2") return c.includes("norway") && (n.includes("obosligaen") || n.includes("1division") || n.includes("firstdivision"));
+  if (config.slug === "nor.3") return c.includes("norway") && (n.includes("3division") || n.includes("thirddivision"));
+  if (config.slug === "swe.2") return c.includes("sweden") && n.includes("superettan");
+  if (config.slug === "ned.2") return c.includes("netherlands") && (n.includes("eerstedivisie") || n.includes("keukenkampioendivisie"));
+  if (config.slug === "por.2") return c.includes("portugal") && (n.includes("ligaportugal2") || n.includes("segundaliga") || n.includes("segunda"));
   return false;
+}
+function hasArchiveStatsGap(match) {
+  const teams = match?.statistics?.teamStatistics || [];
+  const findTeam = name => teams.find(team => normalize(team.team) === normalize(name));
+  const home = findTeam(match.home);
+  const away = findTeam(match.away);
+  if (!home || !away) return true;
+  const statNames = [...new Set(FIELD_DEFS
+    .filter(([, side]) => side === "home" || side === "away")
+    .map(([, , name]) => name))];
+  return [home, away].some(team => statNames.some(name => {
+    const stat = (team.statistics || []).find(item => String(item.name) === name);
+    return !stat || number(stat.value) === null;
+  }));
 }
 async function runPool(items, worker, concurrency = 4) {
   const results = [];
@@ -287,17 +306,18 @@ async function main() {
   for (const slug of TARGETS) {
     const league = (config.leagues || []).find(item => item.slug === slug);
     if (!league) continue;
-    const providerLeague = providerLeagues.find(item => providerLeagueMatch(item, league));
-    if (!providerLeague?.id) {
+    const providerLeagueMatches = providerLeagues.filter(item => providerLeagueMatch(item, league) && item.id != null);
+    if (!providerLeagueMatches.length) {
       summaries.push({ league: slug, status: "provider_league_not_found" });
       continue;
     }
-    const events = await getPages("/events/", {
+    const eventPages = await Promise.all(providerLeagueMatches.map(providerLeague => getPages("/events/", {
       league_id: providerLeague.id,
       status: "finished",
       date_from: from,
       date_to: today
-    });
+    })));
+    const events = [...new Map(eventPages.flat().map(event => [String(event.id), event])).values()];
     const rows = Array.isArray(statsHistory[slug]) ? statsHistory[slug] : [];
     let rowsEnriched = 0;
     let archiveEnriched = 0;
@@ -317,8 +337,13 @@ async function main() {
     }
     const candidates = events.filter(event => {
       const row = rows.find(item => sameFixture(item, event));
-      return row && !hasRecentAttempt(row, Date.now(), attempts[String(event.id)]) &&
-        FIELD_DEFS.some(([field]) => row[field] === null || row[field] === undefined || row[field] === "");
+      const archiveMatch = archiveMatches.find(match => match.leagueSlug === slug && sameFixture(match, event));
+      const rowNeedsStats = row && FIELD_DEFS.some(([field]) =>
+        row[field] === null || row[field] === undefined || row[field] === ""
+      );
+      const archiveNeedsStats = archiveMatch && hasArchiveStatsGap(archiveMatch);
+      return (rowNeedsStats || archiveNeedsStats) &&
+        !hasRecentAttempt(row, Date.now(), attempts[String(event.id)]);
     });
     const { results, failures } = await runPool(candidates, async event => {
       const payload = await getJSON("/events/" + encodeURIComponent(event.id) + "/stats/");
@@ -348,8 +373,16 @@ async function main() {
     }
     const detailCandidates = events.filter(event => {
       const row = rows.find(item => sameFixture(item, event));
-      return row && (row.ht_home === null || row.ht_home === undefined || row.ht_home === "" ||
-        row.ht_away === null || row.ht_away === undefined || row.ht_away === "") &&
+      const archiveMatch = archiveMatches.find(match => match.leagueSlug === slug && sameFixture(match, event));
+      const rowNeedsHalfTime = row && (
+        row.ht_home === null || row.ht_home === undefined || row.ht_home === "" ||
+        row.ht_away === null || row.ht_away === undefined || row.ht_away === ""
+      );
+      const archiveNeedsHalfTime = archiveMatch && (
+        archiveMatch.ht_home === null || archiveMatch.ht_home === undefined ||
+        archiveMatch.ht_away === null || archiveMatch.ht_away === undefined
+      );
+      return (rowNeedsHalfTime || archiveNeedsHalfTime) &&
         !hasRecentDetailAttempt(attempts[String(event.id)]);
     });
     const detailRun = await runPool(detailCandidates, async event => ({
@@ -404,7 +437,7 @@ async function main() {
     statsHistory[slug] = rows;
     summaries.push({
       league: slug,
-      providerLeagueId: providerLeague.id,
+      providerLeagueIds: providerLeagueMatches.map(item => item.id),
       finishedEvents: events.length,
       matchedRows: candidates.length,
       statsRequests: results.length + failures.length,
@@ -490,6 +523,6 @@ if (require.main === module) {
   main().catch(error => { console.error("BSD istatistik zenginleştirme hatası:", error); process.exit(1); });
 }
 module.exports = {
-  normalize, number, getPath, eventDate, sameFixture, statsFields,
+  normalize, number, getPath, eventDate, sameFixture, providerLeagueMatch, hasArchiveStatsGap, statsFields,
   enrichHistoryRow, buildTeamStats, mergeTeamStatistics, mergeArchiveStatistics, hasRecentAttempt, hasRecentDetailAttempt, extractHalfTimeScore
 };
