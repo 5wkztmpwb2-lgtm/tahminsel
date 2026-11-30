@@ -49,6 +49,7 @@ assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /BUGÜNÜN KUPON R
 const marketOddsWorkflow = fs.readFileSync(".github/workflows/market-odds.yml", "utf8");
 assert.ok(marketOddsWorkflow.includes('cron: "*/15 * * * *"'), "Gerçek bahis oranları 15 dakikada bir yenilenmeli.");
 const performanceWorkflow = fs.readFileSync(".github/workflows/bot-performance.yml", "utf8");
+assert.match(fs.readFileSync(".github/workflows/discover-markets.yml", "utf8"), /push:\n    branches: \[main\]/, "Oran toplayıcıları özellik dallarındaki her committe gereksiz yere çalışmamalı.");
 assert.ok(performanceWorkflow.includes('cron: "7,22,37,52 * * * *"'), "Bot başarı hattı 15 dakikada bir çalışmalı.");
 assert.ok(performanceWorkflow.includes("run: node scripts/nesine-market-odds.js"), "Nesine ana oranları 15 dakikalık bot hattında yenilenmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /function couponMarketLabel/, "İlk yarı ev/deplasman gol kuponu doğru taraf adıyla gösterilmeli.");
