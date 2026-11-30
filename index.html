@@ -815,6 +815,7 @@ function calculateGoalModel(match, rows) {
   let over15 = 0;
   let over25 = 0;
   let over35 = 0;
+  let over55 = 0;
   let btts = 0;
 
   for (let home = 0; home <= 10; home++) {
@@ -831,6 +832,7 @@ function calculateGoalModel(match, rows) {
       if (total >= 2) over15 += probability;
       if (total >= 3) over25 += probability;
       if (total >= 4) over35 += probability;
+      if (total >= 6) over55 += probability;
 
       if (home > 0 && away > 0) {
         btts += probability;
@@ -852,6 +854,9 @@ function calculateGoalModel(match, rows) {
     over35,
     under35: 1 - over35,
 
+    over55,
+    under55: 1 - over55,
+
     btts,
     noBtts: 1 - btts,
 
@@ -863,6 +868,55 @@ function calculateGoalModel(match, rows) {
     awaySamples: estimate.nAway
   };
 }
+function buildHalfTimeFullTimeMarket(match, rows) {
+  if (!Array.isArray(rows) || rows.length < 20) return null;
+
+  const first = estimateMatchStat(match, rows, "ht_home", "ht_away");
+  const second = estimateMatchStat(match, rows, "sh_home", "sh_away");
+
+  if (
+    !first || !second ||
+    Math.min(first.nHome, first.nAway, second.nHome, second.nAway) < 8
+  ) return null;
+
+  const lambdas = [
+    Math.max(0.05, Math.min(3.5, first.home)),
+    Math.max(0.05, Math.min(3.5, first.away)),
+    Math.max(0.05, Math.min(4.5, second.home)),
+    Math.max(0.05, Math.min(4.5, second.away))
+  ];
+
+  const result = { "1/1": 0, "1/X": 0, "1/2": 0, "X/1": 0, "X/X": 0, "X/2": 0, "2/1": 0, "2/X": 0, "2/2": 0 };
+  const outcome = (home, away) => home > away ? "1" : home < away ? "2" : "X";
+
+  for (let hh = 0; hh <= 8; hh++) {
+    for (let ha = 0; ha <= 8; ha++) {
+      const halfProbability = poisson(lambdas[0], hh) * poisson(lambdas[1], ha);
+      for (let sh = 0; sh <= 8; sh++) {
+        for (let sa = 0; sa <= 8; sa++) {
+          const probability = halfProbability * poisson(lambdas[2], sh) * poisson(lambdas[3], sa);
+          const key = outcome(hh, ha) + "/" + outcome(hh + sh, ha + sa);
+          result[key] += probability;
+        }
+      }
+    }
+  }
+
+  const total = Object.values(result).reduce((sum, value) => sum + value, 0);
+  if (!Number.isFinite(total) || total <= 0) return null;
+
+  return {
+    category: "İY/MS",
+    name: "Model · İY/MS",
+    source: "İlk ve ikinci yarı gol dağılımı",
+    marketKey: "halftime_fulltime",
+    samples: Math.min(first.nHome, first.nAway, second.nHome, second.nAway),
+    outcomes: Object.entries(result).map(([name, value]) =>
+      makeOutcome(name, value / total)
+    )
+  };
+}
+
 function buildCorrectScoreMarket(match, rows, half) {
   if (!Array.isArray(rows) || rows.length < 8) return null;
 
@@ -1019,6 +1073,10 @@ function statsMarkets(match, rows) {
   if (firstHalfScoreMarket) {
     markets.push(firstHalfScoreMarket);
   }
+
+  const halfTimeFullTimeMarket = buildHalfTimeFullTimeMarket(match, rows);
+  if (halfTimeFullTimeMarket) markets.push(halfTimeFullTimeMarket);
+
   function addTotal(category, name, homeField, awayField, lines) {
     const estimate = estimateMatchStat(
       match,
@@ -1194,7 +1252,8 @@ function getOddsMarkets(match, modelMarkets) {
       for (const sourceOutcome of sourceMarket.outcomes || []) {
         const point = sourceOutcome.point ?? null;
         if (point !== null && Math.abs(point * 2 - Math.round(point * 2)) > 0.000001) continue;
-        if (["totals", "alternate_totals", "totals_h1", "alternate_totals_h1", "alternate_totals_h2"].includes(sourceMarket.key) && ![0.5, 1.5, 2.5, 3.5].includes(Number(point))) continue;
+        if (["totals", "alternate_totals"].includes(sourceMarket.key) && ![0.5, 1.5, 2.5, 3.5, 5.5].includes(Number(point))) continue;
+        if (["totals_h1", "alternate_totals_h1", "alternate_totals_h2"].includes(sourceMarket.key) && ![0.5, 1.5, 2.5, 3.5].includes(Number(point))) continue;
         const key = [sourceMarket.key, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
         if (!aggregate.has(key)) aggregate.set(key, {
           marketKey: sourceMarket.key,
@@ -1441,7 +1500,9 @@ function getMarkets(match) {
         makeOutcome("Üst 2.5", model.over25),
         makeOutcome("Alt 2.5", model.under25),
         makeOutcome("Üst 3.5", model.over35),
-        makeOutcome("Alt 3.5", model.under35)
+        makeOutcome("Alt 3.5", model.under35),
+        makeOutcome("Üst 5.5 · 6+ Gol", model.over55),
+        makeOutcome("Alt 5.5 · 0-5 Gol", model.under55)
       ]
     });
 
