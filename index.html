@@ -1335,65 +1335,58 @@ function buildHalfTimeFullTimeMarket(match, rows, feature, distribution) {
   };
 }
 
-function buildCorrectScoreMarket(match, rows, half) {
-  if (!Array.isArray(rows) || !rows.length) return null;
-
-  const homeField = half === 1 ? "ht_home" : "ft_home";
-  const awayField = half === 1 ? "ht_away" : "ft_away";
-
-  const estimate = estimateMatchStat(
-    match,
-    rows,
-    homeField,
-    awayField
-  );
-
-  if (
-    !estimate ||
-    estimate.nHome < 1 ||
-    estimate.nAway < 1
-  ) {
-    return null;
+function buildCorrectScoreMarket(match, rows, half, distribution) {
+  const dist = distribution || buildGoalDistribution(match, rows, null);
+  if (!dist) return null;
+  const outcomes = new Map();
+  for (const cell of dist.cells) {
+    const homeGoals = half === 1 ? cell.hh : cell.hh + cell.sh;
+    const awayGoals = half === 1 ? cell.ha : cell.ha + cell.sa;
+    const key = homeGoals + ":" + awayGoals;
+    outcomes.set(key, (outcomes.get(key) || 0) + cell.probability);
   }
-
-  const expectedHome = Math.max(
-    0.05,
-    Math.min(4.5, estimate.home)
-  );
-
-  const expectedAway = Math.max(
-    0.05,
-    Math.min(4.5, estimate.away)
-  );
-
-  const outcomes = [];
-
-  for (let homeGoals = 0; homeGoals <= 8; homeGoals++) {
-    for (let awayGoals = 0; awayGoals <= 8; awayGoals++) {
-      const probability =
-        poisson(expectedHome, homeGoals) *
-        poisson(expectedAway, awayGoals);
-
-      outcomes.push(
-        makeOutcome(
-          `${match.home}:${homeGoals}|${match.away}:${awayGoals}`,
-          probability
-        )
-      );
-    }
-  }
-
   return {
     category: half === 1 ? "İlk Yarı Doğru Skor" : "Doğru Skor",
-    name: half === 1
-      ? "Model · İlk Yarı Doğru Skor"
-      : "Model · Doğru Skor",
-    source: "Geçmiş maç skorlarından Poisson modeli",
-    samples: Math.min(estimate.nHome, estimate.nAway),
+    name: half === 1 ? "Model · İlk Yarı Doğru Skor" : "Model · Doğru Skor",
+    source: "Ortak ilk/ikinci yarı skor olasılık dağılımı",
+    samples: dist.samples,
     marketKey: half === 1 ? "correct_score_h1" : "correct_score",
-    outcomes
+    outcomeCount: outcomes.size,
+    outcomes: [...outcomes.entries()].map(([score, probability]) =>
+      makeOutcome(
+        half === 1
+          ? `${match.home}:${score.split(":")[0]}|${match.away}:${score.split(":")[1]}`
+          : `${match.home}:${score.split(":")[0]}|${match.away}:${score.split(":")[1]}`,
+        probability
+      )
+    )
   };
 }
+function buildHalfResultMarket(match, rows, half, distribution) {
+  const dist = distribution || buildGoalDistribution(match, rows, null);
+  if (!dist) return null;
+  let homeWin = 0, draw = 0, awayWin = 0;
+  for (const cell of dist.cells) {
+    const home = half === 1 ? cell.hh : cell.sh;
+    const away = half === 1 ? cell.ha : cell.sa;
+    if (home > away) homeWin += cell.probability;
+    else if (home === away) draw += cell.probability;
+    else awayWin += cell.probability;
+  }
+  return {
+    category: half === 1 ? "İlk Yarı" : "İkinci Yarı",
+    name: half === 1 ? "Model · İlk Yarı Maç Sonucu" : "Model · İkinci Yarı Maç Sonucu",
+    source: "Ortak ilk/ikinci yarı skor olasılık dağılımı",
+    samples: dist.samples,
+    outcomeCount: 3,
+    outcomes: [
+      makeOutcome("Ev Sahibi", homeWin),
+      makeOutcome("Beraberlik", draw),
+      makeOutcome("Deplasman", awayWin)
+    ]
+  };
+}
+
 function teamVenueRate(rows, team, venue, callback) {
   const key = normalizeTeam(team);
 
@@ -1507,13 +1500,15 @@ function statsMarkets(match, rows, feature, goalDistribution) {
   const correctScoreMarket = buildCorrectScoreMarket(
     match,
     rows,
-    0
+    0,
+    goalDistribution
   );
 
   const firstHalfScoreMarket = buildCorrectScoreMarket(
     match,
     rows,
-    1
+    1,
+    goalDistribution
   );
 
   if (correctScoreMarket) {
@@ -1526,8 +1521,8 @@ function statsMarkets(match, rows, feature, goalDistribution) {
 
   const halfTimeFullTimeMarket = buildHalfTimeFullTimeMarket(match, rows, feature, goalDistribution);
   if (halfTimeFullTimeMarket) markets.push(halfTimeFullTimeMarket);
-  const firstHalfResult = buildHalfResultMarket(match, rows, 1);
-  const secondHalfResult = buildHalfResultMarket(match, rows, 2);
+  const firstHalfResult = buildHalfResultMarket(match, rows, 1, goalDistribution);
+  const secondHalfResult = buildHalfResultMarket(match, rows, 2, goalDistribution);
   if (firstHalfResult) markets.push(firstHalfResult);
   if (secondHalfResult) markets.push(secondHalfResult);
 
