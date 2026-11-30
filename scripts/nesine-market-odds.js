@@ -262,7 +262,30 @@ function marketNameOf(market, group, fallbackId) {
   return direct || fallbackName || groupName || ("Nesine Pazarı " + fallbackId);
 }
 
-function backfillStoredMarketNames(rows, marketGroups) {
+function buildObservedMarketNameIndex(events, marketGroups) {
+  const names = new Map();
+  const conflicts = new Set();
+  for (const event of events || []) {
+    const markets = Array.isArray(event?.MA) ? event.MA : Array.isArray(event?.MSA) ? event.MSA : [];
+    for (const market of markets) {
+      const id = market?.MST ?? market?.NO;
+      if (id === undefined || id === null) continue;
+      const group = resolveMarketGroup(market, marketGroups);
+      const name = marketNameOf(market, group, id);
+      if (!name || isGenericMarketName(name)) continue;
+      const key = String(id);
+      if (names.has(key) && names.get(key) !== name) {
+        names.delete(key);
+        conflicts.add(key);
+      } else if (!conflicts.has(key)) {
+        names.set(key, name);
+      }
+    }
+  }
+  return names;
+}
+
+function backfillStoredMarketNames(rows, marketGroups, observedNames = new Map()) {
   let updated = 0;
   for (const row of rows || []) {
     for (const book of row.bookmakers || []) {
@@ -367,7 +390,7 @@ async function main() {
   const odds = read(ODDS_PATH, { results: [], failures: [] });
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
   const existingNesine = (odds.results || []).filter(row => row.sourceProvider === "Nesine");
-  const repairedStoredMarketNames = backfillStoredMarketNames(existingNesine, marketGroups);
+  const observedMarketNames = buildObservedMarketNameIndex(events, marketGroups);\n  const repairedStoredMarketNames = backfillStoredMarketNames(existingNesine, marketGroups, observedMarketNames);
   const storedNesineMarketIds = [...new Set(existingNesine.flatMap(row =>
     (row.bookmakers || []).flatMap(book => (book.markets || []).map(market =>
       String(market.key || "").replace(/^nesine_market_/, "")
