@@ -16,6 +16,14 @@ self.addEventListener("install", event => {
   event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type:"window", includeUncontrolled:true }).then(clients => {
+    const existing = clients.find(client => client.url.startsWith(self.registration.scope));
+    return existing ? existing.focus() : self.clients.openWindow(new URL("./", self.registration.scope).href);
+  }));
+});
+
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("tahminsel-") && key !== VERSION).map(key => caches.delete(key))))
