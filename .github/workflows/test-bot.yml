@@ -34,6 +34,12 @@ jobs:
       - name: Ana arayüz JavaScript sözdizimi
         run: node scripts/test-index-syntax.js
 
+      - name: Sistem durumu testleri
+        run: node scripts/test-system-status.js
+
+      - name: Yedekleme ve geri yükleme testleri
+        run: node scripts/test-data-backup.js
+
       - name: Veri hattı JavaScript sözdizimi
         run: |
           node --check scripts/update-data.js
@@ -68,6 +74,8 @@ jobs:
           node --check scripts/test-market-name-repair.js
           node --check scripts/test-bot-performance-category.js
           node --check scripts/test-player-bet-performance.js
+          node --check scripts/system-status.js
+          node --check scripts/verify-data-backup.js
           node --check scripts/build-match-features.js
           node --check scripts/audit-league-metadata.js
           node --check scripts/test-team-league-identity.js
