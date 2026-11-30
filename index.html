@@ -2498,7 +2498,7 @@ function isKnownLeagueMatch(match) {
 
 function renderMatches() {
   const all = getMatches().filter(match => {
-    if (!isKnownLeagueMatch(match)) return false;
+    if (isKnownLeagueMatch(match) === false) return false;
     if (selectedLeague !== null) return String(match.leagueSlug) === String(selectedLeague);
     if (selectedCountry !== null) return getMatchCountry(match) === selectedCountry;
     return true;
