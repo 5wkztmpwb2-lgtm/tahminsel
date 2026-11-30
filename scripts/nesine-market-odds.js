@@ -347,6 +347,7 @@ async function main() {
   const now = Date.now();
   const matched = [];
   let footballEvents = 0, marketCount = 0, outcomeCount = 0, addedFixtures = 0;
+  let refreshedExistingNesine = 0;
   const metadataDiagnostics = [];
 
   for (const event of events) {
@@ -438,6 +439,7 @@ async function main() {
     marketCount += markets.length;
     outcomeCount += markets.reduce((sum, market) => sum + market.outcomes.length, 0);
     if (storedRow) {
+      refreshedExistingNesine++;
       const bookmaker = (storedRow.bookmakers || []).find(book => book.key === "nesine") || storedRow.bookmakers?.[0];
       if (bookmaker) bookmaker.markets = markets;
       storedRow.requestedMarkets = markets.map(market => market.key);
@@ -509,6 +511,7 @@ async function main() {
   console.log("Daha önce oranı alınmış maçlar atlandı:", existingNesine.length);
   console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
   console.log("Önceden kaydedilmiş Nesine pazar adları düzeltildi:", repairedStoredMarketNames);
+  console.log("Pazar sözlüğüyle yeniden işlenen eski Nesine maçları:", refreshedExistingNesine);
   console.log("Oranlı maç:", matched.length, "yeni fikstür:", addedFixtures);
   if (metadataDiagnostics.length) console.log("NESİNE ÜLKE/LİG ALANI TEŞHİS ÖRNEKLERİ:", JSON.stringify(metadataDiagnostics, null, 2));
   for (const row of matched.slice(0, 12)) {
