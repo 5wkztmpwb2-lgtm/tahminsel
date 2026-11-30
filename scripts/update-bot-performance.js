@@ -88,7 +88,7 @@ function oddsPicksFor(match){
      const sourceProvider=String(result.sourceProvider||"unknown");
      const sourceBookmaker=String(book.name||book.key||sourceProvider);
      const sourceMarketKey=String(market.key||market.name||"unknown");
-     const point=best.item.point;
+     let point=best.item.point;
      const normalizedName=clean(best.item.name);
      let selection=best.item.name;
      if(["yes","var","evet"].includes(normalizedName))selection="Var";
@@ -98,10 +98,38 @@ function oddsPicksFor(match){
      else if(["draw","tie","beraberlik","x"].includes(normalizedName))selection="Beraberlik";
      else if(normalizedName===clean(match.home))selection="Ev Sahibi";
      else if(normalizedName===clean(match.away))selection="Deplasman";
-     const marketName=String(market.name||market.key||"Bahis pazarı");
+     const originalMarketName=String(market.name||market.key||"Bahis pazarı");
+     let marketName=originalMarketName;
+     let normalizedMarketKey="odds:"+sourceMarketKey;
+     const normalizedMarketName=clean(originalMarketName);
+     if (/^1yarikarsilikligol/.test(normalizedMarketName)) {
+      marketName="İlk Yarı Karşılıklı Gol";
+      normalizedMarketKey="btts_first_half";
+     } else if (/herikiyari.*karsilikligol|1yarive2yari.*karsilikligol/.test(normalizedMarketName)) {
+      marketName="Her İki Yarı KG";
+      normalizedMarketKey="both_halves_btts";
+      if (normalizedName==="evetevet"||normalizedName==="yesyes"||normalizedName==="varvar") selection="Var";
+      else if (normalizedName==="hayirhayir"||normalizedName==="nono"||normalizedName==="yokyok") selection="Yok";
+     } else if (/evsahibi1yarialtiustu05/.test(normalizedMarketName)) {
+      marketName="İlk Yarı Gol Var 1";
+      normalizedMarketKey="first_half_goal_home";
+      point=null;
+      selection=/^(over|ust)/.test(normalizedName)?"Var":"Yok";
+     } else if (/deplasman1yarialtiustu05/.test(normalizedMarketName)) {
+      marketName="İlk Yarı Gol Var 2";
+      normalizedMarketKey="first_half_goal_away";
+      point=null;
+      selection=/^(over|ust)/.test(normalizedName)?"Var":"Yok";
+     } else if (/^1yarimacsonucu/.test(normalizedMarketName) &&
+       /^[12x][/-][12x]$/.test(clean(best.item.name).replace(/-/g,"/"))) {
+      marketName="İY/MS";
+      normalizedMarketKey="halftime_fulltime";
+      selection=clean(best.item.name).replace(/-/g,"/").toUpperCase();
+      point=null;
+     }
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
      const outputRow = {
-      marketKey:"odds:"+sourceMarketKey,
+      marketKey:normalizedMarketKey,
       settlementMarketKey:sourceMarketKey,
       market:marketName,
       point,
