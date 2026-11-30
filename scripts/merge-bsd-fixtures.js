@@ -1,0 +1,220 @@
+const fs = require("node:fs");
+const path = require("node:path");
+
+const BASE = "https://sports.bzzoiro.com/api/v2";
+const KEY = process.env.BSD_API_KEY;
+const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/leagues.json"), "utf8"));
+const LEAGUES = CONFIG.leagues.filter(item => item && item.enabled !== false);
+const LATEST = path.join(process.cwd(), "data", "latest.json");
+const DAYS_AHEAD = 30;
+const PAGE_SIZE = 200;
+
+function norm(value) {
+  return String(value || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+}
+const COUNTRY_ALIASES = {
+  ingiltere: "england", ispanya: "spain", almanya: "germany",
+  italya: "italy", fransa: "france", hollanda: "netherlands",
+  portekiz: "portugal", belcika: "belgium", norvec: "norway",
+  isvec: "sweden", finlandiya: "finland", danimarka: "denmark",
+  iskocya: "scotland", irlanda: "ireland", brezilya: "brazil",
+  arjantin: "argentina", cin: "china", avusturya: "austria",
+  isvicre: "switzerland", turkiye: "turkey", yunanistan: "greece",
+  kibris: "cyprus", rusya: "russia", abd: "usa"
+};
+const LEAGUE_ALIASES = {
+  "eng.1":["premierleague"],"eng.2":["championship","eflchampionship"],
+  "eng.3":["leagueone","eflleagueone"],"eng.4":["leaguetwo","eflleaguetwo"],
+  "eng.5":["nationalleague"],"esp.1":["laliga"],"esp.2":["laliga2","segundadivision"],
+  "ger.1":["bundesliga"],"ger.2":["2bundesliga"],"ger.3":["3liga"],
+  "ita.1":["seriea"],"ita.2":["serieb"],"fra.1":["ligue1"],"fra.2":["ligue2"],
+  "ned.1":["eredivisie"],"ned.2":["eerstedivisie"],"ned.3":["tweededivisie"],
+  "por.1":["primeiraliga","ligaportugal"],"por.2":["ligaportugal2"],
+  "bel.1":["proleague","firstdivisiona"],"nor.1":["eliteserien"],
+  "nor.2":["1division","obosligaen"],"nor.3":["3division"],
+  "swe.1":["allsvenskan"],"swe.2":["superettan"],"fin.1":["veikkausliiga"],
+  "den.1":["superliga","danishsuperliga"],"sco.1":["premiership","scottishpremiership"],
+  "sco.2":["championship"],"sco.3":["leagueone"],"sco.4":["leaguetwo"],
+  "irl.1":["premierdivision"],"bra.1":["seriea","brasileiraoseriea"],
+  "bra.2":["serieb","brasileiraoserieb"],"arg.1":["primeradivision","ligaprofesional"],
+  "chn.1":["superleague","chinasuperleague"],"aut.1":["bundesliga"],
+  "sui.1":["superleague"],"tur.1":["superlig"],"gre.1":["superleague"],
+  "cyp.1":["firstdivision"],"rus.1":["premierleague"],"usa.1":["mls"],
+  "eng.w.1":["womenssuperleague"],"uefa.champions":["uefachampionsleague","championsleague"],
+  "uefa.europa":["uefaeuropaleague","europaleague"],
+  "uefa.europa.conf":["uefaeuropaconferenceleague","conferenceleague"]
+};
+
+async function getJSON(url) {
+  const response = await fetch(url, {
+    headers: { Authorization: "Token " + KEY, Accept: "application/json" },
+    signal: AbortSignal.timeout(30000)
+  });
+  const body = await response.text();
+  let data;
+  try { data = JSON.parse(body); } catch { throw new Error("BSD geçersiz JSON: HTTP " + response.status); }
+  if (!response.ok) throw new Error("BSD HTTP " + response.status + ": " + (data.detail || data.error || "İstek başarısız"));
+  return data;
+}
+function countryKey(value) {
+  const raw = norm(typeof value === "object" ? (value.name || value.display_name) : value);
+  return COUNTRY_ALIASES[raw] || raw;
+}
+function leagueKey(value) {
+  return norm(typeof value === "object" ? (value.name || value.display_name) : value);
+}
+function getLeagueId(item) {
+  return String(item.league?.id ?? item.league_id ?? item.competition?.id ?? "");
+}
+function getLeagueName(item) {
+  return item.league?.name || item.league_name || item.competition?.name || "";
+}
+function getCountry(item) {
+  return item.league?.country?.name || item.league?.country || item.country?.name ||
+    item.country || item.competition?.country?.name || item.country_name || "";
+}
+function getTeam(value) {
+  return typeof value === "object" ? (value.name || value.display_name || value.short_name || "") : String(value || "");
+}
+function getKickoff(item) {
+  return item.event_date || item.date || item.kickoff || item.start_time || "";
+}
+async function getPages(pathname, params) {
+  const rows = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const url = new URL(BASE + pathname);
+    Object.entries({ ...params, limit: PAGE_SIZE, offset }).forEach(([key,value]) => url.searchParams.set(key, String(value)));
+    const payload = await getJSON(url.toString());
+    const page = Array.isArray(payload) ? payload : (payload.results || []);
+    rows.push(...page);
+    if (Array.isArray(payload) || !payload.next || page.length === 0) break;
+  }
+  return rows;
+}
+function matchConfiguredLeague(item, providerLeagueById) {
+  const byId = providerLeagueById.get(getLeagueId(item));
+  if (byId) return byId;
+  const country = countryKey(getCountry(item));
+  const name = leagueKey(getLeagueName(item));
+  return LEAGUES.find(config => {
+    const accepted = [leagueKey(config.name), ...(LEAGUE_ALIASES[config.slug] || []).map(norm)];
+    return countryKey(config.country) === country && accepted.includes(name);
+  }) || null;
+}
+function sameFixture(a,b,league) {
+  return a.leagueSlug === league.slug &&
+    norm(a.home) === norm(b.home) && norm(a.away) === norm(b.away) &&
+    Math.abs(Date.parse(a.date) - Date.parse(b.date)) <= 3 * 60 * 60 * 1000;
+}
+
+async function main() {
+  if (!KEY) {
+    console.log("BSD_API_KEY bulunamadı; alternatif fikstür kaynağı atlandı.");
+    return;
+  }
+  if (!fs.existsSync(LATEST)) throw new Error("data/latest.json bulunamadı.");
+  const database = JSON.parse(fs.readFileSync(LATEST, "utf8"));
+  const matches = Array.isArray(database.matches) ? database.matches : [];
+  const now = new Date();
+  const from = now.toISOString().slice(0,10);
+  const to = new Date(now.getTime() + DAYS_AHEAD * 86400000).toISOString().slice(0,10);
+  console.log("BSD fikstür aralığı: " + from + " – " + to);
+
+  const [providerLeagues, events] = await Promise.all([
+    getPages("/leagues/", {}),
+    getPages("/events/", { date_from: from, date_to: to, status: "upcoming" })
+  ]);
+
+  const providerLeagueById = new Map();
+  for (const provider of providerLeagues) {
+    const country = countryKey(provider.country?.name || provider.country_name || provider.country);
+    const name = leagueKey(provider.name || provider.display_name);
+    const config = LEAGUES.find(item => {
+      const accepted = [leagueKey(item.name), ...(LEAGUE_ALIASES[item.slug] || []).map(norm)];
+      return countryKey(item.country) === country && accepted.includes(name);
+    });
+    if (config && provider.id != null) providerLeagueById.set(String(provider.id), config);
+  }
+
+  const addedByLeague = {};
+  const matchedEventsByLeague = {};
+  const unmatched = [];
+  for (const event of events) {
+    const league = matchConfiguredLeague(event, providerLeagueById);
+    if (!league) {
+      if (unmatched.length < 50) unmatched.push({ league: getLeagueName(event), country: getCountry(event) });
+      continue;
+    }
+    const home = getTeam(event.home_team || event.home);
+    const away = getTeam(event.away_team || event.away);
+    const date = getKickoff(event);
+    if (!home || !away || !Number.isFinite(Date.parse(date))) continue;
+    matchedEventsByLeague[league.slug] = (matchedEventsByLeague[league.slug] || 0) + 1;
+
+    const candidate = {
+      leagueSlug: league.slug, home, away, date
+    };
+    const duplicate = matches.find(match => sameFixture(match, candidate, league));
+    if (duplicate) {
+      duplicate.bsdEventId = String(event.id);
+      duplicate.sourceProviders = [...new Set([...(duplicate.sourceProviders || ["ESPN"]), "BSD"])];
+      continue;
+    }
+
+    matches.push({
+      id: league.slug + "-bsd-" + event.id,
+      eventId: String(event.id),
+      bsdEventId: String(event.id),
+      sourceProvider: "BSD",
+      sourceProviders: ["BSD"],
+      league: league.country + " · " + league.name,
+      leagueSlug: league.slug,
+      home,
+      away,
+      homeTeamId: event.home_team?.id || event.home?.id || null,
+      awayTeamId: event.away_team?.id || event.away?.id || null,
+      date,
+      status: event.status || "Scheduled",
+      completed: false,
+      homeScore: event.home_score ?? null,
+      awayScore: event.away_score ?? null,
+      winner: null,
+      markets: []
+    });
+    addedByLeague[league.slug] = (addedByLeague[league.slug] || 0) + 1;
+  }
+
+  database.matches = matches.sort((a,b) => Date.parse(a.date || 0) - Date.parse(b.date || 0));
+  database.matches_count = database.matches.length;
+  database.fixture_horizon_days = DAYS_AHEAD;
+  database.fixture_sources = {
+    primary: "ESPN",
+    fallback: "Bzzoiro Sports Data",
+    fallback_checked_at: new Date().toISOString(),
+    fallback_events_received: events.length,
+    fallback_matches_added: Object.values(addedByLeague).reduce((a,b) => a+b,0),
+    fallback_matches_by_league: addedByLeague,
+    provider_leagues_matched: providerLeagueById.size,
+    provider_events_unmapped_sample: unmatched
+  };
+  database.league_fixture_coverage = Object.fromEntries(LEAGUES.map(league => {
+    const count = matches.filter(match =>
+      match.leagueSlug === league.slug && !match.completed &&
+      Date.parse(match.date) >= now.getTime() &&
+      Date.parse(match.date) <= now.getTime() + DAYS_AHEAD * 86400000
+    ).length;
+    return [league.slug, { upcoming_30d: count, status: count ? "fixtures_found" : "no_fixture_in_30d" }];
+  }));
+  fs.writeFileSync(LATEST, JSON.stringify(database, null, 2) + "\n");
+  console.log(JSON.stringify({
+    bsdEvents: events.length,
+    configuredProviderLeagues: providerLeagueById.size,
+    fallbackMatchesAdded: database.fixture_sources.fallback_matches_added,
+    addedByLeague,
+    leaguesWithFixtures: Object.values(database.league_fixture_coverage).filter(item => item.upcoming_30d > 0).length,
+    leaguesWithoutFixturesIn30d: Object.values(database.league_fixture_coverage).filter(item => item.upcoming_30d === 0).length,
+    unmatchedSample: unmatched.slice(0,10)
+  }, null, 2));
+}
+main().catch(error => { console.error("BSD fikstür birleştirme hatası:", error); process.exitCode = 1; });
