@@ -45,7 +45,9 @@ function marketKey(name, type, subtype) {
   if (/kart/.test(n)) return "iddaa_cards_" + type + "_" + subtype;
   if (/doğru skor|dogru skor/.test(n)) return "iddaa_correct_score_" + type + "_" + subtype;
   if (/handikap/.test(n)) return "iddaa_handicap_" + type + "_" + subtype;
-  return "iddaa_market_" + type + "_" + subtype;
+  // Farklı bahis başlıkları aynı type/subtype değerini paylaşabilir.
+  // Pazar adını anahtara dahil ederek seçeneklerin birleşip kaybolmasını önle.
+  return "iddaa_market_" + slug(n);
 }
 function marketCategoryName(config, line) {
   let name = String(config?.n || "").replace(/\{0\}/g, line == null ? "" : String(line)).replace(/\{h\}/g, line == null ? "" : String(line)).trim();
