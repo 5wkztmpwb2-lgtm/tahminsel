@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - "scripts/bsd-market-odds.js"
+      - "scripts/discover-markets.js"
       - ".github/workflows/discover-markets.yml"
   workflow_run:
     workflows:
@@ -39,6 +40,8 @@ jobs:
         run: node scripts/merge-bsd-fixtures.js
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+      - name: Nesine bahis API rotalarını keşfet
+        run: node scripts/discover-markets.js
       - name: BSD gerçek oranlarını ve pazarları çek
         run: node scripts/bsd-market-odds.js
         env:
