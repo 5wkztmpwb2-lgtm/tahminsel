@@ -55,6 +55,22 @@ async function main() {
     const ids = encodeURIComponent(soccerIds.join("_"));
     await probeEndpoint("GetPreBulten CDN selected events", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=" + ids);
     await probeEndpoint("GetPreBulten SG selected events", "https://bulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=" + ids);
+    const payload = { events: soccerIds.map(eventId => ({ eventId, marketIDs: [], type: 0 })) };
+    for (const host of ["https://cdnbulten.nesine.com/api/bulten", "https://bulten.nesine.com/api/bulten"]) {
+      try {
+        const response = await fetch(host + "/v2/Bulten/GetFilteredEvents", {
+          method: "POST",
+          headers: { ...HEADERS, origin: "https://www.nesine.com", referer: PAGE, ...(sgAuthMatch ? { Authorization: sgAuthMatch[1] } : {}), "x-requested-with": "XMLHttpRequest", "content-type": "application/json", accept: "application/json, text/plain, */*" },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(25000)
+        });
+        const body = await response.text();
+        let parsed = null; try { parsed = JSON.parse(body); } catch {}
+        console.log("NESİNE POST GetFilteredEvents", host, "HTTP", response.status, "bytes", body.length, "keys", parsed ? Object.keys(parsed).join(",") : "non-json");
+        if (parsed) console.log("NESİNE POST ÖRNEK", JSON.stringify(parsed).slice(0, 2200));
+        else console.log("NESİNE POST ÖRNEK", body.slice(0, 400));
+      } catch (error) { console.log("NESİNE POST HATA", host, error.message); }
+    }
   }
   await probeEndpoint("Legacy GetPreBulten SG", "https://bulten.nesine.com/api/bulten/GetPreBulten?sportId=1&nsnIds=-1");
   await probeEndpoint("Legacy GetPreBulten CDN", "https://cdnbulten.nesine.com/api/bulten/GetPreBulten?sportId=1&nsnIds=-1");
