@@ -1,4 +1,4 @@
-name: Tahminsel Livesport Şema Testi
+name: Tahminsel Livesport Şema ve Oyuncu Veri Testi
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
       - "test/livesport-connectivity-20261130"
     paths:
       - "scripts/test-livesport-shape.js"
+      - "scripts/livesport-player-data.js"
+      - "scripts/test-livesport-player-data.js"
       - ".github/workflows/test-livesport-shape.yml"
 
 permissions:
@@ -23,3 +25,5 @@ jobs:
           node-version: 20
       - name: Livesport oyuncu ve kadro şemasını incele
         run: node scripts/test-livesport-shape.js
+      - name: Livesport oyuncu verisi normalizasyon testleri
+        run: node scripts/test-livesport-player-data.js
