@@ -1,34 +1,41 @@
 {
   "provider": "Bzzoiro Sports Data",
   "apiVersion": "v2",
-  "checkedAt": "2026-11-30T00:28:10.706Z",
+  "checkedAt": "2026-11-30T00:29:43.437Z",
   "authenticated": true,
   "eventsEndpoint": {
     "success": true,
-    "sampleCount": 5,
-    "totalCount": 354,
+    "sampleCount": 10,
+    "totalCount": 776,
     "dateFrom": "2026-11-29",
-    "dateTo": "2026-12-03",
+    "dateTo": "2026-12-07",
     "headers": {
-      "rateLimit": "\"football\";r=7500;t=84709",
+      "rateLimit": "\"football\";r=7499;t=84618",
       "rateLimitPolicy": "\"football\";q=7500;w=86400",
       "retryAfter": null
     }
   },
-  "sampleMatch": {
-    "id": 655560,
-    "name": null,
-    "home": "Real Zaragoza",
-    "away": "Burgos Club de Fútbol"
-  },
   "oddsEndpoint": {
     "attempted": true,
     "available": false,
-    "message": "Bağlantı başarılı; örnek maçta henüz oran satırı yok."
+    "testedMatches": 5,
+    "quotedMarkets": 0,
+    "sampleMatch": {
+      "eventId": 215585,
+      "home": "FC Alverca",
+      "away": "Moreirense",
+      "available": false,
+      "quotedMarkets": 0,
+      "lastUpdateAt": null,
+      "nextUpdateAt": "2026-11-30T00:29:41Z",
+      "headers": {
+        "rateLimit": "\"football\";r=7498;t=84618",
+        "rateLimitPolicy": "\"football\";q=7500;w=86400",
+        "retryAfter": null
+      }
+    },
+    "message": "Kimlik doğrulama ve oran endpoint bağlantısı başarılı; test edilen örnek maçlarda henüz oran bulunamadı."
   },
-  "oddsHeaders": {
-    "rateLimit": "\"football\";r=7499;t=84709",
-    "rateLimitPolicy": "\"football\";q=7500;w=86400",
-    "retryAfter": null
-  }
+  "rateLimit": "\"football\";r=7495;t=84617",
+  "rateLimitPolicy": "\"football\";q=7500;w=86400"
 }
