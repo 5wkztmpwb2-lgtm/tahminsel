@@ -164,11 +164,12 @@
         const prob = Number(coupon.systemSuccessProbability);
         let picksHtml = "";
         if(activeCouponTab === "ready"){
-          picksHtml = '<div class="coupon-picks">'+(coupon.picks||[]).map(pick=>
-            '<div class="coupon-pick"><b>'+safe(pick.home)+' – '+safe(pick.away)+'</b>'+safe(couponMarketLabel(pick))+' · '+safe(pick.selection)+
+          picksHtml = '<div class="coupon-picks">'+(coupon.picks||[]).map(pick=>{
+            const location = [pick.country,pick.league].filter(Boolean).join(" · ");
+            return '<div class="coupon-pick"><b>'+safe(pick.home)+' – '+safe(pick.away)+'</b>'+(location?'<br><span style="color:#91a4bb">'+safe(location)+'</span>':'')+'<br>'+safe(couponMarketLabel(pick))+' · '+safe(pick.selection)+
             '<br>Olasılık: %'+(Number(pick.probability)*100).toFixed(1)+' · Oran: '+Number(pick.odds).toFixed(2)+
-            '<br><span style="color:#91a4bb">'+safe(pick.provider)+' · '+safe(pick.probabilitySource||"Olasılık kaynağı doğrulanıyor")+'</span></div>'
-          ).join("")+'</div>';
+            '<br><span style="color:#91a4bb">'+safe(pick.provider)+' · '+safe(pick.probabilitySource||"Olasılık kaynağı doğrulanıyor")+'</span></div>';
+          }).join("")+'</div>';
         }
         let actionHtml = "";
         if(user.played && Number.isFinite(Number(user.returnAmount))){
