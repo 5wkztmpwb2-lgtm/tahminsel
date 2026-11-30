@@ -52,6 +52,7 @@ jobs:
           node --check scripts/test-nordic-team-normalization.js
           node --check scripts/bot-decisions.js
           node --check scripts/validate-data.js
+          node --check scripts/write-system-status.js
           node --check scripts/bot-ui.js
           node --check scripts/update-bot-performance.js
           node --check scripts/market-name-repair.js
@@ -139,6 +140,8 @@ jobs:
 
       - name: Veri bütünlüğü doğrulama testleri
         run: node scripts/test-validate-data.js
+      - name: Sistem işlem günlüğü testleri
+        run: node scripts/test-write-system-status.js
 
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
