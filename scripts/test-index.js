@@ -227,7 +227,7 @@ assert.match(matchListSource, /homeScore \?\? "—"/, "24 saatlik inceleme pence
 assert.match(html, /\.filter\(decision => decision\.pick && decision\.pick\.selection\)/, "Bot yalnızca gerçek seçim üretilen pazarları göstermeli.");
 assert.match(html, /BOTUN SON SEÇİMİ/, "Bot tercih ekranında her pazar için son karar açıkça gösterilmeli.");
 assert.doesNotMatch(html, /%\\$\\{Number\(decision\.pick\.modelProbability\)/, "Bot tercih kartlarında model olasılığı yüzdesi gösterilmemeli.");
-assert.doesNotMatch(html, /model olasılığı|Gerçekleşmeme riski:/i, "Bot son seçim ekranında alt alta yüzde verisi bulunmamalı.");
+assert.doesNotMatch(botOverviewMarkup, /model olasılığı|Gerçekleşmeme riski:/i, "Bot son seçim ekranında alt alta yüzde verisi bulunmamalı; risk analizi ayrı performans bölümünde tutulmalı.");
 const leagueConfig = JSON.parse(fs.readFileSync("data/leagues.json", "utf8"));
 for (const slug of ["den.1", "nor.1", "ita.2", "fra.2", "ned.2", "por.2", "swe.1", "fin.1"]) {
   const league = leagueConfig.leagues.find(item => item.slug === slug);
@@ -258,7 +258,7 @@ assert.match(html, /"2\/1":0/, "İY/MS 2/1 sürpriz sonucu modellenmiyor.");
 assert.match(html, /Üst 0\.5/, "0.5 gol çizgisi modelde eksik.");
 assert.match(html, /Model · Çifte Şans/, "Çifte şans için bağımsız model seçimi eksik.");
 assert.match(html, /Üst 5\.5 · 6\+ Gol/, "6+ gol sürpriz pazarı modele eklenmemiş.");
-assert.doesNotMatch(html, /Gerçekleşmeme riski:/, "Bot tercih ekranında gerçekleşmeme yüzdesi gösterilmemeli.");
+assert.doesNotMatch(botOverviewMarkup, /Gerçekleşmeme riski:/, "Bot tercih ekranında gerçekleşmeme yüzdesi gösterilmemeli.");
 assert.doesNotMatch(html, /\.slice\(-12\)/, "Model API tarafından sağlanan geçmiş maçların tamamını kullanmalı.");
 assert.doesNotMatch(html, /rows\.length < 8|rows\.length < 20|estimate\.nHome < 8|estimate\.nAway < 8/, "Model sabit 8/20 maç şartıyla analiz engellememeli.");
 assert.match(html, /home\.n < 1/, "Model mevcut tek takım geçmişiyle de hesap yapabilmeli.");
