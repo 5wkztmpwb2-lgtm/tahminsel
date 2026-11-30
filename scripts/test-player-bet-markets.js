@@ -65,6 +65,7 @@ assert.equal(striker.outcomes[1].model_probability, 57.5);
 assert.equal(context.buildPlayerBetMarkets(fixture, { matches: {}, teams: {} }).length, 0);
 
 assert.ok(html.includes('markets.push(...buildPlayerBetMarkets(match, playerInsightData))'));
-assert.ok(html.includes('"Oyuncu Bahisleri"].includes(market.category)'));
+assert.ok(html.includes('category: "Oyuncu Bahisleri"'));
+assert.ok(html.includes('...(playerInsight?.available ? ["Oyuncu"] : [])'));
 
 console.log("BAŞARILI: Oyuncu isimli gol, asist ve kart bahis pazarları doğru olasılıklarla üretildi.");
