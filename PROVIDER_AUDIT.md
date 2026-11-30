@@ -56,3 +56,10 @@ HTTP 200 ana sayfa yanıtı, kullanılabilir futbol API'si veya veri lisansı an
 - Entegrasyon 24 saatlik tekrar deneme aralığı kullanır; BSD yanıt değerleri ayrı deneme dosyasında saklanıp CSV yenilemesinden sonra geri uygulanır.
 - Bahis veri havuzu son kontrolde 508 maç içeriyor. Nesine verisinde Odense–Nordsjælland 284, Lillestrøm–HamKam 282 seçenek; BSD pazar kontrolünde her iki maçta 7 pazar ailesi mevcut. iddaa kaynağında toplam 137 maçta oran kaydı bulunuyor.
 - Norveç 1. Division, Norveç 3. Division, İsveç Superettan, Hollanda Tweede Divisie ve İngiltere Women's Super League için aynı kapsam doğrulanmadı; bunlar otomatik olarak BSD istatistik kaynağına açılmadı.
+
+
+## 30.11.2026 — Ek bağımsız bahis kaynağı
+
+- Nesine ve iddaa toplayıcılarında kaynaklar arası atlama hatası bulundu: bir maçta başka sağlayıcıdan oran varsa ikinci sağlayıcı aynı maçı işlemiyordu. Kontrol artık yalnızca aynı sağlayıcının kendi mevcut kaydına bakıyor; farklı sağlayıcıların pazarları ayrı `sourceProvider` kayıtlarında saklanıyor.
+- The Odds API için Danimarka Superliga (`soccer_denmark_superliga`) ve Norveç Eliteserien (`soccer_norway_eliteserien`) `h2h` + `totals` toplayıcısı eklendi. Resmî lig sayfaları bu iki ligi ve bu pazarları listeliyor; ücretsiz plan 500 kredi/ay olarak yayımlanmış. İki lig, bir bölge ve iki pazar için 8 saatlik yenileme yaklaşık 360 kredi/ay hedefler. Kaynak ancak `THE_ODDS_API_KEY` GitHub Secret eklendiğinde veri çeker; anahtar yoksa diğer kaynakları etkilemeden atlanır.
+- Open Matchday 2026/27 kaynağı 75 yarışma için fikstür/sonuç sağlıyor; ancak kendi kapsam tablosunda ayrıntılı şut/faul/kart/korner verisi yalnızca yaklaşık %19, korner 1Y/2Y verisi ise ilk 10 lig ile sınırlı. Danimarka Superliga ve Norveç Eliteserien için sonuç/fikstür bulunması, bu iki ligde ayrıntılı istatistik bulunduğu anlamına gelmiyor. BSD takım istatistiği entegrasyonu bu nedenle yalnızca `den.1` ve `nor.1` için açık kalıyor.
