@@ -59,11 +59,18 @@ function getOutcomeAnalysis(market, outcome) {
   if (!Number.isFinite(samples) || samples < 8) {
     return neutral("VERİ YETERSİZ", "Botun güvenilir yorum yapabilmesi için en az 8 geçmiş maç örneği gerekiyor.");
   }
-  if (!Number.isFinite(odds) || odds <= 1) {
-    return neutral("ORAN BEKLENİYOR", "Gerçek oran gelmediği için bu seçeneğin piyasa değeri ölçülemiyor.");
-  }
   if (modelP === null || modelP < 0 || modelP > 1) {
     return neutral("MODEL VERİSİ YOK", "Bu seçeneğe ait yeterli istatistiksel model olasılığı bulunmuyor; tahmin uydurulmadı.");
+  }
+  if (!Number.isFinite(odds) || odds <= 1) {
+    return {
+      grade: "grade-black",
+      stars: "★★☆",
+      label: "MODEL TAHMİNİ · ORAN YOK",
+      comment: `Model bu seçeneğe %${(modelP * 100).toFixed(1)} olasılık veriyor. Gerçek oran gelmediği için değer analizi yapılamıyor.`,
+      edge: null,
+      expectedValue: null
+    };
   }
 
   const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
