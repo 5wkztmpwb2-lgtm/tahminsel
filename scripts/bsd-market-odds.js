@@ -5,7 +5,7 @@ const BASE = "https://sports.bzzoiro.com/api/v2";
 const API_KEY = process.env.BSD_API_KEY;
 const HOURS_AHEAD = 72;
 const RETRY_AFTER_MS = 90 * 60 * 1000;
-const PARSER_VERSION = 3;
+const PARSER_VERSION = 4;
 
 const dataDir = path.join(process.cwd(), "data");
 const latestPath = path.join(dataDir, "latest.json");
@@ -123,8 +123,13 @@ function normalizeMarket(row, match) {
   const rawOutcome = String(row.outcome || row.outcome_name || row.selection || "").trim();
   const name = normalizeOutcome(rawOutcome, key, match, row);
   if (!name) return null;
-  const price = Number(row.decimal_odds ?? row.price ?? row.odds);
-  if (!Number.isFinite(price) || price <= 1) return null;
+  const rawPrice = row.decimal_odds ?? row.price ?? row.odds;
+  const parsedPrice = rawPrice === null || rawPrice === undefined || rawPrice === ""
+    ? null
+    : Number(rawPrice);
+  const price = Number.isFinite(parsedPrice) && parsedPrice > 1
+    ? parsedPrice
+    : null;
 
   return {
     key, marketName: String(row.market || row.market_key || row.market_name || key).trim(), point: Number.isFinite(point) ? point : null, name, price,
