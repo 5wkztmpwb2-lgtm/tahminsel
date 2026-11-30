@@ -116,7 +116,7 @@ async function main() {
       }
 
       let lineupMatch = null;
-      for (const candidateId of matchIds.slice(0, 12)) {
+      for (const candidateId of matchIds.slice(0, 40)) {
         try {
           const result = await request(BASE + "/x/feed/df_li_1_" + candidateId, {
             "x-fsign": signature,
@@ -129,25 +129,41 @@ async function main() {
           }
         } catch (_) {}
       }
-      console.log("LINEUP_SAMPLE", JSON.stringify(lineupMatch || { available: false, checked: Math.min(12, matchIds.length) }));
+      console.log("LINEUP_SAMPLE", JSON.stringify(lineupMatch || { available: false, checked: Math.min(40, matchIds.length) }));
 
-      try {
-        const playerUrl = "https://1.ds.lsapp.eu/pq_graphql?_hash=epmsd&eventId=" + encodeURIComponent(eventId) + "&providerId=7";
-        const result = await request(playerUrl, {
-          "x-fsign": signature,
-          "Accept": "application/json, text/plain, */*",
-          "Referer": BASE + "/en/"
-        });
-        const body = result.text.trim();
-        console.log("PLAYER_STATS", JSON.stringify({
-          status: result.status,
-          bytes: Buffer.byteLength(body),
-          json: body.startsWith("{") || body.startsWith("["),
-          sample: body.slice(0, 220)
-        }));
-      } catch (error) {
-        console.log("PLAYER_STATS_ERROR", error.message);
+      let playerStatsSample = null;
+      for (const candidateId of matchIds.slice(0, 24)) {
+        try {
+          const playerUrl = "https://1.ds.lsapp.eu/pq_graphql?_hash=epmsd&eventId=" + encodeURIComponent(candidateId) + "&providerId=7";
+          const result = await request(playerUrl, {
+            "x-fsign": signature,
+            "Accept": "application/json, text/plain, */*",
+            "Referer": BASE + "/en/"
+          });
+          const body = result.text.trim();
+          let parsed = null;
+          try { parsed = JSON.parse(body); } catch (_) {}
+          const eventData = parsed?.data?.findEventPMSById || null;
+          const entries = eventData?.stats?.entries || [];
+          const ratings = eventData?.ratings || [];
+          if (entries.length || ratings.length) {
+            playerStatsSample = {
+              eventId: candidateId,
+              status: result.status,
+              bytes: Buffer.byteLength(body),
+              statEntries: entries.length,
+              ratings: ratings.length,
+              sample: body.slice(0, 220)
+            };
+            break;
+          }
+        } catch (_) {}
       }
+      console.log("PLAYER_STATS_SAMPLE", JSON.stringify(playerStatsSample || {
+        available: false,
+        checked: Math.min(24, matchIds.length),
+        note: "No player-stat entries or ratings found in this sample."
+      }));
     }
   }
 
