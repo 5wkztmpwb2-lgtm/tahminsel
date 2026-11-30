@@ -15,7 +15,7 @@ const index = buildMarketGroupIndex({
     pageGroups: [{
       pages: [{
         outcomeGroups: [
-          { key: 91, title: "Maç Sonucu", ctitle: "Maç Sonucu", outcomeMasks: [] },
+          { key: 91, id: 12, title: "Maç Sonucu", ctitle: "Maç Sonucu", outcomeMasks: [] },
           { key: 604, id: 604, title: "İlk Yarı / Maç Sonucu", outcomeMasks: [] },
           { key: "corners", MST: 821, title: "Toplam Korner", outcomeMasks: [] }
         ]
