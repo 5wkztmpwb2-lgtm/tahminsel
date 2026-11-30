@@ -56,6 +56,9 @@ function getOutcomeAnalysis(market, outcome) {
     edge: null, expectedValue: null
   });
 
+  if (market?.marketOddsFallback === true) {
+    return neutral("PİYASA TERCİHİ", "Bu pazar için bağımsız istatistik modeli bulunmuyor; tercih aynı sağlayıcının oranlarından normalize edilerek oluşturuldu.");
+  }
   if (!Number.isFinite(samples) || samples < 1) {
     return neutral("GEÇMİŞ VERİ YOK", "Bu iki takım için kullanılabilir geçmiş maç verisi bulunamadı.");
   }
@@ -142,9 +145,9 @@ function findPick(decisions, market, outcome) {
 
   const marketName = normalize(market.name);
   const sameProviderMarket = decision =>
-    !decision.market_key ||
-    !market.market_key ||
-    decision.market_key === market.market_key;
+    (!decision.market_key || !market.market_key || decision.market_key === market.market_key) &&
+    (!decision.sourceProvider || !market.sourceProvider || decision.sourceProvider === market.sourceProvider) &&
+    (!decision.bookmaker || !market.bookmaker || decision.bookmaker === market.bookmaker);
 
   if (marketName.includes("iy ms") || marketName.includes("halftime fulltime")) {
     for (const decision of decisions) {
