@@ -63,5 +63,8 @@ assert.equal(context.api.playerBetOutcome(picks[1], match), true, "Asist yapmaya
 assert.equal(context.api.playerBetOutcome(picks[2], match), true, "Kart gören oyuncunun Kart Görür tercihi doğru olmalı.");
 assert.equal(context.api.playerBetOutcome({ ...picks[0], description: "Unknown Player" }, match), null,
   "Oyuncu istatistiği yoksa tercih yanlış sayılmamalı; sonuç beklemede kalmalı.");
+assert.equal(context.api.playerBetOutcome(picks[0], {
+  statistics: { playerStatistics: [{ player: "Forward One" }] }
+}), null, "Gol istatistiği eksikse sonuç beklemede kalmalı.");
 
 console.log("BAŞARILI: Oyuncu gol, asist ve kart bahisleri üretim ve sonuç testleri geçti.");
