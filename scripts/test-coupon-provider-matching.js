@@ -1,0 +1,51 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const couponEngine = require("./coupon-engine.js");
+
+const source = fs.readFileSync(path.join(__dirname, "update-bot-performance.js"), "utf8");
+const start = source.indexOf("function oddsPicksFor(match){");
+const end = source.indexOf("\nfunction playerPicksFor", start);
+assert.ok(start >= 0 && end > start, "oddsPicksFor source block must exist");
+const oddsPicksFor = new Function("oddsData", "couponEngine", "norm", "return (" + source.slice(start, end) + ");");
+const norm = value => String(value || "").toLowerCase().normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
+
+const htf = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
+const markets = [
+  { key:"btts", name:"1. Yarı Karşılıklı Gol", outcomes:[{name:"Var",price:2.2},{name:"Yok",price:1.6}] },
+  { key:"btts", name:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur", outcomes:[
+    {name:"Evet / Evet",price:6},{name:"Evet / Hayır",price:3},{name:"Hayır / Evet",price:3},{name:"Hayır / Hayır",price:1.5}
+  ]},
+  { key:"alternate_totals", name:"Ev Sahibi 1. Yarı Altı/Üstü 0.5", outcomes:[
+    {name:"Üst 0.5",price:2.2,point:.5},{name:"Alt 0.5",price:1.6,point:.5}
+  ]},
+  { key:"alternate_totals", name:"Deplasman 1. Yarı Altı/Üstü 0.5", outcomes:[
+    {name:"Üst 0.5",price:2.4,point:.5},{name:"Alt 0.5",price:1.5,point:.5}
+  ]},
+  { key:"h2h_3_way", name:"1. Yarı / Maç Sonucu", outcomes:htf.map((name,index)=>({name,price:2+index*.2})) },
+  { key:"correct_score_h1", name:"İlk Yarı Doğru Skor", outcomes:[
+    {name:"0:0",price:4},{name:"1:0",price:5},{name:"Diğer",price:3}
+  ]},
+  { key:"total_goals_5.5", name:"Toplam Gol", outcomes:[
+    {name:"Üst 5.5",price:5.5,point:5.5},{name:"Alt 5.5",price:1.1,point:5.5}
+  ]}
+];
+const kickoff = new Date(Date.now()+3600000).toISOString();
+const oddsData = { results:[{
+  home:"Home",away:"Away",match:"Home - Away",kickoff,sourceProvider:"Nesine",
+  bookmakers:[{name:"Nesine",markets}]
+}]};
+const rows = oddsPicksFor(oddsData,couponEngine,norm)({id:"m1",home:"Home",away:"Away",date:kickoff});
+const typeOf = row => couponEngine.classify({market:row.market,market_key:row.marketKey,point:row.point,pick:{selection:row.selection}});
+const picks = type => rows.filter(row=>typeOf(row)===type);
+assert.ok(picks("first_half_btts").some(row=>row.selection==="Var"), "first-half BTTS Var outcome must map");
+assert.ok(picks("both_halves_btts").some(row=>row.selection==="Var"), "both-halves Evet/Evet outcome must map");
+assert.ok(picks("first_half_goal_1_2").some(row=>row.market==="İlk Yarı Gol Var 1"&&row.selection==="Var"), "home first-half goal market must map");
+assert.ok(picks("first_half_goal_1_2").some(row=>row.market==="İlk Yarı Gol Var 2"&&row.selection==="Var"), "away first-half goal market must map");
+assert.equal(picks("iyms").length,9,"all nine HT/FT odds selections must map");
+assert.ok(picks("first_half_other").some(row=>row.scoreOutcomes?.length>=2), "first-half other must retain score outcomes");
+assert.ok(picks("over_six_goals").some(row=>row.selection.startsWith("Üst")), "over 5.5 must map to six-plus goals");
+assert.ok(!picks("first_half_btts").some(row=>row.selection==="Yok"), "first-half BTTS Yok must not enter coupon candidates");
+console.log("BAŞARILI: yedi sağlayıcı pazar eşleştirmesi ve dokuz İY/MS sonucu doğrulandı.");
