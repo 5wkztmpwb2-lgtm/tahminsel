@@ -40,6 +40,38 @@ assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\|
 assert.match(html, /UPCOMING_FIXTURE_DAYS = 30/, "Yaklaşan maç listesi 30 günlük fikstür penceresini kullanmıyor.");
 assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(match\)/, "Lig sayaçlarında biten maçlar sayılmamalı.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
+const getMatchesStart = html.indexOf("function getMatches()");
+const getMatchesEnd = html.indexOf("\\nconst UPCOMING_FIXTURE_DAYS", getMatchesStart);
+assert.ok(getMatchesStart >= 0 && getMatchesEnd > getMatchesStart, "Oran sağlayıcısı fikstür birleştirme fonksiyonu bulunmalı.");
+const getMatchesSource = html.slice(getMatchesStart, getMatchesEnd);
+const kickoff = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+const matchContext = {
+  database: { matches: [{
+    id: "core-1", home: "Arsenal", away: "Man City", leagueSlug: "eng.1",
+    leagueName: "Premier League", country: "İngiltere", date: kickoff
+  }] },
+  archiveDatabase: { matches: [] },
+  marketOddsData: { results: [
+    { sourceProvider: "Nesine", eventId: "1001", league: "nesine-england-pl",
+      leagueName: "Premier League", country: "İngiltere", home: "Arsenal", away: "Man City", kickoff },
+    { sourceProvider: "Nesine", eventId: "1002", league: "nesine-ingiltere-isthmian",
+      leagueName: "İngiltere Isthmian Ligi", country: "İngiltere",
+      home: "Carshalton", away: "AFC Whyteleafe",
+      kickoff: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() }
+  ] },
+  UPCOMING_FIXTURE_DAYS: 30,
+  normalizeTeam: value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "")
+};
+vm.runInNewContext(getMatchesSource + "\\nthis.getMatchesForTest = getMatches;", matchContext);
+const mergedOddsFixtures = matchContext.getMatchesForTest();
+assert.equal(mergedOddsFixtures.length, 2, "Aynı maç iki kez eklenmemeli; oran-only fikstür eklenmeli.");
+assert.ok(mergedOddsFixtures.find(match => match.id === "core-1").oddsSourceLeagues.includes("nesine-england-pl"),
+  "Lig slug'ı farklı olsa bile sağlayıcı oranı ana fikstüre bağlanmalı.");
+const oddsOnlyFixture = mergedOddsFixtures.find(match => match.fixtureSource === "market-odds");
+assert.equal(oddsOnlyFixture.home, "Carshalton");
+assert.equal(oddsOnlyFixture.country, "İngiltere");
+assert.equal(oddsOnlyFixture.leagueName, "İngiltere Isthmian Ligi");
+
 
 
 assert.match(html, /item\.leagueSlug === match\.leagueSlug/, "Arşiv verileri hedef maçın ligine göre sınırlandırılmıyor.");
