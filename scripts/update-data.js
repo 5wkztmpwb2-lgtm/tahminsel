@@ -1169,6 +1169,16 @@ async function main() {
     archive_matches_count: archiveMatches.length,
     archive_matches_with_statistics: archiveStatsCount,
     archive_statistics_failures: statsResult.failures.length,
+    archive_missing_identity_count: archiveMatches.filter(match =>
+      !match.country || !match.leagueName || !match.leagueSlug
+    ).length,
+    archive_missing_identity_examples: archiveMatches.filter(match =>
+      !match.country || !match.leagueName || !match.leagueSlug
+    ).slice(0, 10).map(match => ({
+      id: match.id, home: match.home, away: match.away,
+      country: match.country || null, leagueName: match.leagueName || null,
+      leagueSlug: match.leagueSlug || null
+    })),
 
     matches: uniqueMatches,
     history,
