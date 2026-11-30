@@ -95,6 +95,37 @@ function countryOf(event) {
   }
   return null;
 }
+function countryFromLeagueName(value) {
+  const name = normalize(value);
+  const countries = [
+    ["north macedonia", "Kuzey Makedonya"], ["kuzey makedonya", "Kuzey Makedonya"],
+    ["saudi arabia", "Suudi Arabistan"], ["suudi arabistan", "Suudi Arabistan"],
+    ["south korea", "Güney Kore"], ["guney kore", "Güney Kore"],
+    ["united states", "ABD"], ["united states of america", "ABD"],
+    ["united kingdom", "İngiltere"], ["england", "İngiltere"], ["ingiltere", "İngiltere"],
+    ["scotland", "İskoçya"], ["iskocya", "İskoçya"], ["wales", "Galler"], ["galler", "Galler"],
+    ["ukraine", "Ukrayna"], ["ukrayna", "Ukrayna"], ["turkey", "Türkiye"], ["turkiye", "Türkiye"],
+    ["spain", "İspanya"], ["ispanya", "İspanya"], ["germany", "Almanya"], ["almanya", "Almanya"],
+    ["italy", "İtalya"], ["italya", "İtalya"], ["france", "Fransa"], ["fransa", "Fransa"],
+    ["netherlands", "Hollanda"], ["hollanda", "Hollanda"], ["portugal", "Portekiz"], ["portekiz", "Portekiz"],
+    ["belgium", "Belçika"], ["belcika", "Belçika"], ["denmark", "Danimarka"], ["danimarka", "Danimarka"],
+    ["norway", "Norveç"], ["norvec", "Norveç"], ["sweden", "İsveç"], ["isvec", "İsveç"],
+    ["finland", "Finlandiya"], ["finlandiya", "Finlandiya"], ["brazil", "Brezilya"], ["brezilya", "Brezilya"],
+    ["argentina", "Arjantin"], ["arjantin", "Arjantin"], ["china", "Çin"], ["cin", "Çin"],
+    ["japan", "Japonya"], ["japonya", "Japonya"], ["australia", "Avustralya"], ["avustralya", "Avustralya"],
+    ["mexico", "Meksika"], ["meksika", "Meksika"], ["canada", "Kanada"], ["kanada", "Kanada"],
+    ["poland", "Polonya"], ["polonya", "Polonya"], ["romania", "Romanya"], ["romanya", "Romanya"],
+    ["croatia", "Hırvatistan"], ["hirvatistan", "Hırvatistan"], ["serbia", "Sırbistan"], ["sirbistan", "Sırbistan"],
+    ["algeria", "Cezayir"], ["cezayir", "Cezayir"], ["morocco", "Fas"], ["fas", "Fas"],
+    ["egypt", "Mısır"], ["misir", "Mısır"], ["uganda", "Uganda"], ["belarus", "Belarus"],
+    ["uruguay", "Uruguay"], ["bulgaria", "Bulgaristan"], ["bulgaristan", "Bulgaristan"]
+  ];
+  for (const [prefix, country] of countries) {
+    if (name === prefix || name.startsWith(prefix + " ")) return country;
+  }
+  return null;
+}
+
 function leagueNameOf(event, leagueCatalog) {
   const direct = [
     event.LN, event.LEAGUE, event.LE, event.COMPETITIONNAME,
@@ -219,7 +250,7 @@ async function main() {
     const kickoff = kickoffOf(event);
     if (!Number.isFinite(kickoff) || kickoff < now - 4 * 60 * 60 * 1000) continue;
     footballEvents++;
-    const eventCountry = countryOf(event) || (leagueCatalogEntry ? countryOf(leagueCatalogEntry) : null);
+    const eventCountry = countryOf(event) || (leagueCatalogEntry ? countryOf(leagueCatalogEntry) : null) || countryFromLeagueName(eventLeagueName);
     const leagueCatalogEntry = leagueCatalog.get(String(event.LC));
     const eventLeagueName = leagueNameOf(event, leagueCatalog);
     if ((!eventCountry || !eventLeagueName) && metadataDiagnostics.length < 12) {
@@ -355,4 +386,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf };
+module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName };
