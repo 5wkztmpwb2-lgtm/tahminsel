@@ -108,9 +108,9 @@ assert.match(html, /function getLeague\(match\)[\s\S]*LEAGUE_META\[match\?\.leag
 assert.match(html, /BAHİS KATEGORİLERİ/, "Bahis kategorileri seçeneklerden önce gösterilmeli.");
 assert.match(html, /priorityCategories = \["Tümü", "Gol", "KG", "Skor", "Oyuncu", "Takım"/, "Gol, KG, skor, oyuncu ve takım filtreleri bulunmalı.");
 assert.match(html, /filteredBotGroups/, "Bot tercihleri aktif bahis kategorisine göre gruplanmalı.");
-assert.match(html, /group\.matches\.length/, "Lig başlığındaki maç sayısı gerçek fikstürden hesaplanmalı.");
-assert.match(html, /<b>\(\$\{group\.matches\.length\}\)<\/b>/, "Lig adı yanında dinamik maç sayısı görünmeli.");
-assert.match(html, /upcoming-league\[open\]>summary/, "Açılan lig başlığı için görünüm durumu tanımlanmalı.");
+assert.match(html, /timeMatches\.length/, "Saat başlığında o saatte başlayacak maç sayısı görünmeli.");
+assert.match(html, /<span>\$\{timeMatches\.length\} MAÇ<\/span>/, "Ortak saat grubunun maç sayısı dinamik hesaplanmalı.");
+assert.match(html, /sortedTimeGroups\.map/, "Her günün maçları başlangıç saatine göre sıralanmalı.");
 assert.match(html, /function isArchivedMatch\(match\)/, "Arşivlenmiş maçlar ana ekrandan ayrıca dışlanmalı.");
 assert.match(html, /!isArchivedMatch\(match\)/, "Arşivlenmiş maçlar görünümden çıkarılmalı; arşiv verisi birleştirme havuzunda korunmalı.");
 const matchListSource = html.slice(
