@@ -10,6 +10,7 @@ on:
       - "scripts/test-livesport-player-data.js"
       - "scripts/test-livesport-date-feed.js"
       - "scripts/test-livesport-tournament-results.js"
+      - "scripts/test-livesport-team-history.js"
       - ".github/workflows/test-livesport-shape.yml"
 
 permissions:
@@ -33,3 +34,5 @@ jobs:
         run: node scripts/test-livesport-date-feed.js
       - name: Livesport lig/sezon arşiv testi
         run: node scripts/test-livesport-tournament-results.js
+      - name: Livesport takım geçmişi testi
+        run: node scripts/test-livesport-team-history.js
