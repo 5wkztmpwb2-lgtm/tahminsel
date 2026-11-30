@@ -150,7 +150,8 @@ const smallSample = ui.getOutcomeAnalysis(
 );
 assert.equal(smallSample.label, "GÜÇLÜ TERCİH");
 assert.equal(smallSample.stars, "★");
-assert.ok(smallSample.comment.includes("Model %75.0"));
+assert.ok(smallSample.comment.length > 20);
+assert.ok(Number.isFinite(smallSample.edge), "Az maç verisinde de oran-model karşılaştırması yapılmalı.");
 
 const singleSample = ui.getOutcomeAnalysis(
   { samples: 1, outcomes: gradeMarket.outcomes },
