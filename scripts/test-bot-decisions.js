@@ -518,6 +518,29 @@ assert.equal(htftDecision.pick.selection, "2/1");
 assert.equal(htftDecision.pick.surpriseCandidate, true);
 assert.ok(htftDecision.pick.riskPercent > 90, "Düşük ihtimalli sürprizde risk yüzdesi yüksek gösterilmeli.");
 
+const htftWithoutOdds = Bot.joinModelAndOdds(
+  [{
+    category: "İY/MS",
+    name: "Model · İY/MS",
+    market_key: "halftime_fulltime",
+    outcomeCount: 9,
+    samples: 12,
+    outcomes: htftNames.map((name, index) => ({
+      name,
+      model_probability: htftProbabilities[index]
+    }))
+  }],
+  [],
+  match
+);
+assert.equal(htftWithoutOdds.length, 1, "Gerçek İY/MS oranı gelmese de model pazarı korunmalı.");
+assert.equal(htftWithoutOdds[0].modelOnly, true);
+assert.equal(htftWithoutOdds[0].outcomes.length, 9, "Oran yokken dokuz kombinasyonun tamamı modelde kalmalı.");
+const htftWithoutOddsDecision = Bot.analyzeMarkets(htftWithoutOdds)[0];
+assert.ok(htftWithoutOddsDecision.pick, "Oran yokken de dokuz kombinasyon içinden tek model tercihi üretilmeli.");
+assert.equal(htftWithoutOddsDecision.pick.selection, "1/1");
+
+
 // 16. İlk yarı ve ikinci yarı 1X2 sonuçları ayrı model pazarlarıdır.
 for (const [marketKey, modelName] of [
   ["h2h_3_way_h1", "Model · İlk Yarı Maç Sonucu"],
