@@ -4,7 +4,7 @@ const path = require("node:path");
 const BASE = "https://sports.bzzoiro.com/api/v2";
 const API_KEY = process.env.BSD_API_KEY;
 const HOURS_AHEAD = 72;
-const RETRY_AFTER_MS = 90 * 60 * 1000;
+const RETRY_AFTER_MS = 60 * 60 * 1000;
 const PARSER_VERSION = 6;
 
 const dataDir = path.join(process.cwd(), "data");
@@ -230,9 +230,14 @@ async function main() {
     const eventId = String(match.bsdEventId || match.eventId);
     const old = resultMap.get(eventId);
     const priorFailure = failureMap.get(eventId);
-    const lastAttempt = Date.parse(priorFailure?.attemptedAt || old?.checkedAt || "");
+    const lastAttempt = Date.parse(priorFailure?.attemptedAt || "");
+    const hasExistingMarkets = Boolean(old?.bookmakers?.some(book => (book.markets || []).some(market => (market.outcomes || []).length)));
+    if (hasExistingMarkets) {
+      availabilityResults.push({ league: match.leagueSlug, match: old.match, home: match.home, away: match.away, eventId, kickoff: match.date, marketKeys: old.returnedMarkets || [] });
+      continue;
+    }
     const previousAuthFailure = /HTTP 401|Invalid token/i.test(priorFailure?.error || "");
-    if (!parserChanged && !previousAuthFailure && Number.isFinite(lastAttempt) && now - lastAttempt < RETRY_AFTER_MS) {
+    if (!previousAuthFailure && Number.isFinite(lastAttempt) && now - lastAttempt < RETRY_AFTER_MS) {
       if (old) {
         availabilityResults.push({
           league: match.leagueSlug, match: match.home + " - " + match.away,
