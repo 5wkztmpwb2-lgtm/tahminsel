@@ -14,6 +14,7 @@ const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
 const { picksForMatchReview } = require("./match-review.js");
 const { isCompletedMatchForSettlement } = require("./match-settlement.js");
 const couponEngine = require("./coupon-engine.js");
+const couponMappingDiagnostics = { matches: 0, modelPicks: {}, providerRows: {}, sameTypeRows: {}, matchedRows: {}, unmatchedExamples: [] };
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
 if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
 const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
@@ -282,6 +283,11 @@ function picksFor(match,feature,rows,insights){
  for(const c of cells){const h=c.hh+c.sh,a=c.ha+c.sa;result[h>a?"home":h<a?"away":"draw"]+=c.p;}
  add("match_result","Maç Sonucu",[{name:"Ev Sahibi",p:result.home},{name:"Beraberlik",p:result.draw},{name:"Deplasman",p:result.away}]);
  const providerRows = oddsPicksFor(match);
+ couponMappingDiagnostics.matches++;
+ for (const row of providerRows) {
+  const type = couponEngine.classify({ market:row.market, market_key:row.marketKey, point:row.point, pick:{selection:row.selection} });
+  if (type) couponMappingDiagnostics.providerRows[type] = (couponMappingDiagnostics.providerRows[type] || 0) + 1;
+ }
  const providerRank = value => {
   const name = norm(value);
   const index = couponEngine.PROVIDER_ORDER.findIndex(provider => name.includes(provider));
@@ -300,7 +306,9 @@ function picksFor(match,feature,rows,insights){
    });
    const samePoint = modelType === "first_half_goal_1_2"
     ? Number(row.point) === 0.5
-    : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
+    : modelType === "iyms"
+     ? row.point == null || Number(row.point) === 0
+     : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
    const sideOf = (marketKey, marketName) => {
     const value = norm(String(marketKey||"")+" "+String(marketName||""));
     if(/firsthalfgoalhome|evsahibi|home1sthalf/.test(value))return "home";
@@ -311,6 +319,25 @@ function picksFor(match,feature,rows,insights){
    const sideMatches = modelType !== "first_half_goal_1_2" || Boolean(modelSide && sideOf(row.marketKey,row.market) === modelSide);
    return !row.oneSidedMarket && rowType === modelType && norm(row.selection) === norm(modelPick.selection) && samePoint && sideMatches;
   }).sort((a,b)=>providerRank(a.sourceProvider)-providerRank(b.sourceProvider));
+  if (modelType) {
+   couponMappingDiagnostics.modelPicks[modelType] = (couponMappingDiagnostics.modelPicks[modelType] || 0) + 1;
+   const sameTypeCount = providerRows.filter(row => couponEngine.classify({
+    market:row.market, market_key:row.marketKey, point:row.point, pick:{selection:row.selection}
+   }) === modelType).length;
+   couponMappingDiagnostics.sameTypeRows[modelType] = (couponMappingDiagnostics.sameTypeRows[modelType] || 0) + sameTypeCount;
+   couponMappingDiagnostics.matchedRows[modelType] = (couponMappingDiagnostics.matchedRows[modelType] || 0) + matching.length;
+   if (!matching.length && couponMappingDiagnostics.unmatchedExamples.length < 18) {
+    couponMappingDiagnostics.unmatchedExamples.push({
+     matchId:String(match.id), home:match.home, away:match.away,
+     type:modelType, marketKey:modelPick.marketKey, market:modelPick.market,
+     selection:modelPick.selection, point:modelPick.point ?? null,
+     providerRows:providerRows.length,
+     sameTypeExamples:providerRows.filter(row => couponEngine.classify({
+      market:row.market, market_key:row.marketKey, point:row.point, pick:{selection:row.selection}
+     }) === modelType).slice(0,3).map(row=>({market:row.market,selection:row.selection,point:row.point,provider:row.sourceProvider,oneSided:row.oneSidedMarket}))
+    });
+   }
+  }
   const source = matching[0];
   return source ? {
    ...modelPick,
@@ -684,6 +711,7 @@ console.log("MAÇ SONU EŞLEŞTİRME TEŞHİSİ", JSON.stringify({
  reviews: matchReviews.slice(0, 8).map(item => ({ id: item.matchId, home: item.home, away: item.away, picks: item.picks.length })),
  settledSnapshots: file.snapshots.filter(row => row.status === "settled").slice(0, 12).map(row => ({ id: row.matchId, home: row.home, away: row.away, kickoff: row.kickoff, market: row.market }))
 }));
+console.log("TAHMİNSEL MODEL-ORAN EŞLEŞTİRME TEŞHİSİ", JSON.stringify(couponMappingDiagnostics));
 write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent,matchReviews});
 write("bot-performance.json",file);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
