@@ -37,30 +37,43 @@
     const key = normalize(decision?.market_key || decision?.marketKey || decision?.pick?.market_key || "");
     const selection = normalize(decision?.pick?.selection || decision?.selection || "");
     const point = Number(decision?.point ?? decision?.pick?.point);
+    const source = key + " " + market;
 
-    if (key === "halftime fulltime" || /iy ms|halftime fulltime|ilk yari mac sonucu/.test(market)) {
+    if (
+      key === "halftime fulltime" ||
+      /iy ms|halftime fulltime|ilk yari mac sonucu|ilk yari\/mac sonucu|1\.? yari\s*\/\s*mac sonucu/.test(market)
+    ) {
       return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "")) ? "iyms" : null;
     }
-    if (/model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg/.test(key + " " + market)) {
-      return /^(var|yes|evet)$/.test(selection) ? "both_halves_btts" : null;
+    if (
+      /model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg|1\.? yari ve 2\.? yari(da)? karsilikli gol|1\.? yari ve 2\.? yari da karsilikli gol olur/.test(source)
+    ) {
+      const positive = /^(var|yes|evet)$/.test(selection) || /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
+      const negative = /^(yok|no|hayir)$/.test(selection) || /^(yok|no|hayir)\s*\/\s*(yok|no|hayir)$/.test(selection);
+      return positive || negative ? "both_halves_btts" : null;
     }
-    if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(key + " " + market)) {
+    if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(source)) {
       return /^(diger|other|diger skor|other score)$/.test(selection) ? "first_half_other" : null;
     }
-    if (/btts h1|btts first half|ilk yari karsilikli gol|ilk yari kg/.test(key + " " + market)) {
-      return /^(var|yes|evet)$/.test(selection) ? "first_half_btts" : null;
+    if (
+      /btts h1|btts first half|ilk yari karsilikli gol|ilk yari kg|1\.? yari karsilikli gol/.test(source)
+    ) {
+      return /^(var|yes|evet|yok|no|hayir)$/.test(selection) ? "first_half_btts" : null;
     }
-    if (/ilk yari gol var/.test(market) || /first half goal yes/.test(market)) {
-      return /^(var|yes|evet)$/.test(selection) ? "first_half_goal_1_2" : null;
+    const teamFirstHalfGoal = /ev sahibi 1\.? yari|deplasman 1\.? yari|home 1st half|away 1st half|ilk yari gol var/.test(source);
+    if (teamFirstHalfGoal || /first half goal yes/.test(source)) {
+      return /^(var|yes|evet|yok|no|hayir)$/.test(selection) || /^(ust|over|alt|under)(\s|$)/.test(selection)
+        ? "first_half_goal_1_2" : null;
     }
-    if (/6\s*\+\s*gol|\+\s*6\s*gol|6\s*gol ve ustu/.test(market)) {
+    if (/6\s*\+\s*gol|\+\s*6\s*gol|6\s*gol ve ustu/.test(source)) {
       return /^(var|yes|evet|ust|over|6\+|6 gol ve ustu)$/.test(selection) ? "over_six_goals" : null;
     }
-    if (/alternate totals|total goals|toplam gol/.test(key + " " + market) &&
-        Number.isFinite(point) && point >= 5.5 &&
-        /^(ust|over)$/.test(selection.split(/\s/)[0])) {
-      return "over_six_goals";
-    }
+    const overSelection = /^(ust|over)(\s|$)/.test(selection);
+    const highGoalLine = Number.isFinite(point) && point >= 5.5;
+    const goalTotalsMarket =
+      /alternate totals|total goals|toplam gol/.test(source) ||
+      (/alt\s*\/\s*ust|altust/.test(source) && !/corner|korner|kart|card/.test(source));
+    if (goalTotalsMarket && highGoalLine && overSelection) return "over_six_goals";
     return null;
   }
 
@@ -75,6 +88,22 @@
     })[type] || "Bahis";
   }
 
+  function allowedCouponSelection(type, value) {
+    const selection = normalize(value);
+    if (type === "iyms") return /^([1x2])\s*\/\s*([1x2])$/.test(selection);
+    if (type === "first_half_other") return /^(diger|other|diger skor|other score)$/.test(selection);
+    if (type === "both_halves_btts") {
+      return /^(var|yes|evet)$/.test(selection) || /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
+    }
+    if (type === "first_half_btts" || type === "first_half_goal_1_2") {
+      return /^(var|yes|evet)$/.test(selection) || /^(ust|over)(\s|$)/.test(selection);
+    }
+    if (type === "over_six_goals") {
+      return /^(var|yes|evet|ust|over)(\s|$)/.test(selection);
+    }
+    return false;
+  }
+
   function collectCandidates(matches, decisionsForMatch) {
     const candidates = [];
     for (const match of Array.isArray(matches) ? matches : []) {
@@ -85,10 +114,10 @@
       for (const decision of decisions) {
         if (!decision?.pick?.selection) continue;
         const type = classify(decision);
-        if (!type) continue;
+        if (!type || !allowedCouponSelection(type, decision.pick.selection)) continue;
         const p = probability(decision.pick.modelProbability ?? decision.pick.probability);
         const odds = Number(decision.pick.odds ?? decision.pick.price);
-        if (p === null || !Number.isFinite(odds) || odds <= 1 || p * odds <= 1) continue;
+        if (p === null || !Number.isFinite(odds) || odds <= 1) continue;
         const provider = decision.sourceProvider || decision.bookmaker || "";
         if (!PROVIDER_ORDER.some(name => normalize(provider).includes(name))) continue;
         candidates.push({
@@ -318,7 +347,7 @@
 
   return {
     STORAGE_KEY, MAX_MATCHES, PROVIDER_ORDER,
-    normalize, classify, labelFor, collectCandidates,
+    normalize, classify, allowedCouponSelection, labelFor, collectCandidates,
     combinations, availableSystemSizes, suggestSystem, buildLines,
     systemProfitProbability, makeCoupon, generateDailyCoupons, settleFromPickResults,
     readStore, writeStore, archivePreviousMonths, settleByReturn
