@@ -1595,7 +1595,7 @@ function getOddsMarkets(match, modelMarkets) {
         const marketName = sourceMarket.name || sourceMarket.key;
         // Genel/sağlayıcıya özgü pazar anahtarlarında pazar adını da kimliğe kat:
         // aynı type/subtype altındaki farklı bahisler birbirine karışmasın.
-        const providerSpecific = /^(iddaa_market_|bsd_)/.test(String(sourceMarket.key || ""));
+        const providerSpecific = /^(iddaa_market_|bsd_|nesine_market_)/.test(String(sourceMarket.key || ""));
         const distinctMarketName = providerSpecific ? normalizeTeam(marketName) : "";
         const key = [sourceMarket.key, distinctMarketName, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
         if (!aggregate.has(key)) aggregate.set(key, {
