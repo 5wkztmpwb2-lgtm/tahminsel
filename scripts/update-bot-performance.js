@@ -269,11 +269,44 @@ function outcome(snapshot,match,historyRows=[]){
  if(key==="both_halves_btts"||key==="both_halves_over15"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=key==="both_halves_btts"?htH>0&&htA>0&&hg-htH>0&&ag-htA>0:htH+htA>=2&&hg+ag-htH-htA>=2;return sel==="Var"?yes:!yes;}
  return settleStatMarket(snapshot,match,hg,ag,htH,htA);
 }
-const matches=[...(latest.matches||[]),...(archive.matches||[])];
+const candidateMap=new Map((latest.matches||[]).filter(m=>m&&m.id).map(m=>[String(m.id),{...m}]));
+for(const result of oddsData.results||[]){
+ const home=String(result.home||String(result.match||"").split(" - ")[0]||"").trim();
+ const away=String(result.away||String(result.match||"").split(" - ")[1]||"").trim();
+ const kickoff=String(result.kickoff||"");
+ const kickoffMs=Date.parse(kickoff);
+ if(!home||!away||!Number.isFinite(kickoffMs)||kickoffMs<Date.now()||kickoffMs>Date.now()+30*24*3600000)continue;
+ const candidates=[...candidateMap.values()].filter(item=>
+  norm(item.home)===norm(home)&&norm(item.away)===norm(away)&&
+  Number.isFinite(Date.parse(item.date))&&Math.abs(Date.parse(item.date)-kickoffMs)<=4*3600000
+ );
+ const exact=candidates.filter(item=>String(item.leagueSlug||"")===String(result.league||""));
+ const existing=exact.length===1?exact[0]:candidates.length===1?candidates[0]:null;
+ const sourceLeague=String(result.league||"");
+ const sourceProvider=String(result.sourceProvider||"unknown");
+ if(existing){
+  existing.oddsSourceLeagues=[...new Set([...(existing.oddsSourceLeagues||[]),sourceLeague].filter(Boolean))];
+  if(!existing.leagueName&&result.leagueName)existing.leagueName=result.leagueName;
+  if(!existing.country&&result.country)existing.country=result.country;
+  continue;
+ }
+ const id=result.eventId
+  ?"odds-"+sourceProvider.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+String(result.eventId)
+  :"odds-"+sourceProvider.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+norm(home)+"-"+norm(away)+"-"+kickoff.slice(0,10);
+ if(candidateMap.has(id))continue;
+ candidateMap.set(id,{
+  id,eventId:result.eventId||null,league:result.leagueName||"",leagueName:result.leagueName||"",
+  country:result.country||null,leagueSlug:sourceLeague||"odds-"+sourceProvider.toLowerCase(),
+  home,away,date:kickoff,status:"scheduled",completed:false,markets:[],
+  oddsSourceLeagues:sourceLeague?[sourceLeague]:[],fixtureSource:"market-odds"
+ });
+}
+const candidateMatches=[...candidateMap.values()];
+const matches=[...(latest.matches||[]),...(archive.matches||[]),...candidateMatches];
 const byId=new Map(matches.map(m=>[String(m.id),m]));
 const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
 let created=0,settled=0;
-for(const m of latest.matches||[]){
+for(const m of candidateMatches){
  if(m.completed||!m.id||!m.home||!m.away)continue;
  const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now())continue;
  const feature=features.features?.[String(m.id)]||null;
@@ -291,7 +324,10 @@ for(const m of latest.matches||[]){
 }
 for(const s of file.snapshots){
  if(s.status!=="pending")continue;
- const m=byId.get(String(s.matchId));if(!m)continue;
+ const m=byId.get(String(s.matchId))||matches.find(item=>
+ norm(item.home)===norm(s.home)&&norm(item.away)===norm(s.away)&&
+ Number.isFinite(Date.parse(item.date))&&Math.abs(Date.parse(item.date)-Date.parse(s.kickoff||""))<36*3600000
+);if(!m)continue;
  const won=outcome(s,m,latest.stats_history?.[m.leagueSlug]||[]);
  if(won===null)continue;
  s.status="settled";s.result=won?"correct":"wrong";s.settledAt=new Date().toISOString();s.finalScore=String(m.homeScore)+":"+String(m.awayScore);s.halfTimeScore=(m.halfTimeHomeScore??m.htHomeScore)!=null?String(m.halfTimeHomeScore??m.htHomeScore)+":"+(m.halfTimeAwayScore??m.htAwayScore):null;settled++;
@@ -299,7 +335,7 @@ for(const s of file.snapshots){
 file.generatedAt=new Date().toISOString();
 const sourceSummary={};
 for(const row of file.snapshots){const key=row.sourceProvider||"Tahminsel";sourceSummary[key]=(sourceSummary[key]||0)+1;}
-const upcoming=(latest.matches||[]).filter(m=>!m.completed&&m.id&&m.home&&m.away&&Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>=Date.now());
+const upcoming=candidateMatches.filter(m=>!m.completed&&m.id&&m.home&&m.away&&Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>=Date.now()&&Date.parse(m.date)<=Date.now()+30*24*3600000);
 const availableGroups=new Set();
 const oneSidedGroups=new Set();
 const matchesWithOddsSet=new Set();
