@@ -109,7 +109,12 @@ for(const m of latest.matches||[]){
  if(m.completed||!m.id||!m.home||!m.away)continue;
  const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now()||kickoff>Date.now()+72*3600000)continue;
  const feature=features.features?.[String(m.id)];if(!feature)continue;
- for(const pick of picksFor(m,feature,latest.stats_history?.[m.leagueSlug]||[])){
+ const baseRows=latest.stats_history?.[m.leagueSlug]||[];
+ const archiveRows=(archive.matches||[]).filter(x=>x.completed&&x.leagueSlug===m.leagueSlug&&String(x.date||"").slice(0,10)<String(m.date||"").slice(0,10)&&x.statistics?.statisticsStatus==="available").map(x=>({date:String(x.date).slice(0,10),home:x.home,away:x.away,ft_home:x.homeScore,ft_away:x.awayScore,ht_home:null,ht_away:null}));
+ const historyMap=new Map();
+ for(const row of [...baseRows,...archiveRows]){const k=[String(row.date||"").slice(0,10),norm(row.home),norm(row.away)].join("|");historyMap.set(k,{...(historyMap.get(k)||{}),...row});}
+ const historyRows=[...historyMap.values()].filter(row=>String(row.date||"")<String(m.date||"").slice(0,10)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ for(const pick of picksFor(m,feature,historyRows)){
   const id=[m.id,pick.marketKey,pick.point??""].join("|");
   if(byKey.has(id))continue;
   const row={id,matchId:String(m.id),league:m.league||"",leagueSlug:m.leagueSlug||"",home:m.home,away:m.away,kickoff:m.date,marketKey:pick.marketKey,market:pick.market,point:pick.point,selection:pick.selection,probability:pick.probability,status:"pending",createdAt:new Date().toISOString(),result:null};
