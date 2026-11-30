@@ -99,7 +99,7 @@ function oddsPicksFor(match){
      else if(normalizedName===clean(match.away))selection="Deplasman";
      const marketName=String(market.name||market.key||"Bahis pazarı");
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
-     output.push({
+     const outputRow = {
       marketKey:"odds:"+sourceMarketKey,
       settlementMarketKey:sourceMarketKey,
       market:marketName,
@@ -114,7 +114,21 @@ function oddsPicksFor(match){
       sourceProvider,
       bookmaker:sourceBookmaker,
       sourceIdentity
-     });
+     };
+     output.push(outputRow);
+     const firstHalfCorrectScore = /correct_score_h1|ilk yari dogru skor|first half correct score/.test(clean(sourceMarketKey+" "+marketName));
+     const otherOutcome = firstHalfCorrectScore ? ranked.find(entry => ["diger","other"].includes(clean(entry.item.name))) : null;
+     if (otherOutcome) {
+      output.push({
+       ...outputRow,
+       selection: String(otherOutcome.item.name),
+       originalSelection: String(otherOutcome.item.name),
+       odds: otherOutcome.item.price,
+       probability: +(otherOutcome.probability*100).toFixed(2),
+       scoreOutcomes: items.map(entry => String(entry.name)),
+       sourceIdentity: sourceIdentity + "|other"
+      });
+     }
     }
    }
   }
@@ -256,7 +270,31 @@ function picksFor(match,feature,rows,insights){
    sourceIdentity: "model"
   } : { ...modelPick, probabilitySource: "Tahminsel istatistik modeli" };
  });
- return [...modelRowsWithOdds,...providerRows,...playerPicks];
+ const firstHalfOtherRows = providerRows.filter(row =>
+  /correct_score_h1|ilk yari dogru skor|first half correct score/.test(norm([row.marketKey,row.settlementMarketKey,row.market].join(" "))) &&
+  ["diger","other"].includes(norm(row.selection))
+ ).map(row => {
+  const listed = new Set((row.scoreOutcomes || []).map(value => {
+   const match = String(value).match(/(\\d+)\\s*[-:–]\\s*(\\d+)/);
+   return match ? Number(match[1]) + ":" + Number(match[2]) : null;
+  }).filter(Boolean));
+  const otherProbability = sum(cell => !listed.has(Number(cell.hh) + ":" + Number(cell.ha)));
+  return {
+   marketKey:"correct_score_h1",
+   settlementMarketKey:"correct_score_h1",
+   market:"İlk Yarı Doğru Skor",
+   point:null,
+   selection:"Diğer",
+   probability:+(otherProbability*100).toFixed(2),
+   odds:row.odds,
+   sourceProvider:row.sourceProvider,
+   bookmaker:row.bookmaker,
+   scoreOutcomes:row.scoreOutcomes || [],
+   probabilitySource:"Tahminsel istatistik modeli",
+   sourceIdentity:"model"
+  };
+ });
+ return [...modelRowsWithOdds,...firstHalfOtherRows,...providerRows,...playerPicks];
 }
 function numericStat(stat){
  const raw=stat?.value??stat?.displayValue??stat?.display_value;
@@ -363,7 +401,7 @@ function outcome(snapshot,match,historyRows=[]){
   return choice==="1x"?(result==="1"||result==="X"):choice==="12"?(result==="1"||result==="2"):choice==="x2"?(result==="X"||result==="2"):null;
  }
  if(key==="correct_score")return sel===hg+":"+ag;
- if(key==="correct_score_h1")return Number.isFinite(htH)&&Number.isFinite(htA)?sel===htH+":"+htA:null;
+ if(key==="correct_score_h1"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const actual=htH+":"+htA;if(["diger","other"].includes(norm(sel))){const listed=new Set((snapshot.scoreOutcomes||[]).map(value=>{const match=String(value).match(/(\\d+)\\s*[-:–]\\s*(\\d+)/);return match?Number(match[1])+":"+Number(match[2]):null;}).filter(Boolean));return !listed.has(actual);}return sel===actual;}
  if(key==="halftime_fulltime"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const s=(h,a)=>h>a?"1":h<a?"2":"X";return sel===s(htH,htA)+"/"+s(hg,ag);}
  if(key.startsWith("total_goals_")||key==="alternate_totals"||key==="totals"){
   if(point===null||point===undefined)return null;
@@ -449,7 +487,7 @@ for(const m of candidateMatches){
    }
    continue;
   }
-  const row={id,matchId:String(m.id),league:m.league||"",leagueSlug:m.leagueSlug||"",home:m.home,away:m.away,kickoff:m.date,marketKey:pick.marketKey,settlementMarketKey:pick.settlementMarketKey||pick.marketKey,market:pick.market,point:pick.point,selection:pick.selection,originalSelection:pick.originalSelection||null,description:pick.description||null,probability:pick.probability,odds:pick.odds??null,probabilitySource:pick.probabilitySource||"Tahminsel istatistik modeli",oneSidedMarket:pick.oneSidedMarket===true,sourceProvider:pick.sourceProvider||"Tahminsel",bookmaker:pick.bookmaker||null,sourceIdentity:pick.sourceIdentity||"model",status:"pending",createdAt:new Date().toISOString(),result:null};
+  const row={id,matchId:String(m.id),league:m.league||"",leagueSlug:m.leagueSlug||"",home:m.home,away:m.away,kickoff:m.date,marketKey:pick.marketKey,settlementMarketKey:pick.settlementMarketKey||pick.marketKey,market:pick.market,point:pick.point,selection:pick.selection,originalSelection:pick.originalSelection||null,description:pick.description||null,scoreOutcomes:pick.scoreOutcomes||null,probability:pick.probability,odds:pick.odds??null,probabilitySource:pick.probabilitySource||"Tahminsel istatistik modeli",oneSidedMarket:pick.oneSidedMarket===true,sourceProvider:pick.sourceProvider||"Tahminsel",bookmaker:pick.bookmaker||null,sourceIdentity:pick.sourceIdentity||"model",status:"pending",createdAt:new Date().toISOString(),result:null};
   file.snapshots.push(row);byKey.set(id,row);created++;
  }
 }
