@@ -48,6 +48,10 @@ const candidates = engine.collectCandidates([match], () => [
   decision("Model · İY/MS","halftime_fulltime","X/2",.75,2.1,"Bilyoner")
 ]);
 assert.equal(candidates.length,2);
+const firstHalfHome = engine.collectCandidates([match], () => [decision("İlk Yarı Gol Var 1","first_half_goal_home","Var")]);
+const firstHalfAway = engine.collectCandidates([match], () => [decision("İlk Yarı Gol Var 2","first_half_goal_away","Var")]);
+assert.equal(firstHalfHome[0].market,"İlk yarı gol var 1");
+assert.equal(firstHalfAway[0].market,"İlk yarı gol var 2");
 const negativeSides = engine.collectCandidates([match], () => [
   decision("Model · Her İki Yarı KG","both_halves_btts","Yok"),
   decision("Model · İlk Yarı Karşılıklı Gol","btts_first_half","Yok"),
