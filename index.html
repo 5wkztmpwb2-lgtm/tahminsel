@@ -2269,10 +2269,7 @@ function renderMatches() {
     leagueGroups.get(slug).matches.push(match);
   });
   const sortedGroups = [...leagueGroups.values()]
-    .sort((a, b) => {
-      const dateDifference = Date.parse(a.matches[0]?.date) - Date.parse(b.matches[0]?.date);
-      return dateDifference || a.name.localeCompare(b.name, "tr");
-    });
+    .sort((a, b) => a.name.localeCompare(b.name, "tr", { sensitivity: "base" }));
 
   $("content").innerHTML = `
     <div class="match-list-heading">
