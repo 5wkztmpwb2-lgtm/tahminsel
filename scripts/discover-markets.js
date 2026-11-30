@@ -52,7 +52,7 @@ async function main() {
     }
   }
   console.log("Dinamik bülten paketi:", dynamicBundles.size);
-  for (const url of dynamicBundles) {
+  for (const url of [...dynamicBundles].filter(url => /(Bulletin|IddaaPre|NsnBulletinGlobal|LiveOdds)/i.test(url)).slice(0, 12)) {
     if (allScripts.includes(url)) continue;
     try {
       const source = await fetchText(url);
