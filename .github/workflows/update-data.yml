@@ -12,6 +12,7 @@ on:
       - "scripts/sofascore-player-data.js"
       - "scripts/build-player-insights.js"
       - "scripts/test-player-data.js"
+      - "scripts/test-build-player-insights.js"
       - ".github/workflows/update-data.yml"
   schedule:
     - cron: "0 */6 * * *"
