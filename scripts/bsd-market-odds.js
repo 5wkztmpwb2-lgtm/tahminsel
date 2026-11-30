@@ -42,7 +42,7 @@ async function getJSON(endpoint) {
   return { data, quota };
 }
 
-function normalizeMarket(row) {
+function normalizeMarket(row, match) {
   const raw = String(row.market || row.market_key || row.market_name || "").toLowerCase();
   const period = String(row.period || row.time_period || "").toLowerCase();
   const isFirst = /first|1st|half.?1|h1/.test(raw + " " + period);
@@ -52,7 +52,7 @@ function normalizeMarket(row) {
   let key = null;
   let point = lineRaw == null ? null : Number(lineRaw);
 
-  if (/^(1x2|match_result|match_winner)$/.test(raw)) key = "h2h_3_way" + suffix;
+  if (/^(1x2|match_result|match_winner)(_|$)/.test(raw)) key = "h2h_3_way" + suffix;
   else if (/double.?chance/.test(raw)) key = "double_chance";
   else if (/btts|both.?teams/.test(raw)) key = "btts" + suffix;
   else if (/over.?under|total.?goals|goals_total/.test(raw)) {
@@ -75,9 +75,9 @@ function normalizeMarket(row) {
   const upper = rawOutcome.toUpperCase();
   let name = rawOutcome;
   if (key === "h2h_3_way" || key === "h2h_3_way_h1" || key === "h2h_3_way_h2") {
-    if (["HOME", "1", "HOME_WIN"].includes(upper)) name = "HOME";
-    else if (["DRAW", "X", "TIE"].includes(upper)) name = "DRAW";
-    else if (["AWAY", "2", "AWAY_WIN"].includes(upper)) name = "AWAY";
+    if (["HOME", "1", "HOME_WIN"].includes(upper)) name = match.home;
+    else if (["DRAW", "X", "TIE"].includes(upper)) name = "Draw";
+    else if (["AWAY", "2", "AWAY_WIN"].includes(upper)) name = match.away;
   } else if (key.startsWith("alternate_totals")) {
     if (/^over$/i.test(rawOutcome)) name = "Over";
     else if (/^under$/i.test(rawOutcome)) name = "Under";
@@ -103,10 +103,10 @@ function normalizeMarket(row) {
   };
 }
 
-function toBookmakers(rows) {
+function toBookmakers(rows, match) {
   const groups = new Map();
   for (const row of rows) {
-    const normalized = normalizeMarket(row);
+    const normalized = normalizeMarket(row, match);
     if (!normalized) continue;
     const groupKey = normalized.key + "|" + (normalized.point ?? "none") + "|" + (normalized.description || "");
     if (!groups.has(groupKey)) groups.set(groupKey, {
@@ -159,7 +159,7 @@ async function main() {
   const failureMap = new Map(oldFailures.map(row => [String(row.eventId || ""), row]));
   const availabilityResults = [];
   const failures = [];
-  let quotaRemaining = null;
+  let quotaRemaining = previousOdds.quota?.remaining ?? previousAvailability.quota?.remaining ?? null;
   let requested = 0;
   let priced = 0;
 
@@ -185,7 +185,7 @@ async function main() {
       quotaRemaining = response.quota.remaining;
       const payload = response.data;
       const rows = Array.isArray(payload) ? payload : (payload.results || []);
-      const bookmakers = toBookmakers(rows);
+      const bookmakers = toBookmakers(rows, match);
       const marketKeys = [...new Set(bookmakers.flatMap(book => book.markets.map(market => market.key)))];
 
       if (bookmakers.length) {
