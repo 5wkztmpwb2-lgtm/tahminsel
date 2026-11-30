@@ -163,9 +163,21 @@ function playerBetOutcome(snapshot, match) {
  const player = rows.find(item => norm(item.player || item.name || "") === norm(playerName));
  if (!player) return null;
  let actual = null;
- if (key === "player_goal") actual = Number(player.goals ?? player.totalGoals ?? 0) > 0;
- else if (key === "player_assist") actual = Number(player.assists ?? player.totalAssists ?? 0) > 0;
- else actual = Number(player.yellowCards ?? player.yellow_cards ?? 0) + Number(player.redCards ?? player.red_cards ?? 0) > 0;
+ if (key === "player_goal") {
+  const raw = player.goals ?? player.totalGoals;
+  if (raw === null || raw === undefined || raw === "") return null;
+  actual = Number(raw) > 0;
+ } else if (key === "player_assist") {
+  const raw = player.assists ?? player.totalAssists;
+  if (raw === null || raw === undefined || raw === "") return null;
+  actual = Number(raw) > 0;
+ } else {
+  const yellow = player.yellowCards ?? player.yellow_cards;
+  const red = player.redCards ?? player.red_cards;
+  if ((yellow === null || yellow === undefined || yellow === "") &&
+      (red === null || red === undefined || red === "")) return null;
+  actual = Number(yellow || 0) + Number(red || 0) > 0;
+ }
  const selection = norm(snapshot.selection);
  const yes = ["golatar", "asistyapar", "kartgorur", "evet", "var", "yes"].includes(selection);
  const no = ["golatmaz", "asistyapmaz", "kartgormez", "hayir", "yok", "no"].includes(selection);
@@ -303,7 +315,7 @@ function outcome(snapshot,match,historyRows=[]){
   const rawHtH=match.halfTimeHomeScore??match.htHomeScore??history.ht_home,rawHtA=match.halfTimeAwayScore??match.htAwayScore??history.ht_away;
   const htH=rawHtH===null||rawHtH===undefined||rawHtH===""?NaN:Number(rawHtH),htA=rawHtA===null||rawHtA===undefined||rawHtA===""?NaN:Number(rawHtA);
  const key=snapshot.settlementMarketKey||snapshot.marketKey,sel=snapshot.selection,point=snapshot.point;
- const playerResult=playerBetOutcome(snapshot,match);if(playerResult!==null)return playerResult;
+ if(["player_goal","player_assist","player_card"].includes(key))return playerBetOutcome(snapshot,match);
  if(key==="match_result"||key==="h2h_3_way")return sel===(hg>ag?"Ev Sahibi":hg<ag?"Deplasman":"Beraberlik");
  if(key==="double_chance"){
   const result=hg>ag?"1":hg<ag?"2":"X";
