@@ -285,5 +285,6 @@ assert.ok(manifest.icons.some(icon => icon.src.includes("tahminsel-icon.svg")));
 const serviceWorker = fs.readFileSync("sw.js", "utf8");
 assert.match(serviceWorker, /caches\.open\(VERSION\)/, "PWA önbellek sistemi bulunmuyor.");
 assert.match(serviceWorker, /request\.mode === "navigate"/, "Çevrimdışı sayfa açılış desteği bulunmuyor.");
+assert.match(serviceWorker, /notificationclick/, "Kupon bildirimi tıklanınca uygulama açılmalı.");
 
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
