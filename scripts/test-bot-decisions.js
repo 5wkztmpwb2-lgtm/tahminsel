@@ -263,6 +263,29 @@ const matchResult = Bot.joinModelAndOdds(
 assert.equal(matchResult.length, 1);
 assert.equal(matchResult[0].outcomes.length, 3);
 
+// 9b. Çifte şans üç seçeneği de bağımsız model olasılığıyla eşleşmeli.
+const doubleChance = Bot.joinModelAndOdds(
+  [{
+    category: "Çifte Şans",
+    name: "Model · Çifte Şans",
+    samples: 30,
+    outcomes: [
+      { name: "1X", model_probability: 75 },
+      { name: "X2", model_probability: 55 },
+      { name: "12", model_probability: 70 }
+    ]
+  }],
+  oddsData("double_chance", [
+    { name: "1X", price: 1.30 },
+    { name: "X2", price: 1.55 },
+    { name: "12", price: 1.40 }
+  ]),
+  match
+);
+assert.equal(doubleChance.length, 1);
+assert.equal(doubleChance[0].outcomes.length, 3);
+assert.deepEqual(doubleChance[0].outcomes.map(item => item.name), ["1X", "X2", "12"]);
+
 // 10. Gerçek oranı olmayan seçime bot tahmini verilmemeli
 const noOdds = Bot.evaluateMarket({
   market_key: "btts",
@@ -397,5 +420,5 @@ assert.equal(htftDecision.pick.selection, "2/1");
 assert.equal(htftDecision.pick.surpriseCandidate, true);
 assert.ok(htftDecision.pick.riskPercent > 90, "Düşük ihtimalli sürprizde risk yüzdesi yüksek gösterilmeli.");
 
-console.log("BAŞARILI: 16 bot kontrolü tamamlandı.");
+console.log("BAŞARILI: 17 bot kontrolü tamamlandı.");
 
