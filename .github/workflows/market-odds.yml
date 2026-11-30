@@ -3,6 +3,7 @@ name: Tahminsel BSD Oranlarını Manuel Güncelle
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "scripts/nesine-market-odds.js"
       - "scripts/bsd-market-odds.js"
