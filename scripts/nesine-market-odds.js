@@ -123,7 +123,7 @@ function countryFromLeagueName(value) {
     northernireland: "Kuzey İrlanda", kuzeyirlanda: "Kuzey İrlanda",
     colombia: "Kolombiya", kolombiya: "Kolombiya", bolivia: "Bolivya", bolivya: "Bolivya",
     zambia: "Zambiya", zambiya: "Zambiya", unitedarabemirates: "BAE", uae: "BAE", bae: "BAE",
-    qatar: "Katar", katar: "Katar", international: "Uluslararası", afrikacaf: "Uluslararası",
+    qatar: "Katar", katar: "Katar", international: "Uluslararası", worldcup: "Uluslararası", fifa: "Uluslararası", afrikacaf: "Uluslararası",
     uefa: "Uluslararası", afc: "Uluslararası", caf: "Uluslararası",
     ecuador: "Ekvador", ekvador: "Ekvador", jamaica: "Jamaika", jamaika: "Jamaika",
     iran: "İran", endonezya: "Endonezya", indonesia: "Endonezya",
@@ -135,7 +135,7 @@ function countryFromLeagueName(value) {
     chile: "Şili", sili: "Şili"
   };
   for (const [prefix, country] of Object.entries(countries)) {
-    if (name === prefix || name.startsWith(prefix)) return country;
+    if (name === prefix || name.startsWith(prefix)) return country;\n  if (/worldcup|dunyakup|kadinlar.*kup|women.*worldcup|fifa.*qualif/.test(name)) return "Uluslararası";
   }
   return null;
 }
