@@ -275,7 +275,7 @@ function picksFor(match,feature,rows,insights){
   ["diger","other"].includes(norm(row.selection))
  ).map(row => {
   const listed = new Set((row.scoreOutcomes || []).map(value => {
-   const match = String(value).match(/(\\d+)\\s*[-:–]\\s*(\\d+)/);
+   const match = String(value).match(/(\d+)\s*[-:–]\s*(\d+)/);
    return match ? Number(match[1]) + ":" + Number(match[2]) : null;
   }).filter(Boolean));
   const otherProbability = sum(cell => !listed.has(Number(cell.hh) + ":" + Number(cell.ha)));
@@ -401,7 +401,7 @@ function outcome(snapshot,match,historyRows=[]){
   return choice==="1x"?(result==="1"||result==="X"):choice==="12"?(result==="1"||result==="2"):choice==="x2"?(result==="X"||result==="2"):null;
  }
  if(key==="correct_score")return sel===hg+":"+ag;
- if(key==="correct_score_h1"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const actual=htH+":"+htA;if(["diger","other"].includes(norm(sel))){const listed=new Set((snapshot.scoreOutcomes||[]).map(value=>{const match=String(value).match(/(\\d+)\\s*[-:–]\\s*(\\d+)/);return match?Number(match[1])+":"+Number(match[2]):null;}).filter(Boolean));return !listed.has(actual);}return sel===actual;}
+ if(key==="correct_score_h1"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const actual=htH+":"+htA;if(["diger","other"].includes(norm(sel))){const listed=new Set((snapshot.scoreOutcomes||[]).map(value=>{const match=String(value).match(/(\d+)\s*[-:–]\s*(\d+)/);return match?Number(match[1])+":"+Number(match[2]):null;}).filter(Boolean));return !listed.has(actual);}return sel===actual;}
  if(key==="halftime_fulltime"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const s=(h,a)=>h>a?"1":h<a?"2":"X";return sel===s(htH,htA)+"/"+s(hg,ag);}
  if(key.startsWith("total_goals_")||key==="alternate_totals"||key==="totals"){
   if(point===null||point===undefined)return null;
