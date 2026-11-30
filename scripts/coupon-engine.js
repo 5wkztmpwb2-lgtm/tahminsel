@@ -265,7 +265,7 @@
   }
 
   function archivePreviousMonths(store, now) {
-    const month = now.toISOString().slice(0,7);
+    const month = new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/Istanbul", year:"numeric", month:"2-digit"}).format(now).slice(0,7);
     const keep = [];
     const moved = [];
     for (const coupon of store.coupons || []) {
