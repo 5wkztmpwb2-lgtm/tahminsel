@@ -928,8 +928,8 @@ function estimateMatchStat(match, rows, homeField, awayField) {
   );
 
   if (
-    home.n < 3 ||
-    away.n < 3 ||
+    home.n < 1 ||
+    away.n < 1 ||
     home.for === null ||
     home.against === null ||
     away.for === null ||
@@ -1016,7 +1016,6 @@ function poissonMarket(category, name, expected, lines, samples) {
 }
 
 function calculateGoalModel(match, rows) {
-  if (rows.length < 8) return null;
 
   const estimate = estimateMatchStat(
     match,
@@ -1104,20 +1103,19 @@ function calculateGoalModel(match, rows) {
     expectedHome,
     expectedAway,
 
-    samples: rows.length,
+    samples: Math.min(estimate.nHome, estimate.nAway),
     homeSamples: estimate.nHome,
     awaySamples: estimate.nAway
   };
 }
 function buildHalfTimeFullTimeMarket(match, rows) {
-  if (!Array.isArray(rows) || rows.length < 20) return null;
+  if (!Array.isArray(rows) || !rows.length) return null;
 
   const first = estimateMatchStat(match, rows, "ht_home", "ht_away");
   const second = estimateMatchStat(match, rows, "sh_home", "sh_away");
 
   if (
-    !first || !second ||
-    Math.min(first.nHome, first.nAway, second.nHome, second.nAway) < 8
+    !first || !second
   ) return null;
 
   const lambdas = [
@@ -1159,7 +1157,7 @@ function buildHalfTimeFullTimeMarket(match, rows) {
 }
 
 function buildCorrectScoreMarket(match, rows, half) {
-  if (!Array.isArray(rows) || rows.length < 8) return null;
+  if (!Array.isArray(rows) || !rows.length) return null;
 
   const homeField = half === 1 ? "ht_home" : "ft_home";
   const awayField = half === 1 ? "ht_away" : "ft_away";
@@ -1173,8 +1171,8 @@ function buildCorrectScoreMarket(match, rows, half) {
 
   if (
     !estimate ||
-    estimate.nHome < 8 ||
-    estimate.nAway < 8
+    estimate.nHome < 1 ||
+    estimate.nAway < 1
   ) {
     return null;
   }
@@ -1266,8 +1264,8 @@ function addHalfBttsMarket(match, rows, half) {
   const leagueRate = average(rows.map(callback));
 
   if (
-    home.n < 3 ||
-    away.n < 3 ||
+    home.n < 1 ||
+    away.n < 1 ||
     home.rate === null ||
     away.rate === null ||
     leagueRate === null
@@ -1297,7 +1295,7 @@ function buildHalfResultMarket(match, rows, half) {
   const homeField = half === 1 ? "ht_home" : "sh_home";
   const awayField = half === 1 ? "ht_away" : "sh_away";
   const estimate = estimateMatchStat(match, rows, homeField, awayField);
-  if (!estimate || Math.min(estimate.nHome, estimate.nAway) < 8) return null;
+  if (!estimate || Math.min(estimate.nHome, estimate.nAway) < 1) return null;
 
   const homeLambda = Math.max(0.05, Math.min(4.5, estimate.home));
   const awayLambda = Math.max(0.05, Math.min(4.5, estimate.away));
@@ -2158,7 +2156,7 @@ function renderMatch() {
   });
 
   const modelOnlyMarkets = modelMarkets.flatMap(market => {
-    if ((Number(market.samples) || 0) < 8) return [];
+    if ((Number(market.samples) || 0) < 1) return [];
     const identity = normalizeTeam(market.name);
     const covered = coveredModelMarkets.get(identity) || new Set();
     const isLineMarket =
