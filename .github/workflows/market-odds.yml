@@ -74,11 +74,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/market-odds.json data/market-availability.json data/the-odds-api-state.json data/bot-performance.json* data/bot-performance-summary.json data/coupons.json
+          git add -A data/
           if git diff --cached --quiet; then
             echo "Yeni oran veya pazar verisi yok."
           else
             git commit -m "BSD gerçek bahis oranlarını güncelle"
-            git pull --rebase origin main
-            git push
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push; then exit 0; fi
+              echo "Push çakışması; yeniden denenecek ($attempt/5)."
+              sleep $((attempt * 3))
+            done
+            exit 1
           fi
