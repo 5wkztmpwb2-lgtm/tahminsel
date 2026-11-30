@@ -170,7 +170,7 @@ for (const slug of ["den.1", "nor.1", "ita.2", "fra.2", "ned.2", "por.2", "swe.1
 
 assert.match(html, /cache:\s*"no-cache"/, "Merkezi lig listesi güncel olmayan tarayıcı önbelleğinden okunabilir.");
 assert.match(html, /function weightedRecentAverage\(values\)/, "Bot son maçlara ağırlık veren form hesabını kullanmıyor.");
-assert.match(html, /function buildHalfTimeFullTimeMarket\(match, rows\)/, "İY/MS sürpriz kombinasyon modeli eksik.");
+assert.match(html, /function buildHalfTimeFullTimeMarket\(match, rows, feature\)/, "İY/MS modeli ham devre skoru eksikse doğrulanmış maç özelliklerini kullanmalı.");
 assert.match(html, /"2\/1": 0/, "İY/MS 2/1 sürpriz sonucu modellenmiyor.");
 assert.match(html, /Üst 0\.5/, "0.5 gol çizgisi modelde eksik.");
 assert.match(html, /Model · Çifte Şans/, "Çifte şans için bağımsız model seçimi eksik.");
