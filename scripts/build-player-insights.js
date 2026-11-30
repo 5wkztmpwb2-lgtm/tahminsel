@@ -1,0 +1,235 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const DATA = path.join(process.cwd(), "data");
+const LATEST_FILE = path.join(DATA, "latest.json");
+const SOFA_FILE = path.join(DATA, "sofascore-archive.json");
+const OUTPUT_FILE = path.join(DATA, "player-insights.json");
+
+function readJSON(file, fallback) {
+  if (!fs.existsSync(file)) return fallback;
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+function writeJSON(file, value) {
+  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n", "utf8");
+}
+function normalize(value) {
+  return String(value || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+}
+function num(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const result = Number(String(value).replace(",", "."));
+  return Number.isFinite(result) ? result : null;
+}
+function stat(player, names) {
+  const stats = player.statistics || {};
+  for (const name of names) {
+    const key = Object.keys(stats).find(item => normalize(item) === normalize(name));
+    if (key && num(stats[key]) !== null) return num(stats[key]);
+  }
+  return null;
+}
+function eventType(item) {
+  return normalize([item.type, item.incidentType, item.class].join(" "));
+}
+function incidentsFor(event, playerName) {
+  const key = normalize(playerName);
+  return (event.incidents || []).filter(item =>
+    normalize(item.player) === key
+  );
+}
+function playerMatchRecord(event, player) {
+  const incidents = incidentsFor(event, player.name);
+  const goals = incidents.filter(item => /goal/.test(eventType(item)) && !/owngoal/.test(eventType(item))).length;
+  const assists = (event.incidents || []).filter(item =>
+    normalize(item.assist) === normalize(player.name) && /goal/.test(eventType(item))
+  ).length;
+  const yellow = incidents.filter(item => /yellow/.test(eventType(item)) && !/red/.test(eventType(item))).length;
+  const red = incidents.filter(item => /red/.test(eventType(item))).length;
+  const statsGoals = stat(player, ["goals"]);
+  const statsAssists = stat(player, ["assists"]);
+  const statsYellow = stat(player, ["yellowCards", "yellow_cards"]);
+  const statsRed = stat(player, ["redCards", "red_cards"]);
+  return {
+    ...player,
+    goals: Math.max(goals, statsGoals || 0),
+    assists: Math.max(assists, statsAssists || 0),
+    yellowCards: Math.max(yellow, statsYellow || 0),
+    redCards: Math.max(red, statsRed || 0),
+    shots: stat(player, ["totalShots", "total_shots", "shots"]) || 0,
+    shotsOnTarget: stat(player, ["shotsOnTarget", "shots_on_target"]) || 0,
+    expectedGoals: stat(player, ["expectedGoals", "xG", "expected_goals"]),
+    expectedAssists: stat(player, ["expectedAssists", "xA", "expected_assists"]),
+    fouls: stat(player, ["fouls", "foulsCommitted", "fouls_committed"]) || 0,
+    rating: stat(player, ["rating"])
+  };
+}
+function probabilityRate(events, countKey, xgKey) {
+  const appearances = events.length;
+  if (!appearances) return null;
+  const xgValues = events.map(item => item[xgKey]).filter(value => Number.isFinite(value));
+  if (xgValues.length) {
+    const averageXg = xgValues.reduce((sum, value) => sum + value, 0) / appearances;
+    return Number((Math.max(0, Math.min(0.95, 1 - Math.exp(-averageXg))) * 100).toFixed(1));
+  }
+  const total = events.reduce((sum, item) => sum + (Number(item[countKey]) || 0), 0);
+  return Number((Math.max(0, Math.min(0.9, (total + 0.2) / (appearances + 2))) * 100).toFixed(1));
+}
+function buildPlayerInsights(latest, sofaData) {
+  const fixtures = (latest.matches || []).filter(item =>
+    !item.completed && item.home && item.away && item.date
+  );
+  const events = (sofaData.events || []).filter(item =>
+    item.date && Array.isArray(item.players) && item.players.length
+  );
+  const output = {};
+
+  for (const fixture of fixtures) {
+    const kickoff = Date.parse(fixture.date);
+    const teams = [fixture.home, fixture.away];
+    const teamResults = {};
+
+    for (const team of teams) {
+      const history = events.filter(event =>
+        Date.parse(event.date) < kickoff &&
+        (normalize(event.home) === normalize(team) || normalize(event.away) === normalize(team))
+      ).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 5);
+
+      const players = new Map();
+      for (const event of history) {
+        const teamPlayers = event.players.filter(player =>
+          normalize(player.team) === normalize(team) &&
+          (player.minutes === null || player.minutes > 0)
+        );
+        for (const source of teamPlayers) {
+          const record = playerMatchRecord(event, source);
+          const key = String(source.id || normalize(source.name));
+          if (!players.has(key)) players.set(key, { id: source.id, name: source.name, team, appearances: [] });
+          players.get(key).appearances.push({
+            date: event.date,
+            minutes: record.minutes,
+            goals: record.goals,
+            assists: record.assists,
+            yellowCards: record.yellowCards,
+            redCards: record.redCards,
+            shots: record.shots,
+            shotsOnTarget: record.shotsOnTarget,
+            expectedGoals: record.expectedGoals,
+            expectedAssists: record.expectedAssists,
+            fouls: record.fouls,
+            rating: record.rating
+          });
+        }
+      }
+
+      const profiles = [...players.values()].map(player => {
+        const apps = player.appearances;
+        const minutes = apps.reduce((sum, item) => sum + (item.minutes || 0), 0);
+        const goals = apps.reduce((sum, item) => sum + item.goals, 0);
+        const assists = apps.reduce((sum, item) => sum + item.assists, 0);
+        const yellowCards = apps.reduce((sum, item) => sum + item.yellowCards, 0);
+        const redCards = apps.reduce((sum, item) => sum + item.redCards, 0);
+        const shotsOnTarget = apps.reduce((sum, item) => sum + item.shotsOnTarget, 0);
+        const fouls = apps.reduce((sum, item) => sum + item.fouls, 0);
+        const avgRating = apps.map(item => item.rating).filter(Number.isFinite);
+        const goalProbability = probabilityRate(apps, "goals", "expectedGoals");
+        const assistProbability = probabilityRate(apps, "assists", "expectedAssists");
+        const cardProbability = Number((Math.max(0, Math.min(0.9, (yellowCards + redCards + 0.15) / (apps.length + 2))) * 100).toFixed(1));
+        return {
+          id: player.id,
+          name: player.name,
+          team,
+          appearances: apps.length,
+          minutes,
+          goals,
+          assists,
+          yellowCards,
+          redCards,
+          shotsOnTarget,
+          fouls,
+          averageRating: avgRating.length ? Number((avgRating.reduce((a, b) => a + b, 0) / avgRating.length).toFixed(2)) : null,
+          goalProbability,
+          assistProbability,
+          cardProbability
+        };
+      }).filter(player => player.appearances >= 2);
+
+      const goalCandidates = profiles.filter(player =>
+        player.goals > 0 || player.shotsOnTarget > 0 || player.goalProbability >= 8
+      ).sort((a, b) => (b.goalProbability || 0) - (a.goalProbability || 0)).slice(0, 4);
+      const assistCandidates = profiles.filter(player =>
+        player.assists > 0 || player.assistProbability >= 8
+      ).sort((a, b) => (b.assistProbability || 0) - (a.assistProbability || 0)).slice(0, 4);
+      const cardCandidates = profiles.filter(player =>
+        player.yellowCards + player.redCards > 0 || player.fouls >= 4
+      ).sort((a, b) => (b.cardProbability || 0) - (a.cardProbability || 0)).slice(0, 4);
+
+      const recentMatches = history.slice(0, 3).map(event => {
+        const teamIsHome = normalize(event.home) === normalize(team);
+        const highlights = (event.incidents || []).filter(item =>
+          item.player || item.assist
+        ).map(item => ({
+          type: item.type || item.incidentType || item.class || "",
+          minute: item.minute,
+          player: item.player,
+          assist: item.assist,
+          isHome: item.isHome
+        }));
+        return {
+          date: event.date,
+          opponent: teamIsHome ? event.away : event.home,
+          score: String(event.homeScore ?? "?") + "-" + String(event.awayScore ?? "?"),
+          venue: teamIsHome ? "Ev sahibi" : "Deplasman",
+          highlights
+        };
+      });
+
+      teamResults[normalize(team)] = {
+        team,
+        matchesAnalyzed: history.length,
+        playerSamples: profiles.length,
+        goalCandidates,
+        assistCandidates,
+        cardCandidates,
+        recentMatches
+      };
+    }
+
+    const home = teamResults[normalize(fixture.home)];
+    const away = teamResults[normalize(fixture.away)];
+    output[String(fixture.id)] = {
+      matchId: String(fixture.id),
+      home: home || null,
+      away: away || null,
+      source: "SofaScore maç kadroları ve olay kayıtları",
+      updatedAt: sofaData.updatedAt || null,
+      available: Boolean((home?.playerSamples || 0) + (away?.playerSamples || 0))
+    };
+  }
+  return {
+    generatedAt: new Date().toISOString(),
+    source: "SofaScore match-by-match player history",
+    fixtures: Object.keys(output).length,
+    matches: output
+  };
+}
+function main() {
+  const latest = readJSON(LATEST_FILE, { matches: [] });
+  const sofaData = readJSON(SOFA_FILE, { events: [] });
+  const output = buildPlayerInsights(latest, sofaData);
+  writeJSON(OUTPUT_FILE, output);
+  const available = Object.values(output.matches).filter(item => item.available).length;
+  console.log(JSON.stringify({
+    fixtures: output.fixtures,
+    fixturesWithPlayerData: available,
+    sofaEvents: (sofaData.events || []).length,
+    sourceStatus: sofaData.status || "unavailable",
+    output: "data/player-insights.json"
+  }, null, 2));
+  return output;
+}
+if (require.main === module) main();
+module.exports = { normalize, stat, playerMatchRecord, buildPlayerInsights };
