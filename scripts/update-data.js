@@ -924,7 +924,7 @@ async function main() {
   console.log(`Başarısız ESPN fikstür isteği: ${failures.length}`);
   console.log("Fikstür hataları liglere göre: " + JSON.stringify(fixtureFailuresByLeague));
   console.log(`Oran eşleşen maç: ${oddsMatched}`);
-  console.log("latest.json ve match-archive.json oluşturuldu.");
+  console.log("latest.json, tam arşiv ve hafif istemci arşivi oluşturuldu.");
 }
 
 main().catch(error => {
