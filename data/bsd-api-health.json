@@ -1,7 +1,7 @@
 {
   "provider": "Bzzoiro Sports Data",
   "apiVersion": "v2",
-  "checkedAt": "2026-11-30T00:31:40.511Z",
+  "checkedAt": "2026-11-30T00:32:22.458Z",
   "authenticated": true,
   "eventsEndpoint": {
     "success": true,
@@ -10,7 +10,7 @@
     "dateFrom": "2026-11-29",
     "dateTo": "2026-12-07",
     "headers": {
-      "rateLimit": "\"football\";r=7489;t=84552",
+      "rateLimit": "\"football\";r=7459;t=84471",
       "rateLimitPolicy": "\"football\";q=7500;w=86400",
       "retryAfter": null
     }
@@ -151,11 +151,70 @@
       "updated_at": "2026-11-28T14:05:10Z"
     },
     "headers": {
-      "rateLimit": "\"football\";r=7459;t=84499",
+      "rateLimit": "\"football\";r=7442;t=84468",
       "rateLimitPolicy": "\"football\";q=7500;w=86400",
       "retryAfter": null
     }
   },
-  "rateLimit": "\"football\";r=7492;t=84553",
+  "recentOddsFeed": {
+    "since": "2026-11-23T00:32:11.328Z",
+    "rowCount": 100,
+    "totalCount": 40229,
+    "markets": [
+      "1x2",
+      "double_chance",
+      "over_under_15",
+      "over_under_25",
+      "over_under_35",
+      "btts",
+      "over_under_05",
+      "total_corners"
+    ],
+    "sampleRow": {
+      "event_id": 654207,
+      "market": "1x2",
+      "outcome": "Home",
+      "decimal_odds": 2.054,
+      "bookmaker": "Consensus",
+      "bookmaker_count": 14,
+      "updated_at": "2026-11-27T14:05:05Z"
+    },
+    "recentEventChecks": [
+      {
+        "eventId": 654207,
+        "status": "finished",
+        "eventDate": "2026-11-27T12:15:00+00:00",
+        "home": "Al-Kholood",
+        "away": "Al-Khaleej"
+      },
+      {
+        "eventId": 654205,
+        "status": "finished",
+        "eventDate": "2026-11-26T15:05:00+00:00",
+        "home": "Abha",
+        "away": "Al-Shabab"
+      },
+      {
+        "eventId": 654208,
+        "status": "finished",
+        "eventDate": "2026-11-27T14:20:00+00:00",
+        "home": "Al-Qadsiah",
+        "away": "Al-Fayha"
+      },
+      {
+        "eventId": 654204,
+        "status": "finished",
+        "eventDate": "2026-11-26T14:25:00+00:00",
+        "home": "Al-Fateh",
+        "away": "Al-Riyadh"
+      }
+    ],
+    "headers": {
+      "rateLimit": "\"football\";r=7441;t=84458",
+      "rateLimitPolicy": "\"football\";q=7500;w=86400",
+      "retryAfter": null
+    }
+  },
+  "rateLimit": "\"football\";r=7451;t=84470",
   "rateLimitPolicy": "\"football\";q=7500;w=86400"
 }
