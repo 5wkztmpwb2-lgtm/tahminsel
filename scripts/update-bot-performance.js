@@ -162,7 +162,7 @@ function oddsPicksFor(match){
        sourceIdentity:sourceIdentity+"|"+norm(candidateSelection)
       });
      }
-     const firstHalfCorrectScore = /correct score h1|ilk yari dogru skor|ilk yari diger skor|first half correct score/.test(clean(sourceMarketKey+" "+marketName));
+     const firstHalfCorrectScore = /correctscoreh1|ilkyaridogruskor|ilkyaridigerskor|firsthalfcorrectscore/.test(clean(sourceMarketKey+" "+marketName));
      const otherOutcome = firstHalfCorrectScore ? ranked.find(entry => ["diger","other"].includes(clean(entry.item.name))) : null;
      if (otherOutcome) {
       output.push({
