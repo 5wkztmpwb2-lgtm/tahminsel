@@ -59,6 +59,7 @@ jobs:
           node --check scripts/audit-league-metadata.js
           node --check scripts/test-team-league-identity.js
           node --check scripts/sofascore-player-data.js
+          node --check scripts/test-sofascore-player-data.js
           node --check scripts/test-player-data.js
           node --check scripts/build-player-insights.js
           node --check scripts/test-player-bet-markets.js
@@ -138,6 +139,9 @@ jobs:
 
       - name: ESPN oyuncu kadro ve olay çıkarımı testleri
         run: node scripts/test-player-data.js
+
+      - name: SofaScore oyuncu kadro ve olay ayrıştırma testleri
+        run: node scripts/test-sofascore-player-data.js
 
       - name: Oyuncu gol, asist ve kart tahmin testleri
         run: node scripts/test-build-player-insights.js
