@@ -17,7 +17,7 @@
 ## Field-level ownership
 - Fixtures, kickoff, match status, markets and bookmaker odds: BSD primary only.
 - Other providers must not create or overwrite fixture/odds records. They may attach enrichment only after canonical fixture matching.
-- Match/team/player statistics: provider-specific field ownership registry, decided after the same-match benchmark.
+- Match/team/player statistics: provider-specific field ownership registry. BSD team statistics are enabled only for Denmark Superliga (`den.1`) and Norway Eliteserien (`nor.1`) through the authenticated `/events/{id}/stats/` endpoint; all other leagues remain disabled until their own coverage benchmark passes.
 - xG/xA and other model-derived metrics: keep provider/model namespaces separate. Never average unlike models or overwrite one provider's metric with another.
 - Historical event data: research/backtest namespace unless commercial reuse rights are confirmed.
 
@@ -38,7 +38,8 @@
 5. Never combine provider-specific xG, xA, pressure or rating models as if they were the same metric.
 
 ## Candidate provider status
-- BSD: existing primary for fixtures, markets and odds. Preserve.
+- BSD: primary for fixtures, markets and odds; approved team-stat enrichment for `den.1` and `nor.1` only. Preserve the league-scoped allowlist.
+- Open Matchday CSV history: score/result history for supported leagues. Its Denmark/Norway rows often lack detailed stats; BSD fills only fields it actually returns, preserving existing values and nulls.
 - API-Football: candidate for structured match/team/player statistics; benchmark coverage and quota.
 - Highlightly: candidate for fixtures/events/lineups/player and match stats; benchmark independently; no odds dependency.
 - Sportmonks: candidate for detailed stats/player/referee data; trial requires billing/cancellation review before activation.
@@ -58,7 +59,7 @@ Test all providers against the same small set of completed and live fixtures, co
 - Historical depth and league coverage.
 - Request limits, uptime, cost and legal/contractual reuse rights.
 
-A provider is promoted only for the fields/competitions it passes. A failed provider remains disabled and cannot affect the main pool. Keep a provider health dashboard and a rollback switch.
+A provider is promoted only for the fields/competitions it passes. BSD team-stat enrichment is currently limited to `den.1` and `nor.1`; no global stats ownership is granted. A failed provider remains disabled and cannot affect the main pool. Keep a provider health dashboard and a rollback switch.
 
 ## Release safety
 - No API key or paid subscription is assumed to exist.
