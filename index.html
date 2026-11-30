@@ -290,6 +290,7 @@ let database = {
   stats_history: {}
 };
 let archiveDatabase = { matches: [] };
+let archiveDatabaseLoadedAt = 0;
 let marketOddsData = { results: [] };
 let bsdHealthData = null;
 let selectedLeague = null;
@@ -1847,8 +1848,8 @@ async function loadData() {
   try {
     try {
       const leagueResponse = await fetch(
-        "data/leagues.json?time=" + Date.now(),
-        { cache: "no-store" }
+        "data/leagues.json",
+        { cache: "no-cache" }
       );
 
       if (leagueResponse.ok) {
@@ -1869,8 +1870,8 @@ async function loadData() {
     }
 
     const response = await fetch(
-      "data/latest.json?time=" + Date.now(),
-      { cache: "no-store" }
+      "data/latest.json",
+      { cache: "no-cache" }
     );
 
     if (!response.ok) {
@@ -1879,23 +1880,31 @@ async function loadData() {
 
     const data = await response.json();
 
-    try {
-      const archiveResponse = await fetch(
-        "data/match-archive.json?time=" + Date.now(),
-        { cache: "no-store" }
-      );
+    // Büyük arşiv yalnızca ilk açılışta ve en fazla 6 saatte bir yenilenir.
+    // Tam arşiv sunucuda korunur; istemci hafif görünümü indirir.
+    if (
+      !archiveDatabaseLoadedAt ||
+      Date.now() - archiveDatabaseLoadedAt >= 6 * 60 * 60 * 1000
+    ) {
+      try {
+        const archiveResponse = await fetch(
+          "data/match-archive-lite.json",
+          { cache: "no-cache" }
+        );
 
-      archiveDatabase = archiveResponse.ok
-        ? await archiveResponse.json()
-        : { matches: [] };
-    } catch (archiveError) {
-      archiveDatabase = { matches: [] };
+        if (archiveResponse.ok) {
+          archiveDatabase = await archiveResponse.json();
+          archiveDatabaseLoadedAt = Date.now();
+        }
+      } catch (archiveError) {
+        console.warn("Hafif maç arşivi yenilenemedi; önceki kayıtlar korunuyor.", archiveError);
+      }
     }
 
     try {
       const oddsResponse = await fetch(
-        "data/market-odds.json?time=" + Date.now(),
-        { cache: "no-store" }
+        "data/market-odds.json",
+        { cache: "no-cache" }
       );
 
       if (oddsResponse.ok) {
@@ -1906,8 +1915,8 @@ async function loadData() {
     }
     try {
       const availabilityResponse = await fetch(
-        "data/market-availability.json?time=" + Date.now(),
-        { cache: "no-store" }
+        "data/market-availability.json",
+        { cache: "no-cache" }
       );
       if (availabilityResponse.ok) {
         const availabilityData = await availabilityResponse.json();
@@ -1921,8 +1930,8 @@ async function loadData() {
     }
     try {
       const bsdResponse = await fetch(
-        "data/bsd-api-health.json?time=" + Date.now(),
-        { cache: "no-store" }
+        "data/bsd-api-health.json",
+        { cache: "no-cache" }
       );
       bsdHealthData = bsdResponse.ok ? await bsdResponse.json() : null;
     } catch (bsdError) {
