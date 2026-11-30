@@ -3447,6 +3447,7 @@ async function refreshOddsData() {
       marketOddsData = fresh;
       const count = $("oddsCount");
       if (count) count.textContent = fresh.results.length;
+      generateAutomaticCoupon();
       render();
     }
   } catch (error) {
@@ -3668,6 +3669,7 @@ async function loadData() {
       `İstatistik geçmişi: ${statsCount} · ` +
       `Güncelleme: ${data.updated_at || "bilinmiyor"}`;
 
+    generateAutomaticCoupon();
     render();
 
   } catch (error) {
