@@ -122,11 +122,11 @@
           ).join("")+'</div>';
         }
         let actionHtml = "";
-        if(user.played && Number.isFinite(Number(user.returnAmount))){
-          actionHtml = '<div class="coupon-meta">Oynanan: '+Number(user.stakeAmount).toLocaleString("tr-TR")+' ₺ · Geri dönüş: '+Number(user.returnAmount).toLocaleString("tr-TR")+' ₺ · Net: <b style="color:'+(Number(user.net)>=0?"#6ce0b1":"#ef9696")+'">'+(Number(user.net)>=0?"+":"")+Number(user.net).toLocaleString("tr-TR")+' ₺</b></div>';
-        } else if(user.played){
+        if(activeCouponTab === "ready" && user.played && Number.isFinite(Number(user.returnAmount))){
+          actionHtml = '<div class="coupon-actions"><span class="coupon-meta">Gerçek geri dönüş kaydedildi.</span></div>';
+        } else if(activeCouponTab === "ready" && user.played){
           actionHtml = '<div class="coupon-actions"><button class="coupon-action" onclick="saveCouponReturn(&quot;'+safe(coupon.id)+'&quot;)">GERİ DÖNÜŞÜ GİR</button></div>';
-        } else {
+        } else if(activeCouponTab === "ready") {
           actionHtml = '<div class="coupon-actions"><button class="coupon-action" onclick="saveCouponStake(&quot;'+safe(coupon.id)+'&quot;)">BU KUPONU OYNADIM</button></div>';
         }
         return '<article class="coupon-card"><div class="coupon-card-head"><div class="coupon-card-title">SİSTEM KUPONU '+(index+1)+'</div><span class="coupon-pill '+pill+'">'+outcome+'</span></div>'+
