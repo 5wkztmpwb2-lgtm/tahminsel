@@ -26,7 +26,7 @@
       const newlyCreated = Array.isArray(knownIds)
         ? (fresh.coupons || []).filter(item=>!knownIds.includes(String(item.id)))
         : [];
-      localStorage.setItem("tahminselKnownCouponIdsV1", JSON.stringify(freshIds));
+      try { localStorage.setItem("tahminselKnownCouponIdsV1", JSON.stringify(freshIds)); } catch {}
       couponData = fresh;
       if(newlyCreated.length && "Notification" in window && Notification.permission === "granted"){
         new Notification("Tahminsel yeni sistem kuponu hazırladı", {
