@@ -132,12 +132,12 @@
           ).join("")+'</div>';
         }
         let actionHtml = "";
-        if(activeCouponTab === "ready" && user.played && Number.isFinite(Number(user.returnAmount))){
-          actionHtml = '<div class="coupon-actions"><span class="coupon-meta">Gerçek geri dönüş kaydedildi.</span></div>';
-        } else if(activeCouponTab === "ready" && user.played){
+        if(user.played && Number.isFinite(Number(user.returnAmount))){
+          actionHtml = "";
+        } else if(user.played){
           actionHtml = '<div class="coupon-actions"><button class="coupon-action" onclick="saveCouponReturn(&quot;'+safe(coupon.id)+'&quot;)">GERİ DÖNÜŞÜ GİR</button></div>';
-        } else if(activeCouponTab === "ready") {
-          actionHtml = '<div class="coupon-actions"><button class="coupon-action" onclick="saveCouponStake(&quot;'+safe(coupon.id)+'&quot;)">BU KUPONU OYNADIM</button></div>';
+        } else {
+          actionHtml = '<div class="coupon-actions"><button class="coupon-action" onclick="saveCouponStake(&quot;'+safe(coupon.id)+'&quot;)">OYNADIYSAN KAYDET</button></div>';
         }
         const metaHtml = activeCouponTab === "ready" ? '<div class="coupon-meta">'+new Date(coupon.createdAt).toLocaleString("tr-TR")+' · '+(coupon.picks||[]).length+' maç · '+system+' sistem · '+(coupon.lineCount||0)+' kolon<br>Sistem başarı ihtimali: '+(Number.isFinite(prob)?"%"+(prob*100).toFixed(1):"—")+' · Sabit kupon</div>' : "";
         return '<article class="coupon-card"><div class="coupon-card-head"><div class="coupon-card-title">SİSTEM KUPONU '+(index+1)+'</div><span class="coupon-pill '+pill+'">'+outcome+'</span></div>'+
