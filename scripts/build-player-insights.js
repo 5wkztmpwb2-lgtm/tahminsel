@@ -102,7 +102,7 @@ function buildPlayerInsights(latest, sofaData) {
       for (const event of history) {
         const teamPlayers = event.players.filter(player =>
           normalize(player.team) === normalize(team) &&
-          (player.minutes === null || player.minutes > 0)
+          (player.minutes === null ? player.started !== false : player.minutes > 0)
         );
         for (const source of teamPlayers) {
           const record = playerMatchRecord(event, source);
@@ -206,7 +206,7 @@ function buildPlayerInsights(latest, sofaData) {
       away: away || null,
       source: "SofaScore maç kadroları ve olay kayıtları",
       updatedAt: sofaData.updatedAt || null,
-      available: Boolean((home?.playerSamples || 0) + (away?.playerSamples || 0))
+      available: Boolean((home?.matchesAnalyzed || 0) + (away?.matchesAnalyzed || 0))
     };
   }
   return {
