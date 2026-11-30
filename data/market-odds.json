@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-30T02:23:28.014Z",
+  "updatedAt": "2026-11-30T02:41:04.910Z",
   "source": "Bzzoiro Sports Data",
   "parserVersion": 5,
   "quota": {
-    "remaining": 7376
+    "remaining": 7360
   },
-  "testedMatches": 59,
-  "attemptedMatches": 62,
-  "pendingMatches": 3,
+  "testedMatches": 63,
+  "attemptedMatches": 71,
+  "pendingMatches": 5,
   "results": [
     {
       "sourceProvider": "BSD",
@@ -20682,6 +20682,3001 @@
           ]
         }
       ]
+    },
+    {
+      "sourceProvider": "BSD",
+      "league": "tur.1",
+      "match": "Goztepe - Trabzonspor",
+      "home": "Goztepe",
+      "away": "Trabzonspor",
+      "eventId": "216060",
+      "kickoff": "2026-11-30T16:00Z",
+      "updatedAt": "2026-11-30T02:41:03.805Z",
+      "checkedAt": "2026-11-30T02:41:03.805Z",
+      "bookmakerCount": 17,
+      "requestedMarkets": [
+        "h2h_3_way",
+        "double_chance",
+        "alternate_totals",
+        "btts",
+        "draw_no_bet",
+        "bsd_asian_handicap",
+        "alternate_totals_corners"
+      ],
+      "returnedMarkets": [
+        "h2h_3_way",
+        "double_chance",
+        "alternate_totals",
+        "btts",
+        "draw_no_bet",
+        "bsd_asian_handicap",
+        "alternate_totals_corners"
+      ],
+      "bookmakers": [
+        {
+          "name": "BSD Ortalama Piyasa Oranı",
+          "key": "bsd-consensus",
+          "updatedAt": "2026-11-30T02:35:04Z",
+          "markets": [
+            {
+              "key": "h2h_3_way",
+              "name": "1x2",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Goztepe",
+                  "price": 3.235,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Beraberlik",
+                  "price": 3.671,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Trabzonspor",
+                  "price": 2.018,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "double_chance",
+              "name": "double_chance",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "1X",
+                  "price": 1.772,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "X2",
+                  "price": 1.31,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "12",
+                  "price": 1.238,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_15",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.185,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 4.575,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_25",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.604,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 2.306,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_35",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.487,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.515,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "btts",
+              "name": "btts",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Var",
+                  "price": 1.522,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 17,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Yok",
+                  "price": 2.406,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 17,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "draw_no_bet",
+              "name": "draw_no_bet",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "Goztepe",
+                  "price": 2.421,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "Trabzonspor",
+                  "price": 1.507,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_05",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.01,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 13.3,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.779,
+                  "point": -0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.408,
+                  "point": -0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 6.165,
+                  "point": -1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.102,
+                  "point": -1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 3.978,
+                  "point": -0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.224,
+                  "point": -0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.069,
+                  "point": 0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.713,
+                  "point": 0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.595,
+                  "point": 0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.292,
+                  "point": 0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.334,
+                  "point": 1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 3.153,
+                  "point": 1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.185,
+                  "point": 1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 4.445,
+                  "point": 1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.088,
+                  "point": 2.25,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 6.71,
+                  "point": 2.25,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.25,
+                  "point": 7.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 3,
+                  "point": 7.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.485,
+                  "point": 8.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 2.38,
+                  "point": 8.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.855,
+                  "point": 9.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.89,
+                  "point": 9.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.29,
+                  "point": 10.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.525,
+                  "point": 10.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.85,
+                  "point": 11.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.27,
+                  "point": 11.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 6.473,
+                  "point": -1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.087,
+                  "point": -1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.077,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 6.843,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.274,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 3.491,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 3.2,
+                  "point": -0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.334,
+                  "point": -0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.542,
+                  "point": 0,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.494,
+                  "point": 0,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.763,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 10,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.979,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 10,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.101,
+                  "point": 2,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 6.14,
+                  "point": 2,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 5.682,
+                  "point": -1,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.123,
+                  "point": -1,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:21Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.397,
+                  "point": 1,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.821,
+                  "point": 1,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:21Z"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceProvider": "BSD",
+      "league": "tur.1",
+      "match": "Beşiktaş JK - Galatasaray",
+      "home": "Beşiktaş JK",
+      "away": "Galatasaray",
+      "eventId": "216056",
+      "kickoff": "2026-11-30T18:00:00+00:00",
+      "updatedAt": "2026-11-30T02:41:04.056Z",
+      "checkedAt": "2026-11-30T02:41:04.056Z",
+      "bookmakerCount": 17,
+      "requestedMarkets": [
+        "h2h_3_way",
+        "double_chance",
+        "alternate_totals",
+        "btts",
+        "draw_no_bet",
+        "bsd_asian_handicap",
+        "alternate_totals_corners"
+      ],
+      "returnedMarkets": [
+        "h2h_3_way",
+        "double_chance",
+        "alternate_totals",
+        "btts",
+        "draw_no_bet",
+        "bsd_asian_handicap",
+        "alternate_totals_corners"
+      ],
+      "bookmakers": [
+        {
+          "name": "BSD Ortalama Piyasa Oranı",
+          "key": "bsd-consensus",
+          "updatedAt": "2026-11-30T02:35:04Z",
+          "markets": [
+            {
+              "key": "h2h_3_way",
+              "name": "1x2",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Beşiktaş JK",
+                  "price": 2.117,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Beraberlik",
+                  "price": 3.697,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Galatasaray",
+                  "price": 3.02,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "double_chance",
+              "name": "double_chance",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "1X",
+                  "price": 1.334,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "X2",
+                  "price": 1.702,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "12",
+                  "price": 1.246,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_15",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.145,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 5.263,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_25",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.496,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 2.522,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_35",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.23,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.645,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "btts",
+              "name": "btts",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Var",
+                  "price": 1.437,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 17,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Yok",
+                  "price": 2.639,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 17,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "draw_no_bet",
+              "name": "draw_no_bet",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "Beşiktaş JK",
+                  "price": 1.598,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "Galatasaray",
+                  "price": 2.229,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_05",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.01,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 14.3,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.868,
+                  "point": -0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.908,
+                  "point": -0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 4.707,
+                  "point": -1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.166,
+                  "point": -1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 3.346,
+                  "point": -1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.3,
+                  "point": -1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.452,
+                  "point": -0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.522,
+                  "point": -0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.482,
+                  "point": 0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.549,
+                  "point": 0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.275,
+                  "point": 0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 3.555,
+                  "point": 0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.138,
+                  "point": 1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 5.348,
+                  "point": 1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.044,
+                  "point": 1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 7.8,
+                  "point": 1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.23,
+                  "point": 7.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 3.07,
+                  "point": 7.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.48,
+                  "point": 8.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 2.4,
+                  "point": 8.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.845,
+                  "point": 9.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.91,
+                  "point": 9.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.28,
+                  "point": 10.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.53,
+                  "point": 10.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.9,
+                  "point": 11.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.31,
+                  "point": 11.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 3.67,
+                  "point": -1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.255,
+                  "point": -1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 6.365,
+                  "point": -2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.077,
+                  "point": -2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.117,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 5.678,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.1,
+                  "point": -0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 11,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.686,
+                  "point": -0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 11,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.629,
+                  "point": 0,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.237,
+                  "point": 0,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.404,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.85,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 6.137,
+                  "point": -2,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.1,
+                  "point": -2,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 3.053,
+                  "point": -1,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.359,
+                  "point": -1,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:25Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.157,
+                  "point": 1,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 4.828,
+                  "point": 1,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:25Z"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceProvider": "BSD",
+      "league": "por.1",
+      "match": "Casa Pia - Sporting Braga",
+      "home": "Casa Pia",
+      "away": "Sporting Braga",
+      "eventId": "215576",
+      "kickoff": "2026-11-30T20:15:00+00:00",
+      "updatedAt": "2026-11-30T02:41:04.336Z",
+      "checkedAt": "2026-11-30T02:41:04.336Z",
+      "bookmakerCount": 17,
+      "requestedMarkets": [
+        "h2h_3_way",
+        "double_chance",
+        "alternate_totals",
+        "btts",
+        "draw_no_bet",
+        "bsd_asian_handicap",
+        "alternate_totals_corners"
+      ],
+      "returnedMarkets": [
+        "h2h_3_way",
+        "double_chance",
+        "alternate_totals",
+        "btts",
+        "draw_no_bet",
+        "bsd_asian_handicap",
+        "alternate_totals_corners"
+      ],
+      "bookmakers": [
+        {
+          "name": "BSD Ortalama Piyasa Oranı",
+          "key": "bsd-consensus",
+          "updatedAt": "2026-11-30T02:35:04Z",
+          "markets": [
+            {
+              "key": "h2h_3_way",
+              "name": "1x2",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Casa Pia",
+                  "price": 6.631,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Beraberlik",
+                  "price": 4.108,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Sporting Braga",
+                  "price": 1.468,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "double_chance",
+              "name": "double_chance",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "1X",
+                  "price": 2.592,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "X2",
+                  "price": 1.09,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "12",
+                  "price": 1.192,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_15",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.302,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 3.353,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_25",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.952,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.85,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_35",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 3.397,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.3,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "btts",
+              "name": "btts",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Var",
+                  "price": 2.065,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 17,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Yok",
+                  "price": 1.695,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 17,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "draw_no_bet",
+              "name": "draw_no_bet",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "Casa Pia",
+                  "price": 4.888,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "Sporting Braga",
+                  "price": 1.153,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_05",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.04,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 10.367,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 5.66,
+                  "point": -0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.123,
+                  "point": -0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 11.6,
+                  "point": -0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.001,
+                  "point": -0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 3.349,
+                  "point": 0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.299,
+                  "point": 0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.291,
+                  "point": 0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.591,
+                  "point": 0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.719,
+                  "point": 1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.087,
+                  "point": 1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.398,
+                  "point": 1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.833,
+                  "point": 1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.215,
+                  "point": 2.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 4.117,
+                  "point": 2.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.117,
+                  "point": 2.75,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 5.867,
+                  "point": 2.75,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.28,
+                  "point": 7.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 2.83,
+                  "point": 7.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.565,
+                  "point": 8.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 2.22,
+                  "point": 8.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.955,
+                  "point": 9.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.795,
+                  "point": 9.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.44,
+                  "point": 10.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.465,
+                  "point": 10.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 3.02,
+                  "point": 11.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.24,
+                  "point": 11.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.183,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 4.451,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.537,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 11,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.375,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 11,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.031,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 8.55,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 6.15,
+                  "point": -0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.117,
+                  "point": -0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 5.038,
+                  "point": 0,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.145,
+                  "point": 0,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.585,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.473,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.257,
+                  "point": 2,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 3.659,
+                  "point": 2,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.043,
+                  "point": 3,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 8.05,
+                  "point": 3,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:32Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.975,
+                  "point": 1,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.794,
+                  "point": 1,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:32Z"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceProvider": "BSD",
+      "league": "por.1",
+      "match": "Benfica - Famalicão",
+      "home": "Benfica",
+      "away": "Famalicão",
+      "eventId": "215574",
+      "kickoff": "2026-11-30T20:15:00+00:00",
+      "updatedAt": "2026-11-30T02:41:04.540Z",
+      "checkedAt": "2026-11-30T02:41:04.540Z",
+      "bookmakerCount": 17,
+      "requestedMarkets": [
+        "h2h_3_way",
+        "double_chance",
+        "alternate_totals",
+        "btts",
+        "draw_no_bet",
+        "bsd_asian_handicap",
+        "alternate_totals_corners"
+      ],
+      "returnedMarkets": [
+        "h2h_3_way",
+        "double_chance",
+        "alternate_totals",
+        "btts",
+        "draw_no_bet",
+        "bsd_asian_handicap",
+        "alternate_totals_corners"
+      ],
+      "bookmakers": [
+        {
+          "name": "BSD Ortalama Piyasa Oranı",
+          "key": "bsd-consensus",
+          "updatedAt": "2026-11-30T02:35:04Z",
+          "markets": [
+            {
+              "key": "h2h_3_way",
+              "name": "1x2",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Benfica",
+                  "price": 1.167,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 11,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Beraberlik",
+                  "price": 7.175,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 11,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Famalicão",
+                  "price": 12.99,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 11,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "double_chance",
+              "name": "double_chance",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "1X",
+                  "price": 1.03,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "X2",
+                  "price": 4.975,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "12",
+                  "price": 1.073,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_15",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.113,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 5.907,
+                  "point": 1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_25",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.44,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 2.68,
+                  "point": 2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_35",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.128,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.704,
+                  "point": 3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "btts",
+              "name": "btts",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Var",
+                  "price": 2.106,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 17,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Yok",
+                  "price": 1.668,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 17,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "draw_no_bet",
+              "name": "draw_no_bet",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "Benfica",
+                  "price": 1.038,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "Famalicão",
+                  "price": 10.367,
+                  "point": null,
+                  "description": null,
+                  "sourceBookmakerCount": 12,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals",
+              "name": "over_under_05",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Alt",
+                  "price": 11.6,
+                  "point": 0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.094,
+                  "point": -0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 6.507,
+                  "point": -0.25,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.638,
+                  "point": -1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.209,
+                  "point": -1.75,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.388,
+                  "point": -1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.927,
+                  "point": -1.25,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.193,
+                  "point": -0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 4.367,
+                  "point": -0.75,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.669,
+                  "point": -2.75,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.438,
+                  "point": -2.75,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.05,
+                  "point": -2.25,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.732,
+                  "point": -2.25,
+                  "description": null,
+                  "sourceBookmakerCount": 7,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 5.013,
+                  "point": -3.75,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.153,
+                  "point": -3.75,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 3.604,
+                  "point": -3.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.258,
+                  "point": -3.25,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.23,
+                  "point": 7.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 3.1,
+                  "point": 7.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.465,
+                  "point": 8.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 2.405,
+                  "point": 8.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 1.825,
+                  "point": 9.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.92,
+                  "point": 9.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.25,
+                  "point": 10.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.53,
+                  "point": 10.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "alternate_totals_corners",
+              "name": "total_corners",
+              "updatedAt": "2026-11-30T02:35:04Z",
+              "outcomes": [
+                {
+                  "name": "Üst",
+                  "price": 2.87,
+                  "point": 11.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                },
+                {
+                  "name": "Alt",
+                  "price": 1.31,
+                  "point": 11.5,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:35:04Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.53,
+                  "point": -1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 9,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 2.396,
+                  "point": -1.5,
+                  "description": null,
+                  "sourceBookmakerCount": 9,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 3.922,
+                  "point": -3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.222,
+                  "point": -3.5,
+                  "description": null,
+                  "sourceBookmakerCount": 5,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 7,
+                  "point": -4.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.059,
+                  "point": -4.5,
+                  "description": null,
+                  "sourceBookmakerCount": 2,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 2.3,
+                  "point": -2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 11,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.577,
+                  "point": -2.5,
+                  "description": null,
+                  "sourceBookmakerCount": 11,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.17,
+                  "point": -0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 4.767,
+                  "point": -0.5,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.004,
+                  "point": 0,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 11.6,
+                  "point": 0,
+                  "description": null,
+                  "sourceBookmakerCount": 1,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.822,
+                  "point": -2,
+                  "description": null,
+                  "sourceBookmakerCount": 8,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.944,
+                  "point": -2,
+                  "description": null,
+                  "sourceBookmakerCount": 8,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 1.229,
+                  "point": -1,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 3.941,
+                  "point": -1,
+                  "description": null,
+                  "sourceBookmakerCount": 4,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 3.331,
+                  "point": -3,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.307,
+                  "point": -3,
+                  "description": null,
+                  "sourceBookmakerCount": 6,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            },
+            {
+              "key": "bsd_asian_handicap",
+              "name": "asian_handicap",
+              "updatedAt": "2026-11-30T02:20:34Z",
+              "outcomes": [
+                {
+                  "name": "HOME",
+                  "price": 6.56,
+                  "point": -4,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                },
+                {
+                  "name": "AWAY",
+                  "price": 1.087,
+                  "point": -4,
+                  "description": null,
+                  "sourceBookmakerCount": 3,
+                  "updatedAt": "2026-11-30T02:20:34Z"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "failures": [
@@ -20700,11 +23695,25 @@
       "attemptedAt": "2026-11-30T02:23:22.696Z"
     },
     {
+      "eventId": "656547",
+      "league": "usa.1",
+      "match": "New England Revolution - Philadelphia Union",
+      "error": "BSD henüz bu maç için oran yayımlamadı.",
+      "attemptedAt": "2026-11-30T02:41:04.734Z"
+    },
+    {
       "eventId": "7373",
       "league": "bra.1",
       "match": "Vasco da Gama - Vitória",
       "error": "BSD henüz bu maç için oran yayımlamadı.",
       "attemptedAt": "2026-11-30T02:23:27.675Z"
+    },
+    {
+      "eventId": "656548",
+      "league": "usa.1",
+      "match": "St.Louis City - Los Angeles FC",
+      "error": "BSD henüz bu maç için oran yayımlamadı.",
+      "attemptedAt": "2026-11-30T02:41:04.910Z"
     }
   ]
 }
