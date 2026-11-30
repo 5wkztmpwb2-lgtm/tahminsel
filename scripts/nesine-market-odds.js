@@ -23,8 +23,9 @@ function normalize(value) {
     .replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
 }
 function kickoffOf(event) {
-  const seconds = Number(event.ESD || event.ED);
-  if (Number.isFinite(seconds) && seconds > 1000000000) return seconds * 1000;
+  const timestamp = Number(event.ESD || event.ED);
+  if (Number.isFinite(timestamp) && timestamp > 1000000000000) return timestamp;
+  if (Number.isFinite(timestamp) && timestamp > 1000000000) return timestamp * 1000;
   const date = String(event.D || "").trim();
   const time = String(event.T || "00:00").trim();
   const match = date.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
