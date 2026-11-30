@@ -85,7 +85,7 @@ async function main() {
   let footballEvents = 0, matchedEvents = 0, addedFixtures = 0, marketCount = 0, outcomeCount = 0;
 
   for (const event of events) {
-    if (Number(event.sid) !== 1 || !event.hn || !event.an) continue;
+    if (Number(event.sid) !== 1 || event.il === true || !event.hn || !event.an) continue;
     const kickoffMs = Number(event.d) * 1000;
     if (!Number.isFinite(kickoffMs) || kickoffMs < now - 4 * 60 * 60 * 1000 || kickoffMs > cutoff) continue;
     footballEvents++;
