@@ -8,12 +8,10 @@ const source = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
 const start = source.indexOf("function performanceCategory(row)");
 const end = source.indexOf("\nconst categoryGroups", start);
 assert.ok(start >= 0 && end > start, "Performans kategorisi fonksiyonu bulunamadı.");
-const context = {
-  norm(value) {
-    return String(value || "").toLowerCase().normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
-  }
-};
+const normStart = source.indexOf("function norm(v)");
+const normEnd = source.indexOf("\\nfunction avg", normStart);
+assert.ok(normStart >= 0 && normEnd > normStart, "Gerçek normalizasyon fonksiyonu bulunamadı.");
+const context = {};
 vm.createContext(context);
 vm.runInContext(source.slice(start, end) + "\nthis.performanceCategory = performanceCategory;", context);
 
