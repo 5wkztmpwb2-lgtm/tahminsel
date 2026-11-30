@@ -1,0 +1,110 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const DATA = path.join(process.cwd(), "data");
+const latest = JSON.parse(fs.readFileSync(path.join(DATA, "latest.json"), "utf8"));
+const catalog = JSON.parse(fs.readFileSync(path.join(DATA, "leagues.json"), "utf8"));
+
+const COUNTRY_BY_PREFIX = {
+  eng:"İngiltere", esp:"İspanya", ger:"Almanya", ita:"İtalya", fra:"Fransa",
+  ned:"Hollanda", por:"Portekiz", bel:"Belçika", tur:"Türkiye", nor:"Norveç",
+  swe:"İsveç", fin:"Finlandiya", den:"Danimarka", sco:"İskoçya", irl:"İrlanda",
+  bra:"Brezilya", arg:"Arjantin", chn:"Çin", aut:"Avusturya", sui:"İsviçre",
+  gre:"Yunanistan", cyp:"Kıbrıs", rus:"Rusya", usa:"ABD", pol:"Polonya",
+  bul:"Bulgaristan", rou:"Romanya", cro:"Hırvatistan", srb:"Sırbistan",
+  cze:"Çekya", hun:"Macaristan", ukr:"Ukrayna", isr:"İsrail", jpn:"Japonya",
+  kor:"Güney Kore", aus:"Avustralya", mex:"Meksika", can:"Kanada",
+  sau:"Suudi Arabistan", uae:"BAE", qat:"Katar", mar:"Fas", alg:"Cezayir",
+  egy:"Mısır", rsa:"Güney Afrika", ind:"Hindistan", irn:"İran", col:"Kolombiya",
+  chi:"Şili", ecu:"Ekvador", per:"Peru", uru:"Uruguay", par:"Paraguay",
+  uefa:"Avrupa"
+};
+
+function clean(value) {
+  return String(value || "").trim().toLocaleLowerCase("tr")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function audit(latestData, leagueData, now = Date.now()) {
+  const leagues = Array.isArray(leagueData.leagues) ? leagueData.leagues : [];
+  const matches = Array.isArray(latestData.matches) ? latestData.matches : [];
+  const bySlug = new Map();
+  const duplicateSlugs = [];
+  for (const league of leagues) {
+    const slug = String(league.slug || "").trim();
+    if (!slug) continue;
+    if (bySlug.has(slug)) duplicateSlugs.push(slug);
+    else bySlug.set(slug, league);
+  }
+
+  const fixtures = matches.filter(match => {
+    const kickoff = Date.parse(match.date || "");
+    return Number.isFinite(kickoff) && kickoff >= now && kickoff <= now + 30 * 86400000;
+  });
+  const missingSlug = [];
+  const missingLeague = [];
+  const missingCountry = [];
+  const countryMismatch = [];
+  const unresolvedSlugs = new Map();
+  const countryCounts = new Map();
+  const leagueCounts = new Map();
+
+  for (const match of fixtures) {
+    const slug = String(match.leagueSlug || "").trim();
+    const rawLeague = String(match.league || "").trim();
+    if (!slug) missingSlug.push(match);
+    if (!rawLeague || /^\d+$/.test(rawLeague) || /^(nesine futbol|unknown|other)$/i.test(rawLeague)) {
+      missingLeague.push({ slug, match: match.home + " - " + match.away, rawLeague });
+    }
+    const meta = bySlug.get(slug);
+    const prefix = slug.split(/[.-]/)[0].toLowerCase();
+    const expectedCountry = COUNTRY_BY_PREFIX[prefix] || null;
+    const actualCountry = meta?.country || match.country || match.countryName || expectedCountry;
+    if (!actualCountry || actualCountry === "Ülke bilgisi doğrulanıyor") {
+      missingCountry.push({ slug, league: rawLeague, match: match.home + " - " + match.away });
+    } else {
+      countryCounts.set(actualCountry, (countryCounts.get(actualCountry) || 0) + 1);
+    }
+    if (meta && expectedCountry && clean(meta.country) !== clean(expectedCountry) && prefix !== "uefa") {
+      countryMismatch.push({ slug, catalogCountry: meta.country, expectedCountry, league: meta.name });
+    }
+    if (!meta) {
+      const key = slug || "(slug yok)";
+      unresolvedSlugs.set(key, (unresolvedSlugs.get(key) || 0) + 1);
+    }
+    if (slug) leagueCounts.set(slug, (leagueCounts.get(slug) || 0) + 1);
+  }
+
+  return {
+    generatedAt: new Date(now).toISOString(),
+    fixturesNext30Days: fixtures.length,
+    configuredLeagues: leagues.length,
+    fixtureLeagueCount: leagueCounts.size,
+    statsHistoryLeagueCount: Object.keys(latestData.stats_history || {}).length,
+    duplicateCatalogSlugs: [...new Set(duplicateSlugs)],
+    missingSlugCount: missingSlug.length,
+    missingLeagueNameCount: missingLeague.length,
+    missingCountryCount: missingCountry.length,
+    countryMismatchCount: countryMismatch.length,
+    unresolvedLeagueCount: unresolvedSlugs.size,
+    unresolvedLeagueSlugs: [...unresolvedSlugs.entries()].sort((a,b) => b[1]-a[1]).slice(0,40).map(([slug,fixtures])=>({slug,fixtures})),
+    countryCounts: Object.fromEntries([...countryCounts.entries()].sort((a,b)=>a[0].localeCompare(b[0],"tr"))),
+    examples: {
+      missingLeague: missingLeague.slice(0,15),
+      missingCountry: missingCountry.slice(0,15),
+      countryMismatch: countryMismatch.slice(0,15)
+    }
+  };
+}
+
+if (require.main === module) {
+  const report = audit(latest, catalog);
+  console.log("TAHMİNSEL ÜLKE VE LİG METADATA DENETİMİ");
+  console.log(JSON.stringify(report, null, 2));
+  if (report.duplicateCatalogSlugs.length || report.countryMismatchCount) process.exitCode = 1;
+}
+
+module.exports = { audit, COUNTRY_BY_PREFIX, clean };
