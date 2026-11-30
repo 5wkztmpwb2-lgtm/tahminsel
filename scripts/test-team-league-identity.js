@@ -36,6 +36,9 @@ context.database.matches = known;
 
 assert.equal(api.getDirectMatchIdentity(known[0]).country, "İngiltere");
 assert.equal(api.getDirectMatchIdentity(known[0]).league, "Premier League");
+assert.equal(api.normalizeTeam("Liverpool FC"), "liverpool");
+assert.equal(api.normalizeTeam("Dundee FC"), "dundee");
+assert.equal(api.normalizeTeam("St.Louis City"), "stlouiscitysc");
 
 const afc = api.getDirectMatchIdentity({
   leagueSlug: "nesine-futbolgenel-afcasyasampiyonlarligidogu",
