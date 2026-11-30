@@ -210,9 +210,14 @@ async function main() {
   const apiKeyFingerprint = crypto.createHash("sha256").update(apiKey).digest("hex");
   const sameApiKey = priorAvailability.apiKeyFingerprint === apiKeyFingerprint;
   const lastDiscoveryAt = Date.parse(priorAvailability.updatedAt || "");
+  const fixtureDataUpdatedAt = Date.parse(database.updated_at || "");
+  const fixturesChangedSinceDiscovery =
+    Number.isFinite(fixtureDataUpdatedAt) &&
+    (!Number.isFinite(lastDiscoveryAt) || fixtureDataUpdatedAt > lastDiscoveryAt);
   const recentlyCheckedSameKey = sameApiKey &&
     Number.isFinite(lastDiscoveryAt) &&
-    Date.now() - lastDiscoveryAt < 5 * 60 * 60 * 1000;
+    Date.now() - lastDiscoveryAt < 5 * 60 * 60 * 1000 &&
+    !fixturesChangedSinceDiscovery;
   console.log("API kota ve anahtar değişimi kontrol ediliyor.");
 
   if (priorQuota !== null && priorQuota <= 0 && (sameApiKey || !priorAvailability.apiKeyFingerprint)) {
