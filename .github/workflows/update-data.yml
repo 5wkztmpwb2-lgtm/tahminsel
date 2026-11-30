@@ -11,6 +11,7 @@ on:
       - "scripts/build-match-features.js"
       - "scripts/sofascore-player-data.js"
       - "scripts/build-player-insights.js"
+      - "scripts/test-player-data.js"
       - ".github/workflows/update-data.yml"
   schedule:
     - cron: "0 */6 * * *"
