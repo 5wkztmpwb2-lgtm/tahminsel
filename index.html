@@ -855,6 +855,27 @@ function isArchivedMatch(match) {
   );
 }
 
+const COMPLETED_MATCH_VISIBLE_MS = 24 * 60 * 60 * 1000;
+function completedAtOf(match) {
+  const explicit = Date.parse(match?.completedAt || match?.archivedAt || "");
+  if (Number.isFinite(explicit)) return explicit;
+  const kickoff = Date.parse(match?.date || "");
+  // Eski arşiv kayıtlarında bitiş zamanı yoksa maç başlangıcından 4 saat sonrası
+  // yaklaşık bitiş zamanı olarak kullanılır.
+  return Number.isFinite(kickoff) ? kickoff + 4 * 60 * 60 * 1000 : NaN;
+}
+function isRecentlyCompleted(match) {
+  if (!isMatchCompleted(match)) return false;
+  const completedAt = completedAtOf(match);
+  return Number.isFinite(completedAt) &&
+    Date.now() >= completedAt &&
+    Date.now() - completedAt < COMPLETED_MATCH_VISIBLE_MS;
+}
+function isVisibleInMainMatchList(match) {
+  return isRecentlyCompleted(match) ||
+    (!isArchivedMatch(match) && !isMatchCompleted(match) && isWithinUpcomingWindow(match));
+}
+
 function getLeague(match) {
   const meta = LEAGUE_META[match?.leagueSlug] || {};
   const raw = String(match?.leagueName || match?.league || "").trim();
@@ -2486,11 +2507,7 @@ function renderMatches() {
   });
 
   const upcoming = all
-    .filter(match =>
-      !isArchivedMatch(match) &&
-      !isMatchCompleted(match) &&
-      isWithinUpcomingWindow(match)
-    )
+    .filter(isVisibleInMainMatchList)
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 
   const matches = upcoming;
@@ -2516,7 +2533,7 @@ function renderMatches() {
 
   $("content").innerHTML = `
     <div class="match-list-heading">
-      <span>YAKLAŞAN KARŞILAŞMALAR · TARİH VE SAAT SIRALI</span>
+      <span>MAÇLAR · YAKLAŞANLAR VE SON 24 SAATTE TAMAMLANANLAR</span>
       <b>${upcoming.length} MAÇ</b>
     </div>
     ${
@@ -2552,7 +2569,7 @@ function renderMatches() {
                         <button class="match" onclick="selectMatch('${safe(match.id)}')">
                           <div class="teams">${safe(match.home)} – ${safe(match.away)}</div>
                           <div class="meta">
-                            ${countryFlag(getMatchCountry(match))} ${safe(getMatchCountry(match))} · ${safe(getLeague(match))} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
+                            ${isRecentlyCompleted(match) ? "✓ TAMAMLANDI · " + (match.homeScore ?? "—") + " - " + (match.awayScore ?? "—") + " · 24 SAATLİK İNCELEME" : countryFlag(getMatchCountry(match)) + " " + safe(getMatchCountry(match)) + " · " + safe(getLeague(match))} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
                           </div>
                         </button>
                       `).join("")}
