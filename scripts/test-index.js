@@ -188,6 +188,10 @@ assert.ok(html.includes(".filter(isVisibleInMainMatchList)"), "Ana maç listesi 
 assert.ok(updater.includes("completedAt: previous?.completedAt || new Date().toISOString()"), "Maç tamamlandığı ilk anda zaman damgası kaydedilmeli.");
 assert.match(updater, /completedAt: match\.completedAt \|\| null/, "Tamamlanma zamanı hafif arşivde istemciye aktarılmalı.");
 assert.ok(html.includes("24 SAATLİK İNCELEME"), "Tamamlanan maç kartında 24 saatlik inceleme durumu gösterilmeli.");
+assert.match(html, /savedMatchReview = \(botPerformanceData\?\.matchReviews \|\| \[\]\)\.find/,
+  "Tamamlanan maç seçildiğinde kendi bot inceleme kaydı yüklenmeli.");
+assert.ok(html.includes("MAÇ SONU BOT KONTROLÜ"), "Maç detayında botun son kararları için ayrı inceleme alanı bulunmalı.");
+assert.match(html, /savedMatchReview\.picks\.map/, "Maç sonu incelemesinde her bahis tercihi ayrı ayrı gösterilmeli.");
 assert.ok(html.includes("const countryGroups = new Map()"), "Maçlar ülke ve lig bazında gruplanmalı.");
 assert.ok(html.includes("function getTeamLeagueIdentity(match)"), "Takım adlarından doğrulanmış ülke ve lig eşleştirmesi yapılmalı.");
 assert.ok(html.includes("let teamLeagueIdentitySources = null"), "Takım-lig eşleştirme önbelleğinin kaynakları izlenmeli.");
