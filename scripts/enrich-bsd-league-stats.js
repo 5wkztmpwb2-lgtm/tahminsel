@@ -77,6 +77,11 @@ function extractFinalScore(event) {
     [root.score?.home, root.score?.away],
     [root.scores?.full_time?.home, root.scores?.full_time?.away],
     [root.scores?.ft?.home, root.scores?.ft?.away],
+    [root.full_time_score?.home, root.full_time_score?.away],
+    [root.fullTimeScore?.home, root.fullTimeScore?.away],
+    [root.final_score?.home, root.final_score?.away],
+    [root.finalScore?.home, root.finalScore?.away],
+    [root.ft_score?.home, root.ft_score?.away],
     [root.result?.home, root.result?.away],
     [root.home?.score, root.away?.score]
   ];
