@@ -32,6 +32,8 @@ assert.match(updater, /Date\.now\(\) - lastAttempt >= ARCHIVE_STATS_RETRY_DAYS/,
 assert.match(updater, /lastStatisticsAttemptAt:\s*result\.statistics\?\.fetchedAt/, "Başarılı ama boş ESPN yanıtlarının deneme zamanı kaydedilmiyor.");
 assert.match(updater, /writeJSONFile\(ARCHIVE_FILE, archive\)/, "Tam kalıcı arşiv korunmuyor.");
 assert.match(updater, /writeJSONFile\(ARCHIVE_PUBLIC_FILE, publicArchive\)/, "Hafif arşiv üretilmiyor.");
+assert.ok((updater.match(/country: match\\.country \\|\\| null/g) || []).length >= 2, "Hafif arşiv ve maç havuzu indeksinde ülke bilgisi korunmalı.");
+assert.ok((updater.match(/leagueName: match\\.leagueName \\|\\| null/g) || []).length >= 2, "Hafif arşiv ve maç havuzu indeksinde lig adı korunmalı.");
 assert.match(updater, /MATCH_POOL_DIR/, "Bağımsız maç veri havuzu klasörü oluşturulmuyor.");
 assert.match(updater, /relativePath/, "Her biten maç için ayrı JSON kayıt yolu oluşturulmuyor.");
 assert.match(updater, /matchPoolIndex/, "Bağımsız maç kayıtları için dizin manifestosu oluşturulmuyor.");
