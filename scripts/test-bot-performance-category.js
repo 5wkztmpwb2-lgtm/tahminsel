@@ -11,7 +11,7 @@ assert.ok(start >= 0 && end > start, "Performans kategorisi fonksiyonu bulunamad
 const context = {
   norm(value) {
     return String(value || "").toLowerCase().normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
+      .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
   }
 };
 vm.createContext(context);
