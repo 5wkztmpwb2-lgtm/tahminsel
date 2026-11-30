@@ -21,3 +21,31 @@ async function main() {
 main().catch(e=>{console.error(e);process.exit(1)});
 
 // Probe workflow trigger.
+const extraUrls = [
+  "https://sportsbookv2.iddaa.com/sportsbook/upcoming-events-for-widget",
+  "https://sportsbookv2.iddaa.com/sportsbook/live-events-for-widget",
+  "https://sportsbookv2.iddaa.com/sportsbook/get-populer-bets?limit=3"
+];
+async function inspectFeeds() {
+  for (const url of extraUrls) {
+    try {
+      const r=await fetch(url,{headers:{"Accept":"application/json, text/plain, */*","Origin":"https://www.iddaa.com","Referer":"https://www.iddaa.com/program/futbol","User-Agent":"Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36"},signal:AbortSignal.timeout(25000)});
+      const body=await r.text();
+      console.log("\\nFEED:",url,"HTTP:",r.status,"BYTES:",Buffer.byteLength(body));
+      try {
+        const data=JSON.parse(body);
+        console.log("ROOT:",Object.keys(data||{}));
+        const root=data?.data??data;
+        if(Array.isArray(root)) {
+          console.log("ARRAY:",root.length,"FIRST:",JSON.stringify(root[0]||{}).slice(0,7000));
+        } else {
+          for(const [k,v] of Object.entries(root||{})) {
+            if(Array.isArray(v)) console.log("ARRAY FIELD:",k,"COUNT:",v.length,"FIRST:",JSON.stringify(v[0]||{}).slice(0,7000));
+          }
+          console.log("OBJECT:",JSON.stringify(root).slice(0,3000));
+        }
+      } catch { console.log("BODY:",body.slice(0,3000).replace(/\\s+/g," ")); }
+    } catch(e) { console.log("FEED ERROR:",url,e.message); }
+  }
+}
+inspectFeeds().catch(e=>{console.error(e);process.exit(1)});
