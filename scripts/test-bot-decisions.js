@@ -364,7 +364,7 @@ const htft = Bot.joinModelAndOdds(
   ].map((name, index) => ({
     name,
     price: htftOdds[index]
-  })),
+  }))),
   match
 );
 assert.equal(htft.length, 1);
