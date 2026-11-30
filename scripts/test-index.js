@@ -27,6 +27,9 @@ assert.match(healthReport, /shotsOnTarget/, "İsabetli şut veri kapsamı ölç�
 assert.match(healthReport, /rowsWithAnyMatchStatsPercent/, "Gerçek istatistik içeren sezonluk maç oranı raporlanmıyor.");
 
 const updater = fs.readFileSync("scripts/update-data.js", "utf8");
+assert.match(updater, /lastStatisticsAttemptAt \|\| match\.statistics\?\.fetchedAt/, "Başarısız istatistik denemeleri tekrar zamanına göre sınırlandırılmıyor.");
+assert.match(updater, /Date\.now\(\) - lastAttempt >= ARCHIVE_STATS_RETRY_DAYS/, "Eksik istatistikler 30 günlük bekleme süresi dolmadan tekrar istenebilir.");
+assert.match(updater, /lastStatisticsAttemptAt:\s*result\.statistics\?\.fetchedAt/, "Başarılı ama boş ESPN yanıtlarının deneme zamanı kaydedilmiyor.");
 assert.match(updater, /writeJSONFile\(ARCHIVE_FILE, archive\)/, "Tam kalıcı arşiv korunmuyor.");
 assert.match(updater, /writeJSONFile\(ARCHIVE_PUBLIC_FILE, publicArchive\)/, "Hafif arşiv üretilmiyor.");
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
