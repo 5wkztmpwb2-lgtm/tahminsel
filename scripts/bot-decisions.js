@@ -1029,6 +1029,9 @@
     const samples = num(market.samples) || 0;
 
     if (market.marketOddsFallback === true) {
+      if (!isFresh(market.updatedAt, config)) {
+        return { pick: null, preferred: null, reason: "Oran verisi güncel değil", samples };
+      }
       return evaluateOddsOnlyMarket(market, samples);
     }
 
