@@ -8,7 +8,7 @@
 | Kaynak | Deneme | Sonuç | Üretim kararı |
 |---|---|---|---|
 | BSD | Kimlik doğrulamalı API; fikstür, oran ve tamamlanmış maç istatistik örneği | Başarılı. Son rapor 13:56 UTC: 30 etkinlik örneği, genel oran akışında 100 satır; tamamlanmış örnek maçta takım/ilk yarı/ikinci yarı/xG/şut haritası mevcut. Kontrol edilen 15 yaklaşan maçın hiçbirinde oran yayımlanmamış; genel akışta oran var | Fikstür/pazar/oran için tek ana kaynak olarak kalır |
-| FootyStats | Sağlayıcının belgelenmiş `example` anahtarıyla lig listesi; gerçek hesap anahtarı kontrolü | Demo: HTTP 200, geçerli JSON, 1.745 kayıt. `FOOTYSTATS_API_KEY` tanımlı değil | Yalnızca demo bağlantısı doğrulandı; gerçek hesap/plan ve yeniden kullanım hakkı doğrulanana kadar kapalı |
+| FootyStats | Belgelenmiş demo lig listesi ve 2024/25 EPL maç-istatistik endpoint'i; gerçek hesap anahtarı kontrolü | Lig listesi: HTTP 200, 1.745 kayıt. Maç endpoint'i: HTTP 200, 5 örnek maç; gol, korner, ofsayt, kart, şut, faul, topa sahip olma ve ilk yarı alanları döndü. `FOOTYSTATS_API_KEY` tanımlı değil | Demo örneği yalnızca şema/alan testidir. Oran alanları tamamen dışlanacak; gerçek hesap/plan ve hak kontrolü olmadan üretime alınmayacak |
 | StatsBomb Open Data | Resmî açık veri deposundaki competitions.json | HTTP 200, geçerli JSON, 80 yarışma-sezon kaydı | Tarihsel araştırma/backtest alanı; canlı veri kaynağı değil |
 | API-Football | Resmî durum endpoint'i | Atlandı: `API_FOOTBALL_KEY` tanımlı değil | Anahtar eklenene kadar test bekliyor |
 | Highlightly | Resmî lig endpoint'i | Atlandı: `HIGHLIGHTLY_API_KEY` tanımlı değil | Anahtar eklenene kadar test bekliyor |
