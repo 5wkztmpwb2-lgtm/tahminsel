@@ -1,146 +1,161 @@
 {
   "provider": "Bzzoiro Sports Data",
   "apiVersion": "v2",
-  "checkedAt": "2026-11-30T00:31:10.904Z",
+  "checkedAt": "2026-11-30T00:31:40.511Z",
   "authenticated": true,
   "eventsEndpoint": {
     "success": true,
-    "sampleCount": 10,
+    "sampleCount": 30,
     "totalCount": 776,
     "dateFrom": "2026-11-29",
     "dateTo": "2026-12-07",
     "headers": {
-      "rateLimit": "\"football\";r=7493;t=84553",
+      "rateLimit": "\"football\";r=7489;t=84552",
       "rateLimitPolicy": "\"football\";q=7500;w=86400",
       "retryAfter": null
     }
   },
-  "oddsEndpoint": {
-    "attempted": true,
-    "available": false,
-    "testedMatches": 5,
-    "source": null,
-    "result": {
-      "eventId": 215585,
-      "home": "FC Alverca",
-      "away": "Moreirense",
-      "detail": {
-        "available": false,
-        "rowCount": 0,
-        "marketCount": 0,
-        "markets": [],
-        "responseKeys": [
-          "event_id",
-          "odds",
-          "last_update_at",
-          "last_change_at",
-          "next_update_at",
-          "update_interval_seconds",
-          "update_reason"
-        ],
-        "sampleRowKeys": [],
-        "sampleRow": null,
-        "nestedMarketKeys": []
+  "upcomingOddsCheck": {
+    "checkedMatches": 15,
+    "pricedMatchFound": false,
+    "sample": null,
+    "checked": [
+      {
+        "eventId": 215585,
+        "home": "FC Alverca",
+        "away": "Moreirense",
+        "hasOdds": false,
+        "oddsMarkets": []
       },
-      "oddsFeed": {
-        "available": false,
-        "rowCount": 0,
-        "marketCount": 0,
-        "markets": [],
-        "responseKeys": [
-          "count",
-          "next",
-          "previous",
-          "results"
-        ],
-        "sampleRowKeys": [],
-        "sampleRow": null,
-        "nestedMarketKeys": []
+      {
+        "eventId": 606233,
+        "home": "Hibernian",
+        "away": "Rangers",
+        "hasOdds": false,
+        "oddsMarkets": []
       },
-      "oddsFeedError": null
-    },
-    "globalFeed": {
-      "available": true,
-      "rowCount": 100,
-      "marketCount": 8,
-      "markets": [
-        "1x2",
-        "double_chance",
-        "over_under_15",
-        "over_under_25",
-        "over_under_35",
-        "btts",
-        "over_under_05",
-        "total_corners"
-      ],
-      "responseKeys": [
-        "count",
-        "next",
-        "previous",
-        "results"
-      ],
-      "sampleRowKeys": [
-        "id",
-        "event_id",
-        "market",
-        "outcome",
-        "line",
-        "push",
-        "outcome_name",
-        "bookmaker_slug",
-        "bookmaker_name",
-        "decimal_odds",
-        "previous_decimal_odds",
-        "opening_decimal_odds",
-        "opening_at",
-        "closing_decimal_odds",
-        "closing_at",
-        "implied_probability",
-        "movement",
-        "is_live",
-        "updated_at",
-        "bookmaker_count"
-      ],
-      "sampleRow": {
-        "event_id": 654210,
-        "market": "1x2",
-        "outcome": "HOME",
-        "decimal_odds": 9.718,
-        "bookmaker_count": 14,
-        "raw": {
-          "id": 362491953,
-          "event_id": 654210,
-          "market": "1x2",
-          "outcome": "HOME",
-          "line": null,
-          "push": null,
-          "outcome_name": "Home",
-          "bookmaker_slug": "consensus",
-          "bookmaker_name": "Consensus",
-          "decimal_odds": 9.718,
-          "previous_decimal_odds": 9.015,
-          "opening_decimal_odds": 9.565,
-          "opening_at": "2026-11-02T05:20:10Z",
-          "closing_decimal_odds": 9.825,
-          "closing_at": "2026-11-28T12:05:06Z",
-          "implied_probability": 0.1029,
-          "movement": "DRIFTING",
-          "is_live": null,
-          "updated_at": "2026-11-28T14:05:10Z",
-          "bookmaker_count": 14
-        }
+      {
+        "eventId": 215668,
+        "home": "Sevilla",
+        "away": "Málaga CF",
+        "hasOdds": false,
+        "oddsMarkets": []
       },
-      "nestedMarketKeys": [],
-      "count": 25284,
-      "headers": {
-        "rateLimit": "\"football\";r=7476;t=84529",
-        "rateLimitPolicy": "\"football\";q=7500;w=86400",
-        "retryAfter": null
+      {
+        "eventId": 580592,
+        "home": "Rodez AF",
+        "away": "Stade de Reims",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 210189,
+        "home": "Fiorentina",
+        "away": "Cagliari",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 654197,
+        "home": "Guiseley AFC",
+        "away": "Notts County",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 606813,
+        "home": "Monopoli",
+        "away": "Giugliano",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 649548,
+        "home": "Jong PSV Eindhoven",
+        "away": "De Graafschap",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 375421,
+        "home": "União de Leiria",
+        "away": "Chaves",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 221575,
+        "home": "Viborg FF",
+        "away": "Sønderjyske Fodbold",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 214664,
+        "home": "FC Dinamo București",
+        "away": "SC Oțelul Galați",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 211984,
+        "home": "Wisła Płock",
+        "away": "Śląsk Wrocław",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 214948,
+        "home": "Córdoba",
+        "away": "UD Las Palmas",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 210196,
+        "home": "Venezia",
+        "away": "Sassuolo",
+        "hasOdds": false,
+        "oddsMarkets": []
+      },
+      {
+        "eventId": 643272,
+        "home": "Fatih Karagümrük",
+        "away": "Vanspor FK",
+        "hasOdds": false,
+        "oddsMarkets": []
       }
-    },
-    "globalFeedError": null,
-    "message": "Gerçek oran satırları alındı."
+    ]
   },
-  "rateLimit": "\"football\";r=7476;t=84529",
+  "globalOddsFeed": {
+    "available": true,
+    "rowCount": 100,
+    "totalCount": 25284,
+    "markets": [
+      "1x2",
+      "double_chance",
+      "over_under_15",
+      "over_under_25",
+      "over_under_35",
+      "btts",
+      "over_under_05",
+      "total_corners"
+    ],
+    "sampleRow": {
+      "event_id": 654210,
+      "market": "1x2",
+      "outcome": "Home",
+      "decimal_odds": 9.718,
+      "bookmaker": "Consensus",
+      "bookmaker_count": 14,
+      "updated_at": "2026-11-28T14:05:10Z"
+    },
+    "headers": {
+      "rateLimit": "\"football\";r=7459;t=84499",
+      "rateLimitPolicy": "\"football\";q=7500;w=86400",
+      "retryAfter": null
+    }
+  },
+  "rateLimit": "\"football\";r=7492;t=84553",
   "rateLimitPolicy": "\"football\";q=7500;w=86400"
 }
