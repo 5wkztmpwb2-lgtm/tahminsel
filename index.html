@@ -1726,8 +1726,8 @@ function getOddsMarkets(match, modelMarkets) {
         /goal.?kick|kale vuruş/.test(categorySource) ? "Kale Vuruşu" :
         /save|kurtarış/.test(categorySource) ? "Kurtarış" :
         /btts|both.?teams|karşılıklı.?gol|karsilikli.?gol|(^|[_\s])kg([_\s]|$)/.test(categorySource) ? "KG" :
-        /player|oyuncu|assists|scorer|anytime.*scorer|to.?score/.test(categorySource) ? "Oyuncu" :
-        /team.?total|team.?to.?score|home.?team|away.?team|takım|ev sahibi korner|deplasman korner/.test(categorySource) ? "Takım" :
+        /player|oyuncu|assists|scorer|anytime.*scorer/.test(categorySource) ? "Oyuncu" :
+        /team.?total|team.?to.?score|to.?score.*team|home.?team|away.?team|takım|ev sahibi|deplasman/.test(categorySource) ? "Takım" :
         /correct.?score|doğru skor|dogru skor|scoreline/.test(categorySource) ? "Skor" :
         /goal|gol|score|total/.test(categorySource) ? "Gol" :
         /handicap|spread|handikap/.test(categorySource) ? "Handikap" : "Diğer",
