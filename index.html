@@ -163,6 +163,7 @@ h2{font-size:21px;margin:12px 0 5px}
 .bot-overview-no-pick{font-size:11px;color:#aab8c8;margin-top:8px;line-height:1.5}
 .bot-overview-empty{font-size:12px;color:#aab8c8;line-height:1.6}
 .market{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:11px 0;background:rgba(9,19,31,.85)}
+.market-note{margin:10px 0 14px;padding:10px 13px;border:1px solid rgba(231,199,121,.18);border-radius:9px;background:rgba(218,180,99,.06);color:#b8c5d4;font-size:11px;line-height:1.5}
 .market-title{padding:13px;background:linear-gradient(90deg,rgba(27,45,65,.96),rgba(15,29,44,.96));font-weight:800;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .market-source{font-size:10px;color:#91a4bb;font-weight:normal;text-align:right}
 .selections{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;padding:10px}
@@ -2382,6 +2383,8 @@ function renderMatch() {
           </button>
         `).join("")}
       </div>
+
+      <div class="market-note">Oranı henüz bulunmayan pazarlar geçmiş istatistik modeliyle ayrı gösterilir.</div>
 
       ${
         filtered.length
