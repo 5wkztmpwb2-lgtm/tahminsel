@@ -1691,7 +1691,14 @@ function renderLeagues() {
 
 function searchLeagues(value) {
   leagueSearchText = value || "";
+  const input = $("leagueList").querySelector(".league-search");
+  const cursor = input ? input.selectionStart : leagueSearchText.length;
   renderLeagues();
+  const refreshed = $("leagueList").querySelector(".league-search");
+  if (refreshed) {
+    refreshed.focus();
+    refreshed.setSelectionRange(cursor, cursor);
+  }
 }
 
 function selectCountry(country) {
@@ -1740,10 +1747,14 @@ function isMatchCompleted(match) {
 }
 
 function renderMatches() {
-  const all = getMatches().filter(match =>
-    selectedLeague === null ||
-    getLeague(match) === selectedLeague
-  );
+  const all = getMatches().filter(match => {
+    if (selectedLeague !== null) return getLeague(match) === selectedLeague;
+    if (selectedCountry !== null) {
+      const meta = LEAGUE_META[match.leagueSlug] || {};
+      return meta.country === selectedCountry;
+    }
+    return true;
+  });
 
   const upcoming = all
     .filter(match =>
@@ -1762,7 +1773,7 @@ function renderMatches() {
       : played;
 
   $("rightTitle").textContent =
-    selectedLeague || "TÜM MAÇLAR";
+    selectedLeague || selectedCountry?.toLocaleUpperCase("tr") || "TÜM MAÇLAR";
 
   $("content").innerHTML = `
     <div class="switches">
