@@ -78,13 +78,31 @@ function probabilityRate(events, countKey, xgKey) {
   const total = events.reduce((sum, item) => sum + (Number(item[countKey]) || 0), 0);
   return Number((Math.max(0, Math.min(0.9, (total + 0.2) / (appearances + 2))) * 100).toFixed(1));
 }
-function buildPlayerInsights(latest, sofaData) {
+function buildPlayerInsights(latest, sofaData, espnEvents = []) {
   const fixtures = (latest.matches || []).filter(item =>
     !item.completed && item.home && item.away && item.date
   );
-  const events = (sofaData.events || []).filter(item =>
-    item.date && Array.isArray(item.players) && item.players.length
-  );
+  const eventMap = new Map();
+  for (const event of [...(sofaData.events || []), ...espnEvents]) {
+    if (!event.date || !Array.isArray(event.players) || !event.players.length) continue;
+    const key = String(event.id || [event.date, event.home, event.away].join("|"));
+    const previous = eventMap.get(key);
+    if (!previous) {
+      eventMap.set(key, event);
+      continue;
+    }
+    const players = new Map();
+    for (const player of [...(previous.players || []), ...event.players]) {
+      players.set(String(player.id || normalize(player.name)) + "|" + normalize(player.team), player);
+    }
+    eventMap.set(key, {
+      ...previous,
+      ...event,
+      players: [...players.values()],
+      incidents: event.incidents?.length ? event.incidents : previous.incidents || []
+    });
+  }
+  const events = [...eventMap.values()];
   const output = {};
 
   for (const fixture of fixtures) {
@@ -218,20 +236,56 @@ function buildPlayerInsights(latest, sofaData) {
     matches: output
   };
 }
+function loadEspnEvents() {
+  const index = readJSON(path.join(DATA, "match-pool", "index.json"), { matches: [] });
+  const events = [];
+  for (const item of index.matches || []) {
+    if (!item.path) continue;
+    const match = readJSON(path.join(process.cwd(), item.path), null);
+    const playerStatistics = match?.statistics?.playerStatistics || [];
+    const players = playerStatistics.map(player => {
+      const statistics = {};
+      for (const entry of player.statistics || []) {
+        if (entry.name) statistics[entry.name] = entry.value;
+      }
+      return {
+        id: player.playerId || null,
+        name: player.player || "",
+        team: player.team || "",
+        minutes: num(statistics.minutesPlayed ?? statistics.minutes),
+        statistics
+      };
+    }).filter(player => player.name && player.team);
+    if (!players.length) continue;
+    events.push({
+      id: "espn-" + match.id,
+      date: match.date,
+      home: match.home,
+      away: match.away,
+      homeScore: match.homeScore,
+      awayScore: match.awayScore,
+      players,
+      incidents: []
+    });
+  }
+  return events;
+}
 function main() {
   const latest = readJSON(LATEST_FILE, { matches: [] });
   const sofaData = readJSON(SOFA_FILE, { events: [] });
-  const output = buildPlayerInsights(latest, sofaData);
+  const espnEvents = loadEspnEvents();
+  const output = buildPlayerInsights(latest, sofaData, espnEvents);
   writeJSON(OUTPUT_FILE, output);
   const available = Object.values(output.matches).filter(item => item.available).length;
   console.log(JSON.stringify({
     fixtures: output.fixtures,
     fixturesWithPlayerData: available,
     sofaEvents: (sofaData.events || []).length,
+    espnPlayerEvents: espnEvents.length,
     sourceStatus: sofaData.status || "unavailable",
     output: "data/player-insights.json"
   }, null, 2));
   return output;
 }
 if (require.main === module) main();
-module.exports = { normalize, stat, playerMatchRecord, buildPlayerInsights };
+module.exports = { normalize, stat, playerMatchRecord, buildPlayerInsights, loadEspnEvents };
