@@ -29,6 +29,8 @@ async function main() {
   const targets = [];
   const event = events.find(item => /rosario-central/i.test(item.WU || "")) || events[5] || events[0];
   const graph = await get("https://1.ds.lsapp.eu/pq_graphql?_hash=dlie2&eventId=" + encodeURIComponent(event.AA) + "&projectId=1");
+  const h2h = await get(BASE + "/x/feed/df_hh_1_" + encodeURIComponent(event.AA));
+  const h2hIds = [...h2h.body.matchAll(/AA÷([A-Za-z0-9]{8})/g)].map(match => match[1]);
   let graphData = {};
   try { graphData = JSON.parse(graph.body)?.data?.findEventById || {}; } catch {}
   const participantIds = (graphData.eventParticipants || []).map(item => ({
@@ -60,6 +62,7 @@ async function main() {
   console.log("TEAM_FEED_SAMPLES", JSON.stringify(samples));
   console.log("TEAM_RAW_BLOCK", feed.body.split("~").find(block => block.includes("AA÷"))?.slice(0, 1200));
   console.log("TEAM_GRAPHQL_PARTICIPANTS", JSON.stringify(participantIds));
+  console.log("MATCH_H2H_FEED", JSON.stringify({status:h2h.status,bytes:Buffer.byteLength(h2h.body),matchIds:[...new Set(h2hIds)].slice(0,30),sample:h2h.body.slice(0,1800)}));
   console.log("TEAM_HISTORY_PAGES", JSON.stringify(targets));
   console.log("TEAM_HISTORY_TEST=PASS");
 }
