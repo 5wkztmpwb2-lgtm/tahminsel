@@ -162,6 +162,12 @@ h2{font-size:21px;margin:12px 0 5px}
 .bot-overview-reason{font-size:10px;color:#91a4bb;margin-top:5px;line-height:1.4}
 .bot-overview-no-pick{font-size:11px;color:#aab8c8;margin-top:8px;line-height:1.5}
 .bot-overview-empty{font-size:12px;color:#aab8c8;line-height:1.6}
+.market-browser{margin:14px 0 12px;padding:13px 14px;border:1px solid rgba(232,189,104,.3);border-radius:14px;background:linear-gradient(135deg,rgba(35,29,18,.62),rgba(13,13,12,.92));box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.market-browser-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#c7b78f;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.market-browser-heading b{color:#f0d28b;font-size:11px;letter-spacing:.3px;text-align:right}
+.market-browser .tabs{margin:11px 0 0}
+.market-browser .tab{font-weight:800;min-height:36px}
+.market-browser .tab.active{background:linear-gradient(135deg,rgba(232,189,104,.24),rgba(132,94,37,.18));color:#ffe4a3;border-color:rgba(232,189,104,.8);box-shadow:0 0 0 1px rgba(232,189,104,.12),0 5px 16px rgba(0,0,0,.2)}
 .market{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:11px 0;background:rgba(9,19,31,.85)}
 .market-note{margin:10px 0 14px;padding:10px 13px;border:1px solid rgba(231,199,121,.18);border-radius:9px;background:rgba(218,180,99,.06);color:#b8c5d4;font-size:11px;line-height:1.5}
 .market-title{padding:13px;background:linear-gradient(90deg,rgba(27,45,65,.96),rgba(15,29,44,.96));font-weight:800;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -2122,7 +2128,7 @@ function renderMatches() {
 }
 function selectMatch(id) {
   selectedMatch = String(id);
-  selectedCategory = "Tümü";
+  selectedCategory = "Gol";
   renderMatch();
 }
 
@@ -2219,17 +2225,19 @@ function renderMatch() {
   );
 
   // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
+  const availableCategories = [...new Set(visibleMarkets.map(market => market.category || "Diğer"))];
+  const priorityCategories = ["Gol", "KG", "Korner"];
   const categories = [
+    ...priorityCategories.filter(category => availableCategories.includes(category)),
     "Tümü",
-    ...new Set(visibleMarkets.map(market => market.category || "Diğer"))
+    ...availableCategories.filter(category => !priorityCategories.includes(category))
   ];
-
-  const filtered =
-    selectedCategory === "Tümü"
-      ? visibleMarkets
-      : visibleMarkets.filter(
-          market => (market.category || "Diğer") === selectedCategory
-        );
+  if (selectedCategory !== "Tümü" && !availableCategories.includes(selectedCategory)) {
+    selectedCategory = categories[0] === "Tümü" ? "Tümü" : categories[0];
+  }
+  const filtered = selectedCategory === "Tümü"
+    ? visibleMarkets
+    : visibleMarkets.filter(market => (market.category || "Diğer") === selectedCategory);
 
   const rows = getStatsRows(match);
   const model = calculateGoalModel(match, rows);
@@ -2338,14 +2346,21 @@ function renderMatch() {
         }
       </section>
 
-      <div class="tabs">
-        ${categories.map(category => `
-          <button class="tab ${selectedCategory === category ? "active" : ""}"
-            onclick="selectCategory('${safe(category)}')">
-            ${safe(category)}
-          </button>
-        `).join("")}
-      </div>
+      <section class="market-browser" aria-label="Bahis kategorileri">
+        <div class="market-browser-heading">
+          <span>BAHİS KATEGORİLERİ</span>
+          <b>${safe(selectedCategory === "Tümü" ? "Tüm seçenekler" : selectedCategory + " bahisleri")}</b>
+        </div>
+        <div class="tabs">
+          ${categories.map(category => `
+            <button class="tab ${selectedCategory === category ? "active" : ""}"
+              aria-pressed="${selectedCategory === category ? "true" : "false"}"
+              onclick="selectCategory('${safe(category)}')">
+              ${safe(category)}
+            </button>
+          `).join("")}
+        </div>
+      </section>
 
       <div class="market-note">Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir. Eksik seçenek veya oran üretilmez.</div>
 
