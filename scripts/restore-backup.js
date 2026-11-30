@@ -46,8 +46,8 @@ function restoreBackup(backupDir, targetDir) {
   const target = path.resolve(targetDir);
   const stage = target + ".restore-staging";
   const previous = target + ".before-restore";
+  if (fs.existsSync(previous)) throw new Error("Önceki geri yüklemenin rollback klasörü korunuyor; yeni geri yükleme başlatılmadı.");
   fs.rmSync(stage, { recursive: true, force: true });
-  fs.rmSync(previous, { recursive: true, force: true });
   fs.cpSync(path.join(path.resolve(backupDir), "data"), stage, { recursive: true });
   let movedCurrent = false;
   try {
