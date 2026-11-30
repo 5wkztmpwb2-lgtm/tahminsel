@@ -81,9 +81,12 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
     }));
 
   const latestByWorkflow = new Map();
-  for (const item of operations) if (!latestByWorkflow.has(item.name)) latestByWorkflow.set(item.name, item);
+  for (const item of operations) {
+    if (item.status !== "completed" || ["cancelled", "skipped"].includes(item.conclusion)) continue;
+    if (!latestByWorkflow.has(item.name)) latestByWorkflow.set(item.name, item);
+  }
   const recentFailure = [...latestByWorkflow.values()].some(item =>
-    item.status === "completed" && item.conclusion !== "success" &&
+    ["failure", "timed_out", "action_required", "startup_failure"].includes(item.conclusion) &&
     Date.parse(item.updatedAt || item.createdAt || "") >= now.getTime() - 24 * 3600000
   );
   const staleData = freshness.some(item => item.status === "stale");
