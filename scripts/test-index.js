@@ -182,6 +182,9 @@ assert.match(updater, /completedAt: match\.completedAt \|\| null/, "Tamamlanma z
 assert.ok(html.includes("24 SAATLİK İNCELEME"), "Tamamlanan maç kartında 24 saatlik inceleme durumu gösterilmeli.");
 assert.ok(html.includes("const countryGroups = new Map()"), "Maçlar ülke ve lig bazında gruplanmalı.");
 assert.ok(html.includes("function getTeamLeagueIdentity(match)"), "Takım adlarından doğrulanmış ülke ve lig eşleştirmesi yapılmalı.");
+assert.ok(html.includes("let teamLeagueIdentitySources = null"), "Takım-lig eşleştirme önbelleğinin kaynakları izlenmeli.");
+assert.ok(html.includes("sources.some((source, index) => source !== teamLeagueIdentitySources[index])"), "Yeni fikstür veya arşiv verisi geldiğinde takım-lig eşleştirme önbelleği yenilenmeli.");
+assert.ok(html.includes("teamLeagueIdentitySources = sources"), "Takım-lig eşleştirme önbelleği kullandığı veri sürümünü kaydetmeli.");
 assert.ok(html.includes("const shared = homeValues.filter(item => away.has(item.key))"), "İki takımın ortak ülke ve lig kimliği eşleşmeden tahmin yürütülmemeli.");
 assert.ok(html.includes("sortedCountries.map"), "Ülkeler alfabetik sıralanarak gösterilmeli.");
 assert.ok(html.includes("league-match-group"), "Her ülkenin altında lig grupları gösterilmeli.");
