@@ -125,7 +125,11 @@ async function fetchBilyoner() {
     },
     signal: AbortSignal.timeout(25000)
   });
-  if (!response.ok) throw new Error("Bilyoner HTTP " + response.status);
+  if (!response.ok) {
+    let detail = "";
+    try { detail = await response.text(); } catch {}
+    throw new Error("Bilyoner HTTP " + response.status + (detail ? ": " + detail.slice(0, 300) : ""));
+  }
   return response.json();
 }
 async function main() {
@@ -159,4 +163,4 @@ if (require.main === module) main().catch(error => {
   console.error("Bilyoner oran toplama hatası:", error.message);
   process.exitCode = 1;
 });
-module.exports = { normalize, toPrice, eventTime, sameEvent, marketName, buildMarkets, buildRow, extractEvents, collectRows };
+module.exports = { normalize, toPrice, eventTime, sameEvent, marketName, buildMarkets, buildRow, extractEvents, collectRows, fetchBilyoner };
