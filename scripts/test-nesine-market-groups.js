@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const {
   buildMarketGroupIndex,
+  buildObservedMarketNameIndex,
   buildMarkets,
   marketGroupName,
   marketNameOf,
@@ -39,6 +40,17 @@ const resolvedMarkets = buildMarkets({
 assert.equal(resolvedMarkets[0].key, "nesine_market_603");
 assert.equal(resolvedMarkets[0].name, "Maç Sonucu",
   "MST eşleşmezse MTID üzerinden doğru pazar adı bulunmalı.");
+
+const observedNames = buildObservedMarketNameIndex([{
+  MA: [{ MST: 603, MTID: 12, OCA: [{ N: 1, ON: "Alt", O: 1.9 }] }]
+}], index);
+assert.equal(observedNames.get("603"), "Maç Sonucu",
+  "Canlı bültendeki MST kodu, MTID sözlüğüyle eski kayıtlar için adlandırılmalı.");
+const oldRows = [{ bookmakers: [{ markets: [
+  { key: "nesine_market_603", name: "Nesine Pazarı 603", outcomes: [] }
+]}]}];
+assert.equal(backfillStoredMarketNames(oldRows, index, observedNames), 1);
+assert.equal(oldRows[0].bookmakers[0].markets[0].name, "Maç Sonucu");
 
 for (const id of ["794", "797", "798", "799", "855", "858", "859", "890", "942"]) {
   assert.equal(fallbackMarketName(id), "Oyuncu Bahisleri",
