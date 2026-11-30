@@ -534,6 +534,17 @@ for(const result of oddsData.results||[]){
 const candidateMatches=[...candidateMap.values()];
 const matches=[...(latest.matches||[]),...(archive.matches||[]),...candidateMatches];
 const byId=new Map(matches.map(m=>[String(m.id),m]));
+const archiveHistoryByLeague = new Map();
+for (const item of archive.matches || []) {
+ if (!item.completed || !item.leagueSlug || item.statistics?.statisticsStatus !== "available") continue;
+ const row = {
+  date:String(item.date||"").slice(0,10), home:item.home, away:item.away,
+  ft_home:item.homeScore, ft_away:item.awayScore, ht_home:null, ht_away:null
+ };
+ if (!archiveHistoryByLeague.has(item.leagueSlug)) archiveHistoryByLeague.set(item.leagueSlug,[]);
+ archiveHistoryByLeague.get(item.leagueSlug).push(row);
+}
+for (const rows of archiveHistoryByLeague.values()) rows.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
 let reopenedInvalidSettlements=0;
 for(const snapshot of file.snapshots){
  if(snapshot.status!=="settled")continue;
@@ -554,7 +565,7 @@ for(const m of candidateMatches){
  if(kickoff-Date.now()<=PICK_CUTOFF_MS){skippedInsideCutoff++;continue;}
  const feature=features.features?.[String(m.id)]||null;
  const baseRows=latest.stats_history?.[m.leagueSlug]||[];
- const archiveRows=(archive.matches||[]).filter(x=>x.completed&&x.leagueSlug===m.leagueSlug&&String(x.date||"").slice(0,10)<String(m.date||"").slice(0,10)&&x.statistics?.statisticsStatus==="available").map(x=>({date:String(x.date).slice(0,10),home:x.home,away:x.away,ft_home:x.homeScore,ft_away:x.awayScore,ht_home:null,ht_away:null}));
+ const archiveRows=(archiveHistoryByLeague.get(m.leagueSlug)||[]).filter(x=>String(x.date)<String(m.date||"").slice(0,10));
  const historyMap=new Map();
  for(const row of [...baseRows,...archiveRows]){const k=[String(row.date||"").slice(0,10),norm(row.home),norm(row.away)].join("|");historyMap.set(k,{...(historyMap.get(k)||{}),...row});}
  const historyRows=[...historyMap.values()].filter(row=>String(row.date||"")<String(m.date||"").slice(0,10)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
