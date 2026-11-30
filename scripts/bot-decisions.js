@@ -367,6 +367,44 @@
     };
   }
 
+  function buildModelOnlyMarkets(model, def) {
+    const outcomes = Array.isArray(model.outcomes) ? model.outcomes : [];
+    const groups = new Map();
+    const lineTypes = ["total", "team"];
+
+    for (const outcome of outcomes) {
+      const modelP = probability(outcome.model_probability);
+      if (modelP === null) continue;
+      const point = lineTypes.includes(def.type)
+        ? num(outcome.point ?? lineOf(outcome))
+        : null;
+      if (lineTypes.includes(def.type) && point === null) continue;
+      const key = point === null ? "none" : String(point);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({
+        name: outcome.name,
+        point,
+        description: outcome.description || null,
+        odds: null,
+        model_probability: outcome.model_probability
+      });
+    }
+
+    return [...groups.entries()].map(([key, paired]) => ({
+      category: model.category || "Diğer",
+      name: model.name,
+      market_key: def.key,
+      source_market_key: def.key,
+      point: key === "none" ? null : Number(key),
+      outcomeCount: paired.length,
+      samples: num(model.samples) || 0,
+      bookmaker: null,
+      updatedAt: null,
+      modelOnly: true,
+      outcomes: paired
+    }));
+  }
+
   function joinModelAndOdds(modelMarkets, oddsData, match) {
     const models = Array.isArray(modelMarkets)
       ? modelMarkets
@@ -542,6 +580,14 @@
       }
     }
 
+    // Her model pazarı, gerçek oran bulunmasa veya sağlayıcı seçenekleri eksik olsa da
+    // kendi istatistiksel tahminini üretir. Gerçek oran varsa ayrıca değer analizi yapılır.
+    for (const model of models) {
+      const def = definition(model);
+      if (!def || (num(model.samples) || 0) < DEFAULTS.minSamples) continue;
+      joined.push(...buildModelOnlyMarkets(model, def));
+    }
+
     return joined;
   }
 
@@ -677,11 +723,57 @@
     };
   }
 
+  function evaluateModelOnlyMarket(market, samples) {
+    const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
+    const valid = outcomes.map(item => ({
+      ...item,
+      modelP: probability(item.model_probability)
+    })).filter(item => item.modelP !== null);
+
+    if (!valid.length) {
+      return { pick: null, preferred: null, reason: "Geçerli model olasılığı bulunamadı", samples };
+    }
+
+    valid.sort((a, b) => b.modelP - a.modelP);
+    const best = valid[0];
+    const pick = {
+      selection: best.name,
+      point: best.point ?? null,
+      description: best.description || null,
+      odds: null,
+      modelProbability: Number((best.modelP * 100).toFixed(2)),
+      rawModelProbability: Number((best.modelP * 100).toFixed(2)),
+      marketProbability: null,
+      edge: null,
+      expectedValue: null,
+      riskPercent: Number(((1 - best.modelP) * 100).toFixed(1)),
+      riskLevel: (1 - best.modelP) >= 0.8 ? "Çok yüksek" : (1 - best.modelP) >= 0.65 ? "Yüksek" : (1 - best.modelP) >= 0.4 ? "Orta" : "Düşük",
+      surpriseCandidate: false,
+      bookmaker: null,
+      samples,
+      modelOnly: true
+    };
+
+    return {
+      pick,
+      preferred: pick,
+      valueQualified: false,
+      reason: "Model tahmini üretildi; gerçek oran bulunmadığı için değer analizi yapılmadı",
+      samples
+    };
+  }
+
   function evaluateMarket(market, options) {
     const config = {
       ...DEFAULTS,
       ...(options || {})
     };
+
+    const samples = num(market.samples) || 0;
+
+    if (market.modelOnly === true) {
+      return evaluateModelOnlyMarket(market, samples);
+    }
 
     if (
       market.market_key === "correct_score" ||
@@ -691,7 +783,6 @@
       return evaluateCorrectScoreMarket(market, config);
     }
 
-    const samples = num(market.samples) || 0;
     const expectedCount =
       market.outcomeCount === 9 ? 9 : market.outcomeCount === 3 ? 3 : 2;
 
@@ -727,15 +818,7 @@
     );
 
     if (valid.length !== expectedCount) {
-      return {
-        pick: null,
-        reason: expectedCount === 9
-          ? "İY/MS için dokuz kombinasyonun da gerçek oranı ve model tahmini gerekli"
-          : expectedCount === 3
-            ? "1-X-2 için üç sonucun da gerçek oranı ve model tahmini gerekli"
-            : "İki tarafın gerçek oranı ve model tahmini gerekli",
-        samples
-      };
+      return evaluateModelOnlyMarket(market, samples);
     }
 
     const impliedTotal = valid.reduce(
