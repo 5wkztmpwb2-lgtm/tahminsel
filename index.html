@@ -2790,7 +2790,9 @@ function renderMatch() {
     if ((Number(market.samples) || 0) < 1) return [];
     const identity = normalizeTeam(market.name);
     const covered = coveredModelMarkets.get(identity) || new Set();
-    const isLineMarket =
+    const isPlayerMarket = market.category === "Oyuncu Bahisleri" ||
+      /^player_/.test(String(market.market_key || market.marketKey || ""));
+    const isLineMarket = !isPlayerMarket &&
       /toplam|corners?|korner|shots?|şut|cards?|kart|fouls?|faul|throw.?ins?|taç|offside|ofsayt|goal.?kicks?|kale vuruş|saves?|kurtarış/i.test(String(market.name || "")) &&
       !/doğru skor/i.test(String(market.name || ""));
 
