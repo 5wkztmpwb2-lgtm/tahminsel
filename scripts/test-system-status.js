@@ -35,11 +35,15 @@ const fallbackHealthy = buildStatus({
     coupons: { generatedAt: "2026-11-30T23:50:00.000Z" },
     mackolik: { status: "blocked", httpStatus: 403, checkedAt: "2026-11-30T23:55:00.000Z", fallbackActive: true }
   },
-  runs: [{ id: 5, name: "Tahminsel Otomatik Veri Güncelleme", head_branch: "main", status: "completed", conclusion: "success", created_at: "2026-11-30T23:00:00Z", updated_at: "2026-11-30T23:01:00Z" }]
+  runs: [
+    { id: 6, name: "Tahminsel BSD Oran ve Pazar Güncelleme", head_branch: "main", status: "completed", conclusion: "cancelled", created_at: "2026-11-30T23:55:00Z", updated_at: "2026-11-30T23:56:00Z" },
+    { id: 5, name: "Tahminsel Otomatik Veri Güncelleme", head_branch: "main", status: "completed", conclusion: "success", created_at: "2026-11-30T23:00:00Z", updated_at: "2026-11-30T23:01:00Z" }
+  ]
 });
 assert.equal(fallbackHealthy.overallStatus, "success", "Maçkolik 403 olursa sağlıklı fallback genel sistemi durdurmamalı.");
 assert.equal(fallbackHealthy.sources[0].status, "warning");
 assert.match(fallbackHealthy.sources[0].detail, /403/);
 assert.equal(fallbackHealthy.sources[1].status, "success");
+assert.equal(fallbackHealthy.operations.some(item => ["cancelled", "skipped"].includes(item.conclusion)), false, "İptal edilen ve atlanan işlemler son durum listesini kirletmemeli.");
 
 console.log("Tahminsel sistem durumu testleri başarılı.");
