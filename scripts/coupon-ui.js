@@ -86,6 +86,13 @@
     writeStore();
     renderCoupons();
   }
+  function dateInIstanbul(value){
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return "";
+    const parts = new Intl.DateTimeFormat("en-US", {timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+    const get = type => parts.find(part=>part.type===type).value;
+    return get("year")+"-"+get("month")+"-"+get("day");
+  }
   function renderCoupons(){
     readStore();
     const coupons = [...(couponData.coupons || []), ...(couponData.archive || [])];
@@ -103,6 +110,15 @@
     const totalStake = finance.reduce((sum,item)=>sum+Number(item.stakeAmount),0);
     const totalReturn = finance.reduce((sum,item)=>sum+Number(item.returnAmount),0);
     const net = totalReturn-totalStake;
+    const today = dateInIstanbul(new Date());
+    const todayCoupons = coupons.filter(item=>String(item.date||"").slice(0,10)===today);
+    const todaySettled = todayCoupons.filter(isSettled);
+    const todayWins = todaySettled.filter(item=>outcomeFor(item)==="won").length;
+    const todayLosses = todaySettled.filter(item=>outcomeFor(item)==="lost").length;
+    const todayFinance = finance.filter(item=>dateInIstanbul(item.returnedAt||item.playedAt)===today);
+    const todayStake = todayFinance.reduce((sum,item)=>sum+Number(item.stakeAmount),0);
+    const todayReturn = todayFinance.reduce((sum,item)=>sum+Number(item.returnAmount),0);
+    const todayNet = todayReturn-todayStake;
     const chartRows = finance.slice(-12).map((item,index)=>({label:"Kupon "+(index+1),net:Number(item.net)||0}));
     const maxBar = Math.max(1,...chartRows.map(item=>Math.abs(item.net)));
     $("rightTitle").textContent = "KUPON MERKEZİ";
@@ -113,6 +129,13 @@
     html += '<div class="coupon-stat"><small>SONUÇLANAN</small><strong>'+settled.length+'</strong></div>';
     html += '<div class="coupon-stat"><small>BOT KUPON BAŞARISI</small><strong>'+success+'</strong></div>';
     html += '<div class="coupon-stat"><small>KÂR / ZARAR</small><strong style="color:'+(net>=0?"#6ce0b1":"#ef9696")+'">'+(net>=0?"+":"")+net.toLocaleString("tr-TR",{maximumFractionDigits:2})+' ₺</strong></div></div>';
+    html += '<div class="market-browser-heading" style="margin-top:20px"><span>BUGÜNÜN KUPON RAPORU</span><b>'+today+'</b></div>';
+    html += '<div class="coupon-summary">';
+    html += '<div class="coupon-stat"><small>BUGÜN HAZIRLANAN</small><strong>'+todayCoupons.length+'</strong></div>';
+    html += '<div class="coupon-stat"><small>BUGÜN SONUÇLANAN</small><strong>'+todaySettled.length+'</strong></div>';
+    html += '<div class="coupon-stat"><small>BUGÜN TUTTU</small><strong>'+todayWins+'</strong></div>';
+    html += '<div class="coupon-stat"><small>BUGÜN TUTMADI</small><strong>'+todayLosses+'</strong></div>';
+    html += '<div class="coupon-stat"><small>BUGÜN NET</small><strong style="color:'+(todayNet>=0?"#6ce0b1":"#ef9696")+'">'+(todayNet>=0?"+":"")+todayNet.toLocaleString("tr-TR",{maximumFractionDigits:2})+' ₺</strong></div></div>';
     html += '<div class="coupon-toolbar"><button class="coupon-tab '+(activeCouponTab==="ready"?"active":"")+'" onclick="setCouponTab(\'ready\')">HAZIR KUPONLAR ('+ready.length+')</button>';
     html += '<button class="coupon-tab '+(activeCouponTab==="settled"?"active":"")+'" onclick="setCouponTab(\'settled\')">SONUÇLANMIŞ KUPONLAR ('+settled.length+')</button></div>';
     if(rows.length){
