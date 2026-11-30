@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const file = "data/market-odds.json";
 const data = JSON.parse(fs.readFileSync(file, "utf8"));
-const norm = value => String(value || "").toLocaleLowerCase("tr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
+const norm = value => String(value || "").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
 const matches = new Map();
 for (const result of data.results || []) {
   const id = [norm(result.home), norm(result.away), String(result.kickoff || "")].join("|");
