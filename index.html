@@ -1256,21 +1256,44 @@ function calculateGoalModel(match, rows) {
     awaySamples: estimate.nAway
   };
 }
-function buildHalfTimeFullTimeMarket(match, rows) {
-  if (!Array.isArray(rows) || !rows.length) return null;
-
+function buildHalfTimeFullTimeMarket(match, rows, feature) {
   const first = estimateMatchStat(match, rows, "ht_home", "ht_away");
   const second = estimateMatchStat(match, rows, "sh_home", "sh_away");
+  let estimates = first && second ? {
+    homeFirst: first.home,
+    awayFirst: first.away,
+    homeSecond: second.home,
+    awaySecond: second.away,
+    samples: Math.min(first.nHome, first.nAway, second.nHome, second.nAway)
+  } : null;
 
-  if (
-    !first || !second
-  ) return null;
+  // Bazı liglerde ham CSV'de devre skorları eksik olabilir.
+  // Aynı maç için maç öncesi özellik havuzundaki saha bazlı takım profilleri kullanılır.
+  if (!estimates && feature) {
+    const home = feature.home?.venueLast10;
+    const away = feature.away?.venueLast10;
+    const ha = home?.averages || {};
+    const aa = away?.averages || {};
+    const values = {
+      homeFirst: average([ha.htFor, aa.htAgainst].filter(value => value !== null && value !== undefined)),
+      awayFirst: average([aa.htFor, ha.htAgainst].filter(value => value !== null && value !== undefined)),
+      homeSecond: average([ha.secondFor, aa.secondAgainst].filter(value => value !== null && value !== undefined)),
+      awaySecond: average([aa.secondFor, ha.secondAgainst].filter(value => value !== null && value !== undefined))
+    };
+    const required = Object.values(values);
+    const samples = Math.min(Number(home?.matches) || 0, Number(away?.matches) || 0);
+    if (samples > 0 && required.every(value => value !== null && Number.isFinite(value))) {
+      estimates = { ...values, samples };
+    }
+  }
+
+  if (!estimates || estimates.samples < 1) return null;
 
   const lambdas = [
-    Math.max(0.05, Math.min(3.5, first.home)),
-    Math.max(0.05, Math.min(3.5, first.away)),
-    Math.max(0.05, Math.min(4.5, second.home)),
-    Math.max(0.05, Math.min(4.5, second.away))
+    Math.max(0.05, Math.min(3.5, estimates.homeFirst)),
+    Math.max(0.05, Math.min(3.5, estimates.awayFirst)),
+    Math.max(0.05, Math.min(4.5, estimates.homeSecond)),
+    Math.max(0.05, Math.min(4.5, estimates.awaySecond))
   ];
 
   const result = { "1/1": 0, "1/X": 0, "1/2": 0, "X/1": 0, "X/X": 0, "X/2": 0, "2/1": 0, "2/X": 0, "2/2": 0 };
@@ -1299,7 +1322,7 @@ function buildHalfTimeFullTimeMarket(match, rows) {
     marketKey: "halftime_fulltime",
     outcomeCount: 9,
     source: "İlk ve ikinci yarı gol dağılımı",
-    samples: Math.min(first.nHome, first.nAway, second.nHome, second.nAway),
+    samples: estimates.samples,
     outcomes: Object.entries(result).map(([name, value]) =>
       makeOutcome(name, value / total)
     )
@@ -1473,7 +1496,7 @@ function buildHalfResultMarket(match, rows, half) {
   };
 }
 
-function statsMarkets(match, rows) {
+function statsMarkets(match, rows, feature) {
   const markets = [];
   const correctScoreMarket = buildCorrectScoreMarket(
     match,
@@ -1495,7 +1518,7 @@ function statsMarkets(match, rows) {
     markets.push(firstHalfScoreMarket);
   }
 
-  const halfTimeFullTimeMarket = buildHalfTimeFullTimeMarket(match, rows);
+  const halfTimeFullTimeMarket = buildHalfTimeFullTimeMarket(match, rows, feature);
   if (halfTimeFullTimeMarket) markets.push(halfTimeFullTimeMarket);
   const firstHalfResult = buildHalfResultMarket(match, rows, 1);
   const secondHalfResult = buildHalfResultMarket(match, rows, 2);
@@ -1957,6 +1980,7 @@ function getMarkets(match) {
 
   const rows = getStatsRows(match);
   const model = calculateGoalModel(match, rows);
+  const feature = matchFeatureData?.features?.[String(match.id)] || null;
   const markets = [];
 
   if (model) {
@@ -2059,7 +2083,7 @@ function getMarkets(match) {
     });
   }
 
-  markets.push(...statsMarkets(match, rows));
+  markets.push(...statsMarkets(match, rows, feature));
   markets.push(...original);
 
   const oddsMarkets = getOddsMarkets(match, markets);
