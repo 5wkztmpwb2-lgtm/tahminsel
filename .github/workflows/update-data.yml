@@ -51,7 +51,7 @@ jobs:
       - name: Oyuncu gol, asist ve kart tahminlerini hesapla
         run: node scripts/build-player-insights.js
 
-      - name: Oyuncu veri kaynağı özetini yaz
+      - name: Oyuncu veri kaynağı ve olay kapsamını kaydet
         run: echo "Oyuncu geçmişi, ESPN maç kadrosu ve gol/asist/kart olaylarından üretildi."
 
       - name: Maç öncesi istatistik özelliklerini hesapla
