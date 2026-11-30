@@ -30,11 +30,13 @@ assert.ok(engine.systemProfitProbability([
  {matchId:"1",odds:2,probability:.9},
  {matchId:"2",odds:2,probability:.9}
 ],[2]) > .7);
-const coupon=engine.makeCoupon(candidates.concat([
+const coupon=engine.makeCoupon([candidates[0],
  {matchId:"m2",home:"A",away:"B",kickoff:match.date,type:"iyms",market:"İY/MS",selection:"1/1",probability:.6,odds:2,provider:"Nesine",expectedValue:.2}
-]),"2026-12-01","test");
+],"2026-12-01","test");
 assert.equal(coupon.frozen,true);
 assert.ok(coupon.picks.length<=10);
+const simulated=engine.settleFromPickResults(coupon,{m1:"correct",m2:"correct"});
+assert.equal(simulated.status,"settled");
 const settled=engine.settleByReturn(coupon,200,1200);
 assert.equal(settled.outcome,"won");
 assert.equal(settled.net,1000);
