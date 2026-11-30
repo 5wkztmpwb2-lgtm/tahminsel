@@ -636,6 +636,7 @@
                 name: model.name,
                 market_key: def.key,
                 source_market_key: realMarket.key,
+                sourceProvider: result.sourceProvider || "unknown",
                 point,
                 outcomeCount: expectedCount,
                 samples,
@@ -645,6 +646,71 @@
                 outcomes: paired
               });
             }
+          }
+        }
+      }
+    }
+
+    // Model tanımı bulunmayan sağlayıcı pazarları da dışarıda bırakma.
+    // Bağımsız istatistik modeli yoksa, aynı sağlayıcı/bookmaker pazarındaki
+    // oranları normalize ederek yalnızca piyasa-kökenli bir tercih üret.
+    for (const result of results) {
+      if (!matchOddsResult(result, match)) continue;
+      for (const book of result.bookmakers || []) {
+        for (const realMarket of book.markets || []) {
+          const groups = new Map();
+          for (const real of realMarket.outcomes || []) {
+            const odds = num(real.price);
+            if (!real.name || odds === null || odds <= 1) continue;
+            const point = num(real.point);
+            const team = String(real.description || "");
+            const groupKey = `${point ?? "none"}|${normalize(team)}`;
+            if (!groups.has(groupKey)) groups.set(groupKey, []);
+            groups.get(groupKey).push({ ...real, odds, point, team });
+          }
+          for (const [groupKey, outcomes] of groups) {
+            const pointText = groupKey.split("|")[0];
+            const point = pointText === "none" ? null : Number(pointText);
+            const alreadyJoined = joined.some(item =>
+              item.source_market_key === realMarket.key &&
+              item.bookmaker === book.name &&
+              item.sourceProvider === result.sourceProvider &&
+              sameNumber(item.point ?? null, point)
+            );
+            if (alreadyJoined || outcomes.length < 2) continue;
+            const implied = outcomes.map(item => 1 / item.odds);
+            const total = implied.reduce((sum, value) => sum + value, 0);
+            if (!(total > 0)) continue;
+            const normalized = outcomes.map((item, index) => ({
+              name: item.name,
+              point,
+              description: item.description || null,
+              odds: item.odds,
+              model_probability: Number((implied[index] / total * 100).toFixed(3))
+            }));
+            const categoryText = normalize(realMarket.name || realMarket.key);
+            const category = /corner|korner/.test(categoryText) ? "Korner" :
+              /throw|tac/.test(categoryText) ? "Taç" :
+              /shot|sut/.test(categoryText) ? "Şut" :
+              /card|kart/.test(categoryText) ? "Kart" :
+              /foul|faul/.test(categoryText) ? "Faul" :
+              /offside|ofsayt/.test(categoryText) ? "Ofsayt" :
+              /goal|gol|score|total/.test(categoryText) ? "Gol" : "Diğer";
+            joined.push({
+              category,
+              name: realMarket.name || realMarket.key || "Bahis pazarı",
+              market_key: realMarket.key,
+              source_market_key: realMarket.key,
+              sourceProvider: result.sourceProvider || "unknown",
+              point,
+              outcomeCount: normalized.length,
+              samples: 1,
+              bookmaker: book.name || book.key || result.sourceProvider || "Sağlayıcı",
+              updatedAt: realMarket.updatedAt || book.updatedAt || result.updatedAt || null,
+              modelOnly: true,
+              marketOddsFallback: true,
+              outcomes: normalized
+            });
           }
         }
       }
