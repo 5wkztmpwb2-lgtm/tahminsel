@@ -724,8 +724,17 @@ async function main() {
     if (hasStats) return false;
 
     const kickoff = Date.parse(match.date || "");
+    const lastAttempt = Date.parse(
+      match.lastStatisticsAttemptAt || match.statistics?.fetchedAt || ""
+    );
+    const retryDue =
+      !Number.isFinite(lastAttempt) ||
+      Date.now() - lastAttempt >= ARCHIVE_STATS_RETRY_DAYS * 24 * 60 * 60 * 1000;
 
-    return !Number.isFinite(kickoff) || kickoff >= retryCutoff;
+    return (
+      (!Number.isFinite(kickoff) || kickoff >= retryCutoff) &&
+      retryDue
+    );
   });
 
   console.log(`Maç istatistikleri denenecek: ${statsCandidates.length}`);
@@ -754,6 +763,8 @@ async function main() {
         previous.statistics,
         result.statistics
       ),
+      lastStatisticsAttemptAt:
+        result.statistics?.fetchedAt || new Date().toISOString(),
       lastUpdatedAt: new Date().toISOString()
     });
   }
