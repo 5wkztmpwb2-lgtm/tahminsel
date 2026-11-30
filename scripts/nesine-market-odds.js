@@ -18,9 +18,10 @@ function read(file, fallback) {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : fallback;
 }
 function normalize(value) {
-  return String(value || "").toLocaleLowerCase("tr")
+  const name = String(value || "").toLocaleLowerCase("tr")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
+  return ({ besiktasjk: "besiktas", besiktasjkfootballclub: "besiktas" })[name] || name;
 }
 function kickoffOf(event) {
   const timestamp = Number(event.ESD || event.ED);
