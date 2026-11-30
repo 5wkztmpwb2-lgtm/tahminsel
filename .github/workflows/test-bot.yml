@@ -76,6 +76,9 @@ jobs:
       - name: Ülke ve lig metadata denetimi
         run: node scripts/audit-league-metadata.js
 
+      - name: Eski arşiv ülke ve lig metadata testleri
+        run: node scripts/test-archive-metadata.js
+
       - name: Takım adı ülke ve lig çözümleme testleri
         run: node scripts/test-team-league-identity.js
 
