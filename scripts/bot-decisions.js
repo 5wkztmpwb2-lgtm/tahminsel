@@ -132,6 +132,21 @@
         keys: ["btts"],
         type: "binary"
       },
+      "model her iki yarida karsilikli gol": {
+        key: "model_both_halves_btts",
+        keys: [],
+        type: "binary"
+      },
+      "model her iki yarida 1 5 ust": {
+        key: "model_both_halves_over15",
+        keys: [],
+        type: "binary"
+      },
+      "model her iki yarida kg ve 2 5 ust": {
+        key: "model_both_halves_btts_over25",
+        keys: [],
+        type: "binary"
+      },
       "ilk yari karsilikli gol": {
         key: "btts_h1",
         keys: ["btts_h1"],
