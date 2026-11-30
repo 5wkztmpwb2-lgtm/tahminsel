@@ -53,7 +53,7 @@ function restoreBackup(backupDir, targetDir) {
   try {
     if (fs.existsSync(target)) { fs.renameSync(target, previous); movedCurrent = true; }
     fs.renameSync(stage, target);
-    if (movedCurrent) fs.rmSync(previous, { recursive: true, force: true });
+    // Keep the previous data directory until post-restore validation succeeds.
   } catch (error) {
     fs.rmSync(target, { recursive: true, force: true });
     if (movedCurrent && fs.existsSync(previous)) fs.renameSync(previous, target);
