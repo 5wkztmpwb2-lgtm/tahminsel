@@ -22,13 +22,13 @@
   }
 
   function marketId(row) {
-    const key = normalize(row.marketKey || row.market_key || row.key || "");
+    const key = normalize(row.marketKey || row.market_key || row.source_market_key || row.key || "");
     const name = normalize(row.market || row.marketName || row.name || "");
     const selection = normalize(row.selection || row.pick?.selection || row.outcome || "");
     if (key.includes("halftime_fulltime") || name.includes("iy ms")) return "halftime_fulltime";
     if (key.includes("both_halves_btts") || name.includes("her iki yarida") && (name.includes("kg") || name.includes("karsilikli gol"))) return "both_halves_btts";
-    if (key === "btts_h1" || name.includes("ilk yari karsilikli gol") || name.includes("ilk yari kg")) return "first_half_btts";
-    if (key.includes("correct_score_h1") || name.includes("ilk yari diger") || name.includes("ilk yari dogru skor") && /diger|other/.test(selection)) return "first_half_correct_score_other";
+    if (["btts_h1","btts_first_half"].includes(key) || name.includes("ilk yari karsilikli gol") || name.includes("ilk yari kg")) return "first_half_btts";
+    if ((key.includes("correct_score_h1") || name.includes("ilk yari")) && (/diger|other/.test(selection) || name.includes("ilk yari diger"))) return "first_half_correct_score_other";
     if (name.includes("ilk yari toplam gol") || name.includes("ilk yari gol var") || key.includes("totals_h1")) {
       if (/1(\.0|\.5)?/.test(selection) || /0\.5|1\.5/.test(name)) return "first_half_goal_1_2";
     }
@@ -37,7 +37,7 @@
   }
 
   function probability(row) {
-    const raw = row.probability ?? row.model_probability ?? row.pick?.probability ?? row.pick?.model_probability;
+    const raw = row.probability ?? row.modelProbability ?? row.model_probability ?? row.pick?.probability ?? row.pick?.modelProbability ?? row.pick?.model_probability;
     const n = Number(raw);
     if (!Number.isFinite(n)) return null;
     const p = n > 1 ? n / 100 : n;
