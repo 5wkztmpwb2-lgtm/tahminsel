@@ -34,7 +34,8 @@ for (const row of snapshots) {
   if (!existing || (isModelRow && !existing.isModelRow)) {
     matchMap.set(id, {
       id, home: row.home, away: row.away,
-      leagueName: row.league || "", date: row.kickoff,
+      country: row.country || row.countryName || String(row.league || "").split(" · ")[0] || "",
+      leagueName: row.leagueName || row.league || "", date: row.kickoff,
       couponDate: dateInIstanbul(new Date(kickoff)), isModelRow
     });
   }
