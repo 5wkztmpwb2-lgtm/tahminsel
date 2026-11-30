@@ -1481,8 +1481,10 @@ function getOddsMarkets(match, modelMarkets) {
             }
           }
 
+          const visibleSelectionName = selectionName;
+
           return {
-            name: selectionName,
+            name: visibleSelectionName,
             odds: real.price,
             model_probability: modelProbability,
             point,
