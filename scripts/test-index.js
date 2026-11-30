@@ -152,7 +152,7 @@ assert.match(html, /selectedDetailSection === "markets" \? "block" : "none"/, "B
 assert.match(html, /selectedDetailSection === "bot" \? "block" : "none"/, "Bot tercihleri yalnızca kendi sekmesinde görünmeli.");
 assert.match(html, /selectedDetailSection === "analysis" \? "block" : "none"/, "Tahminsel analiz yalnızca kendi sekmesinde görünmeli.");
 assert.match(html, /\.detail-section-tabs\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, "Ana bölümler mobilde de yan yana üç sütun olmalı.");
-assert.match(html, /const visibleMarkets = \[[\s\S]*modelOnlyMarkets\.filter\(market =>[\s\S]*\["Gol", "KG", "İlk Yarı", "İkinci Yarı"\]\.includes\(market\.category\)/, "Ortak gol modelinden türetilen model pazarları ve İY/MS seçenekleri görünmelidir.");
+assert.match(html, /const visibleMarkets = \[[\s\S]*modelOnlyMarkets\.filter\(market =>[\s\S]*\["Gol", "KG", "İlk Yarı", "İkinci Yarı", "Oyuncu Bahisleri"\]\.includes\(market\.category\)/, "Ortak gol modelinden türetilen model pazarları ve İY/MS seçenekleri görünmelidir.");
 assert.match(html, /corner\|korner/, "Korner pazarları ayrı kategoride olmalı.");
 assert.match(html, /throw\.\?in\|throwins\|taç/, "Taç pazarları ayrı kategoride olmalı.");
 assert.match(html, /goal\.\?kick\|kale vuruş/, "Kale vuruşu pazarları ayrı kategoride olmalı.");
