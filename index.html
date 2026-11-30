@@ -777,6 +777,56 @@ function getMatches() {
     });
   });
 
+  // Oran sağlayıcılarının sunduğu ancak ana fikstür havuzunda bulunmayan
+  // yaklaşan maçları da ekle. Ülke/lig yalnızca kaynağın açık alanlarından alınır.
+  const oddsResults = Array.isArray(marketOddsData?.results) ? marketOddsData.results : [];
+  for (const result of oddsResults) {
+    const home = String(result.home || String(result.match || "").split(" - ")[0] || "").trim();
+    const away = String(result.away || String(result.match || "").split(" - ")[1] || "").trim();
+    const kickoff = String(result.kickoff || "");
+    const kickoffMs = Date.parse(kickoff);
+    if (!home || !away || !Number.isFinite(kickoffMs) ||
+        kickoffMs < Date.now() || kickoffMs > Date.now() + UPCOMING_FIXTURE_DAYS * 86400000) continue;
+    const matches = [...merged.values()].filter(item =>
+      normalizeTeam(item.home) === normalizeTeam(home) &&
+      normalizeTeam(item.away) === normalizeTeam(away) &&
+      Number.isFinite(Date.parse(item.date)) &&
+      Math.abs(Date.parse(item.date) - kickoffMs) <= 4 * 60 * 60 * 1000
+    );
+    const sourceLeague = String(result.league || "");
+    const sourceProvider = String(result.sourceProvider || "unknown");
+    if (matches.length === 1) {
+      const existing = matches[0];
+      existing.oddsSourceLeagues = [...new Set([...(existing.oddsSourceLeagues || []), sourceLeague].filter(Boolean))];
+      existing.oddsProviders = [...new Set([...(existing.oddsProviders || []), sourceProvider])];
+      if (!existing.leagueName && result.leagueName) existing.leagueName = result.leagueName;
+      if (!existing.country && result.country) existing.country = result.country;
+      continue;
+    }
+    const stableId = result.eventId
+      ? "odds-" + sourceProvider.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + String(result.eventId)
+      : "odds-" + sourceProvider.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" +
+        normalizeTeam(home) + "-" + normalizeTeam(away) + "-" + kickoff.slice(0, 10);
+    if (merged.has(stableId)) continue;
+    merged.set(stableId, {
+      id: stableId,
+      eventId: result.eventId || null,
+      league: result.leagueName || "",
+      leagueName: result.leagueName || "",
+      country: result.country || null,
+      leagueSlug: sourceLeague || "odds-" + sourceProvider.toLowerCase(),
+      home,
+      away,
+      date: kickoff,
+      status: "scheduled",
+      completed: false,
+      markets: [],
+      oddsSourceLeagues: sourceLeague ? [sourceLeague] : [],
+      oddsProviders: [sourceProvider],
+      fixtureSource: "market-odds"
+    });
+  }
+
   // Sabit lig beyaz listesi, yeni keşfedilen kaynak fikstürlerini gizlememeli.
   return [...merged.values()].filter(match =>
     match && match.id && match.leagueSlug && match.home && match.away
@@ -1795,7 +1845,8 @@ function getOddsMarkets(match, modelMarkets) {
   const matchingResults = results.filter(item =>
     clean(item.match?.split(" - ")[0]) === clean(match.home) &&
     clean(item.match?.split(" - ")[1]) === clean(match.away) &&
-    (!match.leagueSlug || item.league === match.leagueSlug)
+    (!match.leagueSlug || item.league === match.leagueSlug ||
+      (Array.isArray(match.oddsSourceLeagues) && match.oddsSourceLeagues.includes(item.league)))
   );
 
   if (!matchingResults.length) return [];
