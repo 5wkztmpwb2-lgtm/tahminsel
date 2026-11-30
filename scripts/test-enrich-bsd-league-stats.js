@@ -86,6 +86,12 @@ assert.equal(odense.statistics.find(stat => stat.name === "total_shots").sourceP
 assert.equal(odense.statistics.find(stat => stat.name === "fouls").value, null, "Kaynağın bilinmeyen değeri boş kalmalı.");
 assert.equal(odense.statistics.find(stat => stat.name === "corner_kicks").value, 0);
 
+assert.equal(api.providerLeagueMatch({ country: { name: "Norway" }, name: "OBOS-ligaen" }, { slug: "nor.2" }), true);
+assert.equal(api.providerLeagueMatch({ country: { name: "Norway" }, name: "3. Division Group 1" }, { slug: "nor.3" }), true);
+assert.equal(api.providerLeagueMatch({ country: { name: "Sweden" }, name: "Superettan" }, { slug: "swe.2" }), true);
+assert.equal(api.providerLeagueMatch({ country: { name: "Netherlands" }, name: "Eerste Divisie" }, { slug: "ned.2" }), true);
+assert.equal(api.providerLeagueMatch({ country: { name: "Portugal" }, name: "Liga Portugal 2" }, { slug: "por.2" }), true);
+assert.equal(api.hasRecentAttempt(null, Date.parse("2026-11-30T12:00:00Z"), { attemptedAt: "2026-11-30T11:00:00Z" }), true);
 const archiveMatch = {
   id: "den.1-test",
   leagueSlug: "den.1",
@@ -104,7 +110,9 @@ assert.equal(api.sameFixture(archiveMatch, event), true);
 assert.equal(api.hasRecentAttempt({}, Date.parse("2026-11-30T12:00:00Z"), { attemptedAt: "2026-11-30T11:00:00Z" }), true, "Son 24 saatte sorgulanan maç tekrar çağrılmamalı.");
 assert.equal(api.hasRecentAttempt({}, Date.parse("2026-11-30T12:00:00Z"), { attemptedAt: "2026-11-29T10:00:00Z" }), false, "24 saat geçince maç tekrar denenebilmeli.");
 assert.equal(api.sameFixture({ ...archiveMatch, home: "Odense", away: "Viborg", date: "2026-11-22" }, { ...event, event_date: "2026-11-23T01:00:00Z", home_team: { name: "Odense Boldklub" }, away_team: { name: "Viborg FF" } }), true, "Lig içi takım adı varyantı ve bir günlük saat farkı eşleşmeli.");
+assert.equal(api.hasArchiveStatsGap(archiveMatch), true, "Eksik arşiv istatistikleri yeniden zenginleştirilmeli.");
 assert.equal(api.mergeArchiveStatistics(archiveMatch, event, values, "2026-11-30T00:00:00.000Z"), true);
+assert.equal(api.hasArchiveStatsGap(archiveMatch), false, "BSD alanları doldurulduğunda arşiv yeniden sorgulanmamalı.");
 assert.equal(archiveMatch.statistics.available, true);
 assert.ok(archiveMatch.statistics.source.includes("BSD"));
 assert.ok(archiveMatch.statistics.teamStatistics[0].statistics.every(stat => stat.sourceProvider === "BSD"));
