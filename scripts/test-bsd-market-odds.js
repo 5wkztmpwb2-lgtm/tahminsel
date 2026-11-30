@@ -20,6 +20,22 @@ for (const [row, expected] of cases) {
   assert.ok(normalized, "Pazar tanınmalı: " + JSON.stringify(row));
   assert.equal(normalized.name, expected, "Türkçe karşılık: " + JSON.stringify(row));
 }
+const expandedCases = [
+  [{ market: "1X2", period: "First Half", outcome: "Home", price: 2.1 }, "Inter", "h2h_3_way_h1"],
+  [{ market: "1X2", period: "Second Half", outcome: "Away", price: 3.1 }, "Milan", "h2h_3_way_h2"],
+  [{ market: "Draw No Bet", outcome: "Home", price: 1.6 }, "Inter", "draw_no_bet"],
+  [{ market: "Clean Sheet", outcome: "Away", price: 2.8 }, "Milan", "clean_sheet"],
+  [{ market: "Win To Nil", outcome: "Home", price: 2.4 }, "Inter", "win_to_nil"],
+  [{ market: "Over/Under 15", period: "First Half", outcome: "Over", price: 1.9 }, "Üst", "alternate_totals_h1"],
+  [{ market: "Total Corners", line: 9.5, outcome: "Under", price: 1.9 }, "Alt", "alternate_totals_corners"]
+];
+for (const [row, expectedName, expectedKey] of expandedCases) {
+  const normalized = normalizeMarket(row, match);
+  assert.ok(normalized, "Yeni pazar tanınmalı: " + JSON.stringify(row));
+  assert.equal(normalized.name, expectedName);
+  assert.equal(normalized.key, expectedKey);
+}
+
 const converted = toBookmakers([
   { market: "Over/Under", line: 2.5, outcome: "Más de", price: 1.85 },
   { market: "Over/Under", line: 2.5, outcome: "Menos de", price: 1.95 },
