@@ -189,11 +189,19 @@ function marketKey(market, index) {
 }
 function buildMarketGroupIndex(filterData) {
   const index = new Map();
-  const soccer = filterData?.["1"] || {};
-  const pageGroups = Array.isArray(soccer.pageGroups) ? soccer.pageGroups : [];
-  for (const pageGroup of pageGroups) {
-    for (const page of Array.isArray(pageGroup.pages) ? pageGroup.pages : []) {
-      for (const group of Array.isArray(page.outcomeGroups) ? page.outcomeGroups : []) {
+  const queue = [filterData];
+  const visited = new Set();
+  while (queue.length) {
+    const current = queue.shift();
+    if (!current || typeof current !== "object" || visited.has(current)) continue;
+    visited.add(current);
+    if (Array.isArray(current)) {
+      queue.push(...current);
+      continue;
+    }
+    if (Array.isArray(current.outcomeGroups)) {
+      for (const group of current.outcomeGroups) {
+        if (!group || typeof group !== "object") continue;
         const identifiers = [
           group.key, group.id, group.ID, group.MST, group.marketId,
           group.marketID, group.outcomeGroupId, group.outcomeGroupID,
@@ -205,6 +213,9 @@ function buildMarketGroupIndex(filterData) {
           }
         }
       }
+    }
+    for (const value of Object.values(current)) {
+      if (value && typeof value === "object") queue.push(value);
     }
   }
   return index;
