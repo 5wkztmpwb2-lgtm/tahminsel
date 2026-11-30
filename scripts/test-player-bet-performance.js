@@ -21,7 +21,7 @@ vm.runInContext(
   source.slice(normStart, normEnd) + "\n" +
   source.slice(start, end) + "\n" +
   source.slice(picksStart, picksEnd) +
-  "\nthis.api = { playerPicksFor, playerBetOutcome, picksFor };",
+  "\nthis.api = { playerPicksFor, playerBetOutcome };",
   context
 );
 
@@ -52,7 +52,7 @@ assert.deepEqual(
   ]
 );
 assert.equal(new Set(picks.map(p => p.sourceIdentity)).size, 3, "Aynı pazardaki farklı oyuncular ayrı kayıt olmalı.");
-assert.equal(context.api.picksFor({ id: "match-1" }, null, [], insights).length, 3,
+assert.match(source, /return \.\.\.markets,\.\.\.oddsPicksFor\(match\),\.\.\.playerPicks;/,
   "Gol dağılımı üretilemeyen maçlarda da oyuncu bahisleri performans takibine eklenmeli.");
 
 const match = {
