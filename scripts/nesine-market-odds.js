@@ -55,7 +55,7 @@ function countryOf(event) {
     if (/^[a-z]{2,3}$/i.test(value)) continue;
     return value;
   }
-  return "Diğer";
+  return null;
 }
 function marketKey(market, index) {
   const code = market.MST ?? market.MTID ?? market.MT ?? market.NO ?? market.ID ?? index;
@@ -149,7 +149,7 @@ async function main() {
         nesineEventId: String(event.C || event.NID),
         sourceProvider: "Nesine",
         league: leagueName,
-        country: countryOf(event),
+        ...(countryOf(event) ? { country: countryOf(event) } : {}),
         leagueSlug: "nesine-" + normalize(leagueName).slice(0, 40),
         home: event.HN,
         away: event.AN,
@@ -165,7 +165,7 @@ async function main() {
       addedFixtures++;
     }
     match.nesineEventId = String(event.C || event.NID);
-    if (!match.country) match.country = countryOf(event);
+    if (!match.country && countryOf(event)) match.country = countryOf(event);
     const markets = buildMarkets(event, marketGroups);
     if (!markets.length) continue;
     marketCount += markets.length;
@@ -195,6 +195,9 @@ async function main() {
     matched.push(record);
   }
 
+  for (const match of matches) {
+    if (match.country === "Diğer" || match.country === null) delete match.country;
+  }
   latest.matches = matches;
   latest.updatedAt = latest.updatedAt || new Date().toISOString();
   odds.updatedAt = new Date().toISOString();
