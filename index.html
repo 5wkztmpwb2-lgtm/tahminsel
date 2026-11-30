@@ -2312,7 +2312,7 @@ function renderMatches() {
 }
 function selectMatch(id) {
   selectedMatch = String(id);
-  selectedCategory = "Gol";
+  selectedCategory = "Tümü";
   renderMatch();
 }
 
@@ -2434,7 +2434,7 @@ function renderMatch() {
   // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
   const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...botDecisionGroups.map(group => group.category)])];
   const priorityCategories = ["Tümü", "Gol", "KG", "Skor", "Oyuncu", "Takım", "Korner", "Kart", "Şut"];
-  const categories = [...priorityCategories.filter(category => category === "Tümü" || availableCategories.includes(category)), ...availableCategories.filter(category => !priorityCategories.includes(category)).sort((a,b) => a.localeCompare(b,"tr"))];
+  const categories = [...priorityCategories, ...availableCategories.filter(category => !priorityCategories.includes(category)).sort((a,b) => a.localeCompare(b,"tr"))];
   if (!categories.includes(selectedCategory)) selectedCategory = "Tümü";
   const filtered = selectedCategory === "Tümü" ? visibleMarkets : visibleMarkets.filter(market => (market.category || "Diğer") === selectedCategory);
   const filteredBotGroups = botDecisionGroups.filter(group => selectedCategory === "Tümü" || group.category === selectedCategory);
@@ -2609,7 +2609,7 @@ function renderMatch() {
               </div>
             `).join("")
           : `<div class="empty">
-              Bu maç için yeterli geçmiş istatistik veya gerçek oran verisi bulunamadı.
+              Bu kategoride henüz bahis seçeneği bulunmuyor.
             </div>`
       }
 
