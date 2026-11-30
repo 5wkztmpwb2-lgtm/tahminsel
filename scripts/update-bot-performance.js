@@ -198,7 +198,7 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
  }
  const statDefinitions=[
   {test:/corner|korner/,patterns:[/cornerkick/,/corners/],name:"corners"},
-  {test:/shotson target|shotson goal|isabetlisut/,patterns:[/shotson target/,/shotsongoal/,/ontarget/],name:"shotsOnTarget"},
+  {test:/shotsontarget|shotsongoal|isabetlisut/,patterns:[/shotsontarget/,/shotsongoal/,/ontarget/],name:"shotsOnTarget"},
   {test:/shot|sut/,patterns:[/totalshots/,/^shots$/, /shots/],name:"shots"},
   {test:/foul|faul/,patterns:[/fouls/],name:"fouls"},
   {test:/yellowcard|sarikart/,patterns:[/yellowcard/],name:"yellow"},
