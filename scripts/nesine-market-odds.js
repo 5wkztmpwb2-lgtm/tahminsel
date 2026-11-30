@@ -1,0 +1,180 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.join(__dirname, "..", "data");
+const LATEST_PATH = path.join(ROOT, "latest.json");
+const ODDS_PATH = path.join(ROOT, "market-odds.json");
+const URL = "https://bulten.nesine.com/api/bulten/getprebultenfull";
+const HEADERS = {
+  Accept: "application/json, text/plain, */*",
+  Origin: "https://www.nesine.com",
+  Referer: "https://www.nesine.com/iddaa/futbol",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+};
+
+function read(file, fallback) {
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : fallback;
+}
+function normalize(value) {
+  return String(value || "").toLocaleLowerCase("tr")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
+}
+function kickoffOf(event) {
+  const seconds = Number(event.ESD || event.ED);
+  if (Number.isFinite(seconds) && seconds > 1000000000) return seconds * 1000;
+  const date = String(event.D || "").trim();
+  const time = String(event.T || "00:00").trim();
+  const match = date.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (match) return Date.parse(match[3] + "-" + match[2] + "-" + match[1] + "T" + time + ":00+03:00");
+  return NaN;
+}
+function marketKey(market, index) {
+  const code = market.NO ?? market.ID ?? index;
+  return "nesine_market_" + String(code).replace(/[^a-zA-Z0-9_-]/g, "_");
+}
+function buildMarkets(event) {
+  const source = Array.isArray(event.MSA) ? event.MSA : [];
+  const markets = [];
+  for (let index = 0; index < source.length; index++) {
+    const market = source[index];
+    const selections = Array.isArray(market.OCA) ? market.OCA : [];
+    if (!selections.length) continue;
+    const lineValue = market.SOV;
+    const parsedLine = lineValue == null || lineValue === "" ? null : Number(String(lineValue).replace(",", "."));
+    const point = Number.isFinite(parsedLine) ? parsedLine : null;
+    const outcomes = selections.map(selection => {
+      const rawPrice = Number(selection.O);
+      return {
+        name: String(selection.ON ?? selection.N ?? "").trim(),
+        price: Number.isFinite(rawPrice) && rawPrice > 1 ? rawPrice : null,
+        point,
+        description: null,
+        sourceBookmakerCount: 1,
+        updatedAt: new Date().toISOString()
+      };
+    }).filter(outcome => outcome.name);
+    if (!outcomes.length) continue;
+    markets.push({
+      key: marketKey(market, index),
+      name: String(market.MN || ("Nesine Pazarı " + (market.NO ?? index))).trim(),
+      point,
+      updatedAt: new Date().toISOString(),
+      outcomes
+    });
+  }
+  return markets;
+}
+
+async function main() {
+  const response = await fetch(URL, { headers: HEADERS, signal: AbortSignal.timeout(45000) });
+  const body = await response.text();
+  if (!response.ok) throw new Error("Nesine bülten HTTP " + response.status + ": " + body.slice(0, 250));
+  const feed = JSON.parse(body);
+  const events = Array.isArray(feed?.sg?.EA) ? feed.sg.EA : [];
+  const latest = read(LATEST_PATH, { matches: [] });
+  const odds = read(ODDS_PATH, { results: [], failures: [] });
+  const matches = Array.isArray(latest.matches) ? latest.matches : [];
+  const results = (odds.results || []).filter(row => row.sourceProvider !== "Nesine");
+  const now = Date.now();
+  const horizon = now + 7 * 24 * 60 * 60 * 1000;
+  const matched = [];
+  let footballEvents = 0, marketCount = 0, outcomeCount = 0, addedFixtures = 0;
+
+  for (const event of events) {
+    if (Number(event.TYPE) !== 1 || !event.HN || !event.AN) continue;
+    const kickoff = kickoffOf(event);
+    if (!Number.isFinite(kickoff) || kickoff < now - 4 * 60 * 60 * 1000 || kickoff > horizon) continue;
+    footballEvents++;
+    const home = normalize(event.HN);
+    const away = normalize(event.AN);
+    let match = matches.find(item =>
+      normalize(item.home) === home &&
+      normalize(item.away) === away &&
+      Math.abs(Date.parse(item.date) - kickoff) < 4 * 60 * 60 * 1000
+    );
+    if (!match) {
+      const leagueName = String(event.LN || event.LEAGUE || event.LE || "Nesine Futbol");
+      match = {
+        id: "nesine-" + String(event.C || event.NID),
+        eventId: String(event.C || event.NID),
+        nesineEventId: String(event.C || event.NID),
+        sourceProvider: "Nesine",
+        league: leagueName,
+        leagueSlug: "nesine-" + normalize(leagueName).slice(0, 40),
+        home: event.HN,
+        away: event.AN,
+        date: new Date(kickoff).toISOString(),
+        status: "Scheduled",
+        completed: false,
+        homeScore: null,
+        awayScore: null,
+        winner: null,
+        markets: []
+      };
+      matches.push(match);
+      addedFixtures++;
+    }
+    match.nesineEventId = String(event.C || event.NID);
+    const markets = buildMarkets(event);
+    if (!markets.length) continue;
+    marketCount += markets.length;
+    outcomeCount += markets.reduce((sum, market) => sum + market.outcomes.length, 0);
+    const record = {
+      sourceProvider: "Nesine",
+      league: match.leagueSlug,
+      competition: match.league,
+      match: match.home + " - " + match.away,
+      home: match.home,
+      away: match.away,
+      eventId: String(event.C || event.NID),
+      kickoff: match.date,
+      updatedAt: new Date().toISOString(),
+      checkedAt: new Date().toISOString(),
+      bookmakerCount: 1,
+      requestedMarkets: markets.map(market => market.key),
+      returnedMarkets: markets.map(market => market.key),
+      bookmakers: [{
+        name: "Nesine",
+        key: "nesine",
+        updatedAt: new Date().toISOString(),
+        markets
+      }]
+    };
+    results.push(record);
+    matched.push(record);
+  }
+
+  latest.matches = matches;
+  latest.updatedAt = latest.updatedAt || new Date().toISOString();
+  odds.updatedAt = new Date().toISOString();
+  odds.source = "BSD + iddaa.com + Nesine";
+  odds.results = results;
+  odds.nesine = {
+    fetchedAt: new Date().toISOString(),
+    footballEvents,
+    matchedEvents: matched.length,
+    addedFixtures,
+    markets: marketCount,
+    outcomes: outcomeCount
+  };
+  fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");
+  fs.writeFileSync(ODDS_PATH, JSON.stringify(odds, null, 2) + "\n");
+  console.log("NESİNE GERÇEK BÜLTEN VERİSİ TAMAMLANDI");
+  console.log("7 gün içindeki futbol etkinliği:", footballEvents);
+  console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
+  console.log("Oranlı maç:", matched.length, "yeni fikstür:", addedFixtures);
+  for (const row of matched.slice(0, 12)) {
+    const count = row.bookmakers[0].markets.reduce((sum, market) => sum + market.outcomes.length, 0);
+    console.log(row.match + " | " + count + " seçenek | " + row.bookmakers[0].markets.length + " pazar | Nesine");
+  }
+}
+
+if (require.main === module) main().catch(error => {
+  console.error("NESİNE VERİ TOPLAMA HATASI:", error.message);
+  process.exitCode = 1;
+});
+
+module.exports = { kickoffOf, buildMarkets };
