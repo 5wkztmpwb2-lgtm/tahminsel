@@ -41,7 +41,7 @@
     if (key === "halftime fulltime" || /iy ms|halftime fulltime/.test(market)) {
       return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "")) ? "iyms" : null;
     }
-    if (/model both halves btts|both halves btts|her iki yarida karsilikli gol/.test(key + " " + market)) {
+    if (/model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg/.test(key + " " + market)) {
       return /^(var|yes|evet)$/.test(selection) ? "both_halves_btts" : null;
     }
     if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(key + " " + market)) {
@@ -107,6 +107,7 @@
           bookmaker: String(decision.bookmaker || ""),
           marketKey: String(decision.market_key || decision.marketKey || ""),
           risk: String(decision.pick.riskLevel || ""),
+          probabilitySource: String(decision.pick.probabilitySource || decision.probabilitySource || "Kaynak olasılığı"),
           expectedValue: p * odds - 1
         });
       }
