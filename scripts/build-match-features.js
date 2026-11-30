@@ -40,7 +40,7 @@ function normalizeTeam(value) {
   const name = String(value || "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/&/g, "and")
     .replace(/[^a-z0-9]/g, "");
   const aliases = {
