@@ -120,7 +120,7 @@ function countryFromLeagueName(value) {
     egypt: "Mısır", misir: "Mısır", uganda: "Uganda", belarus: "Belarus",
     uruguay: "Uruguay", bulgaria: "Bulgaristan", bulgaristan: "Bulgaristan"
   };
-  for ( (const [prefix, country] of Object.entries(countries)) ) {
+  for (const [prefix, country] of Object.entries(countries)) {
     if (name === prefix || name.startsWith(prefix)) return country;
   }
   return null;
