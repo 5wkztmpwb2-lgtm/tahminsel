@@ -112,6 +112,117 @@ function normalizeLivesportEvent(lineupPayload, pmsPayload, fixture = {}) {
   };
 }
 
+function parseH2HFeed(feed, limit = 5) {
+  const teams = new Map();
+  const allEvents = new Map();
+  let currentTeam = "";
+
+  for (const block of String(feed || "").split("~")) {
+    const fields = {};
+    for (const item of block.split("¬")) {
+      const index = item.indexOf("÷");
+      if (index > 0) fields[item.slice(0, index)] = item.slice(index + 1);
+    }
+
+    if (fields.KB) {
+      const heading = fields.KB.trim();
+      currentTeam = /^Last games:/i.test(heading)
+        ? heading.replace(/^Last games:\s*/i, "").trim()
+        : "";
+    }
+
+    if (!fields.KP || !fields.KC || !fields.KJ || !fields.KK) continue;
+    const timestamp = numeric(fields.KC);
+    const scoreHome = numeric(fields.KU);
+    const scoreAway = numeric(fields.KT);
+    const event = {
+      id: String(fields.KP),
+      date: timestamp === null ? null : new Date(timestamp * 1000).toISOString(),
+      home: String(fields.KJ).replace(/^\*/, "").trim(),
+      away: String(fields.KK).replace(/^\*/, "").trim(),
+      homeScore: scoreHome,
+      awayScore: scoreAway,
+      tournament: fields.KF || "",
+      source: "Livesport recent-team feed"
+    };
+    allEvents.set(event.id, event);
+
+    if (!currentTeam) continue;
+    if (!teams.has(currentTeam)) teams.set(currentTeam, []);
+    const matches = teams.get(currentTeam);
+    if (matches.length < limit && !matches.some(item => item.id === event.id)) {
+      matches.push(event);
+    }
+  }
+
+  return {
+    teams: Object.fromEntries([...teams.entries()]),
+    events: [...new Map([...teams.values()].flat().map(event => [event.id, event])).values()]
+  };
+}
+
+async function fetchText(url) {
+  const response = await fetch(url, {
+    headers: {
+      "User-Agent": USER_AGENT,
+      "Accept": "text/plain, */*",
+      "Referer": "https://www.livesport.com/en/",
+      "Origin": "https://www.livesport.com",
+      "x-fsign": SIGNATURE
+    },
+    signal: AbortSignal.timeout(15000)
+  });
+  const body = await response.text();
+  if (!response.ok) throw new Error("Livesport HTTP " + response.status);
+  return body;
+}
+
+async function fetchRecentTeamMatches(eventId, limit = 5) {
+  const id = encodeURIComponent(String(eventId));
+  const feed = await fetchText("https://www.livesport.com/x/feed/df_hh_1_" + id);
+  return parseH2HFeed(feed, limit);
+}
+
+async function fetchLivesportRecentTeamHistory(eventId, fixture = {}, limit = 5) {
+  const recent = await fetchRecentTeamMatches(eventId, limit);
+  const matches = recent.events;
+  const events = [];
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < matches.length) {
+      const match = matches[cursor++];
+      try {
+        const event = await fetchLivesportEvent(match.id, match);
+        events.push({
+          ...event,
+          espnMatchId: null,
+          source: "Livesport public historical match data"
+        });
+      } catch (error) {
+        events.push({
+          ...match,
+          players: [],
+          incidents: [],
+          lineupsAvailable: false,
+          incidentsAvailable: false,
+          fetchError: error.message,
+          source: "Livesport public historical match data"
+        });
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(2, matches.length) }, worker));
+  events.sort((a, b) => Date.parse(a.date || 0) - Date.parse(b.date || 0));
+
+  return {
+    fixture: { id: String(eventId), ...fixture },
+    teamMatches: recent.teams,
+    events
+  };
+}
+
 async function fetchJSON(url) {
   const response = await fetch(url, {
     headers: {
@@ -137,4 +248,4 @@ async function fetchLivesportEvent(eventId, fixture = {}) {
   return normalizeLivesportEvent(lineup, pms, { ...fixture, id: fixture.id || eventId });
 }
 
-module.exports = { numeric, normalizeStats, normalizeLivesportEvent, fetchLivesportEvent };
+module.exports = { numeric, normalizeStats, normalizeLivesportEvent, parseH2HFeed, fetchRecentTeamMatches, fetchLivesportRecentTeamHistory, fetchLivesportEvent };
