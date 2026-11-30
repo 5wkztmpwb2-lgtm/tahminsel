@@ -147,6 +147,9 @@ jobs:
       - name: Bot başarı bahis kategorisi testleri
         run: node scripts/test-bot-performance-category.js
 
+      - name: Performans geçmişi sıkıştırma testleri
+        run: node scripts/test-performance-storage.js
+
       - name: Eski Nesine pazar adı onarım testleri
         run: node scripts/test-market-name-repair.js
 
