@@ -2588,8 +2588,8 @@ function isKnownLeagueMatch(match) {
 }
 
 function renderMatches() {
+  // Metadata eksikliği fikstürü gizlemez; doğrulanamayan kayıtlar ayrı etiketle görünür.
   const all = getMatches().filter(match => {
-    if (isKnownLeagueMatch(match) === false) return false;
     if (selectedLeague !== null) return String(match.leagueSlug) === String(selectedLeague);
     if (selectedCountry !== null) return getMatchCountry(match) === selectedCountry;
     return true;
@@ -2619,7 +2619,12 @@ function renderMatches() {
     if (!leagues.has(leagueKey)) leagues.set(leagueKey, { name: league, matches: [] });
     leagues.get(leagueKey).matches.push(match);
   });
-  const sortedCountries = [...countryGroups.entries()].sort((a,b) => a[0].localeCompare(b[0],"tr"));
+  const sortedCountries = [...countryGroups.entries()].sort((a,b) => {
+    const aPending = a[0] === "Ülke bilgisi doğrulanıyor";
+    const bPending = b[0] === "Ülke bilgisi doğrulanıyor";
+    if (aPending !== bPending) return aPending ? 1 : -1;
+    return a[0].localeCompare(b[0],"tr");
+  });
 
   $("content").innerHTML = `
     <div class="match-list-heading">
@@ -2629,7 +2634,12 @@ function renderMatches() {
     ${sortedCountries.length ? sortedCountries.map(([country, leagues]) => `
       <section class="upcoming-day-group country-match-group">
         <div class="upcoming-day-heading">${countryFlag(country)} ${safe(country.toLocaleUpperCase("tr"))}</div>
-        ${[...leagues.entries()].sort((a,b) => a[1].name.localeCompare(b[1].name,"tr")).map(([leagueKey, group]) => `
+        ${[...leagues.entries()].sort((a,b) => {
+          const aPending = a[1].name === "Lig adı doğrulanıyor";
+          const bPending = b[1].name === "Lig adı doğrulanıyor";
+          if (aPending !== bPending) return aPending ? 1 : -1;
+          return a[1].name.localeCompare(b[1].name,"tr");
+        }).map(([leagueKey, group]) => `
           <section class="upcoming-time-group league-match-group">
             <div class="upcoming-time-heading"><strong>${safe(group.name)}</strong><span>${group.matches.length} MAÇ</span></div>
             <div class="match-list">
