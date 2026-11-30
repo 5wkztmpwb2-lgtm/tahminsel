@@ -63,6 +63,8 @@ assert.match(html, /match && match\.id && match\.leagueSlug && match\.home && ma
 assert.match(html, /counts\.has\(String\(league\.slug\)\)/, "Oranı olmayan ancak fikstürü bulunan ligler katalogda kalmalı.");
 assert.match(html, /allVisibleLeagues\.length/, "Dinamik keşfedilen ligler toplam lig sayısına katılmalı.");
 assert.match(html, /function getMatchCountry\(match\)/, "Yeni ligler ülke alanına göre gruplanmalı.");
+assert.match(html, /countryByLeagueCode/, "Yeni ligler ülke kodundan ülkeye eşlenmeli.");
+assert.match(html, /"Polonya":"🇵🇱"/, "Yeni ülke bayrakları katalogda bulunmalı.");
 assert.match(html, /String\(match\.leagueSlug\) === String\(selectedLeague\)/, "Aynı isimli ligler slug üzerinden ayrıştırılmalı.");
 assert.match(html, /BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ/, "Botun bağımsız bahis seçimleri ekranda gösterilmiyor.");
 assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
