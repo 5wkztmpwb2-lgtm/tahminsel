@@ -1458,7 +1458,7 @@ function buildHalfResultMarket(match, rows, half) {
   };
 }
 
-function statsMarkets(match, rows, feature) {
+function statsMarkets(match, rows, feature, goalDistribution) {
   const markets = [];
   const correctScoreMarket = buildCorrectScoreMarket(
     match,
@@ -1480,7 +1480,7 @@ function statsMarkets(match, rows, feature) {
     markets.push(firstHalfScoreMarket);
   }
 
-  const halfTimeFullTimeMarket = buildHalfTimeFullTimeMarket(match, rows, feature);
+  const halfTimeFullTimeMarket = buildHalfTimeFullTimeMarket(match, rows, feature, goalDistribution);
   if (halfTimeFullTimeMarket) markets.push(halfTimeFullTimeMarket);
   const firstHalfResult = buildHalfResultMarket(match, rows, 1);
   const secondHalfResult = buildHalfResultMarket(match, rows, 2);
@@ -1941,8 +1941,9 @@ function getMarkets(match) {
     : [];
 
   const rows = getStatsRows(match);
-  const model = calculateGoalModel(match, rows);
   const feature = matchFeatureData?.features?.[String(match.id)] || null;
+  const goalDistribution = buildGoalDistribution(match, rows, feature);
+  const model = calculateGoalModel(match, rows, feature, goalDistribution);
   const markets = [];
 
   if (model) {
@@ -2045,7 +2046,7 @@ function getMarkets(match) {
     });
   }
 
-  markets.push(...statsMarkets(match, rows, feature));
+  markets.push(...statsMarkets(match, rows, feature, goalDistribution));
   markets.push(...original);
 
   const oddsMarkets = getOddsMarkets(match, markets);
