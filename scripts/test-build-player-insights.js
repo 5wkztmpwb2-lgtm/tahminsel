@@ -65,8 +65,8 @@ assert.equal(fixture.home.recentMatches.length, 2);
 assert.equal(fixture.home.recentMatches[0].highlights[0].player, "Lucas Torreira");
 
 const noData = buildPlayerInsights(latest, { events: [] });
-assert.equal(noData.matches["gs-fixture"].available, false);
-assert.equal(noData.matches["gs-fixture"].home.goalCandidates.length, 0);
+assert.equal(noData.matches["gs-fixture"], undefined, "Oyuncu verisi olmayan maçlar çıktı dosyasına eklenmemeli.");
+assert.equal(noData.fixtures, 0);
 
 const eventOnly = buildPlayerInsights(latest, { events: [] }, [{
   id: "event-only",
