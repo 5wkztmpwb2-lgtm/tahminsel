@@ -19,8 +19,13 @@ self.addEventListener("install", event => {
 self.addEventListener("notificationclick", event => {
   event.notification.close();
   event.waitUntil(self.clients.matchAll({ type:"window", includeUncontrolled:true }).then(clients => {
+    const targetUrl = new URL("./?view=coupons", self.registration.scope).href;
     const existing = clients.find(client => client.url.startsWith(self.registration.scope));
-    return existing ? existing.focus() : self.clients.openWindow(new URL("./", self.registration.scope).href);
+    if (!existing) return self.clients.openWindow(targetUrl);
+    if (typeof existing.navigate === "function") {
+      return existing.navigate(targetUrl).then(client => (client || existing).focus()).catch(() => existing.focus());
+    }
+    return existing.focus();
   }));
 });
 
