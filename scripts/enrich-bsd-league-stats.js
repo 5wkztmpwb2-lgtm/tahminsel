@@ -214,8 +214,8 @@ async function runPool(items, worker, concurrency = 4) {
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, runWorker));
   return { results, failures };
 }
-function hasRecentAttempt(row, now = Date.now()) {
-  const stamp = Date.parse(row.bsd_stats_attempted_at || "");
+function hasRecentAttempt(row, now = Date.now(), storedAttempt = null) {
+  const stamp = Date.parse(storedAttempt?.attemptedAt || row.bsd_stats_attempted_at || "");
   return Number.isFinite(stamp) && now - stamp < RETRY_MS;
 }
 async function main() {
@@ -226,6 +226,9 @@ async function main() {
   const latestPath = path.join(DATA, "latest.json");
   const archivePath = path.join(DATA, "match-archive.json");
   const litePath = path.join(DATA, "match-archive-lite.json");
+  const attemptsPath = path.join(DATA, "bsd-stats-attempts.json");
+  const attemptsStore = read(attemptsPath, { updated_at: null, events: {} });
+  const attempts = attemptsStore.events || {};
   const latest = read(latestPath, {});
   const archive = read(archivePath, { matches: [] });
   const config = read(path.join(DATA, "leagues.json"), { leagues: [] });
@@ -254,7 +257,7 @@ async function main() {
     const rows = Array.isArray(statsHistory[slug]) ? statsHistory[slug] : [];
     const candidates = events.filter(event => {
       const row = rows.find(item => sameFixture(item, event));
-      return row && !hasRecentAttempt(row) &&
+      return row && !hasRecentAttempt(row, Date.now(), attempts[String(event.id)]) &&
         FIELD_DEFS.some(([field]) => row[field] === null || row[field] === undefined || row[field] === "");
     });
     const { results, failures } = await runPool(candidates, async event => {
@@ -265,6 +268,11 @@ async function main() {
     let archiveEnriched = 0;
     const fetchedAt = new Date().toISOString();
     for (const result of results) {
+      attempts[String(result.event.id)] = {
+        league: slug, attemptedAt: fetchedAt, status: "success",
+        fieldsReturned: Object.values(result.values).filter(value => value !== null).length,
+        home: eventTeam(result.event, "home"), away: eventTeam(result.event, "away"), date: eventDate(result.event)
+      };
       const row = rows.find(item => sameFixture(item, result.event));
       if (row) {
         const updated = enrichHistoryRow(row, result.values, fetchedAt);
@@ -277,6 +285,13 @@ async function main() {
       if (archiveMatch) {
         if (mergeArchiveStatistics(archiveMatch, result.event, result.values, fetchedAt)) archiveEnriched++;
       }
+    }
+    for (const failure of failures) {
+      const event = candidates.find(item => String(item.id) === String(failure.id));
+      if (event) attempts[String(event.id)] = {
+        league: slug, attemptedAt: fetchedAt, status: "error", error: failure.error,
+        home: eventTeam(event, "home"), away: eventTeam(event, "away"), date: eventDate(event)
+      };
     }
     statsHistory[slug] = rows;
     summaries.push({
@@ -291,6 +306,9 @@ async function main() {
     });
   }
 
+  attemptsStore.updated_at = new Date().toISOString();
+  attemptsStore.events = attempts;
+  write(attemptsPath, attemptsStore);
   latest.stats_history = statsHistory;
   latest.stats_history_sources = {
     ...(latest.stats_history_sources || {}),
@@ -361,5 +379,5 @@ if (require.main === module) {
 }
 module.exports = {
   normalize, number, getPath, eventDate, sameFixture, statsFields,
-  enrichHistoryRow, buildTeamStats, mergeTeamStatistics, mergeArchiveStatistics
+  enrichHistoryRow, buildTeamStats, mergeTeamStatistics, mergeArchiveStatistics, hasRecentAttempt
 };
