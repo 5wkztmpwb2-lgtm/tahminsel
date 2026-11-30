@@ -8,6 +8,8 @@ on:
       - "scripts/bsd-market-odds.js"
       - "scripts/iddaa-market-odds.js"
       - "scripts/bilyoner-market-odds.js"
+      - "scripts/coupon-engine.js"
+      - "scripts/generate-coupons.js"
       - "scripts/the-odds-api.js"
       - ".github/workflows/market-odds.yml"
   schedule:
@@ -56,11 +58,13 @@ jobs:
 
       - name: Bot tercihlerini ve başarı sonuçlarını güncelle
         run: node scripts/update-bot-performance.js
+      - name: Günlük sistem kuponlarını üret ve sonuçlandır
+        run: node scripts/generate-coupons.js
       - name: Oranları ve pazarları kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/market-odds.json data/market-availability.json data/the-odds-api-state.json data/bot-performance.json data/bot-performance-summary.json
+          git add data/latest.json data/market-odds.json data/market-availability.json data/the-odds-api-state.json data/bot-performance.json data/bot-performance-summary.json data/coupons.json
           if git diff --cached --quiet; then
             echo "Yeni oran veya pazar verisi yok."
           else
