@@ -43,6 +43,7 @@ jobs:
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
           node --check scripts/build-match-features.js
+          node --check scripts/audit-league-metadata.js
           node --check scripts/sofascore-player-data.js
           node --check scripts/test-player-data.js
           node --check scripts/build-player-insights.js
@@ -59,6 +60,9 @@ jobs:
 
       - name: Fikstür ve bahis verisi kapsam raporu
         run: node scripts/report-data-health.js
+
+      - name: Ülke ve lig metadata denetimi
+        run: node scripts/audit-league-metadata.js
 
       - name: BSD çok dilli ve geniş pazar normalizasyonu testleri
         run: node scripts/test-bsd-market-odds.js
