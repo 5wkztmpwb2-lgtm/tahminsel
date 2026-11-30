@@ -559,5 +559,6 @@ if (require.main === module) {
 }
 module.exports = {
   normalize, number, getPath, eventDate, sameFixture, providerLeagueMatch, hasArchiveStatsGap, statsFields,
-  enrichHistoryRow, buildTeamStats, mergeTeamStatistics, mergeArchiveStatistics, hasRecentAttempt, hasRecentDetailAttempt, extractHalfTimeScore
+  enrichHistoryRow, buildTeamStats, mergeTeamStatistics, mergeArchiveStatistics, hasRecentAttempt, hasRecentDetailAttempt, extractHalfTimeScore,
+  extractFinalScore, ensureHistoryRow
 };
