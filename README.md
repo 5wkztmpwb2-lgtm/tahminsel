@@ -23,3 +23,12 @@ Ayrıntılı sahiplik, eşleştirme, çakışma çözümü ve yayın güvenliği
 
 - Son bağlantı denetimi ve üretim kararları: [PROVIDER_AUDIT.md](PROVIDER_AUDIT.md).
 - Kaynak çakışması, tekilleştirme ve alan sahipliği kuralları: [DATA_SOURCE_POLICY.md](DATA_SOURCE_POLICY.md).
+
+## Otomasyon, yedekleme ve geri yükleme
+
+- Veri yazan otomasyonlar yalnızca `main` dalında çalışır; ortak pipeline kilidi eşzamanlı veri yazımlarını sıraya alır.
+- Fikstür, oran ve bot performans verileri yayımlanmadan önce `scripts/validate-data.js` ile JSON bütünlüğü, zorunlu şema ve maç kimlikleri kontrol edilir. Kontrol başarısızsa yayın/commit adımı çalışmaz.
+- Her gece Türkiye saatiyle 00.00'da `data/` klasörünün tamamı SHA-256 manifestiyle yedeklenir ve GitHub Actions artifact alanında 90 gün saklanır.
+- Geri yükleme için Actions içinden **Tahminsel Yedekten Geri Yükleme** iş akışı çalıştırılır; yedek çalıştırma numarası girilir ve `YES` onayı verilmeden veri değiştirilmez. Yedek bütünlüğü doğrulanmadan geri yükleme yapılmaz.
+- Uygulamadaki **Sistem Durumu** ekranı son otomasyon işlemlerini ve zaman damgalarını gösterir.
+- Hazır/sonuçlanmış kuponlar ve aylık kupon arşivi bu sürümde tarayıcının `localStorage` alanında tutulur; aynı tarayıcı/cihaz dışına otomatik eşitlenmez.
