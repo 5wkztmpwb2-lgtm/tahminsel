@@ -1,0 +1,322 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = process.cwd();
+const DATA = path.join(ROOT, "data");
+const LATEST_FILE = path.join(DATA, "latest.json");
+const ARCHIVE_FILE = path.join(DATA, "match-archive.json");
+const OUTPUT_FILE = path.join(DATA, "match-features.json");
+
+function readJSON(file, fallback) {
+  if (!fs.existsSync(file)) return fallback;
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
+function number(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(String(value).replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+}
+
+function dateValue(value) {
+  if (!value) return NaN;
+  const raw = String(value).trim();
+  let ms = Date.parse(raw);
+  if (Number.isFinite(ms)) return ms;
+
+  // Common football CSV formats: DD/MM/YY and DD/MM/YYYY.
+  const match = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
+  if (!match) return NaN;
+  let year = Number(match[3]);
+  if (year < 100) year += year >= 70 ? 1900 : 2000;
+  return Date.UTC(year, Number(match[2]) - 1, Number(match[1]), 12);
+}
+
+function normalizeTeam(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function metricRow(row) {
+  const hg = number(row.ft_home);
+  const ag = number(row.ft_away);
+  const hh = number(row.ht_home);
+  const ah = number(row.ht_away);
+  const hc = number(row.home_corners);
+  const ac = number(row.away_corners);
+  const hc1 = number(row.home_corners_1h);
+  const ac1 = number(row.away_corners_1h);
+  const hc2 = number(row.home_corners_2h);
+  const ac2 = number(row.away_corners_2h);
+  return {
+    dateMs: dateValue(row.date),
+    home: normalizeTeam(row.home),
+    away: normalizeTeam(row.away),
+    homeName: row.home,
+    awayName: row.away,
+    homeGoals: hg,
+    awayGoals: ag,
+    homeHT: hh,
+    awayHT: ah,
+    homeCorners: hc,
+    awayCorners: ac,
+    homeCorners1H: hc1,
+    awayCorners1H: ac1,
+    homeCorners2H: hc2,
+    awayCorners2H: ac2,
+    homeShots: number(row.home_shots),
+    awayShots: number(row.away_shots),
+    homeTarget: number(row.home_target),
+    awayTarget: number(row.away_target),
+    homeFouls: number(row.home_fouls),
+    awayFouls: number(row.away_fouls),
+    homeYellow: number(row.home_yellow),
+    awayYellow: number(row.away_yellow),
+    homeRed: number(row.home_red),
+    awayRed: number(row.away_red)
+  };
+}
+
+function toTeamRecord(match, isHome) {
+  const gf = isHome ? match.homeGoals : match.awayGoals;
+  const ga = isHome ? match.awayGoals : match.homeGoals;
+  const htFor = isHome ? match.homeHT : match.awayHT;
+  const htAgainst = isHome ? match.awayHT : match.homeHT;
+  const cornersFor = isHome ? match.homeCorners : match.awayCorners;
+  const cornersAgainst = isHome ? match.awayCorners : match.homeCorners;
+  const corners1For = isHome ? match.homeCorners1H : match.awayCorners1H;
+  const corners1Against = isHome ? match.awayCorners1H : match.homeCorners1H;
+  const corners2For = isHome ? match.homeCorners2H : match.awayCorners2H;
+  const corners2Against = isHome ? match.awayCorners2H : match.homeCorners2H;
+  const shotsFor = isHome ? match.homeShots : match.awayShots;
+  const shotsAgainst = isHome ? match.awayShots : match.homeShots;
+  const targetFor = isHome ? match.homeTarget : match.awayTarget;
+  const targetAgainst = isHome ? match.awayTarget : match.homeTarget;
+  const foulsFor = isHome ? match.homeFouls : match.awayFouls;
+  const foulsAgainst = isHome ? match.awayFouls : match.homeFouls;
+  const yellow = isHome ? match.homeYellow : match.awayYellow;
+  const red = isHome ? match.homeRed : match.awayRed;
+
+  return {
+    dateMs: match.dateMs,
+    venue: isHome ? "home" : "away",
+    gf, ga,
+    htFor, htAgainst,
+    secondFor: gf !== null && htFor !== null ? gf - htFor : null,
+    secondAgainst: ga !== null && htAgainst !== null ? ga - htAgainst : null,
+    cornersFor, cornersAgainst,
+    corners1For, corners1Against,
+    corners2For, corners2Against,
+    shotsFor, shotsAgainst, targetFor, targetAgainst,
+    foulsFor, foulsAgainst, yellow, red,
+    points: gf === null || ga === null ? null : gf > ga ? 3 : gf === ga ? 1 : 0,
+    win: gf !== null && ga !== null ? gf > ga : null,
+    draw: gf !== null && ga !== null ? gf === ga : null,
+    loss: gf !== null && ga !== null ? gf < ga : null,
+    btts: gf !== null && ga !== null ? gf > 0 && ga > 0 : null,
+    btts1H: htFor !== null && htAgainst !== null ? htFor > 0 && htAgainst > 0 : null,
+    btts2H: gf !== null && ga !== null && htFor !== null && htAgainst !== null
+      ? gf - htFor > 0 && ga - htAgainst > 0 : null,
+    totalGoals: gf !== null && ga !== null ? gf + ga : null,
+    totalCorners: cornersFor !== null && cornersAgainst !== null ? cornersFor + cornersAgainst : null,
+    over15: gf !== null && ga !== null ? gf + ga > 1.5 : null,
+    over25: gf !== null && ga !== null ? gf + ga > 2.5 : null,
+    over35: gf !== null && ga !== null ? gf + ga > 3.5 : null
+  };
+}
+
+const AVERAGE_FIELDS = [
+  "gf", "ga", "htFor", "htAgainst", "secondFor", "secondAgainst",
+  "cornersFor", "cornersAgainst", "corners1For", "corners1Against",
+  "corners2For", "corners2Against", "shotsFor", "shotsAgainst",
+  "targetFor", "targetAgainst", "foulsFor", "foulsAgainst", "yellow", "red",
+  "totalGoals", "totalCorners"
+];
+const RATE_FIELDS = [
+  "win", "draw", "loss", "btts", "btts1H", "btts2H", "over15", "over25", "over35"
+];
+
+function average(values) {
+  const valid = values.filter(value => typeof value === "number" && Number.isFinite(value));
+  if (!valid.length) return null;
+  return Number((valid.reduce((sum, value) => sum + value, 0) / valid.length).toFixed(3));
+}
+
+function rate(values) {
+  const valid = values.filter(value => typeof value === "boolean");
+  if (!valid.length) return null;
+  return Number((valid.filter(Boolean).length * 100 / valid.length).toFixed(1));
+}
+
+function summarize(records, sampleSize) {
+  const selected = records.slice(0, sampleSize);
+  const averages = {};
+  const rates = {};
+  for (const field of AVERAGE_FIELDS) averages[field] = average(selected.map(row => row[field]));
+  for (const field of RATE_FIELDS) rates[field] = rate(selected.map(row => row[field]));
+  const points = selected.map(row => row.points).filter(value => value !== null);
+  return {
+    matches: selected.length,
+    averagePoints: average(points),
+    averages,
+    rates,
+    metricSamples: Object.fromEntries(AVERAGE_FIELDS.map(field => [
+      field, selected.filter(row => row[field] !== null).length
+    ])),
+    rateSamples: Object.fromEntries(RATE_FIELDS.map(field => [
+      field, selected.filter(row => typeof row[field] === "boolean").length
+    ]))
+  };
+}
+
+function buildTeamIndex(history) {
+  const index = new Map();
+  for (const sourceRow of history) {
+    const row = metricRow(sourceRow);
+    if (!Number.isFinite(row.dateMs) || !row.home || !row.away ||
+        row.homeGoals === null || row.awayGoals === null) continue;
+    for (const [team, isHome] of [[row.home, true], [row.away, false]]) {
+      if (!index.has(team)) index.set(team, []);
+      index.get(team).push(toTeamRecord(row, isHome));
+    }
+  }
+  for (const records of index.values()) records.sort((a, b) => b.dateMs - a.dateMs);
+  return index;
+}
+
+function teamProfile(index, teamName, kickoffMs, venue) {
+  const all = (index.get(normalizeTeam(teamName)) || [])
+    .filter(row => row.dateMs < kickoffMs);
+  const selectedVenue = venue ? all.filter(row => row.venue === venue) : all;
+  return {
+    last5: summarize(all, 5),
+    last10: summarize(all, 10),
+    last15: summarize(all, 15),
+    venueLast5: summarize(selectedVenue, 5),
+    venueLast10: summarize(selectedVenue, 10),
+    venueLast15: summarize(selectedVenue, 15),
+    lastMatchDate: all.length ? new Date(all[0].dateMs).toISOString() : null,
+    totalHistoricalMatches: all.length
+  };
+}
+
+function buildFeatures(latest, archive) {
+  const historyByLeague = latest.stats_history || {};
+  const fixtures = (latest.matches || []).filter(match =>
+    !match.completed && match.home && match.away && Number.isFinite(dateValue(match.date))
+  );
+  const result = {};
+  const coverage = {};
+  for (const match of fixtures) {
+    const leagueHistory = Array.isArray(historyByLeague[match.leagueSlug])
+      ? historyByLeague[match.leagueSlug] : [];
+    const archiveRows = (archive.matches || []).filter(item =>
+      item.leagueSlug === match.leagueSlug && item.completed &&
+      item.home && item.away && item.homeScore !== null && item.awayScore !== null
+    ).map(item => ({
+      date: item.date,
+      home: item.home,
+      away: item.away,
+      ft_home: item.homeScore,
+      ft_away: item.awayScore,
+      ht_home: item.halfTimeHomeScore ?? item.htHomeScore ?? null,
+      ht_away: item.halfTimeAwayScore ?? item.htAwayScore ?? null
+    }));
+    const mergedHistory = [...leagueHistory, ...archiveRows];
+    const dedupe = new Map();
+    for (const row of mergedHistory) {
+      const key = [
+        String(row.date || "").slice(0, 10),
+        normalizeTeam(row.home),
+        normalizeTeam(row.away)
+      ].join("|");
+      if (!dedupe.has(key)) dedupe.set(key, row);
+      else {
+        const old = dedupe.get(key);
+        if (number(old.home_corners) === null && number(row.home_corners) !== null) dedupe.set(key, row);
+      }
+    }
+    const teamIndex = buildTeamIndex([...dedupe.values()]);
+    const kickoffMs = dateValue(match.date);
+    const home = teamProfile(teamIndex, match.home, kickoffMs, "home");
+    const away = teamProfile(teamIndex, match.away, kickoffMs, "away");
+    const h2h = [...dedupe.values()]
+      .map(metricRow)
+      .filter(row => row.dateMs < kickoffMs &&
+        ((row.home === normalizeTeam(match.home) && row.away === normalizeTeam(match.away)) ||
+         (row.home === normalizeTeam(match.away) && row.away === normalizeTeam(match.home))))
+      .sort((a, b) => b.dateMs - a.dateMs)
+      .slice(0, 10)
+      .map(row => ({
+        date: new Date(row.dateMs).toISOString(),
+        home: row.homeName,
+        away: row.awayName,
+        homeGoals: row.homeGoals,
+        awayGoals: row.awayGoals
+      }));
+    result[String(match.id)] = {
+      matchId: String(match.id),
+      leagueSlug: match.leagueSlug,
+      kickoff: match.date,
+      homeTeam: match.home,
+      awayTeam: match.away,
+      calculatedAt: new Date().toISOString(),
+      source: "Tahminsel historical match feature engine",
+      dataCutoff: new Date(kickoffMs).toISOString(),
+      home,
+      away,
+      headToHead: h2h,
+      dataQuality: {
+        homeHistoricalMatches: home.totalHistoricalMatches,
+        awayHistoricalMatches: away.totalHistoricalMatches,
+        homeHomeMatches: home.venueLast15.matches,
+        awayAwayMatches: away.venueLast15.matches,
+        leagueHistoryRows: dedupe.size,
+        historicalDataAvailable: home.totalHistoricalMatches > 0 && away.totalHistoricalMatches > 0
+      }
+    };
+    coverage[match.leagueSlug] = (coverage[match.leagueSlug] || 0) + 1;
+  }
+  return {
+    generatedAt: new Date().toISOString(),
+    engineVersion: "1.0.0",
+    fixtureCount: fixtures.length,
+    leagues: Object.keys(coverage).length,
+    fixturesByLeague: coverage,
+    features: result
+  };
+}
+
+function run() {
+  const latest = readJSON(LATEST_FILE, {});
+  const archive = readJSON(ARCHIVE_FILE, { matches: [] });
+  const output = buildFeatures(latest, archive);
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2), "utf8");
+  console.log("TAHMİNSEL İSTATİSTİK ÖZELLİK MOTORU");
+  console.log(JSON.stringify({
+    generatedAt: output.generatedAt,
+    engineVersion: output.engineVersion,
+    upcomingFixtures: output.fixtureCount,
+    leagues: output.leagues,
+    fixturesByLeague: output.fixturesByLeague,
+    output: "data/match-features.json"
+  }, null, 2));
+  return output;
+}
+
+if (require.main === module) run();
+
+module.exports = {
+  dateValue,
+  normalizeTeam,
+  metricRow,
+  toTeamRecord,
+  summarize,
+  buildFeatures
+};
