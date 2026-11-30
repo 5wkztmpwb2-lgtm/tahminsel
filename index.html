@@ -1398,6 +1398,16 @@ function getOddsMarkets(match, modelMarkets) {
             selectionName = ["yes", "var"].includes(realName)
               ? "Var"
               : "Yok";
+          } else if (realMarket.key === "halftime_fulltime") {
+            const comboNames = {
+              homehome: "1/1", homedraw: "1/X", homeaway: "1/2",
+              drawhome: "X/1", drawdraw: "X/X", drawaway: "X/2",
+              awayhome: "2/1", awaydraw: "2/X", awayaway: "2/2",
+              "11": "1/1", "1x": "1/X", "12": "1/2",
+              "x1": "X/1", "xx": "X/X", "x2": "X/2",
+              "21": "2/1", "2x": "2/X", "22": "2/2"
+            };
+            selectionName = comboNames[realName] || real.name;
           }
 
           let modelProbability = null;
