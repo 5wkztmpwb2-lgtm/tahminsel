@@ -8,7 +8,7 @@ const LATEST = path.join(DATA, "latest.json");
 const ODDS = path.join(DATA, "market-odds.json");
 const STATE = path.join(DATA, "the-odds-api-state.json");
 const API_KEY = process.env.THE_ODDS_API_KEY || "";
-const REFRESH_MS = 6 * 60 * 60 * 1000;
+const REFRESH_MS = 8 * 60 * 60 * 1000;
 const TARGETS = [
   { league: "den.1", sport: "soccer_denmark_superliga" },
   { league: "nor.1", sport: "soccer_norway_eliteserien" }
@@ -88,7 +88,7 @@ async function main() {
   const state = read(STATE, { leagues: {} });
   const now = Date.now();
   let calls = 0, matched = 0, markets = 0, outcomes = 0;
-  const results = (odds.results || []).filter(row => row.sourceProvider !== "TheOddsAPI");
+  let results = [...(odds.results || [])];
   const failures = (odds.failures || []).filter(row => row.sourceProvider !== "TheOddsAPI");
 
   for (const target of TARGETS) {
@@ -97,6 +97,7 @@ async function main() {
     try {
       const response = await fetchLeague(target.sport);
       calls++;
+      results = results.filter(row => !(row.sourceProvider === "TheOddsAPI" && row.league === target.league));
       const leagueMatches = (latest.matches || []).filter(match =>
         match.leagueSlug === target.league && !match.completed
       );
