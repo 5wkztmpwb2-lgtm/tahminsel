@@ -1,0 +1,25 @@
+name: Tahminsel Livesport Şema Testi
+
+on:
+  push:
+    branches:
+      - "test/livesport-connectivity-20261130"
+    paths:
+      - "scripts/test-livesport-shape.js"
+      - ".github/workflows/test-livesport-shape.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  schema-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Livesport oyuncu ve kadro şemasını incele
+        run: node scripts/test-livesport-shape.js
