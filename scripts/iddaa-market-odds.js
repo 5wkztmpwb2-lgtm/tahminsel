@@ -55,6 +55,26 @@ function countryOfCompetition(competition) {
     GR:"Yunanistan", GRE:"Yunanistan", RU:"Rusya", RUS:"Rusya", UA:"Ukrayna", UKR:"Ukrayna"
   };
   if (codes[competitionCode]) return codes[competitionCode];
+  const iconCode = String(competition.cid || "").toUpperCase();
+  const iconFile = String(competition.ic || "").split("/").pop().replace(/\\.png(?:\\?.*)?$/i, "").toUpperCase();
+  const flagCodes = {
+    INT:"Uluslararası", MK:"Kuzey Makedonya", UG:"Uganda", BY:"Belarus",
+    WAL:"Galler", GB:"İngiltere", UY:"Uruguay", BG:"Bulgaristan",
+    AL:"Arnavutluk", AM:"Ermenistan", AZ:"Azerbaycan", BA:"Bosna-Hersek",
+    CY:"Kıbrıs", EE:"Estonya", GE:"Gürcistan", IL:"İsrail", IS:"İzlanda",
+    KZ:"Kazakistan", LT:"Litvanya", LU:"Lüksemburg", LV:"Letonya",
+    MD:"Moldova", ME:"Karadağ", MT:"Malta", RS:"Sırbistan",
+    SI:"Slovenya", SK:"Slovakya", XK:"Kosova", ZA:"Güney Afrika",
+    NG:"Nijerya", GH:"Gana", KE:"Kenya", MA:"Fas", EG:"Mısır",
+    TN:"Tunus", DZ:"Cezayir", CI:"Fildişi Sahili", CM:"Kamerun",
+    CL:"Şili", CO:"Kolombiya", EC:"Ekvador", PE:"Peru", PY:"Paraguay",
+    VE:"Venezuela", JP:"Japonya", KR:"Güney Kore", CN:"Çin",
+    TH:"Tayland", VN:"Vietnam", ID:"Endonezya", IN:"Hindistan",
+    SA:"Suudi Arabistan", AE:"BAE", QA:"Katar", AU:"Avustralya",
+    NZ:"Yeni Zelanda", CA:"Kanada", US:"ABD", MX:"Meksika"
+  };
+  if (flagCodes[iconCode]) return flagCodes[iconCode];
+  if (flagCodes[iconFile]) return flagCodes[iconFile];
   const queue = [{ value: competition, depth: 0 }];
   while (queue.length) {
     const current = queue.shift();
