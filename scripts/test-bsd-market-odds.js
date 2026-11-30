@@ -47,4 +47,18 @@ assert.ok(outcomes.includes("Üst"));
 assert.ok(outcomes.includes("Alt"));
 assert.ok(outcomes.includes("Var"));
 assert.ok(outcomes.includes("Yok"));
-console.log("BAŞARILI: Çok dilli BSD pazarları Türkçe karşılıklarla normalize edildi.");
+
+const unknownMarket = normalizeMarket(
+  { market: "Player Shots On Target", outcome: "Over", line: 1.5, price: 1.95 },
+  match
+);
+assert.ok(unknownMarket, "API'nin yeni pazar türleri elenmemeli");
+assert.equal(unknownMarket.marketName, "Player Shots On Target");
+assert.equal(unknownMarket.name, "Over");
+assert.ok(
+  toBookmakers([{ market: "Player Shots On Target", outcome: "Over", line: 1.5, price: 1.95 }], match)[0]
+    .markets.some(market => market.name === "Player Shots On Target"),
+  "Bilinmeyen pazar adı veri hattında korunmalı."
+);
+
+console.log("BAŞARILI: Çok dilli ve bilinmeyen BSD pazarları kayıpsız normalize edildi.");
