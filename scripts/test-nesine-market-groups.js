@@ -77,7 +77,7 @@ const rows = [{
   bookmakers: [{
     markets: [
       { key: "nesine_market_91", name: "Nesine Pazarı 91", outcomes: [] },
-      { key: "nesine_market_821", name: "Nesine Pazarı 821", outcomes: [] },
+      { key: "nesine_market_821", name: "Pazar 821", outcomes: [] },
       { key: "other_market_1", name: "Korunacak pazar", outcomes: [] }
     ]
   }]
