@@ -104,7 +104,7 @@ assert.match(html, /selectedDetailSection === "markets" \? "block" : "none"/, "B
 assert.match(html, /selectedDetailSection === "bot" \? "block" : "none"/, "Bot tercihleri yalnızca kendi sekmesinde görünmeli.");
 assert.match(html, /selectedDetailSection === "analysis" \? "block" : "none"/, "Tahminsel analiz yalnızca kendi sekmesinde görünmeli.");
 assert.match(html, /\.detail-section-tabs\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, "Ana bölümler mobilde de yan yana üç sütun olmalı.");
-assert.match(html, /const visibleMarkets = bookmakerMarkets/, "Ekranda yalnızca API sağlayıcısının gerçek pazarları gösterilmelidir.");
+assert.match(html, /const visibleMarkets = \[[\s\S]*modelOnlyMarkets\.filter\(market => market\.market_key === "halftime_fulltime"\)/, "Sağlayıcıda oranı olmayan dokuzlu İY/MS model pazarı da seçenekleriyle görünmelidir.");
 assert.match(html, /corner\|korner/, "Korner pazarları ayrı kategoride olmalı.");
 assert.match(html, /throw\.\?in\|throwins\|taç/, "Taç pazarları ayrı kategoride olmalı.");
 assert.match(html, /goal\.\?kick\|kale vuruş/, "Kale vuruşu pazarları ayrı kategoride olmalı.");
