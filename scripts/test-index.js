@@ -242,6 +242,7 @@ assert.match(html, /function buildHalfTimeFullTimeMarket\(match, rows, feature, 
 
 assert.match(html, /function buildGoalDistribution\(match, rows, feature\)/, "Gol bahisleri ortak skor dağılımından üretilmeli.");
 assert.doesNotMatch(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /dist\.n\s*<\s*5/, "Model beş maçlık sabit örneklem şartıyla tercihi engellememeli.");
+assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /Array\.isArray\(row\.scoreOutcomes\) && row\.scoreOutcomes\.length > 0/, "İlk yarı diğer skor olasılığı yalnızca doğrulanmış skor listesi varsa hesaplanmalı.");
 assert.match(html, /function getCrossLeagueTeamRows\(match\)/, "Lig geçmişi olmayan sağlayıcı fikstürlerinde takımların kendi geçmiş saha maçları kullanılmalı.");
 assert.match(html, /function getCrossLeagueArchiveRows\(match\)/, "Lig geçmişi olmayan sağlayıcı fikstürlerinde arşivlenmiş takım maçları da kullanılmalı.");
 assert.match(html, /const crossArchiveRows = baseRows\.length < 8 \? getCrossLeagueArchiveRows\(match\) : \[\]/, "Arşiv takım geçmişi yalnızca lig örneklemi yetersizken eklenmeli.");
