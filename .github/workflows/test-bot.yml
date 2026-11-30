@@ -34,6 +34,9 @@ jobs:
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
 
+      - name: Fikstür ve bahis verisi kapsam raporu
+        run: node scripts/report-data-health.js
+
       - name: Ortak oran ve Avrupa çizgileri testleri
         run: node scripts/test-market-odds.js
 
