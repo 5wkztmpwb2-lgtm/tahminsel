@@ -95,11 +95,11 @@ function countryOf(event) {
   }
   return null;
 }
-function leagueNameOf(event) {
+function leagueNameOf(event, leagueCatalog) {
   const direct = [
     event.LN, event.LEAGUE, event.LE, event.COMPETITIONNAME,
     event.COMPETITION_NAME, event.TOURNAMENTNAME, event.TOURNAMENT_NAME,
-    event.GROUPNAME, event.GN, event.LT
+    event.GROUPNAME, event.GN, event.LT, event.N
   ];
   for (const raw of direct) {
     if (typeof raw === "string" && raw.trim() &&
@@ -114,6 +114,12 @@ function leagueNameOf(event) {
       if (/league|competition|tournament|championship|division/i.test(key) &&
           typeof value === "string" && value.trim() && !/^\d+$/.test(value.trim())) return value.trim();
       if (value && typeof value === "object") queue.push({ value, depth: current.depth + 1 });
+    }
+  }
+  const catalogEntry = leagueCatalog?.get?.(String(event.LC));
+  if (catalogEntry) {
+    for (const raw of [catalogEntry.N, catalogEntry.NAME, catalogEntry.LEAGUENAME]) {
+      if (typeof raw === "string" && raw.trim() && !/^\\d+$/.test(raw.trim())) return raw.trim();
     }
   }
   return null;
@@ -180,6 +186,8 @@ async function main() {
   if (!response.ok) throw new Error("Nesine bülten HTTP " + response.status + ": " + body.slice(0, 250));
   const feed = JSON.parse(body);
   const events = Array.isArray(feed?.sg?.EA) ? feed.sg.EA : [];
+  const leagueCatalogRows = Array.isArray(feed?.sg?.LA) ? feed.sg.LA : [];
+  const leagueCatalog = new Map(leagueCatalogRows.map(item => [String(item.LID), item]));
   const filterResponse = await fetch("https://bulten.nesine.com/api/bulten/GetOutcomeGroupFilters?sportId=1", {
     headers: HEADERS,
     signal: AbortSignal.timeout(30000)
@@ -211,8 +219,9 @@ async function main() {
     const kickoff = kickoffOf(event);
     if (!Number.isFinite(kickoff) || kickoff < now - 4 * 60 * 60 * 1000) continue;
     footballEvents++;
-    const eventCountry = countryOf(event);
-    const eventLeagueName = leagueNameOf(event);
+    const eventCountry = countryOf(event) || (leagueCatalogEntry ? countryOf(leagueCatalogEntry) : null);
+    const leagueCatalogEntry = leagueCatalog.get(String(event.LC));
+    const eventLeagueName = leagueNameOf(event, leagueCatalog);
     if ((!eventCountry || !eventLeagueName) && metadataDiagnostics.length < 12) {
       metadataDiagnostics.push({
         eventId: event.C || event.NID || null,
@@ -222,7 +231,8 @@ async function main() {
         metadata: Object.fromEntries(Object.entries(event).filter(([key]) =>
           /country|nation|region|league|competition|tournament|group|series|class|category/i.test(key) ||
           ["LC", "LE", "BC", "BP", "BS", "NS", "OLE", "BRID"].includes(key)
-        ))
+        )),
+        leagueCatalogEntry
       });
     }
     const home = normalize(event.HN);
