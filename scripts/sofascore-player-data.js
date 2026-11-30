@@ -96,7 +96,7 @@ async function runPool(items, worker) {
 function simplifyPlayers(lineups, fixture) {
   const output = [];
   for (const side of ["home", "away"]) {
-    const team = lineups?.[side]?.team?.name || lineups?.[side]?.name || (side === "home" ? fixture?.home : fixture?.away) || "";
+    const team = (side === "home" ? fixture?.home : fixture?.away) || lineups?.[side]?.team?.name || lineups?.[side]?.name || "";
     for (const entry of lineups?.[side]?.players || []) {
       const player = entry.player || entry;
       const stats = entry.statistics || {};
