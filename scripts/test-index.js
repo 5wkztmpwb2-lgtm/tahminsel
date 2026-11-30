@@ -187,12 +187,12 @@ assert.match(html, /timeMatches\.length/, "Saat başlığında o saatte başlaya
 assert.match(html, /<span>\$\{timeMatches\.length\} MAÇ<\/span>/, "Ortak saat grubunun maç sayısı dinamik hesaplanmalı.");
 assert.match(html, /sortedTimeGroups\.map/, "Her günün maçları başlangıç saatine göre sıralanmalı.");
 assert.match(html, /function isArchivedMatch\(match\)/, "Arşivlenmiş maçlar ana ekrandan ayrıca dışlanmalı.");
-assert.match(html, /!isArchivedMatch\(match\)/, "Arşivlenmiş maçlar görünümden çıkarılmalı; arşiv verisi birleştirme havuzunda korunmalı.");
+assert.match(html, /!isArchivedMatch\(match\) && !isMatchCompleted\(match\) && isWithinUpcomingWindow\(match\)/, "24 saatlik inceleme süresi biten maçlar ana listeden çıkarılmalı; arşiv verisi korunmalı.");
 const matchListSource = html.slice(
   html.indexOf("function renderMatches"),
   html.indexOf("function selectMatch")
 );
-assert.doesNotMatch(matchListSource, /Oynandı|homeScore|awayScore/, "Oynanmış maç skoru ana listede gösterilmemeli.");
+assert.match(matchListSource, /homeScore \?\? "—"/, "24 saatlik inceleme penceresindeki tamamlanmış maçın skoru ana kartta gösterilmeli.");
 
 assert.match(html, /\.filter\(decision => decision\.pick && decision\.pick\.selection\)/, "Bot yalnızca gerçek seçim üretilen pazarları göstermeli.");
 assert.match(html, /BOTUN SON SEÇİMİ/, "Bot tercih ekranında her pazar için son karar açıkça gösterilmeli.");
