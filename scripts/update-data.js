@@ -480,16 +480,24 @@ function mergeStatistics(oldStats, newStats) {
 function mergeArchivedMatch(previous, current) {
   const oldStats = previous?.statistics || null;
   const newStats = current?.statistics || null;
-
-  return {
+  const merged = {
     ...(previous || {}),
     ...current,
-
     statistics: mergeStatistics(oldStats, newStats),
-
-    firstSeenAt: previous?.firstSeenAt || new Date().toISOString(),
-    lastUpdatedAt: new Date().toISOString()
+    firstSeenAt: previous?.firstSeenAt || new Date().toISOString()
   };
+  const comparable = value => {
+    if (!value) return null;
+    const copy = { ...value };
+    delete copy.firstSeenAt;
+    delete copy.lastUpdatedAt;
+    return JSON.stringify(copy);
+  };
+  const changed = !previous || comparable(previous) !== comparable(merged);
+  merged.lastUpdatedAt = changed
+    ? new Date().toISOString()
+    : previous.lastUpdatedAt || new Date().toISOString();
+  return merged;
 }
 
 async function getOddsForLeague(league, apiKey) {
@@ -810,6 +818,46 @@ async function main() {
   // takım istatistikleri gönderilir. Oyuncu detayları ve ham API yükleri
   // ana arşivde kalır, mobil istemciye gereksiz yere indirilmez.
   writeJSONFile(ARCHIVE_FILE, archive);
+
+  // Her biten karşılaşma bağımsız bir JSON dosyası olarak saklanır.
+  // Böylece tek bir büyük arşiv dosyasına bağlı kalmadan maç bazında
+  // geçmiş istatistik havuzu oluşturulur.
+  const MATCH_POOL_DIR = path.join(DATA_DIR, "match-pool");
+  fs.mkdirSync(MATCH_POOL_DIR, { recursive: true });
+  const matchPoolIndex = archiveMatches.map(match => {
+    const leagueFolder = String(match.leagueSlug || "other")
+      .replace(/[^a-z0-9._-]/gi, "_");
+    const matchFile = String(match.id).replace(/[^a-z0-9._-]/gi, "_") + ".json";
+    const relativePath = path.posix.join("data", "match-pool", leagueFolder, matchFile);
+    const absolutePath = path.join(process.cwd(), relativePath);
+    const serialized = JSON.stringify(match, null, 2) + "\n";
+    fs.mkdirSync(path.dirname(absolutePath), { recursive: true });
+    if (!fs.existsSync(absolutePath) ||
+        fs.readFileSync(absolutePath, "utf8") !== serialized) {
+      fs.writeFileSync(absolutePath, serialized, "utf8");
+    }
+    return {
+      id: String(match.id),
+      league: match.league,
+      leagueSlug: match.leagueSlug,
+      home: match.home,
+      away: match.away,
+      date: match.date,
+      homeScore: match.homeScore,
+      awayScore: match.awayScore,
+      statisticsAvailable: match.statistics?.available === true,
+      teamStatisticsCount: (match.statistics?.teamStatistics || []).length,
+      playerStatisticsCount: (match.statistics?.playerStatistics || []).length,
+      path: relativePath
+    };
+  });
+  writeJSONFile(path.join(MATCH_POOL_DIR, "index.json"), {
+    updated_at: new Date().toISOString(),
+    description: "Her karşılaşmanın tam istatistik kaydına giden bağımsız dosya dizini",
+    total_matches: matchPoolIndex.length,
+    matches_with_statistics: matchPoolIndex.filter(item => item.statisticsAvailable).length,
+    matches: matchPoolIndex
+  });
 
   const publicArchive = {
     updated_at: archive.updated_at,
