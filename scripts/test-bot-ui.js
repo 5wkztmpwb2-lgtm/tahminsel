@@ -95,6 +95,13 @@ assert.equal(weak.stars, "★☆☆");
 assert.ok(strong.comment.length > 20);
 assert.ok(weak.comment.length > 20);
 
+const missingModel = ui.getOutcomeAnalysis(
+  { samples: 30, outcomes: [{ name: "Var", odds: 1.8, model_probability: null }] },
+  { name: "Var", odds: 1.8, model_probability: null }
+);
+assert.equal(missingModel.label, "MODEL VERİSİ YOK");
+assert.ok(missingModel.comment.includes("tahmin uydurulmadı"));
+
 const insufficient = ui.getOutcomeAnalysis(
   { samples: 4, outcomes: gradeMarket.outcomes },
   gradeMarket.outcomes[0]
