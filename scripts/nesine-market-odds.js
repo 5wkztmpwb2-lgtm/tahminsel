@@ -236,6 +236,9 @@ function isGenericMarketName(value) {
 function fallbackMarketName(marketId) {
   const id = String(marketId ?? "");
   const names = {
+    "3": "Çifte Şans",
+    "92": "Çifte Şans",
+    "100": "Maç Handikapı",
     "794": "Oyuncu Bahisleri",
     "797": "Oyuncu Bahisleri",
     "798": "Oyuncu Bahisleri",
