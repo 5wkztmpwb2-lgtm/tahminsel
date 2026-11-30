@@ -62,7 +62,7 @@ async function main() {
     "/x/feed/f_1_0_3_en_1"
   ];
 
-  let success = false;
+  let success = false;\n  let firstFeed = "";
   for (const endpoint of endpoints) {
     try {
       const result = await request(BASE + endpoint, {
@@ -81,9 +81,38 @@ async function main() {
         looksLikeFeed,
         sample: trimmed.slice(0, 180)
       }));
-      if (looksLikeFeed) success = true;
+      if (looksLikeFeed) { success = true; firstFeed = trimmed; }
     } catch (error) {
       console.log("FEED_ERROR", endpoint, error.message);
+    }
+  }
+
+  if (success) {
+    const matchIds = [...firstFeed.matchAll(/AA÷([A-Za-z0-9]+)/g)]
+      .map(match => match[1]).filter((value, index, all) => all.indexOf(value) === index);
+    console.log("MATCH_IDS", JSON.stringify({ count: matchIds.length, sample: matchIds.slice(0, 5) }));
+    const eventId = matchIds[0];
+    if (eventId) {
+      for (const detailFeed of ["df_st_1_", "df_li_1_", "df_sui_1_", "df_tl_1_"]) {
+        try {
+          const result = await request(BASE + "/x/feed/" + detailFeed + eventId, {
+            "x-fsign": signature,
+            "Accept": "*/*",
+            "Cache-Control": "no-cache"
+          });
+          const body = result.text.trim();
+          console.log("DETAIL", JSON.stringify({
+            feed: detailFeed,
+            eventId,
+            status: result.status,
+            bytes: Buffer.byteLength(body),
+            nonEmpty: body.length > 0,
+            sample: body.slice(0, 140)
+          }));
+        } catch (error) {
+          console.log("DETAIL_ERROR", detailFeed, error.message);
+        }
+      }
     }
   }
 
