@@ -2513,7 +2513,7 @@ function renderMatch() {
         ((team.recentMatches || []).length
           ? '<div class="player-insight-recent"><b>Son maçlardaki oyuncu olayları</b>' +
             team.recentMatches.map(game => '<div class="player-insight-match"><span>' + safe(game.date.slice(0, 10)) + ' · ' + safe(game.opponent) + ' · ' + safe(game.score) + '</span><small>' +
-              (game.highlights || []).map(item => (item.player ? safe(item.player) : "") + (item.assist ? (item.player ? ' · Asist: ' : 'Asist: ') + safe(item.assist) : '') + ' · ' + safe(item.type) + (item.minute ? ' ' + safe(item.minute) + "'" : '')).join(" / ") +
+              (game.highlights || []).map(item => (item.player ? safe(item.player) : "") + (item.isHome !== null && typeof game.teamIsHome === "boolean" && item.isHome !== game.teamIsHome ? ' (rakip)' : '') + (item.assist ? (item.player ? ' · Asist: ' : 'Asist: ') + safe(item.assist) : '') + ' · ' + safe(item.type) + (item.minute ? ' ' + safe(item.minute) + "'" : '')).join(" / ") +
             '</small></div>').join("") + '</div>'
           : '') + '</section>';
     };
