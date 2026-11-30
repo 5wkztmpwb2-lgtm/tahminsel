@@ -176,6 +176,9 @@ jobs:
       - name: Mevcut veri havuzunda kupon üretim denemesi
         run: node scripts/generate-coupons.js
 
+      - name: Mevcut veri havuzunun bütünlüğünü doğrula
+        run: node scripts/validate-data.js data
+
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
 
