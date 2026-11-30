@@ -89,7 +89,7 @@ function oddsPicksFor(match){
      const sourceProvider=String(result.sourceProvider||"unknown");
      const sourceBookmaker=String(book.name||book.key||sourceProvider);
      const sourceMarketKey=String(market.key||market.name||"unknown");
-     const point=best.item.point;
+     let point=best.item.point;
      const normalizedName=clean(best.item.name);
      let selection=best.item.name;
      if(["yes","var","evet"].includes(normalizedName))selection="Var";
@@ -105,6 +105,7 @@ function oddsPicksFor(match){
      const isAwayFirstHalfGoals=/deplasman1yari|away1sthalf/.test(normalizedMarketName);
      const isBothHalvesBtts=/1yarive2yari(da)?karsilikligol|bothhalvesbtts/.test(normalizedMarketName);
      if(isHomeFirstHalfGoals||isAwayFirstHalfGoals){
+      point=null;
       if(/^(ust|over)/.test(normalizedName))selection="Var";
       else if(/^(alt|under)/.test(normalizedName))selection="Yok";
      }
@@ -351,7 +352,7 @@ function picksFor(match,feature,rows,insights){
   } : { ...modelPick, probabilitySource: "Tahminsel istatistik modeli", riskLevel: riskLevelForProbability(modelPick.probability) };
  });
  const firstHalfOtherRows = providerRows.filter(row =>
-  /correct score h1|ilk yari dogru skor|ilk yari diger skor|first half correct score/.test(norm([row.marketKey,row.settlementMarketKey,row.market].join(" "))) &&
+  /correctscoreh1|ilkyaridogruskor|ilkyaridigerskor|firsthalfcorrectscore/.test(norm([row.marketKey,row.settlementMarketKey,row.market].join(" "))) &&
   ["diger","other"].includes(norm(row.selection)) &&
   Array.isArray(row.scoreOutcomes) && row.scoreOutcomes.length > 0
  ).map(row => {
