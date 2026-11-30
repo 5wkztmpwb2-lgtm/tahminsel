@@ -58,7 +58,7 @@ assert.match(html, /SON 5 MAÇ · TAKIM FORMU/, "Maç detayında son beş maç f
 assert.match(html, /form\.wins/, "Takım formu galibiyet sayısını hesaplamıyor.");
 assert.match(html, /form\.goalsAgainst/, "Takım formu yenilen gol sayısını hesaplamıyor.");
 assert.match(html, /data\/leagues\.json/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
-assert.match(html, /BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ/, "Botun bağımsız pazar seçimleri ekranda gösterilmiyor.");
+assert.match(html, /BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ/, "Botun bağımsız bahis seçimleri ekranda gösterilmiyor.");
 assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
 assert.match(html, /const visibleBotDecisions = botDecisions/, "Bot yalnızca API pazarlarına eşleşen kararları göstermeli.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
