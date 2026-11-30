@@ -30,6 +30,37 @@ function normalize(value) {
     .replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
   return ({ besiktasjk: "besiktas", besiktasjkfootballclub: "besiktas" })[name] || name;
 }
+function countryOfCompetition(competition) {
+  if (!competition || typeof competition !== "object") return null;
+  const codes = {
+    TR:"Türkiye", TUR:"Türkiye", ENG:"İngiltere", GB:"İngiltere", GBR:"İngiltere",
+    ES:"İspanya", ESP:"İspanya", DE:"Almanya", GER:"Almanya", IT:"İtalya", ITA:"İtalya",
+    FR:"Fransa", FRA:"Fransa", NL:"Hollanda", NED:"Hollanda", PT:"Portekiz", POR:"Portekiz",
+    BE:"Belçika", BEL:"Belçika", BR:"Brezilya", BRA:"Brezilya", AR:"Arjantin", ARG:"Arjantin",
+    DK:"Danimarka", DEN:"Danimarka", NO:"Norveç", NOR:"Norveç", SE:"İsveç", SWE:"İsveç",
+    FI:"Finlandiya", FIN:"Finlandiya", PL:"Polonya", POL:"Polonya", CZ:"Çekya", CZE:"Çekya",
+    GR:"Yunanistan", GRE:"Yunanistan", RU:"Rusya", RUS:"Rusya", UA:"Ukrayna", UKR:"Ukrayna"
+  };
+  const queue = [{ value: competition, depth: 0 }];
+  while (queue.length) {
+    const current = queue.shift();
+    if (!current.value || typeof current.value !== "object" || current.depth > 3) continue;
+    for (const [key, value] of Object.entries(current.value)) {
+      if (/country|nation|region/i.test(key)) {
+        const raw = typeof value === "object" && value
+          ? (value.name || value.n || value.title || value.code)
+          : value;
+        if (typeof raw === "string" && raw.trim() && !/^\\d+$/.test(raw.trim())) {
+          const candidate = raw.trim();
+          if (codes[candidate.toUpperCase()]) return codes[candidate.toUpperCase()];
+          if (!/^[a-z]{2,3}$/i.test(candidate)) return candidate;
+        }
+      }
+      if (value && typeof value === "object") queue.push({ value, depth: current.depth + 1 });
+    }
+  }
+  return null;
+}
 function slug(value) {
   return normalize(value).slice(0, 48) || "unknown";
 }
@@ -113,13 +144,15 @@ async function main() {
     );
     const competition = competitionMap.get(Number(event.ci));
     if (!match) {
-      const leagueName = competition?.n || competition?.sn || "İddaa Futbol";
+      const leagueName = competition?.n || competition?.sn || "Lig adı doğrulanıyor";
+      const country = countryOfCompetition(competition);
       match = {
         id: "iddaa-" + event.i,
         eventId: String(event.i),
         iddaaEventId: String(event.i),
         sourceProvider: "iddaa",
-        league: leagueName,
+        league: country ? country + " · " + leagueName : leagueName,
+        ...(country ? { country } : {}),
         leagueSlug: "iddaa-" + (event.ci || slug(leagueName)),
         home: event.hn,
         away: event.an,
@@ -210,4 +243,4 @@ async function main() {
   console.log("iddaa oranı bulunan maç:", [...resultMap.values()].filter(row => row.sourceProvider === "iddaa").length);
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exit(1); });
-module.exports = { normalize, marketKey, mapOutcome };
+module.exports = { normalize, marketKey, mapOutcome, countryOfCompetition };
