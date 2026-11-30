@@ -1626,7 +1626,14 @@ function renderMatch() {
       };
     });
   });
-  const visibleBotDecisions = botDecisions.length ? botDecisions : fallbackDecisions;
+  const visibleBotDecisions = [
+    ...botDecisions,
+    ...fallbackDecisions.filter(fallback => !botDecisions.some(decision =>
+      normalizeTeam(String(decision.market || "").replace(/^Model · /, "")) === normalizeTeam(fallback.market) &&
+      normalizeTeam(decision.category) === normalizeTeam(fallback.category) &&
+      Number(decision.point ?? -1) === Number(fallback.point ?? -1)
+    ))
+  ];
   const hasRealOdds = (marketOddsData.results || []).some(result =>
     result.league === match.leagueSlug &&
     normalizeTeam(result.home) === normalizeTeam(match.home) &&
