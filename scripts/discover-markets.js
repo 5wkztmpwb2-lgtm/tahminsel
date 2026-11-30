@@ -22,7 +22,7 @@ async function main() {
   }
   const probeEndpoint = async (label, url) => {
     try {
-      const response = await fetch(url, { headers: { ...HEADERS, referer: PAGE, accept: "application/json, text/plain, */*" }, signal: AbortSignal.timeout(25000) });
+      const response = await fetch(url, { headers: { ...HEADERS, origin: "https://www.nesine.com", referer: PAGE, "x-requested-with": "XMLHttpRequest", "sec-fetch-site": "cross-site", "sec-fetch-mode": "cors", accept: "application/json, text/plain, */*" }, signal: AbortSignal.timeout(25000) });
       const body = await response.text();
       let parsed = null;
       try { parsed = JSON.parse(body); } catch {}
@@ -34,6 +34,10 @@ async function main() {
           for (const event of parsed.d) types[event.TYPE] = (types[event.TYPE] || 0) + 1;
           console.log("NESİNE SPOR TİPİ DAĞILIMI:", JSON.stringify(types));
           console.log("NESİNE FUTBOL ÖRNEĞİ:", JSON.stringify(parsed.d.filter(event => Number(event.TYPE) === 1).slice(0, 4)));
+          for (const key of ["el", "ml"]) {
+            const value = parsed[key];
+            console.log("NESİNE UPCOMING " + key + ":", Array.isArray(value) ? "array " + value.length + " " + JSON.stringify(value.slice(0, 3)) : JSON.stringify(value).slice(0, 900));
+          }
         }
       } else console.log("NESİNE ÖRNEK", label, body.slice(0, 500));
     } catch (error) { console.log("NESİNE ENDPOINT HATA", label, error.message); }
