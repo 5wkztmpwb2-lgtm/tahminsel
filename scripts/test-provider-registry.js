@@ -49,6 +49,10 @@ const missing = selectObservation([
 ], { priority: ["apiFootball"] });
 assert.equal(missing.status, "missing", "Null is missing, not zero");
 
+assert.equal(canProviderWriteField("mackolik", "fixture"), true, "Maçkolik is the preferred fixture source when reachable.");
+assert.equal(canProviderWriteField("espn", "fixture"), true, "ESPN remains an explicit fallback.");
+assert.deepEqual(FIELD_POLICY.fixture, ["mackolik", "espn", "bsd"]);
+assert.deepEqual(FIELD_POLICY.kickoff, ["mackolik", "espn", "bsd"]);
 assert.equal(canProviderWriteField("bsd", "fixture"), true);
 assert.equal(canProviderWriteField("bsd", "odds"), false);
 assert.equal(canProviderWriteField("nesine", "odds"), true);
