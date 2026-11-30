@@ -225,7 +225,7 @@ function backfillStoredMarketNames(rows, marketGroups) {
         if (!match) continue;
         const group = marketGroups.get(match[1]);
         const name = marketGroupName(group);
-        if (name && (!market.name || /^nesine pazarı \d+$/i.test(market.name))) {
+        if (name && (!market.name || normalize(market.name).startsWith("nesinepazari"))) {
           market.name = name;
           updated++;
         }
