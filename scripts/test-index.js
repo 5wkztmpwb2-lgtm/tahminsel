@@ -37,7 +37,7 @@ assert.match(updater, /relativePath/, "Her biten maç için ayrı JSON kayıt yo
 assert.match(updater, /matchPoolIndex/, "Bağımsız maç kayıtları için dizin manifestosu oluşturulmuyor.");
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
 assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\| null/, "Arşiv istatistikleri korunmuyor.");
-assert.match(html, /72 \* 60 \* 60 \* 1000/, "Yaklaşan maç listesi kayan 72 saatlik pencereyi kullanmıyor.");
+assert.match(html, /UPCOMING_FIXTURE_DAYS = 30/, "Yaklaşan maç listesi 30 günlük fikstür penceresini kullanmıyor.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
 
 
@@ -58,18 +58,27 @@ assert.match(html, /SON 5 MAÇ · TAKIM FORMU/, "Maç detayında son beş maç f
 assert.match(html, /form\.wins/, "Takım formu galibiyet sayısını hesaplamıyor.");
 assert.match(html, /form\.goalsAgainst/, "Takım formu yenilen gol sayısını hesaplamıyor.");
 assert.match(html, /data\/leagues\.json/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
+assert.match(html, /match && match\.id && match\.leagueSlug && match\.home && match\.away/, "Merkezi listede olmayan yeni kaynak fikstürleri gizlenmemeli.");
+assert.match(html, /counts\.has\(String\(league\.slug\)\)/, "Oranı olmayan ancak fikstürü bulunan ligler katalogda kalmalı.");
+assert.match(html, /String\(match\.leagueSlug\) === String\(selectedLeague\)/, "Aynı isimli ligler slug üzerinden ayrıştırılmalı.");
 assert.match(html, /BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ/, "Botun bağımsız bahis seçimleri ekranda gösterilmiyor.");
 assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
 assert.match(html, /const visibleBotDecisions = botDecisions/, "Bot yalnızca API pazarlarına eşleşen kararları göstermeli.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
-assert.match(html, /72 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 72 saat olmalı.");
+assert.match(html, /UPCOMING_FIXTURE_DAYS \* 24 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 30 gün olmalı.");
 assert.match(html, /const averageBook =/, "Oranlar tek ortak piyasa oranına indirgenmiyor.");
 assert.match(html, /visibleSelectionName/, "Oyuncu bahislerinde oyuncu adı görünür olmalı.");
 assert.match(html, /const visibleSelectionName = selectionName/, "Türkçe bahis seçimi görüntüleme değişkenine aktarılmıyor.");
 assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana aktarılmıyor.");
 assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
 assert.match(html, /const visibleMarkets = bookmakerMarkets/, "Ekranda yalnızca API sağlayıcısının gerçek pazarları gösterilmelidir.");
-assert.match(html, /corner\|korner[\s\S]*card\|kart\|booking[\s\S]*btts\|both\.\?teams[\s\S]*goal\|gol/, "Türkçe sağlayıcı pazarları Gol, KG ve Korner kategorilerine ayrılmalı.");
+assert.match(html, /corner\|korner/, "Korner pazarları ayrı kategoride olmalı.");
+assert.match(html, /throw\.\?in\|throwins\|taç/, "Taç pazarları ayrı kategoride olmalı.");
+assert.match(html, /shots\?\|shots\.\?on\.\?target\|sot\|şut/, "Şut pazarları ayrı kategoride olmalı.");
+assert.match(html, /card\|kart\|booking/, "Kart pazarları ayrı kategoride olmalı.");
+assert.match(html, /foul\|faul/, "Faul pazarları ayrı kategoride olmalı.");
+assert.match(html, /offside\|ofsayt/, "Ofsayt pazarları ayrı kategoride olmalı.");
+assert.match(html, /goal\|gol\|score\|total/, "Gol pazarları ayrı kategoride olmalı.");
 assert.match(html, /const marketIdentity = entry\.marketKey \+ "\\|" \+ \(entry\.marketIdentity \|\| ""\)/, "Sağlayıcıya özgü farklı bahis başlıkları tek pazarda birleştirilmemelidir.");
 assert.match(html, /const distinctMarketName = providerSpecific \? normalizeTeam\(marketName\) : ""/, "Sağlayıcıya özgü pazar adı birleştirme kimliğine dahil edilmeli.");
 const iddaaCollector = fs.readFileSync("scripts/iddaa-market-odds.js", "utf8");
