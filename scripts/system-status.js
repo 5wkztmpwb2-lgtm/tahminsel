@@ -35,6 +35,34 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
     { id: "coupons", label: "Sistem kupon havuzu", updatedAt: data.coupons?.generatedAt || null, maxAgeHours: 26 },
   ].map(item => ({ ...item, ...ageStatus(item.updatedAt, item.maxAgeHours, now) }));
 
+  const mackolik = data.mackolik || {};
+  const mackolikStatus = mackolik.status === "healthy" ? "success" :
+    ["blocked", "error", "reachable_no_mapped_matches"].includes(mackolik.status) ? "warning" : "unknown";
+  const sources = [
+    {
+      id: "mackolik",
+      label: "Maçkolik ana maç kaynağı",
+      status: mackolikStatus,
+      checkedAt: mackolik.checkedAt || null,
+      detail: mackolik.status === "healthy"
+        ? String(mackolik.matchesMapped || 0) + " maç eşleştirildi."
+        : mackolik.status === "blocked"
+          ? "HTTP " + String(mackolik.httpStatus || "erişim engeli") + " · ESPN/BSD fallback aktif."
+          : mackolik.status === "error"
+            ? "Bağlantı hatası · ESPN/BSD fallback aktif."
+            : mackolik.status === "reachable_no_mapped_matches"
+              ? "Kaynağa ulaşıldı ancak lig eşleşmesi bulunamadı · fallback aktif."
+              : "Henüz kontrol edilmedi."
+    },
+    {
+      id: "fallback",
+      label: "ESPN + BSD yedek kaynakları",
+      status: freshness.find(item => item.id === "fixtures")?.status === "success" ? "success" : "warning",
+      checkedAt: data.latest?.updated_at || data.latest?.generatedAt || null,
+      detail: "Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder."
+    }
+  ];
+
   const operations = runs
     .filter(run => run && run.head_branch === "main" && !String(run.name || "").includes("Sistem Durumu Güncellemesi"))
     .slice(0, 30)
@@ -62,6 +90,7 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   const overallStatus = recentFailure || staleData ? "warning" : unknownData ? "unknown" : "success";
   const signature = JSON.stringify({
     freshness: freshness.map(item => [item.id, item.updatedAt, item.status]),
+    sources: sources.map(item => [item.id, item.status, item.checkedAt, item.detail]),
     operations: operations.map(item => [item.id, item.status, item.conclusion, item.updatedAt])
   });
 
@@ -70,6 +99,7 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
     generatedAt: now.toISOString(),
     overallStatus,
     freshness,
+    sources,
     operations,
     signature
   };
@@ -93,6 +123,7 @@ async function main() {
     odds: readJson("market-odds.json"),
     performance: readJson("bot-performance.json"),
     coupons: readJson("coupons.json"),
+    mackolik: readJson("mackolik-health.json"),
   };
   const next = buildStatus({ runs: payload.workflow_runs || [], data });
   const target = path.join(ROOT, "system-status.json");
