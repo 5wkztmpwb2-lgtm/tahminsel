@@ -142,6 +142,7 @@ async function main() {
   const now = Date.now();
   const cutoff = now + 7 * 24 * 60 * 60 * 1000;
   let footballEvents = 0, matchedEvents = 0, addedFixtures = 0, marketCount = 0, outcomeCount = 0;
+  const metadataDiagnostics = [];
 
   for (const event of events) {
     if (Number(event.sid) !== 1 || event.il === true || !event.hn || !event.an) continue;
@@ -155,9 +156,21 @@ async function main() {
       Math.abs(Date.parse(item.date) - kickoffMs) < 4 * 60 * 60 * 1000
     );
     const competition = competitionMap.get(Number(event.ci));
+    const eventCountry = countryOfCompetition(competition);
+    const eventLeagueName = competition?.n || competition?.sn || null;
+    if (!eventCountry && metadataDiagnostics.length < 12) {
+      metadataDiagnostics.push({
+        eventId: event.i,
+        competitionId: event.ci,
+        home: event.hn,
+        away: event.an,
+        competition,
+        eventKeys: Object.keys(event)
+      });
+    }
     if (!match) {
-      const leagueName = competition?.n || competition?.sn || "Lig adı doğrulanıyor";
-      const country = countryOfCompetition(competition);
+      const leagueName = eventLeagueName || "Lig adı doğrulanıyor";
+      const country = eventCountry;
       match = {
         id: "iddaa-" + event.i,
         eventId: String(event.i),
@@ -181,10 +194,10 @@ async function main() {
       addedFixtures++;
     } else {
       match.iddaaEventId = String(event.i);
-      const resolvedCountry = countryOfCompetition(competition);
+      const resolvedCountry = eventCountry;
       if (!match.country && resolvedCountry) match.country = resolvedCountry;
-      if (!match.leagueName && (competition?.n || competition?.sn)) {
-        match.leagueName = competition.n || competition.sn;
+      if (!match.leagueName && eventLeagueName) {
+        match.leagueName = eventLeagueName;
       }
     }
     const eventId = String(event.i);
@@ -259,6 +272,7 @@ async function main() {
   console.log("Eşleşen/eklenen maç:", matchedEvents, "/", addedFixtures);
   console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
   console.log("iddaa oranı bulunan maç:", [...resultMap.values()].filter(row => row.sourceProvider === "iddaa").length);
+  if (metadataDiagnostics.length) console.log("IDDAA ÜLKE/LİG ALANI TEŞHİS ÖRNEKLERİ:", JSON.stringify(metadataDiagnostics, null, 2));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exit(1); });
 module.exports = { normalize, marketKey, mapOutcome, countryOfCompetition };
