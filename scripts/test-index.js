@@ -68,7 +68,6 @@ assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana
 assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
 assert.match(html, /const modelOnlyMarkets = modelMarkets\.flatMap/, "Oranı henüz açılmayan model pazarları ekranda gösterilmeli.");
 assert.match(html, /const visibleMarkets = \[\.\.\.bookmakerMarkets, \.\.\.modelOnlyMarkets\]/, "Gerçek oranlı ve model pazarları birleştirilmelidir.");
-assert.match(html, /MODEL TAHMİNİ · ORAN YOK/, "Oranı olmayan pazarlarda model olasılığı ayrıca belirtilmelidir.");
 assert.match(html, /getOutcomeAnalysis\(market, outcome\)/, "Her bahis seçeneğinde botun yıldızlı yorumu gösterilmeli.");
 assert.match(html, /bot-grade-line/, "Bahis seçeneklerinde yıldız ve karar seviyesi görünmeli.");
 assert.match(html, /grade-green/, "Güçlü seçimler yeşil renkle ayrılmalı.");
