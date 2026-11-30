@@ -52,6 +52,9 @@ jobs:
           node --check scripts/test-nordic-team-normalization.js
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
+          node --check scripts/coupon-engine.js
+          node --check scripts/coupon-ui.js
+          node --check scripts/generate-coupons.js
           node --check scripts/update-bot-performance.js
           node --check scripts/market-name-repair.js
           node --check scripts/test-market-name-repair.js
@@ -141,6 +144,12 @@ jobs:
 
       - name: Bot arayüz testleri
         run: node scripts/test-bot-ui.js
+
+      - name: Kupon motoru testleri
+        run: node scripts/test-coupon-engine.js
+
+      - name: Kupon üretim hattı testleri
+        run: node scripts/test-generate-coupons.js
 
       - name: ESPN oyuncu kadro ve olay çıkarımı testleri
         run: node scripts/test-player-data.js
