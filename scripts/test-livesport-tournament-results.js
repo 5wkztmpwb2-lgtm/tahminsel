@@ -49,8 +49,8 @@ async function main() {
     const ids = {};
     for (const key of ["tournament_id", "season_id", "tournamentId", "seasonId", "tournamentIdEncoded", "seasonIdEncoded"]) {
       const patterns = [
-        new RegExp(key + "\\s*[=:]\\s*[\"']?([A-Za-z0-9_-]{4,30})", "i"),
-        new RegExp("[\\\"']" + key + "[\\\"']\\s*:\\s*[\"']?([A-Za-z0-9_-]{4,30})", "i")
+        new RegExp(key + "\s*[=:]\s*[\"']?([A-Za-z0-9_-]{4,30})", "i"),
+        new RegExp("[\\\"']" + key + "[\\\"']\s*:\s*[\"']?([A-Za-z0-9_-]{4,30})", "i")
       ];
       for (const pattern of patterns) {
         const match = html.match(pattern);
@@ -62,8 +62,8 @@ async function main() {
       const at = html.indexOf(needle);
       if (at >= 0) context.push(html.slice(Math.max(0, at - 100), at + 180));
     }
-    const tournamentId = (html.match(/tournamentId:\\s*"([A-Za-z0-9]+)"/) || [])[1] || ids.tournamentId || "";
-    const seasonId = (html.match(/seasonId:\\s*(\\d+)/) || [])[1] || "";
+    const tournamentId = (html.match(/tournamentId:\s*"([A-Za-z0-9]+)"/) || [])[1] || ids.tournamentId || "";
+    const seasonId = (html.match(/seasonId:\s*(\d+)/) || [])[1] || "";
     const feedCandidates = [];
     for (const candidate of [ids.tournament_id, tournamentId, competition.alternateId].filter(Boolean)) {
       if (feedCandidates.some(item => item.candidate === candidate)) continue;
