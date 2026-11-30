@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { dateValue, normalizeTeam, metricRow, toTeamRecord, summarize, buildLeagueBaseline, buildFeatures } = require("./build-match-features.js");
+const { dateValue, normalizeTeam, metricRow, toTeamRecord, summarize, buildLeagueBaseline, buildEloRating, buildFeatures } = require("./build-match-features.js");
 
 assert.equal(normalizeTeam("Manchester United"), "manchesterunited");
 assert.ok(Number.isFinite(dateValue("2026-11-29T18:00:00Z")));
@@ -87,6 +87,10 @@ const baseline = buildLeagueBaseline(latest.stats_history["league-a"], dateValue
 assert.equal(baseline.matches, 2);
 assert.equal(baseline.averages.totalGoals, 4);
 assert.equal(baseline.rates.btts, 100);
+const elo = buildEloRating([raw], dateValue("2026-11-20"), "Home FC", "Away FC");
+assert.ok(elo.homeRating > elo.awayRating);
+assert.equal(elo.homeSamples, 1);
+assert.equal(elo.awaySamples, 1);
 
 const features = buildFeatures(latest, archive);
 const fixture = features.features["fixture-1"];
