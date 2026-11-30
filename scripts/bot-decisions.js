@@ -681,21 +681,54 @@
             const implied = outcomes.map(item => 1 / item.odds);
             const total = implied.reduce((sum, value) => sum + value, 0);
             if (!(total > 0)) continue;
-            const normalized = outcomes.map((item, index) => ({
-              name: item.name,
-              point,
-              description: item.description || null,
-              odds: item.odds,
-              model_probability: Number((implied[index] / total * 100).toFixed(3))
-            }));
-            const categoryText = normalize(realMarket.name || realMarket.key);
-            const category = /corner|korner/.test(categoryText) ? "Korner" :
+            const marketKey = String(realMarket.key || "");
+            const normalized = outcomes.map((item, index) => {
+              const rawName = String(item.name || "");
+              const normalizedName = normalize(rawName);
+              let displayName = rawName;
+              if (["h2h_3_way","h2h_3_way_h1","h2h_3_way_h2","draw_no_bet","clean_sheet","win_to_nil"].includes(marketKey)) {
+                if (normalizedName === normalize(match?.home) || /^(ms|iy|1y)?\s*1$/.test(normalizedName.replace(/\s+/g,""))) displayName = "Ev Sahibi";
+                else if (normalizedName === normalize(match?.away) || /^(ms|iy|1y)?\s*2$/.test(normalizedName.replace(/\s+/g,""))) displayName = "Deplasman";
+                else if (["draw","tie","x","beraberlik"].includes(normalizedName) || /^(ms|iy|1y)?\s*x$/.test(normalizedName.replace(/\s+/g,""))) displayName = "Beraberlik";
+              } else if (marketKey === "double_chance") {
+                const aliases = {"1ve0":"1X","0ve1":"1X","1ve2":"12","2ve1":"12","0ve2":"X2","2ve0":"X2","1x":"1X","12":"12","x2":"X2"};
+                displayName = aliases[normalizedName.replace(/\s+/g,"")] || rawName;
+              } else if (marketKey === "halftime_fulltime") {
+                const aliases = {"homehome":"1/1","homedraw":"1/X","homeaway":"1/2","drawhome":"X/1","drawdraw":"X/X","drawaway":"X/2","awayhome":"2/1","awaydraw":"2/X","awayaway":"2/2"};
+                displayName = aliases[normalizedName.replace(/\s+/g,"")] || rawName;
+              } else if (["btts","btts_h1","btts_h2"].includes(marketKey)) {
+                if (["yes","var","evet"].includes(normalizedName)) displayName = "Var";
+                else if (["no","yok","hayir"].includes(normalizedName)) displayName = "Yok";
+              } else if (/totals|alternate_totals/.test(marketKey)) {
+                const direction = side(rawName);
+                if (direction === "over") displayName = point === null ? "Üst" : "Üst " + point;
+                else if (direction === "under") displayName = point === null ? "Alt" : "Alt " + point;
+              }
+              return {
+                name: displayName,
+                originalName: rawName,
+                point,
+                description: item.description || null,
+                odds: item.odds,
+                model_probability: Number((implied[index] / total * 100).toFixed(3))
+              };
+            });
+            const categoryText = normalize(marketKey + " " + String(realMarket.name || ""));
+            const category = /h2h|double.?chance|draw.?no.?bet|halftime.?fulltime/.test(categoryText) ? "Maç Sonucu" :
+              /corner|korner/.test(categoryText) ? "Korner" :
               /throw|tac/.test(categoryText) ? "Taç" :
               /shot|sut/.test(categoryText) ? "Şut" :
-              /card|kart/.test(categoryText) ? "Kart" :
+              /card|kart|booking/.test(categoryText) ? "Kart" :
               /foul|faul/.test(categoryText) ? "Faul" :
               /offside|ofsayt/.test(categoryText) ? "Ofsayt" :
-              /goal|gol|score|total/.test(categoryText) ? "Gol" : "Diğer";
+              /goal.?kick|kale.?vur/.test(categoryText) ? "Kale Vuruşu" :
+              /save|kurtaris/.test(categoryText) ? "Kurtarış" :
+              /btts|both.?teams|karsilikli.?gol|kg/.test(categoryText) ? "KG" :
+              /player|oyuncu|assists|scorer/.test(categoryText) ? "Oyuncu" :
+              /team.?total|team.?to.?score|home.?team|away.?team/.test(categoryText) ? "Takım" :
+              /correct.?score|dogru.?skor|scoreline/.test(categoryText) ? "Skor" :
+              /goal|gol|score|total|totals/.test(categoryText) ? "Gol" :
+              /handicap|spread/.test(categoryText) ? "Handikap" : "Diğer";
             joined.push({
               category,
               name: realMarket.name || realMarket.key || "Bahis pazarı",
