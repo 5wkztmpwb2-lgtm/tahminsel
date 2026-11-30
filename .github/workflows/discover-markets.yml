@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: "0 * * * *"
   push:
+    branches: [main]
     paths:
       - "scripts/bsd-market-odds.js"
       - "scripts/discover-markets.js"
