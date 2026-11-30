@@ -2068,14 +2068,20 @@ function getMarkets(match) {
 
     let homeWinToNil = 0;
     let awayWinToNil = 0;
-    for (let goals = 1; goals <= 10; goals++) {
-      homeWinToNil += poisson(model.expectedHome, goals) * poisson(model.expectedAway, 0);
-      awayWinToNil += poisson(model.expectedAway, goals) * poisson(model.expectedHome, 0);
+    let homeCleanSheet = 0;
+    let awayCleanSheet = 0;
+    for (const cell of goalDistribution.cells) {
+      const homeGoals = cell.hh + cell.sh;
+      const awayGoals = cell.ha + cell.sa;
+      if (homeGoals > 0 && awayGoals === 0) homeWinToNil += cell.probability;
+      if (awayGoals > 0 && homeGoals === 0) awayWinToNil += cell.probability;
+      if (awayGoals === 0) homeCleanSheet += cell.probability;
+      if (homeGoals === 0) awayCleanSheet += cell.probability;
     }
     markets.push({
       category: "Gol",
       name: "Model · Gol Yemeden Kazanır",
-      source: "Poisson modeli · sıfır gol yeme koşulu",
+      source: "Ortak skor dağılımı · sıfır gol yeme koşulu",
       samples: model.samples,
       outcomeCount: 2,
       outcomes: [
@@ -2086,12 +2092,12 @@ function getMarkets(match) {
     markets.push({
       category: "Gol",
       name: "Model · Gol Yemeden Kalır",
-      source: "Poisson modeli · rakibin gol atamama olasılığı",
+      source: "Ortak skor dağılımı · rakibin gol atamama olasılığı",
       samples: model.samples,
       outcomeCount: 2,
       outcomes: [
-        makeOutcome("Ev Sahibi", Math.exp(-model.expectedAway)),
-        makeOutcome("Deplasman", Math.exp(-model.expectedHome))
+        makeOutcome("Ev Sahibi", homeCleanSheet),
+        makeOutcome("Deplasman", awayCleanSheet)
       ]
     });
   }
