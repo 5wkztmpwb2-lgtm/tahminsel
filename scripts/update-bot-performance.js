@@ -384,8 +384,8 @@ const trackedMatchesWithOdds=new Set([...trackedGroups].map(key=>key.split("|")[
 file.summary={total:file.snapshots.length,pending:file.snapshots.filter(x=>x.status==="pending").length,settled:file.snapshots.filter(x=>x.status==="settled").length,correct:file.snapshots.filter(x=>x.result==="correct").length,wrong:file.snapshots.filter(x=>x.result==="wrong").length,createdThisRun:created,settledThisRun:settled,uniqueMatches:new Set(file.snapshots.map(x=>x.matchId)).size,sourceSummary,oddsMarketsTracked:file.snapshots.filter(x=>x.sourceProvider&&x.sourceProvider!=="Tahminsel").length,oneSidedOddsPicks:file.snapshots.filter(x=>x.oneSidedMarket===true).length,coverage:{upcomingMatches:upcoming.length,matchesInside12HourCutoff:allUpcoming.length-upcoming.length,skippedInsideCutoff,matchesWithOdds:matchesWithOddsSet.size,matchesWithTrackedOdds:trackedMatchesWithOdds.size,availableOddsGroups:availableGroups.size,trackedOddsGroups:trackedGroups.size,untrackedOddsGroups:Math.max(0,availableGroups.size-trackedGroups.size),oneSidedOddsGroups:oneSidedGroups.size,matchesWithAnyPick:new Set(snapshotsThisScope.map(s=>s.matchId)).size,matchesWithoutAnyPick:upcoming.filter(m=>!snapshotsThisScope.some(s=>String(s.matchId)===String(m.id))).length}};
 const performanceGroups=new Map();
 for(const row of file.snapshots){
- const key=[row.marketKey,row.point??"",row.sourceProvider||"Tahminsel",row.bookmaker||"",norm(row.description||"")].join("|");
- if(!performanceGroups.has(key))performanceGroups.set(key,{marketKey:row.marketKey,market:row.market,point:row.point??null,description:row.description||null,sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,total:0,correct:0,wrong:0,pending:0});
+ const key=[row.marketKey,row.point??"",row.selection||"",row.sourceProvider||"Tahminsel",row.bookmaker||"",norm(row.description||"")].join("|");
+ if(!performanceGroups.has(key))performanceGroups.set(key,{marketKey:row.marketKey,market:row.market,point:row.point??null,description:row.description||null,selection:row.selection||"",sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,total:0,correct:0,wrong:0,pending:0});
  const group=performanceGroups.get(key);
  group.total++;
  if(row.status==="settled"&&row.result==="correct")group.correct++;
@@ -394,10 +394,10 @@ for(const row of file.snapshots){
 }
 function performanceCategory(row){
  const value=norm([row.marketKey,row.settlementMarketKey,row.market,row.description,row.selection].join(" "));
- if(/player|oyuncu|anytimegoalscorer|firstgoalscorer|lastgoalscorer|playergoals|playerassists|playercards|player shots|oyuncugol|oyuncuasist|oyuncukart/.test(value))return "Oyuncu Bahisleri";
+ if(/player|oyuncu|anytimegoalscorer|firstgoalscorer|lastgoalscorer|playergoals|playerassists|playercards|playershots|oyuncugol|oyuncuasist|oyuncukart|assist|scorer/.test(value))return "Oyuncu Bahisleri";
  if(/corner|korner/.test(value))return "Korner";
- if(/yellowcard|redcard|totalcards|cards|kart|booking|bookings/.test(value))return "Kart";
- if(/shotsontarget|shotsongoal|totalshots|shots|sut/.test(value))return "Şut";
+ if(/yellowcard|redcard|totalcards|cards|kart|booking|bookings|card/.test(value))return "Kart";
+ if(/shotsontarget|shotsongoal|totalshots|shots|sut|sot/.test(value))return "Şut";
  if(/foul|faul/.test(value))return "Faul";
  if(/offside|ofsayt/.test(value))return "Ofsayt";
  if(/throwin|tac/.test(value))return "Taç";
@@ -430,7 +430,20 @@ const recent=[...file.snapshots].sort((a,b)=>String(b.createdAt||"").localeCompa
  sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,
  status:row.status,result:row.result||null,finalScore:row.finalScore||null,createdAt:row.createdAt
 }));
-write("bot-performance-summary.json",{version:2,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent});
+const reviewCutoff=Date.now()-24*60*60*1000;
+const matchReviews=[...new Map(matches.filter(m=>m&&m.id&&(m.completed===true||m.status==="post"||m.status==="Final")&&Number.isFinite(Number(m.homeScore))&&Number.isFinite(Number(m.awayScore))).map(m=>[String(m.id),m])).values()]
+ .map(match=>{
+  const completedAt=Date.parse(match.completedAt||match.archivedAt||"")||((Date.parse(match.date||"")||0)+4*60*60*1000);
+  if(!completedAt||completedAt>Date.now()||completedAt<reviewCutoff)return null;
+  const picks=file.snapshots.filter(row=>String(row.matchId)===String(match.id)).map(row=>({
+   marketKey:row.marketKey,market:row.market,point:row.point??null,description:row.description||null,
+   selection:row.selection,sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,
+   odds:row.odds??null,probability:row.probability,status:row.status,result:row.result||null,
+   finalScore:row.finalScore||null
+  }));
+  return {matchId:String(match.id),home:match.home,away:match.away,league:match.leagueName||match.league||"",completedAt:new Date(completedAt).toISOString(),finalScore:String(match.homeScore)+":"+String(match.awayScore),picks};
+ }).filter(Boolean).sort((a,b)=>String(b.completedAt).localeCompare(String(a.completedAt)));
+write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent,matchReviews});
 write("bot-performance.json",file);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
