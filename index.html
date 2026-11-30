@@ -2519,35 +2519,16 @@ function renderMatch() {
     return decision.category || "Diğer";
   }
   const botCategoryOrder = ["Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
-  // Bot ekranı yalnızca oranlı pazarları değil, modelin değerlendirdiği tüm pazarları kapsar.
-  // Böylece korner/kart gibi model kararları kaybolmaz; sağlayıcının sunduğu taç vb.
-  // fakat model kararı bulunmayan pazarlar da "SON SEÇİM YOK" olarak görünür.
-  const botMarketRows = botDecisions.map(decision => ({
-    category: botDecisionCategory(decision),
-    market: decision.market || "Bahis pazarı",
-    pick: decision.pick ? { selection: decision.pick.selection } : null,
-    point: decision.point ?? decision.pick?.point ?? null,
-    source: "model"
-  }));
-  const botMarketIdentity = row =>
-    botDecisionCategory(row) + "|" +
-    normalizeTeam(row.market).replace(/\\s+/g, " ") + "|" +
-    (row.point === null || row.point === undefined ? "" : String(Number(row.point)));
-  const knownBotMarkets = new Set(botMarketRows.map(botMarketIdentity));
-  visibleMarkets.forEach(market => {
-    const row = {
-      category: botDecisionCategory({ category: market.category, market: market.name }),
-      market: market.name || market.category || "Bahis pazarı",
-      point: market.point ?? null,
-      pick: null,
-      source: "provider"
-    };
-    const identity = botMarketIdentity(row);
-    if (!knownBotMarkets.has(identity)) {
-      botMarketRows.push(row);
-      knownBotMarkets.add(identity);
-    }
-  });
+  // Yalnızca bu maçta mevcut verilerle gerçek bir seçim üretebilen pazarları göster.
+  // Seçim üretilemeyen veya veri desteği bulunmayan pazarlar ekranda hiç yer almaz.
+  const botMarketRows = botDecisions
+    .filter(decision => decision.pick && decision.pick.selection)
+    .map(decision => ({
+      category: botDecisionCategory(decision),
+      market: decision.market || "Bahis pazarı",
+      pick: { selection: decision.pick.selection },
+      point: decision.point ?? decision.pick?.point ?? null
+    }));
   const botDecisionGroups = [...new Set([
     ...botCategoryOrder.filter(category => botMarketRows.some(item => item.category === category)),
     ...botMarketRows.map(item => item.category).filter(category => !botCategoryOrder.includes(category))
