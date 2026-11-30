@@ -23,15 +23,17 @@ function number(value) {
 function dateValue(value) {
   if (!value) return NaN;
   const raw = String(value).trim();
-  let ms = Date.parse(raw);
-  if (Number.isFinite(ms)) return ms;
 
-  // Common football CSV formats: DD/MM/YY and DD/MM/YYYY.
-  const match = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
-  if (!match) return NaN;
-  let year = Number(match[3]);
-  if (year < 100) year += year >= 70 ? 1900 : 2000;
-  return Date.UTC(year, Number(match[2]) - 1, Number(match[1]), 12);
+  // Parse DD/MM/YY explicitly before Date.parse (which is locale-dependent).
+  const dayFirst = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);
+  if (dayFirst) {
+    let year = Number(dayFirst[3]);
+    if (year < 100) year += year >= 70 ? 1900 : 2000;
+    return Date.UTC(year, Number(dayFirst[2]) - 1, Number(dayFirst[1]), 12);
+  }
+
+  const ms = Date.parse(raw);
+  return Number.isFinite(ms) ? ms : NaN;
 }
 
 function normalizeTeam(value) {
