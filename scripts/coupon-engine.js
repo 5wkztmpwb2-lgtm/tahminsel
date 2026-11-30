@@ -270,7 +270,7 @@
     const keep = [];
     const moved = [];
     for (const coupon of store.coupons || []) {
-      if (String(coupon.date || "").slice(0,7) < month) moved.push(coupon);
+      if (String(coupon.date || "").slice(0,7) < month && coupon.status === "settled") moved.push(coupon);
       else keep.push(coupon);
     }
     store.coupons = keep;
