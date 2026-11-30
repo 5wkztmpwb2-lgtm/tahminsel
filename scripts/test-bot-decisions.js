@@ -346,7 +346,7 @@ assert.equal(closeDecision[0].valueQualified, false);
 // 15. İY/MS dokuzlu kombinasyon pazarı ve yüksek oranlı sürpriz seçimi.
 const htftNames = ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"];
 const htftProbabilities = [40, 5, 3, 15, 10, 5, 8, 5, 9];
-const htftOdds = [3.0, 7.0, 12.0, 7.0, 8.0, 18.0, 15.0, 15.0, 5.5];
+const htftOdds = [2.3, 7.0, 12.0, 7.0, 8.0, 18.0, 15.0, 15.0, 5.5];
 const htft = Bot.joinModelAndOdds(
   [{
     category: "İY/MS",
