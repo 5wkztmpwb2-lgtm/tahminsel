@@ -8,7 +8,7 @@
 | Kaynak | Deneme | Sonuç | Üretim kararı |
 |---|---|---|---|
 | BSD | Kimlik doğrulamalı API; fikstür, oran ve tamamlanmış maç istatistik örneği | Başarılı. Son rapor 13:56 UTC: 30 etkinlik örneği, genel oran akışında 100 satır; tamamlanmış örnek maçta takım/ilk yarı/ikinci yarı/xG/şut haritası mevcut. Kontrol edilen 15 yaklaşan maçın hiçbirinde oran yayımlanmamış; genel akışta oran var | Fikstür/pazar/oran için tek ana kaynak olarak kalır |
-| FootyStats | Belgelenmiş demo lig listesi ve 2024/25 EPL maç-istatistik endpoint'i; gerçek hesap anahtarı kontrolü | Lig listesi: HTTP 200, 1.745 kayıt. Maç endpoint'i: HTTP 200, 5 örnek maç; gol, korner, ofsayt, kart, şut, faul, topa sahip olma ve ilk yarı alanları döndü. `FOOTYSTATS_API_KEY` tanımlı değil | Demo örneği yalnızca şema/alan testidir. Oran alanları tamamen dışlanacak; gerçek hesap/plan ve hak kontrolü olmadan üretime alınmayacak |
+| FootyStats | Belgelenmiş demo lig listesi ve 2024/25 EPL maç-istatistik endpoint'i; gerçek hesap anahtarı kontrolü | Lig listesi: HTTP 200, 1.745 kayıt. Maç endpoint'i: HTTP 200, 5 örnek maç; gol, korner, ofsayt, kart, şut, faul, topa sahip olma ve ilk yarı alanları döndü. `FOOTYSTATS_API_KEY` tanımlı değil | Demo örneği yalnızca şema/alan testidir. Beş maçın tarihleri 16–17.08.2024; mevcut arşiv 30.10.2026–05.12.2026 aralığında olduğundan tarihsel kesişim yok ve maç eşleşme oranı ölçülemedi. Dönen oran alanları normalizer tarafından dışlanır; gerçek hesap/plan ve hak kontrolü olmadan üretime alınmayacak |
 | StatsBomb Open Data | Resmî açık veri deposundaki competitions.json | HTTP 200, geçerli JSON, 80 yarışma-sezon kaydı | Tarihsel araştırma/backtest alanı; canlı veri kaynağı değil |
 | API-Football | Resmî durum endpoint'i | Atlandı: `API_FOOTBALL_KEY` tanımlı değil | Anahtar eklenene kadar test bekliyor |
 | Highlightly | Resmî lig endpoint'i | Atlandı: `HIGHLIGHTLY_API_KEY` tanımlı değil | Anahtar eklenene kadar test bekliyor |
@@ -20,9 +20,15 @@
 | Livesport | Ana sayfa erişimi | HTTP 200; bu API bağlantısı değildir | Önceki eşleşme testleri ayrı tutulur; resmî API/izin doğrulanmadan yeni otomatik çekim yok |
 | FotMob | Ana sayfa erişimi | HTTP 200; bu API bağlantısı değildir | Resmî API doğrulanmadı; undocumented endpoint entegrasyonu yok |
 
+## Arşiv ve eşleşme değerlendirmesi
+
+- Mevcut maç arşivi 30.10.2026–05.12.2026 aralığında; son kapsam testinde istatistik kapsaması %93,58 ve yinelenen maç anahtarı sayısı 0.
+- FootyStats demo maçları 2024/25 sezonundan geldiği için mevcut arşivle tarihsel kesişim yok. Bu nedenle 0/5 eşleşme bir isim eşleştirme başarısızlığı olarak yorumlanmamalı; aynı tarih aralığına ait gerçek hesap verisi gelmeden eşleşme kalitesi ölçülemez.
+
 ## Otomatik test sonuçları
 
 - Sağlayıcı kayıt defteri, tekilleştirme, kaynak önceliği, çakışma işaretleme ve xG model ayrımı testleri: **PASS**.
+- FootyStats normalizer: **PASS**; ev/deplasman yönü korunuyor, ilk yarı ve maç sonu skorları ayrılıyor, eksik değer sıfıra çevrilmiyor ve oran alanları dışarıda bırakılıyor.
 - Ana uygulama otomatik test paketi: **PASS**.
 - Harici kaynak bağlantı denetimi: **PASS** (anahtarsız kaynaklar açıkça atlandı; sayfa erişimi API başarısı olarak sayılmadı).
 - Üretim veri havuzuna yeni sağlayıcı kaydı eklenmedi.
