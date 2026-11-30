@@ -1587,10 +1587,14 @@ function getOddsMarkets(match, modelMarkets) {
 
   if (!matchingResults.length) return [];
 
-  // BSD, iddaa ve diğer sağlayıcılardan gelen gerçek seçenekler tek havuzda birleştirilir.
+  // Nesine oranı varsa doğrudan Nesine fiyatını kullan; yoksa diğer gerçek kaynaklara dön.
+  const hasNesine = matchingResults.some(result =>
+    (result.bookmakers || []).some(book => normalizeTeam(book.name) === normalizeTeam("Nesine"))
+  );
   const aggregate = new Map();
   for (const result of matchingResults) {
     for (const sourceBook of result.bookmakers || []) {
+      if (hasNesine && normalizeTeam(sourceBook.name) !== normalizeTeam("Nesine")) continue;
     for (const sourceMarket of sourceBook.markets || []) {
       for (const sourceOutcome of sourceMarket.outcomes || []) {
         const point = sourceOutcome.point ?? null;
@@ -1634,7 +1638,7 @@ function getOddsMarkets(match, modelMarkets) {
     });
   }
   const averageBook = {
-    name: "Ortalama piyasa oranı",
+    name: hasNesine ? "Nesine" : "Diğer sağlayıcılar",
     markets: [...averagedMarkets.values()]
   };
 
@@ -1827,8 +1831,8 @@ function getOddsMarkets(match, modelMarkets) {
         output.push({
           category,
           name: displayName || providerName || `Gerçek Oran · ${realMarket.key}`,
-          source: "Kaynakların ortalama oranı",
-          bookmaker: "Kaynakların ortalama oranı",
+          source: hasNesine ? "Nesine oranı" : "Gerçek sağlayıcı oranı",
+          bookmaker: hasNesine ? "Nesine" : "Gerçek sağlayıcı",
           market_key: realMarket.key,
           model_name: modelName,
           point,
