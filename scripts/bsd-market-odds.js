@@ -5,7 +5,7 @@ const BASE = "https://sports.bzzoiro.com/api/v2";
 const API_KEY = process.env.BSD_API_KEY;
 const HOURS_AHEAD = 72;
 const RETRY_AFTER_MS = 90 * 60 * 1000;
-const PARSER_VERSION = 4;
+const PARSER_VERSION = 5;
 
 const dataDir = path.join(process.cwd(), "data");
 const latestPath = path.join(dataDir, "latest.json");
@@ -55,6 +55,13 @@ function normalizeOutcome(rawOutcome, key, match, row = {}) {
   const home = ["home", "home win", "1", "local", "casa", "domicile", "heim", "equipo local", "squadra di casa"].includes(value);
   const away = ["away", "away win", "2", "visitor", "visiting", "visitante", "ospite", "trasferta", "auswaerts", "equipo visitante"].includes(value);
   const draw = ["draw", "tie", "x", "empate", "pareggio", "nul", "remis", "unentschieden"].includes(value);
+
+  // Translate common selection words even when the provider market is unknown.
+  if (["over", "more than", "mas de", "oltre", "piu di", "piu", "superior", "acima de", "uber", "plus", "above", "sopra"].includes(value)) return "Üst";
+  if (["under", "less than", "menos de", "meno di", "sotto", "inferior", "abaixo de", "unter", "minus", "below"].includes(value)) return "Alt";
+  if (["yes", "y", "true", "var", "evet", "si", "oui", "ja", "sim", "оба"].includes(value)) return "Var";
+  if (["no", "n", "false", "yok", "hayir", "non", "nein", "nao"].includes(value)) return "Yok";
+  if (draw && (key.startsWith("h2h_3_way") || key.startsWith("bsd_"))) return "Beraberlik";
 
   if (["h2h_3_way", "h2h_3_way_h1", "h2h_3_way_h2", "draw_no_bet", "clean_sheet", "win_to_nil"].includes(key)) {
     if (home) return match.home;
