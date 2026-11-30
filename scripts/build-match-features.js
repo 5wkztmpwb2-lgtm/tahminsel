@@ -221,6 +221,49 @@ function teamProfile(index, teamName, kickoffMs, venue) {
   };
 }
 
+function buildEloRating(rows, kickoffMs, homeTeam, awayTeam) {
+  const matches = rows.map(metricRow)
+    .filter(row => row.dateMs < kickoffMs && row.homeGoals !== null && row.awayGoals !== null)
+    .sort((a, b) => a.dateMs - b.dateMs);
+  const ratings = new Map();
+  const counts = new Map();
+  const getRating = team => ratings.has(team) ? ratings.get(team) : 1500;
+  for (const match of matches) {
+    const home = match.home;
+    const away = match.away;
+    const homeRating = getRating(home);
+    const awayRating = getRating(away);
+    const expectedHome = 1 / (1 + Math.pow(10, (awayRating - (homeRating + 60)) / 400));
+    const actualHome = match.homeGoals > match.awayGoals ? 1 : match.homeGoals === match.awayGoals ? 0.5 : 0;
+    const goalDifference = Math.abs(match.homeGoals - match.awayGoals);
+    const marginMultiplier = goalDifference
+      ? Math.log(goalDifference + 1) * (2.2 / (2.2 + 0.001 * Math.abs(homeRating - awayRating)))
+      : 1;
+    const change = 24 * marginMultiplier * (actualHome - expectedHome);
+    ratings.set(home, homeRating + change);
+    ratings.set(away, awayRating - change);
+    counts.set(home, (counts.get(home) || 0) + 1);
+    counts.set(away, (counts.get(away) || 0) + 1);
+  }
+  const homeKey = normalizeTeam(homeTeam);
+  const awayKey = normalizeTeam(awayTeam);
+  const homeId = [...ratings.keys()].find(team => team === homeKey) || homeKey;
+  const awayId = [...ratings.keys()].find(team => team === awayKey) || awayKey;
+  const homeRating = getRating(homeId);
+  const awayRating = getRating(awayId);
+  const adjustedDifference = homeRating + 60 - awayRating;
+  return {
+    homeRating: Number(homeRating.toFixed(1)),
+    awayRating: Number(awayRating.toFixed(1)),
+    homeAdvantagePoints: 60,
+    adjustedDifference: Number(adjustedDifference.toFixed(1)),
+    expectedHomeScore: Number((1 / (1 + Math.pow(10, -adjustedDifference / 400))).toFixed(4)),
+    homeSamples: counts.get(homeId) || 0,
+    awaySamples: counts.get(awayId) || 0,
+    historicalMatches: matches.length
+  };
+}
+
 function buildLeagueBaseline(rows, kickoffMs) {
   const matches = rows.map(metricRow).filter(row =>
     row.dateMs < kickoffMs && row.homeGoals !== null && row.awayGoals !== null
@@ -354,6 +397,7 @@ function buildFeatures(latest, archive) {
       home,
       away,
       leagueBaseline: buildLeagueBaseline([...dedupe.values()], kickoffMs),
+      elo: buildEloRating([...dedupe.values()], kickoffMs, match.home, match.away),
       headToHead: h2h,
       dataQuality: {
         homeHistoricalMatches: home.totalHistoricalMatches,
@@ -368,7 +412,7 @@ function buildFeatures(latest, archive) {
   }
   return {
     generatedAt: new Date().toISOString(),
-    engineVersion: "1.5.0-data-coverage",
+    engineVersion: "1.6.0-elo-strength",
     fixtureCount: fixtures.length,
     leagues: Object.keys(coverage).length,
     fixturesByLeague: coverage,
@@ -402,5 +446,6 @@ module.exports = {
   toTeamRecord,
   summarize,
   buildLeagueBaseline,
+  buildEloRating,
   buildFeatures
 };
