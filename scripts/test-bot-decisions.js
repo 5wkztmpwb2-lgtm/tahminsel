@@ -357,10 +357,14 @@ const htft = Bot.joinModelAndOdds(
       model_probability: htftProbabilities[index]
     }))
   }],
-  oddsData("halftime_fulltime", htftNames.map((name, index) => ({
+  oddsData("halftime_fulltime", [
+    "Home/Home", "Home/Draw", "Home/Away",
+    "Draw/Home", "Draw/Draw", "Draw/Away",
+    "Away/Home", "Away/Draw", "Away/Away"
+  ].map((name, index) => ({
     name,
     price: htftOdds[index]
-  }))),
+  })),
   match
 );
 assert.equal(htft.length, 1);
