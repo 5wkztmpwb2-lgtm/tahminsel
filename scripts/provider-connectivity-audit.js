@@ -69,6 +69,14 @@ async function benchmarkFootyStatsArchiveLink() {
   const rows = Array.isArray(payload?.data) ? payload.data : [];
   const archive = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "match-archive.json"), "utf8"));
   const archived = Array.isArray(archive.matches) ? archive.matches : [];
+  const sampleTimes = rows.map(row => numberOrNull(row.date_unix) * 1000).filter(Number.isFinite);
+  const archiveTimes = archived.map(item => Date.parse(item.date || "")).filter(Number.isFinite);
+  const sampleMin = sampleTimes.length ? Math.min(...sampleTimes) : null;
+  const sampleMax = sampleTimes.length ? Math.max(...sampleTimes) : null;
+  const archiveMin = archiveTimes.length ? Math.min(...archiveTimes) : null;
+  const archiveMax = archiveTimes.length ? Math.max(...archiveTimes) : null;
+  const temporalOverlap = sampleMin !== null && archiveMin !== null &&
+    sampleMin <= archiveMax && sampleMax >= archiveMin;
   const matches = rows.map(row => {
     const kickoff = numberOrNull(row.date_unix);
     const home = normalizeTeamName(row.home_name);
@@ -86,11 +94,17 @@ async function benchmarkFootyStatsArchiveLink() {
   const matched = matches.filter(item => item.matched).length;
   return {
     provider: "footyStats_bsd_archive_match_link",
-    status: "benchmark_completed",
+    status: temporalOverlap ? "benchmark_completed" : "no_temporal_overlap",
     sampleCount: matches.length,
     matchedCount: matched,
     unmatchedCount: matches.length - matched,
-    matchRatePercent: matches.length ? Number((matched * 100 / matches.length).toFixed(1)) : 0,
+    matchRatePercent: temporalOverlap && matches.length ? Number((matched * 100 / matches.length).toFixed(1)) : null,
+    sampleDateRange: sampleMin === null ? null : {
+      first: new Date(sampleMin).toISOString(), last: new Date(sampleMax).toISOString()
+    },
+    archiveDateRange: archiveMin === null ? null : {
+      first: new Date(archiveMin).toISOString(), last: new Date(archiveMax).toISOString()
+    },
     matchingRule: "home/away orientation + normalized team names + kickoff within 36 hours"
   };
 }
