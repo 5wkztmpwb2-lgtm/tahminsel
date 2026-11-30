@@ -19,6 +19,12 @@ const store = read("coupons.json", { version: 1, generatedAt: null, coupons: [],
 store.coupons = Array.isArray(store.coupons) ? store.coupons : [];
 store.archive = Array.isArray(store.archive) ? store.archive : [];
 const snapshots = Array.isArray(performance.snapshots) ? performance.snapshots : [];
+const snapshotsByMatchId = new Map();
+for (const row of snapshots) {
+  const matchId = String(row.matchId);
+  if (!snapshotsByMatchId.has(matchId)) snapshotsByMatchId.set(matchId, []);
+  snapshotsByMatchId.get(matchId).push(row);
+}
 function countryFromLeague(league) {
   const label = String(league || "").trim();
   const separator = label.indexOf(" · ");
@@ -51,8 +57,7 @@ for (const row of snapshots) {
 }
 
 const candidates = engine.collectCandidates([...matchMap.values()], match => {
-  return snapshots.filter(row =>
-    String(row.matchId) === String(match.id) &&
+  return (snapshotsByMatchId.get(String(match.id)) || []).filter(row =>
     row.status === "pending" &&
     row.probabilitySource === "Tahminsel istatistik modeli" &&
     Number(row.odds) > 1 &&
@@ -125,7 +130,7 @@ if (created.length) store.coupons.push(...created);
 for (const collection of [store.coupons, store.archive]) {
   for (const coupon of collection) {
     for (const pick of coupon.picks || []) {
-      const snapshot = snapshots.find(row => String(row.matchId) === String(pick.matchId));
+      const snapshot = (snapshotsByMatchId.get(String(pick.matchId)) || []).find(row => row.country || row.countryName || row.leagueName || row.league) || null;
       const leagueLabel = pick.league || snapshot?.leagueName || snapshot?.league || "";
       const country = pick.country || snapshot?.country || snapshot?.countryName || countryFromLeague(leagueLabel);
       if (!String(pick.country || "").trim()) pick.country = country;
@@ -134,6 +139,15 @@ for (const collection of [store.coupons, store.archive]) {
   }
 }
 
+const settledSnapshotByPickKey = new Map();
+for (const row of snapshots) {
+  if (row.status !== "settled" || !["correct", "wrong"].includes(row.result)) continue;
+  const key = [
+    String(row.matchId), String(row.marketKey || row.settlementMarketKey || ""),
+    String(row.selection || ""), String(row.sourceProvider || "")
+  ].join("|");
+  settledSnapshotByPickKey.set(key, row);
+}
 let settled = 0;
 for (const collection of [store.coupons, store.archive]) {
   for (let i = 0; i < collection.length; i++) {
@@ -142,13 +156,10 @@ for (const collection of [store.coupons, store.archive]) {
     const results = {};
     let complete = true;
     for (const pick of coupon.picks || []) {
-      const snapshot = snapshots.find(row =>
-        String(row.matchId) === String(pick.matchId) &&
-        String(row.marketKey || row.settlementMarketKey || "") === String(pick.marketKey || "") &&
-        String(row.selection || "") === String(pick.selection || "") &&
-        String(row.sourceProvider || "") === String(pick.provider || "") &&
-        row.status === "settled"
-      );
+      const snapshot = settledSnapshotByPickKey.get([
+        String(pick.matchId), String(pick.marketKey || ""),
+        String(pick.selection || ""), String(pick.provider || "")
+      ].join("|"));
       if (!snapshot || !["correct", "wrong"].includes(snapshot.result)) {
         complete = false;
         break;
