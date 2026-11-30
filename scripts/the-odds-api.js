@@ -8,7 +8,7 @@ const LATEST = path.join(DATA, "latest.json");
 const ODDS = path.join(DATA, "market-odds.json");
 const STATE = path.join(DATA, "the-odds-api-state.json");
 const API_KEY = process.env.THE_ODDS_API_KEY || "";
-const REFRESH_MS = 8 * 60 * 60 * 1000;
+const REFRESH_MS = 12 * 60 * 60 * 1000;
 const TARGETS = [
   { league: "den.1", sport: "soccer_denmark_superliga" },
   { league: "nor.1", sport: "soccer_norway_eliteserien" }
@@ -37,7 +37,7 @@ function buildBookmakers(event) {
     updatedAt: book.last_update || null,
     markets: (book.markets || []).map(market => ({
       key: market.key,
-      name: market.key === "h2h" ? "Maç Sonucu" : market.key === "totals" ? "Toplam Gol" : market.key,
+      name: market.key === "h2h" ? "Maç Sonucu" : market.key === "spreads" ? "Handikap" : market.key === "totals" ? "Toplam Gol" : market.key,
       updatedAt: market.last_update || book.last_update || null,
       outcomes: (market.outcomes || []).map(outcome => {
         const raw = String(outcome.name || "");
@@ -47,6 +47,9 @@ function buildBookmakers(event) {
           name = raw === event.home_team ? "Ev Sahibi" :
             raw === event.away_team ? "Deplasman" :
             raw.toLowerCase() === "draw" ? "Beraberlik" : raw;
+        } else if (market.key === "spreads") {
+          name = raw === event.home_team ? "Ev Sahibi" : raw === event.away_team ? "Deplasman" : raw;
+          if (point != null) name += " " + (point > 0 ? "+" : "") + String(point).replace(".", ",");
         } else if (market.key === "totals") {
           name = raw.toLowerCase() === "over" ? "Üst" : raw.toLowerCase() === "under" ? "Alt" : raw;
         }
@@ -67,7 +70,7 @@ async function fetchLeague(sport) {
   const params = new URLSearchParams({
     apiKey: API_KEY,
     regions: "eu",
-    markets: "h2h,totals",
+    markets: "h2h,spreads,totals",
     oddsFormat: "decimal",
     dateFormat: "iso"
   });
