@@ -40,12 +40,19 @@ async function main() {
           }
         }
       } else console.log("NESİNE ÖRNEK", label, body.slice(0, 500));
-    } catch (error) { console.log("NESİNE ENDPOINT HATA", label, error.message); }
+      return parsed;
+    } catch (error) { console.log("NESİNE ENDPOINT HATA", label, error.message); return null; }
   };
-  await probeEndpoint("GetUpcomingEvents", "https://bulten.nesine.com/api/bulten/GetUpcomingEvents");
-  await probeEndpoint("GetPreBulten CDN sport 1", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=-1");
-  await probeEndpoint("GetPreBulten SG sport 1", "https://bulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=-1");
-  await probeEndpoint("GetPreBultenDelta CDN", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBultenDelta?sportId=1&oddVersion=0&eventVersion=0&marketVersion=0&nsnIds=-1");
+  const upcoming = await probeEndpoint("GetUpcomingEvents", "https://bulten.nesine.com/api/bulten/GetUpcomingEvents");
+  const soccerIds = Array.isArray(upcoming && upcoming.d)
+    ? upcoming.d.filter(event => Number(event.TYPE) === 1).map(event => event.NID || event.C).slice(0, 25)
+    : [];
+  console.log("NESİNE FUTBOL EVENT ID:", soccerIds.join("_"));
+  if (soccerIds.length) {
+    const ids = encodeURIComponent(soccerIds.join("_"));
+    await probeEndpoint("GetPreBulten CDN selected events", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=" + ids);
+    await probeEndpoint("GetPreBulten SG selected events", "https://bulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=" + ids);
+  }
   const scripts = [...html.matchAll(/<script[^>]+src=["\']([^"\']+)["\']/gi)]
     .map(match => new URL(match[1], PAGE).href)
     .filter((url, index, all) => all.indexOf(url) === index).slice(0, 80);
