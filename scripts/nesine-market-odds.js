@@ -80,6 +80,10 @@ async function main() {
   const results = (odds.results || []).filter(row => row.sourceProvider !== "Nesine");
   const now = Date.now();
   const horizon = now + 7 * 24 * 60 * 60 * 1000;
+  const typeCounts = {};
+  for (const event of events) typeCounts[String(event.TYPE)] = (typeCounts[String(event.TYPE)] || 0) + 1;
+  console.log("NESİNE EVENT DAĞILIMI:", JSON.stringify(typeCounts), "EA:", events.length);
+  console.log("NESİNE İLK FUTBOL EVENT ÖRNEKLERİ:", JSON.stringify(events.filter(event => Number(event.TYPE) === 1).slice(0, 5).map(event => ({ C:event.C, TYPE:event.TYPE, HN:event.HN, AN:event.AN, D:event.D, T:event.T, ESD:event.ESD, ED:event.ED }))));
   const matched = [];
   let footballEvents = 0, marketCount = 0, outcomeCount = 0, addedFixtures = 0;
 
