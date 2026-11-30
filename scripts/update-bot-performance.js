@@ -291,7 +291,7 @@ function picksFor(match,feature,rows,insights){
    bookmaker:row.bookmaker,
    scoreOutcomes:row.scoreOutcomes || [],
    probabilitySource:"Tahminsel istatistik modeli",
-   sourceIdentity:"model"
+   sourceIdentity:"model|other"
   };
  });
  return [...modelRowsWithOdds,...firstHalfOtherRows,...providerRows,...playerPicks];
