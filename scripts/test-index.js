@@ -111,6 +111,7 @@ assert.match(html, /matchFeatureDataLoadedAt >= 6 \* 60 \* 60 \* 1000/, "İstati
 assert.match(html, /TAHMİNSEL İSTATİSTİK MOTORU/, "Maç detayında gelişmiş istatistik paneli yok.");
 assert.match(html, /venueLast10/, "İç saha ve deplasman profilleri gösterilmiyor.");
 assert.match(html, /feature\.leagueBaseline/, "Lig ortalamaları maç analizine bağlanmıyor.");
+assert.match(html, /feature\.elo\.homeRating/, "Elo takım güç puanları maç detayında gösterilmiyor.");
 assert.match(html, /firstHalfOver05/, "İlk yarı gol sıklığı göstergesi eksik.");
 assert.match(html, /secondHalfOver05/, "İkinci yarı gol sıklığı göstergesi eksik.");
 assert.match(html, /navigator\.serviceWorker\.register\("\.\/sw\.js"\)/, "Uygulama çevrimdışı/PWA desteğini kaydetmiyor.");
