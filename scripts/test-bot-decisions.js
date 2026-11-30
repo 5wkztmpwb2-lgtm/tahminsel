@@ -418,12 +418,12 @@ for (const [marketKey, name, selection] of [
 }
 
 for (const [name, key, category] of [
-  ["Maç Toplam Şut", "total_shots", "Şut"],
-  ["İsabetli Şut", "shots_on_target", "Şut"],
-  ["Maç Toplam Faul", "total_fouls", "Faul"],
-  ["Toplam Sarı Kart", "total_yellow_cards", "Kart"],
-  ["Ev Sahibi Korner", "home_corners", "Korner"],
-  ["Deplasman Korner", "away_corners", "Korner"]
+  ["Maç Toplam Şut", "model_only_total_shots", "Şut"],
+  ["İsabetli Şut", "model_only_shots_on_target", "Şut"],
+  ["Maç Toplam Faul", "model_only_total_fouls", "Faul"],
+  ["Toplam Sarı Kart", "alternate_totals_cards", "Kart"],
+  ["Ev Sahibi Korner", "alternate_team_totals_corners", "Korner"],
+  ["Deplasman Korner", "alternate_team_totals_corners", "Korner"]
 ]) {
   const modelOnly = Bot.joinModelAndOdds(
     [{
