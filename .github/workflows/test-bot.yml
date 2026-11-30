@@ -31,6 +31,7 @@ jobs:
         run: |
           node --check scripts/update-data.js
           node --check scripts/merge-bsd-fixtures.js
+          node --check scripts/test-merge-bsd-fixtures.js
           node --check scripts/enrich-bsd-league-stats.js
           node --check scripts/discover-markets.js
           node --check scripts/report-market-counts.js
@@ -72,6 +73,9 @@ jobs:
 
       - name: Takım adı ülke ve lig çözümleme testleri
         run: node scripts/test-team-league-identity.js
+
+      - name: BSD fikstür ülke ve lig metadata testleri
+        run: node scripts/test-merge-bsd-fixtures.js
 
       - name: Nesine pazar sözlüğü ve eski kayıt onarımı
         run: node scripts/test-nesine-market-groups.js
