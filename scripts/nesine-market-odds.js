@@ -291,4 +291,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets };
+module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf };
