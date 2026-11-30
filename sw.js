@@ -33,7 +33,7 @@ self.addEventListener("fetch", event => {
       try {
         const response = await fetch(request);
         const length = Number(response.headers.get("content-length") || 0);
-        if (response.ok && (!length || length <= 12 * 1024 * 1024)) {
+        if (response.ok && (!length || length <= 16 * 1024 * 1024)) {
           await cache.put(request, response.clone());
         }
         return response;
