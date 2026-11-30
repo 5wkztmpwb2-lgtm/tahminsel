@@ -255,6 +255,21 @@ async function main() {
       date_to: today
     });
     const rows = Array.isArray(statsHistory[slug]) ? statsHistory[slug] : [];
+    let rowsEnriched = 0;
+    let archiveEnriched = 0;
+    // Reapply cached BSD values after update-data rebuilds the CSV-backed history.
+    for (const event of events) {
+      const cached = attempts[String(event.id)];
+      if (cached?.status !== "success" || !cached.values) continue;
+      const row = rows.find(item => sameFixture(item, event));
+      if (row) {
+        const replayed = enrichHistoryRow(row, cached.values, cached.attemptedAt);
+        Object.assign(row, replayed.row);
+        rowsEnriched += replayed.filled;
+      }
+      const archiveMatch = archiveMatches.find(match => match.leagueSlug === slug && sameFixture(match, event));
+      if (archiveMatch && mergeArchiveStatistics(archiveMatch, event, cached.values, cached.attemptedAt)) archiveEnriched++;
+    }
     const candidates = events.filter(event => {
       const row = rows.find(item => sameFixture(item, event));
       return row && !hasRecentAttempt(row, Date.now(), attempts[String(event.id)]) &&
@@ -264,13 +279,12 @@ async function main() {
       const payload = await getJSON("/events/" + encodeURIComponent(event.id) + "/stats/");
       return { event, values: statsFields(payload) };
     }, 4);
-    let rowsEnriched = 0;
-    let archiveEnriched = 0;
     const fetchedAt = new Date().toISOString();
     for (const result of results) {
       attempts[String(result.event.id)] = {
         league: slug, attemptedAt: fetchedAt, status: "success",
         fieldsReturned: Object.values(result.values).filter(value => value !== null).length,
+        values: result.values,
         home: eventTeam(result.event, "home"), away: eventTeam(result.event, "away"), date: eventDate(result.event)
       };
       const row = rows.find(item => sameFixture(item, result.event));
