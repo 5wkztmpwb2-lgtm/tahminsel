@@ -2749,7 +2749,7 @@ function renderMatch() {
   <div class="market-browser-heading"><span>BAHİS KATEGORİLERİ</span><b>${visibleMarkets.reduce((n,m) => n + (m.outcomes || []).length,0)} gerçek seçenek</b></div>
   <div class="tabs">${categories.map(category => '<button class="tab ' + (selectedCategory === category ? 'active' : '') + '" onclick="selectCategory(\'' + safe(category) + '\')">' + safe(category) + '</button>').join("")}</div>
 </div>
-<div class="market-note">Nesine gerçek oranları · Bot tercihleri ilgili kategori altında gösterilir. Yalnızca kaynakların sunduğu gerçek bahis seçenekleri listelenir.</div>
+<div class="market-note">Gerçek oranlar sağlayıcıdan gelir. Ortak gol modelinden türetilen seçenekler ayrıca gösterilir; sağlayıcı oranı yoksa “Oran yok” olarak belirtilir.</div>
 ${
         filtered.length
           ? filtered.map(market => `
@@ -2850,9 +2850,8 @@ ${
       </section>
 
       <div class="notice">
-        Bu ekranda yalnızca veri kaynaklarının maç için gönderdiği gerçek bahis seçenekleri ve oranları gösterilir.
-        Oranlar, eşleşen aynı bahis seçeneği için kaynaklardan alınan ortalama değerlerdir.
-        Botun model verisi veya seçim kararı, API'den gelen pazarları ve seçenekleri gizlemez.
+        Sağlayıcıdan gelen gerçek bahis seçenekleri ve oranları, ortak gol modelinden türetilen model seçeneklerinden ayrı tutulur.
+        Oranlar yalnızca eşleşen sağlayıcı seçeneklerinden alınır; model-only seçeneklerde oran alanı boş bırakılır.
         Model verisi yetersiz olan seçeneklerde bot tahmin uydurmaz.
       </div>
     </div>
