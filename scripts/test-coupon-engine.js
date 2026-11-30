@@ -21,10 +21,16 @@ assert.match(performanceSource,/isAwayFirstHalfGoals/);
 assert.match(performanceSource,/sideMatches/);
 assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
 assert.match(performanceSource,/isBothHalvesBtts/);
+assert.match(performanceSource,/hayirhayir/);
+assert.match(performanceSource,/candidateSelection="Yok"/);
 
 assert.equal(engine.classify({market:"İlk Yarı/Maç Sonucu",market_key:"odds:nesine_market_90",pick:{selection:"1/1"}}),"iyms");
 assert.equal(engine.classify({market:"1. Yarı Karşılıklı Gol",market_key:"odds:btts",pick:{selection:"Var"}}),"first_half_btts");
 assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Evet / Evet"}}),"both_halves_btts");
+assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Hayır / Hayır"}}),"both_halves_btts");
+assert.equal(engine.classify({market:"1. Yarı Karşılıklı Gol",market_key:"odds:btts",pick:{selection:"Yok"}}),"first_half_btts");
+assert.equal(engine.classify({market:"Ev Sahibi 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Alt 0.5"}}),"first_half_goal_1_2");
+assert.equal(engine.classify({market:"Deplasman 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Alt 0.5"}}),"first_half_goal_1_2");
 assert.equal(engine.classify({market:"Ev Sahibi 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Üst 0.5"}}),"first_half_goal_1_2");
 assert.equal(engine.classify({market:"Deplasman 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Üst 0.5"}}),"first_half_goal_1_2");
 assert.equal(engine.classify({market:"Alt/Üst 5.5",market_key:"odds:iddaa_market_altust55",point:5.5,pick:{selection:"Üst 5.5"}}),"over_six_goals");
