@@ -147,6 +147,16 @@
         keys: [],
         type: "binary"
       },
+      "model kg var ve 2 5 ust": {
+        key: "model_btts_over25",
+        keys: [],
+        type: "binary"
+      },
+      "model kg var ve 3 5 ust": {
+        key: "model_btts_over35",
+        keys: [],
+        type: "binary"
+      },
       "ilk yari karsilikli gol": {
         key: "btts_h1",
         keys: ["btts_h1"],
