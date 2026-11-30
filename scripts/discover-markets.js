@@ -39,9 +39,9 @@ async function main() {
     } catch (error) { console.log("NESİNE ENDPOINT HATA", label, error.message); }
   };
   await probeEndpoint("GetUpcomingEvents", "https://bulten.nesine.com/api/bulten/GetUpcomingEvents");
-  await probeEndpoint("GetPreBulten CDN", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten");
-  await probeEndpoint("GetPreBulten SG", "https://bulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten");
-  await probeEndpoint("GetPreBulten with nsnIds", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?nsnIds=-1");
+  await probeEndpoint("GetPreBulten CDN sport 1", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=-1");
+  await probeEndpoint("GetPreBulten SG sport 1", "https://bulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=-1");
+  await probeEndpoint("GetPreBultenDelta CDN", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBultenDelta?sportId=1&oddVersion=0&eventVersion=0&marketVersion=0&nsnIds=-1");
   const scripts = [...html.matchAll(/<script[^>]+src=["\']([^"\']+)["\']/gi)]
     .map(match => new URL(match[1], PAGE).href)
     .filter((url, index, all) => all.indexOf(url) === index).slice(0, 80);
