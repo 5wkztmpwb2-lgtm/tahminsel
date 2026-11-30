@@ -155,6 +155,7 @@ assert.match(html, /\.detail-section-tabs\{display:grid;grid-template-columns:re
 assert.match(html, /const visibleMarkets = \[\s*\.\.\.bookmakerMarkets,\s*\.\.\.modelOnlyMarkets\s*\]/, "Gerçek sağlayıcı pazarları ve tüm doğrulanmış model pazarları görünmelidir.");
 assert.doesNotMatch(html, /modelOnlyMarkets\.filter\(market =>/, "Model pazarları kategori listesiyle kısıtlanmamalı.");
 assert.match(html, /corners\?\|korner\|shots\?\|şut\|cards\?\|kart\|fouls\?\|faul\|throw\.\?ins\?\|taç\|offside\|ofsayt\|goal\.\?kicks\?\|kale vuruş\|saves\?\|kurtarış/, "Korner, kart, şut, faul, taç, ofsayt, kale vuruşu ve kurtarış çizgileri ayrı oran çizgileri olarak ele alınmalı.");
+assert.match(html, /const isLineMarket = !isPlayerMarket/, "Oyuncu kart bahisleri çizgi bahisleri gibi sayısal çizgi aramamalı.");
 assert.match(html, /corner\|korner/, "Korner pazarları ayrı kategoride olmalı.");
 assert.match(html, /throw\.\?in\|throwins\|taç/, "Taç pazarları ayrı kategoride olmalı.");
 assert.match(html, /goal\.\?kick\|kale vuruş/, "Kale vuruşu pazarları ayrı kategoride olmalı.");
