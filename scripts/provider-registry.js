@@ -36,11 +36,13 @@ const FIELD_POLICY = Object.freeze({
   xa: []
 });
 
-// BSD team-stat enrichment is approved only for the two top-flight leagues
-// that have a live, authenticated match-level stats endpoint integration.
+// BSD team-stat enrichment is approved only for leagues with verified match-level coverage.
 const LEAGUE_FIELD_POLICY = Object.freeze({
   "den.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"], halfTimeScore: ["bsd"] },
-  "nor.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"], halfTimeScore: ["bsd"] }
+  "nor.1": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"], halfTimeScore: ["bsd"] },
+  "swe.2": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"], halfTimeScore: ["bsd"] },
+  "ned.2": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"], halfTimeScore: ["bsd"] },
+  "por.2": { shots: ["bsd"], shotsOnTarget: ["bsd"], corners: ["bsd"], fouls: ["bsd"], cards: ["bsd"], possession: ["bsd"], xg: ["bsd"], halfTimeScore: ["bsd"] }
 });
 
 function clean(value) {
