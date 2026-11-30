@@ -75,6 +75,12 @@ assert.match(html, /grade-black/, "Dengeli seçimler siyah/altın renkle ayrılm
 assert.match(html, /grade-red/, "Zayıf seçimler kırmızı renkle ayrılmalı.");
 assert.doesNotMatch(html, /setMatchView\(['"]played['"]\)/, "Oynanmış maçlar için ekran filtresi bulunmamalı.");
 assert.match(html, /const matches = upcoming;/, "Ana ekranda yalnızca yaklaşan maçlar gösterilmeli.");
+const matchListSource = html.slice(
+  html.indexOf("function renderMatches"),
+  html.indexOf("function selectMatch")
+);
+assert.doesNotMatch(matchListSource, /Oynandı|homeScore|awayScore/, "Oynanmış maç skoru ana listede gösterilmemeli.");
+
 assert.match(html, /Seçim üretilemedi/, "Veri yetersizliğinde sahte tahmin yerine durum gösterilmeli.");
 
 
