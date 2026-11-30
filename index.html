@@ -484,6 +484,12 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .feature-rates{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:9px}
 .feature-rates span{font-size:9px;color:#9db2c8;background:rgba(110,145,180,.08);padding:5px 4px;border-radius:5px;text-align:center}
 .feature-secondary{font-size:9px;color:#8298b0;margin-top:7px;line-height:1.4}
+.feature-elo{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin:10px 0;padding:10px;border:1px solid rgba(231,199,121,.14);border-radius:10px;background:rgba(218,180,99,.045)}
+.feature-elo>div{display:grid;gap:4px}
+.feature-elo span{font-size:8px;letter-spacing:.8px;color:#9bacc0}
+.feature-elo strong{font-size:17px;color:#f0d28b;font-variant-numeric:tabular-nums}
+.feature-elo small{font-size:9px;color:#8298b0}
+.feature-elo .feature-elo-diff strong{color:#78d9b5}
 .feature-venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .feature-venue-grid>div{display:grid;gap:5px;padding:12px;border-radius:10px;background:rgba(218,180,99,.06);border:1px solid rgba(218,180,99,.13)}
 .feature-venue-grid b{font-size:9px;letter-spacing:.8px;color:#d9c18c}
@@ -2363,6 +2369,12 @@ function renderMatch() {
           <b>LİG REFERANSI · ${feature.leagueBaseline?.matches || 0} MAÇ</b>
           <span>Maç gol ort. ${avg(feature.leagueBaseline?.averages?.totalGoals)} · İlk yarı ${avg(feature.leagueBaseline?.averages?.firstHalfGoals)} · İkinci yarı ${avg(feature.leagueBaseline?.averages?.secondHalfGoals)} · KG ${pct(feature.leagueBaseline?.rates?.btts)} · 2.5 Ü ${pct(feature.leagueBaseline?.rates?.over25)} · Korner ${avg(feature.leagueBaseline?.averages?.totalCorners)}</span>
         </div>
+        ${feature.elo && (feature.elo.homeSamples || feature.elo.awaySamples) ? `
+          <div class="feature-elo">
+            <div><span>EV SAHİBİ ELO</span><strong>${avg(feature.elo.homeRating)}</strong><small>${feature.elo.homeSamples} maç</small></div>
+            <div><span>DEPLASMAN ELO</span><strong>${avg(feature.elo.awayRating)}</strong><small>${feature.elo.awaySamples} maç</small></div>
+            <div class="feature-elo-diff"><span>SAHA AVANTAJI DAHİL GÜÇ FARKI</span><strong>${feature.elo.adjustedDifference > 0 ? "+" : ""}${avg(feature.elo.adjustedDifference)}</strong></div>
+          </div>` : ""}
         ${renderFeatureProfile(match.home, feature.home, "Genel form")}
         ${renderFeatureProfile(match.away, feature.away, "Genel form")}
         <div class="feature-venue-grid">
