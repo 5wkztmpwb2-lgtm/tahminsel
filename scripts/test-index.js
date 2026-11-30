@@ -143,6 +143,15 @@ const matchListSource = html.slice(
 assert.doesNotMatch(matchListSource, /Oynandı|homeScore|awayScore/, "Oynanmış maç skoru ana listede gösterilmemeli.");
 
 assert.match(html, /SON SEÇİM YOK/, "Veri yetersizliğinde sahte tahmin yerine durum gösterilmeli.");
+assert.match(html, /BOTUN SON SEÇİMİ/, "Bot tercih ekranında her pazar için son karar açıkça gösterilmeli.");
+assert.doesNotMatch(html, /%\\$\\{Number\\(decision\\.pick\\.modelProbability\\)/, "Bot tercih kartlarında model olasılığı yüzdesi gösterilmemeli.");
+assert.doesNotMatch(html, /model olasılığı|Gerçekleşmeme riski:/i, "Bot son seçim ekranında alt alta yüzde verisi bulunmamalı.");
+const leagueConfig = JSON.parse(fs.readFileSync("data/leagues.json", "utf8"));
+for (const slug of ["den.1", "nor.1", "ita.2", "fra.2", "ned.2", "por.2", "swe.1", "fin.1"]) {
+  const league = leagueConfig.leagues.find(item => item.slug === slug);
+  assert.ok(league && league.statsHistory === true, `Önemli lig ${slug} için istatistik geçmişi etkin olmalı.`);
+}
+
 
 
 assert.match(html, /cache:\s*"no-cache"/, "Merkezi lig listesi güncel olmayan tarayıcı önbelleğinden okunabilir.");
