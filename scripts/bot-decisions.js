@@ -702,6 +702,7 @@
               market_key: realMarket.key,
               source_market_key: realMarket.key,
               sourceProvider: result.sourceProvider || "unknown",
+              description: outcomes[0]?.description || null,
               point,
               outcomeCount: normalized.length,
               samples: 1,
@@ -1065,7 +1066,8 @@
         market.point ?? "",
         normalize(market.name || ""),
         market.sourceProvider || "",
-        market.bookmaker || ""
+        market.bookmaker || "",
+        normalize(market.description || "")
       ].join("|");
 
       if (!groups.has(key)) {
@@ -1132,6 +1134,7 @@
         market_key: rows[0].source_market_key || rows[0].market_key || null,
         sourceProvider: rows[0].sourceProvider || null,
         bookmaker: rows[0].bookmaker || null,
+        description: rows[0].description || null,
         point: rows[0].point ?? null,
         pick: bestValue || bestSurprise || bestPreference,
         valueQualified: Boolean(bestValue),
