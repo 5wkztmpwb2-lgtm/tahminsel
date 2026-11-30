@@ -395,5 +395,6 @@ module.exports = {
   metricRow,
   toTeamRecord,
   summarize,
+  buildLeagueBaseline,
   buildFeatures
 };
