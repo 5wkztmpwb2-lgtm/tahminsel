@@ -2829,14 +2829,10 @@ function renderMatch() {
     }];
   });
 
-  // Gerçek sağlayıcı pazarları aynen korunur. Sağlayıcıda İY/MS oranı yoksa
-  // dokuz sonuçlu doğrulanmış model pazarı da görünür; oran alanı boş kalır.
+  // Gerçek sağlayıcı pazarları aynen korunur; oranı bulunmayan tüm doğrulanmış model pazarları da gösterilir.
   const visibleMarkets = [
     ...bookmakerMarkets,
-    ...modelOnlyMarkets.filter(market =>
-      market.market_key === "halftime_fulltime" ||
-      ["Gol", "KG", "İlk Yarı", "İkinci Yarı", "Oyuncu Bahisleri"].includes(market.category)
-    )
+    ...modelOnlyMarkets
   ];
 
   const botDecisions = TahminselBotUI.getDecisions(
