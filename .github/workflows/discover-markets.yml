@@ -61,6 +61,8 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
       - name: Maç başına benzersiz bahis seçeneklerini raporla
         run: node scripts/report-market-counts.js
+      - name: Yayın öncesi veri bütünlüğü doğrulaması
+        run: node scripts/validate-data.js data
       - name: Oranları ve pazarları kaydet
         run: |
           git config user.name "github-actions[bot]"
