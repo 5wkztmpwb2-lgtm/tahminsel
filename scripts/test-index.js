@@ -104,7 +104,7 @@ assert.match(html, /selectedDetailSection === "markets" \? "block" : "none"/, "B
 assert.match(html, /selectedDetailSection === "bot" \? "block" : "none"/, "Bot tercihleri yalnızca kendi sekmesinde görünmeli.");
 assert.match(html, /selectedDetailSection === "analysis" \? "block" : "none"/, "Tahminsel analiz yalnızca kendi sekmesinde görünmeli.");
 assert.match(html, /\.detail-section-tabs\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, "Ana bölümler mobilde de yan yana üç sütun olmalı.");
-assert.match(html, /const visibleMarkets = \[[\s\S]*modelOnlyMarkets\.filter\(market => market\.market_key === "halftime_fulltime"\)/, "Sağlayıcıda oranı olmayan dokuzlu İY/MS model pazarı da seçenekleriyle görünmelidir.");
+assert.match(html, /const visibleMarkets = \[[\s\S]*modelOnlyMarkets\.filter\(market =>[\s\S]*\["Gol", "KG", "İlk Yarı", "İkinci Yarı"\]\.includes\(market\.category\)/, "Ortak gol modelinden türetilen model pazarları ve İY/MS seçenekleri görünmelidir.");
 assert.match(html, /corner\|korner/, "Korner pazarları ayrı kategoride olmalı.");
 assert.match(html, /throw\.\?in\|throwins\|taç/, "Taç pazarları ayrı kategoride olmalı.");
 assert.match(html, /goal\.\?kick\|kale vuruş/, "Kale vuruşu pazarları ayrı kategoride olmalı.");
@@ -171,6 +171,13 @@ for (const slug of ["den.1", "nor.1", "ita.2", "fra.2", "ned.2", "por.2", "swe.1
 assert.match(html, /cache:\s*"no-cache"/, "Merkezi lig listesi güncel olmayan tarayıcı önbelleğinden okunabilir.");
 assert.match(html, /function weightedRecentAverage\(values\)/, "Bot son maçlara ağırlık veren form hesabını kullanmıyor.");
 assert.match(html, /function buildHalfTimeFullTimeMarket\(match, rows, feature\)/, "İY/MS modeli ham devre skoru eksikse doğrulanmış maç özelliklerini kullanmalı.");
+
+assert.match(html, /function buildGoalDistribution\(match, rows, feature\)/, "Gol bahisleri ortak skor dağılımından üretilmeli.");
+assert.match(html, /calculateGoalModel\(match, rows, feature, goalDistribution\)/, "Maç sonucu, KG ve toplam gol ortak dağılımı kullanmalı.");
+assert.match(html, /buildHalfTimeFullTimeMarket\(match, rows, feature, goalDistribution\)/, "İY/MS dokuz sonucu ortak skor dağılımından hesaplanmalı.");
+assert.match(html, /Model · Her İki Yarıda Karşılıklı Gol/, "Her iki yarıda KG ortak modelden üretilmeli.");
+assert.match(html, /Model · Her İki Yarıda 1\.5 Üst/, "Her iki yarıda 1.5 üst ortak modelden üretilmeli.");
+
 assert.match(html, /"2\/1": 0/, "İY/MS 2/1 sürpriz sonucu modellenmiyor.");
 assert.match(html, /Üst 0\.5/, "0.5 gol çizgisi modelde eksik.");
 assert.match(html, /Model · Çifte Şans/, "Çifte şans için bağımsız model seçimi eksik.");
