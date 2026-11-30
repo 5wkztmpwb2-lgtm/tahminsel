@@ -79,11 +79,13 @@
   function renderCoupons(){
     readStore();
     const coupons = [...(couponData.coupons || []), ...(couponData.archive || [])];
-    const ready = coupons.filter(item => item.status !== "settled");
-    const settled = coupons.filter(item => item.status === "settled");
+    const outcomeFor = item => couponUserStore.records[String(item.id)]?.actualOutcome || item.outcome;
+    const isSettled = item => item.status === "settled" || Boolean(couponUserStore.records[String(item.id)]?.actualOutcome);
+    const ready = coupons.filter(item => !isSettled(item));
+    const settled = coupons.filter(isSettled);
     const rows = activeCouponTab === "settled" ? settled : ready;
-    const wins = settled.filter(item => item.outcome === "won").length;
-    const losses = settled.filter(item => item.outcome === "lost").length;
+    const wins = settled.filter(item => outcomeFor(item) === "won").length;
+    const losses = settled.filter(item => outcomeFor(item) === "lost").length;
     const success = settled.length ? "%" + (wins * 100 / settled.length).toFixed(1) : "—";
     const finance = Object.values(couponUserStore.records).filter(item =>
       item.played && Number.isFinite(Number(item.returnAmount)) && Number.isFinite(Number(item.stakeAmount))
@@ -106,8 +108,9 @@
     if(rows.length){
       html += rows.slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map((coupon,index)=>{
         const user = couponUserStore.records[String(coupon.id)] || {};
-        const outcome = coupon.outcome === "won" ? "TUTTU" : coupon.outcome === "lost" ? "TUTMADI" : "BEKLEMEDE";
-        const pill = coupon.outcome === "won" ? "won" : coupon.outcome === "lost" ? "lost" : "";
+        const actualOutcome = outcomeFor(coupon);
+        const outcome = actualOutcome === "won" ? "TUTTU" : actualOutcome === "lost" ? "TUTMADI" : "BEKLEMEDE";
+        const pill = actualOutcome === "won" ? "won" : actualOutcome === "lost" ? "lost" : "";
         const system = (coupon.system || []).join("-");
         const prob = Number(coupon.systemSuccessProbability);
         let picksHtml = "";
