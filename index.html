@@ -3402,9 +3402,19 @@ function settleCouponFromInputs(id) {
 function settlePreparedCoupon(id, stake, returned) {
   const rows = readCouponRows(COUPON_STORAGE_KEY);
   const index = rows.findIndex(row => row.id === id);
-  if (index < 0) return false;
-  rows[index] = window.TahminselCouponEngine.settleCoupon(rows[index], stake, returned);
-  return writeCouponRows(COUPON_STORAGE_KEY, rows);
+  if (index >= 0) {
+    rows[index] = window.TahminselCouponEngine.settleCoupon(rows[index], stake, returned);
+    return writeCouponRows(COUPON_STORAGE_KEY, rows);
+  }
+  const archives = readCouponRows(COUPON_ARCHIVE_KEY);
+  for (const archive of archives) {
+    const archivedIndex = (archive.coupons || []).findIndex(row => row.id === id);
+    if (archivedIndex >= 0) {
+      archive.coupons[archivedIndex] = window.TahminselCouponEngine.settleCoupon(archive.coupons[archivedIndex], stake, returned);
+      return writeCouponRows(COUPON_ARCHIVE_KEY, archives);
+    }
+  }
+  return false;
 }
 function archivePreviousCouponMonth(now) {
   const date = now || new Date();
@@ -3415,9 +3425,16 @@ function archivePreviousCouponMonth(now) {
   const old = rows.filter(row => String(row.createdAt || "").slice(0, 7) === key);
   if (!old.length) return;
   const archives = readCouponRows(COUPON_ARCHIVE_KEY);
-  if (!archives.some(item => item.month === key)) {
+  const existing = archives.find(item => item.month === key);
+  if (existing) {
+    const byId = new Map((existing.coupons || []).map(row => [row.id, row]));
+    old.forEach(row => byId.set(row.id, row));
+    existing.coupons = [...byId.values()];
+  } else {
     archives.push({ month: key, coupons: old });
-    writeCouponRows(COUPON_ARCHIVE_KEY, archives);
+  }
+  if (writeCouponRows(COUPON_ARCHIVE_KEY, archives)) {
+    writeCouponRows(COUPON_STORAGE_KEY, rows.filter(row => String(row.createdAt || "").slice(0, 7) !== key));
   }
 }
 archivePreviousCouponMonth();
