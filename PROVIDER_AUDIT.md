@@ -1,0 +1,39 @@
+# Tahminsel Harici Veri Kaynakları Denetimi
+
+**Denetim zamanı:** 30.11.2026 16:24 UTC  
+**Amaç:** Bağlantı/erişim kontrolü. Bu çalışma hiçbir harici veriyi üretim maç havuzuna yazmaz.
+
+## Sonuçlar
+
+| Kaynak | Deneme | Sonuç | Üretim kararı |
+|---|---|---|---|
+| BSD | Kimlik doğrulamalı API; fikstür, oran ve tamamlanmış maç istatistik örneği | Başarılı. 30 etkinlik alındı; genel oran akışında 100 örnek satır; örnek tamamlanmış maçta takım istatistikleri, ilk/ikinci yarı, xG ve şut haritası mevcut | Fikstür/pazar/oran için tek ana kaynak olarak kalır |
+| FootyStats | Sağlayıcının belgelenmiş `example` anahtarıyla lig listesi | HTTP 200, geçerli JSON, 1.745 kayıt | Yalnızca demo bağlantısı doğrulandı; gerçek hesap/plan ve yeniden kullanım hakkı doğrulanana kadar kapalı |
+| StatsBomb Open Data | Resmî açık veri deposundaki competitions.json | HTTP 200, geçerli JSON, 80 yarışma-sezon kaydı | Tarihsel araştırma/backtest alanı; canlı veri kaynağı değil |
+| API-Football | Resmî durum endpoint'i | Atlandı: `API_FOOTBALL_KEY` tanımlı değil | Anahtar eklenene kadar test bekliyor |
+| Highlightly | Resmî lig endpoint'i | Atlandı: `HIGHLIGHTLY_API_KEY` tanımlı değil | Anahtar eklenene kadar test bekliyor |
+| Sportmonks | Resmî lig endpoint'i | Atlandı: `SPORTMONKS_API_TOKEN` tanımlı değil | Anahtar eklenene kadar test bekliyor |
+| football-data.org | Resmî competitions endpoint'i | Atlandı: `FOOTBALL_DATA_TOKEN` tanımlı değil | Anahtar eklenene kadar test bekliyor |
+| SofaScore | Tek istekli herkese açık etkinlik endpoint'i | HTTP 403 | Üretimden kapalı; erişim engelini aşmaya çalışılmayacak |
+| Understat | Ana sayfa erişimi | HTTP 200; bu API bağlantısı değildir | Resmî API doğrulanmadı; scraping entegrasyonu yok |
+| xGstats | Kullanım koşulları sayfası | HTTP 200; sayfa erişimi doğrulandı | Toplu kopyalama/scraping ve veri seti olarak yeniden yayınlama yasak; entegrasyon yok |
+| Livesport | Ana sayfa erişimi | HTTP 200; bu API bağlantısı değildir | Önceki eşleşme testleri ayrı tutulur; resmî API/izin doğrulanmadan yeni otomatik çekim yok |
+| FotMob | Ana sayfa erişimi | HTTP 200; bu API bağlantısı değildir | Resmî API doğrulanmadı; undocumented endpoint entegrasyonu yok |
+
+## Otomatik test sonuçları
+
+- Sağlayıcı kayıt defteri, tekilleştirme, kaynak önceliği, çakışma işaretleme ve xG model ayrımı testleri: **PASS**.
+- Ana uygulama otomatik test paketi: **PASS**.
+- Harici kaynak bağlantı denetimi: **PASS** (anahtarsız kaynaklar açıkça atlandı; sayfa erişimi API başarısı olarak sayılmadı).
+- Üretim veri havuzuna yeni sağlayıcı kaydı eklenmedi.
+
+## Önemli ayrım
+
+HTTP 200 ana sayfa yanıtı, kullanılabilir futbol API'si veya veri lisansı anlamına gelmez. Demo anahtarıyla alınan FootyStats yanıtı da ücretli/hesap kapsamlı veri erişimini kanıtlamaz. API anahtarları eklendiğinde aynı denetim gerçek kimlik doğrulamasıyla tekrar çalıştırılmalıdır.
+
+## Sonraki kapılar
+
+1. Kullanıcı hesabına ait API anahtarlarını GitHub Actions Secrets alanına eklemek.
+2. Aynı tamamlanmış maçlarda kaynaklar arası alan/oyuncu/maç eşleşme oranını ölçmek.
+3. Her alan ve lig için birincil/yedek kaynak seçmek.
+4. Yalnızca başarılı test ve hak kontrolünden geçen alanları üretime açmak.
