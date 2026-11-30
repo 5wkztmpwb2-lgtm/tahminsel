@@ -374,6 +374,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  languageKey,
   normalizeMarket,
   toBookmakers,
   getAllPaginatedRows
