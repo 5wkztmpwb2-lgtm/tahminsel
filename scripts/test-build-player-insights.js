@@ -1,0 +1,71 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const { buildPlayerInsights } = require("./build-player-insights.js");
+
+const latest = {
+  matches: [{
+    id: "gs-fixture",
+    date: "2026-12-01T18:00:00Z",
+    home: "Galatasaray",
+    away: "Besiktas",
+    completed: false
+  }]
+};
+const sofaData = {
+  updatedAt: "2026-11-30T07:00:00Z",
+  status: "available",
+  events: [
+    {
+      id: "previous-1",
+      date: "2026-11-27T18:00:00Z",
+      home: "Galatasaray",
+      away: "Trabzonspor",
+      homeScore: 2,
+      awayScore: 1,
+      players: [
+        { id: 1, name: "Lucas Torreira", team: "Galatasaray", minutes: 90, statistics: { totalShots: 2, shotsOnTarget: 1, rating: 7.4 } },
+        { id: 2, name: "Player Assist", team: "Galatasaray", minutes: 85, statistics: { rating: 7.2 } }
+      ],
+      incidents: [
+        { type: "goal", player: "Lucas Torreira", assist: "Player Assist", minute: 32, isHome: true },
+        { type: "card", class: "yellow", player: "Lucas Torreira", minute: 70, isHome: true }
+      ]
+    },
+    {
+      id: "previous-2",
+      date: "2026-11-23T18:00:00Z",
+      home: "Fenerbahce",
+      away: "Galatasaray",
+      homeScore: 1,
+      awayScore: 1,
+      players: [
+        { id: 1, name: "Lucas Torreira", team: "Galatasaray", minutes: 90, statistics: { totalShots: 1, shotsOnTarget: 1, rating: 7.1 } },
+        { id: 2, name: "Player Assist", team: "Galatasaray", minutes: 90, statistics: { rating: 7.0 } }
+      ],
+      incidents: [
+        { type: "goal", player: "Lucas Torreira", minute: 51, isHome: false },
+        { type: "goal", player: "Other Player", minute: 66, isHome: true }
+      ]
+    }
+  ]
+};
+
+const result = buildPlayerInsights(latest, sofaData);
+const fixture = result.matches["gs-fixture"];
+assert.ok(fixture);
+assert.equal(fixture.available, true);
+assert.equal(fixture.home.matchesAnalyzed, 2);
+assert.equal(fixture.home.goalCandidates[0].name, "Lucas Torreira");
+assert.equal(fixture.home.goalCandidates[0].goals, 2);
+assert.equal(fixture.home.goalCandidates[0].appearances, 2);
+assert.ok(fixture.home.cardCandidates.some(player => player.name === "Lucas Torreira"));
+assert.ok(fixture.home.assistCandidates.some(player => player.name === "Player Assist"));
+assert.equal(fixture.home.recentMatches.length, 2);
+assert.equal(fixture.home.recentMatches[0].highlights[0].player, "Lucas Torreira");
+
+const noData = buildPlayerInsights(latest, { events: [] });
+assert.equal(noData.matches["gs-fixture"].available, false);
+assert.equal(noData.matches["gs-fixture"].home.goalCandidates.length, 0);
+
+console.log("BAŞARILI: Oyuncu gol, asist, kart ve geçmiş maç analiz testleri geçti.");
