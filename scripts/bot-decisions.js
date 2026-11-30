@@ -762,7 +762,7 @@
               samples: 1,
               bookmaker: book.name || book.key || result.sourceProvider || "Sağlayıcı",
               updatedAt: realMarket.updatedAt || book.updatedAt || result.updatedAt || null,
-              modelOnly: true,
+              modelOnly: false,
               marketOddsFallback: true,
               outcomes: normalized
             });
@@ -1027,6 +1027,10 @@
     };
 
     const samples = num(market.samples) || 0;
+
+    if (market.marketOddsFallback === true) {
+      return evaluateOddsOnlyMarket(market, samples);
+    }
 
     if (market.modelOnly === true) {
       return evaluateModelOnlyMarket(market, samples);
