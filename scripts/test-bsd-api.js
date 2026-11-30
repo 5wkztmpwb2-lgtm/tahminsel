@@ -21,12 +21,32 @@ async function getJSON(endpoint) {
   }};
 }
 
-function oddsCount(data) {
-  if (Array.isArray(data)) return data.length;
-  if (Array.isArray(data.results)) return data.results.length;
-  if (Array.isArray(data.odds)) return data.odds.length;
-  if (data.odds && typeof data.odds === "object") return Object.values(data.odds).filter(v => v !== null && v !== undefined).length;
-  return Object.keys(data).filter(k => !["event_id", "last_update_at", "next_update_at", "update_interval_seconds", "update_reason"].includes(k) && data[k] !== null && data[k] !== undefined).length;
+function summarizeOdds(data) {
+  const rows = Array.isArray(data) ? data : (data.results || data.odds_rows || []);
+  const validRows = rows.filter(row => {
+    const price = Number(row.decimal_odds ?? row.price ?? row.odds);
+    return Number.isFinite(price) && price > 1;
+  });
+  const nested = data.odds && typeof data.odds === "object" ? data.odds : null;
+  const nestedMarkets = nested
+    ? Object.entries(nested).filter(([, value]) => value !== null && value !== undefined)
+    : [];
+  const markets = [...new Set(validRows.map(row => row.market || row.market_key || row.market_name).filter(Boolean))];
+  return {
+    available: validRows.length > 0 || nestedMarkets.length > 0,
+    rowCount: validRows.length,
+    marketCount: markets.length || nestedMarkets.length,
+    markets: markets.slice(0, 30),
+    responseKeys: Object.keys(data || {}),
+    sampleRow: validRows[0] ? {
+      event_id: validRows[0].event_id ?? null,
+      market: validRows[0].market ?? validRows[0].market_key ?? null,
+      outcome: validRows[0].outcome ?? validRows[0].selection ?? null,
+      decimal_odds: validRows[0].decimal_odds ?? validRows[0].price ?? validRows[0].odds ?? null,
+      bookmaker_count: validRows[0].bookmaker_count ?? null
+    } : null,
+    nestedMarketKeys: nestedMarkets.map(([key]) => key).slice(0, 30)
+  };
 }
 
 async function main() {
@@ -38,26 +58,35 @@ async function main() {
   const payload = eventsResult.data;
   const events = Array.isArray(payload) ? payload : (payload.results || []);
   const oddsChecks = [];
+
   for (const event of events.filter(e => e && e.id).slice(0, 5)) {
+    let detailSummary = null;
+    let feedSummary = null;
+    let feedError = null;
     try {
-      const result = await getJSON(`/events/${encodeURIComponent(event.id)}/odds/`);
-      const count = oddsCount(result.data);
-      oddsChecks.push({
-        eventId: event.id,
-        home: event.home_team?.name || event.home?.name || event.home_team || null,
-        away: event.away_team?.name || event.away?.name || event.away_team || null,
-        available: count > 0,
-        quotedMarkets: count,
-        lastUpdateAt: result.data.last_update_at || null,
-        nextUpdateAt: result.data.next_update_at || null,
-        headers: result.headers
-      });
-      if (count > 0) break;
+      const detail = await getJSON(`/events/${encodeURIComponent(event.id)}/odds/`);
+      detailSummary = summarizeOdds(detail.data);
     } catch (error) {
-      oddsChecks.push({ eventId: event.id, available: false, quotedMarkets: 0, error: error.message });
+      detailSummary = { error: error.message };
     }
+    try {
+      const feed = await getJSON(`/odds/?event_id=${encodeURIComponent(event.id)}&limit=100`);
+      feedSummary = summarizeOdds(feed.data);
+    } catch (error) {
+      feedError = error.message;
+    }
+    oddsChecks.push({
+      eventId: event.id,
+      home: event.home_team?.name || event.home?.name || event.home_team || null,
+      away: event.away_team?.name || event.away?.name || event.away_team || null,
+      detail: detailSummary,
+      oddsFeed: feedSummary,
+      oddsFeedError: feedError
+    });
+    if (detailSummary?.available || feedSummary?.available) break;
   }
-  const priced = oddsChecks.find(x => x.available);
+
+  const priced = oddsChecks.find(x => x.detail?.available || x.oddsFeed?.available);
   const report = {
     provider: "Bzzoiro Sports Data",
     apiVersion: "v2",
@@ -68,11 +97,11 @@ async function main() {
       attempted: oddsChecks.length > 0,
       available: Boolean(priced),
       testedMatches: oddsChecks.length,
-      quotedMarkets: priced?.quotedMarkets || 0,
-      sampleMatch: priced || oddsChecks[0] || null,
-      message: priced ? "Gerçek oran satırları alındı." : "Kimlik doğrulama ve oran endpoint bağlantısı başarılı; test edilen örnek maçlarda henüz oran bulunamadı."
+      source: priced?.oddsFeed?.available ? "GET /odds/?event_id=" : priced?.detail?.available ? "GET /events/{id}/odds/" : null,
+      result: priced || oddsChecks[0] || null,
+      message: priced ? "Gerçek oran satırları alındı." : "Bağlantı başarılı; test edilen örnek maçlarda oran satırı bulunamadı."
     },
-    rateLimit: oddsChecks.at(-1)?.headers?.rateLimit || eventsResult.headers.rateLimit,
+    rateLimit: null,
     rateLimitPolicy: eventsResult.headers.rateLimitPolicy
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
@@ -80,8 +109,8 @@ async function main() {
   console.log(JSON.stringify({
     authenticated: true,
     events: events.length,
-    odds: { available: report.oddsEndpoint.available, testedMatches: report.oddsEndpoint.testedMatches, quotedMarkets: report.oddsEndpoint.quotedMarkets },
-    rateLimit: report.rateLimit
+    odds: { available: report.oddsEndpoint.available, testedMatches: report.oddsEndpoint.testedMatches, source: report.oddsEndpoint.source },
+    rateLimitPolicy: report.rateLimitPolicy
   }, null, 2));
 }
 
