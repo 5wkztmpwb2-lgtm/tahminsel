@@ -95,7 +95,7 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
       normalize(event.home),
       normalize(event.away)
     ].join("|");
-    const key = fixtureKey.replace(/\\|/g, "").length > 10
+    const key = normalize(event.home) && normalize(event.away)
       ? fixtureKey
       : String(event.id || fixtureKey);
     const previous = eventMap.get(key);
