@@ -443,6 +443,41 @@ for (const [name, key, category] of [
   assert.ok(Bot.analyzeMarkets(modelOnly)[0].pick, name + " için model seçimi üretilmeli.");
 }
 
+const oddsOnlyMarkets = Bot.joinModelAndOdds(
+  [],
+  oddsData("provider_only_market", [
+    { name: "Over", price: 1.80, point: 9.5 },
+    { name: "Under", price: 2.00, point: 9.5 }
+  ]),
+  match
+);
+const oddsOnlyDecision = Bot.analyzeMarkets(oddsOnlyMarkets)[0];
+assert.ok(oddsOnlyDecision.pick, "Model geçmişi bulunmayan iki taraflı sağlayıcı pazarı da seçim üretmeli.");
+assert.equal(oddsOnlyDecision.pick.selection, "Over");
+assert.equal(oddsOnlyDecision.pick.probabilitySource, "Oranlardan türetilen olasılık");
+assert.equal(oddsOnlyDecision.pick.expectedValue, null, "Model olasılığı yoksa EV uydurulmamalı.");
+
+const oneSidedMarkets = Bot.joinModelAndOdds(
+  [],
+  oddsData("provider_one_sided", [{ name: "Over", price: 1.80, point: 9.5 }]),
+  match
+);
+assert.equal(Bot.analyzeMarkets(oneSidedMarkets)[0].pick, null,
+  "Tek taraflı oran verisinden sahte olasılık üretilmemeli.");
+
+const fourWayMarkets = Bot.joinModelAndOdds(
+  [],
+  oddsData("provider_four_way", [
+    { name: "0-1", price: 2.10 },
+    { name: "2-3", price: 2.40 },
+    { name: "4-5", price: 3.20 },
+    { name: "6+", price: 5.00 }
+  ]),
+  match
+);
+assert.ok(Bot.analyzeMarkets(fourWayMarkets)[0].pick,
+  "İkiden fazla sonuçlu sağlayıcı pazarları da oran olasılığıyla değerlendirilmelidir.");
+
 // 10d. Sağlayıcı tek taraflı oran döndürürse model tercihi kaybolmamalı.
 const partialOdds = Bot.joinModelAndOdds(
   [{
