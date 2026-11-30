@@ -36,6 +36,16 @@ context.database.matches = known;
 
 assert.equal(api.getDirectMatchIdentity(known[0]).country, "İngiltere");
 assert.equal(api.getDirectMatchIdentity(known[0]).league, "Premier League");
+
+const women'sWorldCup = api.getDirectMatchIdentity({
+  leagueSlug: "nesine-futbolgenel-kadinlardunyakuponelemegr",
+  country: "FUTBOL-GENEL",
+  leagueName: "Kadınlar Dünya Kup. Ön Eleme Gr.",
+  home: "Özbekistan (K)",
+  away: "Gana (K)"
+});
+assert.equal(women'sWorldCup.country, "Uluslararası",
+  "Dünya Kupası eleme grupları tek bir ülkeye ait lig gibi gösterilmemeli.");
 assert.equal(api.normalizeTeam("Liverpool FC"), "liverpool");
 assert.equal(api.normalizeTeam("Dundee FC"), "dundee");
 assert.equal(api.normalizeTeam("St.Louis City"), "stlouiscitysc");
