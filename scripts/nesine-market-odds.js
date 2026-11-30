@@ -124,7 +124,9 @@ async function main() {
   const latest = read(LATEST_PATH, { matches: [] });
   const odds = read(ODDS_PATH, { results: [], failures: [] });
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
+  const existingNesine = (odds.results || []).filter(row => row.sourceProvider === "Nesine");
   const results = (odds.results || []).filter(row => row.sourceProvider !== "Nesine");
+  const existingNesineIds = new Set(existingNesine.map(row => String(row.eventId || "")));
   const now = Date.now();
   const matched = [];
   let footballEvents = 0, marketCount = 0, outcomeCount = 0, addedFixtures = 0;
@@ -165,6 +167,7 @@ async function main() {
       addedFixtures++;
     }
     match.nesineEventId = String(event.C || event.NID);
+    if (existingNesineIds.has(String(event.C || event.NID))) continue;
     if (!match.country && countryOf(event)) match.country = countryOf(event);
     const markets = buildMarkets(event, marketGroups);
     if (!markets.length) continue;
@@ -202,7 +205,7 @@ async function main() {
   latest.updatedAt = latest.updatedAt || new Date().toISOString();
   odds.updatedAt = new Date().toISOString();
   odds.source = "BSD + iddaa.com + Nesine";
-  odds.results = results;
+  odds.results = [...existingNesine, ...results];
   odds.nesine = {
     fetchedAt: new Date().toISOString(),
     footballEvents,
@@ -214,7 +217,8 @@ async function main() {
   fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");
   fs.writeFileSync(ODDS_PATH, JSON.stringify(odds, null, 2) + "\n");
   console.log("NESİNE GERÇEK BÜLTEN VERİSİ TAMAMLANDI");
-  console.log("7 gün içindeki futbol etkinliği:", footballEvents);
+  console.log("Bültendeki gelecek futbol etkinliği:", footballEvents);
+  console.log("Daha önce oranı alınmış maçlar atlandı:", existingNesine.length);
   console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
   console.log("Oranlı maç:", matched.length, "yeni fikstür:", addedFixtures);
   for (const row of matched.slice(0, 12)) {
