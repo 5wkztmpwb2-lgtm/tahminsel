@@ -215,6 +215,52 @@ function teamProfile(index, teamName, kickoffMs, venue) {
   };
 }
 
+function buildLeagueBaseline(rows, kickoffMs) {
+  const matches = rows.map(metricRow).filter(row =>
+    row.dateMs < kickoffMs && row.homeGoals !== null && row.awayGoals !== null
+  );
+  const totalGoals = matches.map(row => row.homeGoals + row.awayGoals);
+  const firstHalfGoals = matches
+    .filter(row => row.homeHT !== null && row.awayHT !== null)
+    .map(row => row.homeHT + row.awayHT);
+  const secondHalfGoals = matches
+    .filter(row => row.homeHT !== null && row.awayHT !== null)
+    .map(row => (row.homeGoals - row.homeHT) + (row.awayGoals - row.awayHT));
+  const totalCorners = matches
+    .filter(row => row.homeCorners !== null && row.awayCorners !== null)
+    .map(row => row.homeCorners + row.awayCorners);
+  const rateOf = values => {
+    const valid = values.filter(value => typeof value === "boolean");
+    return valid.length
+      ? Number((valid.filter(Boolean).length * 100 / valid.length).toFixed(1))
+      : null;
+  };
+  return {
+    matches: matches.length,
+    averages: {
+      homeGoals: average(matches.map(row => row.homeGoals)),
+      awayGoals: average(matches.map(row => row.awayGoals)),
+      totalGoals: average(totalGoals),
+      firstHalfGoals: average(firstHalfGoals),
+      secondHalfGoals: average(secondHalfGoals),
+      totalCorners: average(totalCorners)
+    },
+    rates: {
+      btts: rateOf(matches.map(row => row.homeGoals > 0 && row.awayGoals > 0)),
+      btts1H: rateOf(matches.map(row =>
+        row.homeHT !== null && row.awayHT !== null && row.homeHT > 0 && row.awayHT > 0
+      )),
+      btts2H: rateOf(matches.map(row =>
+        row.homeHT !== null && row.awayHT !== null &&
+        row.homeGoals - row.homeHT > 0 && row.awayGoals - row.awayHT > 0
+      )),
+      over15: rateOf(totalGoals.map(value => value > 1.5)),
+      over25: rateOf(totalGoals.map(value => value > 2.5)),
+      over35: rateOf(totalGoals.map(value => value > 3.5))
+    }
+  };
+}
+
 function buildFeatures(latest, archive) {
   const historyByLeague = latest.stats_history || {};
   const fixtures = (latest.matches || []).filter(match =>
@@ -301,6 +347,7 @@ function buildFeatures(latest, archive) {
       dataCutoff: new Date(kickoffMs).toISOString(),
       home,
       away,
+      leagueBaseline: buildLeagueBaseline([...dedupe.values()], kickoffMs),
       headToHead: h2h,
       dataQuality: {
         homeHistoricalMatches: home.totalHistoricalMatches,
@@ -315,7 +362,7 @@ function buildFeatures(latest, archive) {
   }
   return {
     generatedAt: new Date().toISOString(),
-    engineVersion: "1.3.0-archive-enriched",
+    engineVersion: "1.4.0-league-baseline",
     fixtureCount: fixtures.length,
     leagues: Object.keys(coverage).length,
     fixturesByLeague: coverage,
