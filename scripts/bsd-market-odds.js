@@ -5,7 +5,7 @@ const BASE = "https://sports.bzzoiro.com/api/v2";
 const API_KEY = process.env.BSD_API_KEY;
 const HOURS_AHEAD = 72;
 const RETRY_AFTER_MS = 90 * 60 * 1000;
-const PARSER_VERSION = 2;
+const PARSER_VERSION = 3;
 
 const dataDir = path.join(process.cwd(), "data");
 const latestPath = path.join(dataDir, "latest.json");
@@ -117,9 +117,8 @@ function normalizeMarket(row, match) {
     }
   } else if (/half.?time.?full.?time|ht.?ft|intervallo.?finale|descanso.?final/.test(raw)) key = "halftime_fulltime";
 
-  if (!key) return null;
-  if (["alternate_totals", "alternate_totals_h1", "alternate_totals_h2"].includes(key) && point != null && ![0.5, 1.5, 2.5, 3.5].includes(point)) return null;
-  if (key === "alternate_totals_corners" && point != null && ![7.5, 8.5, 9.5, 10.5, 11.5].includes(point)) return null;
+  // Preserve every additional provider market instead of dropping unknown market types.
+  if (!key) key = "bsd_" + (raw || "unknown").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 
   const rawOutcome = String(row.outcome || row.outcome_name || row.selection || "").trim();
   const name = normalizeOutcome(rawOutcome, key, match, row);
@@ -128,7 +127,7 @@ function normalizeMarket(row, match) {
   if (!Number.isFinite(price) || price <= 1) return null;
 
   return {
-    key, point: Number.isFinite(point) ? point : null, name, price,
+    key, marketName: String(row.market || row.market_key || row.market_name || key).trim(), point: Number.isFinite(point) ? point : null, name, price,
     description: row.team || row.description || null,
     bookmakerCount: Number(row.bookmaker_count || 0),
     updatedAt: row.updated_at || null
@@ -143,6 +142,7 @@ function toBookmakers(rows, match) {
     const groupKey = normalized.key + "|" + (normalized.point ?? "none") + "|" + (normalized.description || "");
     if (!groups.has(groupKey)) groups.set(groupKey, {
       key: normalized.key,
+      name: normalized.marketName,
       point: normalized.point,
       description: normalized.description,
       outcomes: []
@@ -159,6 +159,7 @@ function toBookmakers(rows, match) {
   }
   const markets = [...groups.values()].map(group => ({
     key: group.key,
+    name: group.name,
     updatedAt: group.outcomes.map(x => x.updatedAt).filter(Boolean).sort().at(-1) || null,
     outcomes: group.outcomes
   }));
