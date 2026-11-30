@@ -233,12 +233,31 @@ function isGenericMarketName(value) {
   return /^(?:nesine)?pazari?[0-9]+$|^market[0-9]+$/.test(key);
 }
 
+function fallbackMarketName(marketId) {
+  const id = String(marketId ?? "");
+  const names = {
+    "794": "Oyuncu Bahisleri",
+    "797": "Oyuncu Bahisleri",
+    "798": "Oyuncu Bahisleri",
+    "799": "Oyuncu Bahisleri",
+    "830": "Maç Özel Bahisleri",
+    "855": "Oyuncu Bahisleri",
+    "858": "Oyuncu Bahisleri",
+    "859": "Oyuncu Bahisleri",
+    "890": "Oyuncu Bahisleri",
+    "937": "Kombine İstatistik Bahisleri",
+    "942": "Oyuncu Bahisleri"
+  };
+  return names[id] || null;
+}
+
 function marketNameOf(market, group, fallbackId) {
   const direct = String(market?.MN || "").trim();
   const groupName = marketGroupName(group);
   const generic = isGenericMarketName(direct);
   if (generic && groupName) return groupName;
-  return direct || groupName || ("Nesine Pazarı " + fallbackId);
+  if (generic) return fallbackMarketName(fallbackId) || direct;
+  return direct || groupName || fallbackMarketName(fallbackId) || ("Nesine Pazarı " + fallbackId);
 }
 
 function backfillStoredMarketNames(rows, marketGroups) {
@@ -249,7 +268,7 @@ function backfillStoredMarketNames(rows, marketGroups) {
         const match = String(market.key || "").match(/^nesine_market_(.+)$/);
         if (!match) continue;
         const group = marketGroups.get(match[1]);
-        const name = marketGroupName(group);
+        const name = marketGroupName(group) || fallbackMarketName(match[1]);
         if (name && (!market.name || isGenericMarketName(market.name))) {
           market.name = name;
           updated++;
@@ -533,4 +552,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, buildMarketGroupIndex, marketGroupName, marketNameOf, isGenericMarketName, backfillStoredMarketNames };
+module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, buildMarketGroupIndex, marketGroupName, marketNameOf, fallbackMarketName, isGenericMarketName, backfillStoredMarketNames };
