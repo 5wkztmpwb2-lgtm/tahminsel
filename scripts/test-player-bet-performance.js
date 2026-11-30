@@ -9,10 +9,13 @@ const normStart = source.indexOf("function norm(v)");
 const normEnd = source.indexOf("\nfunction avg", normStart);
 const start = source.indexOf("function playerPicksFor(match, insights)");
 const end = source.indexOf("\nfunction picksFor", start);
+const picksStart = end + 1;
+const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
 assert.ok(normStart >= 0 && normEnd > normStart, "Takım/oyuncu normalizasyonu bulunamadı.");
 assert.ok(start >= 0 && end > start, "Oyuncu bahis üretim ve sonuç fonksiyonları bulunamadı.");
+assert.ok(picksStart > 0 && picksEnd > picksStart, "Oyuncu tercihlerini ana performans akışına ekleyen fonksiyon bulunamadı.");
 
-const context = {};
+const context = { distribution: () => null, oddsPicksFor: () => [] };
 vm.createContext(context);
 vm.runInContext(
   source.slice(normStart, normEnd) + "\n" +
@@ -48,6 +51,8 @@ assert.deepEqual(
   ]
 );
 assert.equal(new Set(picks.map(p => p.sourceIdentity)).size, 3, "Aynı pazardaki farklı oyuncular ayrı kayıt olmalı.");
+assert.equal(context.api.picksFor({ id: "match-1" }, null, [], insights).length, 3,
+  "Gol dağılımı üretilemeyen maçlarda da oyuncu bahisleri performans takibine eklenmeli.");
 
 const match = {
   statistics: {
