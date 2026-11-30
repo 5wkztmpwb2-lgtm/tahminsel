@@ -394,12 +394,15 @@ function extractPlayerStatistics(summary) {
         value: item.value ?? item.displayValue ?? null
       })) : [];
       const statMinutes = stats.find(item => /minute/i.test(item.name));
+      const substitutionPlays = (entry.plays || []).filter(play => play.substitution);
+      const subInPlay = substitutionPlays.find(play => /in|on/.test(String(play.type || play.text || "").toLowerCase()));
+      const subOutPlay = substitutionPlays.find(play => /out|off/.test(String(play.type || play.text || "").toLowerCase()));
       const subIn = entry.subbedIn && typeof entry.subbedIn === "object" && entry.subbedIn.didSub
         ? parseEventMinute(entry.subbedIn.clock)
-        : null;
+        : entry.subbedIn === true ? parseEventMinute(subInPlay?.clock) : null;
       const subOut = entry.subbedOut && typeof entry.subbedOut === "object" && entry.subbedOut.didSub
         ? parseEventMinute(entry.subbedOut.clock)
-        : null;
+        : entry.subbedOut === true ? parseEventMinute(subOutPlay?.clock) : null;
       let minutes = numericScore(statMinutes?.value);
       if (minutes === null) {
         if (entry.starter) minutes = subOut === null ? 90 : subOut;
