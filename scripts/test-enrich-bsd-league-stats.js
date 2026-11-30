@@ -43,11 +43,11 @@ assert.equal(values.home_corners, 0, "Kaynağın gönderdiği gerçek sıfır ko
 assert.equal(values.home_xg, 1.42);
 assert.equal(values.away_xg, 0.68);
 assert.equal(values.home_corners_1h, 0);
-assert.deepEqual(extractHalfTimeScore({ scores: { half_time: { home: 1, away: 0 } } }), { ht_home: 1, ht_away: 0 });
-assert.deepEqual(extractHalfTimeScore({ home_score_ht: 0, away_score_ht: 2 }), { ht_home: 0, ht_away: 2 });
-assert.deepEqual(extractHalfTimeScore({ first_half: { home: { goals: 2 }, away: { goals: 1 } } }), { ht_home: 2, ht_away: 1 });
-assert.equal(extractHalfTimeScore({ scores: { half_time: { home: null, away: 1 } } }), null, "Eksik devre skoru tamamlanmış gibi gösterilmemeli.");
-const halfTimeStats = statsFields({ stats: { first_half: { home: { goals: 1 }, away: { goals: 0 } } } });
+assert.deepEqual(api.extractHalfTimeScore({ scores: { half_time: { home: 1, away: 0 } } }), { ht_home: 1, ht_away: 0 });
+assert.deepEqual(api.extractHalfTimeScore({ home_score_ht: 0, away_score_ht: 2 }), { ht_home: 0, ht_away: 2 });
+assert.deepEqual(api.extractHalfTimeScore({ first_half: { home: { goals: 2 }, away: { goals: 1 } } }), { ht_home: 2, ht_away: 1 });
+assert.equal(api.extractHalfTimeScore({ scores: { half_time: { home: null, away: 1 } } }), null, "Eksik devre skoru tamamlanmış gibi gösterilmemeli.");
+const halfTimeStats = api.statsFields({ stats: { first_half: { home: { goals: 1 }, away: { goals: 0 } } } });
 assert.equal(halfTimeStats.ht_home, 1);
 assert.equal(halfTimeStats.ht_away, 0);
 assert.equal(values.away_corners_2h, 3);
