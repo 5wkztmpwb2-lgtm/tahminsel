@@ -300,7 +300,9 @@ function picksFor(match,feature,rows,insights){
    });
    const samePoint = modelType === "first_half_goal_1_2"
     ? Number(row.point) === 0.5
-    : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
+    : modelType === "iyms"
+     ? row.point == null || Number(row.point) === 0
+     : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
    const sideOf = (marketKey, marketName) => {
     const value = norm(String(marketKey||"")+" "+String(marketName||""));
     if(/firsthalfgoalhome|evsahibi|home1sthalf/.test(value))return "home";
