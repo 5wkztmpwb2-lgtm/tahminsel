@@ -256,6 +256,19 @@ function backfillStoredMarketNames(rows, marketGroups) {
   return updated;
 }
 
+function resolveMarketGroup(market, marketGroups) {
+  const identifiers = [
+    market?.MST, market?.MTID, market?.MT, market?.NO, market?.ID,
+    market?.MARKETID, market?.MARKET_ID, market?.OGID, market?.OUTCOMEGROUPID
+  ];
+  for (const identifier of identifiers) {
+    if (identifier !== undefined && identifier !== null && marketGroups.has(String(identifier))) {
+      return marketGroups.get(String(identifier));
+    }
+  }
+  return null;
+}
+
 function buildMarkets(event, marketGroups) {
   const source = Array.isArray(event.MA) && event.MA.length
     ? event.MA
@@ -265,7 +278,7 @@ function buildMarkets(event, marketGroups) {
     const market = source[index];
     const selections = Array.isArray(market.OCA) ? market.OCA : [];
     if (!selections.length) continue;
-    const group = marketGroups.get(String(market.MST ?? ""));
+    const group = resolveMarketGroup(market, marketGroups);
     const masks = Array.isArray(group?.outcomeMasks) ? group.outcomeMasks : [];
     const maskMap = new Map(masks.filter(mask => mask.outcomeID != null).map(mask => [String(mask.outcomeID), mask]));
     const lineValue = market.SOV;
@@ -414,11 +427,25 @@ async function main() {
       storedRow.country = match.country || null;
       storedRow.leagueName = match.leagueName || null;
     }
-    if (existingNesineIds.has(String(event.C || event.NID)) || hasExistingOddsForMatch(odds.results, match, kickoff, "Nesine")) continue;
+    const storedHasGenericNames = (storedRow?.bookmakers || []).some(book =>
+      (book.markets || []).some(market => normalize(market.name || "").startsWith("nesinepazari"))
+    );
+    if (storedRow && !storedHasGenericNames) continue;
+    if (!storedRow && (existingNesineIds.has(String(event.C || event.NID)) ||
+        hasExistingOddsForMatch(odds.results, match, kickoff, "Nesine"))) continue;
     const markets = buildMarkets(event, marketGroups);
     if (!markets.length) continue;
     marketCount += markets.length;
     outcomeCount += markets.reduce((sum, market) => sum + market.outcomes.length, 0);
+    if (storedRow) {
+      const bookmaker = (storedRow.bookmakers || []).find(book => book.key === "nesine") || storedRow.bookmakers?.[0];
+      if (bookmaker) bookmaker.markets = markets;
+      storedRow.requestedMarkets = markets.map(market => market.key);
+      storedRow.returnedMarkets = markets.map(market => market.key);
+      storedRow.updatedAt = new Date().toISOString();
+      storedRow.checkedAt = new Date().toISOString();
+      continue;
+    }
     const record = {
       sourceProvider: "Nesine",
       league: match.leagueSlug,
