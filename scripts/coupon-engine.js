@@ -309,7 +309,7 @@
     STORAGE_KEY, MAX_MATCHES, PROVIDER_ORDER,
     normalize, classify, labelFor, collectCandidates,
     combinations, availableSystemSizes, suggestSystem, buildLines,
-    systemProfitProbability, makeCoupon, generateDailyCoupons,
+    systemProfitProbability, makeCoupon, generateDailyCoupons, settleFromPickResults,
     readStore, writeStore, archivePreviousMonths, settleByReturn
   };
 });
