@@ -177,7 +177,7 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
 
       const goalCandidates = profiles.filter(player =>
         player.goals > 0 || player.shotsOnTarget > 0 || player.goalProbability >= 8
-      ).sort((a, b) => (b.goalProbability || 0) - (a.goalProbability || 0)).slice(0, 4);
+      ).sort((a, b) => (b.goalProbability || 0) - (a.goalProbability || 0)).slice(0, 3);
       const assistCandidates = profiles.filter(player =>
         player.assists > 0 || player.assistProbability >= 8
       ).sort((a, b) => (b.assistProbability || 0) - (a.assistProbability || 0)).slice(0, 4);
@@ -185,14 +185,14 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
         player.yellowCards + player.redCards > 0 || player.fouls >= 4
       ).sort((a, b) => (b.cardProbability || 0) - (a.cardProbability || 0)).slice(0, 4);
 
-      const recentMatches = history.slice(0, 3).map(event => {
+      const recentMatches = history.slice(0, 1).map(event => {
         const teamIsHome = normalize(event.home) === normalize(team);
         const highlights = (event.incidents || []).filter(item => {
           const type = eventType(item);
           return (item.player || item.assist) &&
             /(goal|yellow|red|card|penalty)/.test(type) &&
             !/substitution/.test(type);
-        }).slice(0, 6).map(item => ({
+        }).slice(0, 4).map(item => ({
           type: item.type || item.incidentType || item.class || "",
           minute: item.minute,
           player: item.player,
