@@ -45,7 +45,7 @@ async function main() {
   }
   // React bülten paketleri react-app-loader içinden dinamik olarak çağrılıyor.
   const dynamicBundles = new Set();
-  const bundlePattern = /(?:https?:)?\\/\\/cdnsc\\.nesine\\.com\\/[^"']+\\/www\\/nsn-react\\/public\\/js\\/[^"'\\s]+\\.js/gi;
+  const bundlePattern = /(?:https?:)?\/\/cdnsc\.nesine\.com\/[^"']+\/www\/nsn-react\/public\/js\/[^"'\s]+\.js/gi;
   for (const item of sourceFiles) {
     for (const match of item.source.matchAll(bundlePattern)) {
       dynamicBundles.add(new URL(match[0].startsWith("//") ? "https:" + match[0] : match[0]).href);
