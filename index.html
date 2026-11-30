@@ -1668,7 +1668,7 @@ function renderLeagues() {
     if (leagues.length) {
       leagues.sort((a,b) => a.name.localeCompare(b.name,"tr")).forEach(league => {
         const count = counts.get(league.name) || counts.get(league.league) || 0;
-        html += '<button class="catalog-league ' + (selectedLeague === league.name ? 'active' : '') + '" onclick="selectLeague(\'' + safe(league.name).replace(/\\'/g,"&#39;") + '\')"><span>' + safe(league.name) + '</span><small>' + (count ? count + ' maç' : 'Fikstür bekleniyor') + '</small></button>';
+        html += '<button class="catalog-league ' + (selectedLeague === league.name ? 'active' : '') + '" onclick="selectLeague(\'' + safe(league.name).replace(/\\'/g,"&#39;") + '\')"><span>' + safe(league.name) + '</span><small>' + (count ? count + ' maç' : '30 gün içinde maç yok') + '</small></button>';
       });
     } else {
       html += '<div class="catalog-empty">Aramana uygun lig bulunamadı.</div>';
