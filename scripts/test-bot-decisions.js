@@ -828,6 +828,7 @@ const oneSidedGeneric = Bot.joinModelAndOdds([], {
       markets: [{
         key: "nesine_market_one_side",
         name: "Tek taraflı pazar",
+        updatedAt: fresh,
         outcomes: [{ name: "1", price: 2.0, point: 0.5 }]
       }]
     }]
