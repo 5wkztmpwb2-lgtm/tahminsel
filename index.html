@@ -226,6 +226,28 @@ h2{font-size:21px;margin:12px 0 5px}
 .league-country{display:flex;justify-content:space-between;align-items:center;padding:13px 12px 6px;margin-top:8px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;border-top:1px solid var(--line)}
 .league-country b{font-size:10px;color:var(--muted)}
 .league-child{padding-left:22px!important;font-size:11px!important}
+
+/* Lig kataloğu — ülke kartları ve ayrı lig seçimi */
+.league-catalog{padding:12px}
+.league-catalog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.league-catalog-kicker{font-size:9px;letter-spacing:1.5px;color:var(--gold);font-weight:900}
+.league-search{width:100%;padding:11px 12px;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:#071321;color:var(--text);font-size:12px;outline:none}
+.league-search:focus{border-color:rgba(231,199,121,.6)}
+.country-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.country-card{min-width:0;min-height:82px;padding:12px 10px;text-align:left;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(24,43,64,.9),rgba(8,18,30,.96));color:var(--text);cursor:pointer;transition:.18s}
+.country-card:hover,.country-card.active{border-color:rgba(231,199,121,.55);background:linear-gradient(145deg,rgba(71,58,34,.42),rgba(12,25,39,.96))}
+.country-card strong{display:block;font-size:12px;line-height:1.35}
+.country-card small{display:block;color:var(--muted);font-size:9px;margin-top:7px}
+.country-card .country-count{float:right;color:var(--gold);font-size:10px;font-weight:900}
+.catalog-back{display:flex;align-items:center;gap:8px;width:100%;padding:10px 11px;margin-bottom:10px;border:1px solid var(--line);border-radius:9px;background:#101f32;color:#dce7f4;text-align:left;cursor:pointer;font-size:11px;font-weight:800}
+.catalog-country-title{padding:9px 2px 12px;color:var(--gold);font-size:12px;font-weight:900;letter-spacing:1.1px}
+.catalog-league{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:12px 11px;margin:0 0 7px;border:1px solid var(--line);border-radius:10px;background:rgba(11,24,39,.86);color:#dce7f4;text-align:left;cursor:pointer;font-size:11px;font-weight:700}
+.catalog-league:hover,.catalog-league.active{border-color:rgba(231,199,121,.55);background:rgba(218,180,99,.12);color:#f0d28b}
+.catalog-league small{color:#8fa5bb;font-size:9px;font-weight:600;white-space:nowrap}
+.catalog-all{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px;margin-bottom:11px;border:1px solid rgba(231,199,121,.28);border-radius:10px;background:rgba(218,180,99,.09);color:#f0d28b;font-size:11px;font-weight:850;cursor:pointer}
+.catalog-empty{padding:22px 10px;text-align:center;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:760px){.league-catalog{padding:10px}.country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.country-card{min-height:76px;padding:10px}}
+
 </style>
 </head>
 
@@ -1610,46 +1632,79 @@ function formatDate(value) {
   });
 }
 
+let selectedCountry = null;
+let leagueSearchText = "";
+
 function renderLeagues() {
   const matches = getMatches();
+  const counts = new Map();
+  matches.forEach(match => {
+    const label = getLeague(match);
+    counts.set(label, (counts.get(label) || 0) + 1);
+  });
+
+  const configured = Object.values(LEAGUE_META)
+    .filter(league => league && league.enabled !== false && league.country && league.name);
   const groups = new Map();
+  configured.forEach(league => {
+    const country = league.country || "Diğer";
+    if (!groups.has(country)) groups.set(country, []);
+    groups.get(country).push(league);
+  });
 
-  for (const match of matches) {
-    const meta = LEAGUE_META[match.leagueSlug] || {};
-    const country = meta.country || "Diğer";
-    const leagueLabel = getLeague(match);
-    if (!groups.has(country)) groups.set(country, new Map());
-    const leagues = groups.get(country);
-    leagues.set(leagueLabel, (leagues.get(leagueLabel) || 0) + 1);
-  }
+  const query = leagueSearchText.trim().toLocaleLowerCase("tr");
+  const host = $("leagueList");
+  let html = '<div class="league-catalog">';
+  html += '<div class="league-catalog-head"><span class="league-catalog-kicker">LİG MERKEZİ</span><span class="form-caption">' + configured.length + ' LİG</span></div>';
+  html += '<input class="league-search" type="search" placeholder="Ülke veya lig ara..." value="' + safe(leagueSearchText) + '" oninput="searchLeagues(this.value)" aria-label="Ülke veya lig ara">';
+  html += '<button class="catalog-all" onclick="selectLeague(null)">Tüm maçlar <span>' + matches.length + ' maç →</span></button>';
 
-  let html = `
-    <button class="league ${selectedLeague === null ? "active" : ""}"
-      onclick="selectLeague(null)">
-      Tüm Ligler
-      <span style="float:right">${matches.length}</span>
-    </button>
-  `;
-
-  for (const [country, leagues] of [...groups.entries()].sort((a,b) => a[0].localeCompare(b[0],"tr"))) {
-    const countryCount = [...leagues.values()].reduce((sum,count) => sum + count,0);
-    html += `<div class="league-country"><span>${safe(country)}</span><b>${countryCount}</b></div>`;
-    for (const [league,count] of [...leagues.entries()].sort((a,b) => a[0].localeCompare(b[0],"tr"))) {
-      html += `
-        <button class="league league-child ${selectedLeague === league ? "active" : ""}"
-          onclick="selectLeague('${safe(league)}')">
-          ${safe(league)}
-          <span style="float:right">${count}</span>
-        </button>
-      `;
+  if (selectedCountry) {
+    const leagues = (groups.get(selectedCountry) || []).filter(league =>
+      !query || (selectedCountry + " " + league.name).toLocaleLowerCase("tr").includes(query)
+    );
+    html += '<button class="catalog-back" onclick="selectCountry(null)">← Ülke kataloğuna dön</button>';
+    html += '<div class="catalog-country-title">' + safe(selectedCountry.toLocaleUpperCase("tr")) + ' <span style="color:var(--muted);font-size:9px;font-weight:600">' + leagues.length + ' LİG</span></div>';
+    if (leagues.length) {
+      leagues.sort((a,b) => a.name.localeCompare(b.name,"tr")).forEach(league => {
+        const count = counts.get(league.name) || counts.get(league.league) || 0;
+        html += '<button class="catalog-league ' + (selectedLeague === league.name ? 'active' : '') + '" onclick="selectLeague(\'' + safe(league.name).replace(/\\'/g,"&#39;") + '\')"><span>' + safe(league.name) + '</span><small>' + (count ? count + ' maç' : 'Fikstür bekleniyor') + '</small></button>';
+      });
+    } else {
+      html += '<div class="catalog-empty">Aramana uygun lig bulunamadı.</div>';
     }
+  } else {
+    const countries = [...groups.entries()].map(([country,leagues]) => ({
+      country,
+      leagues: leagues.filter(league => !query || (country + " " + league.name).toLocaleLowerCase("tr").includes(query))
+    })).filter(group => group.leagues.length).sort((a,b) => a.country.localeCompare(b.country,"tr"));
+    html += '<div class="country-grid">';
+    countries.forEach(group => {
+      html += '<button class="country-card" onclick="selectCountry(\'' + safe(group.country).replace(/\\'/g,"&#39;") + '\')"><strong>' + safe(group.country) + '<span class="country-count">' + group.leagues.length + '</span></strong><small>' + group.leagues.length + ' organizasyon · ligleri görüntüle</small></button>';
+    });
+    html += '</div>';
+    if (!countries.length) html += '<div class="catalog-empty">Aramana uygun ülke veya lig bulunamadı.</div>';
   }
+  html += '</div>';
+  host.innerHTML = html;
+}
 
-  $("leagueList").innerHTML = html;
+function searchLeagues(value) {
+  leagueSearchText = value || "";
+  renderLeagues();
+}
+
+function selectCountry(country) {
+  selectedCountry = country;
+  selectedLeague = null;
+  selectedMatch = null;
+  renderLeagues();
+  renderMatches();
 }
 
 function selectLeague(league) {
   selectedLeague = league;
+  selectedCountry = null;
   selectedMatch = null;
   render();
 }
