@@ -209,6 +209,10 @@ async function main() {
   const priorQuota = quotaSnapshots.length ? Number(quotaSnapshots[0].quota.remaining) : null;
   const apiKeyFingerprint = crypto.createHash("sha256").update(apiKey).digest("hex");
   const sameApiKey = priorAvailability.apiKeyFingerprint === apiKeyFingerprint;
+  const lastDiscoveryAt = Date.parse(priorAvailability.updatedAt || "");
+  const recentlyCheckedSameKey = sameApiKey &&
+    Number.isFinite(lastDiscoveryAt) &&
+    Date.now() - lastDiscoveryAt < 5 * 60 * 60 * 1000;
   console.log("API kota ve anahtar değişimi kontrol ediliyor.");
 
   if (priorQuota !== null && priorQuota <= 0 && (sameApiKey || !priorAvailability.apiKeyFingerprint)) {
@@ -221,7 +225,12 @@ async function main() {
   }
 
   if (priorQuota !== null && priorQuota <= 50 && !sameApiKey) {
-    console.log("Yeni API anahtarı algılandı; pazar keşfi yeniden başlatılıyor.");
+    console.log("Yeni API anahtarı algılandı; eksik maçlar öncelikli tamamlanacak.");
+  }
+
+  if (recentlyCheckedSameKey && priorQuota > 0) {
+    console.log("Aynı API anahtarı son 5 saat içinde kontrol edildi; ücretsiz kotayı korumak için tarama atlandı.");
+    return;
   }
 
   const now = Date.now();
