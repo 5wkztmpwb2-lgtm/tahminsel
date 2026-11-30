@@ -6,7 +6,6 @@ const {
   buildMarkets,
   marketGroupName,
   marketNameOf,
-  buildMarkets,
   backfillStoredMarketNames,
   countryFromLeagueName
 } = require("./nesine-market-odds.js");
