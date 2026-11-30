@@ -12,6 +12,7 @@ on:
       - "scripts/test-livesport-tournament-results.js"
       - "scripts/test-livesport-team-history.js"
       - "scripts/test-livesport-player-history-pipeline.js"
+      - "scripts/update-livesport-player-history.js"
       - "scripts/build-player-insights.js"
       - ".github/workflows/test-livesport-shape.yml"
 
@@ -40,3 +41,11 @@ jobs:
         run: node scripts/test-livesport-team-history.js
       - name: Livesport geçmişini Tahminsel oyuncu motorunda doğrula
         run: node scripts/test-livesport-player-history-pipeline.js
+      - name: Güncel fikstürlerden oyuncu geçmişi arşivi üret
+        run: node scripts/update-livesport-player-history.js
+        env:
+          LIVESPORT_MAX_FIXTURES: "5"
+          LIVESPORT_MAX_HISTORICAL_EVENTS: "20"
+          LIVESPORT_HORIZON_DAYS: "7"
+          LIVESPORT_REQUIRE_MATCH: "1"
+          LIVESPORT_REQUIRE_PLAYERS: "1"
