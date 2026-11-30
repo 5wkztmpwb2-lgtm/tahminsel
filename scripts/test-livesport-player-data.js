@@ -86,4 +86,40 @@ assert.equal(event.players.find(player => player.id === "p3").team, "Away FC");
 assert.equal(event.lineupsAvailable, true);
 
 assert.throws(() => normalizeLivesportEvent({}, pms), /eksik/);
-console.log("BAŞARILI: Livesport oyuncu istatistikleri, kadro, ilk 11/yedek ve puan eşleştirme testleri geçti.");
+// Normalized Livesport events must feed the existing player-insights engine unchanged.
+const { buildPlayerInsights } = require("./build-player-insights.js");
+const historical = [
+  {
+    ...event,
+    id: "livesport-history-1",
+    date: "2026-11-27T18:00:00Z",
+    home: "Home FC",
+    away: "Away FC",
+    players: event.players.map(player => ({
+      ...player,
+      team: player.id === "p1" || player.id === "p2" ? "Home FC" : "Away FC"
+    }))
+  },
+  {
+    ...event,
+    id: "livesport-history-2",
+    date: "2026-11-23T18:00:00Z",
+    home: "Away FC",
+    away: "Home FC",
+    players: event.players.map(player => ({
+      ...player,
+      team: player.id === "p1" || player.id === "p2" ? "Home FC" : "Away FC"
+    }))
+  }
+];
+const insights = buildPlayerInsights({
+  matches: [{ id: "upcoming", date: "2026-12-02T18:00:00Z", home: "Home FC", away: "Away FC", completed: false }]
+}, { events: historical });
+assert.equal(insights.matches.upcoming.available, true);
+const homeInsight = insights.teams[insights.matches.upcoming.homeKey];
+assert.ok(homeInsight);
+assert.ok(homeInsight.goalCandidates.some(player => player.name === "Player One"));
+assert.ok(homeInsight.assistCandidates.some(player => player.name === "Player One"));
+assert.ok(homeInsight.cardCandidates.some(player => player.name === "Player One"));
+
+console.log("BAŞARILI: Livesport kadro/istatistik normalizasyonu ve mevcut oyuncu tahmin motoruyla uyumluluk testleri geçti.");
