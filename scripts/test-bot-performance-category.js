@@ -1,0 +1,35 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const source = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
+const start = source.indexOf("function performanceCategory(row)");
+const end = source.indexOf("\nconst categoryGroups", start);
+assert.ok(start >= 0 && end > start, "Performans kategorisi fonksiyonu bulunamadı.");
+const context = {
+  norm(value) {
+    return String(value || "").toLowerCase().normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
+  }
+};
+vm.createContext(context);
+vm.runInContext(source.slice(start, end) + "\nthis.performanceCategory = performanceCategory;", context);
+
+const category = (market, marketKey = "", selection = "") =>
+  context.performanceCategory({ market, marketKey, selection });
+
+for (const market of ["Maç Sonucu", "İlk Yarı Sonucu", "İkinci Yarı Sonucu", "İY/MS", "İlk Yarı / Maç Sonucu", "Maç Sonu Doğru Skor", "Karşılıklı Gol"]) {
+  assert.equal(category(market), "Gol ve Maç Sonucu", market + " gol/maç sonucu kategorisine girmeli.");
+}
+assert.equal(category("Toplam Korner", "", "Üst 9.5"), "Korner");
+assert.equal(category("Toplam Kart", "", "Alt 4.5"), "Kart");
+assert.equal(category("Oyuncu Gol Atar mı?", "", "Evet"), "Oyuncu Bahisleri");
+assert.equal(category("Toplam Şut", "", "Üst 20.5"), "Şut");
+assert.equal(category("Toplam Faul", "", "Alt 22.5"), "Faul");
+assert.equal(category("Ofsayt", "", "Üst 2.5"), "Ofsayt");
+assert.equal(category("Taç Atışı", "", "Üst 30.5"), "Taç");
+assert.equal(category("Kaleci Kurtarışları", "", "Üst 3.5"), "Kaleci / Kale Vuruşu");
+
+console.log("BAŞARILI: Türkçe gol, sonuç, devre ve özel bahis kategorisi testleri geçti.");
