@@ -246,7 +246,7 @@ function backfillStoredMarketNames(rows, marketGroups) {
         if (!match) continue;
         const group = marketGroups.get(match[1]);
         const name = marketGroupName(group);
-        if (name && (!market.name || normalize(market.name).startsWith("nesinepazari"))) {
+        if (name && (!market.name || /^(?:nesine)?pazari\\d+$|^market\\d+$/.test(normalize(market.name)))) {
           market.name = name;
           updated++;
         }
@@ -258,8 +258,10 @@ function backfillStoredMarketNames(rows, marketGroups) {
 
 function resolveMarketGroup(market, marketGroups) {
   const identifiers = [
-    market?.MST, market?.MTID, market?.MT, market?.NO, market?.ID,
-    market?.MARKETID, market?.MARKET_ID, market?.OGID, market?.OUTCOMEGROUPID
+    market?.MST, market?.MTID, market?.MT, market?.MSTID, market?.GROUPID,
+    market?.GROUP_ID, market?.MKTID, market?.NO, market?.ID,
+    market?.MARKETID, market?.MARKET_ID, market?.OGID, market?.OUTCOMEGROUPID,
+    market?.OUTCOME_GROUP_ID
   ];
   for (const identifier of identifiers) {
     if (identifier !== undefined && identifier !== null && marketGroups.has(String(identifier))) {
@@ -429,7 +431,9 @@ async function main() {
       storedRow.leagueName = match.leagueName || null;
     }
     const storedHasGenericNames = (storedRow?.bookmakers || []).some(book =>
-      (book.markets || []).some(market => normalize(market.name || "").startsWith("nesinepazari"))
+      (book.markets || []).some(market =>
+        /^(?:nesine)?pazari\\d+$|^market\\d+$/.test(normalize(market.name || ""))
+      )
     );
     if (storedRow && !storedHasGenericNames) continue;
     if (!storedRow && (existingNesineIds.has(String(event.C || event.NID)) ||
