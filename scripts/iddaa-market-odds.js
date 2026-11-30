@@ -66,12 +66,14 @@ function mapOutcome(name, key, home, away) {
 }
 
 async function main() {
-  const [feed, configData, competitions] = await Promise.all([
-    getJSON(BASE + "/upcoming-events-for-widget"),
+  const [eventFeed, configData, competitions] = await Promise.all([
+    getJSON(BASE + "/events?st=1&type=0&version=0"),
     getJSON(BASE + "/get_market_config"),
     getJSON(BASE + "/competitions")
   ]);
-  const events = Array.isArray(feed) ? feed : [];
+  const events = Array.isArray(eventFeed?.events)
+    ? eventFeed.events
+    : Array.isArray(eventFeed) ? eventFeed : [];
   const marketConfigs = configData?.m || {};
   const competitionMap = new Map((Array.isArray(competitions) ? competitions : []).map(item => [Number(item.i), item]));
   const latest = read(LATEST_PATH, { matches: [] });
@@ -79,7 +81,7 @@ async function main() {
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
   const resultMap = new Map((odds.results || []).map(row => [row.sourceProvider + "|" + row.eventId, row]));
   const now = Date.now();
-  const cutoff = now + 30 * 24 * 60 * 60 * 1000;
+  const cutoff = now + 7 * 24 * 60 * 60 * 1000;
   let footballEvents = 0, matchedEvents = 0, addedFixtures = 0, marketCount = 0, outcomeCount = 0;
 
   for (const event of events) {
@@ -120,8 +122,15 @@ async function main() {
     }
     matchedEvents++;
 
+    let eventMarkets = event.m || [];
+    try {
+      const detail = await getJSON(BASE + "/event/" + encodeURIComponent(event.i));
+      if (Array.isArray(detail?.m)) eventMarkets = detail.m;
+    } catch (error) {
+      console.log("iddaa detay pazarı alınamadı:", event.hn, "-", event.an, error.message);
+    }
     const markets = [];
-    for (const market of (event.m || [])) {
+    for (const market of eventMarkets) {
       if (market.s === 0 || !Array.isArray(market.o) || !market.o.length) continue;
       const cfg = marketConfigs[market.t + "_" + market.st] || marketConfigs[market.st + "_" + market.t] || null;
       const name = marketCategoryName(cfg, market.sov);
@@ -176,7 +185,7 @@ async function main() {
   fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");
   fs.writeFileSync(ODDS_PATH, JSON.stringify(odds, null, 2) + "\n");
   console.log("IDDAA FUTBOL VERİSİ TAMAMLANDI");
-  console.log("Futbol etkinliği:", footballEvents);
+  console.log("Futbol etkinliği (7 gün):", footballEvents);
   console.log("Eşleşen/eklenen maç:", matchedEvents, "/", addedFixtures);
   console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
   console.log("iddaa oranı bulunan maç:", [...resultMap.values()].filter(row => row.sourceProvider === "iddaa").length);
