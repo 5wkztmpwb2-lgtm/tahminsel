@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "30 21 * * *"
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: tahminsel-market-pipeline
   cancel-in-progress: false
