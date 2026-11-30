@@ -21,6 +21,11 @@ try {
   assert.equal(fs.existsSync(target + ".before-restore"), true);
   assert.equal(fs.existsSync(path.join(target + ".before-restore", "old.json")), true);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(target, "latest.json"), "utf8")), { matches: [{ id: 1 }] });
+  fs.mkdirSync(target + ".before-restore", { recursive: true });
+  fs.writeFileSync(path.join(target + ".before-restore", "keep.json"), JSON.stringify({ keep: true }));
+  assert.throws(() => restoreBackup(output, target), /rollback klasörü korunuyor/);
+  assert.equal(fs.existsSync(path.join(target + ".before-restore", "keep.json")), true);
+  fs.rmSync(target + ".before-restore", { recursive: true, force: true });
   fs.writeFileSync(path.join(output, "data", "latest.json"), "{broken");
   assert.throws(() => verifyBackup(output));
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(target, "latest.json"), "utf8")), { matches: [{ id: 1 }] });
