@@ -152,21 +152,23 @@ async function main(){
  const archive=readJson(FILES.archive,{matches:[]}),publicArchive=readJson(FILES.publicArchive,{matches:[]});
  const rawMatches=[];let lastRequestAt=0,httpStatus=null;
  try{
-  for(const dateValue of dateRange(started)){
+  const requestedDates=dateRange(started);
+  for(const dateValue of requestedDates){
    const wait=MIN_INTERVAL_MS-(Date.now()-lastRequestAt);
    if(wait>0)await new Promise(resolve=>setTimeout(resolve,wait));
    try{rawMatches.push(...await fetchDate(dateValue));httpStatus=200;}
    catch(error){httpStatus=error.httpStatus||null;throw error;}
    finally{lastRequestAt=Date.now();}
   }
-  const result=applyFixtures({latest,archive,publicArchive,rawMatches,leagues});
-  Object.assign(health,{status:result.mapped?"healthy":"reachable_no_mapped_matches",httpStatus,matchesFetched:rawMatches.length,matchesMapped:result.mapped,matchesMerged:result.merged,matchesAdded:result.added,archiveAdded:result.archivedAdded,unmappedLeagues:result.unmapped,fallbackActive:result.added===0&&result.merged===0});
+  const uniqueMatches=[...new Map(rawMatches.map(match=>[match.mackolikId,match])).values()];
+  const result=applyFixtures({latest,archive,publicArchive,rawMatches:uniqueMatches,leagues});
+  Object.assign(health,{status:result.mapped?"healthy":"reachable_no_mapped_matches",httpStatus,datesRequested:requestedDates.length,matchesFetched:uniqueMatches.length,matchesMapped:result.mapped,matchesMerged:result.merged,matchesAdded:result.added,archiveAdded:result.archivedAdded,unmappedLeagues:result.unmapped,fallbackActive:result.added===0&&result.merged===0});
   writeJson(FILES.latest,result.latest);writeJson(FILES.archive,result.archive);writeJson(FILES.publicArchive,result.publicArchive);
-  writeJson(FILES.feed,{version:1,updatedAt:new Date().toISOString(),matches:rawMatches});
+  writeJson(FILES.feed,{version:1,updatedAt:new Date().toISOString(),datesRequested:requestedDates,matchesFetched:uniqueMatches.length,matchesMapped:result.mapped,matchesMerged:result.merged,matchesAdded:result.added,unmappedLeagues:result.unmapped});
  }catch(error){
   health.status=error.httpStatus===403||error.httpStatus===429?"blocked":"error";
   health.httpStatus=error.httpStatus||null;health.error=String(error.message||error).slice(0,300);health.fallbackActive=true;
-  writeJson(FILES.feed,{version:1,updatedAt:new Date().toISOString(),matches:[],error:health.error});
+  writeJson(FILES.feed,{version:1,updatedAt:new Date().toISOString(),matchesFetched:rawMatches.length,error:health.error});
   console.warn("Maçkolik erişilemedi; ESPN/BSD fallback devam ediyor:",health.error);
  }
  health.checkedAt=new Date().toISOString();writeJson(FILES.health,health);
