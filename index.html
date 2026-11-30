@@ -616,14 +616,37 @@ function getStatsRows(match) {
           : null
     }));
 }
+function weightedRecentAverage(values) {
+  const valid = values.filter(value =>
+    value !== null &&
+    value !== undefined &&
+    Number.isFinite(value)
+  );
+
+  if (!valid.length) return null;
+
+  // Son maçlar daha değerlidir; ağırlıklar kademeli artar.
+  let weightedTotal = 0;
+  let weightTotal = 0;
+
+  valid.forEach((value, index) => {
+    const weight = 1 + (index / Math.max(1, valid.length - 1)) * 0.75;
+    weightedTotal += value * weight;
+    weightTotal += weight;
+  });
+
+  return weightTotal ? weightedTotal / weightTotal : null;
+}
+
 function teamVenueStats(rows, team, venue, forField, againstField) {
   const key = normalizeTeam(team);
 
+  // İlgili sahadaki son 12 karşılaşma değerlendirilir.
   const games = rows.filter(row =>
     venue === "home"
       ? normalizeTeam(row.home) === key
       : normalizeTeam(row.away) === key
-  );
+  ).slice(-12);
 
   const forValues = [];
   const againstValues = [];
@@ -637,8 +660,8 @@ function teamVenueStats(rows, team, venue, forField, againstField) {
   });
 
   return {
-    for: average(forValues),
-    against: average(againstValues),
+    for: weightedRecentAverage(forValues),
+    against: weightedRecentAverage(againstValues),
     n: Math.min(forValues.length, againstValues.length)
   };
 }
