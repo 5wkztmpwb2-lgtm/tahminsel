@@ -60,7 +60,8 @@ assert.equal(negativeMarket.length,0,"İzinli KG var pazarında KG yok seçimi k
 const negativeHalfGoal = engine.collectCandidates([match], () => [decision("Model · İlk Yarı Gol Var 1","first_half_goal_home","Yok",.8,2.0,"Nesine")]);
 assert.equal(negativeHalfGoal.length,0,"İlk yarı takım golü pazarında Yok seçimi kupona alınmamalı.");
 const negativeValue = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.3,2.0,"Nesine")]);
-assert.equal(negativeValue.length,0,"Negatif beklenen değerli seçim kupona alınmamalı.");
+assert.equal(negativeValue.length,1,"Kanıtlı riskli seçim yalnızca negatif beklenen değer nedeniyle elenmemeli.");
+assert.ok(negativeValue[0].expectedValue < 0);
 const evidenceBackedRisk = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.35,3.2,"Nesine")]);
 assert.equal(evidenceBackedRisk.length,1,"Pozitif beklenen değerli riskli seçimler kupona girebilmeli.");
 assert.ok(evidenceBackedRisk[0].expectedValue > 0);
