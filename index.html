@@ -2500,7 +2500,6 @@ function renderMatch() {
         groups.map(([heading, players, probabilityKey, kind]) => players.length
           ? '<div class="player-insight-group"><b>' + heading + '</b><div class="player-insight-candidates">' +
             players.slice(0, 1).map(player => {
-              const finalPlayer = players[0] === player;
               const probabilityLabel = 'BOTUN SON SEÇİMİ';
               const detail = player.eventOnly
                 ? 'Son ' + team.matchesAnalyzed + ' takım maçındaki olaylar · ' + player.goals + ' gol · ' + player.assists + ' asist · ' + (player.yellowCards + player.redCards) + ' kart · süre verisi yok, yüzde hesaplanmadı'
