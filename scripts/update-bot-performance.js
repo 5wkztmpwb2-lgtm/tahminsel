@@ -121,10 +121,10 @@ function oddsPicksFor(match){
       point=null;
       selection=/^(over|ust)/.test(normalizedName)?"Var":"Yok";
      } else if (/^1yarimacsonucu/.test(normalizedMarketName) &&
-       /^[12x][/-][12x]$/.test(clean(best.item.name).replace(/-/g,"/"))) {
+       /^[12X][/-][12X]$/.test(String(best.item.name).replace(/\s/g,"").toUpperCase())) {
       marketName="İY/MS";
       normalizedMarketKey="halftime_fulltime";
-      selection=clean(best.item.name).replace(/-/g,"/").toUpperCase();
+      selection=String(best.item.name).replace(/\s/g,"").replace(/-/g,"/").toUpperCase();
       point=null;
      }
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
@@ -158,8 +158,15 @@ function oddsPicksFor(match){
       else if (["draw","tie"].includes(candidateName)) candidateSelection = "X";
       else if (["home","home win"].includes(candidateName)) candidateSelection = "1";
       else if (["away","away win"].includes(candidateName)) candidateSelection = "2";
+      const candidateNormalized = clean(candidateRaw);
+      if (normalizedMarketKey === "first_half_goal_home" || normalizedMarketKey === "first_half_goal_away") {
+       candidateSelection = /^(over|ust)/.test(candidateNormalized) ? "Var" : "Yok";
+      }
+      if (normalizedMarketKey === "both_halves_btts") {
+       candidateSelection = /^(evetevet|yesyes|varvar)$/.test(candidateNormalized) ? "Var" : "Yok";
+      }
       const candidateType = couponEngine.classify({
-       market:marketName, market_key:"odds:"+sourceMarketKey, point,
+       market:marketName, market_key:normalizedMarketKey, point,
        pick:{selection:candidateSelection}
       });
       if (!candidateType || candidateType === "first_half_other") continue;
