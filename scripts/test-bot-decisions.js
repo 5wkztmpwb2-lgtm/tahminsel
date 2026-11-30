@@ -291,6 +291,27 @@ assert.equal(fullTimeTotals.length, 1);
 assert.equal(fullTimeTotals[0].source_market_key, "totals");
 assert.equal(fullTimeTotals[0].outcomes.length, 2);
 
+// 11b. BSD'nin sunduğu 0.5 Avrupa gol çizgisi de modelle eşleşmeli.
+const fullTime05 = Bot.joinModelAndOdds(
+  [{
+    category: "Gol",
+    name: "Model · Toplam Gol",
+    samples: 30,
+    outcomes: [
+      { name: "Üst 0.5", model_probability: 91 },
+      { name: "Alt 0.5", model_probability: 9 }
+    ]
+  }],
+  oddsData("alternate_totals", [
+    { name: "Over", price: 1.10, point: 0.5 },
+    { name: "Under", price: 7.50, point: 0.5 }
+  ]),
+  match
+);
+assert.equal(fullTime05.length, 1);
+assert.equal(fullTime05[0].point, 0.5);
+assert.equal(fullTime05[0].outcomes.length, 2);
+
 // 12. İlk yarı toplam gol: alternate_totals_h1 marketi
 const firstHalfTotals = Bot.joinModelAndOdds(
   totalModel("İlk Yarı Toplam Gol"),
@@ -376,5 +397,5 @@ assert.equal(htftDecision.pick.selection, "2/1");
 assert.equal(htftDecision.pick.surpriseCandidate, true);
 assert.ok(htftDecision.pick.riskPercent > 90, "Düşük ihtimalli sürprizde risk yüzdesi yüksek gösterilmeli.");
 
-console.log("BAŞARILI: 15 bot kontrolü tamamlandı.");
+console.log("BAŞARILI: 16 bot kontrolü tamamlandı.");
 
