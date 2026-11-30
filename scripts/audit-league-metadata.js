@@ -6,6 +6,7 @@ const path = require("node:path");
 const DATA = path.join(process.cwd(), "data");
 const latest = JSON.parse(fs.readFileSync(path.join(DATA, "latest.json"), "utf8"));
 const catalog = JSON.parse(fs.readFileSync(path.join(DATA, "leagues.json"), "utf8"));
+const archiveData = JSON.parse(fs.readFileSync(path.join(DATA, "match-archive-lite.json"), "utf8"));
 
 const COUNTRY_BY_PREFIX = {
   eng:"İngiltere", esp:"İspanya", ger:"Almanya", ita:"İtalya", fra:"Fransa",
@@ -44,8 +45,18 @@ function audit(latestData, leagueData, now = Date.now()) {
     const kickoff = Date.parse(match.date || "");
     return Number.isFinite(kickoff) && kickoff >= now && kickoff <= now + 30 * 86400000;
   });
-  const allHistoryRows = Object.values(latestData.stats_history || {}).flat()
+  const statsHistoryRows = Object.values(latestData.stats_history || {}).flat();
+  const archiveHistoryRows = (archiveData.matches || []).map(item => ({
+    date: String(item.date || "").slice(0, 10),
+    home: item.home,
+    away: item.away,
+    ft_home: item.homeScore,
+    ft_away: item.awayScore
+  }));
+  const allHistoryRows = [...statsHistoryRows, ...archiveHistoryRows]
     .filter(row => row && row.home && row.away && row.date &&
+      row.ft_home !== null && row.ft_home !== undefined && row.ft_home !== "" &&
+      row.ft_away !== null && row.ft_away !== undefined && row.ft_away !== "" &&
       Number.isFinite(Number(row.ft_home)) && Number.isFinite(Number(row.ft_away)));
   const homeHistoryIndex = new Map();
   const awayHistoryIndex = new Map();
