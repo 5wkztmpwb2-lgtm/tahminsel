@@ -4,7 +4,7 @@ const BASE = "https://www.livesport.com";
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36";
 async function get(url, accept = "*/*") {
   const response = await fetch(url, {
-    headers: { "User-Agent": UA, "Accept": accept, "Referer": BASE + "/en/" },
+    headers: { "User-Agent": UA, "Accept": accept, "Referer": BASE + "/en/", "Origin": BASE, "x-fsign": "SW9D1eZo" },
     signal: AbortSignal.timeout(10000)
   });
   const body = await response.text();
