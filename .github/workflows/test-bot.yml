@@ -71,6 +71,8 @@ jobs:
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
           node --check scripts/provider-registry.js
+          node --check scripts/mackolik-fixtures.js
+          node --check scripts/test-mackolik-fixtures.js
           node --check scripts/coupon-engine.js
           node --check scripts/coupon-ui.js
           node --check scripts/generate-coupons.js
@@ -174,6 +176,9 @@ jobs:
 
       - name: Sağlayıcı önceliği testleri
         run: node scripts/test-provider-registry.js
+
+      - name: Maçkolik fikstür kaynağı testleri
+        run: node scripts/test-mackolik-fixtures.js
 
       - name: Kupon motoru testleri
         run: node scripts/test-coupon-engine.js
