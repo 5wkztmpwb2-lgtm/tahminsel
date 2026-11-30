@@ -7,7 +7,9 @@ const write=(name,value)=>fs.writeFileSync(path.join(DATA,name),JSON.stringify(v
 const latest=read("latest.json",{matches:[],stats_history:{}});
 const features=read("match-features.json",{features:{}});
 const archive=read("match-archive.json",{matches:[]});
-const file=read("bot-performance.json",{version:1,generatedAt:null,snapshots:[]});
+const MODEL_VERSION="shared-goal-pool-v2";
+const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
+if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
 const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
 const clamp=(v,max)=>Math.max(.01,Math.min(max,v));
 function norm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");}
@@ -95,7 +97,7 @@ const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
 let created=0,settled=0;
 for(const m of latest.matches||[]){
  if(m.completed||!m.id||!m.home||!m.away)continue;
- const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now()-4*3600000)continue;
+ const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now()||kickoff>Date.now()+72*3600000)continue;
  const feature=features.features?.[String(m.id)];if(!feature)continue;
  for(const pick of picksFor(m,feature,latest.stats_history?.[m.leagueSlug]||[])){
   const id=[m.id,pick.marketKey,pick.point??""].join("|");
