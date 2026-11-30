@@ -38,6 +38,10 @@ assert.equal(engine.classify({market:"Ev Sahibi 1. Yarı Altı/Üstü 0.5",point
 assert.equal(engine.classify({market:"Deplasman 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Alt 0.5"}}),"first_half_goal_1_2");
 assert.equal(engine.classify({market:"Ev Sahibi 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Üst 0.5"}}),"first_half_goal_1_2");
 assert.equal(engine.classify({market:"Deplasman 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Üst 0.5"}}),"first_half_goal_1_2");
+const firstHalfHome = engine.collectCandidates([match], () => [decision("İlk Yarı Gol Var 1","first_half_goal_home","Var")]);
+const firstHalfAway = engine.collectCandidates([match], () => [decision("İlk Yarı Gol Var 2","first_half_goal_away","Var")]);
+assert.equal(firstHalfHome[0].market,"İlk yarı gol var 1");
+assert.equal(firstHalfAway[0].market,"İlk yarı gol var 2");
 assert.equal(engine.classify({market:"Alt/Üst 5.5",market_key:"odds:iddaa_market_altust55",point:5.5,pick:{selection:"Üst 5.5"}}),"over_six_goals");
 
 
