@@ -59,7 +59,7 @@ function countryOf(event) {
     JP:"Japonya", JPN:"Japonya", KR:"Güney Kore", KOR:"Güney Kore", AU:"Avustralya", AUS:"Avustralya",
     MX:"Meksika", MEX:"Meksika", CA:"Kanada", CAN:"Kanada", GR:"Yunanistan", GRE:"Yunanistan",
     IE:"İrlanda", IRL:"İrlanda", RU:"Rusya", RUS:"Rusya", RO:"Romanya", ROU:"Romanya",
-    HR:"Hırvatistan", CRO:"Hırvatistan", RS:"Sırbistan", SRB:"Sırbistan", EC:"Ekvador", ECU:"Ekvador", MK:"Kuzey Makedonya", AL:"Arnavutluk", BA:"Bosna-Hersek", BG:"Bulgaristan", SI:"Slovenya", SK:"Slovakya", CY:"Kıbrıs", IS:"İzlanda", EE:"Estonya", LV:"Letonya", LT:"Litvanya", GE:"Gürcistan", AM:"Ermenistan", AZ:"Azerbaycan", IL:"İsrail", MA:"Fas", DZ:"Cezayir", EG:"Mısır", ZA:"Güney Afrika", IN:"Hindistan", IR:"İran", CL:"Şili", PE:"Peru", UY:"Uruguay", PY:"Paraguay", GH:"Gana", NG:"Nijerya", JP:"Japonya", KR:"Güney Kore", ID:"Endonezya", VN:"Vietnam", TH:"Tayland"
+    HR:"Hırvatistan", CRO:"Hırvatistan", RS:"Sırbistan", SRB:"Sırbistan", EC:"Ekvador", ECU:"Ekvador", BO:"Bolivya", KW:"Kuveyt", QA:"Katar", JM:"Jamaika", AE:"BAE", MK:"Kuzey Makedonya", AL:"Arnavutluk", BA:"Bosna-Hersek", BG:"Bulgaristan", SI:"Slovenya", SK:"Slovakya", CY:"Kıbrıs", IS:"İzlanda", EE:"Estonya", LV:"Letonya", LT:"Litvanya", GE:"Gürcistan", AM:"Ermenistan", AZ:"Azerbaycan", IL:"İsrail", MA:"Fas", DZ:"Cezayir", EG:"Mısır", ZA:"Güney Afrika", IN:"Hindistan", IR:"İran", CL:"Şili", PE:"Peru", UY:"Uruguay", PY:"Paraguay", GH:"Gana", NG:"Nijerya", JP:"Japonya", KR:"Güney Kore", ID:"Endonezya", VN:"Vietnam", TH:"Tayland"
   };
   const direct = [
     event.COUNTRYNAME, event.COUNTRY_NAME, event.COUNTRY,
