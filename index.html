@@ -2519,8 +2519,7 @@ function renderMatch() {
     return decision.category || "Diğer";
   }
   const botCategoryOrder = ["Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
-  // Model kararları ilk listeyi oluşturur; tüm gerçek API pazarları aşağıda eklenir.
-  // Destek yoksa pazar gizlenmez, SON SEÇİM YOK olarak gösterilir.
+  // Yalnızca modelin gerçek seçim ürettiği pazarlar listeye alınır.
   const botMarketRows = botDecisions
     .filter(decision => decision.pick && decision.pick.selection)
     .map(decision => ({
@@ -2529,42 +2528,7 @@ function renderMatch() {
       pick: { selection: decision.pick.selection },
       point: decision.point ?? decision.pick?.point ?? null
     }));
-  const botMarketIdentity = item => [
-    String(item.category || "").toLocaleLowerCase("tr"),
-    String(item.market || "").toLocaleLowerCase("tr"),
-    item.point ?? ""
-  ].join("|");
-  // Her gerçek bahis pazarı listelenir; bot karar üretemediyse seçim yok olarak kalır.
-  visibleMarkets.forEach(market => {
-    const selectedOutcome = (market.outcomes || []).find(outcome =>
-      TahminselBotUI.findPick(botDecisions, market, outcome)
-    );
-    const matchedDecision = selectedOutcome
-      ? TahminselBotUI.findPick(botDecisions, market, selectedOutcome)
-      : null;
-    const row = {
-      category: botDecisionCategory({ category: market.category, market: market.name }),
-      market: market.name || market.category || "Bahis pazarı",
-      point: market.point ?? matchedDecision?.point ?? null,
-      pick: selectedOutcome ? { selection: selectedOutcome.name } : null
-    };
-    const identity = botMarketIdentity(row);
-    const existing = botMarketRows.find(item =>
-      (matchedDecision && item.market === matchedDecision.market &&
-        (item.point === null || item.point === undefined || matchedDecision.point === null ||
-          matchedDecision.point === undefined || Number(item.point) === Number(matchedDecision.point))) ||
-      botMarketIdentity(item) === identity
-    );
-    if (existing) {
-      existing.category = row.category;
-      existing.market = row.market || existing.market;
-      existing.point = row.point ?? existing.point;
-      if (row.pick) existing.pick = row.pick;
-    } else {
-      botMarketRows.push(row);
-    }
-  });
-  // Model ve sağlayıcı pazarları aynı listede gruplanır; boş seçimler de görünür.
+  // Yalnızca bot karar motorunun seçim ürettiği pazarlar gösterilir.
   const botDecisionGroups = [...new Set([
     ...botCategoryOrder.filter(category => botMarketRows.some(item => item.category === category)),
     ...botMarketRows.map(item => item.category).filter(category => !botCategoryOrder.includes(category))
