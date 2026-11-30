@@ -46,6 +46,7 @@ assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(matc
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
 assert.match(html, /bot-performance-summary\.json/, "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını yüklemeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /BUGÜNÜN KUPON RAPORU/, "Kupon merkezinde günlük özet bulunmalı.");
+assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /registration\.showNotification\(title, options\)/, "PWA kupon bildirimleri Service Worker üzerinden gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /önümüzdeki 7 günün maçlarında/, "Kupon arayüzü yedi günlük hazırlık penceresini açıklamalı.");
 assert.match(html, /marketStats/, "Bot başarı ekranında tüm pazar ve çizgilerin toplu performansı gösterilmeli.");
 assert.match(html, /row\.description\?" · "\+row\.description/, "Başarı kayıtlarında oyuncu isimleri pazar yanında görünmeli.");
