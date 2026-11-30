@@ -212,6 +212,8 @@ function buildPlayerInsights(latest, sofaData) {
   return {
     generatedAt: new Date().toISOString(),
     source: "SofaScore match-by-match player history",
+    sourceStatus: sofaData.status || "unavailable",
+    sourceErrors: (sofaData.scheduleErrors || []).length + (sofaData.detailErrors || []).length,
     fixtures: Object.keys(output).length,
     matches: output
   };
