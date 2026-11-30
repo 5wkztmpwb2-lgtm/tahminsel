@@ -64,12 +64,12 @@ async function main() {
   console.log("İncelenen JS:", scanned);
   const apiContexts = [];
   for (const item of sourceFiles) {
-    const pattern = /(?:fetch\\s*\\(|axios\\.|\\.get\\s*\\(|XMLHttpRequest|baseURL|apiUrl)/gi;
+    const pattern = /(?:fetch\s*\(|axios\.|\.get\s*\(|XMLHttpRequest|baseURL|apiUrl)/gi;
     let match;
     while ((match = pattern.exec(item.source)) && apiContexts.length < 80) {
       const around = item.source.slice(Math.max(0, match.index - 100), Math.min(item.source.length, match.index + 260));
       if (/api|market|event|odd|bulletin|bulten|sport/i.test(around)) {
-        apiContexts.push(item.url.split("/").pop() + " :: " + around.replace(/\\s+/g, " ").slice(0, 360));
+        apiContexts.push(item.url.split("/").pop() + " :: " + around.replace(/\s+/g, " ").slice(0, 360));
       }
     }
   }
