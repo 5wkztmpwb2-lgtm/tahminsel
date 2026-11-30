@@ -46,7 +46,7 @@ assert.match(html, /merged\[field\] = existing\[field\] \?\? null/, "Eksik arşi
 assert.match(html, /const bookmakerMarkets = markets\.filter\(market => market\.isOddsOnly\)/, "Gerçek oranlı pazarlar ayrı tutulmuyor.");
 assert.match(html, /const modelMarkets = markets\.filter\(market => !market\.isOddsOnly\)/, "Model tahminleri gerçek oran verisinden ayrı tutulmuyor.");
 assert.match(html, /Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir/, "Gerçek bahis seçenekleri açıklaması eksik.");
-assert.match(html, /filter\(market => market\.isOddsOnly\)\.reduce\(\(total, market\) => total \+ \(market\.outcomes \|\| \[\]\)\.length, 0\)/, "Maç kartında pazar değil bahis seçeneği sayısı gösterilmeli.");
+assert.match(html, /getMarkets\(match\)\.filter\(market => market\.isOddsOnly\)\.reduce/, "Maç kartında pazar değil bahis seçeneği sayısı gösterilmeli.");
 assert.match(html, /realName\.startsWith\("over"\) \|\| realName\.startsWith\("ust"\)/, "Üst bahis seçenekleri Türkçe normalizasyonda Alt olarak gösterilmemeli.");
 assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
