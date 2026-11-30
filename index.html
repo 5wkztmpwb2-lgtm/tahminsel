@@ -1600,50 +1600,55 @@ function statsMarkets(match, rows, feature, goalDistribution) {
     if (awayMarket) markets.push(awayMarket);
   }
 
-  const firstHalfGoals = estimateMatchStat(
-    match,
-    rows,
-    "ht_home",
-    "ht_away"
-  );
+  if (goalDistribution) {
+    const summarizeBinary = (name, category, predicate) => {
+      const probability = goalDistribution.cells.reduce(
+        (sum, cell) => sum + (predicate(cell) ? cell.probability : 0), 0
+      );
+      markets.push({
+        category,
+        name,
+        marketKey: name.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
+        samples: goalDistribution.samples,
+        source: "Ortak ilk/ikinci yarı skor olasılık dağılımı",
+        outcomes: [
+          makeOutcome("Var", probability),
+          makeOutcome("Yok", 1 - probability)
+        ]
+      });
+    };
+    const addDistributionTotal = (category, name, selector, lines) => {
+      const outcomes = [];
+      for (const line of lines) {
+        const over = goalDistribution.cells.reduce(
+          (sum, cell) => sum + (selector(cell) > line ? cell.probability : 0), 0
+        );
+        outcomes.push(makeOutcome("Üst " + line, over), makeOutcome("Alt " + line, 1 - over));
+      }
+      markets.push({
+        category, name, samples: goalDistribution.samples,
+        source: "Ortak ilk/ikinci yarı skor olasılık dağılımı",
+        outcomes
+      });
+    };
 
-  if (firstHalfGoals) {
-    const market = poissonMarket(
-      "İlk Yarı",
-      "İlk Yarı Toplam Gol",
-      firstHalfGoals.total,
-      [0.5, 1.5, 2.5],
-      Math.min(firstHalfGoals.nHome, firstHalfGoals.nAway)
-    );
+    addDistributionTotal("İlk Yarı", "İlk Yarı Toplam Gol",
+      cell => cell.hh + cell.ha, [0.5, 1.5, 2.5]);
+    addDistributionTotal("İkinci Yarı", "İkinci Yarı Toplam Gol",
+      cell => cell.sh + cell.sa, [0.5, 1.5, 2.5]);
 
-    if (market) markets.push(market);
+    summarizeBinary("Model · İlk Yarı Karşılıklı Gol", "İlk Yarı",
+      cell => cell.hh > 0 && cell.ha > 0);
+    summarizeBinary("Model · İkinci Yarı Karşılıklı Gol", "İkinci Yarı",
+      cell => cell.sh > 0 && cell.sa > 0);
+    summarizeBinary("Model · Her İki Yarıda Karşılıklı Gol", "KG",
+      cell => cell.hh > 0 && cell.ha > 0 && cell.sh > 0 && cell.sa > 0);
+    summarizeBinary("Model · Her İki Yarıda 1.5 Üst", "Gol",
+      cell => cell.hh + cell.ha >= 2 && cell.sh + cell.sa >= 2);
+    summarizeBinary("Model · Her İki Yarıda KG ve 2.5 Üst", "KG",
+      cell => cell.hh > 0 && cell.ha > 0 && cell.sh > 0 && cell.sa > 0 &&
+        cell.hh + cell.ha + cell.sh + cell.sa >= 3);
   }
-
-  const secondHalfGoals = estimateMatchStat(
-    match,
-    rows,
-    "sh_home",
-    "sh_away"
-  );
-
-  if (secondHalfGoals) {
-    const market = poissonMarket(
-      "İkinci Yarı",
-      "İkinci Yarı Toplam Gol",
-      secondHalfGoals.total,
-      [0.5, 1.5, 2.5],
-      Math.min(secondHalfGoals.nHome, secondHalfGoals.nAway)
-    );
-
-    if (market) markets.push(market);
-  }
-
-  const firstHalfBtts = addHalfBttsMarket(match, rows, 1);
-  const secondHalfBtts = addHalfBttsMarket(match, rows, 2);
-
-  if (firstHalfBtts) markets.push(firstHalfBtts);
-  if (secondHalfBtts) markets.push(secondHalfBtts);
-
   return markets;
 }
 
