@@ -111,6 +111,27 @@ const event = {
   away_team: { id: 11, name: "Viborg" }
 };
 assert.equal(api.sameFixture(archiveMatch, event), true);
+assert.deepEqual(api.extractFinalScore({ home_score: 2, away_score: 1 }), { ft_home: 2, ft_away: 1 });
+assert.deepEqual(api.extractFinalScore({ scores: { full_time: { home: 0, away: 0 } } }), { ft_home: 0, ft_away: 0 }, "Gerçek 0-0 skoru korunmalı.");
+assert.equal(api.extractFinalScore({ home_score: null, away_score: 1 }), null, "Eksik skor tamamlanmış gibi yazılmamalı.");
+const bootstrappedRows = [];
+const bootstrapped = api.ensureHistoryRow(bootstrappedRows, {
+  id: 54321,
+  event_date: "2026-08-02T18:00:00Z",
+  home_team: { name: "Viking FK" },
+  away_team: { name: "Molde FK" },
+  home_score: 3,
+  away_score: 2
+});
+assert.equal(bootstrapped.ft_home, 3);
+assert.equal(bootstrapped.ft_away, 2);
+assert.equal(bootstrappedRows.length, 1, "CSV geçmişi olmayan lig için tekil BSD geçmiş satırı oluşturulmalı.");
+assert.equal(api.ensureHistoryRow(bootstrappedRows, {
+  id: 54322, event_date: "2026-08-02T18:00:00Z",
+  home_team: { name: "Viking FK" }, away_team: { name: "Molde FK" },
+  home_score: 3, away_score: 2
+}), bootstrapped, "Aynı maç için ikinci geçmiş satırı açılmamalı.");
+
 assert.equal(api.hasRecentAttempt(undefined, Date.parse("2026-11-30T12:00:00Z"), { attemptedAt: "2026-11-30T11:00:00Z" }), true, "Arşivde CSV geçmiş satırı bulunmasa da son 24 saatte sorgulanan maç atlanmalı.");
 assert.equal(api.hasRecentAttempt({}, Date.parse("2026-11-30T12:00:00Z"), { attemptedAt: "2026-11-30T11:00:00Z" }), true, "Son 24 saatte sorgulanan maç tekrar çağrılmamalı.");
 assert.equal(api.hasRecentAttempt({}, Date.parse("2026-11-30T12:00:00Z"), { attemptedAt: "2026-11-29T10:00:00Z" }), false, "24 saat geçince maç tekrar denenebilmeli.");
