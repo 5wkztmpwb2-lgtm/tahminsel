@@ -1,6 +1,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 
 const API = "https://api.the-odds-api.com/v4";
 
@@ -286,12 +287,26 @@ async function main() {
   const selectedMatches = Array.isArray(availability.results) ? availability.results : [];
   const previousResults = Array.isArray(previous.results) ? previous.results : [];
   const previousFailures = Array.isArray(previous.failures) ? previous.failures : [];
+  const apiKeyFingerprint = crypto.createHash("sha256").update(apiKey).digest("hex");
   const results = [...previousResults];
   const failures = [];
   const quotaSnapshots = [availability, previous]
     .filter(data => data.quota && Number.isFinite(Number(data.quota.remaining)))
     .sort((a, b) => Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0));
   let quota = quotaSnapshots[0]?.quota || null;
+  const blockedByQuotaForSameKey =
+    previous.apiKeyFingerprint === apiKeyFingerprint &&
+    Number(quota?.remaining) <= 50 &&
+    previousFailures.some(row => /OUT_OF_USAGE_CREDITS|quota has been reached/i.test(row.error || ""));
+
+  if (blockedByQuotaForSameKey) {
+    previous.updatedAt = new Date().toISOString();
+    previous.quota = quota;
+    previous.pendingMatches = previousFailures.length;
+    fs.writeFileSync(outputPath, JSON.stringify(previous, null, 2));
+    console.log("Bu API anahtarıyla kalan kredi eksik maçın pazar maliyetini karşılamıyor; aynı anahtarla tekrar denenmedi. Yeni anahtar girildiğinde devam edilecek.");
+    return;
+  }
 
   const matchKey = item => {
     const parsed = parseMatchName(item.match);
@@ -430,6 +445,7 @@ async function main() {
 
   const output = {
     updatedAt: new Date().toISOString(),
+    apiKeyFingerprint,
     testedMatches: results.length,
     attemptedMatches: selectedMatches.length,
     pendingMatches: failures.length,
