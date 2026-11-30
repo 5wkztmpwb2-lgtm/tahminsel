@@ -44,6 +44,18 @@ function audit(latestData, leagueData, now = Date.now()) {
     const kickoff = Date.parse(match.date || "");
     return Number.isFinite(kickoff) && kickoff >= now && kickoff <= now + 30 * 86400000;
   });
+  const allHistoryRows = Object.values(latestData.stats_history || {}).flat()
+    .filter(row => row && row.home && row.away && row.date &&
+      Number.isFinite(Number(row.ft_home)) && Number.isFinite(Number(row.ft_away)));
+  const homeHistoryIndex = new Map();
+  const awayHistoryIndex = new Map();
+  for (const row of allHistoryRows) {
+    const homeKey = clean(row.home), awayKey = clean(row.away);
+    if (!homeHistoryIndex.has(homeKey)) homeHistoryIndex.set(homeKey, []);
+    if (!awayHistoryIndex.has(awayKey)) awayHistoryIndex.set(awayKey, []);
+    homeHistoryIndex.get(homeKey).push(row);
+    awayHistoryIndex.get(awayKey).push(row);
+  }
   const missingSlug = [];
   const missingLeague = [];
   const missingCountry = [];
@@ -51,6 +63,9 @@ function audit(latestData, leagueData, now = Date.now()) {
   const unresolvedSlugs = new Map();
   const countryCounts = new Map();
   const leagueCounts = new Map();
+  let fixturesWithBothTeamHistory = 0;
+  let fixturesUsingCrossLeagueHistory = 0;
+  const fixturesMissingTeamHistory = [];
 
   for (const match of fixtures) {
     const slug = String(match.leagueSlug || "").trim();
@@ -76,6 +91,19 @@ function audit(latestData, leagueData, now = Date.now()) {
       unresolvedSlugs.set(key, (unresolvedSlugs.get(key) || 0) + 1);
     }
     if (slug) leagueCounts.set(slug, (leagueCounts.get(slug) || 0) + 1);
+    const targetDate = String(match.date || "").slice(0, 10);
+    const homeKey = clean(match.home), awayKey = clean(match.away);
+    const homeAll = (homeHistoryIndex.get(homeKey) || []).filter(row => String(row.date) < targetDate);
+    const awayAll = (awayHistoryIndex.get(awayKey) || []).filter(row => String(row.date) < targetDate);
+    const leagueRows = Array.isArray(latestData.stats_history?.[slug]) ? latestData.stats_history[slug] : [];
+    const homeInLeague = leagueRows.filter(row => clean(row.home) === homeKey && String(row.date) < targetDate);
+    const awayInLeague = leagueRows.filter(row => clean(row.away) === awayKey && String(row.date) < targetDate);
+    if (homeAll.length && awayAll.length) {
+      fixturesWithBothTeamHistory++;
+      if (!homeInLeague.length || !awayInLeague.length) fixturesUsingCrossLeagueHistory++;
+    } else {
+      fixturesMissingTeamHistory.push({ league: rawLeague, home: match.home, away: match.away, homeHistory: homeAll.length, awayHistory: awayAll.length });
+    }
   }
 
   return {
@@ -94,6 +122,11 @@ function audit(latestData, leagueData, now = Date.now()) {
     unconfiguredLeagueCount: unresolvedSlugs.size,
     unconfiguredLeagueSlugs: [...unresolvedSlugs.entries()].sort((a,b) => b[1]-a[1]).slice(0,40).map(([slug,fixtures])=>({slug,fixtures})),
     countryCounts: Object.fromEntries([...countryCounts.entries()].sort((a,b)=>a[0].localeCompare(b[0],"tr"))),
+    fixturesWithBothTeamHistory,
+    teamHistoryCoveragePercent: fixtures.length ? Number((fixturesWithBothTeamHistory * 100 / fixtures.length).toFixed(2)) : 0,
+    fixturesUsingCrossLeagueHistory,
+    fixturesMissingTeamHistoryCount: fixturesMissingTeamHistory.length,
+    fixturesMissingTeamHistoryExamples: fixturesMissingTeamHistory.slice(0,20),
     examples: {
       missingLeague: missingLeague.slice(0,15),
       missingCountry: missingCountry.slice(0,15),
