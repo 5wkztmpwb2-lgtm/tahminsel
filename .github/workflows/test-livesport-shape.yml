@@ -8,6 +8,7 @@ on:
       - "scripts/test-livesport-shape.js"
       - "scripts/livesport-player-data.js"
       - "scripts/test-livesport-player-data.js"
+      - "scripts/test-livesport-date-feed.js"
       - ".github/workflows/test-livesport-shape.yml"
 
 permissions:
@@ -27,3 +28,5 @@ jobs:
         run: node scripts/test-livesport-shape.js
       - name: Livesport oyuncu verisi normalizasyon testleri
         run: node scripts/test-livesport-player-data.js
+      - name: Livesport geçmiş tarih fikstür akışı testi
+        run: node scripts/test-livesport-date-feed.js
