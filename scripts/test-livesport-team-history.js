@@ -27,31 +27,39 @@ async function main() {
     homePath: item.WU, awayPath: item.WV, tournament: item.ZA, date: item.AD
   }));
   const targets = [];
-  for (const event of events.slice(0, 2)) {
-    for (const [side, slug, teamId, path] of [
-      ["home", event.WU, event.AU, event.WU],
-      ["away", event.WV, event.AV, event.WV]
-    ]) {
-      const candidates = [];
-      if (path && path.startsWith("/")) candidates.push(BASE + path.replace(/\/$/, "") + "/results/");
-      if (slug && teamId) candidates.push(BASE + "/team/" + slug + "/" + teamId + "/results/");
-      for (const url of [...new Set(candidates)]) {
-        try {
-          const page = await get(url, "text/html,*/*");
-          const ids = [...page.body.matchAll(/(?:AA÷|eventId.{0,10}[\\"'])([A-Za-z0-9]{8})/g)].map(match => match[1]);
-          targets.push({
-            side, url: page.url, status: page.status, bytes: Buffer.byteLength(page.body),
-            matchIds: [...new Set(ids)].slice(0, 12),
-            snippets: ["results", "eventId", "AA÷", "teamPage"].map(needle => {
-              const i = page.body.indexOf(needle);
-              return i >= 0 ? page.body.slice(Math.max(0, i - 80), i + 180) : null;
-            }).filter(Boolean).slice(0, 3)
-          });
-        } catch (error) { targets.push({ side, url, error: error.message }); }
-      }
+  const event = events[0];
+  const graph = await get("https://1.ds.lsapp.eu/pq_graphql?_hash=dlie2&eventId=" + encodeURIComponent(event.AA) + "&projectId=1");
+  let graphData = {};
+  try { graphData = JSON.parse(graph.body)?.data?.findEventById || {}; } catch {}
+  const participantIds = (graphData.eventParticipants || []).map(item => ({
+    id: item.id, name: item.name, type: item.type, slug: item.slug, url: item.url
+  }));
+  for (const [side, slug] of [["home", event.WU], ["away", event.WV]]) {
+    const participant = participantIds.find(item =>
+      (side === "home" && /HOME/i.test(JSON.stringify(item.type))) ||
+      (side === "away" && /AWAY/i.test(JSON.stringify(item.type)))
+    );
+    const candidates = [];
+    if (slug && participant?.id) candidates.push(BASE + "/team/" + slug + "/" + participant.id + "/results/");
+    if (slug && participant?.id) candidates.push(BASE + "/team/" + slug + "/" + participant.id + "/");
+    for (const url of [...new Set(candidates)]) {
+      try {
+        const page = await get(url, "text/html,*/*");
+        const ids = [...page.body.matchAll(/AA÷([A-Za-z0-9]+)/g)].map(match => match[1]);
+        targets.push({
+          side, url: page.url, status: page.status, bytes: Buffer.byteLength(page.body),
+          matchIds: [...new Set(ids)].slice(0, 12),
+          snippets: ["results", "eventId", "AA÷", "teamPage"].map(needle => {
+            const i = page.body.indexOf(needle);
+            return i >= 0 ? page.body.slice(Math.max(0, i - 80), i + 180) : null;
+          }).filter(Boolean).slice(0, 3)
+        });
+      } catch (error) { targets.push({ side, url, error: error.message }); }
     }
   }
   console.log("TEAM_FEED_SAMPLES", JSON.stringify(samples));
+  console.log("TEAM_RAW_BLOCK", feed.body.split("~").find(block => block.includes("AA÷"))?.slice(0, 1200));
+  console.log("TEAM_GRAPHQL_PARTICIPANTS", JSON.stringify(participantIds));
   console.log("TEAM_HISTORY_PAGES", JSON.stringify(targets));
   console.log("TEAM_HISTORY_TEST=PASS");
 }
