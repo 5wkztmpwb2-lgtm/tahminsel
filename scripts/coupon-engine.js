@@ -41,8 +41,8 @@
     if (key === "halftime fulltime" || /iy ms|halftime fulltime|ilk yari mac sonucu|1 yari mac sonucu/.test(market)) {
       return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "")) ? "iyms" : null;
     }
-    if (/model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg/.test(key + " " + market)) {
-      return /^(var|yes|evet)$/.test(selection) ? "both_halves_btts" : null;
+    if (/model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg|1 yari ve 2 yari.*karsilikli gol/.test(key + " " + market)) {
+      return /^(var|yes|evet|evet\s*\/\s*evet|yes\s*\/\s*yes|var\s*\/\s*var)$/.test(selection) ? "both_halves_btts" : null;
     }
     if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(key + " " + market)) {
       return /^(diger|other|diger skor|other score)$/.test(selection) ? "first_half_other" : null;
