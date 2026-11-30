@@ -1534,9 +1534,14 @@ function getOddsMarkets(match, modelMarkets) {
       for (const sourceOutcome of sourceMarket.outcomes || []) {
         const point = sourceOutcome.point ?? null;
         const marketName = sourceMarket.name || sourceMarket.key;
-        const key = [sourceMarket.key, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
+        // Genel/sağlayıcıya özgü pazar anahtarlarında pazar adını da kimliğe kat:
+        // aynı type/subtype altındaki farklı bahisler birbirine karışmasın.
+        const providerSpecific = /^(iddaa_market_|bsd_)/.test(String(sourceMarket.key || ""));
+        const distinctMarketName = providerSpecific ? normalizeTeam(marketName) : "";
+        const key = [sourceMarket.key, distinctMarketName, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
         if (!aggregate.has(key)) aggregate.set(key, {
           marketKey: sourceMarket.key,
+          marketIdentity: distinctMarketName,
           marketName,
           point,
           description: sourceOutcome.description || null,
@@ -1555,7 +1560,7 @@ function getOddsMarkets(match, modelMarkets) {
 
   const averagedMarkets = new Map();
   for (const entry of aggregate.values()) {
-    const marketIdentity = entry.marketKey;
+    const marketIdentity = entry.marketKey + "|" + (entry.marketIdentity || "");
     if (!averagedMarkets.has(marketIdentity)) averagedMarkets.set(marketIdentity, { key: entry.marketKey, name: entry.marketName, outcomes: [] });
     const prices = [...entry.prices.values()];
     averagedMarkets.get(marketIdentity).outcomes.push({
