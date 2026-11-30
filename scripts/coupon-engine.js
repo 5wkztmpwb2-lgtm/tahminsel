@@ -87,13 +87,19 @@
     if (!Array.isArray(picks) || picks.length < 2) return null;
     const sorted = [...picks].sort((a, b) => b.probability - a.probability);
     const n = Math.min(sorted.length, MAX_MATCHES);
-    const candidates = systemTypes(n).map(size => ({
+    const legs = n >= 4 ? [2, 3, 4] : n === 3 ? [2, 3] : [2];
+    const probabilities = sorted.slice(0, n).map(item => item.probability);
+    const tiers = legs.map(size => ({
       size,
-      probability: poissonBinomialAtLeast(sorted.slice(0, n).map(item => item.probability), size)
+      probability: poissonBinomialAtLeast(probabilities, size)
     }));
-    candidates.sort((a, b) => b.probability - a.probability || a.size - b.size);
-    const chosen = candidates[0];
-    return { label: chosen.size + "/" + n, legs: chosen.size, matches: n, successProbability: Number(chosen.probability.toFixed(6)) };
+    return {
+      label: legs.join("-") + "/" + n,
+      legs,
+      matches: n,
+      tierProbabilities: tiers,
+      successProbability: Number(tiers[0].probability.toFixed(6))
+    };
   }
 
   function buildCoupon(rawPicks, options) {
@@ -116,7 +122,7 @@
       createdAt,
       frozen: true,
       system: recommendation.label,
-      systemLegs: recommendation.legs,
+      systemLegs: recommendation.legs,\n      tierProbabilities: recommendation.tierProbabilities,
       matchCount: selected.length,
       successProbability: recommendation.successProbability,
       picks: selected.map(item => Object.freeze({ ...item })),
