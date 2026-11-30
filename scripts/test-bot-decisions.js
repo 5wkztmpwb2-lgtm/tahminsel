@@ -342,4 +342,35 @@ assert.ok(closeDecision[0].pick, "Model tercihi gösterilmeli.");
 assert.equal(closeDecision[0].pick.selection, "Var");
 assert.equal(closeDecision[0].valueQualified, false);
 
-console.log("BAŞARILI: 14 bot kontrolü tamamlandı.");
+
+// 15. İY/MS dokuzlu kombinasyon pazarı ve yüksek oranlı sürpriz seçimi.
+const htftNames = ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"];
+const htftProbabilities = [40, 5, 3, 15, 10, 5, 8, 5, 9];
+const htftOdds = [3.0, 7.0, 12.0, 7.0, 8.0, 18.0, 15.0, 15.0, 5.5];
+const htft = Bot.joinModelAndOdds(
+  [{
+    category: "İY/MS",
+    name: "Model · İY/MS",
+    samples: 40,
+    outcomes: htftNames.map((name, index) => ({
+      name,
+      model_probability: htftProbabilities[index]
+    }))
+  }],
+  oddsData("halftime_fulltime", htftNames.map((name, index) => ({
+    name,
+    price: htftOdds[index]
+  }))),
+  match
+);
+assert.equal(htft.length, 1);
+assert.equal(htft[0].outcomeCount, 9);
+assert.equal(htft[0].outcomes.length, 9);
+const htftDecision = Bot.analyzeMarkets(htft)[0];
+assert.ok(htftDecision.pick, "İY/MS pazarında en makul tercih görünmeli.");
+assert.equal(htftDecision.pick.selection, "2/1");
+assert.equal(htftDecision.pick.surpriseCandidate, true);
+assert.ok(htftDecision.pick.riskPercent > 90, "Düşük ihtimalli sürprizde risk yüzdesi yüksek gösterilmeli.");
+
+console.log("BAŞARILI: 15 bot kontrolü tamamlandı.");
+
