@@ -52,6 +52,10 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: iddaa.com tüm futbol pazarlarını ve bahis seçeneklerini çek
         run: node scripts/iddaa-market-odds.js
+      - name: The Odds API Danimarka ve Norveç oranlarını tamamla
+        run: node scripts/the-odds-api.js
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
       - name: Maç başına benzersiz bahis seçeneklerini raporla
         run: node scripts/report-market-counts.js
       - name: Oranları ve pazarları kaydet
