@@ -16,6 +16,7 @@ const LEAGUE_CONFIG = JSON.parse(
   fs.readFileSync(path.join(__dirname, "../data/leagues.json"), "utf8")
 );
 const LEAGUES = LEAGUE_CONFIG.leagues.filter(league => league.enabled !== false);
+const ESPN_FIXTURE_LEAGUES = LEAGUES.filter(league => league.espnFixtures !== false);
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const LATEST_FILE = path.join(DATA_DIR, "latest.json");
@@ -834,13 +835,14 @@ async function main() {
 
   const tasks = [];
 
-  for (const league of LEAGUES) {
+  for (const league of ESPN_FIXTURE_LEAGUES) {
     for (const date of dates) {
       tasks.push({ league, date });
     }
   }
 
-  console.log(`Lig sayısı: ${LEAGUES.length}`);
+  console.log(`Tanımlı lig sayısı: ${LEAGUES.length}`);
+  console.log(`ESPN destekli fikstür ligi: ${ESPN_FIXTURE_LEAGUES.length}`);
   console.log(`ESPN fikstür isteği: ${tasks.length}`);
 
   const { results: matchGroups, failures } = await runPool(
