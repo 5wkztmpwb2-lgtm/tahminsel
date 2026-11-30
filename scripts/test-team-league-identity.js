@@ -37,7 +37,7 @@ context.database.matches = known;
 assert.equal(api.getDirectMatchIdentity(known[0]).country, "İngiltere");
 assert.equal(api.getDirectMatchIdentity(known[0]).league, "Premier League");
 
-const women'sWorldCup = api.getDirectMatchIdentity({
+const womensWorldCup = api.getDirectMatchIdentity({
   leagueSlug: "nesine-futbolgenel-kadinlardunyakuponelemegr",
   country: "FUTBOL-GENEL",
   leagueName: "Kadınlar Dünya Kup. Ön Eleme Gr.",
