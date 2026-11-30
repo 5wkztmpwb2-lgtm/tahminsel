@@ -1293,7 +1293,7 @@ function getOddsMarkets(match, modelMarkets) {
   const definitions = {
   h2h_3_way: ["Maç Sonucu", "Model · Maç Sonucu"],
   double_chance: ["Çifte Şans", null],
-  halftime_fulltime: ["İY/MS", null],
+  halftime_fulltime: ["İY/MS", "Model · İY/MS"],
   h2h_3_way_h1: ["İlk Yarı", null],
   h2h_3_way_h2: ["İkinci Yarı", null],
 
@@ -1387,7 +1387,11 @@ function getOddsMarkets(match, modelMarkets) {
 
             selectionName = point === null
               ? sideName
-              : `${sideName} ${point}`;
+              : realMarket.key === "totals" || realMarket.key === "alternate_totals"
+                ? point === 5.5
+                  ? sideName === "Üst" ? "Üst 5.5 · 6+ Gol" : "Alt 5.5 · 0-5 Gol"
+                  : `${sideName} ${point}`
+                : `${sideName} ${point}`;
           } else if (
             ["btts", "btts_h1", "btts_h2"].includes(realMarket.key)
           ) {
