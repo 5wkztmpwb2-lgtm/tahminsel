@@ -227,7 +227,7 @@ async function main() {
         });
       }
     } catch (error) {
-      if (error.quota) quotaRemaining = error.quota.remaining;
+      if (Number.isFinite(Number(error.quota?.remaining))) quotaRemaining = Number(error.quota.remaining);
       failures.push({
         eventId, league: match.leagueSlug, match: match.home + " - " + match.away,
         error: error.message, attemptedAt: new Date().toISOString()
