@@ -691,7 +691,28 @@ assert.equal(genericResult.length, 1);
 assert.equal(genericResult[0].category, "Maç Sonucu");
 assert.ok(["Ev Sahibi","Beraberlik","Deplasman"].includes(Bot.analyzeMarkets(genericResult)[0].pick.selection));
 
-// 21. Aynı pazar farklı sağlayıcılarda ayrı kararlar olarak kalmalı.
+// 21. Tek fiyatı bulunan ve model tanımı olmayan pazar da açıkça piyasa tercihi üretmeli.
+const oneSidedGeneric = Bot.joinModelAndOdds([], {
+  results: [{
+    sourceProvider: "Nesine",
+    league: "eng.1",
+    match: "Arsenal - Manchester City",
+    bookmakers: [{
+      name: "Nesine",
+      markets: [{
+        key: "nesine_market_one_side",
+        name: "Tek taraflı pazar",
+        outcomes: [{ name: "1", price: 2.0, point: 0.5 }]
+      }]
+    }]
+  }]
+}, match);
+assert.equal(oneSidedGeneric.length, 1);
+assert.equal(oneSidedGeneric[0].marketOddsFallback, true);
+assert.equal(oneSidedGeneric[0].outcomes[0].model_probability, 50);
+assert.ok(Bot.analyzeMarkets(oneSidedGeneric)[0].pick);
+
+// 22. Aynı pazar farklı sağlayıcılarda ayrı kararlar olarak kalmalı.
 const splitSources = Bot.joinModelAndOdds([], {
   results: ["Nesine", "iddaa"].map((provider, index) => ({
     sourceProvider: provider,
@@ -714,5 +735,5 @@ const splitDecisions = Bot.analyzeMarkets(splitSources);
 assert.equal(splitDecisions.length, 2);
 assert.deepEqual(splitDecisions.map(item => item.sourceProvider).sort(), ["Nesine", "iddaa"]);
 
-console.log("BAŞARILI: 28 bot kontrolü tamamlandı.");
+console.log("BAŞARILI: 29 bot kontrolü tamamlandı.");
 
