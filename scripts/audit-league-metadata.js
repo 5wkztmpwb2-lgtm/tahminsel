@@ -117,6 +117,12 @@ function audit(latestData, leagueData, now = Date.now()) {
     }
   }
 
+  const missingHistoryByLeague = new Map();
+  fixturesMissingTeamHistory.forEach(item => {
+    const key = item.league || "Lig adı doğrulanıyor";
+    missingHistoryByLeague.set(key, (missingHistoryByLeague.get(key) || 0) + 1);
+  });
+
   return {
     generatedAt: new Date(now).toISOString(),
     fixturesNext30Days: fixtures.length,
@@ -137,6 +143,8 @@ function audit(latestData, leagueData, now = Date.now()) {
     teamHistoryCoveragePercent: fixtures.length ? Number((fixturesWithBothTeamHistory * 100 / fixtures.length).toFixed(2)) : 0,
     fixturesUsingCrossLeagueHistory,
     fixturesMissingTeamHistoryCount: fixturesMissingTeamHistory.length,
+    fixturesMissingTeamHistoryByLeague: [...missingHistoryByLeague.entries()]
+      .sort((a,b) => b[1]-a[1]).slice(0,25).map(([league,fixtures])=>({league,fixtures})),
     fixturesMissingTeamHistoryExamples: fixturesMissingTeamHistory.slice(0,20),
     examples: {
       missingLeague: missingLeague.slice(0,15),
