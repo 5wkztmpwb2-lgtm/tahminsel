@@ -689,7 +689,7 @@
     })).filter(item =>
       item.odds !== null &&
       item.odds >= config.minOdds &&
-      item.odds <= (market.market_key === "halftime_fulltime" ? 100 : config.maxOdds) &&
+      item.odds <= (market.market_key === "halftime_fulltime" || (market.point === 5.5 && ["totals", "alternate_totals"].includes(market.market_key)) ? 100 : config.maxOdds) &&
       item.modelP !== null
     );
 
