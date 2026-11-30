@@ -20,7 +20,7 @@ vm.createContext(context);
 vm.runInContext(
   source.slice(normStart, normEnd) + "\n" +
   source.slice(start, end) +
-  "\nthis.api = { playerPicksFor, playerBetOutcome };",
+  "\nthis.api = { playerPicksFor, playerBetOutcome, picksFor };",
   context
 );
 
