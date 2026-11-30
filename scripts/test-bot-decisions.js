@@ -780,6 +780,7 @@ const genericMarket = Bot.joinModelAndOdds([], {
       markets: [{
         key: "nesine_market_777",
         name: "Özel İstatistik Pazarı",
+        updatedAt: fresh,
         outcomes: [
           { name: "1", price: 1.8, point: 0.5 },
           { name: "2", price: 2.2, point: 0.5 }
@@ -804,6 +805,7 @@ const genericResult = Bot.joinModelAndOdds([], {
       markets: [{
         key: "h2h_3_way",
         name: "1x2",
+        updatedAt: fresh,
         outcomes: [
           { name: "Arsenal", price: 1.8 },
           { name: "Draw", price: 3.4 },
