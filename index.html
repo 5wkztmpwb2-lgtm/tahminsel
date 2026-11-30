@@ -157,6 +157,8 @@ h2{font-size:21px;margin:12px 0 5px}
   border-radius:14px;background:linear-gradient(135deg,rgba(32,40,43,.75),rgba(12,24,36,.92));
 }
 .bot-overview-heading{font-size:11px;letter-spacing:1.5px;font-weight:900;color:#f0d28b;margin-bottom:12px}
+.bot-overview-category{margin-top:14px}.bot-overview-category-title{padding:8px 10px;margin-bottom:8px;border-left:3px solid var(--gold);border-radius:5px;background:rgba(232,189,104,.08);color:#f1d28b;font-size:11px;font-weight:900;letter-spacing:1px}
+.analysis-drawer{margin:18px 0;border:1px solid rgba(232,189,104,.25);border-radius:14px;background:rgba(12,12,10,.8);overflow:hidden}.analysis-drawer>summary{padding:15px;color:#e8bd68;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer;list-style:none}.analysis-drawer>summary::-webkit-details-marker{display:none}.analysis-drawer>summary:after{content:"＋";float:right;color:#e8bd68}.analysis-drawer[open]>summary:after{content:"−"}.analysis-drawer-content{padding:0 14px 14px;border-top:1px solid var(--line)}
 .bot-spark{font-size:16px;margin-right:7px;color:#f3cf78}
 .bot-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px}
 .bot-overview-card{padding:12px;border-radius:10px;border:1px solid rgba(149,177,211,.14);background:rgba(4,12,21,.68)}
@@ -252,6 +254,7 @@ h2{font-size:21px;margin:12px 0 5px}
 .country-card{min-width:0;min-height:82px;padding:12px 10px;text-align:left;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(24,43,64,.9),rgba(8,18,30,.96));color:var(--text);cursor:pointer;transition:.18s}
 .country-card:hover,.country-card.active{border-color:rgba(231,199,121,.55);background:linear-gradient(145deg,rgba(71,58,34,.42),rgba(12,25,39,.96))}
 .country-card strong{display:block;font-size:12px;line-height:1.35}
+.country-flag{font-size:20px;vertical-align:-3px;margin-right:4px}
 .country-card small{display:block;color:var(--muted);font-size:9px;margin-top:7px}
 .country-card .country-count{float:right;color:var(--gold);font-size:10px;font-weight:900}
 .catalog-back{display:flex;align-items:center;gap:8px;width:100%;padding:10px 11px;margin-bottom:10px;border:1px solid var(--line);border-radius:9px;background:#101f32;color:#dce7f4;text-align:left;cursor:pointer;font-size:11px;font-weight:800}
@@ -2039,6 +2042,11 @@ function formatDate(value) {
 let selectedCountry = null;
 let leagueSearchText = "";
 
+function countryFlag(country) {
+  const flags = {"Türkiye":"🇹🇷","İngiltere":"🏴","İspanya":"🇪🇸","Almanya":"🇩🇪","İtalya":"🇮🇹","Fransa":"🇫🇷","Hollanda":"🇳🇱","Portekiz":"🇵🇹","Belçika":"🇧🇪","Norveç":"🇳🇴","İsveç":"🇸🇪","Finlandiya":"🇫🇮","Danimarka":"🇩🇰","İskoçya":"🏴","İrlanda":"🇮🇪","Brezilya":"🇧🇷","Arjantin":"🇦🇷","Çin":"🇨🇳","Avusturya":"🇦🇹","İsviçre":"🇨🇭","Yunanistan":"🇬🇷","Kıbrıs":"🇨🇾","Rusya":"🇷🇺","ABD":"🇺🇸","Avrupa":"🌍"};
+  return flags[country] || "🌐";
+}
+
 function renderLeagues() {
   const matches = getMatches();
   const counts = new Map();
@@ -2051,8 +2059,9 @@ function renderLeagues() {
     counts.set(label, (counts.get(label) || 0) + 1);
   });
 
-  const configured = Object.values(LEAGUE_META)
-    .filter(league => league && league.enabled !== false && league.country && league.name);
+  const nesineLeagueSlugs = new Set((marketOddsData.results || []).filter(row => String(row.sourceProvider || '').toLowerCase() === 'nesine' || (row.bookmakers || []).some(book => String(book.name || '').toLowerCase() === 'nesine')).map(row => String(row.league || '')).filter(Boolean));
+  const configuredAll = Object.values(LEAGUE_META).filter(league => league && league.enabled !== false && league.country && league.name);
+  const configured = nesineLeagueSlugs.size ? configuredAll.filter(league => nesineLeagueSlugs.has(String(league.slug))) : configuredAll;
   const groups = new Map();
   configured.forEach(league => {
     const country = league.country || "Diğer";
@@ -2072,7 +2081,7 @@ function renderLeagues() {
       !query || (selectedCountry + " " + league.name).toLocaleLowerCase("tr").includes(query)
     );
     html += '<button class="catalog-back" onclick="selectCountry(null)">← Ülke kataloğuna dön</button>';
-    html += '<div class="catalog-country-title">' + safe(selectedCountry.toLocaleUpperCase("tr")) + ' <span style="color:var(--muted);font-size:9px;font-weight:600">' + leagues.length + ' LİG</span></div>';
+    html += '<div class="catalog-country-title">' + countryFlag(selectedCountry) + ' ' + safe(selectedCountry.toLocaleUpperCase("tr")) + ' <span style="color:var(--muted);font-size:9px;font-weight:600">' + leagues.length + ' LİG</span></div>';
     if (leagues.length) {
       leagues.sort((a,b) => a.name.localeCompare(b.name,"tr")).forEach(league => {
         const count = counts.get(league.name) || counts.get(league.league) || 0;
@@ -2088,7 +2097,7 @@ function renderLeagues() {
     })).filter(group => group.leagues.length).sort((a,b) => a.country.localeCompare(b.country,"tr"));
     html += '<div class="country-grid">';
     countries.forEach(group => {
-      html += '<button class="country-card" onclick="selectCountry(\'' + safe(group.country).replace(/\\'/g,"&#39;") + '\')"><strong>' + safe(group.country) + '<span class="country-count">' + group.leagues.length + '</span></strong><small>' + group.leagues.length + ' organizasyon · ligleri görüntüle</small></button>';
+      html += '<button class="country-card" onclick="selectCountry(\'' + safe(group.country).replace(/\\'/g,"&#39;") + '\')"><strong><span class="country-flag">' + countryFlag(group.country) + '</span> ' + safe(group.country) + '<span class="country-count">' + group.leagues.length + '</span></strong><small>' + group.leagues.length + ' organizasyon · ligleri görüntüle</small></button>';
     });
     html += '</div>';
     if (!countries.length) html += '<div class="catalog-empty">Aramana uygun ülke veya lig bulunamadı.</div>';
@@ -2291,6 +2300,8 @@ function renderMatch() {
   // Bot kararları yalnızca API'nin sunduğu gerçek pazarların seçimlerini işaretlemek için kullanılır.
   // Bot kararları, API pazarlarının veya seçeneklerinin ekranda görünmesini filtrelemez.
   const visibleBotDecisions = botDecisions;
+  const botCategoryOrder = ["Korner", "Taç", "Şut", "Kart", "Gol"];
+  const botDecisionGroups = [...new Set([...botCategoryOrder.filter(category => visibleBotDecisions.some(item => item.category === category)), ...visibleBotDecisions.map(item => item.category).filter(category => !botCategoryOrder.includes(category))])].map(category => ({category, decisions: visibleBotDecisions.filter(item => item.category === category)}));
   const hasRealOdds = (marketOddsData.results || []).some(result =>
     result.league === match.leagueSlug &&
     normalizeTeam(result.home) === normalizeTeam(match.home) &&
@@ -2476,6 +2487,39 @@ function renderMatch() {
       }
 
 
+      <section class="bot-overview">
+        <div class="bot-overview-heading">
+          <span class="bot-spark">✦</span>
+          BAHİS BOTU TERCİHLERİ
+        </div>
+        ${
+          visibleBotDecisions.length
+            ? `<div class="bot-overview-grid">
+                ${botDecisionGroups.map(group => `
+                  <div class="bot-overview-category"><div class="bot-overview-category-title">${safe(group.category)}</div><div class="bot-overview-grid">${group.decisions.map(decision => `
+                  <div class="bot-overview-card">
+                    <div class="bot-overview-market">${safe(decision.category)} · ${safe(decision.market.replace(/^Model · /, ""))}${decision.point !== null && decision.point !== undefined ? " · " + safe(decision.point) : ""}</div>
+                    ${
+                      decision.pick
+                        ? `<div class="bot-overview-pick">${safe(decision.pick.selection)}</div>
+                           <div class="bot-overview-prob">%${Number(decision.pick.modelProbability).toFixed(1)} model olasılığı</div>
+                            <div class="bot-overview-risk">Gerçekleşmeme riski: %${Number(decision.pick.riskPercent ?? (100 - decision.pick.modelProbability)).toFixed(1)}</div>
+                            ${decision.pick.surpriseCandidate || decision.surpriseCandidate ? '<div class="bot-overview-surprise">✦ SÜRPRİZ ADAYI</div>' : ""}
+                           <div class="bot-overview-status ${decision.valueQualified ? "qualified" : ""}">${decision.valueQualified ? "ORAN AVANTAJI BULUNDU" : "MODELİN TERCİHİ"}</div>
+                           `
+                        : `<div class="bot-overview-no-pick">Seçim üretilemedi</div>`
+                    }
+                  </div>
+                `).join("")}</div></div>`).join("")}
+              </div>`
+            : `<div class="bot-overview-empty">
+                Bu maçta gerçek oranla eşleşen ve yeterli geçmiş veriye sahip bahis seçeneği bulunamadı.
+                Bot, veri eksikken tahmin uydurmaz.
+              </div>`
+        }
+      </section>
+
+      <details class="analysis-drawer"><summary>TAHMİNSEL VERİ ANALİZİ · 4 / 10 / 15 MAÇ TAKIM KIYASLAMASI</summary><div class="analysis-drawer-content">
       ${
         model
           ? `
@@ -2517,36 +2561,8 @@ function renderMatch() {
         İstatistik geçmişi: ${rows.length} maç.
       </div>
 
-      <section class="bot-overview">
-        <div class="bot-overview-heading">
-          <span class="bot-spark">✦</span>
-          BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ
-        </div>
-        ${
-          visibleBotDecisions.length
-            ? `<div class="bot-overview-grid">
-                ${visibleBotDecisions.map(decision => `
-                  <div class="bot-overview-card">
-                    <div class="bot-overview-market">${safe(decision.category)} · ${safe(decision.market.replace(/^Model · /, ""))}${decision.point !== null && decision.point !== undefined ? " · " + safe(decision.point) : ""}</div>
-                    ${
-                      decision.pick
-                        ? `<div class="bot-overview-pick">${safe(decision.pick.selection)}</div>
-                           <div class="bot-overview-prob">%${Number(decision.pick.modelProbability).toFixed(1)} model olasılığı</div>
-                            <div class="bot-overview-risk">Gerçekleşmeme riski: %${Number(decision.pick.riskPercent ?? (100 - decision.pick.modelProbability)).toFixed(1)}</div>
-                            ${decision.pick.surpriseCandidate || decision.surpriseCandidate ? '<div class="bot-overview-surprise">✦ SÜRPRİZ ADAYI</div>' : ""}
-                           <div class="bot-overview-status ${decision.valueQualified ? "qualified" : ""}">${decision.valueQualified ? "ORAN AVANTAJI BULUNDU" : "MODELİN TERCİHİ"}</div>
-                           `
-                        : `<div class="bot-overview-no-pick">Seçim üretilemedi</div>`
-                    }
-                  </div>
-                `).join("")}
-              </div>`
-            : `<div class="bot-overview-empty">
-                Bu maçta gerçek oranla eşleşen ve yeterli geçmiş veriye sahip bahis seçeneği bulunamadı.
-                Bot, veri eksikken tahmin uydurmaz.
-              </div>`
-        }
-      </section>
+
+      </div></details>
 
       <div class="notice">
         Bu ekranda yalnızca veri kaynaklarının maç için gönderdiği gerçek bahis seçenekleri ve oranları gösterilir.
