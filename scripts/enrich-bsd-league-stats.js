@@ -67,6 +67,39 @@ function eventTeamId(event, side) {
 function eventDate(event) {
   return String(event.event_date || event.date || event.kickoff || event.start_time || "").slice(0, 10);
 }
+function extractFinalScore(event) {
+  if (!event || typeof event !== "object") return null;
+  const root = event.event || event;
+  const pairs = [
+    [root.home_score, root.away_score],
+    [root.homeScore, root.awayScore],
+    [root.home_goals, root.away_goals],
+    [root.score?.home, root.score?.away],
+    [root.scores?.full_time?.home, root.scores?.full_time?.away],
+    [root.scores?.ft?.home, root.scores?.ft?.away],
+    [root.result?.home, root.result?.away],
+    [root.home?.score, root.away?.score]
+  ];
+  for (const [homeRaw, awayRaw] of pairs) {
+    const home = number(homeRaw);
+    const away = number(awayRaw);
+    if (home !== null && away !== null) return { ft_home: home, ft_away: away };
+  }
+  const textScore = String(root.score || root.result || "").trim().match(/^(\d+)\s*[-:]\s*(\d+)$/);
+  return textScore ? { ft_home: Number(textScore[1]), ft_away: Number(textScore[2]) } : null;
+}
+function ensureHistoryRow(rows, event) {
+  const existing = rows.find(item => sameFixture(item, event));
+  if (existing) return existing;
+  const score = extractFinalScore(event);
+  const home = eventTeam(event, "home");
+  const away = eventTeam(event, "away");
+  const date = eventDate(event);
+  if (!score || !home || !away || !date) return null;
+  const row = { date, home, away, ...score };
+  rows.push(row);
+  return row;
+}
 function sameTeam(a, b) {
   const left = normalize(a);
   const right = normalize(b);
@@ -319,6 +352,8 @@ async function main() {
     })));
     const events = [...new Map(eventPages.flat().map(event => [String(event.id), event])).values()];
     const rows = Array.isArray(statsHistory[slug]) ? statsHistory[slug] : [];
+    // CSV arşivi bulunmayan liglerde bitmiş maç satırlarını BSD fikstür geçmişinden oluştur.
+    for (const event of events) ensureHistoryRow(rows, event);
     let rowsEnriched = 0;
     let archiveEnriched = 0;
     // Reapply cached BSD values after update-data rebuilds the CSV-backed history.
