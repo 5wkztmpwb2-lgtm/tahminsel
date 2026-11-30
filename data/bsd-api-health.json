@@ -1,7 +1,7 @@
 {
   "provider": "Bzzoiro Sports Data",
   "apiVersion": "v2",
-  "checkedAt": "2026-11-30T00:29:43.437Z",
+  "checkedAt": "2026-11-30T00:30:48.710Z",
   "authenticated": true,
   "eventsEndpoint": {
     "success": true,
@@ -10,7 +10,7 @@
     "dateFrom": "2026-11-29",
     "dateTo": "2026-12-07",
     "headers": {
-      "rateLimit": "\"football\";r=7499;t=84618",
+      "rateLimit": "\"football\";r=7493;t=84553",
       "rateLimitPolicy": "\"football\";q=7500;w=86400",
       "retryAfter": null
     }
@@ -19,23 +19,46 @@
     "attempted": true,
     "available": false,
     "testedMatches": 5,
-    "quotedMarkets": 0,
-    "sampleMatch": {
+    "source": null,
+    "result": {
       "eventId": 215585,
       "home": "FC Alverca",
       "away": "Moreirense",
-      "available": false,
-      "quotedMarkets": 0,
-      "lastUpdateAt": null,
-      "nextUpdateAt": "2026-11-30T00:29:41Z",
-      "headers": {
-        "rateLimit": "\"football\";r=7498;t=84618",
-        "rateLimitPolicy": "\"football\";q=7500;w=86400",
-        "retryAfter": null
-      }
+      "detail": {
+        "available": false,
+        "rowCount": 0,
+        "marketCount": 0,
+        "markets": [],
+        "responseKeys": [
+          "event_id",
+          "odds",
+          "last_update_at",
+          "last_change_at",
+          "next_update_at",
+          "update_interval_seconds",
+          "update_reason"
+        ],
+        "sampleRow": null,
+        "nestedMarketKeys": []
+      },
+      "oddsFeed": {
+        "available": false,
+        "rowCount": 0,
+        "marketCount": 0,
+        "markets": [],
+        "responseKeys": [
+          "count",
+          "next",
+          "previous",
+          "results"
+        ],
+        "sampleRow": null,
+        "nestedMarketKeys": []
+      },
+      "oddsFeedError": null
     },
-    "message": "Kimlik doğrulama ve oran endpoint bağlantısı başarılı; test edilen örnek maçlarda henüz oran bulunamadı."
+    "message": "Bağlantı başarılı; test edilen örnek maçlarda oran satırı bulunamadı."
   },
-  "rateLimit": "\"football\";r=7495;t=84617",
+  "rateLimit": null,
   "rateLimitPolicy": "\"football\";q=7500;w=86400"
 }
