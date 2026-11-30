@@ -7,6 +7,11 @@ on:
       - "scripts/test-coupon-engine.js"
       - "scripts/bot-decisions.js"
       - "scripts/test-bot-decisions.js"
+      - "scripts/create-backup.js"
+      - "scripts/restore-backup.js"
+      - "scripts/test-backup-restore.js"
+      - ".github/workflows/nightly-backup.yml"
+      - ".github/workflows/restore-backup.yml"
       - "index.html"
       - ".github/workflows/test-coupons.yml"
   pull_request:
@@ -28,6 +33,8 @@ jobs:
         run: node scripts/test-coupon-engine.js
       - name: Bot karar motoru regresyon testleri
         run: node scripts/test-bot-decisions.js
+      - name: Yedekleme ve geri yükleme testleri
+        run: node scripts/test-backup-restore.js
       - name: Ana uygulama JavaScript sözdizimi
         run: |
           node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const blocks=[...s.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];if(!blocks.length)throw Error('inline script missing');for(const b of blocks)new Function(b[1]);console.log('inline scripts syntax OK')"
