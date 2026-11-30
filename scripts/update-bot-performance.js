@@ -301,7 +301,8 @@ function picksFor(match,feature,rows,insights){
  });
  const firstHalfOtherRows = providerRows.filter(row =>
   /correct score h1|ilk yari dogru skor|ilk yari diger skor|first half correct score/.test(norm([row.marketKey,row.settlementMarketKey,row.market].join(" "))) &&
-  ["diger","other"].includes(norm(row.selection))
+  ["diger","other"].includes(norm(row.selection)) &&
+  Array.isArray(row.scoreOutcomes) && row.scoreOutcomes.length > 0
  ).map(row => {
   const listed = new Set((row.scoreOutcomes || []).map(value => {
    const match = String(value).match(/(\d+)\s*[-:–]\s*(\d+)/);
