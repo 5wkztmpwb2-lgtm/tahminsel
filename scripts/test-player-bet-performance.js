@@ -1,0 +1,67 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const source = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
+const normStart = source.indexOf("function norm(v)");
+const normEnd = source.indexOf("\nfunction avg", normStart);
+const start = source.indexOf("function playerPicksFor(match, insights)");
+const end = source.indexOf("\nfunction picksFor", start);
+assert.ok(normStart >= 0 && normEnd > normStart, "Takım/oyuncu normalizasyonu bulunamadı.");
+assert.ok(start >= 0 && end > start, "Oyuncu bahis üretim ve sonuç fonksiyonları bulunamadı.");
+
+const context = {};
+vm.createContext(context);
+vm.runInContext(
+  source.slice(normStart, normEnd) + "\n" +
+  source.slice(start, end) +
+  "\nthis.api = { playerPicksFor, playerBetOutcome };",
+  context
+);
+
+const insights = {
+  matches: { "match-1": { homeKey: "home-team", awayKey: "away-team" } },
+  teams: {
+    "home-team": {
+      goalCandidates: [{ name: "Forward One", goalProbability: 65, appearances: 4 }],
+      assistCandidates: [{ name: "Midfielder One", assistProbability: 20, appearances: 5 }],
+      cardCandidates: [{ name: "Defender One", cardProbability: 80, appearances: 6 }]
+    },
+    "away-team": {
+      goalCandidates: [{ name: "Forward Two", goalProbability: null, appearances: 5 }],
+      assistCandidates: [{ name: "Midfielder Two", assistProbability: 40, appearances: 0 }],
+      cardCandidates: []
+    }
+  }
+};
+
+const picks = context.api.playerPicksFor({ id: "match-1" }, insights);
+assert.equal(picks.length, 3, "Yalnızca örnek sayısı ve olasılığı geçerli oyuncu tercihleri üretilmeli.");
+assert.deepEqual(
+  picks.map(p => [p.marketKey, p.description, p.selection]),
+  [
+    ["player_goal", "Forward One", "Gol Atar"],
+    ["player_assist", "Midfielder One", "Asist Yapmaz"],
+    ["player_card", "Defender One", "Kart Görür"]
+  ]
+);
+assert.equal(new Set(picks.map(p => p.sourceIdentity)).size, 3, "Aynı pazardaki farklı oyuncular ayrı kayıt olmalı.");
+
+const match = {
+  statistics: {
+    playerStatistics: [
+      { player: "Forward One", goals: 1, assists: 0, yellowCards: 0, redCards: 0 },
+      { player: "Midfielder One", goals: 0, assists: 0, yellowCards: 0, redCards: 0 },
+      { player: "Defender One", goals: 0, assists: 0, yellowCards: 1, redCards: 0 }
+    ]
+  }
+};
+assert.equal(context.api.playerBetOutcome(picks[0], match), true, "Gol atan oyuncunun Gol Atar tercihi doğru olmalı.");
+assert.equal(context.api.playerBetOutcome(picks[1], match), true, "Asist yapmayan oyuncunun Asist Yapmaz tercihi doğru olmalı.");
+assert.equal(context.api.playerBetOutcome(picks[2], match), true, "Kart gören oyuncunun Kart Görür tercihi doğru olmalı.");
+assert.equal(context.api.playerBetOutcome({ ...picks[0], description: "Unknown Player" }, match), null,
+  "Oyuncu istatistiği yoksa tercih yanlış sayılmamalı; sonuç beklemede kalmalı.");
+
+console.log("BAŞARILI: Oyuncu gol, asist ve kart bahisleri üretim ve sonuç testleri geçti.");
