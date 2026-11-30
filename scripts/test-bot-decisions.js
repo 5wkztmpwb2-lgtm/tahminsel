@@ -59,10 +59,13 @@ const btts = Bot.joinModelAndOdds(
   match
 );
 
-assert.equal(btts.length, 1);
-assert.equal(btts[0].outcomes.length, 2);
-assert.equal(btts[0].outcomes[0].name, "Var");
-assert.equal(btts[0].outcomes[0].odds, 1.70);
+const bttsModelMarket = btts.find(market =>
+  market.market_key === "btts" && market.marketOddsFallback !== true
+);
+assert.ok(bttsModelMarket, "Ana KG pazarı model ve sağlayıcı oranıyla birleştirilmeli.");
+assert.equal(bttsModelMarket.outcomes.length, 2);
+assert.equal(bttsModelMarket.outcomes[0].name, "Var");
+assert.equal(bttsModelMarket.outcomes[0].odds, 1.70);
 
 // 2. Korner Üst / Alt ve farklı çizgiler
 const corners = Bot.joinModelAndOdds(
