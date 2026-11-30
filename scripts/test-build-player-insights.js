@@ -111,6 +111,7 @@ const mergedSources = buildPlayerInsights(latest, sofaData, [{
   incidents: []
 }]);
 const mergedHome = mergedSources.teams[mergedSources.matches["gs-fixture"].homeKey];
+console.log("PLAYER MERGE DIAGNOSTIC", JSON.stringify({team: mergedHome.team, samples: mergedHome.playerSamples, assists: mergedHome.assistCandidates, goals: mergedHome.goalCandidates}));
 assert.equal(mergedHome.matchesAnalyzed, 3, "Aynı maçın iki sağlayıcı kaydı iki ayrı maç sayılmamalı; ayrı maçlar korunmalı.");
 assert.equal(mergedHome.goalCandidates.find(player => player.name === "Lucas Torreira").goals, 2,
   "Aynı gol olayı ESPN ve SofaScore kaynaklarından iki kez sayılmamalı.");
