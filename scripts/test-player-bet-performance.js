@@ -19,7 +19,8 @@ const context = { distribution: () => null, oddsPicksFor: () => [] };
 vm.createContext(context);
 vm.runInContext(
   source.slice(normStart, normEnd) + "\n" +
-  source.slice(start, end) +
+  source.slice(start, end) + "\n" +
+  source.slice(picksStart, picksEnd) +
   "\nthis.api = { playerPicksFor, playerBetOutcome, picksFor };",
   context
 );
