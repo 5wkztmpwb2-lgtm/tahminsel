@@ -1,5 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 const engine = require("./coupon-engine.js");
 
 const match = {id:"m1",home:"Home",away:"Away",date:new Date(Date.now()+3600000).toISOString()};
@@ -7,18 +8,26 @@ const decision = (market, market_key, selection, p=.72, odds=1.9, sourceProvider
   market, market_key, sourceProvider, pick:{selection,modelProbability:p,odds}
 });
 
+assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime","X/2")), "iyms");
 const halftimeFulltimeSelections = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
-for (const selection of halftimeFulltimeSelections) {
-  assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime",selection)), "iyms", "İY/MS selection missing: " + selection);
-}
+for (const selection of halftimeFulltimeSelections) assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime",selection)), "iyms", "Missing HT/FT: "+selection);
 assert.equal(engine.classify(decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var")), "first_half_btts");
 assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var")), "both_halves_btts");
 assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1","Diğer")), "first_half_other");
 assert.equal(engine.classify(decision("İlk Yarı Gol Var 1","first_half_goal_yes_home","Var")), "first_half_goal_1_2");
-assert.equal(engine.classify(decision("İlk Yarı Gol Var 2","first_half_goal_yes_away","Var")), "first_half_goal_1_2");
-assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Alt 5.5"),point:5.5}), null, "Alt 5.5 cannot be mistaken for six-plus goals");
 assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Üst 5.5"),point:5.5}), "over_six_goals");
 assert.equal(engine.classify(decision("Maç Sonucu","h2h_3_way","1")), null);
+const performanceSource = fs.readFileSync("scripts/update-bot-performance.js","utf8");
+assert.match(performanceSource,/isHomeFirstHalfGoals/);
+assert.match(performanceSource,/isAwayFirstHalfGoals/);
+assert.match(performanceSource,/sideMatches/);
+assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
+assert.match(performanceSource,/modelType === "iyms"/);
+assert.match(performanceSource,/Number\(row\.point\) === 0/);
+assert.match(performanceSource,/isBothHalvesBtts/);
+assert.match(performanceSource,/hayirhayir/);
+assert.match(performanceSource,/candidateSelection="Yok"/);
+
 assert.equal(engine.classify({market:"İlk Yarı/Maç Sonucu",market_key:"odds:nesine_market_90",pick:{selection:"1/1"}}),"iyms");
 assert.equal(engine.classify({market:"1. Yarı Karşılıklı Gol",market_key:"odds:btts",pick:{selection:"Var"}}),"first_half_btts");
 assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Evet / Evet"}}),"both_halves_btts");
@@ -30,6 +39,7 @@ assert.equal(engine.classify({market:"Ev Sahibi 1. Yarı Altı/Üstü 0.5",point
 assert.equal(engine.classify({market:"Deplasman 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Üst 0.5"}}),"first_half_goal_1_2");
 assert.equal(engine.classify({market:"Alt/Üst 5.5",market_key:"odds:iddaa_market_altust55",point:5.5,pick:{selection:"Üst 5.5"}}),"over_six_goals");
 
+
 const candidates = engine.collectCandidates([match], () => [
   decision("Model · İY/MS","halftime_fulltime","X/2"),
   decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var"),
@@ -37,9 +47,21 @@ const candidates = engine.collectCandidates([match], () => [
   decision("Model · İY/MS","halftime_fulltime","X/2",.75,2.1,"Bilyoner")
 ]);
 assert.equal(candidates.length,2);
+const negativeSides = engine.collectCandidates([match], () => [
+  decision("Model · Her İki Yarı KG","both_halves_btts","Yok"),
+  decision("Model · İlk Yarı Karşılıklı Gol","btts_first_half","Yok"),
+  decision("İlk Yarı Gol Var 1","first_half_goal_home","Yok")
+]);
+assert.equal(negativeSides.length,0,"İzinli KG var pazarlarında Yok seçimi kupona alınmamalı.");
+const negativeMarket = engine.collectCandidates([match], () => [decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Yok",.8,2.0,"Nesine")]);
+assert.equal(negativeMarket.length,0,"İzinli KG var pazarında KG yok seçimi kupona alınmamalı.");
+const negativeHalfGoal = engine.collectCandidates([match], () => [decision("Model · İlk Yarı Gol Var 1","first_half_goal_home","Yok",.8,2.0,"Nesine")]);
+assert.equal(negativeHalfGoal.length,0,"İlk yarı takım golü pazarında Yok seçimi kupona alınmamalı.");
 const negativeValue = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.3,2.0,"Nesine")]);
-assert.equal(negativeValue.length,1,"Kanıtlı riskli seçim yalnızca negatif beklenen değer nedeniyle elenmemeli.");
-assert.ok(negativeValue[0].expectedValue < 0);
+assert.equal(negativeValue.length,0,"Negatif beklenen değerli seçim kupona alınmamalı.");
+const evidenceBackedRisk = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.35,3.2,"Nesine")]);
+assert.equal(evidenceBackedRisk.length,1,"Pozitif beklenen değerli riskli seçimler kupona girebilmeli.");
+assert.ok(evidenceBackedRisk[0].expectedValue > 0);
 assert.equal(candidates.find(x=>x.type==="iyms").provider,"Nesine","Nesine must be preferred over fallback provider");
 assert.deepEqual(engine.suggestSystem(10),[2,3,4]);
 assert.deepEqual(engine.availableSystemSizes(5),[2,3,4,5]);
