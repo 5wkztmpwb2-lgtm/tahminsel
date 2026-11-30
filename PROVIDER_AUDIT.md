@@ -1,14 +1,14 @@
 # Tahminsel Harici Veri Kaynakları Denetimi
 
-**Denetim zamanı:** 30.11.2026 16:24 UTC  
+**Denetim zamanı:** 30.11.2026 16:25 UTC  
 **Amaç:** Bağlantı/erişim kontrolü. Bu çalışma hiçbir harici veriyi üretim maç havuzuna yazmaz.
 
 ## Sonuçlar
 
 | Kaynak | Deneme | Sonuç | Üretim kararı |
 |---|---|---|---|
-| BSD | Kimlik doğrulamalı API; fikstür, oran ve tamamlanmış maç istatistik örneği | Başarılı. 30 etkinlik alındı; genel oran akışında 100 örnek satır; örnek tamamlanmış maçta takım istatistikleri, ilk/ikinci yarı, xG ve şut haritası mevcut | Fikstür/pazar/oran için tek ana kaynak olarak kalır |
-| FootyStats | Sağlayıcının belgelenmiş `example` anahtarıyla lig listesi | HTTP 200, geçerli JSON, 1.745 kayıt | Yalnızca demo bağlantısı doğrulandı; gerçek hesap/plan ve yeniden kullanım hakkı doğrulanana kadar kapalı |
+| BSD | Kimlik doğrulamalı API; fikstür, oran ve tamamlanmış maç istatistik örneği | Başarılı. Son rapor 13:56 UTC: 30 etkinlik örneği, genel oran akışında 100 satır; tamamlanmış örnek maçta takım/ilk yarı/ikinci yarı/xG/şut haritası mevcut. Kontrol edilen 15 yaklaşan maçın hiçbirinde oran yayımlanmamış; genel akışta oran var | Fikstür/pazar/oran için tek ana kaynak olarak kalır |
+| FootyStats | Sağlayıcının belgelenmiş `example` anahtarıyla lig listesi; gerçek hesap anahtarı kontrolü | Demo: HTTP 200, geçerli JSON, 1.745 kayıt. `FOOTYSTATS_API_KEY` tanımlı değil | Yalnızca demo bağlantısı doğrulandı; gerçek hesap/plan ve yeniden kullanım hakkı doğrulanana kadar kapalı |
 | StatsBomb Open Data | Resmî açık veri deposundaki competitions.json | HTTP 200, geçerli JSON, 80 yarışma-sezon kaydı | Tarihsel araştırma/backtest alanı; canlı veri kaynağı değil |
 | API-Football | Resmî durum endpoint'i | Atlandı: `API_FOOTBALL_KEY` tanımlı değil | Anahtar eklenene kadar test bekliyor |
 | Highlightly | Resmî lig endpoint'i | Atlandı: `HIGHLIGHTLY_API_KEY` tanımlı değil | Anahtar eklenene kadar test bekliyor |
