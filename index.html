@@ -1163,105 +1163,67 @@ function poissonMarket(category, name, expected, lines, samples) {
   };
 }
 
-function calculateGoalModel(match, rows) {
+function buildGoalDistribution(match, rows, feature) {
+  const first = estimateMatchStat(match, rows, "ht_home", "ht_away");
+  const second = estimateMatchStat(match, rows, "sh_home", "sh_away");
+  const full = estimateMatchStat(match, rows, "ft_home", "ft_away");
+  let rates = null;
+  let samples = 0;
 
-  const estimate = estimateMatchStat(
-    match,
-    rows,
-    "ft_home",
-    "ft_away"
-  );
-
-  if (!estimate) return null;
-
-  const expectedHome = Math.max(
-    0.15,
-    Math.min(4.5, estimate.home)
-  );
-
-  const expectedAway = Math.max(
-    0.15,
-    Math.min(4.5, estimate.away)
-  );
-
-  const homeProbabilities = [];
-  const awayProbabilities = [];
-
-  for (let i = 0; i <= 10; i++) {
-    homeProbabilities.push(poisson(expectedHome, i));
-    awayProbabilities.push(poisson(expectedAway, i));
+  if (first && second) {
+    rates = {
+      homeFirst: first.home, awayFirst: first.away,
+      homeSecond: second.home, awaySecond: second.away
+    };
+    samples = Math.min(first.nHome, first.nAway, second.nHome, second.nAway);
   }
 
-  let homeWin = 0;
-  let draw = 0;
-  let awayWin = 0;
-  let over05 = 0;
-  let over15 = 0;
-  let over25 = 0;
-  let over35 = 0;
-  let over55 = 0;
-  let btts = 0;
-
-  for (let home = 0; home <= 10; home++) {
-    for (let away = 0; away <= 10; away++) {
-      const probability =
-        homeProbabilities[home] * awayProbabilities[away];
-
-      const total = home + away;
-
-      if (home > away) homeWin += probability;
-      else if (home === away) draw += probability;
-      else awayWin += probability;
-
-      if (total >= 1) over05 += probability;
-      if (total >= 2) over15 += probability;
-      if (total >= 3) over25 += probability;
-      if (total >= 4) over35 += probability;
-      if (total >= 6) over55 += probability;
-
-      if (home > 0 && away > 0) {
-        btts += probability;
-      }
+  if (!rates && feature) {
+    const home = feature.home?.venueLast10;
+    const away = feature.away?.venueLast10;
+    const ha = home?.averages || {};
+    const aa = away?.averages || {};
+    const values = {
+      homeFirst: average([ha.htFor, aa.htAgainst].filter(Number.isFinite)),
+      awayFirst: average([aa.htFor, ha.htAgainst].filter(Number.isFinite)),
+      homeSecond: average([ha.secondFor, aa.secondAgainst].filter(Number.isFinite)),
+      awaySecond: average([aa.secondFor, ha.secondAgainst].filter(Number.isFinite))
+    };
+    const count = Math.min(Number(home?.matches) || 0, Number(away?.matches) || 0);
+    if (count > 0 && Object.values(values).every(Number.isFinite)) {
+      rates = values;
+      samples = count;
     }
   }
 
+  // Devre verisi bulunamazsa maç toplam gol tahminini aynı ortak dağılıma
+  // taşır; ilk/ikinci yarı payı lig geçmişinden, o da yoksa 45/55'ten alınır.
+  if (!rates && full) {
+    const leagueFirst = average(rows.map(row => {
+      const h = num(row.ht_home), a = num(row.ht_away);
+      return h === null || a === null ? null : h + a;
+    }));
+    const leagueFull = average(rows.map(row => {
+      const h = num(row.ft_home), a = num(row.ft_away);
+      return h === null || a === null ? null : h + function buildHalfTimeFullTimeMarket(match, rows, feature, distribution) {
+  const dist = distribution || buildGoalDistribution(match, rows, feature);
+  if (!dist) return null;
+  const result = { "1/1":0, "1/X":0, "1/2":0, "X/1":0, "X/X":0, "X/2":0, "2/1":0, "2/X":0, "2/2":0 };
+  const side = (home, away) => home > away ? "1" : home < away ? "2" : "X";
+  for (const cell of dist.cells) {
+    const key = side(cell.hh, cell.ha) + "/" + side(cell.hh + cell.sh, cell.ha + cell.sa);
+    result[key] += cell.probability;
+  }
   return {
-    homeWin,
-    draw,
-    awayWin,
-
-    over05,
-    under05: 1 - over05,
-
-    over15,
-    under15: 1 - over15,
-
-    over25,
-    under25: 1 - over25,
-
-    over35,
-    under35: 1 - over35,
-
-    over55,
-    under55: 1 - over55,
-
-    btts,
-    noBtts: 1 - btts,
-
-    expectedHome,
-    expectedAway,
-
-    samples: Math.min(estimate.nHome, estimate.nAway),
-    homeSamples: estimate.nHome,
-    awaySamples: estimate.nAway
+    category:"İY/MS", name:"Model · İY/MS",
+    market_key:"halftime_fulltime", marketKey:"halftime_fulltime",
+    outcomeCount:9, source:"Ortak ilk/ikinci yarı gol dağılımı",
+    samples:dist.samples,
+    outcomes:Object.entries(result).map(([name,value])=>makeOutcome(name,value))
   };
 }
-function buildHalfTimeFullTimeMarket(match, rows, feature) {
-  const first = estimateMatchStat(match, rows, "ht_home", "ht_away");
-  const second = estimateMatchStat(match, rows, "sh_home", "sh_away");
-  let estimates = first && second ? {
-    homeFirst: first.home,
-    awayFirst: first.away,
+
+rst.away,
     homeSecond: second.home,
     awaySecond: second.away,
     samples: Math.min(first.nHome, first.nAway, second.nHome, second.nAway)
