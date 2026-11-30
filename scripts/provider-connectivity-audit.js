@@ -69,7 +69,7 @@ async function benchmarkFootyStatsArchiveLink() {
   const rows = Array.isArray(payload?.data) ? payload.data : [];
   const archive = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "match-archive.json"), "utf8"));
   const archived = Array.isArray(archive.matches) ? archive.matches : [];
-  const sampleTimes = rows.map(row => numberOrNull(row.date_unix) * 1000).filter(Number.isFinite);
+  const sampleTimes = rows.map(row => { const seconds = numberOrNull(row.date_unix); return seconds === null ? NaN : seconds * 1000; }).filter(Number.isFinite);
   const archiveTimes = archived.map(item => Date.parse(item.date || "")).filter(Number.isFinite);
   const sampleMin = sampleTimes.length ? Math.min(...sampleTimes) : null;
   const sampleMax = sampleTimes.length ? Math.max(...sampleTimes) : null;
