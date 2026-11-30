@@ -227,6 +227,7 @@ async function main() {
         nesineEventId: String(event.C || event.NID),
         sourceProvider: "Nesine",
         league: country ? country + " · " + displayLeague : displayLeague,
+        leagueName: leagueName || null,
         ...(country ? { country } : {}),
         leagueSlug: "nesine-" + normalize(country || "unresolved") + "-" + normalize(leagueName || "unresolved").slice(0, 30),
         home: event.HN,
@@ -244,7 +245,10 @@ async function main() {
     }
     match.nesineEventId = String(event.C || event.NID);
     if (existingNesineIds.has(String(event.C || event.NID)) || hasExistingOddsForMatch(odds.results, match, kickoff, "Nesine")) continue;
-    if (!match.country && countryOf(event)) match.country = countryOf(event);
+    const resolvedCountry = countryOf(event);
+    const resolvedLeagueName = leagueNameOf(event);
+    if (!match.country && resolvedCountry) match.country = resolvedCountry;
+    if (!match.leagueName && resolvedLeagueName) match.leagueName = resolvedLeagueName;
     const markets = buildMarkets(event, marketGroups);
     if (!markets.length) continue;
     marketCount += markets.length;
