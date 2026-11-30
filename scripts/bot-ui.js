@@ -141,9 +141,14 @@ function findPick(decisions, market, outcome) {
   }
 
   const marketName = normalize(market.name);
+  const sameProviderMarket = decision =>
+    !decision.market_key ||
+    !market.market_key ||
+    decision.market_key === market.market_key;
 
   if (marketName.includes("iy ms") || marketName.includes("halftime fulltime")) {
     for (const decision of decisions) {
+      if (!sameProviderMarket(decision)) continue;
       if (!normalize(decision.market).includes("iy ms") && !normalize(decision.market).includes("halftime fulltime")) continue;
       if (!decision.pick) continue;
 
@@ -160,6 +165,7 @@ function findPick(decisions, market, outcome) {
 
   if (marketName.includes("dogru skor")) {
     for (const decision of decisions) {
+      if (!sameProviderMarket(decision)) continue;
       if (normalize(decision.market) !== marketName) continue;
       if (!decision.pick) continue;
 
@@ -178,6 +184,7 @@ function findPick(decisions, market, outcome) {
   const outcomeLine = numberIn(outcome.name);
 
   for (const decision of decisions) {
+    if (!sameProviderMarket(decision)) continue;
     if (!decision.pick) continue;
 
     const exactName = normalize(decision.market) === marketName;
