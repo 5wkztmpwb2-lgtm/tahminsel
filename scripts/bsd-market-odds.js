@@ -230,10 +230,11 @@ async function main() {
 
     requested++;
     try {
-      const response = await getJSON("/odds/?event_id=" + encodeURIComponent(eventId) + "&limit=200");
-      quotaRemaining = response.quota.remaining;
-      const payload = response.data;
-      const rows = Array.isArray(payload) ? payload : (payload.results || []);
+      const paged = await getAllPaginatedRows((offset, limit) =>
+        getJSON("/odds/?event_id=" + encodeURIComponent(eventId) + "&limit=" + limit + "&offset=" + offset)
+      );
+      quotaRemaining = paged.quota?.remaining ?? quotaRemaining;
+      const rows = paged.rows;
       const bookmakers = toBookmakers(rows, match);
       const marketKeys = [...new Set(bookmakers.flatMap(book => book.markets.map(market => market.key)))];
       const rawMarketNames = [...new Set(rows.map(row =>
@@ -263,7 +264,7 @@ async function main() {
           home: match.home, away: match.away, eventId,
           kickoff: match.date, marketKeys
         });
-        console.log(match.home + " - " + match.away + ": " + marketKeys.length + " bahis pazarı alındı. Ham pazarlar: " + rawMarketNames.join(", "));
+        console.log(match.home + " - " + match.away + ": " + rows.length + " ham seçenek, " + marketKeys.length + " pazar türü, " + paged.pages + " sayfa alındı. Ham pazarlar: " + rawMarketNames.join(", "));
       } else {
         failures.push({
           eventId, league: match.leagueSlug, match: match.home + " - " + match.away,
@@ -335,5 +336,6 @@ if (require.main === module) {
 
 module.exports = {
   normalizeMarket,
-  toBookmakers
+  toBookmakers,
+  getAllPaginatedRows
 };
