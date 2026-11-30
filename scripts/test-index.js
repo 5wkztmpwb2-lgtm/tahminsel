@@ -150,7 +150,7 @@ assert.match(html, /"2\/1": 0/, "İY/MS 2/1 sürpriz sonucu modellenmiyor.");
 assert.match(html, /Üst 0\.5/, "0.5 gol çizgisi modelde eksik.");
 assert.match(html, /Model · Çifte Şans/, "Çifte şans için bağımsız model seçimi eksik.");
 assert.match(html, /Üst 5\.5 · 6\+ Gol/, "6+ gol sürpriz pazarı modele eklenmemiş.");
-assert.match(html, /Gerçekleşmeme riski:/, "Bot risk yüzdesini göstermiyor.");
+assert.doesNotMatch(html, /Gerçekleşmeme riski:/, "Bot tercih ekranında gerçekleşmeme yüzdesi gösterilmemeli.");
 assert.doesNotMatch(html, /\.slice\(-12\)/, "Model API tarafından sağlanan geçmiş maçların tamamını kullanmalı.");
 assert.doesNotMatch(html, /rows\.length < 8|rows\.length < 20|estimate\.nHome < 8|estimate\.nAway < 8/, "Model sabit 8/20 maç şartıyla analiz engellememeli.");
 assert.match(html, /home\.n < 1/, "Model mevcut tek takım geçmişiyle de hesap yapabilmeli.");
