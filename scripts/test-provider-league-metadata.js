@@ -10,6 +10,7 @@ assert.equal(Nesine.leagueNameOf({ LN: "1", LEAGUE: "Nesine Futbol", COMPETITION
 assert.equal(Nesine.leagueNameOf({ LN: "2", LEAGUE: "3" }), null);
 assert.equal(Iddaa.countryOfCompetition({ country: { name: "Denmark" } }), "Danimarka");
 assert.equal(Iddaa.countryOfCompetition({ cid: "MK", n: "First League" }), "Kuzey Makedonya");
+assert.equal(Iddaa.countryOfCompetition({ cid: "INT", ic: "https://i.iddaa.com/i/iddaa/90/mk.png", n: "North Macedonia First League" }), "Kuzey Makedonya");
 assert.equal(Iddaa.countryOfCompetition({ cid: "INT", n: "International Friendly" }), "Uluslararası");
 assert.equal(Iddaa.countryOfCompetition({ nation: { code: "ENG" } }), "İngiltere");
 assert.equal(Iddaa.countryOfCompetition({ n: "Championship" }), null);
