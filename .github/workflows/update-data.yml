@@ -64,8 +64,6 @@ jobs:
       - name: Maç öncesi istatistik özelliklerini hesapla
         run: node scripts/build-match-features.js
 
-      - name: Bot tercihlerini kaydet ve biten maçları sonuçlandır
-        run: node scripts/update-bot-performance.js
 
       - name: İstatistik motoru testleri
         run: node scripts/test-build-match-features.js
