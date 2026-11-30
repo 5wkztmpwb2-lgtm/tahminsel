@@ -38,71 +38,68 @@
   }
 
 
-function getOutcomeComment(market, outcome) {
-  if (!market || !outcome || !Array.isArray(market.outcomes)) {
-    return null;
-  }
+function getOutcomeAnalysis(market, outcome) {
+  const samples = Number(market?.samples);
+  const odds = Number(outcome?.odds ?? outcome?.price);
+  const rawProbability = Number(outcome?.model_probability);
+  const modelP = Number.isFinite(rawProbability)
+    ? (rawProbability > 1 ? rawProbability / 100 : rawProbability)
+    : null;
 
-  const samples = Number(market.samples);
-
-  if (!Number.isFinite(samples) || samples < 8) {
-    return null;
-  }
-
-  const current = Number(outcome.model_probability);
-
-  if (!Number.isFinite(current) || current < 0 || current > 100) {
-    return null;
-  }
-
-  const marketName = normalize(market.name);
-
-  if (marketName.includes("dogru skor")) {
-    return `Modelin bu skora verdiği olasılık: %${current.toFixed(2)}.`;
-  }
-
-  const currentSide = side(outcome.name);
-  const currentLine = numberIn(outcome.name);
-
-  const comparable = market.outcomes.filter(item => {
-    if (item === outcome) return false;
-
-    const p = Number(item.model_probability);
-
-    if (!Number.isFinite(p) || p < 0 || p > 100) {
-      return false;
-    }
-
-    if (numberIn(item.name) !== currentLine) return false;
-
-    return side(item.name) !== currentSide;
+  const neutral = (label, comment) => ({
+    grade: "grade-black", stars: "☆☆☆", label, comment,
+    edge: null, expectedValue: null
   });
 
-  if (!comparable.length) return null;
-
-  const opposing = Math.max(
-    ...comparable.map(item => Number(item.model_probability))
-  );
-
-  const difference = current - opposing;
-
-  if (difference >= 12 && current >= 60) {
-    return `Model bu seçeneği güçlü destekliyor (%${current.toFixed(1)}).`;
+  if (!Number.isFinite(samples) || samples < 8) {
+    return neutral("VERİ YETERSİZ", "Botun güvenilir yorum yapabilmesi için en az 8 geçmiş maç örneği gerekiyor.");
+  }
+  if (!Number.isFinite(odds) || odds <= 1) {
+    return neutral("ORAN BEKLENİYOR", "Gerçek oran gelmediği için bu seçeneğin piyasa değeri ölçülemiyor.");
+  }
+  if (modelP === null || modelP < 0 || modelP > 1) {
+    return neutral("MODEL VERİSİ YOK", "Bu seçeneğe ait yeterli istatistiksel model olasılığı bulunmuyor; tahmin uydurulmadı.");
   }
 
-  if (difference >= 5) {
-    return `Model bu seçeneğe sınırlı üstünlük veriyor (%${current.toFixed(1)}).`;
+  const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
+  const impliedTotal = outcomes.reduce((sum, item) => {
+    const price = Number(item.odds ?? item.price);
+    return Number.isFinite(price) && price > 1 ? sum + 1 / price : sum;
+  }, 0);
+  if (!impliedTotal) {
+    return neutral("PİYASA VERİSİ YOK", "Karşılaştırma için yeterli gerçek oran bulunmuyor.");
   }
 
-  if (difference <= -12) {
-    return `Karşı seçenek daha güçlü. Bu seçeneğin olasılığı %${current.toFixed(1)}.`;
-  }
+  const marketP = (1 / odds) / impliedTotal;
+  const confidence = samples / (samples + 10);
+  const adjustedP = marketP + (modelP - marketP) * confidence;
+  const edge = (adjustedP - marketP) * 100;
+  const expectedValue = (adjustedP * odds - 1) * 100;
+  const modelPercent = (adjustedP * 100).toFixed(1);
+  const marketPercent = (marketP * 100).toFixed(1);
 
-  if (difference <= -5) {
-    return `Bu seçenek daha zayıf görünüyor (%${current.toFixed(1)}).`;
+  if (edge >= 3 && expectedValue >= 4) {
+    return {
+      grade: "grade-green", stars: "★★★", label: "GÜÇLÜ TERCİH",
+      comment: `Model %${modelPercent} olasılık hesaplıyor; piyasa karşılığı %${marketPercent}. Değer avantajı olumlu.`,
+      edge: Number(edge.toFixed(2)),
+      expectedValue: Number(expectedValue.toFixed(2))
+    };
   }
-
-  return `İki seçenek birbirine yakın (%${current.toFixed(1)}). Belirgin üstünlük yok.`;
+  if (edge >= -1 && expectedValue >= -1) {
+    return {
+      grade: "grade-black", stars: "★★☆", label: "DENGELİ · TEMKİNLİ",
+      comment: `Model %${modelPercent}, piyasa %${marketPercent}. Belirgin bir avantaj yok; temkinli değerlendirilmelidir.`,
+      edge: Number(edge.toFixed(2)),
+      expectedValue: Number(expectedValue.toFixed(2))
+    };
+  }
+  return {
+    grade: "grade-red", stars: "★☆☆", label: "ZAYIF TERCİH",
+    comment: `Model %${modelPercent}, piyasa %${marketPercent}. Oran/model dengesi bu seçeneği desteklemiyor.`,
+    edge: Number(edge.toFixed(2)),
+    expectedValue: Number(expectedValue.toFixed(2))
+  };
 }
 
 
@@ -198,7 +195,7 @@ function findPick(decisions, market, outcome) {
 return {
     getDecisions,
 findPick,
-getOutcomeComment,
+getOutcomeAnalysis,
 normalize,
 side
   };
