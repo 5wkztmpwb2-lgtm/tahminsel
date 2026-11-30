@@ -258,7 +258,19 @@
     return store;
   }
 
-  function settleFromPickResults(coupon, resultsByMatchId) {\n    const picks = coupon.picks || [];\n    if (!picks.length || picks.some(item => !resultsByMatchId || !resultsByMatchId[item.matchId])) return null;\n    const lines = buildLines(picks, coupon.system || []);\n    const returned = lines.reduce((sum, line) => {\n      const won = line.matchIds.every(id => resultsByMatchId[id] === "correct");\n      return sum + (won ? line.odds : 0);\n    }, 0);\n    const stake = lines.length;\n    return { ...coupon, status: "settled", settledAt: new Date().toISOString(), simulatedStakeUnits: stake, simulatedReturnUnits: returned, simulatedNetUnits: returned - stake, outcome: returned > stake ? "won" : "lost" };\n  }\n\n  function settleByReturn(coupon, stakeAmount, returnAmount) {
+  function settleFromPickResults(coupon, resultsByMatchId) {
+    const picks = coupon.picks || [];
+    if (!picks.length || picks.some(item => !resultsByMatchId || !resultsByMatchId[item.matchId])) return null;
+    const lines = buildLines(picks, coupon.system || []);
+    const returned = lines.reduce((sum, line) => {
+      const won = line.matchIds.every(id => resultsByMatchId[id] === "correct");
+      return sum + (won ? line.odds : 0);
+    }, 0);
+    const stake = lines.length;
+    return { ...coupon, status: "settled", settledAt: new Date().toISOString(), simulatedStakeUnits: stake, simulatedReturnUnits: returned, simulatedNetUnits: returned - stake, outcome: returned > stake ? "won" : "lost" };
+  }
+
+  function settleByReturn(coupon, stakeAmount, returnAmount) {
     const stake = Number(stakeAmount);
     const returned = Number(returnAmount);
     if (!Number.isFinite(stake) || stake <= 0 || !Number.isFinite(returned) || returned < 0) return null;
