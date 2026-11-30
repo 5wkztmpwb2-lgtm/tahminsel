@@ -36,6 +36,8 @@ jobs:
           node --check scripts/report-market-counts.js
           node --check scripts/market-odds.js
           node --check scripts/the-odds-api.js
+          node --check scripts/bilyoner-market-odds.js
+          node --check scripts/test-bilyoner-market-odds.js
           node --check scripts/test-the-odds-api.js
           node --check scripts/test-nordic-team-normalization.js
           node --check scripts/bot-decisions.js
@@ -69,6 +71,9 @@ jobs:
 
       - name: The Odds API normalizasyon testleri
         run: node scripts/test-the-odds-api.js
+
+      - name: Bilyoner pazar normalizasyon testleri
+        run: node scripts/test-bilyoner-market-odds.js
 
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
