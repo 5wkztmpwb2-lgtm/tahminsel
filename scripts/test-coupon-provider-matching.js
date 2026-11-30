@@ -38,7 +38,8 @@ const oddsData = { results:[{
   home:"Home",away:"Away",match:"Home - Away",kickoff,sourceProvider:"Nesine",
   bookmakers:[{name:"Nesine",markets}]
 }]};
-const rows = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics)({id:"m1",home:"Home",away:"Away",date:kickoff});
+const oddsPicksFor = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics);
+const rows = oddsPicksFor({id:"m1",home:"Home",away:"Away",date:kickoff});
 const typeOf = row => couponEngine.classify({market:row.market,market_key:row.marketKey,point:row.point,pick:{selection:row.selection}});
 const picks = type => rows.filter(row=>typeOf(row)===type);
 assert.ok(picks("first_half_btts").some(row=>row.selection==="Var"), "first-half BTTS Var outcome must map");
@@ -53,21 +54,15 @@ assert.equal(couponEngine.allowedCouponSelection("first_half_btts","Yok"),false,
 const picksStart = source.indexOf("function picksFor(match,feature,rows,insights){");
 const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
 assert.ok(picksStart >= 0 && picksEnd > picksStart, "picksFor source block must exist");
-const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","couponMappingDiagnostics","sum","return (" + source.slice(picksStart,picksEnd) + ");")(
-  () => ({
-    n:10,
-    cells:[
-      {hh:2,ha:1,sh:2,sa:1,p:.7},
-      {hh:0,ha:0,sh:1,sa:0,p:.3}
-    ]
-  }),
+const dist = { n:10, cells:[{hh:2,ha:1,sh:2,sa:1,p:.7},{hh:0,ha:0,sh:1,sa:0,p:.3}] };
+const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","couponMappingDiagnostics","return (" + source.slice(picksStart,picksEnd) + ");")(
+  () => dist,
   () => [],
   oddsPicksFor(oddsData,couponEngine,norm),
   couponEngine,
   norm,
   () => "Orta",
-  couponMappingDiagnostics,
-  fn => fn(dist.cells)
+  couponMappingDiagnostics
 );
 const matchPicks = picksFor({id:"m1",home:"Home",away:"Away",date:kickoff},null,[],null);
 const modelProviderPicks = matchPicks.filter(row =>
