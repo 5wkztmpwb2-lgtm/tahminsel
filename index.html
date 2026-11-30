@@ -2591,6 +2591,35 @@ function render() {
   }
 }
 
+let oddsRefreshInProgress = false;
+async function refreshOddsData() {
+  if (oddsRefreshInProgress || document.visibilityState === "hidden") return;
+  oddsRefreshInProgress = true;
+  try {
+    const response = await fetch("data/market-odds.json", { cache: "no-store" });
+    if (!response.ok) return;
+    const fresh = await response.json();
+    const previousUpdatedAt = marketOddsData?.updatedAt || "";
+    const nextUpdatedAt = fresh?.updatedAt || "";
+    if (nextUpdatedAt && nextUpdatedAt !== previousUpdatedAt) {
+      marketOddsData = fresh;
+      const count = $("oddsCount");
+      if (count) count.textContent = Array.isArray(fresh.results) ? fresh.results.length : 0;
+      refreshQuotaAlert();
+      render();
+    } else if (!previousUpdatedAt && Array.isArray(fresh.results) && fresh.results.length) {
+      marketOddsData = fresh;
+      const count = $("oddsCount");
+      if (count) count.textContent = fresh.results.length;
+      render();
+    }
+  } catch (error) {
+    console.warn("Arka plan bahis güncellemesi başarısız; son kayıtlı oranlar korunuyor.", error);
+  } finally {
+    oddsRefreshInProgress = false;
+  }
+}
+
 async function loadData() {
   try {
     try {
@@ -2811,6 +2840,10 @@ if ("serviceWorker" in navigator) {
 }
 
 loadData();
+setInterval(refreshOddsData, 60000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refreshOddsData();
+});
 setInterval(loadData, 300000);
 </script>
 </body>
