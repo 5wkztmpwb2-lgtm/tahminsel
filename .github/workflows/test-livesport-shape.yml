@@ -13,6 +13,7 @@ on:
       - "scripts/test-livesport-team-history.js"
       - "scripts/test-livesport-player-history-pipeline.js"
       - "scripts/update-livesport-player-history.js"
+      - "scripts/build-player-insights-livesport-test.js"
       - "scripts/build-player-insights.js"
       - ".github/workflows/test-livesport-shape.yml"
 
@@ -49,3 +50,5 @@ jobs:
           LIVESPORT_HORIZON_DAYS: "7"
           LIVESPORT_REQUIRE_MATCH: "1"
           LIVESPORT_REQUIRE_PLAYERS: "1"
+      - name: Livesport verisini Tahminsel geçmişiyle birleştir
+        run: node scripts/build-player-insights-livesport-test.js
