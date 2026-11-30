@@ -98,6 +98,19 @@ assert.equal(players.find(item => item.player === "Lucas Torreira").minutes, 80)
 assert.equal(players.find(item => item.player === "Mauro Icardi").minutes, 30);
 assert.equal(players.find(item => item.player === "Substitute Player").minutes, 35);
 
+// ESPN kadroları bazı maçlarda home/away nesnesi olarak dönebilir.
+const objectRosterSummary = {
+  ...summary,
+  rosters: {
+    home: summary.rosters[0],
+    away: summary.rosters[1]
+  }
+};
+const objectPlayers = extractPlayerStatistics({ ...objectRosterSummary, __match: match });
+assert.equal(objectPlayers.length, 3);
+assert.equal(objectPlayers.find(item => item.player === "Lucas Torreira").team, "Galatasaray");
+assert.equal(objectPlayers.find(item => item.player === "Mauro Icardi").minutes, 30);
+
 const events = extractPlayerEvents(summary, match);
 assert.equal(events.length, 3);
 assert.equal(events[0].type, "goal");
