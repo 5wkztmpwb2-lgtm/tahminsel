@@ -42,61 +42,84 @@ async function getJSON(endpoint) {
   return { data, quota };
 }
 
+function languageKey(value) {
+  return String(value || "").trim().toLowerCase()
+    .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+}
+
+function normalizeOutcome(rawOutcome, key, match) {
+  const value = languageKey(rawOutcome);
+  const compact = value.replace(/\\s/g, "");
+  if (["h2h_3_way", "h2h_3_way_h1", "h2h_3_way_h2"].includes(key)) {
+    if (["home", "home win", "1", "local", "casa", "domicile", "heim", "equipo local", "squadra di casa"].includes(value)) return match.home;
+    if (["draw", "tie", "x", "empate", "pareggio", "nul", "remis", "unentschieden"].includes(value)) return "Beraberlik";
+    if (["away", "away win", "2", "visitor", "visiting", "visitante", "ospite", "trasferta", "auswaerts", "equipo visitante"].includes(value)) return match.away;
+  }
+  if (key.startsWith("alternate_totals")) {
+    if (/^(over|more than|mas de|oltre|piu di|superior|acima de|uber|plus|over)$/.test(value)) return "Üst";
+    if (/^(under|less than|menos de|meno di|sotto|inferior|abaixo de|unter|minus)$/.test(value)) return "Alt";
+  }
+  if (key.startsWith("btts")) {
+    if (["yes", "y", "true", "var", "evet", "si", "oui", "ja", "sim", "оба"].includes(value)) return "Var";
+    if (["no", "n", "false", "yok", "hayir", "non", "nein", "nao"].includes(value)) return "Yok";
+  }
+  if (key === "double_chance") {
+    const aliases = {
+      "1x": "1X", "home or draw": "1X", "local or draw": "1X", "casa o empate": "1X", "1 o x": "1X",
+      "x2": "X2", "draw or away": "X2", "empate o visitante": "X2", "x o 2": "X2",
+      "12": "12", "home or away": "12", "local or visitante": "12", "1 o 2": "12"
+    };
+    return aliases[value] || compact.toUpperCase();
+  }
+  if (key === "halftime_fulltime") {
+    const translate = part => {
+      const p = languageKey(part);
+      if (["home", "1", "local", "casa", "heim", "domicile"].includes(p)) return "1";
+      if (["draw", "x", "tie", "empate", "pareggio", "remis", "nul", "unentschieden"].includes(p)) return "X";
+      if (["away", "2", "visitor", "visitante", "ospite", "trasferta", "auswaerts"].includes(p)) return "2";
+      return null;
+    };
+    const parts = String(rawOutcome || "").split(/[\\/\\-]/).map(translate);
+    if (parts.length === 2 && parts.every(Boolean)) return parts.join("/");
+  }
+  return String(rawOutcome || "").trim();
+}
+
 function normalizeMarket(row, match) {
-  const raw = String(row.market || row.market_key || row.market_name || "").toLowerCase();
-  const period = String(row.period || row.time_period || "").toLowerCase();
-  const isFirst = /first|1st|half.?1|h1/.test(raw + " " + period);
-  const isSecond = /second|2nd|half.?2|h2/.test(raw + " " + period);
+  const raw = languageKey(row.market || row.market_key || row.market_name || "");
+  const period = languageKey(row.period || row.time_period || "");
+  const isFirst = /first|1st|half.?1|h1|primo tempo|primer tiempo|erste halbzeit|premiere mi.?temps/.test(raw + " " + period);
+  const isSecond = /second|2nd|half.?2|h2|secondo tempo|segundo tiempo|zweite halbzeit|deuxieme mi.?temps/.test(raw + " " + period);
   const suffix = isFirst ? "_h1" : isSecond ? "_h2" : "";
   const lineRaw = row.line ?? row.point ?? row.handicap ?? row.total ?? null;
   let key = null;
   let point = lineRaw == null ? null : Number(lineRaw);
 
-  if (/^(1x2|match_result|match_winner)(_|$)/.test(raw)) key = "h2h_3_way" + suffix;
-  else if (/double.?chance/.test(raw)) key = "double_chance";
-  else if (/btts|both.?teams/.test(raw)) key = "btts" + suffix;
-  else if (/over.?under|total.?goals|goals_total/.test(raw)) {
+  if (/^(1x2|match result|match winner|risultato finale|esito finale|resultado del partido|spielausgang)(_|$)/.test(raw)) key = "h2h_3_way" + suffix;
+  else if (/double.?chance|doppia.?chance|doble.?oportunidad/.test(raw)) key = "double_chance";
+  else if (/btts|both.?teams|entrambe.*segn|ambos.*marcan|beide.*treffen/.test(raw)) key = "btts" + suffix;
+  else if (/over.?under|total.?goals|goals_total|totale.*gol|total.*goles|gesamt.*tore/.test(raw)) {
     key = suffix ? "alternate_totals" + suffix : "alternate_totals";
     if (point == null) {
-      const match = raw.match(/(?:over_under|total_goals)[_-]?(\d+)(?:_goals)?/);
-      if (match) point = Number(match[1]) / 10;
+      const matchLine = raw.match(/(?:over.?under|total.?goals|total.?goles)[ _-]?(\\d+)(?:[.,](\\d))?/);
+      if (matchLine) point = Number(matchLine[1]) + Number("0." + (matchLine[2] || "0"));
     }
-  } else if (/total.?corners|corners_total/.test(raw)) key = "alternate_totals_corners";
-  else if (/half.?time.?full.?time|ht.?ft/.test(raw)) key = "halftime_fulltime";
+  } else if (/total.?corners|corners_total|totale.*corner/.test(raw)) key = "alternate_totals_corners";
+  else if (/half.?time.?full.?time|ht.?ft|intervallo.?finale|descanso.?final/.test(raw)) key = "halftime_fulltime";
 
   if (!key) return null;
-  if (key === "alternate_totals" && point != null &&
-      ![0.5, 1.5, 2.5, 3.5, 5.5].includes(point)) return null;
-  if (key === "alternate_totals_h1" || key === "alternate_totals_h2") {
-    if (point != null && ![0.5, 1.5, 2.5, 3.5].includes(point)) return null;
-  }
+  if (key === "alternate_totals" && point != null && ![0.5, 1.5, 2.5, 3.5, 5.5].includes(point)) return null;
+  if (["alternate_totals_h1", "alternate_totals_h2"].includes(key) && point != null && ![0.5, 1.5, 2.5, 3.5].includes(point)) return null;
 
   const rawOutcome = String(row.outcome || row.outcome_name || row.selection || "").trim();
-  const upper = rawOutcome.toUpperCase();
-  let name = rawOutcome;
-  if (key === "h2h_3_way" || key === "h2h_3_way_h1" || key === "h2h_3_way_h2") {
-    if (["HOME", "1", "HOME_WIN"].includes(upper)) name = match.home;
-    else if (["DRAW", "X", "TIE"].includes(upper)) name = "Draw";
-    else if (["AWAY", "2", "AWAY_WIN"].includes(upper)) name = match.away;
-  } else if (key.startsWith("alternate_totals")) {
-    if (/^over$/i.test(rawOutcome)) name = "Over";
-    else if (/^under$/i.test(rawOutcome)) name = "Under";
-  } else if (key.startsWith("btts")) {
-    if (/^(yes|true|var)$/i.test(rawOutcome)) name = "Yes";
-    else if (/^(no|false|yok)$/i.test(rawOutcome)) name = "No";
-  } else if (key === "double_chance") {
-    name = upper.replace(/\s/g, "");
-  }
-
+  const name = normalizeOutcome(rawOutcome, key, match);
   if (!name) return null;
   const price = Number(row.decimal_odds ?? row.price ?? row.odds);
   if (!Number.isFinite(price) || price <= 1) return null;
 
   return {
-    key,
-    point: Number.isFinite(point) ? point : null,
-    name,
-    price,
+    key, point: Number.isFinite(point) ? point : null, name, price,
     description: row.team || row.description || null,
     bookmakerCount: Number(row.bookmaker_count || 0),
     updatedAt: row.updated_at || null
