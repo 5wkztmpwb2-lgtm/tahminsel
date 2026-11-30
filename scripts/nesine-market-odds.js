@@ -219,7 +219,10 @@ async function main() {
         home: event.HN,
         away: event.AN,
         keys: Object.keys(event),
-        metadata: Object.fromEntries(Object.entries(event).filter(([key]) => /country|nation|region|league|competition|tournament|group|series|class|category/i.test(key)))
+        metadata: Object.fromEntries(Object.entries(event).filter(([key]) =>
+          /country|nation|region|league|competition|tournament|group|series|class|category/i.test(key) ||
+          ["LC", "LE", "BC", "BP", "BS", "NS", "OLE", "BRID"].includes(key)
+        ))
       });
     }
     const home = normalize(event.HN);
