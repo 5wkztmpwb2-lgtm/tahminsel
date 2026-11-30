@@ -12,11 +12,35 @@
     try { localStorage.setItem("tahminselCouponUserRecordsV1", JSON.stringify(couponUserStore)); return true; }
     catch { return false; }
   }
+  async function refresh(){
+    try {
+      const response = await fetch("data/coupons.json", {cache:"no-store"});
+      if(!response.ok)return;
+      const fresh = await response.json();
+      const previous = new Set((couponData.coupons || []).map(item=>String(item.id)));
+      const newlyCreated = (fresh.coupons || []).filter(item=>!previous.has(String(item.id)));
+      couponData = fresh;
+      if(newlyCreated.length && "Notification" in window && Notification.permission === "granted"){
+        new Notification("Tahminsel yeni sistem kuponu hazırladı", {
+          body:newlyCreated.length+" yeni kupon hazır. Kuponlar sekmesinden inceleyebilirsin.",
+          tag:"tahminsel-coupons-"+new Date().toISOString().slice(0,10),
+          renotify:false
+        });
+      }
+      if(activeMainView === "coupons")renderCoupons();
+    } catch(error) {
+      console.warn("Kupon verisi yenilenemedi; son kayıt korunuyor.",error);
+    }
+  }
   function openCoupons(){
     activeMainView = "coupons";
     selectedMatch = null;
     activeCouponTab = "ready";
+    if("Notification" in window && Notification.permission === "default"){
+      Notification.requestPermission().catch(()=>{});
+    }
     renderCoupons();
+    refresh();
   }
   function closeCoupons(){
     activeMainView = "matches";
@@ -124,5 +148,5 @@
   root.setCouponTab = setCouponTab;
   root.saveCouponStake = saveCouponStake;
   root.saveCouponReturn = saveCouponReturn;
-  root.TahminselCouponUI = {render:renderCoupons};
+  root.TahminselCouponUI = {render:renderCoupons,refresh};
 })(typeof globalThis !== "undefined" ? globalThis : this);
