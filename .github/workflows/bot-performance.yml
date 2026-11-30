@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "scripts/update-bot-performance.js"
+      - "scripts/market-name-repair.js"
       - ".github/workflows/bot-performance.yml"
       - "data/latest.json"
       - "data/match-features.json"
