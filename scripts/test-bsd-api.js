@@ -38,13 +38,15 @@ function summarizeOdds(data) {
     marketCount: markets.length || nestedMarkets.length,
     markets: markets.slice(0, 30),
     responseKeys: Object.keys(data || {}),
+    sampleRowKeys: rows[0] ? Object.keys(rows[0]) : [],
     sampleRow: validRows[0] ? {
       event_id: validRows[0].event_id ?? null,
       market: validRows[0].market ?? validRows[0].market_key ?? null,
       outcome: validRows[0].outcome ?? validRows[0].selection ?? null,
       decimal_odds: validRows[0].decimal_odds ?? validRows[0].price ?? validRows[0].odds ?? null,
-      bookmaker_count: validRows[0].bookmaker_count ?? null
-    } : null,
+      bookmaker_count: validRows[0].bookmaker_count ?? null,
+      raw: validRows[0]
+    } : (rows[0] || null),
     nestedMarketKeys: nestedMarkets.map(([key]) => key).slice(0, 30)
   };
 }
@@ -86,6 +88,16 @@ async function main() {
     if (detailSummary?.available || feedSummary?.available) break;
   }
 
+  let globalFeed = null;
+  let globalFeedError = null;
+  try {
+    const globalResult = await getJSON("/odds/?limit=100");
+    globalFeed = summarizeOdds(globalResult.data);
+    globalFeed.count = globalResult.data.count ?? null;
+    globalFeed.headers = globalResult.headers;
+  } catch (error) {
+    globalFeedError = error.message;
+  }
   const priced = oddsChecks.find(x => x.detail?.available || x.oddsFeed?.available);
   const report = {
     provider: "Bzzoiro Sports Data",
@@ -99,9 +111,11 @@ async function main() {
       testedMatches: oddsChecks.length,
       source: priced?.oddsFeed?.available ? "GET /odds/?event_id=" : priced?.detail?.available ? "GET /events/{id}/odds/" : null,
       result: priced || oddsChecks[0] || null,
-      message: priced ? "Gerçek oran satırları alındı." : "Bağlantı başarılı; test edilen örnek maçlarda oran satırı bulunamadı."
+      globalFeed,
+      globalFeedError,
+      message: priced || globalFeed?.available ? "Gerçek oran satırları alındı." : "Bağlantı başarılı; test edilen örnek maçlarda henüz oran satırı bulunamadı."
     },
-    rateLimit: null,
+    rateLimit: globalFeed?.headers?.rateLimit || null,
     rateLimitPolicy: eventsResult.headers.rateLimitPolicy
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
@@ -109,7 +123,7 @@ async function main() {
   console.log(JSON.stringify({
     authenticated: true,
     events: events.length,
-    odds: { available: report.oddsEndpoint.available, testedMatches: report.oddsEndpoint.testedMatches, source: report.oddsEndpoint.source },
+    odds: { available: report.oddsEndpoint.available || Boolean(globalFeed?.available), testedMatches: report.oddsEndpoint.testedMatches, globalFeedRows: globalFeed?.rowCount ?? null, globalSampleKeys: globalFeed?.sampleRowKeys || [] },
     rateLimitPolicy: report.rateLimitPolicy
   }, null, 2));
 }
