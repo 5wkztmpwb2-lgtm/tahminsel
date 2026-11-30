@@ -24,3 +24,13 @@ Ayrıntılı sahiplik, eşleştirme, çakışma çözümü ve yayın güvenliği
 
 - Son bağlantı denetimi ve üretim kararları: [PROVIDER_AUDIT.md](PROVIDER_AUDIT.md).
 - Kaynak çakışması, tekilleştirme ve alan sahipliği kuralları: [DATA_SOURCE_POLICY.md](DATA_SOURCE_POLICY.md).
+
+
+## Otomatik sistem kuponları
+
+- Kuponlar yalnızca botun model tercihlerinden hazırlanır; model seçimi gerçek bookmaker oranıyla aynı maç/pazar/seçimde eşleşmiyorsa kupona alınmaz.
+- Kupon başına üst sınır 10 maçtır. Sistem türleri 2'li ve üzeri kombinasyonlardan değerlendirilir; bot kârlı geri dönüş olasılığına göre sistem önerir.
+- İzinli kupon pazarları: İY/MS, ilk yarı KG, ilk yarı diğer skor, her iki yarıda KG, ilk yarı gol var 1/2 ve +6 gol.
+- Günlük kuponlar arka plan iş akışında hazırlanır, sonuçları model performans kayıtlarıyla sonuçlandırılır ve aylık arşive taşınır.
+- Oynama tutarı ve gerçek geri dönüş kaydı statik GitHub Pages sürümünde tarayıcının yerel depolamasında tutulur; cihazlar arasında senkronize değildir.
+- Bildirimler tarayıcı izniyle uygulama açıkken alınabilir. Uygulama kapalıyken push bildirimi için ayrıca sunucu tarafı push altyapısı gerekir.
