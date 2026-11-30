@@ -47,7 +47,7 @@ assert.ok(picks("first_half_goal_1_2").some(row=>row.market.startsWith("Deplasma
 assert.equal(picks("iyms").length,9,"all nine HT/FT odds selections must map");
 assert.ok(picks("first_half_other").some(row=>row.scoreOutcomes?.length>=2), "first-half other must retain score outcomes");
 assert.ok(picks("over_six_goals").some(row=>row.selection.startsWith("Üst")), "over 5.5 must map to six-plus goals");
-assert.ok(!picks("first_half_btts").some(row=>row.selection==="Yok"), "first-half BTTS Yok must not enter coupon candidates");
+assert.equal(couponEngine.allowedCouponSelection("first_half_btts","Yok"),false,"first-half BTTS Yok must not enter coupon candidates");
 
 const picksStart = source.indexOf("function picksFor(match,feature,rows,insights){");
 const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
