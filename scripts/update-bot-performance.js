@@ -120,7 +120,16 @@ function oddsPicksFor(match){
      // İzinli kupon pazarlarında yalnızca favori sonucu değil, modelin seçebileceği tüm gerçek oranlı sonuçları sakla.
      for (const entry of ranked) {
       if (norm(entry.item.name) === norm(best.item.name)) continue;
-      const candidateSelection = String(entry.item.name);
+      const candidateRaw = String(entry.item.name);
+      const candidateName = clean(candidateRaw);
+      let candidateSelection = candidateRaw;
+      if (["yes","true","gg"].includes(candidateName)) candidateSelection = "Var";
+      else if (["no","false","ng"].includes(candidateName)) candidateSelection = "Yok";
+      else if (["over","up"].includes(candidateName)) candidateSelection = "Üst " + point;
+      else if (["under","down"].includes(candidateName)) candidateSelection = "Alt " + point;
+      else if (["draw","tie"].includes(candidateName)) candidateSelection = "X";
+      else if (["home","home win"].includes(candidateName)) candidateSelection = "1";
+      else if (["away","away win"].includes(candidateName)) candidateSelection = "2";
       const candidateType = couponEngine.classify({
        market:marketName, market_key:"odds:"+sourceMarketKey, point,
        pick:{selection:candidateSelection}
