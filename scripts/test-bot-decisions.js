@@ -620,7 +620,9 @@ for (const [marketKey, modelName] of [
 for (const [name, key] of [
   ["Model · Her İki Yarıda Karşılıklı Gol", "model_both_halves_btts"],
   ["Model · Her İki Yarıda 1.5 Üst", "model_both_halves_over15"],
-  ["Model · Her İki Yarıda KG ve 2.5 Üst", "model_both_halves_btts_over25"]
+  ["Model · Her İki Yarıda KG ve 2.5 Üst", "model_both_halves_btts_over25"],
+  ["Model · KG Var ve 2.5 Üst", "model_btts_over25"],
+  ["Model · KG Var ve 3.5 Üst", "model_btts_over35"]
 ]) {
   const connected = Bot.joinModelAndOdds([{
     category: "KG",
@@ -636,5 +638,5 @@ for (const [name, key] of [
   assert.ok(Bot.analyzeMarkets(connected)[0].pick, name + " için tek tercih üretilmeli.");
 }
 
-console.log("BAŞARILI: 23 bot kontrolü tamamlandı.");
+console.log("BAŞARILI: 25 bot kontrolü tamamlandı.");
 
