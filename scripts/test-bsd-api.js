@@ -103,6 +103,36 @@ async function main() {
       recentEventChecks.push({ eventId, error: error.message });
     }
   }
+  let historicalMatchCheck = null;
+  const finishedSample = recentEventChecks.find(row => row.status === "finished" && row.eventId);
+  if (finishedSample) {
+    try {
+      const [availabilityResult, statsResult, h2hResult] = await Promise.all([
+        getJSON(`/events/${encodeURIComponent(finishedSample.eventId)}/availability/`),
+        getJSON(`/events/${encodeURIComponent(finishedSample.eventId)}/stats/`),
+        getJSON(`/events/${encodeURIComponent(finishedSample.eventId)}/h2h/`)
+      ]);
+      const stats = statsResult.data.stats || {};
+      historicalMatchCheck = {
+        eventId: finishedSample.eventId,
+        home: finishedSample.home,
+        away: finishedSample.away,
+        available: availabilityResult.data.available || {},
+        statKeys: Object.keys(stats.home || {}),
+        homeStatsAvailable: Object.keys(stats.home || {}).length > 0,
+        awayStatsAvailable: Object.keys(stats.away || {}).length > 0,
+        firstHalfAvailable: Boolean(stats.first_half),
+        secondHalfAvailable: Boolean(stats.second_half),
+        xgEstimated: statsResult.data.xg_estimated ?? null,
+        shotmapCount: Array.isArray(statsResult.data.shotmap) ? statsResult.data.shotmap.length : 0,
+        h2hMatches: h2hResult.data.total_matches ?? null,
+        h2hRecentCount: Array.isArray(h2hResult.data.recent_matches) ? h2hResult.data.recent_matches.length : 0
+      };
+    } catch (error) {
+      historicalMatchCheck = { eventId: finishedSample.eventId, error: error.message };
+    }
+  }
+
   const report = {
     provider: "Bzzoiro Sports Data",
     apiVersion: "v2",
@@ -139,6 +169,7 @@ async function main() {
       recentEventChecks,
       headers: recentResult.headers
     },
+    historicalMatchCheck,
     rateLimit: latestHeaders.rateLimit,
     rateLimitPolicy: latestHeaders.rateLimitPolicy
   };
