@@ -499,6 +499,12 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .feature-league{display:grid;gap:6px;padding:11px 12px;margin-bottom:8px;border:1px solid rgba(117,169,255,.16);border-radius:10px;background:rgba(76,125,190,.07)}
 .feature-league b{font-size:9px;letter-spacing:1px;color:#9fc0f3}
 .feature-league span{font-size:10px;line-height:1.55;color:#a7b8ca}
+.feature-h2h{margin-top:12px;padding-top:12px;border-top:1px solid rgba(149,177,211,.12)}
+.feature-h2h>b{display:block;font-size:9px;letter-spacing:1px;color:#d9c18c;margin-bottom:8px}
+.feature-h2h>div{display:grid;gap:5px}
+.feature-h2h>div>span{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border-radius:7px;background:rgba(4,12,21,.4)}
+.feature-h2h small{font-size:9px;color:#8298b0;white-space:nowrap}
+.feature-h2h strong{font-size:10px;color:#c7d5e4;text-align:right}
 .feature-foot{margin-top:12px}
 @media(max-width:640px){.feature-panel{padding:12px}.feature-windows{gap:5px}.feature-window{padding:8px 6px}.feature-rates{grid-template-columns:1fr}.feature-main-stat{font-size:11px}.feature-team-head{align-items:flex-start;flex-direction:column}.feature-venue-grid{gap:6px}}
 
@@ -2381,7 +2387,14 @@ function renderMatch() {
           <div><b>EV SAHİBİ · İÇ SAHA</b><span>${homeVenue?.matches || 0} maç</span><strong>${avg(homeVenue?.averages?.gf)} gol</strong><small>KG ${pct(homeVenue?.rates?.btts)} · 2.5 Ü ${pct(homeVenue?.rates?.over25)}</small></div>
           <div><b>DEPLASMAN · DIŞ SAHA</b><span>${awayVenue?.matches || 0} maç</span><strong>${avg(awayVenue?.averages?.gf)} gol</strong><small>KG ${pct(awayVenue?.rates?.btts)} · 2.5 Ü ${pct(awayVenue?.rates?.over25)}</small></div>
         </div>
-        <div class="feature-foot">Veri kesim zamanı: ${safe(formatDate(feature.dataCutoff || feature.kickoff))} · Motor ${safe(feature.engineVersion || matchFeatureData.engineVersion || "1.x")}</div>
+        ${Array.isArray(feature.headToHead) && feature.headToHead.length ? `
+          <div class="feature-h2h">
+            <b>SON İKİLİ KARŞILAŞMALAR</b>
+            <div>${feature.headToHead.slice(0, 5).map(game => `
+              <span><small>${safe(formatDate(game.date))}</small><strong>${safe(game.home)} ${safe(game.homeGoals)}–${safe(game.awayGoals)} ${safe(game.away)}</strong></span>
+            `).join("")}</div>
+          </div>` : ""}
+                <div class="feature-foot">Veri kesim zamanı: ${safe(formatDate(feature.dataCutoff || feature.kickoff))} · Motor ${safe(feature.engineVersion || matchFeatureData.engineVersion || "1.x")}</div>
       </section>`;
   }
 
