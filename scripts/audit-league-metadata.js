@@ -54,7 +54,7 @@ function audit(latestData, leagueData, now = Date.now()) {
 
   for (const match of fixtures) {
     const slug = String(match.leagueSlug || "").trim();
-    const rawLeague = String(match.league || "").trim();
+    const rawLeague = String(match.leagueName || match.league || "").trim();
     if (!slug) missingSlug.push(match);
     if (!rawLeague || /^\d+$/.test(rawLeague) || /^(nesine futbol|unknown|other)$/i.test(rawLeague)) {
       missingLeague.push({ slug, match: match.home + " - " + match.away, rawLeague });
