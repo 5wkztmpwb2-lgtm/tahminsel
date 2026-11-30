@@ -59,6 +59,9 @@ function getOutcomeAnalysis(market, outcome) {
   if (market?.marketOddsFallback === true) {
     return neutral("PİYASA TERCİHİ", "Bu pazar için bağımsız istatistik modeli bulunmuyor; tercih aynı sağlayıcının oranlarından normalize edilerek oluşturuldu.");
   }
+  if (market?.marketOddsFallback === true) {
+    return neutral("PİYASA TERCİHİ", "Bu seçenekte bağımsız istatistik modeli yok; piyasa olasılığı aynı sağlayıcının oranlarından hesaplandı.");
+  }
   if (!Number.isFinite(samples) || samples < 1) {
     return neutral("GEÇMİŞ VERİ YOK", "Bu iki takım için kullanılabilir geçmiş maç verisi bulunamadı.");
   }
