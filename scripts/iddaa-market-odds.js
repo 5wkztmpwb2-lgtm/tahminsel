@@ -54,7 +54,6 @@ function countryOfCompetition(competition) {
     FI:"Finlandiya", FIN:"Finlandiya", PL:"Polonya", POL:"Polonya", CZ:"Çekya", CZE:"Çekya",
     GR:"Yunanistan", GRE:"Yunanistan", RU:"Rusya", RUS:"Rusya", UA:"Ukrayna", UKR:"Ukrayna"
   };
-  if (codes[competitionCode]) return codes[competitionCode];
   const iconCode = String(competition.cid || "").toUpperCase();
   const iconFile = String(competition.ic || "").split("/").pop().replace(/\\.png(?:\\?.*)?$/i, "").toUpperCase();
   const flagCodes = {
@@ -77,6 +76,7 @@ function countryOfCompetition(competition) {
   // ülke bazlı organizasyonlar (ör. MK) bulunabildiği için önce onu kullan.
   if (flagCodes[iconFile]) return flagCodes[iconFile];
   if (flagCodes[iconCode]) return flagCodes[iconCode];
+  if (codes[competitionCode]) return codes[competitionCode];
   const queue = [{ value: competition, depth: 0 }];
   while (queue.length) {
     const current = queue.shift();
