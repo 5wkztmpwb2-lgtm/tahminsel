@@ -439,7 +439,7 @@ for (const [name, key, category] of [
     match
   );
   assert.equal(modelOnly.length, 1, name + " model pazarı bot kararlarında bulunmalı.");
-  assert.equal(modelOnly[0].market_key, "model_only_" + key);
+  assert.equal(modelOnly[0].market_key, key);
   assert.ok(Bot.analyzeMarkets(modelOnly)[0].pick, name + " için model seçimi üretilmeli.");
 }
 
