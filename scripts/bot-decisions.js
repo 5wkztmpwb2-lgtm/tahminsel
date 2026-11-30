@@ -87,6 +87,31 @@
         keys: ["h2h_3_way"],
         type: "threeway"
       },
+      "model ilk yari mac sonucu": {
+        key: "h2h_3_way_h1",
+        keys: ["h2h_3_way_h1"],
+        type: "threeway"
+      },
+      "model ikinci yari mac sonucu": {
+        key: "h2h_3_way_h2",
+        keys: ["h2h_3_way_h2"],
+        type: "threeway"
+      },
+      "model beraberlikte iade": {
+        key: "draw_no_bet",
+        keys: ["draw_no_bet"],
+        type: "threeway"
+      },
+      "model gol yemeden kazanir": {
+        key: "win_to_nil",
+        keys: ["win_to_nil"],
+        type: "threeway"
+      },
+      "model gol yemeden kalir": {
+        key: "clean_sheet",
+        keys: ["clean_sheet"],
+        type: "threeway"
+      },
       "model cifte sans": {
         key: "double_chance",
         keys: ["double_chance"],
@@ -476,9 +501,10 @@
               }
 
               const expectedCount =
-                ["threeway", "doublechance"].includes(def.type)
+                num(model.outcomeCount) ||
+                (["threeway", "doublechance"].includes(def.type)
                   ? 3
-                  : def.type === "combo" ? 9 : 2;
+                  : def.type === "combo" ? 9 : 2);
 
               const uniqueSides = new Set(
                 paired.map(item =>
