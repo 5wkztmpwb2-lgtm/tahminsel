@@ -2436,48 +2436,19 @@ function renderMatch() {
         ${hasRealOdds ? "Gerçek bahis oranları mevcut." : "Bu maç için sağlayıcıdan henüz gerçek bahis seçeneği ve oran alınmadı. Yeni seçenek yayımlandığında burada gösterilir."}
       </div>
 
-      <section class="market-browser" aria-label="Bahis kategorileri">
-        <div class="market-browser-heading">
-          <span>BAHİS KATEGORİLERİ</span>
-          <b>${safe(selectedCategory === "Tümü" ? "Tüm seçenekler" : selectedCategory + " bahisleri")}</b>
-        </div>
-        <div class="tabs">
-          ${categories.map(category => `
-            <button class="tab ${selectedCategory === category ? "active" : ""}"
-              aria-pressed="${selectedCategory === category ? "true" : "false"}"
-              onclick="selectCategory('${safe(category)}')">
-              ${safe(category)}
-            </button>
-          `).join("")}
-        </div>
-      </section>
-
-      <div class="market-note">Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir. Eksik seçenek veya oran üretilmez.</div>
+      <div class="market-note">Nesine gerçek oranları · Botun yıldızlı seçimleri işaretlenmiştir.</div>
 
       ${
         filtered.length
           ? filtered.map(market => `
               <div class="market">
-                <div class="market-title">
-                  <span>${safe(market.name || "Bahis seçeneği")}</span>
-
-                  <span class="market-source">
-                    ${safe(
-                      market.source ||
-                      market.bookmaker ||
-                      "Bahis oranı kaynağı"
-                    )}
-                    ${market.samples ? ` · n=${market.samples}` : ""}
-                  </span>
-                </div>
-
                 <div class="selections">
                   ${(market.outcomes || []).map(outcome => {
                     const botPick = TahminselBotUI.findPick(visibleBotDecisions, market, outcome);
                     const analysis = TahminselBotUI.getOutcomeAnalysis(market, outcome);
                     return `
                       <div class="selection ${analysis.grade} ${botPick ? "bot-pick" : ""}">
-                        <div class="selection-name">${safe(outcome.name)}</div>
+                        <div class="selection-name">${safe(market.name || market.category || "Bahis")} · ${safe(outcome.name)}</div>
                         <div class="bot-grade-line">
                           <span class="bot-stars">${analysis.stars}</span>
                           <b>${analysis.label}</b>
