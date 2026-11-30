@@ -13,7 +13,7 @@ async function request(url, accept = "*/*") {
       "Origin": BASE,
       "x-fsign": SIGNATURE
     },
-    signal: AbortSignal.timeout(20000)
+    signal: AbortSignal.timeout(8000)
   });
   const body = await response.text();
   return { status: response.status, url: response.url, body };
@@ -78,21 +78,19 @@ async function main() {
       "https://2.flashscore.ninja",
       "https://global.flashscore.ninja"
     ];
-    for (const host of hosts) {
-      for (const feedPath of feedPaths) {
+    const probes = await Promise.all(hosts.flatMap(host => feedPaths.map(async feedPath => {
+      try {
         const archive = await request(host + feedPath);
         const matchIds = [...archive.body.matchAll(/AA÷([A-Za-z0-9]+)/g)].map(match => match[1]);
-        feedCandidates.push({
-          host,
-          feedPath,
-          status: archive.status,
-          bytes: Buffer.byteLength(archive.body),
-          matchCount: matchIds.length,
-          sampleIds: matchIds.slice(0, 5),
-          sample: archive.body.slice(0, 120)
-        });
+        return {
+          host, feedPath, status: archive.status, bytes: Buffer.byteLength(archive.body),
+          matchCount: matchIds.length, sampleIds: matchIds.slice(0, 5), sample: archive.body.slice(0, 120)
+        };
+      } catch (error) {
+        return { host, feedPath, error: error.message };
       }
-    }
+    })));
+    feedCandidates.push(...probes);
     results.push({
       competition,
       pageStatus: page.status,
