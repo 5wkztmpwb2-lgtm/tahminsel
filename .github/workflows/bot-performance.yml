@@ -47,7 +47,7 @@ jobs:
           git add data/bot-performance.json data/bot-performance-summary.json
           git diff --cached --quiet || git commit -m "Tahminsel bot başarı takibi güncellemesi"
           for attempt in 1 2 3 4 5; do
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             if git push; then exit 0; fi
             echo "Push çakışması; yeniden denenecek ($attempt/5)."
             sleep $((attempt * 3))
@@ -68,6 +68,7 @@ jobs:
           node scripts/write-system-status.js data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git reset -- data/ || true
           git add data/system-status.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Tahminsel sistem işlem kaydı"
