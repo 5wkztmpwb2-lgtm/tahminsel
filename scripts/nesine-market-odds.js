@@ -553,6 +553,12 @@ async function main() {
   const genericNesineMarketNamesRemaining = existingNesine.reduce((total, row) =>
     total + (row.bookmakers || []).reduce((bookTotal, book) =>
       bookTotal + (book.markets || []).filter(market => isGenericMarketName(market.name || "")).length, 0), 0);
+  const fallbackMarketNamesApplied = existingNesine.reduce((total, row) =>
+    total + (row.bookmakers || []).reduce((bookTotal, book) =>
+      bookTotal + (book.markets || []).filter(market => {
+        const id = String(market.key || "").replace(/^nesine_market_/, "");
+        return Boolean(fallbackMarketName(id)) && market.name === fallbackMarketName(id);
+      }).length, 0), 0);
   odds.nesine = {
     fetchedAt: new Date().toISOString(),
     footballEvents,
@@ -560,6 +566,7 @@ async function main() {
     addedFixtures,
     markets: marketCount,
     outcomes: outcomeCount,
+    fallbackMarketNamesApplied,
     genericMarketNamesRemaining: genericNesineMarketNamesRemaining
   };
   fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");
@@ -585,6 +592,7 @@ async function main() {
   console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
   console.log("Önceden kaydedilmiş Nesine pazar adları düzeltildi:", repairedStoredMarketNames);
   console.log("Gerçek adı çözülemeyen genel Nesine pazar etiketi:", genericNesineMarketNamesRemaining);
+  console.log("ID eşleştirmesiyle adlandırılan Nesine pazarları:", fallbackMarketNamesApplied);
   console.log("Pazar sözlüğüyle yeniden işlenen eski Nesine maçları:", refreshedExistingNesine);
   console.log("Oranlı maç:", matched.length, "yeni fikstür:", addedFixtures);
   if (metadataDiagnostics.length) console.log("NESİNE ÜLKE/LİG ALANI TEŞHİS ÖRNEKLERİ:", JSON.stringify(metadataDiagnostics, null, 2));
