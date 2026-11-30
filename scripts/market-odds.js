@@ -47,13 +47,34 @@ const ALLOWED_MARKETS = [
 ];
 
 function normalize(value) {
-  const name = String(value || "")
+  let name = String(value || "")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]/g, "");
-
+  name = name.replace(/^(afc|fc|cf|rc|us|ac|as|sc)/, "");
+  name = name.replace(/(fc|cf|sk|srl)$/, "");
   const aliases = {
+    liverpoolfc: "liverpool",
+    afcbournemouth: "bournemouth",
+    brightonandhovealbion: "brighton",
+    blackpoolfc: "blackpool",
+    fcbarcelona: "barcelona",
+    atleticomadrid: "atleticodemadrid",
+    usavellino1912: "avellino",
+    lillestromsk: "lillestrom",
+    hamarkameratene: "hamkam",
+    odenseboldklub: "odense",
+    fcnordsjaelland: "nordsjaelland",
+    heartofmidlothian: "hearts",
+    hearts: "hearts",
+    athleticopr: "athleticoparanaense",
+    athletico: "athleticoparanaense",
+    athleticoparanaense: "athleticoparanaense",
+    atleticomg: "atleticomineiro",
+    atleticomineiro: "atleticomineiro",
+    redbullbragantino: "bragantino",
+    bragantino: "bragantino",
     uslecce: "lecce",
     fclecce: "lecce",
     atalantabc: "atalanta",
@@ -62,7 +83,6 @@ function normalize(value) {
     benfica: "slbenfica",
     slbenfica: "slbenfica"
   };
-
   return aliases[name] || name;
 }
 function parseMatchName(value) {
