@@ -19,6 +19,16 @@ assert.equal(engine.classify(decision("İlk Yarı Gol Var 2","first_half_goal_ye
 assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Alt 5.5"),point:5.5}), null, "Alt 5.5 cannot be mistaken for six-plus goals");
 assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Üst 5.5"),point:5.5}), "over_six_goals");
 assert.equal(engine.classify(decision("Maç Sonucu","h2h_3_way","1")), null);
+assert.equal(engine.classify({market:"İlk Yarı/Maç Sonucu",market_key:"odds:nesine_market_90",pick:{selection:"1/1"}}),"iyms");
+assert.equal(engine.classify({market:"1. Yarı Karşılıklı Gol",market_key:"odds:btts",pick:{selection:"Var"}}),"first_half_btts");
+assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Evet / Evet"}}),"both_halves_btts");
+assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Hayır / Hayır"}}),"both_halves_btts");
+assert.equal(engine.classify({market:"1. Yarı Karşılıklı Gol",market_key:"odds:btts",pick:{selection:"Yok"}}),"first_half_btts");
+assert.equal(engine.classify({market:"Ev Sahibi 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Alt 0.5"}}),"first_half_goal_1_2");
+assert.equal(engine.classify({market:"Deplasman 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Alt 0.5"}}),"first_half_goal_1_2");
+assert.equal(engine.classify({market:"Ev Sahibi 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Üst 0.5"}}),"first_half_goal_1_2");
+assert.equal(engine.classify({market:"Deplasman 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Üst 0.5"}}),"first_half_goal_1_2");
+assert.equal(engine.classify({market:"Alt/Üst 5.5",market_key:"odds:iddaa_market_altust55",point:5.5,pick:{selection:"Üst 5.5"}}),"over_six_goals");
 
 const candidates = engine.collectCandidates([match], () => [
   decision("Model · İY/MS","halftime_fulltime","X/2"),
@@ -28,7 +38,8 @@ const candidates = engine.collectCandidates([match], () => [
 ]);
 assert.equal(candidates.length,2);
 const negativeValue = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.3,2.0,"Nesine")]);
-assert.equal(negativeValue.length,0,"Negatif beklenen değerli seçim kupona alınmamalı.");
+assert.equal(negativeValue.length,1,"Kanıtlı riskli seçim yalnızca negatif beklenen değer nedeniyle elenmemeli.");
+assert.ok(negativeValue[0].expectedValue < 0);
 assert.equal(candidates.find(x=>x.type==="iyms").provider,"Nesine","Nesine must be preferred over fallback provider");
 assert.deepEqual(engine.suggestSystem(10),[2,3,4]);
 assert.deepEqual(engine.availableSystemSizes(5),[2,3,4,5]);
