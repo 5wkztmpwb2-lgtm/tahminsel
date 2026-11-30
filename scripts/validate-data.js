@@ -8,7 +8,9 @@ const REQUIRED = [
   "market-odds.json",
   "leagues.json",
   "bot-performance.json",
-  "bot-performance-summary.json"
+  "bot-performance-summary.json",
+  "coupons.json",
+  "system-status.json"
 ];
 
 function collectJsonFiles(root, relative = "") {
@@ -45,6 +47,8 @@ function validateDataDir(directory) {
   const leagues = parsed.get("leagues.json");
   const performance = parsed.get("bot-performance.json");
   const summary = parsed.get("bot-performance-summary.json");
+  const coupons = parsed.get("coupons.json");
+  const systemStatus = parsed.get("system-status.json");
 
   if (latest) {
     if (!Array.isArray(latest.matches)) errors.push("latest.json içinde matches dizisi bulunamadı.");
@@ -69,6 +73,8 @@ function validateDataDir(directory) {
   if (leagues && !Array.isArray(leagues.leagues)) errors.push("leagues.json leagues dizisi geçersiz.");
   if (performance && !Array.isArray(performance.snapshots)) errors.push("bot-performance.json snapshots dizisi geçersiz.");
   if (summary && typeof summary !== "object") errors.push("bot-performance-summary.json nesnesi geçersiz.");
+  if (coupons && (!Array.isArray(coupons.coupons) || !Array.isArray(coupons.archive))) errors.push("coupons.json coupons/archive dizileri geçersiz.");
+  if (systemStatus && typeof systemStatus !== "object") errors.push("system-status.json nesnesi geçersiz.");
 
   if (archive && Array.isArray(archive.matches)) {
     const keys = archive.matches.map(match =>
