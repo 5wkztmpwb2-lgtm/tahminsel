@@ -98,8 +98,13 @@ assert.match(html, /grade-red/, "Zayıf seçimler kırmızı renkle ayrılmalı.
 assert.doesNotMatch(html, /setMatchView\(['"]played['"]\)/, "Oynanmış maçlar için ekran filtresi bulunmamalı.");
 assert.match(html, /const matches = upcoming;/, "Ana ekranda yalnızca yaklaşan maçlar gösterilmeli.");
 assert.match(html, /const leagueGroups = new Map\(\)/, "Yaklaşan maçlar lig koduna göre gruplandırılmalı.");
-assert.match(html, /a\.name\.localeCompare\(b\.name, "tr", \{ sensitivity: "base" \}\)/, "Yaklaşan ligler Türkçe alfabetik sıraya göre dizilmeli.");
+assert.match(html, /Math\.min\(\.\.\.a\.matches\.map\(m => Date\.parse\(m\.date\)\)\)/, "Yaklaşan lig grupları en erken maç saatine göre sıralanmalı.");
 assert.match(html, /<details class="upcoming-league">/, "Her lig ayrı açılır başlık olarak gösterilmeli.");
+assert.match(html, /countryFlag\(group\.country\).*safe\(group\.country\).*safe\(group\.name\)/, "Lig başlığında ülke bayrağı, ülke ve lig adı görünmeli.");
+assert.match(html, /function getLeague\(match\)[\s\S]*LEAGUE_META\[match\?\.leagueSlug\]/, "Sayısal lig adları merkezi lig kataloğundaki gerçek adla değiştirilmeli.");
+assert.match(html, /BAHİS KATEGORİLERİ/, "Bahis kategorileri seçeneklerden önce gösterilmeli.");
+assert.match(html, /priorityCategories = \["Tümü", "Gol", "KG", "Skor", "Oyuncu", "Takım"/, "Gol, KG, skor, oyuncu ve takım filtreleri bulunmalı.");
+assert.match(html, /filteredBotGroups/, "Bot tercihleri aktif bahis kategorisine göre gruplanmalı.");
 assert.match(html, /group\.matches\.length/, "Lig başlığındaki maç sayısı gerçek fikstürden hesaplanmalı.");
 assert.match(html, /<b>\(\$\{group\.matches\.length\}\)<\/b>/, "Lig adı yanında dinamik maç sayısı görünmeli.");
 assert.match(html, /upcoming-league\[open\]>summary/, "Açılan lig başlığı için görünüm durumu tanımlanmalı.");
