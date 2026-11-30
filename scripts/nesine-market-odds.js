@@ -33,23 +33,29 @@ function kickoffOf(event) {
   return NaN;
 }
 function marketKey(market, index) {
-  const code = market.NO ?? market.ID ?? index;
+  const code = market.MST ?? market.MTID ?? market.MT ?? market.NO ?? market.ID ?? index;
   return "nesine_market_" + String(code).replace(/[^a-zA-Z0-9_-]/g, "_");
 }
-function buildMarkets(event) {
-  const source = Array.isArray(event.MSA) ? event.MSA : [];
+function buildMarkets(event, marketGroups) {
+  const source = Array.isArray(event.MA) && event.MA.length
+    ? event.MA
+    : Array.isArray(event.MSA) ? event.MSA : [];
   const markets = [];
   for (let index = 0; index < source.length; index++) {
     const market = source[index];
     const selections = Array.isArray(market.OCA) ? market.OCA : [];
     if (!selections.length) continue;
+    const group = marketGroups.get(String(market.MST ?? ""));
+    const masks = Array.isArray(group?.outcomeMasks) ? group.outcomeMasks : [];
+    const maskMap = new Map(masks.filter(mask => mask.outcomeID != null).map(mask => [String(mask.outcomeID), mask]));
     const lineValue = market.SOV;
     const parsedLine = lineValue == null || lineValue === "" ? null : Number(String(lineValue).replace(",", "."));
     const point = Number.isFinite(parsedLine) ? parsedLine : null;
     const outcomes = selections.map(selection => {
       const rawPrice = Number(selection.O);
+      const mask = maskMap.get(String(selection.N));
       return {
-        name: String(selection.ON ?? selection.N ?? "").trim(),
+        name: String(selection.ON ?? mask?.title ?? selection.N ?? "").trim(),
         price: Number.isFinite(rawPrice) && rawPrice > 1 ? rawPrice : null,
         point,
         description: null,
@@ -60,7 +66,7 @@ function buildMarkets(event) {
     if (!outcomes.length) continue;
     markets.push({
       key: marketKey(market, index),
-      name: String(market.MN || ("Nesine Pazarı " + (market.NO ?? index))).trim(),
+      name: String(market.MN || group?.ctitle || group?.title || ("Nesine Pazarı " + (market.MST ?? market.NO ?? index))).trim(),
       point,
       updatedAt: new Date().toISOString(),
       outcomes
@@ -75,6 +81,21 @@ async function main() {
   if (!response.ok) throw new Error("Nesine bülten HTTP " + response.status + ": " + body.slice(0, 250));
   const feed = JSON.parse(body);
   const events = Array.isArray(feed?.sg?.EA) ? feed.sg.EA : [];
+  const filterResponse = await fetch("https://bulten.nesine.com/api/bulten/GetOutcomeGroupFilters?sportId=1", {
+    headers: HEADERS,
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!filterResponse.ok) throw new Error("Nesine pazar sözlüğü HTTP " + filterResponse.status);
+  const filterData = await filterResponse.json();
+  const marketGroups = new Map();
+  const soccerFilters = filterData?.["1"] || {};
+  for (const pageGroup of soccerFilters.pageGroups || []) {
+    for (const page of pageGroup.pages || []) {
+      for (const group of page.outcomeGroups || []) {
+        marketGroups.set(String(group.key), group);
+      }
+    }
+  }
   const latest = read(LATEST_PATH, { matches: [] });
   const odds = read(ODDS_PATH, { results: [], failures: [] });
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
@@ -131,7 +152,7 @@ async function main() {
       addedFixtures++;
     }
     match.nesineEventId = String(event.C || event.NID);
-    const markets = buildMarkets(event);
+    const markets = buildMarkets(event, marketGroups);
     if (!markets.length) continue;
     marketCount += markets.length;
     outcomeCount += markets.reduce((sum, market) => sum + market.outcomes.length, 0);
