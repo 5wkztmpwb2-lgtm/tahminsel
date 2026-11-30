@@ -420,5 +420,80 @@ assert.equal(htftDecision.pick.selection, "2/1");
 assert.equal(htftDecision.pick.surpriseCandidate, true);
 assert.ok(htftDecision.pick.riskPercent > 90, "Düşük ihtimalli sürprizde risk yüzdesi yüksek gösterilmeli.");
 
-console.log("BAŞARILI: 17 bot kontrolü tamamlandı.");
+// 16. İlk yarı ve ikinci yarı 1X2 sonuçları ayrı model pazarlarıdır.
+for (const [marketKey, modelName] of [
+  ["h2h_3_way_h1", "Model · İlk Yarı Maç Sonucu"],
+  ["h2h_3_way_h2", "Model · İkinci Yarı Maç Sonucu"]
+]) {
+  const halfResult = Bot.joinModelAndOdds(
+    [{
+      category: "İlk Yarı",
+      name: modelName,
+      samples: 24,
+      outcomes: [
+        { name: "Ev Sahibi", model_probability: 48 },
+        { name: "Beraberlik", model_probability: 27 },
+        { name: "Deplasman", model_probability: 25 }
+      ]
+    }],
+    oddsData(marketKey, [
+      { name: "Arsenal", price: 2.1 },
+      { name: "Draw", price: 3.2 },
+      { name: "Manchester City", price: 3.4 }
+    ]),
+    match
+  );
+  assert.equal(halfResult.length, 1);
+  assert.equal(halfResult[0].outcomes.length, 3);
+}
+
+// 17. Beraberlikte iade iki seçenekli 1X2 türevi olarak eşleşir.
+const dnb = Bot.joinModelAndOdds(
+  [{
+    category: "Maç Sonucu",
+    name: "Model · Beraberlikte İade",
+    outcomeCount: 2,
+    samples: 24,
+    outcomes: [
+      { name: "Ev Sahibi", model_probability: 62 },
+      { name: "Deplasman", model_probability: 38 }
+    ]
+  }],
+  oddsData("draw_no_bet", [
+    { name: "Arsenal", price: 1.55 },
+    { name: "Manchester City", price: 2.4 }
+  ]),
+  match
+);
+assert.equal(dnb.length, 1);
+assert.equal(dnb[0].outcomeCount, 2);
+assert.equal(dnb[0].outcomes.length, 2);
+
+// 18. Gol yemeden kazanır ve gol yemeden kalır model pazarları.
+for (const [marketKey, modelName] of [
+  ["win_to_nil", "Model · Gol Yemeden Kazanır"],
+  ["clean_sheet", "Model · Gol Yemeden Kalır"]
+]) {
+  const defensiveMarket = Bot.joinModelAndOdds(
+    [{
+      category: "Gol",
+      name: modelName,
+      outcomeCount: 2,
+      samples: 24,
+      outcomes: [
+        { name: "Ev Sahibi", model_probability: 31 },
+        { name: "Deplasman", model_probability: 19 }
+      ]
+    }],
+    oddsData(marketKey, [
+      { name: "Arsenal", price: 2.2 },
+      { name: "Manchester City", price: 3.1 }
+    ]),
+    match
+  );
+  assert.equal(defensiveMarket.length, 1);
+  assert.equal(defensiveMarket[0].outcomes.length, 2);
+}
+
+console.log("BAŞARILI: 20 bot kontrolü tamamlandı.");
 
