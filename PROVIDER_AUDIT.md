@@ -63,3 +63,16 @@ HTTP 200 ana sayfa yanıtı, kullanılabilir futbol API'si veya veri lisansı an
 - Nesine ve iddaa toplayıcılarında kaynaklar arası atlama hatası bulundu: bir maçta başka sağlayıcıdan oran varsa ikinci sağlayıcı aynı maçı işlemiyordu. Kontrol artık yalnızca aynı sağlayıcının kendi mevcut kaydına bakıyor; farklı sağlayıcıların pazarları ayrı `sourceProvider` kayıtlarında saklanıyor.
 - The Odds API için Danimarka Superliga (`soccer_denmark_superliga`) ve Norveç Eliteserien (`soccer_norway_eliteserien`) `h2h` + `spreads` + `totals` toplayıcısı eklendi. Resmî lig sayfaları bu iki ligi ve bu pazarları listeliyor; ücretsiz plan 500 kredi/ay olarak yayımlanmış. İki lig, bir bölge ve üç pazar için 12 saatlik yenileme yaklaşık 360 kredi/ay hedefler. Kaynak ancak `THE_ODDS_API_KEY` GitHub Secret eklendiğinde veri çeker; anahtar yoksa diğer kaynakları etkilemeden atlanır.
 - Open Matchday 2026/27 kaynağı 75 yarışma için fikstür/sonuç sağlıyor; ancak kendi kapsam tablosunda ayrıntılı şut/faul/kart/korner verisi yalnızca yaklaşık %19, korner 1Y/2Y verisi ise ilk 10 lig ile sınırlı. Danimarka Superliga ve Norveç Eliteserien için sonuç/fikstür bulunması, bu iki ligde ayrıntılı istatistik bulunduğu anlamına gelmiyor. BSD takım istatistiği entegrasyonu bu nedenle yalnızca `den.1` ve `nor.1` için açık kalıyor.
+
+### BSD lig istatistik denemesi — 30.11.2026
+
+Son başarılı otomatik veri güncellemesinde aynı maç eşleştirmesi ve boş geçmiş satırı oluşturma kuralıyla sonuçlar:
+
+- Danimarka Superliga (`den.1`): 108 maç istatistik isteği, 3.960 alan, 23 arşiv maçı zenginleştirildi; 0 hata.
+- Norveç Eliteserien (`nor.1`): 123 maç istatistik isteği, 4.950 alan, 25 arşiv maçı zenginleştirildi; 0 hata.
+- İsveç Superettan (`swe.2`): 244 maç için 4.392 alan ve 244 devre arası skoru üretildi; 0 hata. BSD geçmiş maç satırları oluşturuldu.
+- Hollanda Eerste Divisie (`ned.2`): 3.608 alan ve 44 arşiv maçı zenginleştirildi; önceki başarılı kayıtlar yeniden kullanıldı.
+- Portekiz Liga Portugal 2 (`por.2`): 190 maç istatistik isteği, 4.596 alan ve 190 devre arası skoru; 0 hata.
+- Norveç 1. Division (`nor.2`) ve 3. Division (`nor.3`) için BSD sağlayıcı lig kimliği bulunamadı. Bu ligler için istatistik varmış gibi gösterilmiyor; ayrı odds/fixture kaynakları bulunursa yalnızca o veriler eklenebilir.
+
+Bahis oranı havuzunun aynı günkü raporu: Odense–Nordsjælland 284 seçenek/71 pazar; Lillestrøm–HamKam 282 seçenek/70 pazar. iddaa.com tarafında 193 maçta oran kaydı bulundu. Nesine, iddaa ve BSD kayıtları kaynak bazında ayrı tutuluyor; The Odds API entegrasyonu ise ücretsiz API anahtarı eklenene kadar beklemede.
