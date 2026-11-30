@@ -113,9 +113,27 @@ function oddsPicksFor(match){
       oneSidedMarket:items.length===1,
       sourceProvider,
       bookmaker:sourceBookmaker,
-      sourceIdentity
+      sourceIdentity:sourceIdentity+"|"+norm(selection)
      };
      output.push(outputRow);
+     // İzinli kupon pazarlarında yalnızca favori sonucu değil, modelin seçebileceği tüm gerçek oranlı sonuçları sakla.
+     for (const entry of ranked) {
+      if (norm(entry.item.name) === norm(best.item.name)) continue;
+      const candidateSelection = String(entry.item.name);
+      const candidateType = couponEngine.classify({
+       market:marketName, market_key:"odds:"+sourceMarketKey, point,
+       pick:{selection:candidateSelection}
+      });
+      if (!candidateType || candidateType === "first_half_other") continue;
+      output.push({
+       ...outputRow,
+       selection:candidateSelection,
+       originalSelection:candidateSelection,
+       odds:entry.item.price,
+       probability:+(entry.probability*100).toFixed(2),
+       sourceIdentity:sourceIdentity+"|"+norm(candidateSelection)
+      });
+     }
      const firstHalfCorrectScore = /correct score h1|ilk yari dogru skor|first half correct score/.test(clean(sourceMarketKey+" "+marketName));
      const otherOutcome = firstHalfCorrectScore ? ranked.find(entry => ["diger","other"].includes(clean(entry.item.name))) : null;
      if (otherOutcome) {
@@ -257,7 +275,7 @@ function picksFor(match,feature,rows,insights){
    const samePoint = modelPick.point == null
     ? row.point == null
     : Number(row.point) === Number(modelPick.point);
-   return rowType === modelType && norm(row.selection) === norm(modelPick.selection) && samePoint;
+   return !row.oneSidedMarket && rowType === modelType && norm(row.selection) === norm(modelPick.selection) && samePoint;
   }).sort((a,b)=>providerRank(a.sourceProvider)-providerRank(b.sourceProvider));
   const source = matching[0];
   return source ? {
