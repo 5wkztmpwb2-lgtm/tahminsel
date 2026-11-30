@@ -22,8 +22,8 @@ function hasExistingOddsForMatch(rows, match, kickoff) {
     const hasSelections = markets.some(market => (market.outcomes || []).length > 0);
     const rowKickoff = Date.parse(row.kickoff || "");
     return hasSelections &&
-      normalize(row.home) === normalize(match.home) &&
-      normalize(row.away) === normalize(match.away) &&
+      languageKey(row.home) === languageKey(match.home) &&
+      languageKey(row.away) === languageKey(match.away) &&
       Number.isFinite(rowKickoff) &&
       Math.abs(rowKickoff - kickoff) < 4 * 60 * 60 * 1000;
   });
