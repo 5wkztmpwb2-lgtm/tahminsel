@@ -137,6 +137,9 @@ jobs:
       - name: Bilyoner pazar normalizasyon testleri
         run: node scripts/test-bilyoner-market-odds.js
 
+      - name: Veri bütünlüğü doğrulama testleri
+        run: node scripts/test-validate-data.js
+
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
 
