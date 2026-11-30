@@ -33,6 +33,8 @@ assert.equal(parsed.winner,"home");
 assert.equal(parsed.halfTimeHomeScore,1);
 assert.equal(parsed.halfTimeAwayScore,0);
 assert.equal(resolveLeague(parsed,leagues).slug,"tur.1");
+assert.equal(resolveLeague({...parsed,country:"England",mackolikLeague:"Premier Lig"},[{slug:"eng.1",country:"İngiltere",name:"Premier League"}]).slug,"eng.1");
+
 assert.equal(parseLivedata({m:[row(),["short"]]}).length,1);
 
 const upcoming=parseMatchRow(row({5:0,6:"Başlamadı",7:""}));
