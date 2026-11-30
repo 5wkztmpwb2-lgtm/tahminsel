@@ -10,6 +10,7 @@ const DAYS_AHEAD = 30; // Fixtures are cached ahead of the 72-hour odds window.
 // BSD fallback fixtures are merged by the update-data workflow.
 const CONCURRENCY = 8;
 const ARCHIVE_STATS_RETRY_DAYS = 30;
+const PLAYER_STATS_BACKFILL_DAYS = 30;
 
 const LEAGUE_CONFIG = JSON.parse(
   fs.readFileSync(path.join(__dirname, "../data/leagues.json"), "utf8")
@@ -336,33 +337,36 @@ function extractTeamStatistics(summary) {
   return output;
 }
 
+function parseEventMinute(value) {
+  const text = typeof value === "string"
+    ? value
+    : value?.displayValue || value?.clock?.displayValue || "";
+  const parts = String(text).match(/\d{1,3}/g) || [];
+  if (!parts.length) return null;
+  const base = Number(parts[0]);
+  const added = String(text).includes("+") ? Number(parts[1] || 0) : 0;
+  return Number.isFinite(base + added) ? base + added : null;
+}
+
 function extractPlayerStatistics(summary) {
-  const groups = summary.boxscore?.players || [];
   const output = [];
+  const groups = summary.boxscore?.players || [];
 
   for (const group of groups) {
-    const teamName =
-      group.team?.displayName ||
-      group.team?.name ||
-      "";
-
+    const teamName = group.team?.displayName || group.team?.name || "";
     for (const statisticGroup of group.statistics || []) {
       const labels = statisticGroup.labels || [];
-      const athletes = statisticGroup.athletes || [];
-
-      for (const athlete of athletes) {
+      for (const athlete of statisticGroup.athletes || []) {
         const stats = athlete.stats || [];
-
         output.push({
           team: teamName,
-          player:
-            athlete.athlete?.displayName ||
-            athlete.athlete?.fullName ||
-            athlete.athlete?.name ||
-            "",
+          player: athlete.athlete?.displayName || athlete.athlete?.fullName || athlete.athlete?.name || "",
           playerId: athlete.athlete?.id || null,
+          started: null,
+          minutes: numericScore(stats[labels.findIndex(label => /minute/i.test(label))]),
+          position: null,
           statistics: stats.map((value, index) => ({
-            name: labels[index] || `stat_${index + 1}`,
+            name: labels[index] || \`stat_\${index + 1}\`,
             value
           }))
         });
@@ -370,7 +374,119 @@ function extractPlayerStatistics(summary) {
     }
   }
 
+  // ESPN futbol özetlerinde oyuncu maç kadrosu çoğu zaman boxscore.players
+  // yerine rosters alanında gelir. İlk 11 ve oyuna giren yedekler burada.
+  const rosters = Array.isArray(summary.rosters) ? summary.rosters : [];
+  for (let teamIndex = 0; teamIndex < rosters.length; teamIndex++) {
+    const rosterGroup = rosters[teamIndex] || {};
+    const formTeam = summary.boxscore?.form?.[teamIndex]?.team;
+    const boxTeam = summary.boxscore?.teams?.[teamIndex]?.team;
+    const competitor = summary.header?.competitions?.[0]?.competitors?.find(item =>
+      item.homeAway === (teamIndex === 0 ? "home" : "away")
+    );
+    const teamName = formTeam?.displayName || boxTeam?.displayName ||
+      competitor?.team?.displayName || (teamIndex === 0 ? summary.__match?.home : summary.__match?.away) || "";
+
+    for (const entry of rosterGroup.roster || []) {
+      const athlete = entry.athlete || {};
+      const stats = Array.isArray(entry.stats) ? entry.stats.map(item => ({
+        name: item.name || item.label || "",
+        value: item.value ?? item.displayValue ?? null
+      })) : [];
+      const statMinutes = stats.find(item => /minute/i.test(item.name));
+      const subIn = entry.subbedIn && typeof entry.subbedIn === "object" && entry.subbedIn.didSub
+        ? parseEventMinute(entry.subbedIn.clock)
+        : null;
+      const subOut = entry.subbedOut && typeof entry.subbedOut === "object" && entry.subbedOut.didSub
+        ? parseEventMinute(entry.subbedOut.clock)
+        : null;
+      let minutes = numericScore(statMinutes?.value);
+      if (minutes === null) {
+        if (entry.starter) minutes = subOut === null ? 90 : subOut;
+        else if (subIn !== null) minutes = Math.max(0, (subOut ?? 90) - subIn);
+        else minutes = 0;
+      }
+      output.push({
+        team: teamName,
+        player: athlete.displayName || athlete.fullName || athlete.name || "",
+        playerId: athlete.id || null,
+        started: entry.starter === true,
+        minutes,
+        position: entry.position?.name || entry.position?.abbreviation || null,
+        subbedInAt: subIn,
+        subbedOutAt: subOut,
+        statistics: stats
+      });
+    }
+  }
+
+  const unique = new Map();
+  for (const player of output.filter(item => item.player)) {
+    const key = \`\${player.team}|\${player.playerId || player.player}\`;
+    const previous = unique.get(key);
+    const stats = new Map([
+      ...(previous?.statistics || []),
+      ...(player.statistics || [])
+    ].map(item => [String(item.name), item]));
+    unique.set(key, {
+      ...(previous || {}),
+      ...player,
+      minutes: player.minutes ?? previous?.minutes ?? null,
+      started: player.started ?? previous?.started ?? null,
+      statistics: [...stats.values()]
+    });
+  }
+  return [...unique.values()];
+}
+
+function extractPlayerEvents(summary, match) {
+  const output = [];
+  for (const event of Array.isArray(summary.keyEvents) ? summary.keyEvents : []) {
+    const type = event.type?.type || event.type?.text || event.type || "";
+    const description = [type, event.text, event.shortText].filter(Boolean).join(" ");
+    const normalized = description.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    let kind = null;
+    if (/own_goal/.test(normalized)) kind = "own_goal";
+    else if (/penalty_goal|penalty_scored/.test(normalized)) kind = "penalty_goal";
+    else if (/goal|scoring/.test(normalized)) kind = "goal";
+    else if (/yellow_red_card|second_yellow/.test(normalized)) kind = "yellow_red_card";
+    else if (/red_card/.test(normalized)) kind = "red_card";
+    else if (/yellow_card/.test(normalized)) kind = "yellow_card";
+    else if (/substitution/.test(normalized)) kind = "substitution";
+    if (!kind) continue;
+
+    const participants = (event.participants || []).map(item => ({
+      name: item.athlete?.displayName || item.athlete?.fullName || item.athlete?.name || "",
+      role: String(item.type?.text || item.type?.type || item.role || "").toLowerCase()
+    })).filter(item => item.name);
+    const playerParticipant = participants.find(item => /scorer|player|card|offender/.test(item.role)) || participants[0];
+    const assistParticipant = participants.find(item => /assist/.test(item.role)) ||
+      (["goal", "penalty_goal"].includes(kind) ? participants.find(item => item !== playerParticipant) : null);
+    const substitutionIn = participants.find(item => /in|sub_on|player_in/.test(item.role));
+    const substitutionOut = participants.find(item => /out|sub_off|player_out/.test(item.role));
+    const team = event.team?.displayName || event.team?.name || "";
+    const isHome = team && normalizeTeamName(team) === normalizeTeamName(match.home);
+    output.push({
+      type: kind,
+      rawType: String(type),
+      team,
+      isHome: team ? isHome : null,
+      player: playerParticipant?.name || null,
+      assist: assistParticipant?.name || null,
+      playerIn: substitutionIn?.name || (kind === "substitution" ? participants[0]?.name || null : null),
+      playerOut: substitutionOut?.name || (kind === "substitution" ? participants[1]?.name || null : null),
+      minute: parseEventMinute(event.clock),
+      clock: event.clock?.displayValue || null,
+      period: event.period?.number ?? null,
+      text: event.text || event.shortText || ""
+    });
+  }
   return output;
+}
+
+function normalizeTeamName(value) {
+  return String(value || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 }
 
 async function getMatchStatistics(match) {
@@ -381,11 +497,16 @@ async function getMatchStatistics(match) {
   const summary = await getJSON(url);
 
   const teamStatistics = extractTeamStatistics(summary);
-  const playerStatistics = extractPlayerStatistics(summary);
+  const playerStatistics = extractPlayerStatistics({
+    ...summary,
+    __match: match
+  });
+  const playerEvents = extractPlayerEvents(summary, match);
 
   const hasStatistics =
     teamStatistics.some(team => team.statistics.length > 0) ||
-    playerStatistics.length > 0;
+    playerStatistics.length > 0 ||
+    playerEvents.length > 0;
 
   return {
     source: "ESPN public soccer summary API",
@@ -393,6 +514,8 @@ async function getMatchStatistics(match) {
     available: hasStatistics,
     teamStatistics,
     playerStatistics,
+    playerEvents,
+    playerDataStatus: playerStatistics.length || playerEvents.length ? "available" : "not_returned",
     statisticsStatus: hasStatistics ? "available" : "not_returned"
   };
 }
@@ -463,17 +586,30 @@ function mergeStatistics(oldStats, newStats) {
     });
   }
 
+  const eventMap = new Map();
+  for (const event of [...(oldStats.playerEvents || []), ...(newStats.playerEvents || [])]) {
+    const key = [
+      event.type, event.team, event.minute, event.player, event.assist,
+      event.playerIn, event.playerOut
+    ].map(value => String(value ?? "")).join("|");
+    eventMap.set(key, event);
+  }
+
+  const playerEvents = [...eventMap.values()];
   const hasStatistics =
     [...teamMap.values()].some(team => team.statistics?.length) ||
-    playerMap.size > 0;
+    playerMap.size > 0 ||
+    playerEvents.length > 0;
 
   return {
     source: newStats.source || oldStats.source,
     fetchedAt: newStats.fetchedAt || oldStats.fetchedAt,
     available: hasStatistics,
     statisticsStatus: hasStatistics ? "available" : "not_returned",
+    playerDataStatus: playerMap.size || playerEvents.length ? "available" : (newStats.playerDataStatus || oldStats.playerDataStatus || "not_returned"),
     teamStatistics: [...teamMap.values()],
-    playerStatistics: [...playerMap.values()]
+    playerStatistics: [...playerMap.values()],
+    playerEvents
   };
 }
 
@@ -723,15 +859,27 @@ async function main() {
   // tamamlanmış maçlar tekrar denenir.
   const retryCutoff =
     Date.now() - ARCHIVE_STATS_RETRY_DAYS * 24 * 60 * 60 * 1000;
+  const playerBackfillCutoff =
+    Date.now() - PLAYER_STATS_BACKFILL_DAYS * 24 * 60 * 60 * 1000;
 
   const statsCandidates = [...archiveMap.values()].filter(match => {
     if (!match.completed) return false;
 
-    const hasStats = match.statistics?.available === true;
-
-    if (hasStats) return false;
-
     const kickoff = Date.parse(match.date || "");
+    const hasStats = match.statistics?.available === true;
+    const hasPlayerData =
+      (match.statistics?.playerStatistics || []).length > 0 ||
+      (match.statistics?.playerEvents || []).length > 0;
+
+    if (hasStats && hasPlayerData) return false;
+
+    if (hasStats) {
+      const lastPlayerAttempt = Date.parse(match.lastPlayerStatisticsAttemptAt || "");
+      const playerRetryDue = !Number.isFinite(lastPlayerAttempt) ||
+        Date.now() - lastPlayerAttempt >= PLAYER_STATS_BACKFILL_DAYS * 24 * 60 * 60 * 1000;
+      return Number.isFinite(kickoff) && kickoff >= playerBackfillCutoff && playerRetryDue;
+    }
+
     const lastAttempt = Date.parse(
       match.lastStatisticsAttemptAt || match.statistics?.fetchedAt || ""
     );
@@ -739,10 +887,7 @@ async function main() {
       !Number.isFinite(lastAttempt) ||
       Date.now() - lastAttempt >= ARCHIVE_STATS_RETRY_DAYS * 24 * 60 * 60 * 1000;
 
-    return (
-      (!Number.isFinite(kickoff) || kickoff >= retryCutoff) &&
-      retryDue
-    );
+    return (!Number.isFinite(kickoff) || kickoff >= retryCutoff) && retryDue;
   });
 
   console.log(`Maç istatistikleri denenecek: ${statsCandidates.length}`);
@@ -773,6 +918,8 @@ async function main() {
       ),
       lastStatisticsAttemptAt:
         result.statistics?.fetchedAt || new Date().toISOString(),
+      lastPlayerStatisticsAttemptAt:
+        result.statistics?.fetchedAt || new Date().toISOString(),
       lastUpdatedAt: new Date().toISOString()
     });
   }
@@ -791,7 +938,8 @@ async function main() {
           playerStatistics: []
         },
         statisticsError: failure.error,
-        lastStatisticsAttemptAt: new Date().toISOString()
+        lastStatisticsAttemptAt: new Date().toISOString(),
+        lastPlayerStatisticsAttemptAt: new Date().toISOString()
       });
     }
   }
@@ -848,6 +996,7 @@ async function main() {
       statisticsAvailable: match.statistics?.available === true,
       teamStatisticsCount: (match.statistics?.teamStatistics || []).length,
       playerStatisticsCount: (match.statistics?.playerStatistics || []).length,
+      playerEventsCount: (match.statistics?.playerEvents || []).length,
       path: relativePath
     };
   });
@@ -987,7 +1136,18 @@ async function main() {
   console.log("latest.json, tam arşiv ve hafif istemci arşivi oluşturuldu.");
 }
 
-main().catch(error => {
-  console.error("Tahminsel güncelleme hatası:", error);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(error => {
+    console.error("Tahminsel güncelleme hatası:", error);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  parseEventMinute,
+  extractTeamStatistics,
+  extractPlayerStatistics,
+  extractPlayerEvents,
+  getMatchStatistics,
+  mergeStatistics
+};
