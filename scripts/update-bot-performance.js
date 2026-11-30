@@ -534,6 +534,12 @@ for(const result of oddsData.results||[]){
 const candidateMatches=[...candidateMap.values()];
 const matches=[...(latest.matches||[]),...(archive.matches||[]),...candidateMatches];
 const byId=new Map(matches.map(m=>[String(m.id),m]));
+const matchesByTeams = new Map();
+for (const item of matches) {
+ const key = norm(item.home) + "|" + norm(item.away);
+ if (!matchesByTeams.has(key)) matchesByTeams.set(key, []);
+ matchesByTeams.get(key).push(item);
+}
 const archiveHistoryByLeague = new Map();
 for (const item of archive.matches || []) {
  if (!item.completed || !item.leagueSlug || item.statistics?.statisticsStatus !== "available") continue;
@@ -589,9 +595,10 @@ for(const m of candidateMatches){
 }
 for(const s of file.snapshots){
  if(s.status!=="pending")continue;
- const m=byId.get(String(s.matchId))||matches.find(item=>
- norm(item.home)===norm(s.home)&&norm(item.away)===norm(s.away)&&
- Number.isFinite(Date.parse(item.date))&&Math.abs(Date.parse(item.date)-Date.parse(s.kickoff||""))<36*3600000
+ const teamMatches = matchesByTeams.get(norm(s.home) + "|" + norm(s.away)) || [];
+ const kickoffMs = Date.parse(s.kickoff || "");
+ const m=byId.get(String(s.matchId))||teamMatches.find(item=>
+ Number.isFinite(Date.parse(item.date))&&Number.isFinite(kickoffMs)&&Math.abs(Date.parse(item.date)-kickoffMs)<36*3600000
 );if(!m)continue;
  const won=outcome(s,m,latest.stats_history?.[m.leagueSlug]||[]);
  if(won===null)continue;
@@ -639,11 +646,13 @@ for(const match of upcoming){
   }
  }
 }
-const snapshotsThisScope=file.snapshots.filter(s=>upcoming.some(m=>String(m.id)===String(s.matchId)));
+const upcomingMatchIds = new Set(upcoming.map(m => String(m.id)));
+const snapshotsThisScope=file.snapshots.filter(s=>upcomingMatchIds.has(String(s.matchId)));
+const matchesWithAnyPick = new Set(snapshotsThisScope.map(s => String(s.matchId)));
 const snapshotKeys=new Set(snapshotsThisScope.filter(s=>s.sourceProvider!=="Tahminsel").map(s=>[s.matchId,s.sourceIdentity].join("|")));
 const trackedGroups=new Set([...availableGroups].filter(key=>snapshotKeys.has(key)));
 const trackedMatchesWithOdds=new Set([...trackedGroups].map(key=>key.split("|")[0]));
-file.summary={total:file.snapshots.length,pending:file.snapshots.filter(x=>x.status==="pending").length,settled:file.snapshots.filter(x=>x.status==="settled").length,correct:file.snapshots.filter(x=>x.result==="correct").length,wrong:file.snapshots.filter(x=>x.result==="wrong").length,createdThisRun:created,settledThisRun:settled,uniqueMatches:new Set(file.snapshots.map(x=>x.matchId)).size,sourceSummary,oddsMarketsTracked:file.snapshots.filter(x=>x.sourceProvider&&x.sourceProvider!=="Tahminsel").length,oneSidedOddsPicks:file.snapshots.filter(x=>x.oneSidedMarket===true).length,coverage:{upcomingMatches:upcoming.length,matchesInside12HourCutoff:allUpcoming.length-upcoming.length,skippedInsideCutoff,matchesWithOdds:matchesWithOddsSet.size,matchesWithTrackedOdds:trackedMatchesWithOdds.size,availableOddsGroups:availableGroups.size,trackedOddsGroups:trackedGroups.size,untrackedOddsGroups:Math.max(0,availableGroups.size-trackedGroups.size),oneSidedOddsGroups:oneSidedGroups.size,matchesWithAnyPick:new Set(snapshotsThisScope.map(s=>s.matchId)).size,matchesWithoutAnyPick:upcoming.filter(m=>!snapshotsThisScope.some(s=>String(s.matchId)===String(m.id))).length}};
+file.summary={total:file.snapshots.length,pending:file.snapshots.filter(x=>x.status==="pending").length,settled:file.snapshots.filter(x=>x.status==="settled").length,correct:file.snapshots.filter(x=>x.result==="correct").length,wrong:file.snapshots.filter(x=>x.result==="wrong").length,createdThisRun:created,settledThisRun:settled,uniqueMatches:new Set(file.snapshots.map(x=>x.matchId)).size,sourceSummary,oddsMarketsTracked:file.snapshots.filter(x=>x.sourceProvider&&x.sourceProvider!=="Tahminsel").length,oneSidedOddsPicks:file.snapshots.filter(x=>x.oneSidedMarket===true).length,coverage:{upcomingMatches:upcoming.length,matchesInside12HourCutoff:allUpcoming.length-upcoming.length,skippedInsideCutoff,matchesWithOdds:matchesWithOddsSet.size,matchesWithTrackedOdds:trackedMatchesWithOdds.size,availableOddsGroups:availableGroups.size,trackedOddsGroups:trackedGroups.size,untrackedOddsGroups:Math.max(0,availableGroups.size-trackedGroups.size),oneSidedOddsGroups:oneSidedGroups.size,matchesWithAnyPick:matchesWithAnyPick.size,matchesWithoutAnyPick:upcoming.filter(m=>!matchesWithAnyPick.has(String(m.id))).length}};
 const riskGroups=new Map(["Çok yüksek","Yüksek","Orta","Düşük"].map(level=>[level,{riskLevel:level,total:0,correct:0,wrong:0,pending:0}]));
 for(const row of file.snapshots){
  if(row.probabilitySource!=="Tahminsel istatistik modeli"||!row.riskLevel||!riskGroups.has(row.riskLevel))continue;
@@ -706,11 +715,27 @@ const recent=[...file.snapshots].sort((a,b)=>String(b.createdAt||"").localeCompa
  status:row.status,result:row.result||null,finalScore:row.finalScore||null,createdAt:row.createdAt
 }));
 const reviewCutoff=Date.now()-24*60*60*1000;
+const reviewSnapshotsById = new Map();
+const reviewSnapshotsByTeams = new Map();
+for (const row of file.snapshots) {
+ const id = String(row.matchId || "");
+ if (id) {
+  if (!reviewSnapshotsById.has(id)) reviewSnapshotsById.set(id, []);
+  reviewSnapshotsById.get(id).push(row);
+ }
+ const teamKey = norm(row.home) + "|" + norm(row.away);
+ if (!reviewSnapshotsByTeams.has(teamKey)) reviewSnapshotsByTeams.set(teamKey, []);
+ reviewSnapshotsByTeams.get(teamKey).push(row);
+}
 const matchReviews=[...new Map(matches.filter(m=>m&&m.id&&(m.completed===true||m.status==="post"||m.status==="Final")&&Number.isFinite(Number(m.homeScore))&&Number.isFinite(Number(m.awayScore))).map(m=>[String(m.id),m])).values()]
  .map(match=>{
   const completedAt=Date.parse(match.completedAt||match.archivedAt||"")||((Date.parse(match.date||"")||0)+4*60*60*1000);
   if(!completedAt||completedAt>Date.now()||completedAt<reviewCutoff)return null;
-  const picks=picksForMatchReview(match,file.snapshots).map(row=>({
+  const candidates = [...new Set([
+   ...(reviewSnapshotsById.get(String(match.id)) || []),
+   ...(reviewSnapshotsByTeams.get(norm(match.home) + "|" + norm(match.away)) || [])
+  ])];
+  const picks=picksForMatchReview(match,candidates).map(row=>({
    marketKey:row.marketKey,market:row.market,point:row.point??null,description:row.description||null,
    selection:row.selection,sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,
    odds:row.odds??null,probability:row.probability,status:row.status,result:row.result||null,
