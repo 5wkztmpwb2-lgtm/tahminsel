@@ -307,7 +307,14 @@ async function main() {
   console.log("BSD günlük kalan istek: " + (quotaRemaining ?? "Yanıtta bildirilmedi"));
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = {
+  normalizeMarket,
+  toBookmakers
+};
