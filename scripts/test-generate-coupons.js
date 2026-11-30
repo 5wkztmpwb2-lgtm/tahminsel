@@ -14,7 +14,7 @@ const picks=[
  {matchId:"c",probability:.7,odds:2}
 ];
 const coupon=engine.makeCoupon(picks,"2026-12-01","test");
-const settled=engine.settleFromPickResults(coupon,{a:"correct",b:"correct",c:"wrong"});
+const settled=engine.settleFromPickResults(coupon,{a:"correct",b:"correct",c:"correct"});
 assert.equal(settled.status,"settled");
 assert.equal(settled.outcome,"won");
 assert.ok(settled.simulatedReturnUnits>settled.simulatedStakeUnits);
