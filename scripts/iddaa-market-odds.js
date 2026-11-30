@@ -164,7 +164,6 @@ async function main() {
       outcomeCount += outcomes.length;
     }
     if (!markets.length) continue;
-    const eventId = String(event.i);
     resultMap.set("iddaa|" + eventId, {
       sourceProvider: "iddaa",
       league: match.leagueSlug,
