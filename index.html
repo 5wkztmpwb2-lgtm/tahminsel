@@ -795,7 +795,14 @@ function isArchivedMatch(match) {
 }
 
 function getLeague(match) {
-  return match.league || match.leagueSlug || "Diğer";
+  const meta = LEAGUE_META[match?.leagueSlug] || {};
+  const raw = String(match?.league || "").trim();
+  if (meta.name || meta.league) return meta.name || meta.league;
+  if (raw && !/^\d+$/.test(raw) && !/^nesine futbol$/i.test(raw)) return raw;
+  const slug = String(match?.leagueSlug || "");
+  const level = slug.split(".")[1] || "";
+  const known = {"bel.1":"Pro League","tur.1":"Süper Lig","eng.1":"Premier League","eng.2":"Championship","esp.1":"La Liga","ger.1":"Bundesliga","ita.1":"Serie A","fra.1":"Ligue 1","ned.1":"Eredivisie","por.1":"Primeira Liga"};
+  return known[slug] || (getMatchCountry(match) !== "Diğer" ? getMatchCountry(match) + " · Lig " + level : "Lig " + level);
 }
 
 function getMatchCountry(match) {
@@ -1681,6 +1688,8 @@ function getOddsMarkets(match, modelMarkets) {
   };
 
   const definitions = {
+  correct_score: ["Skor", "Model · Doğru Skor"],
+  correct_score_h1: ["Skor", "Model · İlk Yarı Doğru Skor"],
   h2h_3_way: ["Maç Sonucu", "Model · Maç Sonucu"],
   h2h_3_way_h1: ["İlk Yarı", "Model · İlk Yarı Maç Sonucu"],
   h2h_3_way_h2: ["İkinci Yarı", "Model · İkinci Yarı Maç Sonucu"],
@@ -1698,7 +1707,7 @@ function getOddsMarkets(match, modelMarkets) {
   btts_h1: ["İlk Yarı", "İlk Yarı Karşılıklı Gol"],
   btts_h2: ["İkinci Yarı", "İkinci Yarı Karşılıklı Gol"],
   alternate_totals_corners: ["Korner", "Maç Toplam Korner"],
-  alternate_team_totals_corners: ["Korner", null]
+  alternate_team_totals_corners: ["Takım", null]
 };
 
   const output = [];
@@ -1717,7 +1726,9 @@ function getOddsMarkets(match, modelMarkets) {
         /goal.?kick|kale vuruş/.test(categorySource) ? "Kale Vuruşu" :
         /save|kurtarış/.test(categorySource) ? "Kurtarış" :
         /btts|both.?teams|karşılıklı.?gol|karsilikli.?gol|(^|[_\s])kg([_\s]|$)/.test(categorySource) ? "KG" :
-        /player|oyuncu|assists|scorer/.test(categorySource) ? "Oyuncu" :
+        /player|oyuncu|assists|scorer|anytime.*scorer|to.?score/.test(categorySource) ? "Oyuncu" :
+        /team.?total|team.?to.?score|home.?team|away.?team|takım|ev sahibi korner|deplasman korner/.test(categorySource) ? "Takım" :
+        /correct.?score|doğru skor|dogru skor|scoreline/.test(categorySource) ? "Skor" :
         /goal|gol|score|total/.test(categorySource) ? "Gol" :
         /handicap|spread|handikap/.test(categorySource) ? "Handikap" : "Diğer",
         null
@@ -2263,13 +2274,14 @@ function renderMatches() {
       leagueGroups.set(slug, {
         slug,
         name: metadata.name || metadata.league || getLeague(match),
+        country: metadata.country || getMatchCountry(match),
         matches: []
       });
     }
     leagueGroups.get(slug).matches.push(match);
   });
   const sortedGroups = [...leagueGroups.values()]
-    .sort((a, b) => a.name.localeCompare(b.name, "tr", { sensitivity: "base" }));
+    .sort((a, b) => Math.min(...a.matches.map(m => Date.parse(m.date))) - Math.min(...b.matches.map(m => Date.parse(m.date))) || a.name.localeCompare(b.name, "tr", { sensitivity: "base" }));
 
   $("content").innerHTML = `
     <div class="match-list-heading">
@@ -2281,7 +2293,7 @@ function renderMatches() {
       sortedGroups.length
         ? sortedGroups.map(group => `
             <details class="upcoming-league">
-              <summary><span>${safe(group.name)}</span><b>(${group.matches.length})</b></summary>
+              <summary><span>${countryFlag(group.country)} ${safe(group.country)} · ${safe(group.name)}</span><b>(${group.matches.length})</b></summary>
               <div class="match-list">
                 ${group.matches.map(match => `
                   <button class="match" onclick="selectMatch('${safe(match.id)}')">
@@ -2420,17 +2432,12 @@ function renderMatch() {
   );
 
   // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
-  const availableCategories = [...new Set(visibleMarkets.map(market => market.category || "Diğer"))];
-  const priorityCategories = ["Gol", "KG", "Korner"];
-  const categories = [
-    ...priorityCategories.filter(category => availableCategories.includes(category)),
-    "Tümü",
-    ...availableCategories.filter(category => !priorityCategories.includes(category))
-  ];
-  if (selectedCategory !== "Tümü" && !availableCategories.includes(selectedCategory)) {
-    selectedCategory = categories[0] === "Tümü" ? "Tümü" : categories[0];
-  }
-  const filtered = visibleMarkets;
+  const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...botDecisionGroups.map(group => group.category)])];
+  const priorityCategories = ["Tümü", "Gol", "KG", "Skor", "Oyuncu", "Takım", "Korner", "Kart", "Şut"];
+  const categories = [...priorityCategories.filter(category => category === "Tümü" || availableCategories.includes(category)), ...availableCategories.filter(category => !priorityCategories.includes(category)).sort((a,b) => a.localeCompare(b,"tr"))];
+  if (!categories.includes(selectedCategory)) selectedCategory = "Tümü";
+  const filtered = selectedCategory === "Tümü" ? visibleMarkets : visibleMarkets.filter(market => (market.category || "Diğer") === selectedCategory);
+  const filteredBotGroups = botDecisionGroups.filter(group => selectedCategory === "Tümü" || group.category === selectedCategory);
 
   const rows = getStatsRows(match);
   const model = calculateGoalModel(match, rows);
@@ -2551,14 +2558,22 @@ function renderMatch() {
       <h2>${safe(match.home)} – ${safe(match.away)}</h2>
 
       <div class="meta">
-        ${safe(getLeague(match))} · ${safe(formatDate(match.date))}
+        ${countryFlag(getMatchCountry(match))} ${safe(getMatchCountry(match))} · ${safe(getLeague(match))} · ${safe(formatDate(match.date))}
       </div>
 
       <div class="notice">
         ${hasRealOdds ? "Gerçek bahis oranları mevcut." : "Bu maç için sağlayıcıdan henüz gerçek bahis seçeneği ve oran alınmadı. Yeni seçenek yayımlandığında burada gösterilir."}
       </div>
 
-      <div class="market-note">Nesine gerçek oranları · Botun yıldızlı seçimleri işaretlenmiştir. Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir. Eksik seçenek veya oran üretilmez.</div>
+      <div class="market-browser">
+  <div class="market-browser-heading"><span>BAHİS KATEGORİLERİ</span><b>${visibleMarkets.reduce((n,m) => n + (m.outcomes || []).length,0)} gerçek seçenek</b></div>
+  <div class="tabs">${categories.map(category => '<button class="tab ' + (selectedCategory === category ? 'active' : '') + '" onclick="selectCategory(\'' + safe(category) + '\')">' + safe(category) + '</button>').join("")}</div>
+</div>
+<div class="market-note">Nesine gerçek oranları · Bot tercihleri ilgili kategori altında gösterilir. Yalnızca kaynakların sunduğu gerçek bahis seçenekleri listelenir.</div>
+<section class="bot-overview">
+  <div class="bot-overview-heading"><span class="bot-spark">✦</span>BAHİS BOTU TERCİHLERİ</div>
+  ${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + (decision.pick ? '<div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div><div class="bot-overview-prob">%'+ Number(decision.pick.modelProbability).toFixed(1) + ' model olasılığı</div>' : '<div class="bot-overview-no-pick">Seçim üretilemedi</div>') + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
+</section>
 
       ${
         filtered.length
@@ -2597,39 +2612,6 @@ function renderMatch() {
             </div>`
       }
 
-
-      <section class="bot-overview">
-        <!-- BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ: tek başlık altında kategori grupları -->
-        <div class="bot-overview-heading">
-          <span class="bot-spark">✦</span>
-          BAHİS BOTU TERCİHLERİ
-        </div>
-        ${
-          visibleBotDecisions.length
-            ? `<div class="bot-overview-grid">
-                ${botDecisionGroups.map(group => `
-                  <div class="bot-overview-category"><div class="bot-overview-category-title">${safe(group.category)}</div><div class="bot-overview-grid">${group.decisions.map(decision => `
-                  <div class="bot-overview-card">
-                    <div class="bot-overview-market">${safe(decision.category)} · ${safe(decision.market.replace(/^Model · /, ""))}${decision.point !== null && decision.point !== undefined ? " · " + safe(decision.point) : ""}</div>
-                    ${
-                      decision.pick
-                        ? `<div class="bot-overview-pick">${safe(decision.pick.selection)}</div>
-                           <div class="bot-overview-prob">%${Number(decision.pick.modelProbability).toFixed(1)} model olasılığı</div>
-                            <div class="bot-overview-risk">Gerçekleşmeme riski: %${Number(decision.pick.riskPercent ?? (100 - decision.pick.modelProbability)).toFixed(1)}</div>
-                            ${decision.pick.surpriseCandidate || decision.surpriseCandidate ? '<div class="bot-overview-surprise">✦ SÜRPRİZ ADAYI</div>' : ""}
-                           <div class="bot-overview-status ${decision.valueQualified ? "qualified" : ""}">${decision.valueQualified ? "ORAN AVANTAJI BULUNDU" : "MODELİN TERCİHİ"}</div>
-                           `
-                        : `<div class="bot-overview-no-pick">Seçim üretilemedi</div>`
-                    }
-                  </div>
-                `).join("")}</div></div>`).join("")}
-              </div>`
-            : `<div class="bot-overview-empty">
-                Bu maçta gerçek oranla eşleşen ve yeterli geçmiş veriye sahip bahis seçeneği bulunamadı.
-                Bot, veri eksikken tahmin uydurmaz.
-              </div>`
-        }
-      </section>
 
       <details class="analysis-drawer"><summary>TAHMİNSEL VERİ ANALİZİ · 4 / 10 / 15 MAÇ TAKIM KIYASLAMASI</summary><div class="analysis-drawer-content">
       ${
