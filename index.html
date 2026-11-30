@@ -800,7 +800,7 @@ function isArchivedMatch(match) {
 
 function getLeague(match) {
   const meta = LEAGUE_META[match?.leagueSlug] || {};
-  const raw = String(match?.league || "").trim();
+  const raw = String(match?.leagueName || match?.league || "").trim();
   if (meta.name || meta.league) return meta.name || meta.league;
   if (raw && !/^\d+$/.test(raw) && !/^nesine futbol$/i.test(raw)) {
     const identity = getLeagueCountryFromName(raw);
