@@ -346,7 +346,20 @@ async function main() {
     if (!league) continue;
     const providerLeagueMatches = providerLeagues.filter(item => providerLeagueMatch(item, league) && item.id != null);
     if (!providerLeagueMatches.length) {
-      summaries.push({ league: slug, status: "provider_league_not_found" });
+      const candidates = ["nor.2", "nor.3"].includes(slug)
+        ? providerLeagues.filter(item => {
+            const country = item.country?.name || item.country_name || item.country || "";
+            const searchable = normalize([country, item.name, item.slug, item.code].join(" "));
+            return /norway|norwegian|obos|divisjon|postnord|nor/.test(searchable);
+          }).map(item => ({
+            id: item.id,
+            country: item.country?.name || item.country_name || item.country || null,
+            name: item.name || null,
+            slug: item.slug || null,
+            code: item.code || null
+          }))
+        : [];
+      summaries.push({ league: slug, status: "provider_league_not_found", providerLeagueCandidates: candidates });
       continue;
     }
     const eventPages = await Promise.all(providerLeagueMatches.map(providerLeague => getPages("/events/", {
