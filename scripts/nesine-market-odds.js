@@ -186,6 +186,55 @@ function marketKey(market, index) {
   const code = market.MST ?? market.MTID ?? market.MT ?? market.NO ?? market.ID ?? index;
   return "nesine_market_" + String(code).replace(/[^a-zA-Z0-9_-]/g, "_");
 }
+function buildMarketGroupIndex(filterData) {
+  const index = new Map();
+  const soccer = filterData?.["1"] || {};
+  const pageGroups = Array.isArray(soccer.pageGroups) ? soccer.pageGroups : [];
+  for (const pageGroup of pageGroups) {
+    for (const page of Array.isArray(pageGroup.pages) ? pageGroup.pages : []) {
+      for (const group of Array.isArray(page.outcomeGroups) ? page.outcomeGroups : []) {
+        const identifiers = [
+          group.key, group.id, group.ID, group.MST, group.marketId,
+          group.marketID, group.outcomeGroupId, group.outcomeGroupID,
+          group.code, group.value
+        ];
+        for (const identifier of identifiers) {
+          if (identifier !== undefined && identifier !== null && String(identifier).trim()) {
+            index.set(String(identifier), group);
+          }
+        }
+      }
+    }
+  }
+  return index;
+}
+
+function marketGroupName(group) {
+  for (const value of [group?.ctitle, group?.title, group?.name, group?.marketName, group?.label]) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return null;
+}
+
+function backfillStoredMarketNames(rows, marketGroups) {
+  let updated = 0;
+  for (const row of rows || []) {
+    for (const book of row.bookmakers || []) {
+      for (const market of book.markets || []) {
+        const match = String(market.key || "").match(/^nesine_market_(.+)$/);
+        if (!match) continue;
+        const group = marketGroups.get(match[1]);
+        const name = marketGroupName(group);
+        if (name && (!market.name || /^nesine pazarı \\d+$/i.test(market.name))) {
+          market.name = name;
+          updated++;
+        }
+      }
+    }
+  }
+  return updated;
+}
+
 function buildMarkets(event, marketGroups) {
   const source = Array.isArray(event.MA) && event.MA.length
     ? event.MA
@@ -239,19 +288,12 @@ async function main() {
   });
   if (!filterResponse.ok) throw new Error("Nesine pazar sözlüğü HTTP " + filterResponse.status);
   const filterData = await filterResponse.json();
-  const marketGroups = new Map();
-  const soccerFilters = filterData?.["1"] || {};
-  for (const pageGroup of soccerFilters.pageGroups || []) {
-    for (const page of pageGroup.pages || []) {
-      for (const group of page.outcomeGroups || []) {
-        marketGroups.set(String(group.key), group);
-      }
-    }
-  }
+  const marketGroups = buildMarketGroupIndex(filterData);
   const latest = read(LATEST_PATH, { matches: [] });
   const odds = read(ODDS_PATH, { results: [], failures: [] });
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
   const existingNesine = (odds.results || []).filter(row => row.sourceProvider === "Nesine");
+  const repairedStoredMarketNames = backfillStoredMarketNames(existingNesine, marketGroups);
   const results = (odds.results || []).filter(row => row.sourceProvider !== "Nesine");
   const existingNesineIds = new Set(existingNesine.map(row => String(row.eventId || "")));
   const now = Date.now();
@@ -404,6 +446,7 @@ async function main() {
   console.log("Bültendeki gelecek futbol etkinliği:", footballEvents);
   console.log("Daha önce oranı alınmış maçlar atlandı:", existingNesine.length);
   console.log("Pazar:", marketCount, "seçenek:", outcomeCount);
+  console.log("Önceden kaydedilmiş Nesine pazar adları düzeltildi:", repairedStoredMarketNames);
   console.log("Oranlı maç:", matched.length, "yeni fikstür:", addedFixtures);
   if (metadataDiagnostics.length) console.log("NESİNE ÜLKE/LİG ALANI TEŞHİS ÖRNEKLERİ:", JSON.stringify(metadataDiagnostics, null, 2));
   for (const row of matched.slice(0, 12)) {
@@ -417,4 +460,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName };
+module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, buildMarketGroupIndex, marketGroupName, backfillStoredMarketNames };
