@@ -2259,11 +2259,12 @@ function renderMatches() {
 
   const matches = upcoming;
 
-  const selectedLeagueMeta = selectedLeague
-    ? LEAGUE_META[selectedLeague] || all.find(match => String(match.leagueSlug) === String(selectedLeague))
+  const selectedLeagueMatch = selectedLeague
+    ? all.find(match => String(match.leagueSlug) === String(selectedLeague))
     : null;
+  const selectedLeagueMeta = selectedLeague ? LEAGUE_META[selectedLeague] || null : null;
   $("rightTitle").textContent =
-    (selectedLeagueMeta?.name || selectedLeagueMeta?.league || selectedLeague) ||
+    (selectedLeagueMeta?.name || selectedLeagueMeta?.league || (selectedLeagueMatch ? getLeague(selectedLeagueMatch) : selectedLeague)) ||
     selectedCountry?.toLocaleUpperCase("tr") || "TÜM MAÇLAR";
 
   const leagueGroups = new Map();
