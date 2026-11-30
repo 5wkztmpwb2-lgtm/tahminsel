@@ -22,6 +22,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: BSD fikstürlerini ve etkinlik kimliklerini eşleştir
+        run: node scripts/merge-bsd-fixtures.js
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: BSD gerçek oranlarını ve pazarları çek
         run: node scripts/bsd-market-odds.js
         env:
@@ -30,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market-odds.json data/market-availability.json
+          git add data/latest.json data/market-odds.json data/market-availability.json
           if git diff --cached --quiet; then
             echo "Yeni oran veya pazar verisi yok."
           else
