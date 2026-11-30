@@ -2791,7 +2791,7 @@ function renderMatch() {
     const identity = normalizeTeam(market.name);
     const covered = coveredModelMarkets.get(identity) || new Set();
     const isLineMarket =
-      /toplam|korner|şut|kart|faul/i.test(String(market.name || "")) &&
+      /toplam|corners?|korner|shots?|şut|cards?|kart|fouls?|faul|throw.?ins?|taç|offside|ofsayt|goal.?kicks?|kale vuruş|saves?|kurtarış/i.test(String(market.name || "")) &&
       !/doğru skor/i.test(String(market.name || ""));
 
     if (isLineMarket) {
