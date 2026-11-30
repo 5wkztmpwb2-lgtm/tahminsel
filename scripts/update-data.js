@@ -81,6 +81,23 @@ function writeJSONFile(file, value) {
   fs.writeFileSync(file, JSON.stringify(value, null, 2), "utf8");
 }
 
+function enrichLeagueIdentity(match) {
+  const config = LEAGUES.find(item => item.slug === match?.leagueSlug);
+  if (!config) {
+    return {
+      ...match,
+      country: match.country || null,
+      leagueName: match.leagueName || null
+    };
+  }
+  return {
+    ...match,
+    country: config.country,
+    leagueName: config.name,
+    league: config.country + " · " + config.name
+  };
+}
+
 function numericScore(value) {
   if (value === null || value === undefined || value === "") {
     return null;
@@ -977,6 +994,7 @@ async function main() {
   }
 
   const archiveMatches = [...archiveMap.values()]
+    .map(enrichLeagueIdentity)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
   const archiveStatsCount = archiveMatches.filter(
