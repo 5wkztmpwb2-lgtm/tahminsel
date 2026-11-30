@@ -18,6 +18,7 @@ const LEAGUES = LEAGUE_CONFIG.leagues.filter(league => league.enabled !== false)
 const DATA_DIR = path.join(process.cwd(), "data");
 const LATEST_FILE = path.join(DATA_DIR, "latest.json");
 const ARCHIVE_FILE = path.join(DATA_DIR, "match-archive.json");
+const ARCHIVE_PUBLIC_FILE = path.join(DATA_DIR, "match-archive-lite.json");
 
 async function getJSON(url) {
   let lastError;
@@ -793,9 +794,55 @@ async function main() {
     matches: archiveMatches
   };
 
-  // Önce arşiv yazılır. Böylece latest.json güncellemesi sırasında
-  // arşiv kayıtları kaybolmaz.
+  // Tam arşiv korunur; tarayıcıya yalnızca uygulamanın kullandığı
+  // takım istatistikleri gönderilir. Oyuncu detayları ve ham API yükleri
+  // ana arşivde kalır, mobil istemciye gereksiz yere indirilmez.
   writeJSONFile(ARCHIVE_FILE, archive);
+
+  const publicArchive = {
+    updated_at: archive.updated_at,
+    source: archive.source,
+    description: "Uygulama için hafifletilmiş arşiv görünümü; tam arşiv ayrıca korunur.",
+    total_matches: archive.total_matches,
+    matches_with_statistics: archive.matches_with_statistics,
+    matches: archiveMatches.map(match => ({
+      id: match.id,
+      eventId: match.eventId,
+      league: match.league,
+      leagueSlug: match.leagueSlug,
+      home: match.home,
+      away: match.away,
+      homeTeamId: match.homeTeamId,
+      awayTeamId: match.awayTeamId,
+      date: match.date,
+      status: match.status,
+      completed: match.completed,
+      homeScore: match.homeScore,
+      awayScore: match.awayScore,
+      winner: match.winner,
+      archived: match.archived,
+      statistics: match.statistics ? {
+        available: match.statistics.available === true,
+        statisticsStatus: match.statistics.statisticsStatus || null,
+        source: match.statistics.source || null,
+        fetchedAt: match.statistics.fetchedAt || null,
+        teamStatistics: (match.statistics.teamStatistics || []).map(team => ({
+          teamId: team.teamId || null,
+          team: team.team || "",
+          statistics: (team.statistics || []).map(stat => ({
+            name: stat.name || "",
+            abbreviation: stat.abbreviation || null,
+            displayValue: stat.displayValue ?? null,
+            value: stat.value ?? null
+          }))
+        }))
+      } : null,
+      lastUpdatedAt: match.lastUpdatedAt || null
+    }))
+  };
+  writeJSONFile(ARCHIVE_PUBLIC_FILE, publicArchive);
+  const publicArchiveBytes = fs.statSync(ARCHIVE_PUBLIC_FILE).size;
+  console.log(`Hafif arşiv boyutu: ${(publicArchiveBytes / 1024 / 1024).toFixed(2)} MB`);
 
   // Oran toplama ayrı workflow'da yürütülür. Burada ikinci kez API çağrısı
   // yapmıyoruz; böylece 500 kredilik kota fikstür güncellemesinde tüketilmez.
