@@ -42,7 +42,7 @@ async function findSignature(html) {
 }
 
 async function main() {
-  const homepage = await request(BASE + "/en/football/");
+  const homepage = await request(BASE + HOME_PATH);
   console.log("HOMEPAGE", JSON.stringify({
     status: homepage.status,
     finalUrl: homepage.url,
