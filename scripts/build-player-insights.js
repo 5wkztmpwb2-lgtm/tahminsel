@@ -374,9 +374,18 @@ function main() {
   const output = buildPlayerInsights(latest, sofaData, espnEvents);
   writeJSON(OUTPUT_FILE, output);
   const available = Object.values(output.matches).filter(item => item.available).length;
+  const teamInsights = Object.values(output.teams || {});
+  const candidateCounts = ["goalCandidates", "assistCandidates", "cardCandidates"].reduce((result, key) => {
+    result[key] = teamInsights.reduce((sum, team) => sum + (team[key] || []).length, 0);
+    return result;
+  }, {});
+  const teamsWithPlayerSamples = teamInsights.filter(team => Number(team.playerSamples) > 0).length;
   console.log(JSON.stringify({
     fixtures: output.fixtures,
     fixturesWithPlayerData: available,
+    teams: teamInsights.length,
+    teamsWithPlayerSamples,
+    candidateCounts,
     sofaEvents: (sofaData.events || []).length,
     espnPlayerEvents: espnEvents.length,
     sourceStatus: output.sourceStatus,
