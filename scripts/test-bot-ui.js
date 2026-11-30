@@ -144,11 +144,19 @@ const missingModel = ui.getOutcomeAnalysis(
 assert.equal(missingModel.label, "MODEL VERİSİ YOK");
 assert.ok(missingModel.comment.includes("tahmin uydurulmadı"));
 
-const insufficient = ui.getOutcomeAnalysis(
+const smallSample = ui.getOutcomeAnalysis(
   { samples: 4, outcomes: gradeMarket.outcomes },
   gradeMarket.outcomes[0]
 );
-assert.equal(insufficient.label, "VERİ YETERSİZ");
-assert.ok(insufficient.comment.length > 20);
+assert.equal(smallSample.label, "GÜÇLÜ TERCİH");
+assert.equal(smallSample.stars, "★");
+assert.ok(smallSample.comment.includes("Model %75.0"));
+
+const singleSample = ui.getOutcomeAnalysis(
+  { samples: 1, outcomes: gradeMarket.outcomes },
+  gradeMarket.outcomes[0]
+);
+assert.notEqual(singleSample.label, "GEÇMİŞ VERİ YOK");
+assert.equal(singleSample.stars, "★");
 
 console.log("BAŞARILI: Bot arayüzü seçim eşleştirme testleri geçti.");
