@@ -2534,35 +2534,7 @@ function renderMatch() {
     String(item.market || "").toLocaleLowerCase("tr"),
     item.point ?? ""
   ].join("|");
-  visibleMarkets.forEach(market => {
-    const selectedOutcome = (market.outcomes || []).find(outcome =>
-      TahminselBotUI.findPick(botDecisions, market, outcome)
-    );
-    const matchedDecision = selectedOutcome
-      ? TahminselBotUI.findPick(botDecisions, market, selectedOutcome)
-      : null;
-    const row = {
-      category: botDecisionCategory({ category: market.category, market: market.name }),
-      market: market.name || market.category || "Bahis pazarı",
-      point: market.point ?? matchedDecision?.point ?? null,
-      pick: selectedOutcome ? { selection: selectedOutcome.name } : null
-    };
-    const identity = botMarketIdentity(row);
-    const existing = botMarketRows.find(item =>
-      (matchedDecision && item.market === matchedDecision.market &&
-        (item.point === null || item.point === undefined || matchedDecision.point === null ||
-          matchedDecision.point === undefined || Number(item.point) === Number(matchedDecision.point))) ||
-      botMarketIdentity(item) === identity
-    );
-    if (existing) {
-      existing.category = row.category;
-      existing.market = row.market || existing.market;
-      existing.point = row.point ?? existing.point;
-      if (row.pick) existing.pick = row.pick;
-    } else {
-      botMarketRows.push(row);
-    }
-  });
+  // Bot sekmesi yalnızca karar motorunun gerçek seçim ürettiği satırları gösterir.
   const botDecisionGroups = [...new Set([
     ...botCategoryOrder.filter(category => botMarketRows.some(item => item.category === category)),
     ...botMarketRows.map(item => item.category).filter(category => !botCategoryOrder.includes(category))
