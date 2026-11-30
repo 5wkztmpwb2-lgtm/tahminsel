@@ -144,7 +144,7 @@ function oddsPicksFor(match){
        sourceIdentity:sourceIdentity+"|"+norm(candidateSelection)
       });
      }
-     const firstHalfCorrectScore = /correct score h1|ilk yari dogru skor|first half correct score/.test(clean(sourceMarketKey+" "+marketName));
+     const firstHalfCorrectScore = /correct score h1|ilk yari dogru skor|ilk yari diger skor|first half correct score/.test(clean(sourceMarketKey+" "+marketName));
      const otherOutcome = firstHalfCorrectScore ? ranked.find(entry => ["diger","other"].includes(clean(entry.item.name))) : null;
      if (otherOutcome) {
       output.push({
@@ -300,7 +300,7 @@ function picksFor(match,feature,rows,insights){
   } : { ...modelPick, probabilitySource: "Tahminsel istatistik modeli", riskLevel: riskLevelForProbability(modelPick.probability) };
  });
  const firstHalfOtherRows = providerRows.filter(row =>
-  /correct score h1|ilk yari dogru skor|first half correct score/.test(norm([row.marketKey,row.settlementMarketKey,row.market].join(" "))) &&
+  /correct score h1|ilk yari dogru skor|ilk yari diger skor|first half correct score/.test(norm([row.marketKey,row.settlementMarketKey,row.market].join(" "))) &&
   ["diger","other"].includes(norm(row.selection))
  ).map(row => {
   const listed = new Set((row.scoreOutcomes || []).map(value => {
