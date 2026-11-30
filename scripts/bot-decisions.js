@@ -1037,7 +1037,10 @@
       market.market_key === "correct_score_h1" ||
       market.outcomeCount === 81
     ) {
-      return evaluateCorrectScoreMarket(market, config);
+      const correctScore = evaluateCorrectScoreMarket(market, config);
+      if (correctScore.pick) return correctScore;
+      const oddsOnly = evaluateOddsOnlyMarket(market, samples);
+      return oddsOnly.pick ? oddsOnly : correctScore;
     }
 
     const outcomes = Array.isArray(market.outcomes)
