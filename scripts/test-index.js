@@ -46,8 +46,8 @@ assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(matc
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
 assert.match(html, /bot-performance-summary\.json/, "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını yüklemeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /BUGÜNÜN KUPON RAPORU/, "Kupon merkezinde günlük özet bulunmalı.");
-assert.match(fs.readFileSync(".github/workflows/market-odds.yml", "utf8"), /cron: "\\*\/15 \\* \\* \\* \\*"/, "Gerçek bahis oranları 15 dakikada bir yenilenmeli.");
-assert.match(fs.readFileSync(".github/workflows/bot-performance.yml", "utf8"), /cron: "7,22,37,52 \\* \\* \\* \\*"/, "Bot performans güncellemesi oran hattından sonra çalışmalı.");
+assert.match(fs.readFileSync(".github/workflows/market-odds.yml", "utf8"), /cron: "\*\/15 \* \* \* \*"/, "Gerçek bahis oranları 15 dakikada bir yenilenmeli.");
+assert.match(fs.readFileSync(".github/workflows/bot-performance.yml", "utf8"), /cron: "7,22,37,52 \* \* \* \*"/, "Bot performans güncellemesi oran hattından sonra çalışmalı.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /function couponMarketLabel/, "İlk yarı ev/deplasman gol kuponu doğru taraf adıyla gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /registration\.showNotification\(title, options\)/, "PWA kupon bildirimleri Service Worker üzerinden gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /önümüzdeki 7 günün maçlarında/, "Kupon arayüzü yedi günlük hazırlık penceresini açıklamalı.");
