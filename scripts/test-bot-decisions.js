@@ -417,6 +417,32 @@ for (const [marketKey, name, selection] of [
   assert.equal(decision.pick.description, name.split(" · ")[0], "Oyuncu adı bot kararında korunmalı.");
 }
 
+for (const [name, key, category] of [
+  ["Maç Toplam Şut", "total_shots", "Şut"],
+  ["İsabetli Şut", "shots_on_target", "Şut"],
+  ["Maç Toplam Faul", "total_fouls", "Faul"],
+  ["Toplam Sarı Kart", "total_yellow_cards", "Kart"],
+  ["Ev Sahibi Korner", "home_corners", "Korner"],
+  ["Deplasman Korner", "away_corners", "Korner"]
+]) {
+  const modelOnly = Bot.joinModelAndOdds(
+    [{
+      category,
+      name,
+      samples: 12,
+      outcomes: [
+        { name: "Üst 10.5", model_probability: 62 },
+        { name: "Alt 10.5", model_probability: 38 }
+      ]
+    }],
+    [],
+    match
+  );
+  assert.equal(modelOnly.length, 1, name + " model pazarı bot kararlarında bulunmalı.");
+  assert.equal(modelOnly[0].market_key, key);
+  assert.ok(Bot.analyzeMarkets(modelOnly)[0].pick, name + " için model seçimi üretilmeli.");
+}
+
 // 10d. Sağlayıcı tek taraflı oran döndürürse model tercihi kaybolmamalı.
 const partialOdds = Bot.joinModelAndOdds(
   [{
