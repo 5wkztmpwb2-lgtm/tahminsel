@@ -71,11 +71,14 @@ jobs:
       - name: Güncel lig ve istatistik kapsama raporu
         run: node scripts/report-data-health.js
 
+      - name: Bot tercihlerini ve başarı sonuçlarını oyuncu verileriyle yenile
+        run: node scripts/update-bot-performance.js
+
       - name: Güncel verileri ve arşivi kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/match-archive.json data/match-archive-lite.json data/match-features.json data/sofascore-archive.json data/player-insights.json data/bot-performance.json data/bsd-stats-attempts.json data/match-pool/
+          git add data/latest.json data/match-archive.json data/match-archive-lite.json data/match-features.json data/sofascore-archive.json data/player-insights.json data/bot-performance.json data/bot-performance-summary.json data/bsd-stats-attempts.json data/match-pool/
           git diff --cached --quiet || git commit -m "Tahminsel maç verileri ve kalıcı arşiv güncellemesi"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
