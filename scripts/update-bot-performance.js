@@ -383,7 +383,7 @@ let created=0,settled=0,skippedInsideCutoff=0;
 for(const m of candidateMatches){
  if(m.completed||!m.id||!m.home||!m.away)continue;
  const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now())continue;
- // Maçtan en az 12 saat önce bot tercihlerinin üretimi tamamlanır.
+ // Başlamamış tüm maçlar için, başlama saatine bakılmaksızın tercih üretilir.
  if(kickoff-Date.now()<=PICK_CUTOFF_MS){skippedInsideCutoff++;continue;}
  const feature=features.features?.[String(m.id)]||null;
  const baseRows=latest.stats_history?.[m.leagueSlug]||[];
