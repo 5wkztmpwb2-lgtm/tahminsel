@@ -395,8 +395,8 @@ function extractPlayerStatistics(summary) {
       })) : [];
       const statMinutes = stats.find(item => /minute/i.test(item.name));
       const substitutionPlays = (entry.plays || []).filter(play => play.substitution);
-      const subInPlay = substitutionPlays.find(play => /in|on/.test(String(play.type || play.text || "").toLowerCase()));
-      const subOutPlay = substitutionPlays.find(play => /out|off/.test(String(play.type || play.text || "").toLowerCase()));
+      const subInPlay = substitutionPlays[0] || null;
+      const subOutPlay = substitutionPlays[substitutionPlays.length - 1] || null;
       const subIn = entry.subbedIn && typeof entry.subbedIn === "object" && entry.subbedIn.didSub
         ? parseEventMinute(entry.subbedIn.clock)
         : entry.subbedIn === true ? parseEventMinute(subInPlay?.clock) : null;
