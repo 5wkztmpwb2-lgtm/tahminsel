@@ -175,6 +175,10 @@ assert.match(html, /function buildHalfTimeFullTimeMarket\(match, rows, feature, 
 assert.match(html, /function buildGoalDistribution\(match, rows, feature\)/, "Gol bahisleri ortak skor dağılımından üretilmeli.");
 assert.match(html, /calculateGoalModel\(match, rows, feature, goalDistribution\)/, "Maç sonucu, KG ve toplam gol ortak dağılımı kullanmalı.");
 assert.match(html, /buildHalfTimeFullTimeMarket\(match, rows, feature, goalDistribution\)/, "İY/MS dokuz sonucu ortak skor dağılımından hesaplanmalı.");
+
+assert.match(html, /function buildCorrectScoreMarket\(match, rows, half, distribution\)/, "Doğru skor pazarları ortak dağılımı kullanmalı.");
+assert.match(html, /function buildHalfResultMarket\(match, rows, half, distribution\)/, "İlk ve ikinci yarı maç sonucu ortak dağılımı kullanmalı.");
+assert.match(html, /Model · KG Var ve 3\.5 Üst/, "KG ve üst kombine gol pazarı ortak dağılımdan üretilmeli.");
 assert.match(html, /Model · Her İki Yarıda Karşılıklı Gol/, "Her iki yarıda KG ortak modelden üretilmeli.");
 assert.match(html, /Model · Her İki Yarıda 1\.5 Üst/, "Her iki yarıda 1.5 üst ortak modelden üretilmeli.");
 
