@@ -1528,7 +1528,7 @@ function getOddsMarkets(match, modelMarkets) {
       for (const sourceOutcome of sourceMarket.outcomes || []) {
         const point = sourceOutcome.point ?? null;
         const marketName = sourceMarket.name || sourceMarket.key;
-        const key = [sourceMarket.key, marketName, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
+        const key = [sourceMarket.key, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
         if (!aggregate.has(key)) aggregate.set(key, {
           marketKey: sourceMarket.key,
           marketName,
@@ -1549,7 +1549,7 @@ function getOddsMarkets(match, modelMarkets) {
 
   const averagedMarkets = new Map();
   for (const entry of aggregate.values()) {
-    const marketIdentity = `${entry.marketKey}|${entry.marketName}`;
+    const marketIdentity = entry.marketKey;
     if (!averagedMarkets.has(marketIdentity)) averagedMarkets.set(marketIdentity, { key: entry.marketKey, name: entry.marketName, outcomes: [] });
     const prices = [...entry.prices.values()];
     averagedMarkets.get(marketIdentity).outcomes.push({
