@@ -143,7 +143,7 @@ assert.match(html, /function getLeagueCountryFromName\(value\)/, "Kaynak lig ad�
 assert.match(html, /Lig adı doğrulanıyor/, "Bilinmeyen ligler 'Diğer' diye etiketlenmemeli; doğrulama durumu gösterilmeli.");
 assert.match(html, /function getLeague\(match\)[\s\S]*LEAGUE_META\[match\?\.leagueSlug\]/, "Sayısal lig adları merkezi lig kataloğundaki gerçek adla değiştirilmeli.");
 assert.match(html, /BAHİS KATEGORİLERİ/, "Bahis kategorileri seçeneklerden önce gösterilmeli.");
-assert.match(html, /priorityCategories = \["Tümü", "Gol", "KG", "Skor", "Oyuncu", "Takım"/, "Gol, KG, skor, oyuncu ve takım filtreleri bulunmalı.");
+assert.match(html, /priorityCategories = \["Tümü", "İY\/MS", "Gol", "KG", "Skor", "Oyuncu", "Takım"/, "İY/MS, Gol, KG, skor, oyuncu ve takım filtreleri bulunmalı.");
 assert.match(html, /filteredBotGroups/, "Bot tercihleri aktif bahis kategorisine göre gruplanmalı.");
 assert.match(html, /timeMatches\.length/, "Saat başlığında o saatte başlayacak maç sayısı görünmeli.");
 assert.match(html, /<span>\$\{timeMatches\.length\} MAÇ<\/span>/, "Ortak saat grubunun maç sayısı dinamik hesaplanmalı.");
