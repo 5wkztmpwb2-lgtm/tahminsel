@@ -113,6 +113,7 @@ const event = {
 assert.equal(api.sameFixture(archiveMatch, event), true);
 assert.deepEqual(api.extractFinalScore({ home_score: 2, away_score: 1 }), { ft_home: 2, ft_away: 1 });
 assert.deepEqual(api.extractFinalScore({ scores: { full_time: { home: 0, away: 0 } } }), { ft_home: 0, ft_away: 0 }, "Gerçek 0-0 skoru korunmalı.");
+assert.deepEqual(api.extractFinalScore({ final_score: { home: 2, away: 3 } }), { ft_home: 2, ft_away: 3 }, "Alternatif final skor alanı okunmalı.");
 assert.equal(api.extractFinalScore({ home_score: null, away_score: 1 }), null, "Eksik skor tamamlanmış gibi yazılmamalı.");
 const bootstrappedRows = [];
 const bootstrapped = api.ensureHistoryRow(bootstrappedRows, {
