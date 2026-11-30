@@ -943,7 +943,7 @@ function getDirectMatchIdentity(match) {
   if (/^futbol[- ]genel$/i.test(String(country).trim())) {
     const identityHint = (String(match?.leagueSlug || "") + " " + rawLeague).toLocaleLowerCase("tr");
     if (/afc|asya/.test(identityHint)) country = "Asya";
-    else if (/uluslararasi|dunya.?kupasi|world.?cup/.test(identityHint)) country = "Uluslararası";
+    else if (/uluslararasi|dunya.?kup|world.?cup|fifa.*qualif|kadinlar.*kup|women.*world.?cup/.test(identityHint)) country = "Uluslararası";
     else country = "";
   }
   let league = meta.name || meta.league || rawLeague;
