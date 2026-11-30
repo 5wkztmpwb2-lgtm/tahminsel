@@ -56,6 +56,9 @@ async function main() {
     await probeEndpoint("GetPreBulten CDN selected events", "https://cdnbulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=" + ids);
     await probeEndpoint("GetPreBulten SG selected events", "https://bulten.nesine.com/api/bulten/v2/Bulten/GetPreBulten?sportId=1&nsnIds=" + ids);
   }
+  await probeEndpoint("Legacy GetPreBulten SG", "https://bulten.nesine.com/api/bulten/GetPreBulten?sportId=1&nsnIds=-1");
+  await probeEndpoint("Legacy GetPreBulten CDN", "https://cdnbulten.nesine.com/api/bulten/GetPreBulten?sportId=1&nsnIds=-1");
+  await probeEndpoint("GetOutcomeGroupFilters", "https://bulten.nesine.com/api/bulten/GetOutcomeGroupFilters?sportId=1");
   const scripts = [...html.matchAll(/<script[^>]+src=["\']([^"\']+)["\']/gi)]
     .map(match => new URL(match[1], PAGE).href)
     .filter((url, index, all) => all.indexOf(url) === index).slice(0, 80);
