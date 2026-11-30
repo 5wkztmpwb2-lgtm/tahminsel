@@ -74,12 +74,23 @@ function main() {
     { events: liveEvents }
   ]);
 
+  const baseline = buildPlayerInsights(latest, sofa, espn);
   const output = buildPlayerInsights(latest, { ...sofa, events: merged.events }, []);
+  output.source = "SofaScore + ESPN + Livesport public historical player data";
+  const affectedTeamKeys = new Set(liveEvents.flatMap(event => [normalize(event.home), normalize(event.away)]));
+  const teamImprovements = [...affectedTeamKeys].map(key => ({
+    team: output.teams[key]?.team || baseline.teams[key]?.team || key,
+    matchesBefore: baseline.teams[key]?.matchesAnalyzed || 0,
+    matchesAfter: output.teams[key]?.matchesAnalyzed || 0,
+    playersBefore: baseline.teams[key]?.playerSamples || 0,
+    playersAfter: output.teams[key]?.playerSamples || 0
+  })).filter(item => item.matchesAfter > item.matchesBefore || item.playersAfter > item.playersBefore);
   output.source = "SofaScore + ESPN + Livesport public historical player data";
   output.livesport = {
     sourceEventsWithPlayers: liveEvents.length,
     mergedIntoExistingMatches: merged.counts.livesportMerged,
-    addedAsNewMatches: merged.counts.livesportAdded
+    addedAsNewMatches: merged.counts.livesportAdded,
+    teamImprovements
   };
   const available = Object.values(output.matches).filter(item => item.available).length;
   const outputFile = path.join(DATA, "player-insights-livesport-test.json");
@@ -93,6 +104,8 @@ function main() {
     upcomingFixtures: output.fixtures,
     fixturesWithPlayerData: available,
     teamCount: output.teamCount,
+    teamImprovements,
+    matchedFixtures: livesport.matchedFixtureDetails || [],
     output: "data/player-insights-livesport-test.json"
   }, null, 2));
 
