@@ -96,6 +96,17 @@ main{max-width:1380px;margin:0 auto;padding:26px clamp(12px,3vw,34px) 54px}
 .hero-metric{display:flex;align-items:baseline;gap:9px}
 .hero-metric strong{font-size:19px;color:#f1d28c;font-variant-numeric:tabular-nums}
 .hero-metric span{font-size:9px;letter-spacing:1.2px;color:#91a6b9;font-weight:800}
+.source-strip{margin:0 0 20px;padding:15px 17px 16px;border:1px solid rgba(126,161,193,.16);border-radius:16px;background:linear-gradient(115deg,rgba(12,25,40,.94),rgba(7,17,29,.94));box-shadow:0 12px 34px rgba(0,0,0,.16)}
+.source-strip-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#9eb2c9;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.source-strip-live{display:flex;align-items:center;gap:7px;color:#7bdcbb;font-size:8px;letter-spacing:1.1px}
+.source-strip-live i{width:6px;height:6px;border-radius:50%;background:#63e0b7;box-shadow:0 0 10px #63e0b7}
+.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.source-card{min-width:0;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid rgba(149,177,211,.12);border-radius:11px;background:rgba(3,11,20,.55)}
+.source-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:rgba(218,180,99,.1);color:#e7c779;font-size:17px}
+.source-card b{display:block;color:#e0eaf5;font-size:10px;letter-spacing:.1px}
+.source-card small{display:block;color:#8fa5bb;font-size:9px;margin-top:4px;line-height:1.35}
+.source-card em{width:6px;height:6px;flex:0 0 6px;margin-left:auto;border-radius:50%;background:#5bd8ad;box-shadow:0 0 9px rgba(91,216,173,.5)}
+.source-card em.pending{background:#e7bd67;box-shadow:0 0 9px rgba(231,189,103,.45)}
 h1{font-size:25px;margin:0 0 8px}
 h2{font-size:21px;margin:12px 0 5px}
 .subtitle{color:var(--muted);font-size:13px;margin-bottom:20px}
@@ -171,6 +182,8 @@ h2{font-size:21px;margin:12px 0 5px}
 .status{font-size:10px;color:#8498af;padding:0 12px 12px;line-height:1.5}
 @media(max-width:760px){
   .layout{grid-template-columns:1fr}
+  .source-grid{grid-template-columns:1fr}
+  .source-card{padding:10px 12px}
   .league-list{display:flex;overflow-x:auto;gap:4px}
   .league{min-width:max-content;width:auto;padding:10px 13px}
   .hero{padding:26px 20px 0;min-height:300px}
@@ -222,7 +235,7 @@ h2{font-size:21px;margin:12px 0 5px}
       <h1>Futbolun verisi.<br><span>Kararın arkasındaki güç.</span></h1>
       <p>Takım performanslarını incele, bahis pazarlarını ayrı ayrı değerlendir ve her tahminin sonucunu arşivde takip et.</p>
       <div class="hero-tags">
-        <span>● 8 LİG</span><span>● GERÇEK ORAN VERİSİ</span><span>● KALICI MAÇ ARŞİVİ</span>
+        <span>● <b id="leagueCount">—</b> LİG</span><span>● GERÇEK ORAN VERİSİ</span><span>● KALICI MAÇ ARŞİVİ</span>
       </div>
     </div>
     <div class="hero-emblem" aria-hidden="true">
@@ -235,6 +248,15 @@ h2{font-size:21px;margin:12px 0 5px}
       <div class="hero-metric"><strong id="fixtureCount">—</strong><span>YAKLAŞAN MAÇ</span></div>
       <div class="hero-metric"><strong id="archiveCount">—</strong><span>ARŞİVDEKİ MAÇ</span></div>
       <div class="hero-metric"><strong id="oddsCount">—</strong><span>ORANLI MAÇ</span></div>
+    </div>
+  </section>
+
+  <section class="source-strip" aria-label="Veri kaynaklarının durumu">
+    <div class="source-strip-heading"><span>TAHMİNSEL VERİ AĞI</span><span class="source-strip-live"><i></i> SİSTEM DURUMU</span></div>
+    <div class="source-grid" id="sourceGrid">
+      <div class="source-card"><span class="source-icon">◉</span><div><b>Fikstür & sonuçlar</b><small>Veri bekleniyor</small></div><em class="source-pulse"></em></div>
+      <div class="source-card"><span class="source-icon">⌁</span><div><b>Maç istatistikleri</b><small>Kontrol ediliyor</small></div><em class="source-pulse"></em></div>
+      <div class="source-card"><span class="source-icon">↗</span><div><b>Gerçek bahis oranları</b><small>Veri bekleniyor</small></div><em class="source-pulse"></em></div>
     </div>
   </section>
 
@@ -269,6 +291,7 @@ let database = {
 };
 let archiveDatabase = { matches: [] };
 let marketOddsData = { results: [] };
+let bsdHealthData = null;
 let selectedLeague = null;
 let selectedMatch = null;
 let selectedCategory = "Tümü";
@@ -1838,6 +1861,8 @@ async function loadData() {
         if (configuredSlugs.length) {
           ALLOWED_LEAGUES = configuredSlugs;
         }
+        const leagueCount = $("leagueCount");
+        if (leagueCount) leagueCount.textContent = configuredSlugs.length;
       }
     } catch (leagueError) {
       console.warn("Merkezi lig listesi yüklenemedi; yerleşik lig listesi kullanılacak.", leagueError);
@@ -1894,6 +1919,15 @@ async function loadData() {
     } catch (availabilityError) {
       console.warn("Pazar kota bilgisi okunamadı.", availabilityError);
     }
+    try {
+      const bsdResponse = await fetch(
+        "data/bsd-api-health.json?time=" + Date.now(),
+        { cache: "no-store" }
+      );
+      bsdHealthData = bsdResponse.ok ? await bsdResponse.json() : null;
+    } catch (bsdError) {
+      bsdHealthData = null;
+    }
     refreshQuotaAlert();
     database = {
       ...data,
@@ -1922,6 +1956,33 @@ async function loadData() {
     $("fixtureCount").textContent = upcomingCount;
     $("archiveCount").textContent = archiveDatabase.matches?.length || 0;
     $("oddsCount").textContent = oddsMatchCount;
+
+    const bsdStatsVerified = Boolean(
+      bsdHealthData?.historicalMatchCheck?.homeStatsAvailable &&
+      bsdHealthData?.historicalMatchCheck?.awayStatsAvailable
+    );
+    const sourceGrid = $("sourceGrid");
+    if (sourceGrid) {
+      const fixtureStatus = database.matches.length
+        ? "Güncel fikstür verisi yüklendi"
+        : "Fikstür verisi bulunamadı";
+      const statsStatus = bsdStatsVerified
+        ? "Geçmiş maç istatistikleri doğrulandı"
+        : "İstatistik doğrulaması bekleniyor";
+      const oddsStatus = oddsMatchCount
+        ? oddsMatchCount + " maç için gerçek oran verisi"
+        : "Şu anda oranlı maç bulunmuyor";
+      sourceGrid.innerHTML = [
+        ["◉", "Fikstür & sonuçlar", fixtureStatus, database.matches.length > 0],
+        ["⌁", "BSD maç istatistikleri", statsStatus, bsdStatsVerified],
+        ["↗", "Gerçek bahis oranları", oddsStatus, oddsMatchCount > 0]
+      ].map(([icon, title, status, active]) =>
+        '<div class="source-card"><span class="source-icon">' + icon +
+        '</span><div><b>' + safe(title) + '</b><small>' + safe(status) +
+        '</small></div><em class="' + (active ? '' : 'pending') +
+        '"></em></div>'
+      ).join("");
+    }
 
     $("loadStatus").textContent =
       `Maç: ${allMatches.length} · ` +
