@@ -25,3 +25,5 @@ jobs:
         run: node --check scripts/provider-registry.js
       - name: Kaynak çakışması ve tekilleştirme testleri
         run: node scripts/test-provider-registry.js
+      - name: FootyStats istatistik normalizasyonu ve oran dışlama testleri
+        run: node scripts/test-footystats-normalizer.js
