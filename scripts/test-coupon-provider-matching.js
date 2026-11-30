@@ -5,10 +5,11 @@ const path = require("node:path");
 const couponEngine = require("./coupon-engine.js");
 
 const source = fs.readFileSync(path.join(__dirname, "update-bot-performance.js"), "utf8");
+const couponMappingDiagnostics = { matches:0, modelPicks:{}, providerRows:{}, sameTypeRows:{}, matchedRows:{}, unmatchedExamples:[] };
 const start = source.indexOf("function oddsPicksFor(match){");
 const end = source.indexOf("\nfunction playerPicksFor", start);
 assert.ok(start >= 0 && end > start, "oddsPicksFor source block must exist");
-const oddsPicksFor = new Function("oddsData", "couponEngine", "norm", "return (" + source.slice(start, end) + ");");
+const oddsPicksForFactory = new Function("oddsData", "couponEngine", "norm", "couponMappingDiagnostics", "return (" + source.slice(start, end) + ");");
 const norm = value => String(value || "").toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
 
@@ -37,7 +38,7 @@ const oddsData = { results:[{
   home:"Home",away:"Away",match:"Home - Away",kickoff,sourceProvider:"Nesine",
   bookmakers:[{name:"Nesine",markets}]
 }]};
-const rows = oddsPicksFor(oddsData,couponEngine,norm)({id:"m1",home:"Home",away:"Away",date:kickoff});
+const rows = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics)({id:"m1",home:"Home",away:"Away",date:kickoff});
 const typeOf = row => couponEngine.classify({market:row.market,market_key:row.marketKey,point:row.point,pick:{selection:row.selection}});
 const picks = type => rows.filter(row=>typeOf(row)===type);
 assert.ok(picks("first_half_btts").some(row=>row.selection==="Var"), "first-half BTTS Var outcome must map");
@@ -52,7 +53,7 @@ assert.equal(couponEngine.allowedCouponSelection("first_half_btts","Yok"),false,
 const picksStart = source.indexOf("function picksFor(match,feature,rows,insights){");
 const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
 assert.ok(picksStart >= 0 && picksEnd > picksStart, "picksFor source block must exist");
-const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","return (" + source.slice(picksStart,picksEnd) + ");")(
+const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","couponMappingDiagnostics","sum","return (" + source.slice(picksStart,picksEnd) + ");")(
   () => ({
     n:10,
     cells:[
@@ -64,7 +65,9 @@ const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","co
   oddsPicksFor(oddsData,couponEngine,norm),
   couponEngine,
   norm,
-  () => "Orta"
+  () => "Orta",
+  couponMappingDiagnostics,
+  fn => fn(dist.cells)
 );
 const matchPicks = picksFor({id:"m1",home:"Home",away:"Away",date:kickoff},null,[],null);
 const modelProviderPicks = matchPicks.filter(row =>
