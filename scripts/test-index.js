@@ -20,6 +20,12 @@ for (const [index, source] of inlineScripts.entries()) {
 
 assert.match(html, /data\/match-archive-lite\.json/, "Hafif arşiv istemciye yüklenmiyor.");
 assert.match(html, /archiveDatabaseLoadedAt >= 6 \* 60 \* 60 \* 1000/, "Büyük arşiv gereksiz yere sık yenileniyor.");
+const healthReport = fs.readFileSync("scripts/report-data-health.js", "utf8");
+assert.match(healthReport, /statsHistoryCoverage/, "Sezonluk istatistik kapsamı arşiv istatistiklerinden ayrı raporlanmıyor.");
+assert.match(healthReport, /halfTimeScore/, "Devre skoru veri kapsamı ölçülmüyor.");
+assert.match(healthReport, /shotsOnTarget/, "İsabetli şut veri kapsamı ölçülmüyor.");
+assert.match(healthReport, /rowsWithAnyMatchStatsPercent/, "Gerçek istatistik içeren sezonluk maç oranı raporlanmıyor.");
+
 const updater = fs.readFileSync("scripts/update-data.js", "utf8");
 assert.match(updater, /writeJSONFile\(ARCHIVE_FILE, archive\)/, "Tam kalıcı arşiv korunmuyor.");
 assert.match(updater, /writeJSONFile\(ARCHIVE_PUBLIC_FILE, publicArchive\)/, "Hafif arşiv üretilmiyor.");
