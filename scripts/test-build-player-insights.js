@@ -62,9 +62,21 @@ assert.equal(homeInsight.goalCandidates[0].goals, 2);
 assert.equal(homeInsight.goalCandidates[0].appearances, 2);
 assert.ok(homeInsight.cardCandidates.some(player => player.name === "Lucas Torreira"));
 assert.ok(homeInsight.assistCandidates.some(player => player.name === "Player Assist"));
+const assistProfile = homeInsight.assistCandidates.find(player => player.name === "Player Assist");
+assert.equal(assistProfile.shotsOnTarget, null, "Eksik isabetli şut verisi sıfıra çevrilmemeli.");
+assert.equal(assistProfile.fouls, null, "Eksik faul verisi sıfıra çevrilmemeli.");
+assert.equal(assistProfile.minutes, 175, "Bilinen dakika değerleri toplanmalı.");
 assert.equal(homeInsight.recentMatches.length, 2);
 assert.equal(homeInsight.recentMatches[0].teamIsHome, true);
 assert.equal(homeInsight.recentMatches[0].highlights[0].player, "Lucas Torreira");
+
+const unknownStatsRecord = require("./build-player-insights.js").playerMatchRecord(
+  { incidents: [] },
+  { name: "No Stats", statistics: {} }
+);
+assert.equal(unknownStatsRecord.shots, null);
+assert.equal(unknownStatsRecord.shotsOnTarget, null);
+assert.equal(unknownStatsRecord.fouls, null);
 
 const noData = buildPlayerInsights(latest, { events: [] });
 assert.equal(noData.matches["gs-fixture"], undefined, "Oyuncu verisi olmayan maçlar çıktı dosyasına eklenmemeli.");
