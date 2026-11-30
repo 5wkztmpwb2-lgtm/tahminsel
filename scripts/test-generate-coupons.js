@@ -21,6 +21,19 @@ const picks=[
  {matchId:"c",probability:.7,odds:2}
 ];
 const coupon=engine.makeCoupon(picks,"2026-12-01","test");
+const dailyCandidates = Array.from({length:5},(_,i)=>({
+  matchId:"day-one-"+i,home:"Home "+i,away:"Away "+i,league:"Test League",
+  type:"halftime_fulltime",market:"İY/MS",selection:"1/1",
+  probability:.9-i*.05,odds:1.5+i*.5,expectedValue:(.9-i*.05)*(1.5+i*.5)-1,
+  sourceProvider:"Nesine"
+}));
+const dayOneCoupons=engine.generateDailyCoupons(dailyCandidates,"2026-12-01");
+const dayTwoCoupons=engine.generateDailyCoupons(dailyCandidates.map(item=>({...item,matchId:item.matchId.replace("day-one","day-two")})),"2026-12-02");
+assert.ok(dayOneCoupons.length>0);
+assert.ok(dayTwoCoupons.length>0);
+assert.ok(dayOneCoupons.every(item=>item.date==="2026-12-01"));
+assert.ok(dayTwoCoupons.every(item=>item.date==="2026-12-02"));
+
 const settled=engine.settleFromPickResults(coupon,{a:"correct",b:"correct",c:"correct"});
 assert.equal(settled.status,"settled");
 assert.equal(settled.outcome,"won");
