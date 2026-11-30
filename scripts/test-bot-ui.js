@@ -79,4 +79,27 @@ assert.ok(
   "İY/MS sürpriz tercihi gerçek oran kartında işaretlenmeli."
 );
 
+const gradeMarket = {
+  samples: 30,
+  outcomes: [
+    { name: "Var", odds: 2, model_probability: 75 },
+    { name: "Yok", odds: 2, model_probability: 25 }
+  ]
+};
+const strong = ui.getOutcomeAnalysis(gradeMarket, gradeMarket.outcomes[0]);
+const weak = ui.getOutcomeAnalysis(gradeMarket, gradeMarket.outcomes[1]);
+assert.equal(strong.grade, "grade-green");
+assert.equal(strong.stars, "★★★");
+assert.equal(weak.grade, "grade-red");
+assert.equal(weak.stars, "★☆☆");
+assert.ok(strong.comment.length > 20);
+assert.ok(weak.comment.length > 20);
+
+const insufficient = ui.getOutcomeAnalysis(
+  { samples: 4, outcomes: gradeMarket.outcomes },
+  gradeMarket.outcomes[0]
+);
+assert.equal(insufficient.label, "VERİ YETERSİZ");
+assert.ok(insufficient.comment.length > 20);
+
 console.log("BAŞARILI: Bot arayüzü seçim eşleştirme testleri geçti.");
