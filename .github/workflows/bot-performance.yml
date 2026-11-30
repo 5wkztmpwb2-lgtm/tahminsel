@@ -2,20 +2,6 @@ name: Tahminsel Bot Başarı Takibi
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/update-bot-performance.js"
-      - "scripts/coupon-engine.js"
-      - "scripts/generate-coupons.js"
-      - "scripts/nesine-market-odds.js"
-      - "scripts/market-name-repair.js"
-      - "scripts/test-player-bet-performance.js"
-      - ".github/workflows/bot-performance.yml"
-      - "data/latest.json"
-      - "data/match-features.json"
-      - "data/market-odds.json"
-      - "data/player-insights.json"
   schedule:
     - cron: "*/15 * * * *"
 
