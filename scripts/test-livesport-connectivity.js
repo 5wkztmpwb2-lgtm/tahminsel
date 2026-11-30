@@ -114,6 +114,40 @@ async function main() {
           console.log("DETAIL_ERROR", detailFeed, error.message);
         }
       }
+
+      let lineupMatch = null;
+      for (const candidateId of matchIds.slice(0, 12)) {
+        try {
+          const result = await request(BASE + "/x/feed/df_li_1_" + candidateId, {
+            "x-fsign": signature,
+            "Accept": "*/*"
+          });
+          const body = result.text.trim();
+          if (result.status === 200 && body.length > 20 && body !== "0") {
+            lineupMatch = { eventId: candidateId, bytes: Buffer.byteLength(body), sample: body.slice(0, 180) };
+            break;
+          }
+        } catch (_) {}
+      }
+      console.log("LINEUP_SAMPLE", JSON.stringify(lineupMatch || { available: false, checked: Math.min(12, matchIds.length) }));
+
+      try {
+        const playerUrl = "https://1.ds.lsapp.eu/pq_graphql?_hash=epmsd&eventId=" + encodeURIComponent(eventId) + "&providerId=7";
+        const result = await request(playerUrl, {
+          "x-fsign": signature,
+          "Accept": "application/json, text/plain, */*",
+          "Referer": BASE + "/en/"
+        });
+        const body = result.text.trim();
+        console.log("PLAYER_STATS", JSON.stringify({
+          status: result.status,
+          bytes: Buffer.byteLength(body),
+          json: body.startsWith("{") || body.startsWith("["),
+          sample: body.slice(0, 220)
+        }));
+      } catch (error) {
+        console.log("PLAYER_STATS_ERROR", error.message);
+      }
     }
   }
 
