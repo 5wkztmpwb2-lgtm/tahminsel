@@ -2499,9 +2499,9 @@ function renderMatch() {
       return '<section class="player-insight-team"><div class="player-insight-team-title">' + safe(team.team) + ' · ' + Number(team.matchesAnalyzed || 0) + ' maç incelendi</div>' +
         groups.map(([heading, players, probabilityKey, kind]) => players.length
           ? '<div class="player-insight-group"><b>' + heading + '</b><div class="player-insight-candidates">' +
-            players.map(player => {
-              const hasProbability = Number.isFinite(player[probabilityKey]);
-              const probabilityLabel = hasProbability ? '%' + Number(player[probabilityKey]).toFixed(1) : 'OLAY KAYDI';
+            players.slice(0, 1).map(player => {
+              const finalPlayer = players[0] === player;
+              const probabilityLabel = 'BOTUN SON SEÇİMİ';
               const detail = player.eventOnly
                 ? 'Son ' + team.matchesAnalyzed + ' takım maçındaki olaylar · ' + player.goals + ' gol · ' + player.assists + ' asist · ' + (player.yellowCards + player.redCards) + ' kart · süre verisi yok, yüzde hesaplanmadı'
                 : 'Son ' + player.appearances + ' maç · ' + player.goals + ' gol · ' + player.assists + ' asist · ' + (player.yellowCards + player.redCards) + ' kart';
@@ -2740,7 +2740,7 @@ ${
 <section class="bot-overview">
   <!-- BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ: tüm tercihleri kategori çatısı altında tut -->
   <div class="bot-overview-heading"><span class="bot-spark">✦</span>BAHİS BOTU TERCİHLERİ</div>
-  \${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + (decision.pick ? '<div class="bot-overview-final-label">BOTUN SON SEÇİMİ</div><div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div>' + (decision.pick.surpriseCandidate || decision.surpriseCandidate ? '<div class="bot-overview-surprise">✦ SÜRPRİZ ADAYI</div>' : '') + '<div class="bot-overview-status ' + (decision.valueQualified ? 'qualified' : '') + '">' + (decision.pick.modelOnly ? 'MODEL TERCİHİ · GERÇEK ORAN YOK' : decision.valueQualified ? 'ORAN AVANTAJI BULUNDU' : 'MODELİN TERCİHİ') + '</div>' : '<div class="bot-overview-no-pick">SON SEÇİM YOK · ' + safe(decision.reason || "Yeterli veri bulunamadı") + '</div>') + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
+  \${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + (decision.pick ? '<div class="bot-overview-final-label">BOTUN SON SEÇİMİ</div><div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div>' : '<div class="bot-overview-no-pick">SON SEÇİM YOK</div>') + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
   ${playerInsightHtml}
 </section>
 
