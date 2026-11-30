@@ -32,6 +32,9 @@ assert.match(updater, /Date\.now\(\) - lastAttempt >= ARCHIVE_STATS_RETRY_DAYS/,
 assert.match(updater, /lastStatisticsAttemptAt:\s*result\.statistics\?\.fetchedAt/, "Başarılı ama boş ESPN yanıtlarının deneme zamanı kaydedilmiyor.");
 assert.match(updater, /writeJSONFile\(ARCHIVE_FILE, archive\)/, "Tam kalıcı arşiv korunmuyor.");
 assert.match(updater, /writeJSONFile\(ARCHIVE_PUBLIC_FILE, publicArchive\)/, "Hafif arşiv üretilmiyor.");
+assert.match(updater, /MATCH_POOL_DIR/, "Bağımsız maç veri havuzu klasörü oluşturulmuyor.");
+assert.match(updater, /relativePath/, "Her biten maç için ayrı JSON kayıt yolu oluşturulmuyor.");
+assert.match(updater, /matchPoolIndex/, "Bağımsız maç kayıtları için dizin manifestosu oluşturulmuyor.");
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
 assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\| null/, "Arşiv istatistikleri korunmuyor.");
 assert.match(html, /72 \* 60 \* 60 \* 1000/, "Yaklaşan maç listesi kayan 72 saatlik pencereyi kullanmıyor.");
@@ -63,7 +66,13 @@ assert.match(html, /visibleSelectionName/, "Oyuncu bahislerinde oyuncu adı gör
 assert.match(html, /const visibleSelectionName = selectionName/, "Türkçe bahis seçimi görüntüleme değişkenine aktarılmıyor.");
 assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana aktarılmıyor.");
 assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
-assert.doesNotMatch(html, /getOutcomeComment\(market, outcome\)/, "Bahis seçeneğinde açıklama metni gösterilmemeli.");
+assert.match(html, /getOutcomeAnalysis\(market, outcome\)/, "Her bahis seçeneğinde botun yıldızlı yorumu gösterilmeli.");
+assert.match(html, /bot-grade-line/, "Bahis seçeneklerinde yıldız ve karar seviyesi görünmeli.");
+assert.match(html, /grade-green/, "Güçlü seçimler yeşil renkle ayrılmalı.");
+assert.match(html, /grade-black/, "Dengeli seçimler siyah/altın renkle ayrılmalı.");
+assert.match(html, /grade-red/, "Zayıf seçimler kırmızı renkle ayrılmalı.");
+assert.doesNotMatch(html, /setMatchView\(['"]played['"]\)/, "Oynanmış maçlar için ekran filtresi bulunmamalı.");
+assert.match(html, /const matches = upcoming;/, "Ana ekranda yalnızca yaklaşan maçlar gösterilmeli.");
 assert.match(html, /Seçim üretilemedi/, "Veri yetersizliğinde sahte tahmin yerine durum gösterilmeli.");
 
 
