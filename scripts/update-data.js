@@ -206,6 +206,8 @@ async function getMatches(league, date) {
       id: `${league.slug}-${event.id}`,
       eventId: String(event.id),
       league: league.country ? `${league.country} · ${league.name}` : league.name,
+      leagueName: league.name || null,
+      country: league.country || null,
       leagueSlug: league.slug,
 
       home: home.team?.displayName || home.team?.name || "",
