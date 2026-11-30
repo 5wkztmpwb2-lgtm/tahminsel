@@ -37,6 +37,8 @@ jobs:
           node-version: 20
       - name: Bot tercihlerini kaydet ve sonuçları işle
         run: node scripts/update-bot-performance.js
+      - name: Yayın öncesi veri bütünlüğü doğrulaması
+        run: node scripts/validate-data.js data
       - name: Merkezi performans verisini kaydet
         run: |
           git config user.name "github-actions[bot]"
