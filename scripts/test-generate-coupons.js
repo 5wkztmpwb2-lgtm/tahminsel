@@ -9,6 +9,8 @@ assert.match(source,/status === "pending"/);
 assert.match(source,/status === "settled"/);
 assert.match(source,/Math\.abs\(Date\.parse\(row\.kickoff\) - Date\.parse\(match\.date\)\) <= 4 \* 60 \* 60 \* 1000/,"Aynı maçın saat dilimi biçimleri farklıysa model tercihi kupon adayından düşmemeli.");
 assert.match(source,/TAHMİNSEL KUPON ADAY TEŞHİSİ/);
+assert.match(source,/function countryFromLeague\(/,"Kupon ülke etiketi lig bilgisinden çözülebilmeli.");
+assert.match(source,/for \(const collection of \[store\.coupons, store\.archive\]\)/,"Hazır ve arşiv kuponlarının eksik ülke metadatası seçimleri değiştirmeden tamamlanmalı.");
 assert.match(source,/7 \* 24 \* 60 \* 60 \* 1000/,"Kuponlar sadece bugüne değil, sonraki yedi günlük fikstür penceresine de hazırlanmalı.");
 assert.match(source,/candidatesByDate\.get\(day\)/,"Her kupon aynı günün maçlarından oluşturulmalı.");
 assert.match(source,/generateDailyCoupons\(dayCandidates, day\)/);
