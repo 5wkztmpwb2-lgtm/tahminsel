@@ -2875,7 +2875,7 @@ function renderPerformance() {
   const settled = rows.filter(row => row.status === "settled");
   const correct = settled.filter(row => row.result === "correct").length;
   const wrong = settled.filter(row => row.result === "wrong").length;
-  const accuracy = settled.length ? (correct * 100 / settled.length).toFixed(2) : "0.00";
+  const accuracy = settled.length ? "%" + (correct * 100 / settled.length).toFixed(2) : "—";
   const groups = new Map();
   rows.forEach(row => {
     const key = [row.marketKey, row.point ?? ""].join("|");
@@ -2895,7 +2895,7 @@ function renderPerformance() {
       <h2>BOT BAŞARI YÜZDESİ</h2>
       <div class="notice">Botun maç başlamadan kaydedilen nihai tercihleri takip edilir. Maç sonucu henüz doğrulanmayan tercihler başarı hesabına katılmaz.</div>
       <div class="bot-overview-grid" style="margin:16px 0">
-        <div class="bot-overview-card"><div class="bot-overview-market">GENEL BAŞARI</div><div class="bot-overview-pick">% ${accuracy}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">GENEL BAŞARI</div><div class="bot-overview-pick">${accuracy}</div></div>
         <div class="bot-overview-card"><div class="bot-overview-market">DOĞRU TERCİH</div><div class="bot-overview-pick">${correct}</div></div>
         <div class="bot-overview-card"><div class="bot-overview-market">YANLIŞ TERCİH</div><div class="bot-overview-pick">${wrong}</div></div>
         <div class="bot-overview-card"><div class="bot-overview-market">SONUÇ BEKLEYEN</div><div class="bot-overview-pick">${rows.filter(row=>row.status==="pending").length}</div></div>
