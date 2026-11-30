@@ -252,11 +252,22 @@ function loadEspnEvents() {
         id: player.playerId || null,
         name: player.player || "",
         team: player.team || "",
-        minutes: num(statistics.minutesPlayed ?? statistics.minutes),
+        started: player.started ?? undefined,
+        minutes: num(player.minutes ?? statistics.minutesPlayed ?? statistics.minutes),
         statistics
       };
     }).filter(player => player.name && player.team);
-    if (!players.length) continue;
+    const incidents = (match?.statistics?.playerEvents || []).map(event => ({
+      type: event.type || "",
+      incidentType: event.type || "",
+      class: event.type || "",
+      minute: event.minute ?? null,
+      player: event.player || null,
+      assist: event.assist || null,
+      isHome: typeof event.isHome === "boolean" ? event.isHome : null,
+      text: event.text || ""
+    }));
+    if (!players.length && !incidents.length) continue;
     events.push({
       id: "espn-" + match.id,
       date: match.date,
@@ -265,7 +276,7 @@ function loadEspnEvents() {
       homeScore: match.homeScore,
       awayScore: match.awayScore,
       players,
-      incidents: []
+      incidents
     });
   }
   return events;
