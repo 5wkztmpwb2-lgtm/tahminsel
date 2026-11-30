@@ -392,6 +392,33 @@ for(const row of file.snapshots){
  else if(row.status==="settled"&&row.result==="wrong")group.wrong++;
  else group.pending++;
 }
+function performanceCategory(row){
+ const value=norm([row.marketKey,row.settlementMarketKey,row.market,row.description,row.selection].join(" "));
+ if(/player|oyuncu|anytimegoalscorer|firstgoalscorer|lastgoalscorer|playergoals|playerassists|playercards|player shots|oyuncugol|oyuncuasist|oyuncukart/.test(value))return "Oyuncu Bahisleri";
+ if(/corner|korner/.test(value))return "Korner";
+ if(/yellowcard|redcard|totalcards|cards|kart|booking|bookings/.test(value))return "Kart";
+ if(/shotsontarget|shotsongoal|totalshots|shots|sut/.test(value))return "Şut";
+ if(/foul|faul/.test(value))return "Faul";
+ if(/offside|ofsayt/.test(value))return "Ofsayt";
+ if(/throwin|tac/.test(value))return "Taç";
+ if(/goalkick|save|kurtaris/.test(value))return "Kaleci / Kale Vuruşu";
+ if(/goal|gol|btts|correct_score|iyms|half|result|h2h|doublechance|totals/.test(value))return "Gol ve Maç Sonucu";
+ return "Diğer Bahisler";
+}
+const categoryGroups=new Map();
+for(const row of file.snapshots){
+ const category=performanceCategory(row);
+ if(!categoryGroups.has(category))categoryGroups.set(category,{category,total:0,correct:0,wrong:0,pending:0});
+ const group=categoryGroups.get(category);
+ group.total++;
+ if(row.status==="settled"&&row.result==="correct")group.correct++;
+ else if(row.status==="settled"&&row.result==="wrong")group.wrong++;
+ else group.pending++;
+}
+const categoryStats=[...categoryGroups.values()].map(group=>({
+ ...group,settled:group.correct+group.wrong,
+ accuracy:group.correct+group.wrong?Number((group.correct*100/(group.correct+group.wrong)).toFixed(2)):null
+})).sort((a,b)=>b.total-a.total);
 const marketStats=[...performanceGroups.values()].map(group=>({
  ...group,
  accuracy:group.correct+group.wrong?Number((group.correct*100/(group.correct+group.wrong)).toFixed(2)):null
@@ -403,7 +430,7 @@ const recent=[...file.snapshots].sort((a,b)=>String(b.createdAt||"").localeCompa
  sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,
  status:row.status,result:row.result||null,finalScore:row.finalScore||null,createdAt:row.createdAt
 }));
-write("bot-performance-summary.json",{version:1,generatedAt:file.generatedAt,summary:file.summary,marketStats,recent});
+write("bot-performance-summary.json",{version:2,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent});
 write("bot-performance.json",file);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
