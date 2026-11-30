@@ -735,5 +735,27 @@ const splitDecisions = Bot.analyzeMarkets(splitSources);
 assert.equal(splitDecisions.length, 2);
 assert.deepEqual(splitDecisions.map(item => item.sourceProvider).sort(), ["Nesine", "iddaa"]);
 
-console.log("BAŞARILI: 29 bot kontrolü tamamlandı.");
+// 23. Ana fikstür ve oran sağlayıcısı lig slug'ları farklıysa doğrulanmış kaynak eşleşmesi kullanılmalı.
+const alternateLeaguePick = Bot.joinModelAndOdds([], {
+  results: [{
+    sourceProvider: "Nesine",
+    league: "nesine-england-pl",
+    match: "Arsenal - Manchester City",
+    bookmakers: [{
+      name: "Nesine",
+      markets: [{
+        key: "nesine_market_alt_league",
+        name: "Alternatif Lig Pazar Testi",
+        outcomes: [
+          { name: "1", price: 1.9 },
+          { name: "2", price: 2.1 }
+        ]
+      }]
+    }]
+  }]
+}, { ...match, oddsSourceLeagues: ["nesine-england-pl"] });
+assert.equal(alternateLeaguePick.length, 1);
+assert.equal(alternateLeaguePick[0].sourceProvider, "Nesine");
+
+console.log("BAŞARILI: 30 bot kontrolü tamamlandı.");
 
