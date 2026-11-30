@@ -131,7 +131,7 @@ async function main() {
       }
       console.log("LINEUP_SAMPLE", JSON.stringify(lineupMatch || { available: false, checked: Math.min(40, matchIds.length) }));
 
-      let playerStatsSample = null;
+      let playerStatsSample = null;\n      let playerStatsDetail = null;
       for (const candidateId of matchIds.slice(0, 24)) {
         try {
           const playerUrl = "https://1.ds.lsapp.eu/pq_graphql?_hash=epmsd&eventId=" + encodeURIComponent(candidateId) + "&providerId=7";
@@ -152,8 +152,11 @@ async function main() {
               status: result.status,
               bytes: Buffer.byteLength(body),
               statEntries: entries.length,
-              ratings: ratings.length,
-              sample: body.slice(0, 220)
+              ratings: ratings.length
+            };
+            playerStatsDetail = {
+              firstEntry: entries[0] || null,
+              firstRating: ratings[0] || null
             };
             break;
           }
@@ -164,7 +167,7 @@ async function main() {
         checked: Math.min(24, matchIds.length),
         note: "No player-stat entries or ratings found in this sample."
       }));
-      if (playerStatsSample) {
+      console.log("PLAYER_STATS_FIELDS", JSON.stringify(playerStatsDetail));\n      if (playerStatsSample) {
         for (const projectId of [1, 2]) {
           try {
             const lineupUrl = "https://1.ds.lsapp.eu/pq_graphql?_hash=dlie2&eventId=" + encodeURIComponent(playerStatsSample.eventId) + "&projectId=" + projectId;
@@ -185,7 +188,7 @@ async function main() {
               eventKeys: Object.keys(eventDetail || {}),
               participants: (eventDetail?.eventParticipants || []).slice(0, 2).map(item => ({
                 keys: Object.keys(item || {}),
-                sample: JSON.stringify(item).slice(0, 700)
+                sample: JSON.stringify(item).slice(0, 700),\n                firstPlayer: item?.lineup?.players?.[0] || null
               }))
             }));
           } catch (error) {
