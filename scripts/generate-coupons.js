@@ -3,9 +3,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const engine = require("./coupon-engine.js");
 const DATA = path.join(process.cwd(), "data");
-const read = (name, fallback) => fs.existsSync(path.join(DATA, name))
-  ? JSON.parse(fs.readFileSync(path.join(DATA, name), "utf8"))
-  : fallback;
+const { readJson } = require("./performance-storage.js");
+const read = (name, fallback) => readJson(DATA, name, fallback);
 const write = (name, value) => fs.writeFileSync(path.join(DATA, name), JSON.stringify(value) + "\n");
 const dateInIstanbul = date => {
   const parts = new Intl.DateTimeFormat("en-US", {
