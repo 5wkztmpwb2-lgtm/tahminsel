@@ -236,20 +236,20 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
       ...eventOnlyProfiles.filter(player => player.goals > 0)
     ].sort((a, b) =>
       ((b.goalProbability ?? b.goals * 10) - (a.goalProbability ?? a.goals * 10))
-    ).slice(0, 3);
+    ).slice(0, 4);
     const assistCandidates = [
       ...profiles.filter(player => player.assists > 0 || player.assistProbability >= 8),
       ...eventOnlyProfiles.filter(player => player.assists > 0)
     ].sort((a, b) =>
       ((b.assistProbability ?? b.assists * 10) - (a.assistProbability ?? a.assists * 10))
-    ).slice(0, 3);
+    ).slice(0, 4);
     const cardCandidates = [
       ...profiles.filter(player => player.yellowCards + player.redCards > 0 || player.fouls >= 4),
       ...eventOnlyProfiles.filter(player => player.yellowCards + player.redCards > 0)
     ].sort((a, b) =>
       ((b.cardProbability ?? (b.yellowCards + b.redCards) * 10) -
        (a.cardProbability ?? (a.yellowCards + a.redCards) * 10))
-    ).slice(0, 3);
+    ).slice(0, 4);
 
     const recentMatches = history.slice(0, 3).map(event => {
       const teamIsHome = normalize(event.home) === teamKey;
