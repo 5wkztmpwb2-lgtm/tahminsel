@@ -4,7 +4,8 @@ const assert = require("node:assert/strict");
 const {
   buildMarketGroupIndex,
   marketGroupName,
-  backfillStoredMarketNames
+  backfillStoredMarketNames,
+  countryFromLeagueName
 } = require("./nesine-market-odds.js");
 
 const index = buildMarketGroupIndex({
@@ -22,6 +23,9 @@ const index = buildMarketGroupIndex({
 });
 assert.equal(marketGroupName(index.get("91")), "Maç Sonucu");
 assert.equal(marketGroupName(index.get("604")), "İlk Yarı / Maç Sonucu");
+assert.equal(countryFromLeagueName("Kadınlar Dünya Kup. Ön Eleme Gr."), "Uluslararası",
+  "Kadınlar Dünya Kupası eleme grupları uluslararası olarak sınıflandırılmalı.");
+
 assert.equal(marketGroupName(index.get("821")), "Toplam Korner",
   "Pazar sözlüğü anahtarı farklı alanda döndürülürse MST takma adıyla da bulunmalı.");
 
