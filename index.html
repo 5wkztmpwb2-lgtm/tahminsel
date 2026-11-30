@@ -703,6 +703,16 @@ function isWithinUpcomingWindow(match) {
     kickoff <= windowEnd;
 }
 
+function isArchivedMatch(match) {
+  const archivedMatches = Array.isArray(archiveDatabase.matches)
+    ? archiveDatabase.matches
+    : [];
+  const id = String(match?.id ?? "");
+  return Boolean(id) && archivedMatches.some(item =>
+    String(item?.id ?? "") === id
+  );
+}
+
 function getLeague(match) {
   return match.league || match.leagueSlug || "Diğer";
 }
@@ -2072,6 +2082,7 @@ function renderMatches() {
 
   const upcoming = all
     .filter(match =>
+      !isArchivedMatch(match) &&
       !isMatchCompleted(match) &&
       isWithinUpcomingWindow(match)
     )
@@ -2520,7 +2531,9 @@ async function loadData() {
 
     const allMatches = getMatches();
     const upcomingCount = allMatches.filter(match =>
-      !isMatchCompleted(match) && isWithinUpcomingWindow(match)
+      !isArchivedMatch(match) &&
+      !isMatchCompleted(match) &&
+      isWithinUpcomingWindow(match)
     ).length;
     const oddsMatchCount = Array.isArray(marketOddsData.results)
       ? marketOddsData.results.length
