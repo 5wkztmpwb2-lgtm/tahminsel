@@ -2486,8 +2486,12 @@ function renderMatch() {
     }];
   });
 
-  // Only markets actually returned by the provider are displayed.
-  const visibleMarkets = bookmakerMarkets;
+  // Gerçek sağlayıcı pazarları aynen korunur. Sağlayıcıda İY/MS oranı yoksa
+  // dokuz sonuçlu doğrulanmış model pazarı da görünür; oran alanı boş kalır.
+  const visibleMarkets = [
+    ...bookmakerMarkets,
+    ...modelOnlyMarkets.filter(market => market.market_key === "halftime_fulltime")
+  ];
 
   const botDecisions = TahminselBotUI.getDecisions(
     match,
