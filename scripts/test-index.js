@@ -106,4 +106,17 @@ assert.doesNotMatch(html, /rows\.length < 8|rows\.length < 20|estimate\.nHome < 
 assert.match(html, /home\.n < 1/, "Model mevcut tek takım geçmişiyle de hesap yapabilmeli.");
 
 
+assert.match(html, /data\/match-features\.json/, "İstatistik özellik dosyası arayüze bağlanmıyor.");
+assert.match(html, /featureDatabaseLoadedAt >= 6 \* 60 \* 60 \* 1000/, "İstatistik profilleri gereksiz yere sık indiriliyor.");
+assert.match(html, /TAHMİNSEL İSTATİSTİK MOTORU/, "Maç detayında gelişmiş istatistik paneli yok.");
+assert.match(html, /venueLast10/, "İç saha ve deplasman profilleri gösterilmiyor.");
+assert.match(html, /navigator\.serviceWorker\.register\("\.\/sw\.js"\)/, "Uygulama çevrimdışı/PWA desteğini kaydetmiyor.");
+assert.match(html, /id="installApp"/, "Mobil uygulama yükleme kontrolü bulunmuyor.");
+const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+assert.equal(manifest.name, "Tahminsel | Football Intelligence");
+assert.ok(manifest.icons.some(icon => icon.src.includes("tahminsel-icon.svg")));
+const serviceWorker = fs.readFileSync("sw.js", "utf8");
+assert.match(serviceWorker, /caches\.open\(VERSION\)/, "PWA önbellek sistemi bulunmuyor.");
+assert.match(serviceWorker, /request\.mode === "navigate"/, "Çevrimdışı sayfa açılış desteği bulunmuyor.");
+
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
