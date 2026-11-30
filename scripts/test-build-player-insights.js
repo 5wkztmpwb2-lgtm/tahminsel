@@ -81,7 +81,9 @@ const eventOnly = buildPlayerInsights(latest, { events: [] }, [{
 }]);
 assert.equal(eventOnly.matches["gs-fixture"].available, true);
 const eventOnlyHome = eventOnly.teams[eventOnly.matches["gs-fixture"].homeKey];
-assert.equal(eventOnlyHome.goalCandidates.length, 0);
+assert.equal(eventOnlyHome.goalCandidates[0].name, "Unknown Lineup Player");
+assert.equal(eventOnlyHome.goalCandidates[0].eventOnly, true);
+assert.equal(eventOnlyHome.goalCandidates[0].goalProbability, null);
 assert.equal(eventOnlyHome.recentMatches[0].highlights[0].player, "Unknown Lineup Player");
 
 // ESPN maç arşivinden gelen oyuncu istatistikleri de aynı analiz motoruna girmeli.
