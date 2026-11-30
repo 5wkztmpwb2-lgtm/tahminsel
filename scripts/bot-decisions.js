@@ -615,14 +615,13 @@
         const expected = fallback.outcomeCount;
         const hasUsableOdds = joined.some(item =>
           item.market_key === fallback.market_key &&
-          normalize(item.name) === normalize(fallback.name) &&
           sameNumber(item.point ?? null, fallback.point ?? null) &&
-          isFresh(item.updatedAt, DEFAULTS) &&
           item.outcomes.length === expected &&
           item.outcomes.every(outcome =>
             num(outcome.odds) > 1 &&
             probability(outcome.model_probability) !== null
-          )
+          ) &&
+          isFresh(item.updatedAt, DEFAULTS)
         );
         if (!hasUsableOdds) joined.push(fallback);
       }
