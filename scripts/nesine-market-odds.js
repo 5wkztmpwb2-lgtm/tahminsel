@@ -296,7 +296,7 @@ function backfillStoredMarketNames(rows, marketGroups, observedNames = new Map()
         const match = String(market.key || "").match(/^nesine_market_(.+)$/);
         if (!match) continue;
         const group = marketGroups.get(match[1]);
-        const name = fallbackMarketName(match[1]) || marketGroupName(group);
+        const name = observedNames.get(match[1]) || fallbackMarketName(match[1]) || marketGroupName(group);
         if (name && (!market.name || isGenericMarketName(market.name))) {
           market.name = name;
           updated++;
