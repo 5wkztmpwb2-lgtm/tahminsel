@@ -89,7 +89,7 @@ function oddsPicksFor(match){
      const sourceProvider=String(result.sourceProvider||"unknown");
      const sourceBookmaker=String(book.name||book.key||sourceProvider);
      const sourceMarketKey=String(market.key||market.name||"unknown");
-     let point=best.item.point;
+     const point=best.item.point;
      const normalizedName=clean(best.item.name);
      let selection=best.item.name;
      if(["yes","var","evet"].includes(normalizedName))selection="Var";
@@ -105,7 +105,6 @@ function oddsPicksFor(match){
      const isAwayFirstHalfGoals=/deplasman1yari|away1sthalf/.test(normalizedMarketName);
      const isBothHalvesBtts=/1yarive2yari(da)?karsilikligol|bothhalvesbtts/.test(normalizedMarketName);
      if(isHomeFirstHalfGoals||isAwayFirstHalfGoals){
-      point=null;
       if(/^(ust|over)/.test(normalizedName))selection="Var";
       else if(/^(alt|under)/.test(normalizedName))selection="Yok";
      }
