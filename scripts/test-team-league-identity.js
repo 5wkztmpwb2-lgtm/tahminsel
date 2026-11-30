@@ -44,7 +44,7 @@ const womensWorldCup = api.getDirectMatchIdentity({
   home: "Özbekistan (K)",
   away: "Gana (K)"
 });
-assert.equal(women'sWorldCup.country, "Uluslararası",
+assert.equal(womensWorldCup.country, "Uluslararası",
   "Dünya Kupası eleme grupları tek bir ülkeye ait lig gibi gösterilmemeli.");
 assert.equal(api.normalizeTeam("Liverpool FC"), "liverpool");
 assert.equal(api.normalizeTeam("Dundee FC"), "dundee");
