@@ -108,6 +108,7 @@ function oddsPicksFor(match){
       else if(/^(alt|under)/.test(normalizedName))selection="Yok";
      }
      if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(normalizedName))selection="Var";
+     else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(normalizedName))selection="Yok";
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
      const outputRow = {
       marketKey:"odds:"+sourceMarketKey,
@@ -144,6 +145,7 @@ function oddsPicksFor(match){
        else if(/^(alt|under)/.test(candidateName))candidateSelection="Yok";
       }
       if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(candidateName))candidateSelection="Var";
+      else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(candidateName))candidateSelection="Yok";
       const candidateType = couponEngine.classify({
        market:marketName, market_key:"odds:"+sourceMarketKey, point,
        pick:{selection:candidateSelection}
