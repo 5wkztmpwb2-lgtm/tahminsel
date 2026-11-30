@@ -98,9 +98,9 @@ const changed = backfillStoredMarketNames(rows, index);
 assert.equal(changed, 4);
 assert.equal(rows[0].bookmakers[0].markets[0].name, "Maç Sonucu");
 assert.equal(rows[0].bookmakers[0].markets[1].name, "Toplam Korner");
-assert.equal(rows[0].bookmakers[0].markets[3].name, "Oyuncu Bahisleri");
-assert.equal(rows[0].bookmakers[0].markets[4].name, "Maç Özel Bahisleri");
-assert.equal(rows[0].bookmakers[0].markets[2].name, "Korunacak pazar",
+assert.equal(rows[0].bookmakers[0].markets[2].name, "Oyuncu Bahisleri");
+assert.equal(rows[0].bookmakers[0].markets[3].name, "Maç Özel Bahisleri");
+assert.equal(rows[0].bookmakers[0].markets[4].name, "Korunacak pazar",
   "Başka sağlayıcıların pazarları değiştirilmemeli.");
 
 console.log("BAŞARILI: Nesine pazar sözlüğü kimlik eşleştirmesi ve eski pazar adı onarımı geçti.");
