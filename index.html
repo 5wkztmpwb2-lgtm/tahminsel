@@ -1518,9 +1518,6 @@ function getOddsMarkets(match, modelMarkets) {
     for (const sourceMarket of sourceBook.markets || []) {
       for (const sourceOutcome of sourceMarket.outcomes || []) {
         const point = sourceOutcome.point ?? null;
-        if (point !== null && Math.abs(point * 2 - Math.round(point * 2)) > 0.000001) continue;
-        if (["totals", "alternate_totals"].includes(sourceMarket.key) && ![0.5, 1.5, 2.5, 3.5, 5.5].includes(Number(point))) continue;
-        if (["totals_h1", "alternate_totals_h1", "alternate_totals_h2"].includes(sourceMarket.key) && ![0.5, 1.5, 2.5, 3.5].includes(Number(point))) continue;
         const key = [sourceMarket.key, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
         if (!aggregate.has(key)) aggregate.set(key, {
           marketKey: sourceMarket.key,
@@ -1580,8 +1577,12 @@ function getOddsMarkets(match, modelMarkets) {
 
   for (const book of [averageBook]) {
     for (const realMarket of book.markets || []) {
-      const definition = definitions[realMarket.key];
-      if (!definition) continue;
+      const definition = definitions[realMarket.key] || [
+        /corner/i.test(realMarket.key + " " + (realMarket.name || "")) ? "Korner" :
+        /card|booking/i.test(realMarket.key + " " + (realMarket.name || "")) ? "Kart" :
+        /goal|btts|score|total/i.test(realMarket.key + " " + (realMarket.name || "")) ? "Gol" : "Diğer",
+        null
+      ];
 
       const [category, modelName] = definition;
       const groups = new Map();
@@ -1732,7 +1733,7 @@ function getOddsMarkets(match, modelMarkets) {
 
         output.push({
           category,
-          name: displayName || `Gerçek Oran · ${realMarket.key}`,
+          name: displayName || realMarket.name || `Gerçek Oran · ${realMarket.key}`,
           source: "Ortalama piyasa oranı",
           bookmaker: "Ortalama piyasa oranı",
           market_key: realMarket.key,
@@ -2178,7 +2179,8 @@ function renderMatch() {
     }];
   });
 
-  const visibleMarkets = [...bookmakerMarkets, ...modelOnlyMarkets];
+  // Only markets actually returned by the provider are displayed.
+  const visibleMarkets = bookmakerMarkets;
 
   const botDecisions = TahminselBotUI.getDecisions(
     match,
