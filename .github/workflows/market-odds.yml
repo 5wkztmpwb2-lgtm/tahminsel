@@ -74,7 +74,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/market-odds.json data/market-availability.json data/the-odds-api-state.json data/bot-performance.json* data/bot-performance-summary.json data/coupons.json
+          git add data/latest.json data/market-odds.json data/market-availability.json data/the-odds-api-state.json data/bot-performance.json data/bot-performance.json.gz data/bot-performance-summary.json data/coupons.json
           if git diff --cached --quiet; then
             echo "Yeni oran veya pazar verisi yok."
           else
