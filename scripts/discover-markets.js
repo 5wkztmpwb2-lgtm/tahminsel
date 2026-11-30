@@ -47,6 +47,9 @@ async function main() {
     } catch (error) { console.log("NESİNE ENDPOINT HATA", label, error.message); return null; }
   };
   const upcoming = await probeEndpoint("GetUpcomingEvents", "https://bulten.nesine.com/api/bulten/GetUpcomingEvents");
+  for (const host of ["https://cdnbulten.nesine.com/api/bulten", "https://bulten.nesine.com/api/bulten"]) {
+    await probeEndpoint("GetPreBultenDelta " + host, host + "/v2/Bulten/GetPreBultenDelta?sportId=1&oddVersion=0&eventVersion=0&marketVersion=0&nsnIds=-1");
+  }
   const soccerIds = Array.isArray(upcoming && upcoming.d)
     ? upcoming.d.filter(event => Number(event.TYPE) === 1).map(event => event.NID || event.C).slice(0, 25)
     : [];
