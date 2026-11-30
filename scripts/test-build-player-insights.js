@@ -53,16 +53,17 @@ const sofaData = {
 
 const result = buildPlayerInsights(latest, sofaData);
 const fixture = result.matches["gs-fixture"];
+const homeInsight = result.teams[fixture.homeKey];
 assert.ok(fixture);
 assert.equal(fixture.available, true);
-assert.equal(fixture.home.matchesAnalyzed, 2);
-assert.equal(fixture.home.goalCandidates[0].name, "Lucas Torreira");
-assert.equal(fixture.home.goalCandidates[0].goals, 2);
-assert.equal(fixture.home.goalCandidates[0].appearances, 2);
-assert.ok(fixture.home.cardCandidates.some(player => player.name === "Lucas Torreira"));
-assert.ok(fixture.home.assistCandidates.some(player => player.name === "Player Assist"));
-assert.equal(fixture.home.recentMatches.length, 1);
-assert.equal(fixture.home.recentMatches[0].highlights[0].player, "Lucas Torreira");
+assert.equal(homeInsight.matchesAnalyzed, 2);
+assert.equal(homeInsight.goalCandidates[0].name, "Lucas Torreira");
+assert.equal(homeInsight.goalCandidates[0].goals, 2);
+assert.equal(homeInsight.goalCandidates[0].appearances, 2);
+assert.ok(homeInsight.cardCandidates.some(player => player.name === "Lucas Torreira"));
+assert.ok(homeInsight.assistCandidates.some(player => player.name === "Player Assist"));
+assert.equal(homeInsight.recentMatches.length, 1);
+assert.equal(homeInsight.recentMatches[0].highlights[0].player, "Lucas Torreira");
 
 const noData = buildPlayerInsights(latest, { events: [] });
 assert.equal(noData.matches["gs-fixture"], undefined, "Oyuncu verisi olmayan maçlar çıktı dosyasına eklenmemeli.");
@@ -79,8 +80,9 @@ const eventOnly = buildPlayerInsights(latest, { events: [] }, [{
   incidents: [{ type: "goal", player: "Unknown Lineup Player", minute: 32, team: "Galatasaray", isHome: true }]
 }]);
 assert.equal(eventOnly.matches["gs-fixture"].available, true);
-assert.equal(eventOnly.matches["gs-fixture"].home.goalCandidates.length, 0);
-assert.equal(eventOnly.matches["gs-fixture"].home.recentMatches[0].highlights[0].player, "Unknown Lineup Player");
+const eventOnlyHome = eventOnly.teams[eventOnly.matches["gs-fixture"].homeKey];
+assert.equal(eventOnlyHome.goalCandidates.length, 0);
+assert.equal(eventOnlyHome.recentMatches[0].highlights[0].player, "Unknown Lineup Player");
 
 // ESPN maç arşivinden gelen oyuncu istatistikleri de aynı analiz motoruna girmeli.
 const espnEvents = [
@@ -135,8 +137,9 @@ const espnEvents = [
 ];
 const espnFallback = buildPlayerInsights(latest, { events: [] }, espnEvents);
 assert.equal(espnFallback.matches["gs-fixture"].available, true);
-assert.ok(espnFallback.matches["gs-fixture"].home.goalCandidates.some(player => player.name === "ESPN Player"));
-assert.ok(espnFallback.matches["gs-fixture"].home.assistCandidates.some(player => player.name === "ESPN Player"));
-assert.ok(espnFallback.matches["gs-fixture"].home.cardCandidates.some(player => player.name === "ESPN Player"));
+const espnHome = espnFallback.teams[espnFallback.matches["gs-fixture"].homeKey];
+assert.ok(espnHome.goalCandidates.some(player => player.name === "ESPN Player"));
+assert.ok(espnHome.assistCandidates.some(player => player.name === "ESPN Player"));
+assert.ok(espnHome.cardCandidates.some(player => player.name === "ESPN Player"));
 
 console.log("BAŞARILI: SofaScore/ESPN oyuncu gol, asist, kart ve geçmiş maç analiz testleri geçti.");
