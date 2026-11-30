@@ -61,6 +61,17 @@ assert.ok(
   "Bilinmeyen pazar adı veri hattında korunmalı."
 );
 
+const unknownTranslations = [
+  [{ market: "Player Shots On Target", outcome: "Oltre", line: 1.5, price: 1.95 }, "Üst"],
+  [{ market: "Player Shots On Target", outcome: "Sotto", line: 1.5, price: 1.95 }, "Alt"],
+  [{ market: "Player To Score", outcome: "Sí", price: 1.95 }, "Var"],
+  [{ market: "Player To Score", outcome: "No", price: 1.95 }, "Yok"]
+];
+for (const [row, expected] of unknownTranslations) {
+  assert.equal(normalizeMarket(row, match).name, expected,
+    "Bilinmeyen pazarda da seçim Türkçeleştirilmeli: " + JSON.stringify(row));
+}
+
 const unpriced = normalizeMarket(
   { market: "Player Shots On Target", outcome: "Over", line: 1.5 },
   match
