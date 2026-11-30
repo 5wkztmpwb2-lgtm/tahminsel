@@ -228,6 +228,11 @@ function marketGroupName(group) {
   return null;
 }
 
+function isGenericMarketName(value) {
+  const key = normalize(value);
+  return /^(?:nesine)?pazari[0-9]+$|^market[0-9]+$/.test(key);
+}
+
 function marketNameOf(market, group, fallbackId) {
   const direct = String(market?.MN || "").trim();
   const directKey = normalize(direct);
@@ -246,7 +251,7 @@ function backfillStoredMarketNames(rows, marketGroups) {
         if (!match) continue;
         const group = marketGroups.get(match[1]);
         const name = marketGroupName(group);
-        if (name && (!market.name || /^(?:nesine)?pazari\\d+$|^market\\d+$/.test(normalize(market.name)))) {
+        if (name && (!market.name || isGenericMarketName(market.name))) {
           market.name = name;
           updated++;
         }
@@ -432,7 +437,7 @@ async function main() {
     }
     const storedHasGenericNames = (storedRow?.bookmakers || []).some(book =>
       (book.markets || []).some(market =>
-        /^(?:nesine)?pazari\\d+$|^market\\d+$/.test(normalize(market.name || ""))
+        isGenericMarketName(market.name || "")
       )
     );
     if (storedRow && !storedHasGenericNames) continue;
@@ -529,4 +534,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, buildMarketGroupIndex, marketGroupName, marketNameOf, backfillStoredMarketNames };
+module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, buildMarketGroupIndex, marketGroupName, marketNameOf, isGenericMarketName, backfillStoredMarketNames };
