@@ -41,6 +41,15 @@ const summary = {
           subbedOut: false,
           position: { name: "Forward" },
           stats: []
+        },
+        {
+          athlete: { id: "3", displayName: "Substitute Player" },
+          starter: false,
+          subbedIn: true,
+          subbedOut: false,
+          plays: [{ substitution: true, clock: { displayValue: "55:00" } }],
+          position: { name: "Midfielder" },
+          stats: []
         }
       ]
     },
@@ -83,10 +92,11 @@ const summary = {
 
 assert.equal(parseEventMinute("90+2:00"), 92);
 const players = extractPlayerStatistics({ ...summary, __match: match });
-assert.equal(players.length, 2);
+assert.equal(players.length, 3);
 assert.equal(players.find(item => item.player === "Lucas Torreira").team, "Galatasaray");
 assert.equal(players.find(item => item.player === "Lucas Torreira").minutes, 80);
 assert.equal(players.find(item => item.player === "Mauro Icardi").minutes, 30);
+assert.equal(players.find(item => item.player === "Substitute Player").minutes, 35);
 
 const events = extractPlayerEvents(summary, match);
 assert.equal(events.length, 3);
