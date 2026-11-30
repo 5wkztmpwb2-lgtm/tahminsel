@@ -5,6 +5,7 @@ const BASE = "https://sports.bzzoiro.com/api/v2";
 const API_KEY = process.env.BSD_API_KEY;
 const HOURS_AHEAD = 72;
 const RETRY_AFTER_MS = 90 * 60 * 1000;
+const PARSER_VERSION = 2;
 
 const dataDir = path.join(process.cwd(), "data");
 const latestPath = path.join(dataDir, "latest.json");
@@ -186,6 +187,7 @@ async function main() {
 
   const oldResults = (previousOdds.results || []).filter(row => row.sourceProvider === "BSD");
   const oldFailures = previousOdds.failures || [];
+  const parserChanged = Number(previousOdds.parserVersion || 0) !== PARSER_VERSION;
   const resultMap = new Map(oldResults.map(row => [String(row.eventId), row]));
   const failureMap = new Map(oldFailures.map(row => [String(row.eventId || ""), row]));
   const availabilityResults = [];
@@ -200,7 +202,7 @@ async function main() {
     const priorFailure = failureMap.get(eventId);
     const lastAttempt = Date.parse(priorFailure?.attemptedAt || old?.checkedAt || "");
     const previousAuthFailure = /HTTP 401|Invalid token/i.test(priorFailure?.error || "");
-    if (!previousAuthFailure && Number.isFinite(lastAttempt) && now - lastAttempt < RETRY_AFTER_MS) {
+    if (!parserChanged && !previousAuthFailure && Number.isFinite(lastAttempt) && now - lastAttempt < RETRY_AFTER_MS) {
       if (old) {
         availabilityResults.push({
           league: match.leagueSlug, match: match.home + " - " + match.away,
@@ -221,6 +223,9 @@ async function main() {
       const rows = Array.isArray(payload) ? payload : (payload.results || []);
       const bookmakers = toBookmakers(rows, match);
       const marketKeys = [...new Set(bookmakers.flatMap(book => book.markets.map(market => market.key)))];
+      const rawMarketNames = [...new Set(rows.map(row =>
+        String(row.market || row.market_key || row.market_name || "bilinmiyor")
+      ))];
 
       if (bookmakers.length) {
         const record = {
@@ -245,7 +250,7 @@ async function main() {
           home: match.home, away: match.away, eventId,
           kickoff: match.date, marketKeys
         });
-        console.log(match.home + " - " + match.away + ": " + marketKeys.length + " bahis pazarı alındı.");
+        console.log(match.home + " - " + match.away + ": " + marketKeys.length + " bahis pazarı alındı. Ham pazarlar: " + rawMarketNames.join(", "));
       } else {
         failures.push({
           eventId, league: match.leagueSlug, match: match.home + " - " + match.away,
@@ -279,6 +284,7 @@ async function main() {
   const outputOdds = {
     updatedAt: new Date().toISOString(),
     source: "Bzzoiro Sports Data",
+    parserVersion: PARSER_VERSION,
     quota: { remaining: quotaRemaining },
     testedMatches: retained.length,
     attemptedMatches: fixtures.length,
