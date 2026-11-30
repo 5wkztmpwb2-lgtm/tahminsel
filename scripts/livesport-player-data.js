@@ -94,6 +94,8 @@ function normalizeLivesportEvent(lineupPayload, pmsPayload, fixture = {}) {
 
   const home = (event.eventParticipants || []).find(item => item.type?.side === "HOME");
   const away = (event.eventParticipants || []).find(item => item.type?.side === "AWAY");
+  const playersWithStats = players.filter(player => Object.keys(player.statistics || {}).length > 0).length;
+  const playersWithRatings = players.filter(player => Number.isFinite(player.statistics?.rating)).length;
 
   return {
     id: String(fixture.id || event.id || ""),
@@ -106,6 +108,10 @@ function normalizeLivesportEvent(lineupPayload, pmsPayload, fixture = {}) {
     source: "Livesport public GraphQL",
     fetchedAt: new Date().toISOString(),
     lineupsAvailable: players.length > 0,
+    statsAvailable: playersWithStats > 0,
+    ratingsAvailable: playersWithRatings > 0,
+    playersWithStats,
+    playersWithRatings,
     incidentsAvailable: false,
     players,
     incidents: []
@@ -241,10 +247,12 @@ async function fetchJSON(url) {
 
 async function fetchLivesportEvent(eventId, fixture = {}) {
   const id = encodeURIComponent(String(eventId));
-  const [lineup, pms] = await Promise.all([
-    fetchJSON(BASE + "?_hash=dlie2&eventId=" + id + "&projectId=1"),
-    fetchJSON(BASE + "?_hash=epmsd&eventId=" + id + "&providerId=7")
-  ]);
+  const lineup = await fetchJSON(BASE + "?_hash=dlie2&eventId=" + id + "&projectId=1");
+  const lineupPlayers = (lineup?.data?.findEventById?.eventParticipants || [])
+    .reduce((sum, participant) => sum + (participant.lineup?.players || []).length, 0);
+  const pms = lineupPlayers > 0
+    ? await fetchJSON(BASE + "?_hash=epmsd&eventId=" + id + "&providerId=7")
+    : { data: { findEventPMSById: { stats: { entries: [] }, ratings: [] } } };
   return normalizeLivesportEvent(lineup, pms, { ...fixture, id: fixture.id || eventId });
 }
 
