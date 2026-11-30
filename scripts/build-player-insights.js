@@ -13,7 +13,7 @@ function readJSON(file, fallback) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 function writeJSON(file, value) {
-  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n", "utf8");
+  fs.writeFileSync(file, JSON.stringify(value) + "\n", "utf8");
 }
 function normalize(value) {
   return String(value || "").toLowerCase().normalize("NFD")
@@ -180,7 +180,7 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
 
     const goalCandidates = profiles.filter(player =>
       player.goals > 0 || player.shotsOnTarget > 0 || player.goalProbability >= 8
-    ).sort((a, b) => (b.goalProbability || 0) - (a.goalProbability || 0)).slice(0, 3);
+    ).sort((a, b) => (b.goalProbability || 0) - (a.goalProbability || 0)).slice(0, 2);
     const assistCandidates = profiles.filter(player =>
       player.assists > 0 || player.assistProbability >= 8
     ).sort((a, b) => (b.assistProbability || 0) - (a.assistProbability || 0)).slice(0, 3);
