@@ -58,6 +58,10 @@ assert.match(html, /Seçim üretilemedi/, "Veri yetersizliğinde sahte tahmin ye
 
 assert.match(html, /cache:\s*"no-cache"/, "Merkezi lig listesi güncel olmayan tarayıcı önbelleğinden okunabilir.");
 assert.match(html, /function weightedRecentAverage\(values\)/, "Bot son maçlara ağırlık veren form hesabını kullanmıyor.");
+assert.match(html, /function buildHalfTimeFullTimeMarket\(match, rows\)/, "İY/MS sürpriz kombinasyon modeli eksik.");
+assert.match(html, /"2\/1": 0/, "İY/MS 2/1 sürpriz sonucu modellenmiyor.");
+assert.match(html, /Üst 5\.5 · 6\+ Gol/, "6+ gol sürpriz pazarı modele eklenmemiş.");
+assert.match(html, /Gerçekleşmeme riski:/, "Bot risk yüzdesini göstermiyor.");
 assert.match(html, /\.slice\(-12\)/, "Bot saha bazlı performansta son 12 karşılaşmayı esas almıyor.");
 
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
