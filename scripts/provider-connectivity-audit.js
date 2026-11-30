@@ -100,7 +100,7 @@ function numberOrNull(value) {
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
 }
-\nasync function main() {
+async function main() {
   const checks = [];
 
   // Public documented sample key validates response shape; a real account key is optional.
