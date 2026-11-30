@@ -10,8 +10,9 @@ const DAYS_AHEAD = 30;
 const PAGE_SIZE = 200;
 
 function norm(value) {
-  return String(value || "").toLowerCase().normalize("NFD")
+  const name = String(value || "").toLowerCase().normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+  return ({ besiktasjk: "besiktas", besiktasjkfootballclub: "besiktas" })[name] || name;
 }
 const COUNTRY_ALIASES = {
   ingiltere: "england", ispanya: "spain", almanya: "germany",
@@ -187,7 +188,36 @@ async function main() {
     addedByLeague[league.slug] = (addedByLeague[league.slug] || 0) + 1;
   }
 
-  database.matches = matches.sort((a,b) => Date.parse(a.date || 0) - Date.parse(b.date || 0));
+  const deduplicated = [];
+  for (const match of matches.sort((a,b) => Date.parse(a.date || 0) - Date.parse(b.date || 0))) {
+    const duplicateIndex = deduplicated.findIndex(existing => {
+      const sameTeams = norm(existing.home) === norm(match.home) && norm(existing.away) === norm(match.away);
+      const closeKickoff = Math.abs(Date.parse(existing.date) - Date.parse(match.date)) <= 3 * 60 * 60 * 1000;
+      const nesineAlias = String(existing.leagueSlug || "").startsWith("nesine-") || String(match.leagueSlug || "").startsWith("nesine-");
+      return sameTeams && closeKickoff && (existing.leagueSlug === match.leagueSlug || nesineAlias);
+    });
+    if (duplicateIndex < 0) {
+      deduplicated.push(match);
+      continue;
+    }
+    const existing = deduplicated[duplicateIndex];
+    const existingIsNesineOnly = String(existing.leagueSlug || "").startsWith("nesine-");
+    const matchIsNesineOnly = String(match.leagueSlug || "").startsWith("nesine-");
+    const preferred = existingIsNesineOnly && !matchIsNesineOnly ? match : existing;
+    const secondary = preferred === existing ? match : existing;
+    deduplicated[duplicateIndex] = {
+      ...secondary,
+      ...preferred,
+      bsdEventId: preferred.bsdEventId || secondary.bsdEventId || null,
+      nesineEventId: preferred.nesineEventId || secondary.nesineEventId || null,
+      iddaaEventId: preferred.iddaaEventId || secondary.iddaaEventId || null,
+      sourceProviders: [...new Set([
+        ...(existing.sourceProviders || []), ...(match.sourceProviders || []),
+        existing.sourceProvider, match.sourceProvider
+      ].filter(Boolean))]
+    };
+  }
+  database.matches = deduplicated;
   database.matches_count = database.matches.length;
   database.fixture_horizon_days = DAYS_AHEAD;
   database.fixture_sources = {
