@@ -176,6 +176,8 @@ async function main() {
           home: match.home, away: match.away, eventId,
           kickoff: match.date, marketKeys: old.returnedMarkets || []
         });
+      } else if (priorFailure) {
+        failures.push(priorFailure);
       }
       continue;
     }
