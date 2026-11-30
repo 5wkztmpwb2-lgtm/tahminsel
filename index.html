@@ -3266,8 +3266,67 @@ function renderPerformance() {
     </section>
   `;
 }
+
+const COUPON_STORAGE_KEY = "tahminselPreparedCouponsV1";
+const COUPON_ARCHIVE_KEY = "tahminselCouponMonthlyArchiveV1";
+function readCouponRows(key) {
+  try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value : []; }
+  catch { return []; }
+}
+function writeCouponRows(key, rows) {
+  try { localStorage.setItem(key, JSON.stringify(rows)); return true; }
+  catch (error) { console.error("Kupon kaydı yapılamadı", error); return false; }
+}
+function openCoupons() { activeMainView = "coupons"; selectedMatch = null; render(); }
+function openSettledCoupons() { activeMainView = "settledCoupons"; selectedMatch = null; render(); }
+function closeCoupons() { activeMainView = "matches"; render(); }
+function renderCoupons(settledOnly) {
+  const rows = readCouponRows(COUPON_STORAGE_KEY);
+  const settled = rows.filter(row => row.status === "won" || row.status === "lost");
+  const visible = settledOnly ? settled : rows.filter(row => row.status === "prepared");
+  const stats = window.TahminselCouponEngine.summarize(rows);
+  $("rightTitle").textContent = settledOnly ? "SONUÇLANMIŞ KUPONLAR" : "HAZIR KUPONLAR";
+  $("content").innerHTML = `
+    <section class="detail">
+      <button class="back" onclick="closeCoupons()">← Maçlara dön</button>
+      <h2>${settledOnly ? "SONUÇLANMIŞ KUPONLAR" : "HAZIR KUPONLAR"}</h2>
+      <div class="bot-overview-grid" style="margin:16px 0">
+        <div class="bot-overview-card"><div class="bot-overview-market">TOPLAM KUPON</div><div class="bot-overview-pick">${stats.total}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">BAŞARI</div><div class="bot-overview-pick">${stats.successRate === null ? "—" : "%" + stats.successRate}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">NET KÂR / ZARAR</div><div class="bot-overview-pick">${stats.net.toLocaleString("tr-TR")} TL</div></div>
+      </div>
+      <div class="notice">Kuponlar sabitlenir. Sonuç ekranında yalnızca TUTTU / TUTMADI gösterilir. Henüz gerçek maç tahminleriyle üretim bağlantısı tamamlanmadığı için otomatik kupon üretimi etkin değildir.</div>
+      <div class="market-browser-heading"><span>${settledOnly ? "SONUÇLANAN" : "BEKLEYEN"} KUPONLAR</span><b>${visible.length}</b></div>
+      <div class="player-insight-empty">${visible.length ? visible.map(row => '<div class="player-insight-match"><b>'+safe(row.system || "Sistem")+'</b> · '+safe(row.matchCount)+' maç · '+safe(new Date(row.createdAt).toLocaleString("tr-TR"))+' · '+(row.status==="won"?"TUTTU":row.status==="lost"?"TUTMADI":"BEKLEMEDE")+'</div>').join("") : "Henüz kupon kaydı yok."}</div>
+    </section>`;
+}
+function settlePreparedCoupon(id, stake, returned) {
+  const rows = readCouponRows(COUPON_STORAGE_KEY);
+  const index = rows.findIndex(row => row.id === id);
+  if (index < 0) return false;
+  rows[index] = window.TahminselCouponEngine.settleCoupon(rows[index], stake, returned);
+  return writeCouponRows(COUPON_STORAGE_KEY, rows);
+}
+function archivePreviousCouponMonth(now) {
+  const date = now || new Date();
+  if (date.getDate() !== 1) return;
+  const rows = readCouponRows(COUPON_STORAGE_KEY);
+  const previous = new Date(date.getFullYear(), date.getMonth() - 1, 1);
+  const key = previous.getFullYear() + "-" + String(previous.getMonth() + 1).padStart(2, "0");
+  const old = rows.filter(row => String(row.createdAt || "").slice(0, 7) === key);
+  if (!old.length) return;
+  const archives = readCouponRows(COUPON_ARCHIVE_KEY);
+  if (!archives.some(item => item.month === key)) {
+    archives.push({ month: key, coupons: old });
+    writeCouponRows(COUPON_ARCHIVE_KEY, archives);
+  }
+}
+archivePreviousCouponMonth();
+
 function render() {
   if (activeMainView === "performance") { renderPerformance(); return; }
+  if (activeMainView === "coupons") { renderCoupons(false); return; }
+  if (activeMainView === "settledCoupons") { renderCoupons(true); return; }
   renderLeagues();
 
   if (selectedMatch !== null) {
