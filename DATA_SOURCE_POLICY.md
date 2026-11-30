@@ -38,7 +38,7 @@
 5. Never combine provider-specific xG, xA, pressure or rating models as if they were the same metric.
 
 ## Candidate provider status
-- BSD: primary for fixtures, markets and odds; approved team-stat enrichment for `den.1` and `nor.1` only. Preserve the league-scoped allowlist.
+- BSD: primary for fixtures, markets and odds; approved team-stat enrichment for `den.1`, `nor.1`, `swe.2`, `ned.2` and `por.2` only. Preserve the league-scoped allowlist.
 - Nesine and iddaa.com: independent bookmaker-market observations. A record from one source must never suppress collection from another source for the same fixture.
 - The Odds API: optional secondary bookmaker aggregator for Denmark Superliga (`soccer_denmark_superliga`) and Norway Eliteserien (`soccer_norway_eliteserien`), `h2h`, `spreads` and `totals` markets only. Requires `THE_ODDS_API_KEY`; collector is rate-limited to one refresh per league every 8 hours. Keep all returned bookmaker records under `sourceProvider: TheOddsAPI`.
 - Open Matchday CSV history: score/result history for supported leagues. Its Denmark/Norway rows often lack detailed stats; BSD fills only fields it actually returns, preserving existing values and nulls.
