@@ -42,16 +42,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Yedek bütünlüğünü doğrula ve geri yükle
         run: node scripts/restore-backup.js backup-output data
-      - name: Geri yüklenen JSON verilerini doğrula
+      - name: Geri yüklenen veriyi doğrula ve raporla
         run: |
-          if ! node scripts/validate-data.js data; then
+          if ! node scripts/validate-data.js data || ! node scripts/report-data-health.js; then
             rm -rf data
             if [ -d data.before-restore ]; then mv data.before-restore data; fi
-            echo "Doğrulama başarısız; önceki veri klasörü geri yüklendi."
+            echo "Geri yükleme sonrası doğrulama başarısız; önceki veri klasörü geri yüklendi."
             exit 1
           fi
-      - name: Veri kapsam raporunu oluştur
-        run: node scripts/report-data-health.js
       - name: Başarılı geri yükleme sonrası geçici rollback klasörünü temizle
         run: rm -rf data.before-restore
       - name: Geri yüklenen veriyi kaydet
