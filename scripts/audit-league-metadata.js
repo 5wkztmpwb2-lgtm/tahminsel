@@ -186,7 +186,7 @@ if (require.main === module) {
   const report = audit(latest, catalog);
   console.log("TAHMİNSEL ÜLKE VE LİG METADATA DENETİMİ");
   console.log(JSON.stringify(report, null, 2));
-  if (report.duplicateCatalogSlugs.length || report.countryMismatchCount) process.exitCode = 1;
+  if (report.duplicateCatalogSlugs.length || report.countryMismatchCount || report.missingSlugCount || report.missingLeagueNameCount || report.missingCountryCount) process.exitCode = 1;
 }
 
 module.exports = { audit, COUNTRY_BY_PREFIX, clean };
