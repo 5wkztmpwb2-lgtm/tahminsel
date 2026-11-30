@@ -1,0 +1,62 @@
+name: Tahminsel Yedekten Geri Yükleme
+on:
+  workflow_dispatch:
+    inputs:
+      backup_run_id:
+        description: "Yedek artefaktının bulunduğu GitHub Actions çalıştırma numarası"
+        required: true
+        type: string
+      confirm_restore:
+        description: "Ana veri klasörünü değiştirmek için açık onay"
+        required: true
+        type: choice
+        options:
+          - "NO"
+          - "YES"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: tahminsel-market-pipeline
+  cancel-in-progress: false
+jobs:
+  restore:
+    if: ${{ inputs.confirm_restore == 'YES' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Yedek artefaktını indir
+        uses: actions/download-artifact@v4
+        with:
+          name: tahminsel-nightly-backup
+          path: backup-output
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.backup_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Yedek bütünlüğünü doğrula ve geri yükle
+        run: node scripts/restore-backup.js backup-output data
+      - name: Geri yüklenen veriyi doğrula ve raporla
+        run: |
+          if ! node scripts/validate-data.js data || ! node scripts/report-data-health.js; then
+            rm -rf data
+            if [ -d data.before-restore ]; then mv data.before-restore data; fi
+            echo "Geri yükleme sonrası doğrulama başarısız; önceki veri klasörü geri yüklendi."
+            exit 1
+          fi
+      - name: Başarılı geri yükleme sonrası geçici rollback klasörünü temizle
+        run: rm -rf data.before-restore
+      - name: Geri yüklenen veriyi kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Tahminsel doğrulanmış yedekten geri yükleme"
+          git push origin main
+
