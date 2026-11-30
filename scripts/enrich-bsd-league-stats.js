@@ -83,12 +83,41 @@ function sameFixture(row, event) {
     Number.isFinite(rowDate) && Number.isFinite(matchDate) &&
     Math.abs(rowDate - matchDate) <= 24 * 60 * 60 * 1000;
 }
+function extractHalfTimeScore(detail) {
+  if (!detail || typeof detail !== "object") return null;
+  const root = detail.event || detail;
+  const pair = value => {
+    if (typeof value === "string") {
+      const match = value.trim().match(/^(\d+)\s*[-:]\s*(\d+)$/);
+      return match ? { ht_home: Number(match[1]), ht_away: Number(match[2]) } : null;
+    }
+    if (!value || typeof value !== "object") return null;
+    const home = number(value.home ?? value.home_score ?? value.homeScore ?? value.home_goals ?? value.homeGoals);
+    const away = number(value.away ?? value.away_score ?? value.awayScore ?? value.away_goals ?? value.awayGoals);
+    return home !== null && away !== null ? { ht_home: home, ht_away: away } : null;
+  };
+  const candidates = [
+    root.half_time_score, root.halftime_score, root.halfTimeScore, root.ht_score,
+    root.half_time, root.halftime, root.scores?.half_time, root.scores?.halftime,
+    root.scores?.halfTime, root.scores?.ht, root.score?.half_time, root.score?.ht,
+    root.result?.half_time
+  ];
+  for (const candidate of candidates) {
+    const result = pair(candidate);
+    if (result) return result;
+  }
+  const flatHome = number(root.home_score_ht ?? root.home_ht_score ?? root.home_score_half_time ?? root.ht_home);
+  const flatAway = number(root.away_score_ht ?? root.away_ht_score ?? root.away_score_half_time ?? root.ht_away);
+  return flatHome !== null && flatAway !== null ? { ht_home: flatHome, ht_away: flatAway } : null;
+}
 function statsFields(payload) {
   const stats = payload?.stats || payload || {};
   const result = {};
   for (const [field, side, key] of FIELD_DEFS) {
     result[field] = number(getPath(stats, side + "." + key));
   }
+  const halfTime = extractHalfTimeScore(stats);
+  if (halfTime) Object.assign(result, halfTime);
   return result;
 }
 function enrichHistoryRow(row, values, attemptedAt = new Date().toISOString()) {
@@ -218,6 +247,10 @@ function hasRecentAttempt(row, now = Date.now(), storedAttempt = null) {
   const stamp = Date.parse(storedAttempt?.attemptedAt || row.bsd_stats_attempted_at || "");
   return Number.isFinite(stamp) && now - stamp < RETRY_MS;
 }
+function hasRecentDetailAttempt(storedAttempt, now = Date.now()) {
+  const stamp = Date.parse(storedAttempt?.detailAttemptedAt || "");
+  return Number.isFinite(stamp) && now - stamp < RETRY_MS;
+}
 async function main() {
   if (!KEY) {
     console.log("BSD_API_KEY bulunamadı; Danimarka/Norveç istatistik zenginleştirmesi atlandı.");
@@ -283,9 +316,10 @@ async function main() {
     const fetchedAt = new Date().toISOString();
     for (const result of results) {
       attempts[String(result.event.id)] = {
+        ...(attempts[String(result.event.id)] || {}),
         league: slug, attemptedAt: fetchedAt, status: "success",
         fieldsReturned: Object.values(result.values).filter(value => value !== null).length,
-        values: result.values,
+        values: { ...(attempts[String(result.event.id)]?.values || {}), ...result.values },
         home: eventTeam(result.event, "home"), away: eventTeam(result.event, "away"), date: eventDate(result.event)
       };
       const row = rows.find(item => sameFixture(item, result.event));
@@ -299,6 +333,54 @@ async function main() {
       );
       if (archiveMatch) {
         if (mergeArchiveStatistics(archiveMatch, result.event, result.values, fetchedAt)) archiveEnriched++;
+      }
+    }
+    const detailCandidates = events.filter(event => {
+      const row = rows.find(item => sameFixture(item, event));
+      return row && (row.ht_home === null || row.ht_home === undefined || row.ht_home === "" ||
+        row.ht_away === null || row.ht_away === undefined || row.ht_away === "") &&
+        !hasRecentDetailAttempt(attempts[String(event.id)]);
+    });
+    const detailRun = await runPool(detailCandidates, async event => ({
+      event,
+      detail: await getJSON("/events/" + encodeURIComponent(event.id) + "/")
+    }), 4);
+    let halfTimeScoresFound = 0;
+    const detailFetchedAt = new Date().toISOString();
+    for (const result of detailRun.results) {
+      const halfTime = extractHalfTimeScore(result.detail);
+      const key = String(result.event.id);
+      const cached = attempts[key] || {
+        league: slug, home: eventTeam(result.event, "home"), away: eventTeam(result.event, "away"), date: eventDate(result.event)
+      };
+      cached.detailAttemptedAt = detailFetchedAt;
+      cached.detailStatus = halfTime ? "available" : "not_returned";
+      if (halfTime) {
+        cached.values = { ...(cached.values || {}), ...halfTime };
+        const row = rows.find(item => sameFixture(item, result.event));
+        if (row) {
+          const updated = enrichHistoryRow(row, halfTime, detailFetchedAt);
+          Object.assign(row, updated.row);
+          rowsEnriched += updated.filled;
+        }
+        const archiveMatch = archiveMatches.find(match => match.leagueSlug === slug && sameFixture(match, result.event));
+        if (archiveMatch) {
+          if (archiveMatch.ht_home === null || archiveMatch.ht_home === undefined) archiveMatch.ht_home = halfTime.ht_home;
+          if (archiveMatch.ht_away === null || archiveMatch.ht_away === undefined) archiveMatch.ht_away = halfTime.ht_away;
+          archiveMatch.halfTimeScoreSource = "BSD";
+        }
+        halfTimeScoresFound++;
+      }
+      attempts[key] = cached;
+    }
+    for (const failure of detailRun.failures) {
+      const event = detailCandidates.find(item => String(item.id) === String(failure.id));
+      if (event) {
+        const key = String(event.id);
+        attempts[key] = {
+          ...(attempts[key] || {}),
+          league: slug, detailAttemptedAt: detailFetchedAt, detailStatus: "error", detailError: failure.error
+        };
       }
     }
     for (const failure of failures) {
@@ -317,7 +399,11 @@ async function main() {
       statsRequests: results.length + failures.length,
       rowsEnriched,
       archiveMatchesEnriched: archiveEnriched,
-      failures: failures.length
+      failures: failures.length,
+      detailRequests: detailRun.results.length + detailRun.failures.length,
+      halfTimeScoresFound,
+      detailFailures: detailRun.failures.length,
+      detailSample: detailRun.results[0] ? { keys: Object.keys(detailRun.results[0].detail || {}), scores: detailRun.results[0].detail?.scores || null, half_time_score: detailRun.results[0].detail?.half_time_score || null } : null
     });
   }
 
@@ -394,5 +480,5 @@ if (require.main === module) {
 }
 module.exports = {
   normalize, number, getPath, eventDate, sameFixture, statsFields,
-  enrichHistoryRow, buildTeamStats, mergeTeamStatistics, mergeArchiveStatistics, hasRecentAttempt
+  enrichHistoryRow, buildTeamStats, mergeTeamStatistics, mergeArchiveStatistics, hasRecentAttempt, hasRecentDetailAttempt, extractHalfTimeScore
 };
