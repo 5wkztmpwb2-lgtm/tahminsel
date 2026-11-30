@@ -54,7 +54,7 @@ const unknownMarket = normalizeMarket(
 );
 assert.ok(unknownMarket, "API'nin yeni pazar türleri elenmemeli");
 assert.equal(unknownMarket.marketName, "Player Shots On Target");
-assert.equal(unknownMarket.name, "Over");
+assert.equal(unknownMarket.name, "Üst");
 assert.ok(
   toBookmakers([{ market: "Player Shots On Target", outcome: "Over", line: 1.5, price: 1.95 }], match)[0]
     .markets.some(market => market.name === "Player Shots On Target"),
