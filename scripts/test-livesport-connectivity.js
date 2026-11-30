@@ -190,7 +190,8 @@ async function main() {
               eventKeys: Object.keys(eventDetail || {}),
               participants: (eventDetail?.eventParticipants || []).slice(0, 2).map(item => ({
                 keys: Object.keys(item || {}),
-                sample: JSON.stringify(item).slice(0, 700),\n                firstPlayer: item?.lineup?.players?.[0] || null
+                sample: JSON.stringify(item).slice(0, 700),
+                firstPlayer: item?.lineup?.players?.[0] || null
               }))
             }));
           } catch (error) {
