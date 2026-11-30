@@ -152,7 +152,7 @@ function parseCSV(text) {
 function normalizeTeamName(value) {
   const name = String(value || "")
     .toLowerCase()
-    .normalize("NFD")
+    .replace(/[ø]/g, "o").replace(/[æ]/g, "ae").replace(/[åä]/g, "a").replace(/[ö]/g, "o").replace(/[ð]/g, "d").replace(/[þ]/g, "th").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]/g, "");
 
@@ -506,7 +506,7 @@ function extractPlayerEvents(summary, match) {
 }
 
 function normalizeTeamName(value) {
-  return String(value || "").toLowerCase().normalize("NFD")
+  return String(value || "").toLowerCase().replace(/[ø]/g, "o").replace(/[æ]/g, "ae").replace(/[åä]/g, "a").replace(/[ö]/g, "o").replace(/[ð]/g, "d").replace(/[þ]/g, "th").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 }
 
