@@ -20,6 +20,11 @@ const store = read("coupons.json", { version: 1, generatedAt: null, coupons: [],
 store.coupons = Array.isArray(store.coupons) ? store.coupons : [];
 store.archive = Array.isArray(store.archive) ? store.archive : [];
 const snapshots = Array.isArray(performance.snapshots) ? performance.snapshots : [];
+function countryFromLeague(league) {
+  const label = String(league || "").trim();
+  const separator = label.indexOf(" · ");
+  return separator > 0 ? label.slice(0, separator).trim() : "";
+}
 const today = dateInIstanbul(new Date());
 const now = Date.now();
 const horizon = now + 7 * 24 * 60 * 60 * 1000;
@@ -111,6 +116,17 @@ for (const [day, dayCandidates] of candidatesByDate) {
   }
 }
 if (created.length) store.coupons.push(...created);
+
+// Seçimleri değiştirmeden eksik ülke etiketlerini lig bilgisinden tamamla.
+for (const collection of [store.coupons, store.archive]) {
+  for (const coupon of collection) {
+    for (const pick of coupon.picks || []) {
+      if (String(pick.country || "").trim()) continue;
+      const snapshot = snapshots.find(row => String(row.matchId) === String(pick.matchId));
+      pick.country = countryFromLeague(pick.league || snapshot?.league);
+    }
+  }
+}
 
 let settled = 0;
 for (const collection of [store.coupons, store.archive]) {
