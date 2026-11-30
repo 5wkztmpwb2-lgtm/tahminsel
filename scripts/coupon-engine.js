@@ -93,10 +93,12 @@
     if (type === "iyms") return /^([1x2])\s*\/\s*([1x2])$/.test(selection);
     if (type === "first_half_other") return /^(diger|other|diger skor|other score)$/.test(selection);
     if (type === "both_halves_btts") {
-      return /^(var|yes|evet)$/.test(selection) || /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
+      return /^(var|yes|evet|yok|no|hayir)$/.test(selection) ||
+        /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection) ||
+        /^(yok|no|hayir)\s*\/\s*(yok|no|hayir)$/.test(selection);
     }
     if (type === "first_half_btts" || type === "first_half_goal_1_2") {
-      return /^(var|yes|evet)$/.test(selection) || /^(ust|over)(\s|$)/.test(selection);
+      return /^(var|yes|evet|yok|no|hayir)$/.test(selection) || /^(ust|over|alt|under)(\s|$)/.test(selection);
     }
     if (type === "over_six_goals") {
       return /^(var|yes|evet|ust|over)(\s|$)/.test(selection);
@@ -117,7 +119,7 @@
         if (!type || !allowedCouponSelection(type, decision.pick.selection)) continue;
         const p = probability(decision.pick.modelProbability ?? decision.pick.probability);
         const odds = Number(decision.pick.odds ?? decision.pick.price);
-        if (p === null || !Number.isFinite(odds) || odds <= 1) continue;
+        if (p === null || !Number.isFinite(odds) || odds <= 1 || p * odds <= 1) continue;
         const provider = decision.sourceProvider || decision.bookmaker || "";
         if (!PROVIDER_ORDER.some(name => normalize(provider).includes(name))) continue;
         candidates.push({
