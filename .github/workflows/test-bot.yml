@@ -47,6 +47,8 @@ jobs:
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
           node --check scripts/update-bot-performance.js
+          node --check scripts/market-name-repair.js
+          node --check scripts/test-market-name-repair.js
           node --check scripts/test-bot-performance-category.js
           node --check scripts/test-player-bet-performance.js
           node --check scripts/build-match-features.js
@@ -84,6 +86,9 @@ jobs:
 
       - name: Bot başarı bahis kategorisi testleri
         run: node scripts/test-bot-performance-category.js
+
+      - name: Eski Nesine pazar adı onarım testleri
+        run: node scripts/test-market-name-repair.js
 
       - name: Oyuncu gol, asist ve kart bahis testleri
         run: node scripts/test-player-bet-performance.js
