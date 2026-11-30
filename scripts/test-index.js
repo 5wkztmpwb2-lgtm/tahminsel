@@ -36,12 +36,16 @@ assert.match(updater, /MATCH_POOL_DIR/, "Bağımsız maç veri havuzu klasörü 
 assert.match(updater, /relativePath/, "Her biten maç için ayrı JSON kayıt yolu oluşturulmuyor.");
 assert.match(updater, /matchPoolIndex/, "Bağımsız maç kayıtları için dizin manifestosu oluşturulmuyor.");
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
+assert.match(html, /completedReviewHtml/, "24 saatlik inceleme penceresindeki tamamlanmış maçın bot tercihleri detayda gösterilmeli.");
+assert.match(html, /15 \* 60 \* 1000/, "Hafif arşiv 24 saatlik inceleme için düzenli yenilenmeli.");
 assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\| null/, "Arşiv istatistikleri korunmuyor.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS = 30/, "Yaklaşan maç listesi 30 günlük fikstür penceresini kullanmıyor.");
 assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(match\)/, "Lig sayaçlarında biten maçlar sayılmamalı.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
 assert.match(html, /bot-performance-summary\.json/, "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını yüklemeli.");
 assert.match(html, /marketStats/, "Bot başarı ekranında tüm pazar ve çizgilerin toplu performansı gösterilmeli.");
+assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /row\.selection\|\|""/, "Pazar performansı seçim yönüne göre ayrı hesaplanmalı.");
+assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /matchReviews/, "Son 24 saatte tamamlanan maçların bot tercihleri özet verisine eklenmeli.");
 const getMatchesStart = html.indexOf("function getMatches()");
 const getMatchesEnd = html.indexOf("const UPCOMING_FIXTURE_DAYS", getMatchesStart);
 assert.ok(getMatchesStart >= 0 && getMatchesEnd > getMatchesStart, "Oran sağlayıcısı fikstür birleştirme fonksiyonu bulunmalı.");
@@ -171,6 +175,7 @@ assert.ok(html.includes("function isRecentlyCompleted(match)"), "Tamamlanan maç
 assert.ok(html.includes("COMPLETED_MATCH_VISIBLE_MS = 24 * 60 * 60 * 1000"), "Tamamlanan maçların ana ekranda kalma süresi 24 saat olmalı.");
 assert.ok(html.includes(".filter(isVisibleInMainMatchList)"), "Ana maç listesi yaklaşan maçlarla son 24 saatte tamamlanan maçları birlikte göstermeli.");
 assert.ok(updater.includes("completedAt: previous?.completedAt || new Date().toISOString()"), "Maç tamamlandığı ilk anda zaman damgası kaydedilmeli.");
+assert.match(updater, /completedAt: match\.completedAt \|\| null/, "Tamamlanma zamanı hafif arşivde istemciye aktarılmalı.");
 assert.ok(html.includes("24 SAATLİK İNCELEME"), "Tamamlanan maç kartında 24 saatlik inceleme durumu gösterilmeli.");
 assert.match(html, /const dayGroups = new Map\(\)/, "Yaklaşan maçlar önce yerel takvim gününe göre ayrılmalı.");
 assert.match(html, /const timeGroups = new Map\(\)/, "Bütün liglerin maçları aynı başlangıç saatinde ortak grupta gösterilmeli.");
