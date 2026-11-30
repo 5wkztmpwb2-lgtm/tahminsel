@@ -41,12 +41,12 @@
 
     if (
       key === "halftime fulltime" ||
-      /iy ms|halftime fulltime|ilk yari mac sonucu|ilk yari\/mac sonucu|1 yari\s*\/\s*mac sonucu/.test(market)
+      /iy ms|halftime fulltime|ilk yari mac sonucu|ilk yari\/mac sonucu|1\.? yari\s*\/\s*mac sonucu/.test(market)
     ) {
       return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "")) ? "iyms" : null;
     }
     if (
-      /model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg|1\\.? yari ve 2\\.? yari(da)? karsilikli gol|1\\.? yari ve 2\\.? yari da karsilikli gol olur/.test(source)
+      /model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg|1\.? yari ve 2\.? yari(da)? karsilikli gol|1\.? yari ve 2\.? yari da karsilikli gol olur/.test(source)
     ) {
       return /^(var|yes|evet)$/.test(selection) || /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection)
         ? "both_halves_btts" : null;
@@ -55,11 +55,11 @@
       return /^(diger|other|diger skor|other score)$/.test(selection) ? "first_half_other" : null;
     }
     if (
-      /btts h1|btts first half|ilk yari karsilikli gol|ilk yari kg|1\\.? yari karsilikli gol/.test(source)
+      /btts h1|btts first half|ilk yari karsilikli gol|ilk yari kg|1\.? yari karsilikli gol/.test(source)
     ) {
       return /^(var|yes|evet)$/.test(selection) ? "first_half_btts" : null;
     }
-    const teamFirstHalfGoal = /ev sahibi 1\\.? yari|deplasman 1\\.? yari|home 1st half|away 1st half|ilk yari gol var/.test(source);
+    const teamFirstHalfGoal = /ev sahibi 1\.? yari|deplasman 1\.? yari|home 1st half|away 1st half|ilk yari gol var/.test(source);
     if (teamFirstHalfGoal || /first half goal yes/.test(source)) {
       return /^(var|yes|evet)$/.test(selection) || /^(ust|over)(\s|$)/.test(selection)
         ? "first_half_goal_1_2" : null;
