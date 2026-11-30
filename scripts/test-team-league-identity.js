@@ -18,7 +18,7 @@ const context = {
   database: { matches: [] },
   archiveDatabase: { matches: [] },
   marketOddsData: { results: [] },
-  getMatches() { return this.database.matches; }
+  getMatches() { return database.matches; }
 };
 vm.createContext(context);
 vm.runInContext(
