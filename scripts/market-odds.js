@@ -309,6 +309,7 @@ async function main() {
   const previousResults = Array.isArray(previous.results) ? previous.results : [];
   const previousFailures = Array.isArray(previous.failures) ? previous.failures : [];
   const apiKeyFingerprint = crypto.createHash("sha256").update(apiKey).digest("hex");
+  const sameApiKey = previous.apiKeyFingerprint === apiKeyFingerprint;
   const results = [...previousResults];
   const failures = [];
   const quotaSnapshots = [availability, previous]
@@ -380,6 +381,7 @@ async function main() {
     const priorFailure = previousFailures.find(row => matchKey(row) === matchKey(item));
     const lastAttemptAt = Date.parse(priorFailure?.attemptedAt || previous.updatedAt || "");
     const coolingDown =
+      sameApiKey &&
       Boolean(priorFailure) &&
       /API bu maç için kullanılabilir gerçek oran döndürmedi/i.test(priorFailure.error || "") &&
       Number.isFinite(lastAttemptAt) &&
