@@ -30,6 +30,7 @@ jobs:
           node --check scripts/update-data.js
           node --check scripts/merge-bsd-fixtures.js
           node --check scripts/discover-markets.js
+          node --check scripts/report-market-counts.js
           node --check scripts/market-odds.js
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
