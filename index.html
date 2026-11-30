@@ -527,6 +527,34 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 
 
 .player-insight-panel{margin-top:18px;padding:16px;border:1px solid rgba(218,180,99,.2);border-radius:14px;background:linear-gradient(145deg,rgba(17,31,47,.92),rgba(7,17,29,.96))}.player-insight-heading{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#e7c779;margin-bottom:13px}.player-insight-team{padding:12px 0;border-top:1px solid rgba(149,177,211,.13)}.player-insight-team-title{font-size:12px;font-weight:850;color:#eaf0f8;margin-bottom:10px}.player-insight-group{margin:10px 0}.player-insight-group>b,.player-insight-recent>b{display:block;font-size:10px;color:#aebed0;letter-spacing:.5px;margin-bottom:7px}.player-insight-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px}.player-insight-candidate{padding:9px 10px;border:1px solid rgba(149,177,211,.12);border-radius:9px;background:rgba(3,11,20,.5)}.player-insight-candidate strong{font-size:11px;color:#f2f5fa}.player-insight-candidate>span{float:right;color:#e7c779;font-size:11px;font-weight:850}.player-insight-candidate small,.player-insight-match small{display:block;margin-top:5px;color:#8298ae;font-size:9px;line-height:1.45}.player-insight-recent{margin-top:12px}.player-insight-match{padding:7px 0;border-top:1px solid rgba(149,177,211,.1);font-size:10px;color:#c9d5e2}.player-insight-footnote,.player-insight-empty{margin-top:10px;color:#8fa4b9;font-size:10px;line-height:1.5}.player-insight-empty{padding:14px;border:1px dashed rgba(149,177,211,.22);border-radius:12px;background:rgba(7,16,27,.65)}
+
+/* Kupon merkezi */
+.coupon-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.coupon-tab{border:1px solid var(--line);background:#101f32;color:#9fb1c7;border-radius:22px;padding:9px 14px;font-size:11px;font-weight:850;cursor:pointer}
+.coupon-tab.active{background:rgba(218,180,99,.14);color:#f1d18b;border-color:rgba(218,180,99,.58)}
+.coupon-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:14px 0}
+.coupon-stat{padding:13px;border:1px solid var(--line);border-radius:11px;background:rgba(7,15,25,.8)}
+.coupon-stat small{display:block;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:1px}
+.coupon-stat strong{display:block;color:#f0d28b;font-size:20px;margin-top:6px}
+.coupon-card{margin:12px 0;padding:15px;border:1px solid rgba(149,177,211,.18);border-radius:13px;background:linear-gradient(145deg,rgba(17,32,49,.96),rgba(7,17,29,.98))}
+.coupon-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.coupon-card-title{font-size:12px;font-weight:900;color:#f0d28b;letter-spacing:.7px}
+.coupon-pill{font-size:9px;font-weight:900;letter-spacing:.7px;padding:6px 9px;border-radius:20px;background:rgba(231,189,103,.12);color:#e7c16c;border:1px solid rgba(231,189,103,.2)}
+.coupon-pill.won{background:rgba(72,196,143,.12);color:#6ce0b1;border-color:rgba(72,196,143,.24)}
+.coupon-pill.lost{background:rgba(230,104,104,.12);color:#ef9696;border-color:rgba(230,104,104,.24)}
+.coupon-meta{font-size:10px;color:#91a4bb;line-height:1.6;margin:9px 0}
+.coupon-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-top:12px}
+.coupon-pick{padding:10px;border:1px solid rgba(149,177,211,.12);border-radius:9px;background:rgba(3,10,18,.55);font-size:10px;color:#b7c6d8;line-height:1.5}
+.coupon-pick b{display:block;color:#edf4ff;font-size:11px;margin-bottom:3px}
+.coupon-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.coupon-action{border:1px solid rgba(218,180,99,.35);background:rgba(218,180,99,.1);color:#f0d28b;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:850;cursor:pointer}
+.coupon-chart{display:grid;gap:8px;margin:12px 0}
+.coupon-chart-row{display:grid;grid-template-columns:minmax(76px,1fr) 3fr auto;align-items:center;gap:8px;font-size:10px;color:#aab8c8}
+.coupon-chart-track{height:9px;border-radius:8px;background:rgba(149,177,211,.12);overflow:hidden}
+.coupon-chart-bar{height:100%;border-radius:8px;background:linear-gradient(90deg,#3cae8d,#72e1b9)}
+.coupon-chart-bar.negative{background:linear-gradient(90deg,#a64e57,#e58b8b)}
+.coupon-empty{padding:22px;border:1px dashed rgba(149,177,211,.2);border-radius:11px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+
 </style>
 </head>
 
@@ -543,6 +571,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
     <span class="live-dot"></span>
     <span class="version">VERİ MERKEZİ AKTİF</span>
     <button class="install-app" type="button" onclick="openPerformance()">BOT BAŞARI YÜZDESİ</button>
+    <button class="install-app" type="button" onclick="openCoupons()">KUPONLAR</button>
     <button class="install-app" id="installApp" type="button">UYGULAMAYI YÜKLE</button>
   </div>
 </header>
@@ -602,6 +631,8 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 </main>
 <script src="scripts/bot-decisions.js"></script>
 <script src="scripts/bot-ui.js"></script>
+<script src="scripts/coupon-engine.js"></script>
+<script src="scripts/coupon-ui.js"></script>
 <script>
 "use strict";
 
@@ -618,6 +649,9 @@ let playerInsightData = { matches: {} };
 let matchFeatureDataLoadedAt = 0;
 let bsdHealthData = null;
 let botPerformanceData = { snapshots: [], summary: {} };
+let couponData = { coupons: [], archive: [] };
+let activeCouponTab = "ready";
+let couponUserStore = { records: {} };
 let statsHistoryTeamIndex = null;
 let statsHistoryTeamIndexSource = null;
 let archiveTeamHistoryIndex = null;
@@ -3265,6 +3299,7 @@ function renderPerformance() {
 }
 function render() {
   if (activeMainView === "performance") { renderPerformance(); return; }
+  if (activeMainView === "coupons") { TahminselCouponUI.render(); return; }
   renderLeagues();
 
   if (selectedMatch !== null) {
@@ -3337,6 +3372,8 @@ async function loadData() {
     try {
       const performanceResponse = await fetch("data/bot-performance-summary.json", { cache: "no-cache" });
       if (performanceResponse.ok) botPerformanceData = await performanceResponse.json();
+      const couponResponse = await fetch("data/coupons.json", { cache: "no-cache" });
+      if (couponResponse.ok) couponData = await couponResponse.json();
     } catch (performanceError) {
       console.warn("Bot başarı geçmişi yüklenemedi; mevcut kayıtlar korunuyor.", performanceError);
     }
