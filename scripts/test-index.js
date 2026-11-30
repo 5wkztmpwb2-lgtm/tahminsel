@@ -107,7 +107,7 @@ assert.match(html, /home\.n < 1/, "Model mevcut tek takım geçmişiyle de hesap
 
 
 assert.match(html, /data\/match-features\.json/, "İstatistik özellik dosyası arayüze bağlanmıyor.");
-assert.match(html, /featureDatabaseLoadedAt >= 6 \* 60 \* 60 \* 1000/, "İstatistik profilleri gereksiz yere sık indiriliyor.");
+assert.match(html, /matchFeatureDataLoadedAt >= 6 \* 60 \* 60 \* 1000/, "İstatistik profilleri gereksiz yere sık indiriliyor.");
 assert.match(html, /TAHMİNSEL İSTATİSTİK MOTORU/, "Maç detayında gelişmiş istatistik paneli yok.");
 assert.match(html, /venueLast10/, "İç saha ve deplasman profilleri gösterilmiyor.");
 assert.match(html, /navigator\.serviceWorker\.register\("\.\/sw\.js"\)/, "Uygulama çevrimdışı/PWA desteğini kaydetmiyor.");
