@@ -517,6 +517,10 @@ const matchReviews=[...new Map(matches.filter(m=>m&&m.id&&(m.completed===true||m
   }));
   return {matchId:String(match.id),home:match.home,away:match.away,league:match.leagueName||match.league||"",completedAt:new Date(completedAt).toISOString(),finalScore:String(match.homeScore)+":"+String(match.awayScore),picks};
  }).filter(Boolean).sort((a,b)=>String(b.completedAt).localeCompare(String(a.completedAt)));
+console.log("MAÇ SONU EŞLEŞTİRME TEŞHİSİ", JSON.stringify({
+ reviews: matchReviews.slice(0, 8).map(item => ({ id: item.matchId, home: item.home, away: item.away, picks: item.picks.length })),
+ settledSnapshots: file.snapshots.filter(row => row.status === "settled").slice(0, 12).map(row => ({ id: row.matchId, home: row.home, away: row.away, kickoff: row.kickoff, market: row.market }))
+}));
 write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent,matchReviews});
 write("bot-performance.json",file);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
