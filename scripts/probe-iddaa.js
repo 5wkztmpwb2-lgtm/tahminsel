@@ -51,7 +51,7 @@ async function inspectFeeds() {
 inspectFeeds().catch(e=>{console.error(e);process.exit(1)});
 
 async function discoverIddaaRoutes() {
-  const html = await (await fetch("https://www.iddaa.com/program/futbol", {headers:HEADERS,signal:AbortSignal.timeout(25000)})).text();
+  const html = await (await fetch("https://www.iddaa.com/program/futbol", {headers:{"User-Agent":"Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36"},signal:AbortSignal.timeout(25000)})).text();
   const chunks = (html.match(/src="[^"]+\\.js[^"]*"/g) || []).map(value => new URL(value.slice(5, -1), "https://www.iddaa.com").href);
   const routes = new Set();
   for (const url of chunks) {
