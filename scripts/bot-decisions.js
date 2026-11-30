@@ -152,6 +152,21 @@
         keys: ["alternate_totals_h2", "totals_h2"],
         type: "total"
       },
+      "model her iki yarida karsilikli gol": {
+        key: "model_both_halves_btts",
+        keys: [],
+        type: "binary"
+      },
+      "model her iki yarida 1.5 ust": {
+        key: "model_both_halves_over15",
+        keys: [],
+        type: "binary"
+      },
+      "model her iki yarida kg ve 2.5 ust": {
+        key: "model_both_halves_btts_over25",
+        keys: [],
+        type: "binary"
+      },
       "mac toplam korner": {
         key: "alternate_totals_corners",
         keys: ["alternate_totals_corners"],
