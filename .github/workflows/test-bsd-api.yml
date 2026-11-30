@@ -1,0 +1,45 @@
+name: Tahminsel BSD API Bağlantı Testi
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/test-bsd-api.yml"
+      - "scripts/test-bsd-api.js"
+  schedule:
+    - cron: "35 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tahminsel-bsd-api-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: BSD bağlantısını ve örnek oranları test et
+        run: node scripts/test-bsd-api.js
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+      - name: Test raporunu kaydet
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bsd-api-health.json
+          if git diff --cached --quiet; then
+            echo "Rapor değişmedi."
+          else
+            git commit -m "BSD API bağlantı test raporunu güncelle"
+            git pull --rebase origin main
+            git push
+          fi
