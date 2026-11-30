@@ -2057,6 +2057,7 @@ function getOddsMarkets(match, modelMarkets) {
           source: (realMarket.sourceProvider || "Sağlayıcı") + " · " + (realMarket.bookmaker || "Bookmaker") + " oranı",
           bookmaker: realMarket.bookmaker || "Gerçek sağlayıcı",
           market_key: realMarket.key,
+          sourceProvider: realMarket.sourceProvider || "unknown",
           model_name: modelName,
           point,
           samples: modelMarket?.samples || 0,
