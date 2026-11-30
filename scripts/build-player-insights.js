@@ -59,24 +59,29 @@ function playerMatchRecord(event, player) {
     assists: Math.max(assists, statsAssists || 0),
     yellowCards: Math.max(yellow, statsYellow || 0),
     redCards: Math.max(red, statsRed || 0),
-    shots: stat(player, ["totalShots", "total_shots", "shots"]) || 0,
-    shotsOnTarget: stat(player, ["shotsOnTarget", "shots_on_target"]) || 0,
+    shots: stat(player, ["totalShots", "total_shots", "shots"]),
+    shotsOnTarget: stat(player, ["shotsOnTarget", "shots_on_target"]),
     expectedGoals: stat(player, ["expectedGoals", "xG", "expected_goals"]),
     expectedAssists: stat(player, ["expectedAssists", "xA", "expected_assists"]),
-    fouls: stat(player, ["fouls", "foulsCommitted", "fouls_committed"]) || 0,
+    fouls: stat(player, ["fouls", "foulsCommitted", "fouls_committed"]),
     rating: stat(player, ["rating"])
   };
 }
+function sumKnown(values) {
+  const known = values.filter(value => typeof value === "number" && Number.isFinite(value));
+  return known.length ? known.reduce((sum, value) => sum + value, 0) : null;
+}
 function probabilityRate(events, countKey, xgKey) {
-  const appearances = events.length;
-  if (!appearances) return null;
-  const xgValues = events.map(item => item[xgKey]).filter(value => Number.isFinite(value));
+  if (!events.length) return null;
+  const xgValues = events.map(item => item[xgKey]).filter(value => typeof value === "number" && Number.isFinite(value));
   if (xgValues.length) {
-    const averageXg = xgValues.reduce((sum, value) => sum + value, 0) / appearances;
+    const averageXg = xgValues.reduce((sum, value) => sum + value, 0) / xgValues.length;
     return Number((Math.max(0, Math.min(0.95, 1 - Math.exp(-averageXg))) * 100).toFixed(1));
   }
-  const total = events.reduce((sum, item) => sum + (Number(item[countKey]) || 0), 0);
-  return Number((Math.max(0, Math.min(0.9, (total + 0.2) / (appearances + 2))) * 100).toFixed(1));
+  const countValues = events.map(item => item[countKey]).filter(value => typeof value === "number" && Number.isFinite(value));
+  if (!countValues.length) return null;
+  const total = countValues.reduce((sum, value) => sum + value, 0);
+  return Number((Math.max(0, Math.min(0.9, (total + 0.2) / (countValues.length + 2))) * 100).toFixed(1));
 }
 function buildPlayerInsights(latest, sofaData, espnEvents = []) {
   const fixtures = (latest.matches || []).filter(item =>
@@ -148,13 +153,13 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
 
     const profiles = [...players.values()].map(player => {
       const apps = player.appearances;
-      const minutes = apps.reduce((sum, item) => sum + (item.minutes || 0), 0);
+      const minutes = sumKnown(apps.map(item => item.minutes));
       const goals = apps.reduce((sum, item) => sum + item.goals, 0);
       const assists = apps.reduce((sum, item) => sum + item.assists, 0);
       const yellowCards = apps.reduce((sum, item) => sum + item.yellowCards, 0);
       const redCards = apps.reduce((sum, item) => sum + item.redCards, 0);
-      const shotsOnTarget = apps.reduce((sum, item) => sum + item.shotsOnTarget, 0);
-      const fouls = apps.reduce((sum, item) => sum + item.fouls, 0);
+      const shotsOnTarget = sumKnown(apps.map(item => item.shotsOnTarget));
+      const fouls = sumKnown(apps.map(item => item.fouls));
       const avgRating = apps.map(item => item.rating).filter(Number.isFinite);
       const goalProbability = probabilityRate(apps, "goals", "expectedGoals");
       const assistProbability = probabilityRate(apps, "assists", "expectedAssists");
