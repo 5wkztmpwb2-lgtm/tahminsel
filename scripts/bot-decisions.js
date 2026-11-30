@@ -132,6 +132,16 @@
         keys: ["btts"],
         type: "binary"
       },
+      "model ilk yari karsilikli gol": {
+        key: "btts_h1",
+        keys: ["btts_h1"],
+        type: "binary"
+      },
+      "model ikinci yari karsilikli gol": {
+        key: "btts_h2",
+        keys: ["btts_h2"],
+        type: "binary"
+      },
       "model her iki yarida karsilikli gol": {
         key: "model_both_halves_btts",
         keys: [],
@@ -256,7 +266,13 @@
       }
     };
 
-    return definitions[name] || null;
+    const playerKeys = {
+      player_goal: { key: "player_goal", keys: [], type: "binary" },
+      player_assist: { key: "player_assist", keys: [], type: "binary" },
+      player_card: { key: "player_card", keys: [], type: "binary" }
+    };
+    const marketKey = String(model.market_key || model.marketKey || "");
+    return playerKeys[marketKey] || definitions[name] || null;
   }
 
   function isFresh(stamp, config) {
@@ -454,7 +470,7 @@
       groups.get(key).push({
         name: outcome.name,
         point,
-        description: outcome.description || null,
+        description: outcome.description || model.description || model.playerName || null,
         odds: null,
         model_probability: outcome.model_probability
       });
