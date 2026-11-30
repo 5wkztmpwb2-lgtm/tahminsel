@@ -2,6 +2,16 @@ name: Tahminsel BSD Oranlarını Manuel Güncelle
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/nesine-market-odds.js"
+      - "scripts/bsd-market-odds.js"
+      - "scripts/iddaa-market-odds.js"
+      - "scripts/bilyoner-market-odds.js"
+      - "scripts/the-odds-api.js"
+      - ".github/workflows/market-odds.yml"
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   contents: write
