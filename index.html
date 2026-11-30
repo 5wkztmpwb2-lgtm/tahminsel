@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081321">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tahminsel">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./assets/tahminsel-icon.svg">
+<link rel="apple-touch-icon" href="./assets/tahminsel-icon.svg">
 <title>Tahminsel | Football Intelligence</title>
 <style>
 :root{
@@ -486,6 +493,11 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .feature-foot{margin-top:12px}
 @media(max-width:640px){.feature-panel{padding:12px}.feature-windows{gap:5px}.feature-window{padding:8px 6px}.feature-rates{grid-template-columns:1fr}.feature-main-stat{font-size:11px}.feature-team-head{align-items:flex-start;flex-direction:column}.feature-venue-grid{gap:6px}}
 
+
+.install-app{border:1px solid rgba(231,199,121,.45);border-radius:9px;padding:9px 12px;background:linear-gradient(135deg,rgba(231,199,121,.17),rgba(139,102,43,.1));color:#f1d28c;font-size:9px;font-weight:900;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+.install-app:active{transform:translateY(1px)}
+@media(max-width:520px){.app-header{padding:10px 12px;min-height:66px}.brand-mark{width:36px;height:36px}.logo{font-size:17px}.brand-caption{font-size:8px}.version{display:none}.install-app{font-size:8px;padding:8px 9px}}
+
 </style>
 </head>
 
@@ -501,6 +513,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
   <div class="header-right">
     <span class="live-dot"></span>
     <span class="version">VERİ MERKEZİ AKTİF</span>
+    <button class="install-app" id="installApp" type="button">UYGULAMAYI YÜKLE</button>
   </div>
 </header>
 
@@ -2722,6 +2735,36 @@ async function loadData() {
 
     $("loadStatus").textContent = "Veri yüklenemedi.";
   }
+}
+
+let deferredInstallPrompt = null;
+const installButton = $("installApp");
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton) installButton.textContent = "UYGULAMAYI YÜKLE";
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  if (installButton) installButton.textContent = "UYGULAMA YÜKLENDİ";
+});
+if (installButton) {
+  installButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      alert("iPhone'da Safari paylaş menüsünü açıp “Ana Ekrana Ekle” seçeneğine dokun. Android ve masaüstünde tarayıcının yükleme menüsünü kullan.");
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+  });
+}
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error =>
+      console.warn("Tahminsel çevrimdışı uygulama kaydı yapılamadı.", error)
+    );
+  });
 }
 
 loadData();
