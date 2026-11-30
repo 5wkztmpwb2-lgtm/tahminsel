@@ -68,4 +68,35 @@ const noData = buildPlayerInsights(latest, { events: [] });
 assert.equal(noData.matches["gs-fixture"].available, false);
 assert.equal(noData.matches["gs-fixture"].home.goalCandidates.length, 0);
 
-console.log("BAŞARILI: Oyuncu gol, asist, kart ve geçmiş maç analiz testleri geçti.");
+// ESPN maç arşivinden gelen oyuncu istatistikleri de aynı analiz motoruna girmeli.
+const espnEvents = [{
+  id: "espn-previous-3",
+  date: "2026-11-20T18:00:00Z",
+  home: "Galatasaray",
+  away: "Kasimpasa",
+  homeScore: 3,
+  awayScore: 1,
+  players: [{
+    id: 99,
+    name: "ESPN Player",
+    team: "Galatasaray",
+    minutes: 90,
+    statistics: {
+      goals: "1",
+      assists: "1",
+      yellowCards: "1",
+      totalShots: "3",
+      shotsOnTarget: "2",
+      foulsCommitted: "2",
+      rating: "7.8"
+    }
+  }],
+  incidents: []
+}];
+const espnFallback = buildPlayerInsights(latest, { events: [] }, espnEvents);
+assert.equal(espnFallback.matches["gs-fixture"].available, true);
+assert.ok(espnFallback.matches["gs-fixture"].home.goalCandidates.some(player => player.name === "ESPN Player"));
+assert.ok(espnFallback.matches["gs-fixture"].home.assistCandidates.some(player => player.name === "ESPN Player"));
+assert.ok(espnFallback.matches["gs-fixture"].home.cardCandidates.some(player => player.name === "ESPN Player"));
+
+console.log("BAŞARILI: SofaScore/ESPN oyuncu gol, asist, kart ve geçmiş maç analiz testleri geçti.");
