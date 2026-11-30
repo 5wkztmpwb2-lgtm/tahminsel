@@ -7,3 +7,14 @@
 - Fikstürler 30 günlük ufukta tutulur. Oranlar sağlayıcıda yayımlandığında, özellikle maç başlangıcına yakın 72 saatlik pencerede otomatik güncellenir.
 - Sağlayıcının henüz oran yayımlamadığı maçlar eksik veri olarak işaretlenir; tahmin motoru bunlara sahte oran atamaz.
 - Tam zamanlı gol çizgileri Avrupa tipi 0.5, 1.5, 2.5 ve 3.5 olarak modellenir.
+
+## İstatistik sağlayıcıları ve veri bütünlüğü
+
+- BSD fikstür, bahis pazarı ve oranların tek otoritesi olarak kalır.
+- Harici futbol veri sağlayıcıları yalnızca eşleşmesi doğrulanmış maçlara, tanımlanmış alanlarda istatistik zenginleştirmesi yapabilir.
+- Aynı maç/istatistik iki kez havuza eklenmez; her gözlem sağlayıcı ve güncelleme zamanı ile saklanır.
+- Farklı sağlayıcıların xG/xA gibi kendi modellerine dayalı metrikleri birbirine karıştırılmaz veya ortalanmaz.
+- Kaynağı doğrulanamayan ya da çelişkili veriler karantinaya alınır; tahmin motoruna sessizce aktarılmaz.
+- Sağlayıcıların erişim koşulları, kota ve yeniden kullanım hakları doğrulanmadan üretim bağımlılığı kurulmaz.
+
+Ayrıntılı sahiplik, eşleştirme, çakışma çözümü ve yayın güvenliği kuralları için [DATA_SOURCE_POLICY.md](DATA_SOURCE_POLICY.md) dosyasına bakın.
