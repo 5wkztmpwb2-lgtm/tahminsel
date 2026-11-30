@@ -245,4 +245,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { kickoffOf, buildMarkets };
+module.exports = { normalize, kickoffOf, buildMarkets };
