@@ -46,7 +46,8 @@ const candidates = engine.collectCandidates([...matchMap.values()], match => {
     pick: {
       selection: row.selection,
       modelProbability: row.probability,
-      odds: row.odds
+      odds: row.odds,
+      probabilitySource: row.probabilitySource
     }
   }));
 });
