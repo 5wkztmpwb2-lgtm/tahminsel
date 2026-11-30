@@ -485,7 +485,7 @@ function performanceCategory(row){
  if(/offside|ofsayt/.test(value))return "Ofsayt";
  if(/throwin|tac/.test(value))return "Taç";
  if(/goalkick|save|kurtaris/.test(value))return "Kaleci / Kale Vuruşu";
- if(/goal|gol|btts|correctscore|iyms|half|result|h2h|doublechance|totals|macsonucu|ilkyarisonucu|ikinciyarisonucu|1ysonucu|2ysonucu|1y[12x]|2y[12x]|ilkyarimacsonucu|macsonudogruskor|ilkyaridogruskor|karsilikligol|ciftesans|ciftsans|cskg|tekcift|hndms|handicap|handikap|asianhandicap|1yarisonucu|2yarisonucu|1yariskoru|1yaritekcift|macskoru|ms25|hangitakimkacfarklakazanir|(^iy$)|bilyoneriymarket|bilyoneriiy|1ypuan|turatlar|ust|alt|beraberlik|evsahibi|deplasman/.test(value))return "Gol ve Maç Sonucu";
+ if(/goal|gol|btts|correctscore|iyms|half|result|h2h|doublechance|totals|macsonucu|ilkyarisonucu|ikinciyarisonucu|1ysonucu|2ysonucu|1y[12x]|2y[12x]|ilkyarimacsonucu|macsonudogruskor|ilkyaridogruskor|karsilikligol|ciftesans|ciftsans|cskg|tekcift|hndms|handicap|handikap|asianhandicap|1yarisonucu|2yarisonucu|1yariskoru|1yaritekcift|macskoru|ms25|hangitakimkacfarklakazanir|(^iy$)|bilyoneriymarket|bilyoneriy|1ypuan|turatlar|ust|alt|beraberlik|evsahibi|deplasman/.test(value))return "Gol ve Maç Sonucu";
  return "Türü Belirlenemeyen";
 }
 const categoryGroups=new Map(["Gol ve Maç Sonucu","Korner","Kart","Oyuncu Bahisleri","Şut","Faul","Ofsayt","Taç","Kaleci / Kale Vuruşu","Özel Bahisler","Türü Belirlenemeyen"].map(category=>[category,{category,total:0,correct:0,wrong:0,pending:0}]));
