@@ -43,6 +43,8 @@ jobs:
       - name: Yedek bütünlüğünü doğrula ve geri yükle
         run: node scripts/restore-backup.js backup-output data
       - name: Geri yüklenen JSON verilerini doğrula
+        run: node scripts/validate-data.js data
+      - name: Veri kapsam raporunu oluştur
         run: node scripts/report-data-health.js
       - name: Geri yüklenen veriyi kaydet
         run: |
