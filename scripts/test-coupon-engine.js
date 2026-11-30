@@ -50,14 +50,16 @@ const negativeSides = engine.collectCandidates([match], () => [
   decision("Model · İlk Yarı Karşılıklı Gol","btts_first_half","Yok"),
   decision("İlk Yarı Gol Var 1","first_half_goal_home","Yok")
 ]);
-assert.equal(negativeSides.length,3,"Allowed Var/Yok goal-market outcomes must both be eligible.");
+assert.equal(negativeSides.length,0,"İzinli KG var pazarlarında Yok seçimi kupona alınmamalı.");
 const negativeMarket = engine.collectCandidates([match], () => [decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Yok",.8,2.0,"Nesine")]);
 assert.equal(negativeMarket.length,0,"İzinli KG var pazarında KG yok seçimi kupona alınmamalı.");
 const negativeHalfGoal = engine.collectCandidates([match], () => [decision("Model · İlk Yarı Gol Var 1","first_half_goal_home","Yok",.8,2.0,"Nesine")]);
 assert.equal(negativeHalfGoal.length,0,"İlk yarı takım golü pazarında Yok seçimi kupona alınmamalı.");
 const negativeValue = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.3,2.0,"Nesine")]);
-assert.equal(negativeValue.length,1,"Bot, kanıtlı riskli seçimleri yalnızca negatif beklenen değer gerekçesiyle elememeli.");
-assert.ok(negativeValue[0].expectedValue < 0);
+assert.equal(negativeValue.length,0,"Negatif beklenen değerli seçim kupona alınmamalı.");
+const evidenceBackedRisk = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.35,3.2,"Nesine")]);
+assert.equal(evidenceBackedRisk.length,1,"Pozitif beklenen değerli riskli seçimler kupona girebilmeli.");
+assert.ok(evidenceBackedRisk[0].expectedValue > 0);
 assert.equal(candidates.find(x=>x.type==="iyms").provider,"Nesine","Nesine must be preferred over fallback provider");
 assert.deepEqual(engine.suggestSystem(10),[2,3,4]);
 assert.deepEqual(engine.availableSystemSizes(5),[2,3,4,5]);
