@@ -6,7 +6,7 @@ assert.equal(engine.MAX_MATCHES, 10);
 assert.equal(engine.marketId({ marketKey: "halftime_fulltime", market: "İY/MS" }), "halftime_fulltime");
 assert.equal(engine.marketId({ marketKey: "btts_h1", market: "İlk Yarı Karşılıklı Gol" }), "first_half_btts");
 assert.equal(engine.marketId({ marketKey: "both_halves_btts", market: "Her İki Yarı KG" }), "both_halves_btts");
-assert.equal(engine.marketId({ market: "İlk Yarı Diğer (Skor)", selection: "Diğer" }), "first_half_correct_score_other");
+assert.equal(engine.marketId({ marketKey: "correct_score_h1", market: "İlk Yarı Doğru Skor", selection: "Diğer" }), "first_half_correct_score_other");\nassert.equal(engine.marketId({ marketKey: "first_half_total_goals", market: "İlk Yarı Toplam Gol", point: 1.5, selection: "Üst" }), "first_half_goal_1_2");\nassert.equal(engine.marketId({ marketKey: "total_goals_6.5", market: "Toplam Gol", selection: "Üst" }), "over_6_goals");\nassert.equal(engine.probability({ pick: { modelProbability: 74 } }), 0.74);
 assert.equal(engine.probability({ probability: 72 }), 0.72);
 assert.equal(engine.probability({ probability: 0.72 }), 0.72);
 assert.equal(engine.probability({ probability: 0 }), null);
@@ -26,7 +26,7 @@ assert.ok(coupon);
 assert.equal(coupon.matchCount, 10);
 assert.equal(coupon.frozen, true);
 assert.equal(coupon.picks.length, 10);
-assert.ok(coupon.system.includes("/10"));
+assert.equal(coupon.system, "2-3-4/10");\nassert.deepEqual(coupon.systemLegs, [2, 3, 4]);\nassert.equal(coupon.tierProbabilities.length, 3);
 assert.ok(coupon.successProbability >= 0 && coupon.successProbability <= 1);
 assert.equal(engine.buildCoupon([picks[0]], {}), null);
 
