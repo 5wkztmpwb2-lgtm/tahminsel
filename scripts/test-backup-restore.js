@@ -18,6 +18,8 @@ try {
   assert.equal(verifyBackup(output).fileCount, 2);
   assert.equal(restoreBackup(output, target).fileCount, 2);
   assert.equal(fs.existsSync(path.join(target, "old.json")), false);
+  assert.equal(fs.existsSync(target + ".before-restore"), true);
+  assert.equal(fs.existsSync(path.join(target + ".before-restore", "old.json")), true);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(target, "latest.json"), "utf8")), { matches: [{ id: 1 }] });
   fs.writeFileSync(path.join(output, "data", "latest.json"), "{broken");
   assert.throws(() => verifyBackup(output));
