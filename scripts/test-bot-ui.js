@@ -66,4 +66,17 @@ assert.ok(
   "Bot seçimi gerçek oran kartında kategori ve çizgi üzerinden eşleşmeli."
 );
 
+const htftDecision = [{
+  market: "Model · İY/MS",
+  pick: { selection: "2/1", modelProbability: 8, riskPercent: 92 }
+}];
+assert.ok(
+  ui.findPick(
+    htftDecision,
+    { name: "İY/MS" },
+    { name: "2/1" }
+  ),
+  "İY/MS sürpriz tercihi gerçek oran kartında işaretlenmeli."
+);
+
 console.log("BAŞARILI: Bot arayüzü seçim eşleştirme testleri geçti.");
