@@ -42,8 +42,8 @@ const typeOf = row => couponEngine.classify({market:row.market,market_key:row.ma
 const picks = type => rows.filter(row=>typeOf(row)===type);
 assert.ok(picks("first_half_btts").some(row=>row.selection==="Var"), "first-half BTTS Var outcome must map");
 assert.ok(picks("both_halves_btts").some(row=>row.selection==="Var"), "both-halves Evet/Evet outcome must map");
-assert.ok(picks("first_half_goal_1_2").some(row=>/ev sahibi 1\\.? yari/i.test(row.market)&&row.selection==="Var"), "home first-half goal market must map");
-assert.ok(picks("first_half_goal_1_2").some(row=>/deplasman 1\\.? yari/i.test(row.market)&&row.selection==="Var"), "away first-half goal market must map");
+assert.ok(picks("first_half_goal_1_2").some(row=>/ev sahibi 1\.? yari/i.test(row.market)&&row.selection==="Var"), "home first-half goal market must map");
+assert.ok(picks("first_half_goal_1_2").some(row=>/deplasman 1\.? yari/i.test(row.market)&&row.selection==="Var"), "away first-half goal market must map");
 assert.equal(picks("iyms").length,9,"all nine HT/FT odds selections must map");
 assert.ok(picks("first_half_other").some(row=>row.scoreOutcomes?.length>=2), "first-half other must retain score outcomes");
 assert.ok(picks("over_six_goals").some(row=>row.selection.startsWith("Üst")), "over 5.5 must map to six-plus goals");
