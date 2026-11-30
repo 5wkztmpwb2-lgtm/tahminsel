@@ -168,12 +168,9 @@ function summarize(records, sampleSize) {
     averagePoints: average(points),
     averages,
     rates,
-    metricSamples: Object.fromEntries(AVERAGE_FIELDS.map(field => [
-      field, selected.filter(row => row[field] !== null).length
-    ])),
-    rateSamples: Object.fromEntries(RATE_FIELDS.map(field => [
-      field, selected.filter(row => typeof row[field] === "boolean").length
-    ]))
+    sampleCoverage: selected.length ? Number((Math.min(
+      ...AVERAGE_FIELDS.map(field => selected.filter(row => row[field] !== null).length)
+    ) / selected.length).toFixed(2)) : 0
   };
 }
 
@@ -200,9 +197,7 @@ function teamProfile(index, teamName, kickoffMs, venue) {
     last5: summarize(all, 5),
     last10: summarize(all, 10),
     last15: summarize(all, 15),
-    venueLast5: summarize(selectedVenue, 5),
     venueLast10: summarize(selectedVenue, 10),
-    venueLast15: summarize(selectedVenue, 15),
     lastMatchDate: all.length ? new Date(all[0].dateMs).toISOString() : null,
     totalHistoricalMatches: all.length
   };
@@ -277,8 +272,8 @@ function buildFeatures(latest, archive) {
       dataQuality: {
         homeHistoricalMatches: home.totalHistoricalMatches,
         awayHistoricalMatches: away.totalHistoricalMatches,
-        homeHomeMatches: home.venueLast15.matches,
-        awayAwayMatches: away.venueLast15.matches,
+        homeHomeMatches: home.venueLast10.matches,
+        awayAwayMatches: away.venueLast10.matches,
         leagueHistoryRows: dedupe.size,
         historicalDataAvailable: home.totalHistoricalMatches > 0 && away.totalHistoricalMatches > 0
       }
@@ -287,7 +282,7 @@ function buildFeatures(latest, archive) {
   }
   return {
     generatedAt: new Date().toISOString(),
-    engineVersion: "1.0.0",
+    engineVersion: "1.1.0-compact",
     fixtureCount: fixtures.length,
     leagues: Object.keys(coverage).length,
     fixturesByLeague: coverage,
