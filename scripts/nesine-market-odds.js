@@ -150,7 +150,7 @@ function leagueNameOf(event, leagueCatalog) {
   const catalogEntry = leagueCatalog?.get?.(String(event.LC));
   if (catalogEntry) {
     for (const raw of [catalogEntry.N, catalogEntry.NAME, catalogEntry.LEAGUENAME]) {
-      if (typeof raw === "string" && raw.trim() && !/^\\d+$/.test(raw.trim())) return raw.trim();
+      if (typeof raw === "string" && raw.trim() && !Number.isFinite(Number(raw.trim()))) return raw.trim();
     }
   }
   return null;
