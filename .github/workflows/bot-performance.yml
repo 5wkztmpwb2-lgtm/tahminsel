@@ -3,6 +3,7 @@ name: Tahminsel Bot Başarı Takibi
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "scripts/update-bot-performance.js"
       - "scripts/nesine-market-odds.js"
