@@ -368,6 +368,55 @@ for (const [name, key, yes] of [
   assert.ok(Bot.analyzeMarkets(halfBtts)[0].pick);
 }
 
+for (const [name, key, yes] of [
+  ["Model · İlk Yarı Karşılıklı Gol", "btts_h1", 44],
+  ["Model · İkinci Yarı Karşılıklı Gol", "btts_h2", 61]
+]) {
+  const halfBtts = Bot.joinModelAndOdds(
+    [{
+      category: "İlk Yarı",
+      name,
+      samples: 8,
+      outcomes: [
+        { name: "Var", model_probability: yes },
+        { name: "Yok", model_probability: 100 - yes }
+      ]
+    }],
+    [],
+    match
+  );
+  assert.equal(halfBtts.length, 1);
+  assert.equal(halfBtts[0].market_key, key);
+  assert.ok(Bot.analyzeMarkets(halfBtts)[0].pick);
+}
+
+for (const [marketKey, name, selection] of [
+  ["player_goal", "Forward One · Gol Atar", "Gol Atar"],
+  ["player_assist", "Midfielder One · Asist Yapar", "Asist Yapar"],
+  ["player_card", "Defender One · Kart Görür", "Kart Görür"]
+]) {
+  const playerMarket = Bot.joinModelAndOdds(
+    [{
+      category: "Oyuncu Bahisleri",
+      name,
+      market_key: marketKey,
+      description: name.split(" · ")[0],
+      samples: 4,
+      outcomes: [
+        { name: selection, model_probability: 70 },
+        { name: selection === "Gol Atar" ? "Gol Atmaz" : selection === "Asist Yapar" ? "Asist Yapmaz" : "Kart Görmez", model_probability: 30 }
+      ]
+    }],
+    [],
+    match
+  );
+  assert.equal(playerMarket.length, 1, marketKey + " oyuncu pazarı bot kararlarına eklenmeli.");
+  assert.equal(playerMarket[0].market_key, marketKey);
+  const decision = Bot.analyzeMarkets(playerMarket)[0];
+  assert.ok(decision.pick, marketKey + " için model seçimi üretilmeli.");
+  assert.equal(decision.pick.description, name.split(" · ")[0], "Oyuncu adı bot kararında korunmalı.");
+}
+
 // 10d. Sağlayıcı tek taraflı oran döndürürse model tercihi kaybolmamalı.
 const partialOdds = Bot.joinModelAndOdds(
   [{
