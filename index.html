@@ -2519,8 +2519,8 @@ function renderMatch() {
     return decision.category || "Diğer";
   }
   const botCategoryOrder = ["Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
-  // Yalnızca bu maçta mevcut verilerle gerçek bir seçim üretebilen pazarları göster.
-  // Seçim üretilemeyen veya veri desteği bulunmayan pazarlar ekranda hiç yer almaz.
+  // Model kararları ilk listeyi oluşturur; tüm gerçek API pazarları aşağıda eklenir.
+  // Destek yoksa pazar gizlenmez, SON SEÇİM YOK olarak gösterilir.
   const botMarketRows = botDecisions
     .filter(decision => decision.pick && decision.pick.selection)
     .map(decision => ({
