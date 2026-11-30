@@ -227,10 +227,12 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
       available: Boolean((home?.matchesAnalyzed || 0) + (away?.matchesAnalyzed || 0))
     };
   }
+  const hasEspnData = espnEvents.some(event => event.players.length || event.incidents.length);
+  const hasSofaData = (sofaData.events || []).some(event => event.players?.length || event.incidents?.length);
   return {
     generatedAt: new Date().toISOString(),
-    source: "SofaScore match-by-match player history",
-    sourceStatus: sofaData.status || "unavailable",
+    source: hasEspnData ? "ESPN maç kadroları ve gol/kart/asist olayları" : "SofaScore maç geçmişi",
+    sourceStatus: hasEspnData || hasSofaData ? "available" : (sofaData.status || "unavailable"),
     sourceErrors: (sofaData.scheduleErrors || []).length + (sofaData.detailErrors || []).length,
     fixtures: Object.keys(output).length,
     matches: output
@@ -259,14 +261,32 @@ function loadEspnEvents() {
     }).filter(player => player.name && player.team);
     const incidents = (match?.statistics?.playerEvents || []).map(event => ({
       type: event.type || "",
-      incidentType: event.type || "",
+      incidentType: event.rawType || event.type || "",
       class: event.type || "",
-      minute: event.minute ?? null,
+      minute: event.minute ?? event.clock ?? null,
       player: event.player || null,
       assist: event.assist || null,
       isHome: typeof event.isHome === "boolean" ? event.isHome : null,
+      team: event.team || "",
       text: event.text || ""
     }));
+    const known = new Set(players.map(player => normalize(player.team) + "|" + normalize(player.name)));
+    for (const event of incidents) {
+      for (const name of [event.player, event.assist]) {
+        if (!name || !event.team) continue;
+        const key = normalize(event.team) + "|" + normalize(name);
+        if (known.has(key)) continue;
+        known.add(key);
+        players.push({
+          id: null,
+          name,
+          team: event.team,
+          started: true,
+          minutes: null,
+          statistics: {}
+        });
+      }
+    }
     if (!players.length && !incidents.length) continue;
     events.push({
       id: "espn-" + match.id,
@@ -293,7 +313,7 @@ function main() {
     fixturesWithPlayerData: available,
     sofaEvents: (sofaData.events || []).length,
     espnPlayerEvents: espnEvents.length,
-    sourceStatus: sofaData.status || "unavailable",
+    sourceStatus: output.sourceStatus,
     output: "data/player-insights.json"
   }, null, 2));
   return output;
