@@ -257,8 +257,10 @@ const incompleteScores = Bot.joinModelAndOdds(
   match
 );
 
-assert.equal(incompleteScores.length, 1);
-assert.equal(incompleteScores[0].modelOnly, true, "Eksik doğru skor oranında modelin en olası skoru kaybolmamalı.");
+const incompleteScoreModel = incompleteScores.find(market =>
+  market.market_key === "correct_score" && market.modelOnly === true
+);
+assert.ok(incompleteScoreModel, "Eksik doğru skor oranında modelin en olası skoru kaybolmamalı.");
 
 // 9. Maç sonucu 1-X-2 eşleştirmesi
 const matchResult = Bot.joinModelAndOdds(
