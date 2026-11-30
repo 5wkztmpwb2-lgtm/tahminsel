@@ -58,6 +58,14 @@ function picksFor(match,feature,rows){
  binary("btts_second_half","İkinci Yarı Karşılıklı Gol",sum(c=>c.sh>0&&c.sa>0));
  binary("both_halves_btts","Her İki Yarı KG",sum(c=>c.hh>0&&c.ha>0&&c.sh>0&&c.sa>0));
  binary("both_halves_over15","Her İki Yarı 1.5 Üst",sum(c=>c.hh+c.ha>=2&&c.sh+c.sa>=2));
+ for(const [key,name,fn] of [
+  ["first_half_total_goals","İlk Yarı Toplam Gol",c=>c.hh+c.ha],
+  ["second_half_total_goals","İkinci Yarı Toplam Gol",c=>c.sh+c.sa]
+ ]){
+  for(const line of [0.5,1.5,2.5]){const p=sum(c=>fn(c)>line);add(key,name,[{name:"Üst "+line,p},{name:"Alt "+line,p:1-p}],line);}
+ }
+ const halfResult=(half)=>{const p={home:0,draw:0,away:0};for(const c of cells){const h=half===1?c.hh:c.sh,a=half===1?c.ha:c.sa;p[h>a?"home":h<a?"away":"draw"]+=c.p;}return p;};
+ for(const [half,key,name] of [[1,"first_half_result","İlk Yarı Sonucu"],[2,"second_half_result","İkinci Yarı Sonucu"]]){const p=halfResult(half);add(key,name,[{name:"Ev Sahibi",p:p.home},{name:"Beraberlik",p:p.draw},{name:"Deplasman",p:p.away}]);}
  const htf={"1/1":0,"1/X":0,"1/2":0,"X/1":0,"X/X":0,"X/2":0,"2/1":0,"2/X":0,"2/2":0};
  const side=(h,a)=>h>a?"1":h<a?"2":"X";
  for(const c of cells)htf[side(c.hh,c.ha)+"/"+side(c.hh+c.sh,c.ha+c.sa)]+=c.p;
@@ -85,6 +93,8 @@ function outcome(snapshot,match,historyRows=[]){
  if(key==="correct_score_h1")return Number.isFinite(htH)&&Number.isFinite(htA)?sel===htH+":"+htA:null;
  if(key==="halftime_fulltime"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const s=(h,a)=>h>a?"1":h<a?"2":"X";return sel===s(htH,htA)+"/"+s(hg,ag);}
  if(key.startsWith("total_goals_"))return sel.startsWith("Üst")?hg+ag>point:hg+ag<point;
+ if(key==="first_half_total_goals"||key==="second_half_total_goals"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const goals=key==="first_half_total_goals"?htH+htA:hg+ag-htH-htA;return sel.startsWith("Üst")?goals>point:goals<point;}
+ if(key==="first_half_result"||key==="second_half_result"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const h=key==="first_half_result"?htH:hg-htH,a=key==="first_half_result"?htA:ag-htA;return sel===(h>a?"Ev Sahibi":h<a?"Deplasman":"Beraberlik");}
  if(key==="btts")return sel==="Var"?(hg>0&&ag>0):!(hg>0&&ag>0);
  if(key==="btts_first_half")return Number.isFinite(htH)&&Number.isFinite(htA)?(sel==="Var"?(htH>0&&htA>0):!(htH>0&&htA>0)):null;
  if(key==="btts_second_half"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=hg-htH>0&&ag-htA>0;return sel==="Var"?yes:!yes;}
