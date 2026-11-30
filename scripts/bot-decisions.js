@@ -683,9 +683,11 @@
     if (valid.length !== expectedCount) {
       return {
         pick: null,
-        reason: expectedCount === 3
-          ? "1-X-2 için üç sonucun da gerçek oranı ve model tahmini gerekli"
-          : "İki tarafın gerçek oranı ve model tahmini gerekli",
+        reason: expectedCount === 9
+          ? "İY/MS için dokuz kombinasyonun da gerçek oranı ve model tahmini gerekli"
+          : expectedCount === 3
+            ? "1-X-2 için üç sonucun da gerçek oranı ve model tahmini gerekli"
+            : "İki tarafın gerçek oranı ve model tahmini gerekli",
         samples
       };
     }
