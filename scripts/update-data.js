@@ -1049,6 +1049,8 @@ async function main() {
       homeTeamId: match.homeTeamId,
       awayTeamId: match.awayTeamId,
       date: match.date,
+      completedAt: match.completedAt || null,
+      archivedAt: match.archivedAt || null,
       status: match.status,
       completed: match.completed,
       homeScore: match.homeScore,
