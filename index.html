@@ -1167,45 +1167,154 @@ function buildGoalDistribution(match, rows, feature) {
   const first = estimateMatchStat(match, rows, "ht_home", "ht_away");
   const second = estimateMatchStat(match, rows, "sh_home", "sh_away");
   const full = estimateMatchStat(match, rows, "ft_home", "ft_away");
+  const homeFeature = feature?.home?.venueLast10;
+  const awayFeature = feature?.away?.venueLast10;
+  const homeAverages = homeFeature?.averages || {};
+  const awayAverages = awayFeature?.averages || {};
   let rates = null;
   let samples = 0;
+  let source = "Geçmiş ilk/ikinci yarı skorları";
 
   if (first && second) {
     rates = {
-      homeFirst: first.home, awayFirst: first.away,
-      homeSecond: second.home, awaySecond: second.away
+      homeFirst: first.home,
+      awayFirst: first.away,
+      homeSecond: second.home,
+      awaySecond: second.away
     };
     samples = Math.min(first.nHome, first.nAway, second.nHome, second.nAway);
   }
 
-  if (!rates && feature) {
-    const home = feature.home?.venueLast10;
-    const away = feature.away?.venueLast10;
-    const ha = home?.averages || {};
-    const aa = away?.averages || {};
+  if (!rates) {
     const values = {
-      homeFirst: average([ha.htFor, aa.htAgainst].filter(Number.isFinite)),
-      awayFirst: average([aa.htFor, ha.htAgainst].filter(Number.isFinite)),
-      homeSecond: average([ha.secondFor, aa.secondAgainst].filter(Number.isFinite)),
-      awaySecond: average([aa.secondFor, ha.secondAgainst].filter(Number.isFinite))
+      homeFirst: average([homeAverages.htFor, awayAverages.htAgainst].filter(Number.isFinite)),
+      awayFirst: average([awayAverages.htFor, homeAverages.htAgainst].filter(Number.isFinite)),
+      homeSecond: average([homeAverages.secondFor, awayAverages.secondAgainst].filter(Number.isFinite)),
+      awaySecond: average([awayAverages.secondFor, homeAverages.secondAgainst].filter(Number.isFinite))
     };
-    const count = Math.min(Number(home?.matches) || 0, Number(away?.matches) || 0);
+    const count = Math.min(Number(homeFeature?.matches) || 0, Number(awayFeature?.matches) || 0);
     if (count > 0 && Object.values(values).every(Number.isFinite)) {
       rates = values;
       samples = count;
+      source = "Takımların saha bazlı son 10 maç devre profili";
     }
   }
 
-  // Devre verisi bulunamazsa maç toplam gol tahminini aynı ortak dağılıma
-  // taşır; ilk/ikinci yarı payı lig geçmişinden, o da yoksa 45/55'ten alınır.
-  if (!rates && full) {
-    const leagueFirst = average(rows.map(row => {
-      const h = num(row.ht_home), a = num(row.ht_away);
-      return h === null || a === null ? null : h + a;
-    }));
-    const leagueFull = average(rows.map(row => {
-      const h = num(row.ft_home), a = num(row.ft_away);
-      return h === null || a === null ? null : h + function buildHalfTimeFullTimeMarket(match, rows, feature, distribution) {
+  // Devre skorları yoksa tam maç gol ortalamasını ligdeki devre payına böleriz.
+  // Lig payı da yoksa açıkça işaretlenmiş 45/55 varsayımı kullanılır.
+  if (!rates) {
+    let fullHome = full?.home ?? average([homeAverages.gf, awayAverages.ga].filter(Number.isFinite));
+    let fullAway = full?.away ?? average([awayAverages.gf, homeAverages.ga].filter(Number.isFinite));
+    const featureCount = Math.min(Number(homeFeature?.matches) || 0, Number(awayFeature?.matches) || 0);
+    if (Number.isFinite(fullHome) && Number.isFinite(fullAway) && (full || featureCount > 0)) {
+      const leagueFirst = average((rows || []).map(row => {
+        const h = num(row.ht_home), a = num(row.ht_away);
+        return h === null || a === null ? null : h + a;
+      }));
+      const leagueFull = average((rows || []).map(row => {
+        const h = num(row.ft_home), a = num(row.ft_away);
+        return h === null || a === null ? null : h + a;
+      }));
+      const featureFirst = num(feature?.leagueBaseline?.averages?.firstHalfGoals);
+      const featureFull = num(feature?.leagueBaseline?.averages?.totalGoals);
+      const firstShare = leagueFirst !== null && leagueFull > 0
+        ? leagueFirst / leagueFull
+        : featureFirst !== null && featureFull > 0
+          ? featureFirst / featureFull
+          : 0.45;
+      const safeShare = Math.max(0.3, Math.min(0.65, firstShare));
+      rates = {
+        homeFirst: fullHome * safeShare,
+        awayFirst: fullAway * safeShare,
+        homeSecond: fullHome * (1 - safeShare),
+        awaySecond: fullAway * (1 - safeShare)
+      };
+      samples = full
+        ? Math.min(full.nHome, full.nAway)
+        : featureCount;
+      source = firstShare === 0.45 && leagueFirst === null && featureFirst === null
+        ? "Tam maç gol verisi · ilk/ikinci yarı 45/55 tahmini"
+        : "Tam maç gol verisi · lig devre gol payı";
+    }
+  }
+
+  if (!rates || samples < 1 || !Object.values(rates).every(value => Number.isFinite(value) && value >= 0)) {
+    return null;
+  }
+
+  const lambdas = [
+    Math.max(0.01, Math.min(3.5, rates.homeFirst)),
+    Math.max(0.01, Math.min(3.5, rates.awayFirst)),
+    Math.max(0.01, Math.min(4.5, rates.homeSecond)),
+    Math.max(0.01, Math.min(4.5, rates.awaySecond))
+  ];
+  const cells = [];
+  let total = 0;
+  for (let hh = 0; hh <= 8; hh++) {
+    for (let ha = 0; ha <= 8; ha++) {
+      const firstProbability = poisson(lambdas[0], hh) * poisson(lambdas[1], ha);
+      for (let sh = 0; sh <= 8; sh++) {
+        for (let sa = 0; sa <= 8; sa++) {
+          const probability = firstProbability * poisson(lambdas[2], sh) * poisson(lambdas[3], sa);
+          if (probability <= 0) continue;
+          cells.push({ hh, ha, sh, sa, probability });
+          total += probability;
+        }
+      }
+    }
+  }
+  if (!Number.isFinite(total) || total <= 0) return null;
+  cells.forEach(cell => { cell.probability /= total; });
+
+  return {
+    cells,
+    samples,
+    source,
+    rates,
+    expectedHome: rates.homeFirst + rates.homeSecond,
+    expectedAway: rates.awayFirst + rates.awaySecond
+  };
+}
+
+function calculateGoalModel(match, rows, feature, distribution) {
+  const dist = distribution || buildGoalDistribution(match, rows, feature);
+  if (!dist) return null;
+  let homeWin = 0, draw = 0, awayWin = 0;
+  let over05 = 0, over15 = 0, over25 = 0, over35 = 0, over55 = 0, btts = 0;
+
+  for (const cell of dist.cells) {
+    const home = cell.hh + cell.sh;
+    const away = cell.ha + cell.sa;
+    const total = home + away;
+    const p = cell.probability;
+    if (home > away) homeWin += p;
+    else if (home === away) draw += p;
+    else awayWin += p;
+    if (total >= 1) over05 += p;
+    if (total >= 2) over15 += p;
+    if (total >= 3) over25 += p;
+    if (total >= 4) over35 += p;
+    if (total >= 6) over55 += p;
+    if (home > 0 && away > 0) btts += p;
+  }
+
+  return {
+    homeWin, draw, awayWin,
+    over05, under05: 1 - over05,
+    over15, under15: 1 - over15,
+    over25, under25: 1 - over25,
+    over35, under35: 1 - over35,
+    over55, under55: 1 - over55,
+    btts, noBtts: 1 - btts,
+    expectedHome: dist.expectedHome,
+    expectedAway: dist.expectedAway,
+    samples: dist.samples,
+    homeSamples: dist.samples,
+    awaySamples: dist.samples
+  };
+}
+
+function buildHalfTimeFullTimeMarket(match, rows, feature, distribution) {
   const dist = distribution || buildGoalDistribution(match, rows, feature);
   if (!dist) return null;
   const result = { "1/1":0, "1/X":0, "1/2":0, "X/1":0, "X/X":0, "X/2":0, "2/1":0, "2/X":0, "2/2":0 };
@@ -1215,79 +1324,14 @@ function buildGoalDistribution(match, rows, feature) {
     result[key] += cell.probability;
   }
   return {
-    category:"İY/MS", name:"Model · İY/MS",
-    market_key:"halftime_fulltime", marketKey:"halftime_fulltime",
-    outcomeCount:9, source:"Ortak ilk/ikinci yarı gol dağılımı",
-    samples:dist.samples,
-    outcomes:Object.entries(result).map(([name,value])=>makeOutcome(name,value))
-  };
-}
-
-rst.away,
-    homeSecond: second.home,
-    awaySecond: second.away,
-    samples: Math.min(first.nHome, first.nAway, second.nHome, second.nAway)
-  } : null;
-
-  // Bazı liglerde ham CSV'de devre skorları eksik olabilir.
-  // Aynı maç için maç öncesi özellik havuzundaki saha bazlı takım profilleri kullanılır.
-  if (!estimates && feature) {
-    const home = feature.home?.venueLast10;
-    const away = feature.away?.venueLast10;
-    const ha = home?.averages || {};
-    const aa = away?.averages || {};
-    const values = {
-      homeFirst: average([ha.htFor, aa.htAgainst].filter(value => value !== null && value !== undefined)),
-      awayFirst: average([aa.htFor, ha.htAgainst].filter(value => value !== null && value !== undefined)),
-      homeSecond: average([ha.secondFor, aa.secondAgainst].filter(value => value !== null && value !== undefined)),
-      awaySecond: average([aa.secondFor, ha.secondAgainst].filter(value => value !== null && value !== undefined))
-    };
-    const required = Object.values(values);
-    const samples = Math.min(Number(home?.matches) || 0, Number(away?.matches) || 0);
-    if (samples > 0 && required.every(value => value !== null && Number.isFinite(value))) {
-      estimates = { ...values, samples };
-    }
-  }
-
-  if (!estimates || estimates.samples < 1) return null;
-
-  const lambdas = [
-    Math.max(0.05, Math.min(3.5, estimates.homeFirst)),
-    Math.max(0.05, Math.min(3.5, estimates.awayFirst)),
-    Math.max(0.05, Math.min(4.5, estimates.homeSecond)),
-    Math.max(0.05, Math.min(4.5, estimates.awaySecond))
-  ];
-
-  const result = { "1/1": 0, "1/X": 0, "1/2": 0, "X/1": 0, "X/X": 0, "X/2": 0, "2/1": 0, "2/X": 0, "2/2": 0 };
-  const outcome = (home, away) => home > away ? "1" : home < away ? "2" : "X";
-
-  for (let hh = 0; hh <= 8; hh++) {
-    for (let ha = 0; ha <= 8; ha++) {
-      const halfProbability = poisson(lambdas[0], hh) * poisson(lambdas[1], ha);
-      for (let sh = 0; sh <= 8; sh++) {
-        for (let sa = 0; sa <= 8; sa++) {
-          const probability = halfProbability * poisson(lambdas[2], sh) * poisson(lambdas[3], sa);
-          const key = outcome(hh, ha) + "/" + outcome(hh + sh, ha + sa);
-          result[key] += probability;
-        }
-      }
-    }
-  }
-
-  const total = Object.values(result).reduce((sum, value) => sum + value, 0);
-  if (!Number.isFinite(total) || total <= 0) return null;
-
-  return {
     category: "İY/MS",
     name: "Model · İY/MS",
     market_key: "halftime_fulltime",
     marketKey: "halftime_fulltime",
     outcomeCount: 9,
-    source: "İlk ve ikinci yarı gol dağılımı",
-    samples: estimates.samples,
-    outcomes: Object.entries(result).map(([name, value]) =>
-      makeOutcome(name, value / total)
-    )
+    source: dist.source,
+    samples: dist.samples,
+    outcomes: Object.entries(result).map(([name, value]) => makeOutcome(name, value))
   };
 }
 
