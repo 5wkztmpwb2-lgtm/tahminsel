@@ -5,6 +5,13 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
+assert.match(source, /const matchesByTeams = new Map\(\)/, "Eşleşme araması takım indeksini kullanmalı.");
+assert.match(source, /const upcomingMatchIds = new Set\(/, "Yaklaşan maç eşleşmeleri Set ile aranmalı.");
+assert.match(source, /const matchesWithAnyPick = new Set\(/, "Tahmin kapsaması Set ile hesaplanmalı.");
+assert.match(source, /const reviewSnapshotsById = new Map\(\)/, "Maç inceleme geçmişi maç kimliğine göre indekslenmeli.");
+assert.doesNotMatch(source, /upcoming\.some\(m=>String\(m\.id\)===String\(s\.matchId\)\)/, "Geçmiş tahminler için iç içe doğrusal tarama kalmamalı.");
+assert.doesNotMatch(source, /snapshotsThisScope\.some\(s=>String\(s\.matchId\)===String\(m\.id\)\)/, "Eksik maç sayımı iç içe doğrusal tarama yapmamalı.");
+assert.doesNotMatch(source, /matches\.find\(item=>/, "Maç geri eşleştirmesi takım indeksi kullanmalı.");
 const start = source.indexOf("function performanceCategory(row)");
 const end = source.indexOf("\nconst categoryGroups", start);
 assert.ok(start >= 0 && end > start, "Performans kategorisi fonksiyonu bulunamadı.");
