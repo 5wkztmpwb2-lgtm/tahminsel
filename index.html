@@ -1512,17 +1512,18 @@ function getOddsMarkets(match, modelMarkets) {
 
   const clean = value => normalizeTeam(value || "");
 
-  const result = results.find(item =>
+  const matchingResults = results.filter(item =>
     clean(item.match?.split(" - ")[0]) === clean(match.home) &&
     clean(item.match?.split(" - ")[1]) === clean(match.away) &&
     (!match.leagueSlug || item.league === match.leagueSlug)
   );
 
-  if (!result) return [];
+  if (!matchingResults.length) return [];
 
-  // Eski ham veri dosyalarında da tüm şirketler tek ortak fiyata indirilir.
+  // BSD, iddaa ve diğer sağlayıcılardan gelen gerçek seçenekler tek havuzda birleştirilir.
   const aggregate = new Map();
-  for (const sourceBook of result.bookmakers || []) {
+  for (const result of matchingResults) {
+    for (const sourceBook of result.bookmakers || []) {
     for (const sourceMarket of sourceBook.markets || []) {
       for (const sourceOutcome of sourceMarket.outcomes || []) {
         const point = sourceOutcome.point ?? null;
@@ -1542,6 +1543,7 @@ function getOddsMarkets(match, modelMarkets) {
           entry.prices.set(sourceBook.key || sourceBook.name, price);
         }
       }
+    }
     }
   }
 
