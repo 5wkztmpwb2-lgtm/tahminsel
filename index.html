@@ -542,6 +542,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
   <div class="header-right">
     <span class="live-dot"></span>
     <span class="version">VERİ MERKEZİ AKTİF</span>
+    <button class="install-app" type="button" onclick="openPerformance()">BOT BAŞARI YÜZDESİ</button>
     <button class="install-app" id="installApp" type="button">UYGULAMAYI YÜKLE</button>
   </div>
 </header>
@@ -616,6 +617,8 @@ let matchFeatureData = { features: {} };
 let playerInsightData = { matches: {} };
 let matchFeatureDataLoadedAt = 0;
 let bsdHealthData = null;
+let botPerformanceData = { snapshots: [], summary: {} };
+let activeMainView = "matches";
 let selectedLeague = null;
 let selectedMatch = null;
 let selectedCategory = "Tümü";
@@ -2849,7 +2852,63 @@ ${
   `;
 }
 
+
+function openPerformance() {
+  activeMainView = "performance";
+  selectedMatch = null;
+  renderPerformance();
+}
+function closePerformance() {
+  activeMainView = "matches";
+  selectedMatch = null;
+  render();
+}
+function renderPerformance() {
+  const rows = Array.isArray(botPerformanceData?.snapshots) ? botPerformanceData.snapshots : [];
+  const settled = rows.filter(row => row.status === "settled");
+  const correct = settled.filter(row => row.result === "correct").length;
+  const wrong = settled.filter(row => row.result === "wrong").length;
+  const accuracy = settled.length ? (correct * 100 / settled.length).toFixed(2) : "0.00";
+  const groups = new Map();
+  rows.forEach(row => {
+    const key = [row.marketKey, row.point ?? ""].join("|");
+    if (!groups.has(key)) groups.set(key, { market: row.market, point: row.point, total: 0, correct: 0, wrong: 0, pending: 0 });
+    const group = groups.get(key);
+    if (row.status === "settled") {
+      group.total++;
+      if (row.result === "correct") group.correct++;
+      if (row.result === "wrong") group.wrong++;
+    } else group.pending++;
+  });
+  const sorted = [...groups.values()].sort((a,b) => b.total - a.total || String(a.market).localeCompare(String(b.market),"tr"));
+  $("rightTitle").textContent = "BOT BAŞARI YÜZDESİ";
+  $("content").innerHTML = `
+    <section class="detail">
+      <button class="back" onclick="closePerformance()">← Maçlara dön</button>
+      <h2>BOT BAŞARI YÜZDESİ</h2>
+      <div class="notice">Botun maç başlamadan kaydedilen nihai tercihleri takip edilir. Maç sonucu henüz doğrulanmayan tercihler başarı hesabına katılmaz.</div>
+      <div class="bot-overview-grid" style="margin:16px 0">
+        <div class="bot-overview-card"><div class="bot-overview-market">GENEL BAŞARI</div><div class="bot-overview-pick">% ${accuracy}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">DOĞRU TERCİH</div><div class="bot-overview-pick">${correct}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">YANLIŞ TERCİH</div><div class="bot-overview-pick">${wrong}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">SONUÇ BEKLEYEN</div><div class="bot-overview-pick">${rows.filter(row=>row.status==="pending").length}</div></div>
+      </div>
+      <div class="market-browser-heading"><span>PAZAR / ÇİZGİ BAZINDA PERFORMANS</span><b>${settled.length} sonuçlanmış tercih</b></div>
+      <div class="bot-overview-grid">
+        ${sorted.map(group=>{
+          const done=group.correct+group.wrong;
+          const rate=done?(group.correct*100/done).toFixed(1):"—";
+          const line=group.point===null||group.point===undefined?"":" · "+group.point;
+          return '<div class="bot-overview-card"><div class="bot-overview-market">'+safe(group.market||"Bahis pazarı")+safe(line)+'</div><div class="bot-overview-pick">'+(done?"%"+rate:"—")+'</div><div class="bot-overview-reason">Doğru: '+group.correct+' · Yanlış: '+group.wrong+' · Bekleyen: '+group.pending+'</div></div>';
+        }).join("") || '<div class="empty">Henüz kaydedilmiş bot tercihi bulunmuyor. İlk otomatik veri güncellemesinde kayıtlar oluşturulacak.</div>'}
+      </div>
+      <div class="notice" style="margin-top:16px">Son güncelleme: ${safe(botPerformanceData.generatedAt ? new Date(botPerformanceData.generatedAt).toLocaleString("tr-TR") : "Henüz yok")} · Yalnızca merkezi olarak kaydedilmiş tercihler hesaba katılır.</div>
+    </section>
+  `;
+}
+
 function render() {
+  if (activeMainView === "performance") { renderPerformance(); return; }
   renderLeagues();
 
   if (selectedMatch !== null) {
@@ -2919,6 +2978,13 @@ async function loadData() {
     }
 
     const data = await response.json();
+    try {
+      const performanceResponse = await fetch("data/bot-performance.json", { cache: "no-cache" });
+      if (performanceResponse.ok) botPerformanceData = await performanceResponse.json();
+    } catch (performanceError) {
+      console.warn("Bot başarı geçmişi yüklenemedi; mevcut kayıtlar korunuyor.", performanceError);
+    }
+
 
     // Büyük arşiv yalnızca ilk açılışta ve en fazla 6 saatte bir yenilenir.
     // Tam arşiv sunucuda korunur; istemci hafif görünümü indirir.
