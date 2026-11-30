@@ -56,8 +56,8 @@ function getOutcomeAnalysis(market, outcome) {
     edge: null, expectedValue: null
   });
 
-  if (!Number.isFinite(samples) || samples < 8) {
-    return neutral("VERİ YETERSİZ", "Botun güvenilir yorum yapabilmesi için en az 8 geçmiş maç örneği gerekiyor.");
+  if (!Number.isFinite(samples) || samples < 1) {
+    return neutral("GEÇMİŞ VERİ YOK", "Bu iki takım için kullanılabilir geçmiş maç verisi bulunamadı.");
   }
   if (modelP === null || modelP < 0 || modelP > 1) {
     return neutral("MODEL VERİSİ YOK", "Bu seçeneğe ait yeterli istatistiksel model olasılığı bulunmuyor; tahmin uydurulmadı.");
