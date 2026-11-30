@@ -65,19 +65,16 @@ async function main() {
     const tournamentId = (html.match(/tournamentId:\s*"([A-Za-z0-9]+)"/) || [])[1] || ids.tournamentId || "";
     const seasonId = (html.match(/seasonId:\s*(\d+)/) || [])[1] || "";
     const feedCandidates = [];
-    const candidate = tournamentId || ids.tournament_id || competition.alternateId;
-    const feedPaths = [
-      "/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en_1",
-      "/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en-us_1",
-      "/500/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en_1",
-      "/2/x/feed/tr_1_" + candidate + "_" + seasonId + "_0_2_en_1"
-    ];
+    const candidateIds = [...new Set([ids.tournament_id, tournamentId, competition.alternateId].filter(Boolean))];
     const hosts = [
       BASE,
-      "https://500.flashscore.ninja",
-      "https://2.flashscore.ninja",
-      "https://global.flashscore.ninja"
+      "https://500.flashscore.ninja/500",
+      "https://2.flashscore.ninja/2"
     ];
+    const feedPaths = candidateIds.flatMap(id => [
+      "/x/feed/tr_1_" + id + "_" + seasonId + "_0_2_en_1",
+      "/x/feed/tr_1_" + id + "_" + seasonId + "_0_2_en-us_1"
+    ]);
     const probes = await Promise.all(hosts.flatMap(host => feedPaths.map(async feedPath => {
       try {
         const archive = await request(host + feedPath);
@@ -91,6 +88,8 @@ async function main() {
       }
     })));
     feedCandidates.push(...probes);
+    const htmlMatchIds = [...html.matchAll(/AA÷([A-Za-z0-9]+)/g)].map(match => match[1]);
+    const eventIdMentions = [...html.matchAll(/eventId.{0,30}/g)].slice(0, 5).map(match => match[0]);
     results.push({
       competition,
       pageStatus: page.status,
