@@ -63,3 +63,24 @@ async function discoverIddaaRoutes() {
   console.log("DISCOVERED SPORTSBOOK ROUTES:", [...routes].slice(0,250));
 }
 discoverIddaaRoutes().catch(error => console.log("ROUTE DISCOVERY ERROR:",error.message));
+
+async function inspectFeaturedFootballEvents() {
+  const response = await fetch("https://sportsbookv2.iddaa.com/sportsbook/events?st=1&type=0&version=0", {
+    headers: {"User-Agent":"Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36","Accept":"application/json"},
+    signal: AbortSignal.timeout(30000)
+  });
+  const payload = await response.json();
+  const events = payload?.data?.events || [];
+  console.log("FULL IDDAA EVENT CATALOG:", events.length);
+  for (const event of events.filter(item => /besiktas|galatasaray|goztepe|trabzonspor/i.test((item.hn||"")+" "+(item.an||"")))) {
+    const detailResponse = await fetch("https://sportsbookv2.iddaa.com/sportsbook/event/" + event.i, {
+      headers: {"User-Agent":"Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36","Accept":"application/json"},
+      signal: AbortSignal.timeout(30000)
+    });
+    const detail = await detailResponse.json();
+    const markets = detail?.data?.m || event.m || [];
+    const outcomes = markets.reduce((sum, market) => sum + (market.o?.length || 0), 0);
+    console.log("FEATURED IDDAA EVENT:", event.hn, "-", event.an, "eventId:", event.i, "markets:", markets.length, "outcomes:", outcomes, "detailHTTP:", detailResponse.status);
+  }
+}
+inspectFeaturedFootballEvents().catch(error => console.log("FEATURED EVENT CHECK ERROR:", error.message));
