@@ -40,6 +40,8 @@ assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\|
 assert.match(html, /UPCOMING_FIXTURE_DAYS = 30/, "Yaklaşan maç listesi 30 günlük fikstür penceresini kullanmıyor.");
 assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(match\)/, "Lig sayaçlarında biten maçlar sayılmamalı.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
+assert.match(html, /bot-performance-summary\.json/, "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını yüklemeli.");
+assert.match(html, /marketStats/, "Bot başarı ekranında tüm pazar ve çizgilerin toplu performansı gösterilmeli.");
 const getMatchesStart = html.indexOf("function getMatches()");
 const getMatchesEnd = html.indexOf("\\nconst UPCOMING_FIXTURE_DAYS", getMatchesStart);
 assert.ok(getMatchesStart >= 0 && getMatchesEnd > getMatchesStart, "Oran sağlayıcısı fikstür birleştirme fonksiyonu bulunmalı.");
