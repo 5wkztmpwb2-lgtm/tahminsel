@@ -228,6 +228,15 @@ function marketGroupName(group) {
   return null;
 }
 
+function marketNameOf(market, group, fallbackId) {
+  const direct = String(market?.MN || "").trim();
+  const groupName = marketGroupName(group);
+  const generic = /^(?:nesine\\s*)?pazar[ıi]\\s*\\d+$/i.test(direct) ||
+    /^market\\s*\\d+$/i.test(direct);
+  if (generic && groupName) return groupName;
+  return direct || groupName || ("Nesine Pazarı " + fallbackId);
+}
+
 function backfillStoredMarketNames(rows, marketGroups) {
   let updated = 0;
   for (const row of rows || []) {
@@ -277,7 +286,7 @@ function buildMarkets(event, marketGroups) {
     if (!outcomes.length) continue;
     markets.push({
       key: marketKey(market, index),
-      name: String(market.MN || group?.ctitle || group?.title || ("Nesine Pazarı " + (market.MST ?? market.NO ?? index))).trim(),
+      name: marketNameOf(market, group, market.MST ?? market.NO ?? index),
       point,
       updatedAt: new Date().toISOString(),
       outcomes
@@ -486,4 +495,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, buildMarketGroupIndex, marketGroupName, backfillStoredMarketNames };
+module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, buildMarketGroupIndex, marketGroupName, marketNameOf, backfillStoredMarketNames };
