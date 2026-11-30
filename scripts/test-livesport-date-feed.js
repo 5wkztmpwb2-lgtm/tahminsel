@@ -33,7 +33,26 @@ async function main() {
       catch (error) { results.push({ path, error: error.message }); }
     }
   }
+  const pageResults = [];
+  for (const date of DATES) {
+    for (const path of [
+      "/en/football/" + date + "/",
+      "/football/" + date + "/",
+      "/en/football/?d=" + date
+    ]) {
+      try {
+        const response = await fetch(BASE + path, {
+          headers: { "User-Agent": UA, "Accept": "text/html,*/*", "Referer": BASE + "/en/" },
+          signal: AbortSignal.timeout(15000)
+        });
+        const body = await response.text();
+        const ids = [...body.matchAll(/(?:eventId|event_id|AA÷)["'=: ]+([A-Za-z0-9]{8})/g)].map(match => match[1]);
+        pageResults.push({ path, status: response.status, finalUrl: response.url, bytes: Buffer.byteLength(body), ids: [...new Set(ids)].length, sample: body.slice(0, 140) });
+      } catch (error) { pageResults.push({ path, error: error.message }); }
+    }
+  }
   console.log("DATE_FEED_VARIANTS", JSON.stringify(results));
+  console.log("DATE_PAGE_VARIANTS", JSON.stringify(pageResults));
   console.log("DATE_FEED_TEST=PASS");
 }
 main().catch(error => { console.error(error.message); process.exit(1); });
