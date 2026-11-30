@@ -69,6 +69,7 @@ assert.match(html, /const visibleSelectionName = selectionName/, "Türkçe bahis
 assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana aktarılmıyor.");
 assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
 assert.match(html, /const visibleMarkets = bookmakerMarkets/, "Ekranda yalnızca API sağlayıcısının gerçek pazarları gösterilmelidir.");
+assert.match(html, /corner\|korner[\s\S]*card\|kart\|booking[\s\S]*btts\|both\.\?teams[\s\S]*goal\|gol/, "Türkçe sağlayıcı pazarları Gol, KG ve Korner kategorilerine ayrılmalı.");
 assert.match(html, /const marketIdentity = entry\.marketKey \+ "\\|" \+ \(entry\.marketIdentity \|\| ""\)/, "Sağlayıcıya özgü farklı bahis başlıkları tek pazarda birleştirilmemelidir.");
 assert.match(html, /const distinctMarketName = providerSpecific \? normalizeTeam\(marketName\) : ""/, "Sağlayıcıya özgü pazar adı birleştirme kimliğine dahil edilmeli.");
 const iddaaCollector = fs.readFileSync("scripts/iddaa-market-odds.js", "utf8");
