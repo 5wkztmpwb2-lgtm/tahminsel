@@ -38,6 +38,7 @@ jobs:
           node --check scripts/bot-ui.js
           node --check scripts/build-match-features.js
           node --check scripts/sofascore-player-data.js
+          node --check scripts/test-player-data.js
           node --check scripts/build-player-insights.js
           node --check sw.js
 
