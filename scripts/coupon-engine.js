@@ -1,0 +1,283 @@
+"use strict";
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.TahminselCouponEngine = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  const STORAGE_KEY = "tahminselCouponsV1";
+  const PROVIDER_ORDER = ["nesine", "oley", "bilyoner", "iddaa", "misli"];
+  const MAX_MATCHES = 10;
+
+  function normalize(value) {
+    return String(value || "").toLocaleLowerCase("tr-TR")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/ı/g, "i").replace(/[^a-z0-9/+.-]+/g, " ").trim()
+      .replace(/\s+/g, " ");
+  }
+
+  function probability(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return null;
+    const p = n > 1 ? n / 100 : n;
+    return p > 0 && p < 1 ? p : null;
+  }
+
+  function providerOf(decision) {
+    return normalize(decision?.sourceProvider || decision?.bookmaker || "");
+  }
+
+  function providerRank(decision) {
+    const provider = providerOf(decision);
+    const index = PROVIDER_ORDER.findIndex(name => provider.includes(name));
+    return index < 0 ? 999 : index;
+  }
+
+  function classify(decision) {
+    const market = normalize(decision?.market || "");
+    const key = normalize(decision?.market_key || decision?.marketKey || decision?.pick?.market_key || "");
+    const selection = normalize(decision?.pick?.selection || decision?.selection || "");
+    const point = Number(decision?.point ?? decision?.pick?.point);
+
+    if (key === "halftime fulltime" || /iy ms|halftime fulltime/.test(market)) {
+      return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "")) ? "iyms" : null;
+    }
+    if (/model both halves btts|her iki yarida karsilikli gol/.test(key + " " + market)) {
+      return /^(var|yes|evet)$/.test(selection) ? "both_halves_btts" : null;
+    }
+    if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(key + " " + market)) {
+      return /^(diger|other|diger skor|other score)$/.test(selection) ? "first_half_other" : null;
+    }
+    if (/btts h1|ilk yari karsilikli gol|ilk yari kg/.test(key + " " + market)) {
+      return /^(var|yes|evet)$/.test(selection) ? "first_half_btts" : null;
+    }
+    if (/ilk yari gol var/.test(market) || /first half goal yes/.test(market)) {
+      return /^(var|yes|evet)$/.test(selection) ? "first_half_goal_1_2" : null;
+    }
+    if (/6\s*\+\s*gol|\+\s*6\s*gol|6\s*gol ve ustu/.test(market)) {
+      return /^(var|yes|evet|ust|over|6\+|6 gol ve ustu)$/.test(selection) ? "over_six_goals" : null;
+    }
+    if (/alternate totals|toplam gol/.test(key + " " + market) &&
+        Number.isFinite(point) && point >= 5.5 &&
+        /^(ust|over)$/.test(selection.split(/\s/)[0])) {
+      return "over_six_goals";
+    }
+    return null;
+  }
+
+  function labelFor(type) {
+    return ({
+      iyms: "İY/MS",
+      first_half_btts: "İlk yarı KG var",
+      first_half_other: "İlk yarı diğer (skor)",
+      both_halves_btts: "Her iki yarıda KG var",
+      first_half_goal_1_2: "İlk yarı gol var 1 & 2",
+      over_six_goals: "+6 gol"
+    })[type] || "Bahis";
+  }
+
+  function collectCandidates(matches, decisionsForMatch) {
+    const candidates = [];
+    for (const match of Array.isArray(matches) ? matches : []) {
+      if (!match || !match.id || !match.home || !match.away) continue;
+      const kickoff = Date.parse(match.date);
+      if (!Number.isFinite(kickoff) || kickoff <= Date.now()) continue;
+      const decisions = decisionsForMatch(match) || [];
+      for (const decision of decisions) {
+        if (!decision?.pick?.selection) continue;
+        const type = classify(decision);
+        if (!type) continue;
+        const p = probability(decision.pick.modelProbability ?? decision.pick.probability);
+        const odds = Number(decision.pick.odds ?? decision.pick.price);
+        if (p === null || !Number.isFinite(odds) || odds <= 1) continue;
+        const provider = decision.sourceProvider || decision.bookmaker || "";
+        if (!PROVIDER_ORDER.some(name => normalize(provider).includes(name))) continue;
+        candidates.push({
+          matchId: String(match.id),
+          home: String(match.home),
+          away: String(match.away),
+          country: String(match.country || ""),
+          league: String(match.leagueName || match.league || ""),
+          kickoff: new Date(kickoff).toISOString(),
+          type,
+          market: labelFor(type),
+          selection: String(decision.pick.selection),
+          probability: p,
+          odds,
+          provider: String(provider),
+          bookmaker: String(decision.bookmaker || ""),
+          marketKey: String(decision.market_key || decision.marketKey || ""),
+          risk: String(decision.pick.riskLevel || ""),
+          expectedValue: p * odds - 1
+        });
+      }
+    }
+
+    const bestByMatchAndType = new Map();
+    for (const item of candidates) {
+      const key = [item.matchId, item.type].join("|");
+      const previous = bestByMatchAndType.get(key);
+      if (!previous || providerRank({sourceProvider:item.provider}) < providerRank({sourceProvider:previous.provider}) ||
+          (providerRank({sourceProvider:item.provider}) === providerRank({sourceProvider:previous.provider}) && item.expectedValue > previous.expectedValue)) {
+        bestByMatchAndType.set(key, item);
+      }
+    }
+    return [...bestByMatchAndType.values()];
+  }
+
+  function combinations(items, size) {
+    const result = [];
+    function visit(start, chosen) {
+      if (chosen.length === size) { result.push(chosen.slice()); return; }
+      for (let i = start; i <= items.length - (size - chosen.length); i++) {
+        chosen.push(items[i]); visit(i + 1, chosen); chosen.pop();
+      }
+    }
+    visit(0, []);
+    return result;
+  }
+
+  function availableSystemSizes(count) {
+    return Array.from({length: Math.max(0, count - 1)}, (_, index) => index + 2);
+  }
+
+  function suggestSystem(count) {
+    if (count < 2) return [];
+    if (count >= 4) return [2, 3, 4];
+    return availableSystemSizes(count);
+  }
+
+  function buildLines(picks, systemSizes) {
+    const lines = [];
+    for (const size of [...new Set(systemSizes)].sort((a,b)=>a-b)) {
+      if (size < 2 || size > picks.length) continue;
+      for (const selection of combinations(picks, size)) lines.push({size, matchIds:selection.map(item=>item.matchId), odds:selection.reduce((v,item)=>v*item.odds,1)});
+    }
+    return lines;
+  }
+
+  // Exact enumeration under independent-match assumptions. Success means simulated return exceeds total line stake.
+  function systemProfitProbability(picks, systemSizes) {
+    const lines = buildLines(picks, systemSizes);
+    if (!lines.length || picks.length > MAX_MATCHES) return null;
+    const totalStake = lines.length;
+    let successProbability = 0;
+    for (let mask = 0; mask < (1 << picks.length); mask++) {
+      let scenarioProbability = 1;
+      for (let i = 0; i < picks.length; i++) {
+        scenarioProbability *= (mask & (1 << i)) ? picks[i].probability : (1 - picks[i].probability);
+      }
+      if (!scenarioProbability) continue;
+      let returned = 0;
+      for (const line of lines) {
+        const won = line.matchIds.every(id => {
+          const index = picks.findIndex(item => item.matchId === id);
+          return index >= 0 && Boolean(mask & (1 << index));
+        });
+        if (won) returned += line.odds;
+      }
+      if (returned > totalStake) successProbability += scenarioProbability;
+    }
+    return Math.max(0, Math.min(1, successProbability));
+  }
+
+  function makeCoupon(picks, date, variant) {
+    const chosen = picks.slice(0, MAX_MATCHES);
+    if (chosen.length < 2) return null;
+    const system = suggestSystem(chosen.length);
+    const lines = buildLines(chosen, system);
+    return {
+      id: "ts-" + date.replace(/-/g, "") + "-" + variant + "-" + chosen.map(item=>item.matchId).join("-").slice(0,48),
+      date,
+      createdAt: new Date().toISOString(),
+      status: "ready",
+      played: false,
+      variant,
+      system,
+      availableSystems: availableSystemSizes(chosen.length),
+      systemSuccessProbability: systemProfitProbability(chosen, system),
+      lineCount: lines.length,
+      stakePerLine: 1,
+      totalStakeUnits: lines.length,
+      picks: chosen.map(item => ({...item})),
+      frozen: true,
+      settledAt: null,
+      returnAmount: null,
+      stakeAmount: null,
+      outcome: "pending"
+    };
+  }
+
+  function generateDailyCoupons(candidates, date) {
+    const byMatch = new Map();
+    for (const item of candidates) {
+      const current = byMatch.get(item.matchId);
+      if (!current || item.expectedValue > current.expectedValue) byMatch.set(item.matchId, item);
+    }
+    const unique = [...byMatch.values()];
+    if (unique.length < 2) return [];
+    const probabilityRank = [...unique].sort((a,b)=>b.probability-a.probability || b.expectedValue-a.expectedValue);
+    const valueRank = [...unique].sort((a,b)=>b.expectedValue-a.expectedValue || b.probability-a.probability);
+    const riskRank = [...unique].sort((a,b)=>b.odds-a.odds || b.expectedValue-a.expectedValue);
+    const variants = [probabilityRank, valueRank, riskRank];
+    const coupons = [];
+    const signatures = new Set();
+    for (let i=0;i<variants.length;i++) {
+      const picks = variants[i].slice(0,MAX_MATCHES);
+      const signature = picks.map(item=>item.matchId+":"+item.type+":"+item.selection).sort().join("|");
+      if (signatures.has(signature)) continue;
+      signatures.add(signature);
+      const coupon = makeCoupon(picks, date, String(i+1));
+      if (coupon) coupons.push(coupon);
+    }
+    return coupons;
+  }
+
+  function readStore(storage) {
+    try {
+      const raw = storage?.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && Array.isArray(parsed.coupons) ? {coupons:parsed.coupons,archive:Array.isArray(parsed.archive)?parsed.archive:[]} : {coupons:[],archive:[]};
+    } catch { return {coupons:[],archive:[]}; }
+  }
+
+  function writeStore(store, storage) {
+    try { storage?.setItem(STORAGE_KEY, JSON.stringify(store)); return true; } catch { return false; }
+  }
+
+  function archivePreviousMonths(store, now) {
+    const month = now.toISOString().slice(0,7);
+    const keep = [];
+    const moved = [];
+    for (const coupon of store.coupons || []) {
+      if (String(coupon.date || "").slice(0,7) < month && coupon.status === "settled") moved.push(coupon);
+      else keep.push(coupon);
+    }
+    store.coupons = keep;
+    store.archive = [...(store.archive || []), ...moved];
+    return store;
+  }
+
+  function settleByReturn(coupon, stakeAmount, returnAmount) {
+    const stake = Number(stakeAmount);
+    const returned = Number(returnAmount);
+    if (!Number.isFinite(stake) || stake <= 0 || !Number.isFinite(returned) || returned < 0) return null;
+    return {
+      ...coupon,
+      played: true,
+      stakeAmount: stake,
+      returnAmount: returned,
+      net: returned - stake,
+      outcome: returned > stake ? "won" : "lost",
+      status: "settled",
+      settledAt: new Date().toISOString()
+    };
+  }
+
+  return {
+    STORAGE_KEY, MAX_MATCHES, PROVIDER_ORDER,
+    normalize, classify, labelFor, collectCandidates,
+    combinations, availableSystemSizes, suggestSystem, buildLines,
+    systemProfitProbability, makeCoupon, generateDailyCoupons,
+    readStore, writeStore, archivePreviousMonths, settleByReturn
+  };
+});
