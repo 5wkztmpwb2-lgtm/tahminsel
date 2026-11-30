@@ -39,6 +39,10 @@ assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden din
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
 assert.match(html, /data\/bsd-api-health\.json/, "BSD doğrulama raporu arayüze bağlanmıyor.");
 assert.match(html, /Örnek geçmiş maç verisi doğrulandı/, "BSD istatistik doğrulama durumu gösterilmiyor.");
+assert.match(html, /function getRecentTeamForm\(rows, team, limit = 5\)/, "Takımların son beş maç formu hesaplanmıyor.");
+assert.match(html, /SON 5 MAÇ · TAKIM FORMU/, "Maç detayında son beş maç form paneli gösterilmiyor.");
+assert.match(html, /form\.wins/, "Takım formu galibiyet sayısını hesaplamıyor.");
+assert.match(html, /form\.goalsAgainst/, "Takım formu yenilen gol sayısını hesaplamıyor.");
 assert.match(html, /data\/leagues\.json/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
 assert.match(html, /BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ/, "Botun bağımsız pazar seçimleri ekranda gösterilmiyor.");
 assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
