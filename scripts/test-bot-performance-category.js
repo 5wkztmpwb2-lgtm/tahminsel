@@ -28,6 +28,9 @@ assert.equal(category("Oyuncu Gol Atar mı?", "", "Evet"), "Oyuncu Bahisleri");
 assert.equal(category("Oyuncu Bahisleri", "odds:nesine_market_799", "Dany Jean 1+"), "Oyuncu Bahisleri");
 assert.equal(category("Maç Özel Bahisleri"), "Özel Bahisler");
 assert.equal(category("Kombine İstatistik Bahisleri"), "Özel Bahisler");
+for (const market of ["Çifte Şans", "ÇŞ / KG", "İY", "1. Yarı Sonucu", "2. Yarı Sonucu", "Tek / Çift", "1. Yarı Tek/Çift", "Hnd. MS ({{AH}})", "asian_handicap", "MS / 2,5", "1. Yarı Skoru", "Maç Skoru", "Hangi Takım Kaç Farkla Kazanır?"]) {
+  assert.equal(category(market), "Gol ve Maç Sonucu", market + " gol/maç sonucu kategorisinde sayılmalı.");
+}
 assert.equal(category("Toplam Şut", "", "Üst 20.5"), "Şut");
 assert.equal(category("Toplam Faul", "", "Alt 22.5"), "Faul");
 assert.equal(category("Ofsayt", "", "Üst 2.5"), "Ofsayt");
