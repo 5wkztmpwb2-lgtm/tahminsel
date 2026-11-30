@@ -23,7 +23,7 @@ function estimate(match,rows,hf,af){
  return {home:(hfor+aagainst)/2,away:(afor+hagainst)/2,nHome:h.n,nAway:a.n};
 }
 function distribution(match,feature,sourceRows){
- const rows=(sourceRows||[]).map(r=>{const n=v=>v===null||v===undefined||v===""?null:Number(String(v).replace(",","."));return {...r,ft_home:n(r.ft_home),ft_away:n(r.ft_away),ht_home:n(r.ht_home),ht_away:n(r.ht_away),sh_home:n(r.ft_home)-n(r.ht_home),sh_away:n(r.ft_away)-n(r.ht_away)};});
+ const rows=(sourceRows||[]).map(r=>{const n=v=>v===null||v===undefined||v===""?null:Number(String(v).replace(",","."));return {...r,ft_home:n(r.ft_home),ft_away:n(r.ft_away),ht_home:n(r.ht_home),ht_away:n(r.ht_away),sh_home:n(r.ft_home)===null||n(r.ht_home)===null?null:n(r.ft_home)-n(r.ht_home),sh_away:n(r.ft_away)===null||n(r.ht_away)===null?null:n(r.ft_away)-n(r.ht_away)};});
  const first=estimate(match,rows,"ht_home","ht_away"),second=estimate(match,rows,"sh_home","sh_away"),full=estimate(match,rows,"ft_home","ft_away");
  const h=feature?.home?.venueLast10,a=feature?.away?.venueLast10,ha=h?.averages||{},aa=a?.averages||{};
  let vals=null,n=0;
@@ -70,11 +70,11 @@ function picksFor(match,feature,rows){
  add("match_result","Maç Sonucu",[{name:"Ev Sahibi",p:result.home},{name:"Beraberlik",p:result.draw},{name:"Deplasman",p:result.away}]);
  return markets;
 }
-function outcome(snapshot,match){
+function outcome(snapshot,match,historyRows=[]){
  const completed=match.completed===true||match.status==="post"||match.status==="Final";
  const hg=Number(match.homeScore),ag=Number(match.awayScore);
  if(!completed||!Number.isFinite(hg)||!Number.isFinite(ag))return null;
- const htH=Number(match.halfTimeHomeScore??match.htHomeScore),htA=Number(match.halfTimeAwayScore??match.htAwayScore);
+ const history=(historyRows||[]).find(row=>norm(row.home)===norm(match.home)&&norm(row.away)===norm(match.away)&&Math.abs(Date.parse(row.date||"")-Date.parse(match.date||""))<36*3600000)||{};\n const rawHtH=match.halfTimeHomeScore??match.htHomeScore??history.ht_home,rawHtA=match.halfTimeAwayScore??match.htAwayScore??history.ht_away;\n const htH=rawHtH===null||rawHtH===undefined||rawHtH===""?NaN:Number(rawHtH),htA=rawHtA===null||rawHtA===undefined||rawHtA===""?NaN:Number(rawHtA);
  const key=snapshot.marketKey,sel=snapshot.selection,point=snapshot.point;
  if(key==="match_result")return sel===(hg>ag?"Ev Sahibi":hg<ag?"Deplasman":"Beraberlik");
  if(key==="correct_score")return sel===hg+":"+ag;
@@ -105,7 +105,7 @@ for(const m of latest.matches||[]){
 for(const s of file.snapshots){
  if(s.status!=="pending")continue;
  const m=byId.get(String(s.matchId));if(!m)continue;
- const won=outcome(s,m);
+ const won=outcome(s,m,latest.stats_history?.[m.leagueSlug]||[]);
  if(won===null)continue;
  s.status="settled";s.result=won?"correct":"wrong";s.settledAt=new Date().toISOString();s.finalScore=String(m.homeScore)+":"+String(m.awayScore);s.halfTimeScore=(m.halfTimeHomeScore??m.htHomeScore)!=null?String(m.halfTimeHomeScore??m.htHomeScore)+":"+(m.halfTimeAwayScore??m.htAwayScore):null;settled++;
 }
