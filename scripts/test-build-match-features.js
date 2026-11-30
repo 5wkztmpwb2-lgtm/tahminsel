@@ -4,6 +4,10 @@ const assert = require("node:assert/strict");
 const { dateValue, normalizeTeam, metricRow, toTeamRecord, summarize, buildLeagueBaseline, buildEloRating, buildFeatures } = require("./build-match-features.js");
 
 assert.equal(normalizeTeam("Manchester United"), "manchesterunited");
+assert.equal(normalizeTeam("Liverpool FC"), "liverpool");
+assert.equal(normalizeTeam("Dundee FC"), "dundee");
+assert.equal(normalizeTeam("St.Louis City"), "stlouiscitysc");
+assert.equal(normalizeTeam("Red Bull Salzburg"), "fcredbullsalzburg");
 assert.ok(Number.isFinite(dateValue("2026-11-29T18:00:00Z")));
 assert.ok(Number.isFinite(dateValue("29/11/26")));
 
