@@ -449,7 +449,7 @@
                   }
 
                   if (
-                    ["binary", "threeway", "combo"].includes(def.type)
+                    ["binary", "threeway", "doublechance", "combo"].includes(def.type)
                   ) {
                     return true;
                   }
