@@ -167,11 +167,11 @@ assert.match(html, /grade-green/, "Güçlü seçimler yeşil renkle ayrılmalı.
 assert.match(html, /grade-black/, "Dengeli seçimler siyah/altın renkle ayrılmalı.");
 assert.match(html, /grade-red/, "Zayıf seçimler kırmızı renkle ayrılmalı.");
 assert.doesNotMatch(html, /setMatchView\(['"]played['"]\)/, "Oynanmış maçlar için ekran filtresi bulunmamalı.");
-assert.match(html, /function isRecentlyCompleted\\(match\\)/, "Tamamlanan maçlar 24 saat incelemeye açık tutulmalı.");
-assert.match(html, /COMPLETED_MATCH_VISIBLE_MS = 24 \\* 60 \\* 60 \\* 1000/, "Tamamlanan maçların ana ekranda kalma süresi 24 saat olmalı.");
-assert.match(html, /\\.filter\\(isVisibleInMainMatchList\\)/, "Ana maç listesi yaklaşan maçlarla son 24 saatte tamamlanan maçları birlikte göstermeli.");
-assert.match(updater, /completedAt: previous\\?\\.completedAt \\|\\| new Date\\(\\)\\.toISOString\\(\\)/, "Maç tamamlandığı ilk anda zaman damgası kaydedilmeli.");
-assert.match(html, /24 SAATLİK İNCELEME/, "Tamamlanan maç kartında 24 saatlik inceleme durumu gösterilmeli.");
+assert.ok(html.includes("function isRecentlyCompleted(match)"), "Tamamlanan maçlar 24 saat incelemeye açık tutulmalı.");
+assert.ok(html.includes("COMPLETED_MATCH_VISIBLE_MS = 24 * 60 * 60 * 1000"), "Tamamlanan maçların ana ekranda kalma süresi 24 saat olmalı.");
+assert.ok(html.includes(".filter(isVisibleInMainMatchList)"), "Ana maç listesi yaklaşan maçlarla son 24 saatte tamamlanan maçları birlikte göstermeli.");
+assert.ok(updater.includes("completedAt: previous?.completedAt || new Date().toISOString()"), "Maç tamamlandığı ilk anda zaman damgası kaydedilmeli.");
+assert.ok(html.includes("24 SAATLİK İNCELEME"), "Tamamlanan maç kartında 24 saatlik inceleme durumu gösterilmeli.");
 assert.match(html, /const dayGroups = new Map\(\)/, "Yaklaşan maçlar önce yerel takvim gününe göre ayrılmalı.");
 assert.match(html, /const timeGroups = new Map\(\)/, "Bütün liglerin maçları aynı başlangıç saatinde ortak grupta gösterilmeli.");
 assert.match(html, /upcoming-time-heading/, "Her başlangıç saati ayrı başlık olarak gösterilmeli.");
