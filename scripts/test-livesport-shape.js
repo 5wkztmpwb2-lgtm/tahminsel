@@ -1,0 +1,59 @@
+"use strict";
+
+const BASE = "https://www.livesport.com";
+const SIGNATURE = "SW9D1eZo";
+const EVENT_ID = "hdgwTxD6";
+const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36";
+
+async function get(url) {
+  const response = await fetch(url, {
+    headers: {
+      "User-Agent": UA,
+      "Accept": "application/json, text/plain, */*",
+      "Accept-Language": "en-US,en;q=0.9,tr;q=0.8",
+      "Referer": BASE + "/en/",
+      "Origin": BASE,
+      "x-fsign": SIGNATURE
+    },
+    signal: AbortSignal.timeout(20000)
+  });
+  const body = await response.text();
+  if (!response.ok) throw new Error("HTTP " + response.status + " " + url);
+  return JSON.parse(body);
+}
+
+function summarize(value, depth = 0) {
+  if (depth > 4 || value === null || value === undefined) return value;
+  if (Array.isArray(value)) return {
+    arrayLength: value.length,
+    first: value.length ? summarize(value[0], depth + 1) : null
+  };
+  if (typeof value !== "object") return value;
+  const out = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (["__typename", "id", "name", "firstName", "lastName", "shirtNumber", "position", "type", "value", "rawValue", "sortValue", "rating", "minutesPlayed"].includes(key)) {
+      out[key] = item;
+    } else if (Array.isArray(item) || (item && typeof item === "object")) {
+      out[key] = summarize(item, depth + 1);
+    } else {
+      out[key] = item;
+    }
+  }
+  return out;
+}
+
+async function main() {
+  const pmsUrl = "https://1.ds.lsapp.eu/pq_graphql?_hash=epmsd&eventId=" + EVENT_ID + "&providerId=7";
+  const lineupUrl = "https://1.ds.lsapp.eu/pq_graphql?_hash=dlie2&eventId=" + EVENT_ID + "&projectId=1";
+  const [pms, lineup] = await Promise.all([get(pmsUrl), get(lineupUrl)]);
+  const pmsEvent = pms?.data?.findEventPMSById || null;
+  const lineupEvent = lineup?.data?.findEventById || null;
+  console.log("PMS_SHAPE", JSON.stringify(summarize(pmsEvent)));
+  console.log("LINEUP_SHAPE", JSON.stringify(summarize(lineupEvent)));
+  if (!pmsEvent || !lineupEvent) throw new Error("Expected event payload missing");
+  console.log("LIVESPORT_SCHEMA_TEST=PASS");
+}
+main().catch(error => {
+  console.error("LIVESPORT_SCHEMA_TEST=FAIL", error.message);
+  process.exit(1);
+});
