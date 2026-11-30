@@ -46,6 +46,7 @@ assert.match(html, /form\.goalsAgainst/, "Takım formu yenilen gol sayısını h
 assert.match(html, /data\/leagues\.json/, "Merkezi lig listesi uygulamaya yüklenmiyor.");
 assert.match(html, /BOTUN BAĞIMSIZ PAZAR SEÇİMLERİ/, "Botun bağımsız pazar seçimleri ekranda gösterilmiyor.");
 assert.match(html, /decision\.valueQualified/, "Model tercihi ile oran avantajı ayrıştırılmıyor.");
+assert.match(html, /decision\.pick &&[\s\S]*?fallback\.market/, "Oran motoru seçim üretemediğinde modelin en makul tercihi gizlenmemeli.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
 assert.match(html, /72 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 72 saat olmalı.");
 assert.match(html, /const averageBook =/, "Oranlar tek ortak piyasa oranına indirgenmiyor.");
