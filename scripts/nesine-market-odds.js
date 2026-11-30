@@ -254,10 +254,12 @@ function fallbackMarketName(marketId) {
 function marketNameOf(market, group, fallbackId) {
   const direct = String(market?.MN || "").trim();
   const groupName = marketGroupName(group);
+  const fallbackName = fallbackMarketName(fallbackId);
   const generic = isGenericMarketName(direct);
+  if (generic && fallbackName) return fallbackName;
   if (generic && groupName) return groupName;
-  if (generic) return fallbackMarketName(fallbackId) || direct;
-  return direct || groupName || fallbackMarketName(fallbackId) || ("Nesine Pazarı " + fallbackId);
+  if (generic) return direct;
+  return direct || fallbackName || groupName || ("Nesine Pazarı " + fallbackId);
 }
 
 function backfillStoredMarketNames(rows, marketGroups) {
@@ -268,7 +270,7 @@ function backfillStoredMarketNames(rows, marketGroups) {
         const match = String(market.key || "").match(/^nesine_market_(.+)$/);
         if (!match) continue;
         const group = marketGroups.get(match[1]);
-        const name = marketGroupName(group) || fallbackMarketName(match[1]);
+        const name = fallbackMarketName(match[1]) || marketGroupName(group);
         if (name && (!market.name || isGenericMarketName(market.name))) {
           market.name = name;
           updated++;
