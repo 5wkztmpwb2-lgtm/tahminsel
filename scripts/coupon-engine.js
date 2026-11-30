@@ -33,7 +33,7 @@
     if (key.includes("firsthalftotalgoals") || name.includes("ilk yari toplam gol") || name.includes("ilk yari gol var")) {
       if (/^(1|2)$/.test(selection) || /^(over|ust) ?(0.5|1.5)?$/.test(selection) || point === 0.5 || point === 1.5) return "first_half_goal_1_2";
     }
-    if ((key.includes("totalgoals6") || name.includes("+6 gol") || selection.includes("6+ gol")) && /^(over|ust|var)/.test(selection)) return "over_6_goals";
+    if ((key.includes("totalgoals6") || key.includes("totalgoals55") || point === 5.5 || name.includes("+6 gol") || selection.includes("6 gol")) && /^(over|ust|var)/.test(selection)) return "over_6_goals";
     return null;
   }
 
