@@ -1,7 +1,7 @@
 "use strict";
 
-// Field-scoped provider registry. No provider is enabled for production ingestion
-// merely by being listed here; promotion requires a passing benchmark and rights review.
+// Field-scoped provider registry. Fixture sources are read-only; Maçkolik is tried first,
+// while ESPN and BSD remain explicit fallbacks whenever the public feed is unavailable.
 const PROVIDERS = Object.freeze({
   mackolik: { enabled: true, role: "primary_fixtures_recent_history", auth: null, production: true },
   espn: { enabled: true, role: "fixture_fallback", auth: null, production: true },
