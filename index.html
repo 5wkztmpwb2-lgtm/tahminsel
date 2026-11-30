@@ -758,15 +758,18 @@ function getMatches() {
     });
   });
 
+  // Sabit lig beyaz listesi, yeni keşfedilen kaynak fikstürlerini gizlememeli.
   return [...merged.values()].filter(match =>
-    ALLOWED_LEAGUES.includes(match.leagueSlug)
+    match && match.id && match.leagueSlug && match.home && match.away
   );
 }
+
+const UPCOMING_FIXTURE_DAYS = 30;
 
 function isWithinUpcomingWindow(match) {
   const kickoff = Date.parse(match.date);
   const now = Date.now();
-  const windowEnd = now + 72 * 60 * 60 * 1000;
+  const windowEnd = now + UPCOMING_FIXTURE_DAYS * 24 * 60 * 60 * 1000;
 
   return Number.isFinite(kickoff) &&
     kickoff >= now &&
@@ -785,6 +788,11 @@ function isArchivedMatch(match) {
 
 function getLeague(match) {
   return match.league || match.leagueSlug || "Diğer";
+}
+
+function getMatchCountry(match) {
+  const meta = LEAGUE_META[match?.leagueSlug] || {};
+  return meta.country || match?.country || match?.countryName || "Diğer";
 }
 
 function normalizeTeam(value) {
@@ -1676,11 +1684,17 @@ function getOddsMarkets(match, modelMarkets) {
       const categorySource = (realMarket.key + " " + providerName).toLocaleLowerCase("tr");
       const definition = definitions[realMarket.key] || [
         /corner|korner/.test(categorySource) ? "Korner" :
+        /throw.?in|throwins|taç|taç atışı/.test(categorySource) ? "Taç" :
+        /shots?|shots.?on.?target|sot|şut|sut/.test(categorySource) ? "Şut" :
         /card|kart|booking/.test(categorySource) ? "Kart" :
+        /foul|faul/.test(categorySource) ? "Faul" :
+        /offside|ofsayt/.test(categorySource) ? "Ofsayt" :
+        /goal.?kick|kale vuruş/.test(categorySource) ? "Kale Vuruşu" :
+        /save|kurtarış/.test(categorySource) ? "Kurtarış" :
         /btts|both.?teams|karşılıklı.?gol|karsilikli.?gol|(^|[_\s])kg([_\s]|$)/.test(categorySource) ? "KG" :
+        /player|oyuncu|assists|scorer/.test(categorySource) ? "Oyuncu" :
         /goal|gol|score|total/.test(categorySource) ? "Gol" :
-        /handicap|spread|handikap/.test(categorySource) ? "Handikap" :
-        /player|oyuncu|shots|şut|assists|scorer|save/.test(categorySource) ? "Oyuncu" : "Diğer",
+        /handicap|spread|handikap/.test(categorySource) ? "Handikap" : "Diğer",
         null
       ];
 
@@ -2043,27 +2057,52 @@ let selectedCountry = null;
 let leagueSearchText = "";
 
 function countryFlag(country) {
-  const flags = {"Türkiye":"🇹🇷","İngiltere":"🏴","İspanya":"🇪🇸","Almanya":"🇩🇪","İtalya":"🇮🇹","Fransa":"🇫🇷","Hollanda":"🇳🇱","Portekiz":"🇵🇹","Belçika":"🇧🇪","Norveç":"🇳🇴","İsveç":"🇸🇪","Finlandiya":"🇫🇮","Danimarka":"🇩🇰","İskoçya":"🏴","İrlanda":"🇮🇪","Brezilya":"🇧🇷","Arjantin":"🇦🇷","Çin":"🇨🇳","Avusturya":"🇦🇹","İsviçre":"🇨🇭","Yunanistan":"🇬🇷","Kıbrıs":"🇨🇾","Rusya":"🇷🇺","ABD":"🇺🇸","Avrupa":"🌍"};
+  const flags = {
+    "Türkiye":"🇹🇷","İngiltere":"🇬🇧","İspanya":"🇪🇸","Almanya":"🇩🇪",
+    "İtalya":"🇮🇹","Fransa":"🇫🇷","Hollanda":"🇳🇱","Portekiz":"🇵🇹",
+    "Belçika":"🇧🇪","Norveç":"🇳🇴","İsveç":"🇸🇪","Finlandiya":"🇫🇮",
+    "Danimarka":"🇩🇰","İskoçya":"🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}",
+    "İrlanda":"🇮🇪","Brezilya":"🇧🇷","Arjantin":"🇦🇷","Çin":"🇨🇳",
+    "Avusturya":"🇦🇹","İsviçre":"🇨🇭","Yunanistan":"🇬🇷","Kıbrıs":"🇨🇾",
+    "Rusya":"🇷🇺","ABD":"🇺🇸","Avrupa":"🌍","Diğer":"🌍"
+  };
   return flags[country] || "🌐";
 }
 
 function renderLeagues() {
   const matches = getMatches();
   const counts = new Map();
-  const now = Date.now();
-  const fixtureHorizon = now + Number(database.fixture_horizon_days || 30) * 24 * 60 * 60 * 1000;
   matches.forEach(match => {
-    const kickoff = Date.parse(match.date || "");
-    if (match.completed || !Number.isFinite(kickoff) || kickoff < now || kickoff > fixtureHorizon) return;
-    const label = getLeague(match);
-    counts.set(label, (counts.get(label) || 0) + 1);
+    if (match.completed || !isWithinUpcomingWindow(match) || isArchivedMatch(match)) return;
+    const slug = String(match.leagueSlug || "");
+    if (slug) counts.set(slug, (counts.get(slug) || 0) + 1);
   });
 
-  const nesineLeagueSlugs = new Set((marketOddsData.results || []).filter(row => String(row.sourceProvider || '').toLowerCase() === 'nesine' || (row.bookmakers || []).some(book => String(book.name || '').toLowerCase() === 'nesine')).map(row => String(row.league || '')).filter(Boolean));
-  const configuredAll = Object.values(LEAGUE_META).filter(league => league && league.enabled !== false && league.country && league.name);
-  const configured = nesineLeagueSlugs.size ? configuredAll.filter(league => nesineLeagueSlugs.has(String(league.slug))) : configuredAll;
+  const nesineLeagueSlugs = new Set((marketOddsData.results || [])
+    .filter(row => String(row.sourceProvider || "").toLowerCase() === "nesine" ||
+      (row.bookmakers || []).some(book => String(book.name || "").toLowerCase() === "nesine"))
+    .map(row => String(row.league || "")).filter(Boolean));
+  const configuredAll = Object.values(LEAGUE_META)
+    .filter(league => league && league.enabled !== false && league.slug && league.name);
+  const configured = configuredAll.filter(league =>
+    counts.has(String(league.slug)) || nesineLeagueSlugs.has(String(league.slug))
+  );
+  const knownSlugs = new Set(configured.map(league => String(league.slug)));
+  const dynamicLeagues = new Map();
+  matches.forEach(match => {
+    const slug = String(match.leagueSlug || "");
+    if (!slug || knownSlugs.has(slug) || (!counts.has(slug) && !nesineLeagueSlugs.has(slug))) return;
+    if (!dynamicLeagues.has(slug)) dynamicLeagues.set(slug, {
+      slug,
+      country: getMatchCountry(match),
+      name: getLeague(match),
+      league: getLeague(match),
+      enabled: true
+    });
+  });
+  const allVisibleLeagues = [...configured, ...dynamicLeagues.values()];
   const groups = new Map();
-  configured.forEach(league => {
+  allVisibleLeagues.forEach(league => {
     const country = league.country || "Diğer";
     if (!groups.has(country)) groups.set(country, []);
     groups.get(country).push(league);
@@ -2072,7 +2111,7 @@ function renderLeagues() {
   const query = leagueSearchText.trim().toLocaleLowerCase("tr");
   const host = $("leagueList");
   let html = '<div class="league-catalog">';
-  html += '<div class="league-catalog-head"><span class="league-catalog-kicker">LİG MERKEZİ</span><span class="form-caption">' + configured.length + ' LİG</span></div>';
+  html += '<div class="league-catalog-head"><span class="league-catalog-kicker">LİG MERKEZİ</span><span class="form-caption">' + allVisibleLeagues.length + ' LİG</span></div>';
   html += '<input class="league-search" type="search" placeholder="Ülke veya lig ara..." value="' + safe(leagueSearchText) + '" oninput="searchLeagues(this.value)" aria-label="Ülke veya lig ara">';
   html += '<button class="catalog-all" onclick="selectLeague(null)">Tüm maçlar <span>' + matches.length + ' maç →</span></button>';
 
@@ -2084,8 +2123,8 @@ function renderLeagues() {
     html += '<div class="catalog-country-title">' + countryFlag(selectedCountry) + ' ' + safe(selectedCountry.toLocaleUpperCase("tr")) + ' <span style="color:var(--muted);font-size:9px;font-weight:600">' + leagues.length + ' LİG</span></div>';
     if (leagues.length) {
       leagues.sort((a,b) => a.name.localeCompare(b.name,"tr")).forEach(league => {
-        const count = counts.get(league.name) || counts.get(league.league) || 0;
-        html += '<button class="catalog-league ' + (selectedLeague === league.name ? 'active' : '') + '" onclick="selectLeague(\'' + safe(league.name).replace(/\\'/g,"&#39;") + '\')"><span>' + safe(league.name) + '</span><small>' + (count ? count + ' maç' : '30 gün içinde maç yok') + '</small></button>';
+        const count = counts.get(String(league.slug)) || 0;
+        html += '<button class="catalog-league ' + (selectedLeague === String(league.slug) ? 'active' : '') + '" onclick="selectLeague(\'' + safe(league.slug).replace(/\\'/g,"&#39;") + '\')"><span>' + safe(league.name) + '</span><small>' + (count ? count + ' maç' : '30 gün içinde maç yok') + '</small></button>';
       });
     } else {
       html += '<div class="catalog-empty">Aramana uygun lig bulunamadı.</div>';
@@ -2160,11 +2199,8 @@ function isMatchCompleted(match) {
 
 function renderMatches() {
   const all = getMatches().filter(match => {
-    if (selectedLeague !== null) return getLeague(match) === selectedLeague;
-    if (selectedCountry !== null) {
-      const meta = LEAGUE_META[match.leagueSlug] || {};
-      return meta.country === selectedCountry;
-    }
+    if (selectedLeague !== null) return String(match.leagueSlug) === String(selectedLeague);
+    if (selectedCountry !== null) return getMatchCountry(match) === selectedCountry;
     return true;
   });
 
@@ -2178,8 +2214,12 @@ function renderMatches() {
 
   const matches = upcoming;
 
+  const selectedLeagueMeta = selectedLeague
+    ? LEAGUE_META[selectedLeague] || all.find(match => String(match.leagueSlug) === String(selectedLeague))
+    : null;
   $("rightTitle").textContent =
-    selectedLeague || selectedCountry?.toLocaleUpperCase("tr") || "TÜM MAÇLAR";
+    (selectedLeagueMeta?.name || selectedLeagueMeta?.league || selectedLeague) ||
+    selectedCountry?.toLocaleUpperCase("tr") || "TÜM MAÇLAR";
 
   $("content").innerHTML = `
     <div class="match-list-heading">
@@ -2300,8 +2340,29 @@ function renderMatch() {
   // Bot kararları yalnızca API'nin sunduğu gerçek pazarların seçimlerini işaretlemek için kullanılır.
   // Bot kararları, API pazarlarının veya seçeneklerinin ekranda görünmesini filtrelemez.
   const visibleBotDecisions = botDecisions;
-  const botCategoryOrder = ["Korner", "Taç", "Şut", "Kart", "Gol"];
-  const botDecisionGroups = [...new Set([...botCategoryOrder.filter(category => visibleBotDecisions.some(item => item.category === category)), ...visibleBotDecisions.map(item => item.category).filter(category => !botCategoryOrder.includes(category))])].map(category => ({category, decisions: visibleBotDecisions.filter(item => item.category === category)}));
+  function botDecisionCategory(decision) {
+    const source = (String(decision.category || "") + " " + String(decision.market || "")).toLocaleLowerCase("tr");
+    if (/corner|korner/.test(source)) return "Korner";
+    if (/throw.?in|throwins|taç|taç atışı/.test(source)) return "Taç";
+    if (/shots?|shots.?on.?target|sot|şut|sut/.test(source)) return "Şut";
+    if (/card|kart|booking/.test(source)) return "Kart";
+    if (/foul|faul/.test(source)) return "Faul";
+    if (/offside|ofsayt/.test(source)) return "Ofsayt";
+    if (/goal.?kick|kale vuruş/.test(source)) return "Kale Vuruşu";
+    if (/save|kurtarış/.test(source)) return "Kurtarış";
+    if (/btts|both.?teams|karşılıklı.?gol|(^|\\s)kg(\\s|$)/.test(source)) return "KG";
+    if (/goal|gol|score|total|üst|alt/.test(source)) return "Gol";
+    if (/player|oyuncu|assists|scorer/.test(source)) return "Oyuncu";
+    return decision.category || "Diğer";
+  }
+  const botCategoryOrder = ["Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
+  const botDecisionGroups = [...new Set([
+    ...botCategoryOrder.filter(category => visibleBotDecisions.some(item => botDecisionCategory(item) === category)),
+    ...visibleBotDecisions.map(botDecisionCategory).filter(category => !botCategoryOrder.includes(category))
+  ])].map(category => ({
+    category,
+    decisions: visibleBotDecisions.filter(item => botDecisionCategory(item) === category)
+  }));
   const hasRealOdds = (marketOddsData.results || []).some(result =>
     result.league === match.leagueSlug &&
     normalizeTeam(result.home) === normalizeTeam(match.home) &&
@@ -2628,10 +2689,6 @@ async function loadData() {
           .filter(league => league && league.slug && league.enabled !== false);
         LEAGUE_META = Object.fromEntries(activeLeagues.map(league => [league.slug, league]));
         const configuredSlugs = activeLeagues.map(league => league.slug);
-
-        if (configuredSlugs.length) {
-          ALLOWED_LEAGUES = configuredSlugs;
-        }
         const leagueCount = $("leagueCount");
         if (leagueCount) leagueCount.textContent = configuredSlugs.length;
       }
