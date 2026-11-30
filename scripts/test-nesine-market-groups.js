@@ -31,7 +31,7 @@ assert.equal(countryFromLeagueName("Kadınlar Dünya Kup. Ön Eleme Gr."), "Ulus
 const resolvedMarkets = buildMarkets({
   MA: [{
     MST: 603,
-    MTID: 12,
+    MTID: 91,
     OCA: [{ O: 2.1, ON: "1", N: 1 }, { O: 3.2, ON: "X", N: 2 }]
   }]
 }, index);
