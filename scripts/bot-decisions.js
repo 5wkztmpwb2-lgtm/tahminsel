@@ -974,6 +974,33 @@
   function evaluateOddsOnlyMarket(market, samples = 0) {
     const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
     const expectedCount = Number(market.outcomeCount) || 2;
+    if (expectedCount === 1 && outcomes.length === 1) {
+      const item = outcomes[0];
+      const odds = num(item.odds ?? item.price);
+      if (!item.name || odds === null || odds <= 1) {
+        return { pick: null, preferred: null, reason: "Tek taraflı oran geçersiz", samples };
+      }
+      const impliedProbability = 1 / odds;
+      const pick = {
+        selection: item.name,
+        point: item.point ?? null,
+        description: item.description || null,
+        odds,
+        modelProbability: null,
+        rawModelProbability: null,
+        marketProbability: Number((impliedProbability * 100).toFixed(2)),
+        edge: null,
+        expectedValue: null,
+        riskPercent: Number(((1 - impliedProbability) * 100).toFixed(1)),
+        riskLevel: (1 - impliedProbability) >= 0.8 ? "Çok yüksek" : (1 - impliedProbability) >= 0.65 ? "Yüksek" : (1 - impliedProbability) >= 0.4 ? "Orta" : "Düşük",
+        surpriseCandidate: false,
+        bookmaker: market.bookmaker || null,
+        sourceProvider: market.sourceProvider || null,
+        probabilitySource: "Tek taraflı ham ima edilen olasılık",
+        samples
+      };
+      return { pick, preferred: pick, reason: "Tek taraflı pazar; ham ima edilen olasılık gösterildi", samples };
+    }
     if (expectedCount < 2 || outcomes.length !== expectedCount) {
       return { pick: null, preferred: null, reason: "Oran seçenekleri eksik", samples };
     }
