@@ -112,7 +112,7 @@ assert.match(html, /card\|kart\|booking/, "Kart pazarları ayrı kategoride olma
 assert.match(html, /foul\|faul/, "Faul pazarları ayrı kategoride olmalı.");
 assert.match(html, /offside\|ofsayt/, "Ofsayt pazarları ayrı kategoride olmalı.");
 assert.match(html, /goal\|gol\|score\|total/, "Gol pazarları ayrı kategoride olmalı.");
-assert.match(html, /const marketIdentity = entry\.marketKey \+ "\\|" \+ \(entry\.marketIdentity \|\| ""\)/, "Sağlayıcıya özgü farklı bahis başlıkları tek pazarda birleştirilmemelidir.");
+assert.match(html, /const marketIdentity = entry\.marketKey \+ "\|" \+ \(entry\.marketIdentity \|\| ""\)/, "Sağlayıcıya özgü farklı bahis başlıkları tek pazarda birleştirilmemelidir.");
 assert.match(html, /const distinctMarketName = providerSpecific \? normalizeTeam\(marketName\) : ""/, "Sağlayıcıya özgü pazar adı birleştirme kimliğine dahil edilmeli.");
 const iddaaCollector = fs.readFileSync("scripts/iddaa-market-odds.js", "utf8");
 const nesineCollector = fs.readFileSync("scripts/nesine-market-odds.js", "utf8");
@@ -154,7 +154,7 @@ assert.doesNotMatch(matchListSource, /Oynandı|homeScore|awayScore/, "Oynanmış
 
 assert.match(html, /\.filter\(decision => decision\.pick && decision\.pick\.selection\)/, "Bot yalnızca gerçek seçim üretilen pazarları göstermeli.");
 assert.match(html, /BOTUN SON SEÇİMİ/, "Bot tercih ekranında her pazar için son karar açıkça gösterilmeli.");
-assert.doesNotMatch(html, /%\\$\\{Number\\(decision\\.pick\\.modelProbability\\)/, "Bot tercih kartlarında model olasılığı yüzdesi gösterilmemeli.");
+assert.doesNotMatch(html, /%\\$\\{Number\(decision\.pick\.modelProbability\)/, "Bot tercih kartlarında model olasılığı yüzdesi gösterilmemeli.");
 assert.doesNotMatch(html, /model olasılığı|Gerçekleşmeme riski:/i, "Bot son seçim ekranında alt alta yüzde verisi bulunmamalı.");
 const leagueConfig = JSON.parse(fs.readFileSync("data/leagues.json", "utf8"));
 for (const slug of ["den.1", "nor.1", "ita.2", "fra.2", "ned.2", "por.2", "swe.1", "fin.1"]) {
