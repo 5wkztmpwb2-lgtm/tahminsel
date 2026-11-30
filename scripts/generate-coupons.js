@@ -36,6 +36,8 @@ const candidates = engine.collectCandidates([...matchMap.values()], match => {
   return snapshots.filter(row =>
     String(row.matchId) === String(match.id) &&
     row.status === "pending" &&
+    row.probabilitySource === "Tahminsel istatistik modeli" &&
+    Number(row.odds) > 1 &&
     String(row.kickoff) === String(match.date)
   ).map(row => ({
     market: row.market,
