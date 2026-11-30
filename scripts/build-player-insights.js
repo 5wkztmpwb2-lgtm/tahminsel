@@ -178,15 +178,78 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
       };
     }).filter(player => player.appearances >= 2);
 
-    const goalCandidates = profiles.filter(player =>
-      player.goals > 0 || player.shotsOnTarget > 0 || player.goalProbability >= 8
-    ).sort((a, b) => (b.goalProbability || 0) - (a.goalProbability || 0)).slice(0, 2);
-    const assistCandidates = profiles.filter(player =>
-      player.assists > 0 || player.assistProbability >= 8
-    ).sort((a, b) => (b.assistProbability || 0) - (a.assistProbability || 0)).slice(0, 3);
-    const cardCandidates = profiles.filter(player =>
-      player.yellowCards + player.redCards > 0 || player.fouls >= 4
-    ).sort((a, b) => (b.cardProbability || 0) - (a.cardProbability || 0)).slice(0, 3);
+    // Kadro/süre verisi olmayan maçlarda olay kayıtlarını da kullan:
+    // oyuncuyu gol/kart/asist adayı olarak gösterebiliriz, ancak yüzde uydurmayız.
+    const profileNames = new Set(profiles.map(player => normalize(player.name)));
+    const eventPlayers = new Map();
+    for (const event of history) {
+      const matchKey = String(event.id || event.date);
+      for (const incident of event.incidents || []) {
+        const type = eventType(incident);
+        if (/substitution/.test(type)) continue;
+        const eventTeam = incident.team ||
+          (incident.isHome === true ? event.home : incident.isHome === false ? event.away : "");
+        if (normalize(eventTeam) !== teamKey) continue;
+
+        const addEvent = (name, kind) => {
+          if (!name) return;
+          const key = normalize(name);
+          if (!eventPlayers.has(key)) eventPlayers.set(key, {
+            id: null, name, team, eventOnly: true,
+            matchesWithEvent: new Set(), goals: 0, assists: 0,
+            yellowCards: 0, redCards: 0
+          });
+          const player = eventPlayers.get(key);
+          player.matchesWithEvent.add(matchKey);
+          if (kind === "goal") player.goals += 1;
+          if (kind === "assist") player.assists += 1;
+          if (kind === "yellow") player.yellowCards += 1;
+          if (kind === "red") player.redCards += 1;
+        };
+
+        if (incident.player) {
+          if (/goal/.test(type) && !/own.?goal/.test(type)) addEvent(incident.player, "goal");
+          else if (/yellow/.test(type) && !/red/.test(type)) addEvent(incident.player, "yellow");
+          else if (/red/.test(type)) addEvent(incident.player, "red");
+        }
+        if (incident.assist && /goal/.test(type)) addEvent(incident.assist, "assist");
+      }
+    }
+
+    const eventOnlyProfiles = [...eventPlayers.values()]
+      .filter(player => !profileNames.has(normalize(player.name)))
+      .map(player => ({
+        ...player,
+        matchesWithEvent: player.matchesWithEvent.size,
+        appearances: null,
+        minutes: null,
+        shotsOnTarget: null,
+        fouls: null,
+        averageRating: null,
+        goalProbability: null,
+        assistProbability: null,
+        cardProbability: null
+      }));
+
+    const goalCandidates = [
+      ...profiles.filter(player => player.goals > 0 || player.shotsOnTarget > 0 || player.goalProbability >= 8),
+      ...eventOnlyProfiles.filter(player => player.goals > 0)
+    ].sort((a, b) =>
+      ((b.goalProbability ?? b.goals * 10) - (a.goalProbability ?? a.goals * 10))
+    ).slice(0, 2);
+    const assistCandidates = [
+      ...profiles.filter(player => player.assists > 0 || player.assistProbability >= 8),
+      ...eventOnlyProfiles.filter(player => player.assists > 0)
+    ].sort((a, b) =>
+      ((b.assistProbability ?? b.assists * 10) - (a.assistProbability ?? a.assists * 10))
+    ).slice(0, 3);
+    const cardCandidates = [
+      ...profiles.filter(player => player.yellowCards + player.redCards > 0 || player.fouls >= 4),
+      ...eventOnlyProfiles.filter(player => player.yellowCards + player.redCards > 0)
+    ].sort((a, b) =>
+      ((b.cardProbability ?? (b.yellowCards + b.redCards) * 10) -
+       (a.cardProbability ?? (a.yellowCards + a.redCards) * 10))
+    ).slice(0, 3);
 
     const recentMatches = history.slice(0, 3).map(event => {
       const teamIsHome = normalize(event.home) === teamKey;
