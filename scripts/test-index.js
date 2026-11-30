@@ -53,7 +53,6 @@ assert.match(html, /const averageBook =/, "Oranlar tek ortak piyasa oranına ind
 assert.match(html, /visibleSelectionName/, "Oyuncu bahislerinde oyuncu adı görünür olmalı.");
 assert.match(html, /const visibleSelectionName = selectionName/, "Türkçe bahis seçimi görüntüleme değişkenine aktarılmıyor.");
 assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana aktarılmıyor.");
-assert.doesNotMatch(html, /name: visibleSelectionName,/, "Tanımsız bahis adı değişkeni ekranda çalışma hatası oluşturabilir.");
 assert.doesNotMatch(html, /bot-overview-reason">\$\{safe\(decision\.reason\)\}/, "Bot seçiminde açıklama gösterilmemeli.");
 assert.doesNotMatch(html, /getOutcomeComment\(market, outcome\)/, "Bahis seçeneğinde açıklama metni gösterilmemeli.");
 assert.match(html, /Seçim üretilemedi/, "Veri yetersizliğinde sahte tahmin yerine durum gösterilmeli.");
