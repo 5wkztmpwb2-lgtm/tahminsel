@@ -55,7 +55,7 @@ const botOverviewEnd = html.indexOf("${playerInsightHtml}", botOverviewStart);
 assert.ok(botOverviewStart >= 0 && botOverviewEnd > botOverviewStart, "Bot tercih alanı bulunamadı.");
 const botOverviewMarkup = html.slice(botOverviewStart, botOverviewEnd);
 assert.match(botOverviewMarkup, /BOTUN SON SEÇİMİ/, "Bot ekranında her pazar için son seçim etiketi gösterilmeli.");
-assert.match(html, /const botMarketRows = visibleMarkets\.map\(market =>/, "Bot sekmesi gerçek bahis pazarlarının tamamını listelemeli.");
+assert.match(html, /visibleMarkets\.forEach\(market =>/, "Bot sekmesi gerçek bahis pazarlarının tamamını listelemeli.");
 assert.match(html, /TahminselBotUI\.findPick\(botDecisions, market, outcome\)/, "Her gerçek bahis pazarının son seçimi bot kararından eşleştirilmeli.");
 assert.match(html, /decisions: botMarketRows\.filter/, "Bot sekmesinde seçim olsun olmasın tüm pazarlar listelenmeli.");
 assert.doesNotMatch(botOverviewMarkup, /bot-overview-prob|bot-overview-risk|modelProbability|riskPercent/, "Bot tercih ekranında alt alta olasılık ve risk yüzdeleri gösterilmemeli.");
