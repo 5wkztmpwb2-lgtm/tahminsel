@@ -30,6 +30,11 @@ assert.equal(homeRecord.btts, true);
 assert.equal(homeRecord.btts1H, false);
 assert.equal(homeRecord.btts2H, true);
 assert.equal(homeRecord.cornersFor, 7);
+assert.equal(homeRecord.scored, true);
+assert.equal(homeRecord.cleanSheet, false);
+assert.equal(homeRecord.firstHalfOver05, true);
+assert.equal(homeRecord.secondHalfOver05, true);
+assert.equal(homeRecord.cornersOver75, true);
 assert.equal(awayRecord.gf, 1);
 assert.equal(awayRecord.cornersAgainst, 7);
 
