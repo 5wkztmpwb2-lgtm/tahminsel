@@ -98,3 +98,27 @@ jobs:
           done
           echo "Push beş denemede tamamlanamadı."
           exit 1
+
+      - name: İşlem sonucunu zaman damgasıyla kaydet
+        if: always()
+        env:
+          TAHMINSEL_WORKFLOW: ${{ github.workflow }}
+          TAHMINSEL_RUN_ID: ${{ github.run_id }}
+          TAHMINSEL_RUN_NUMBER: ${{ github.run_number }}
+          TAHMINSEL_STATUS: ${{ job.status }}
+          TAHMINSEL_EVENT: ${{ github.event_name }}
+          TAHMINSEL_BRANCH: ${{ github.ref_name }}
+          TAHMINSEL_COMMIT: ${{ github.sha }}
+        run: |
+          node scripts/write-system-status.js data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/system-status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Tahminsel sistem işlem kaydı"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin main; then exit 0; fi
+            sleep $((attempt * 2))
+          done
+          exit 1
