@@ -244,11 +244,28 @@ async function main() {
       addedFixtures++;
     }
     match.nesineEventId = String(event.C || event.NID);
-    if (existingNesineIds.has(String(event.C || event.NID)) || hasExistingOddsForMatch(odds.results, match, kickoff, "Nesine")) continue;
+    // Metadata her çalışmada güncellenir; mevcut oran bulundu diye ülke/lig
+    // eşleştirmesini atlamak, fikstürleri kalıcı "unresolved" bırakıyordu.
     const resolvedCountry = countryOf(event);
     const resolvedLeagueName = leagueNameOf(event);
-    if (!match.country && resolvedCountry) match.country = resolvedCountry;
-    if (!match.leagueName && resolvedLeagueName) match.leagueName = resolvedLeagueName;
+    if (resolvedCountry) match.country = resolvedCountry;
+    if (resolvedLeagueName) match.leagueName = resolvedLeagueName;
+    if (match.country || match.leagueName) {
+      const displayLeague = match.leagueName || "Lig adı doğrulanıyor";
+      match.league = match.country ? match.country + " · " + displayLeague : displayLeague;
+      match.leagueSlug = "nesine-" + normalize(match.country || "unresolved") + "-" +
+        normalize(match.leagueName || "unresolved").slice(0, 30);
+    }
+    const storedRow = existingNesine.find(row =>
+      String(row.eventId || "") === String(event.C || event.NID)
+    );
+    if (storedRow) {
+      storedRow.league = match.leagueSlug;
+      storedRow.competition = match.league;
+      storedRow.country = match.country || null;
+      storedRow.leagueName = match.leagueName || null;
+    }
+    if (existingNesineIds.has(String(event.C || event.NID)) || hasExistingOddsForMatch(odds.results, match, kickoff, "Nesine")) continue;
     const markets = buildMarkets(event, marketGroups);
     if (!markets.length) continue;
     marketCount += markets.length;
