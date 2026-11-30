@@ -94,9 +94,24 @@ const mergedSources = buildPlayerInsights(latest, sofaData, [{
   incidents: [
     { type: "goal", player: "Lucas Torreira", assist: "Player Assist", minute: 32, isHome: true }
   ]
+}, {
+  id: "espn-previous-5",
+  date: "2026-11-19T18:00:00Z",
+  home: "Galatasaray",
+  away: "Kasimpasa",
+  homeScore: 1,
+  awayScore: 0,
+  players: [{
+    id: 77,
+    name: "ESPN Extra Player",
+    team: "Galatasaray",
+    minutes: 90,
+    statistics: { goals: "0", assists: "0" }
+  }],
+  incidents: []
 }]);
 const mergedHome = mergedSources.teams[mergedSources.matches["gs-fixture"].homeKey];
-assert.equal(mergedHome.matchesAnalyzed, 2, "Aynı maçın iki sağlayıcı kaydı iki ayrı maç sayılmamalı.");
+assert.equal(mergedHome.matchesAnalyzed, 3, "Aynı maçın iki sağlayıcı kaydı iki ayrı maç sayılmamalı; ayrı maçlar korunmalı.");
 assert.equal(mergedHome.goalCandidates.find(player => player.name === "Lucas Torreira").goals, 2,
   "Aynı gol olayı ESPN ve SofaScore kaynaklarından iki kez sayılmamalı.");
 assert.ok(mergedHome.assistCandidates.some(player => player.name === "ESPN Extra Player"),
