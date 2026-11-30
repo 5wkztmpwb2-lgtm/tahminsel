@@ -3007,71 +3007,64 @@ function closePerformance() {
   render();
 }
 function renderPerformance() {
-  const rows = Array.isArray(botPerformanceData?.snapshots) ? botPerformanceData.snapshots : [];
-  const settled = rows.filter(row => row.status === "settled");
-  const correct = settled.filter(row => row.result === "correct").length;
-  const wrong = settled.filter(row => row.result === "wrong").length;
-  const accuracy = settled.length ? "%" + (correct * 100 / settled.length).toFixed(2) : "—";
-  const matchCount = new Set(rows.map(row => row.matchId)).size;
-  const coverage = botPerformanceData?.summary?.coverage || {};
+  const summary = botPerformanceData?.summary || {};
+  const rows = Array.isArray(botPerformanceData?.recent) ? botPerformanceData.recent : [];
+  const groups = Array.isArray(botPerformanceData?.marketStats) ? botPerformanceData.marketStats : [];
+  const correct = Number(summary.correct) || 0;
+  const wrong = Number(summary.wrong) || 0;
+  const pending = Number(summary.pending) || 0;
+  const total = Number(summary.total) || 0;
+  const settledCount = correct + wrong;
+  const accuracy = settledCount ? "%" + (correct * 100 / settledCount).toFixed(2) : "—";
+  const matchCount = Number(summary.uniqueMatches) || 0;
+  const coverage = summary.coverage || {};
   const coverageText = Number.isFinite(Number(coverage.availableOddsGroups))
-    ? "Güncel oran kapsamı: " + (coverage.trackedOddsGroups || 0) + " / " + coverage.availableOddsGroups + " pazar/çizgi · Tek taraflı oran grubu: " + (coverage.oneSidedOddsGroups || 0)
+    ? "Güncel oran kapsamı: " + (coverage.trackedOddsGroups || 0) + " / " + coverage.availableOddsGroups + " pazar/çizgi · Tek taraflı oran grubu: " + (coverage.oneSidedOddsGroups || 0) + " · Oranlı maç: " + (coverage.matchesWithTrackedOdds || 0)
     : "Güncel oran kapsamı henüz hesaplanmadı.";
-  const groups = new Map();
-  rows.forEach(row => {
-    const key = [row.marketKey, row.point ?? "", row.sourceProvider || "Tahminsel", row.bookmaker || ""].join("|");
-    if (!groups.has(key)) groups.set(key, { market: row.market, point: row.point, sourceProvider: row.sourceProvider || "Tahminsel", bookmaker: row.bookmaker || "", total: 0, correct: 0, wrong: 0, pending: 0 });
-    const group = groups.get(key);
-    if (row.status === "settled") {
-      group.total++;
-      if (row.result === "correct") group.correct++;
-      if (row.result === "wrong") group.wrong++;
-    } else group.pending++;
-  });
-  const sorted = [...groups.values()].sort((a,b) => b.total - a.total || String(a.market).localeCompare(String(b.market),"tr"));
+  const sorted = [...groups].sort((a,b) => (b.correct + b.wrong) - (a.correct + a.wrong) || b.total - a.total || String(a.market).localeCompare(String(b.market),"tr"));
   $("rightTitle").textContent = "BOT BAŞARI YÜZDESİ";
   $("content").innerHTML = `
     <section class="detail">
       <button class="back" onclick="closePerformance()">← Maçlara dön</button>
       <h2>BOT BAŞARI YÜZDESİ</h2>
-      <div class="notice">Botun maç başlamadan kaydedilen nihai tercihleri takip edilir. Maç sonucu henüz doğrulanmayan tercihler başarı hesabına katılmaz.</div>
+      <div class="notice">Botun maç başlamadan kaydedilen tercihleri takip edilir. Sonuç doğrulanmayan tercihler başarı hesabına katılmaz. İstatistik modeli olmayan pazarlarda oran kaynaklı tercih açıkça ayrılır.</div>
       <div class="bot-overview-grid" style="margin:16px 0">
         <div class="bot-overview-card"><div class="bot-overview-market">GENEL BAŞARI</div><div class="bot-overview-pick">${accuracy}</div></div>
-        <div class="bot-overview-card"><div class="bot-overview-market">DOĞRU TERCİH</div><div class="bot-overview-pick">${correct}</div></div>
-        <div class="bot-overview-card"><div class="bot-overview-market">YANLIŞ TERCİH</div><div class="bot-overview-pick">${wrong}</div></div>
-        <div class="bot-overview-card"><div class="bot-overview-market">SONUÇ BEKLEYEN</div><div class="bot-overview-pick">${rows.filter(row=>row.status==="pending").length}</div></div>
-        <div class="bot-overview-card"><div class="bot-overview-market">TOPLAM TERCİH</div><div class="bot-overview-pick">${rows.length.toLocaleString("tr-TR")}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">DOĞRU TERCİH</div><div class="bot-overview-pick">${correct.toLocaleString("tr-TR")}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">YANLIŞ TERCİH</div><div class="bot-overview-pick">${wrong.toLocaleString("tr-TR")}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">SONUÇ BEKLEYEN</div><div class="bot-overview-pick">${pending.toLocaleString("tr-TR")}</div></div>
+        <div class="bot-overview-card"><div class="bot-overview-market">TOPLAM TERCİH</div><div class="bot-overview-pick">${total.toLocaleString("tr-TR")}</div></div>
         <div class="bot-overview-card"><div class="bot-overview-market">TAKİP EDİLEN MAÇ</div><div class="bot-overview-pick">${matchCount.toLocaleString("tr-TR")}</div></div>
       </div>
       <div class="notice">${safe(coverageText)} · Sağlayıcıların oran havuzları birbirine karıştırılmaz.</div>
-      <div class="market-browser-heading"><span>PAZAR / ÇİZGİ BAZINDA PERFORMANS</span><b>${settled.length} sonuçlanmış tercih</b></div>
+      <div class="market-browser-heading"><span>PAZAR / ÇİZGİ BAZINDA PERFORMANS</span><b>${settledCount.toLocaleString("tr-TR")} sonuçlanmış tercih</b></div>
       <div class="bot-overview-grid">
         ${sorted.map(group=>{
           const done=group.correct+group.wrong;
-          const rate=done?(group.correct*100/done).toFixed(1):"—";
+          const rate=done?"%"+(group.correct*100/done).toFixed(1):"—";
           const line=group.point===null||group.point===undefined?"":" · "+group.point;
-          return '<div class="bot-overview-card"><div class="bot-overview-market">'+safe(group.market||"Bahis pazarı")+safe(line)+'</div><div class="bot-overview-reason">'+safe(group.sourceProvider)+(group.bookmaker?' · '+safe(group.bookmaker):'')+'</div><div class="bot-overview-pick">'+(done?"%"+rate:"—")+'</div><div class="bot-overview-reason">Doğru: '+group.correct+' · Yanlış: '+group.wrong+' · Bekleyen: '+group.pending+'</div></div>';
-        }).join("") || '<div class="empty">Henüz kaydedilmiş bot tercihi bulunmuyor. İlk otomatik veri güncellemesinde kayıtlar oluşturulacak.</div>'}
+          return '<div class="bot-overview-card"><div class="bot-overview-market">'+safe(group.market||"Bahis pazarı")+safe(line)+'</div><div class="bot-overview-reason">'+safe(group.sourceProvider||"Tahminsel")+(group.bookmaker?' · '+safe(group.bookmaker):'')+(group.description?' · '+safe(group.description):'')+'</div><div class="bot-overview-pick">'+rate+'</div><div class="bot-overview-reason">Doğru: '+group.correct+' · Yanlış: '+group.wrong+' · Bekleyen: '+group.pending+'</div></div>';
+        }).join("") || '<div class="empty">Henüz kaydedilmiş bot tercihi bulunmuyor.</div>'}
       </div>
       <div class="market-browser-heading" style="margin-top:22px"><span>BOT TERCİH KAYITLARI</span><b>Son 80 kayıt</b></div>
       <div style="overflow-x:auto;margin-top:8px">
         <table style="width:100%;border-collapse:collapse;min-width:680px;font-size:11px">
           <thead><tr style="color:#9fb1c7;text-align:left"><th style="padding:9px">MAÇ</th><th>KAYNAK</th><th>PAZAR</th><th>BOT TERCİHİ</th><th>OLASILIK</th><th>SONUÇ</th><th>SKOR</th></tr></thead>
           <tbody>
-            ${[...rows].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,80).map(row=>{
+            ${rows.map(row=>{
               const state=row.status==="settled"?(row.result==="correct"?"DOĞRU":"YANLIŞ"):"BEKLİYOR";
               const score=row.finalScore||"—";
-              const market=row.market+(row.point===null||row.point===undefined?"":" · "+row.point);
-              return '<tr style="border-top:1px solid rgba(149,177,211,.12)"><td style="padding:9px 6px">'+safe(row.home)+' – '+safe(row.away)+'</td><td>'+safe(row.sourceProvider||"Tahminsel")+(row.bookmaker?' · '+safe(row.bookmaker):'')+'</td><td>'+safe(market)+'</td><td><b>'+safe(row.selection)+'</b></td><td>%'+safe(row.probability)+'</td><td>'+state+'</td><td>'+safe(score)+'</td></tr>';
+              const market=(row.market||"Bahis pazarı")+(row.point===null||row.point===undefined?"":" · "+row.point);
+              const probability=row.probability===null||row.probability===undefined?"—":"%"+row.probability;
+              return '<tr style="border-top:1px solid rgba(149,177,211,.12)"><td style="padding:9px 6px">'+safe(row.home)+' – '+safe(row.away)+'</td><td>'+safe(row.sourceProvider||"Tahminsel")+(row.bookmaker?' · '+safe(row.bookmaker):'')+'</td><td>'+safe(market)+'</td><td><b>'+safe(row.selection)+'</b></td><td>'+safe(probability)+'</td><td>'+state+'</td><td>'+safe(score)+'</td></tr>';
             }).join("") || '<tr><td colspan="7" style="padding:14px">Henüz kayıt yok.</td></tr>'}
           </tbody>
         </table>
       </div>
-      <div class="notice" style="margin-top:16px">Son güncelleme: ${safe(botPerformanceData.generatedAt ? new Date(botPerformanceData.generatedAt).toLocaleString("tr-TR") : "Henüz yok")} · Yalnızca merkezi olarak kaydedilmiş tercihler hesaba katılır.</div>
+      <div class="notice" style="margin-top:16px">Son güncelleme: ${safe(botPerformanceData.generatedAt ? new Date(botPerformanceData.generatedAt).toLocaleString("tr-TR") : "Henüz yok")} · Ayrıntılı geçmiş arka planda saklanır; ekrana hafif özet verisi yüklenir.</div>
     </section>
   `;
 }
-
 function render() {
   if (activeMainView === "performance") { renderPerformance(); return; }
   renderLeagues();
@@ -3144,7 +3137,7 @@ async function loadData() {
 
     const data = await response.json();
     try {
-      const performanceResponse = await fetch("data/bot-performance.json", { cache: "no-cache" });
+      const performanceResponse = await fetch("data/bot-performance-summary.json", { cache: "no-cache" });
       if (performanceResponse.ok) botPerformanceData = await performanceResponse.json();
     } catch (performanceError) {
       console.warn("Bot başarı geçmişi yüklenemedi; mevcut kayıtlar korunuyor.", performanceError);
