@@ -10,6 +10,7 @@ const archive=read("match-archive.json",{matches:[]});
 const oddsData=read("market-odds.json",{results:[]});
 const playerInsights=read("player-insights.json",{matches:{},teams:{}});
 const MODEL_VERSION="all-markets-v3";
+const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
 if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
 const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
@@ -375,6 +376,7 @@ const candidateMatches=[...candidateMap.values()];
 const matches=[...(latest.matches||[]),...(archive.matches||[]),...candidateMatches];
 const byId=new Map(matches.map(m=>[String(m.id),m]));
 const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
+const repairedHistoricalNesineMarketNames=repairNesineSnapshotMarketNames(file.snapshots,oddsData.results||[]);
 const PICK_CUTOFF_MS=12*60*60*1000;
 let created=0,settled=0,skippedInsideCutoff=0;
 for(const m of candidateMatches){
@@ -517,3 +519,4 @@ write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,sum
 write("bot-performance.json",file);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
+\nconsole.log("Eski Nesine performans kayıtlarında pazar adı düzeltildi:",repairedHistoricalNesineMarketNames);\n
