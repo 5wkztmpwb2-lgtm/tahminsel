@@ -3269,6 +3269,7 @@ function renderPerformance() {
 
 const COUPON_STORAGE_KEY = "tahminselPreparedCouponsV1";
 const COUPON_ARCHIVE_KEY = "tahminselCouponMonthlyArchiveV1";
+const COUPON_FINGERPRINT_KEY = "tahminselCouponFingerprintsV1";
 function readCouponRows(key) {
   try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value : []; }
   catch { return []; }
@@ -3280,12 +3281,88 @@ function writeCouponRows(key, rows) {
 function openCoupons() { activeMainView = "coupons"; selectedMatch = null; render(); }
 function openSettledCoupons() { activeMainView = "settledCoupons"; selectedMatch = null; render(); }
 function closeCoupons() { activeMainView = "matches"; render(); }
+function enableCouponNotifications() {
+  if (!("Notification" in window)) { alert("Bu tarayıcı bildirimleri desteklemiyor."); return; }
+  Notification.requestPermission().then(permission => {
+    if (permission === "granted") new Notification("Tahminsel", { body: "Yeni kupon bildirimleri etkinleştirildi." });
+  });
+}
+function notifyNewCoupon(coupon) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  try {
+    new Notification("Tahminsel · Yeni kupon hazır", {
+      body: coupon.system + " sistemi · " + coupon.matchCount + " maç",
+      tag: coupon.id
+    });
+  } catch (error) { console.warn("Kupon bildirimi gösterilemedi.", error); }
+}
+function generateAutomaticCoupon() {
+  if (!window.TahminselCouponEngine || !window.TahminselBotUI || !Array.isArray(database?.matches)) return null;
+  const candidates = getMatches()
+    .filter(match => match && match.id && match.home && match.away &&
+      !isMatchCompleted(match) && isWithinUpcomingWindow(match) && !isArchivedMatch(match))
+    .sort((a, b) => Date.parse(a.date || 0) - Date.parse(b.date || 0));
+  const rawPicks = [];
+  for (const match of candidates) {
+    try {
+      const allMarkets = getMarkets(match);
+      const modelMarkets = allMarkets.filter(market => !market.isOddsOnly);
+      const decisions = TahminselBotUI.getDecisions(match, modelMarkets, marketOddsData);
+      for (const decision of decisions) {
+        if (!decision?.pick?.selection) continue;
+        rawPicks.push({
+          matchId: match.id,
+          home: match.home,
+          away: match.away,
+          kickoff: match.date,
+          marketKey: decision.market_key || decision.key || "",
+          market: decision.market || "",
+          selection: decision.pick.selection,
+          point: decision.point ?? decision.pick.point,
+          modelProbability: decision.pick.modelProbability,
+          marketProbability: decision.pick.marketProbability,
+          sourceProvider: decision.sourceProvider || decision.bookmaker || null
+        });
+      }
+    } catch (error) {
+      console.warn("Kupon adayı maç verisi atlandı:", match.id, error);
+    }
+  }
+  const coupon = window.TahminselCouponEngine.buildCoupon(rawPicks);
+  if (!coupon) return null;
+  const fingerprint = coupon.picks.map(pick =>
+    [pick.matchId, pick.marketId, pick.selection, pick.probability].join(":")
+  ).sort().join("|");
+  const fingerprints = readCouponRows(COUPON_FINGERPRINT_KEY);
+  if (fingerprints.includes(fingerprint)) return null;
+  const rows = readCouponRows(COUPON_STORAGE_KEY);
+  rows.unshift(coupon);
+  if (!writeCouponRows(COUPON_STORAGE_KEY, rows)) return null;
+  fingerprints.push(fingerprint);
+  writeCouponRows(COUPON_FINGERPRINT_KEY, fingerprints.slice(-500));
+  notifyNewCoupon(coupon);
+  return coupon;
+}
 function renderCoupons(settledOnly) {
   const rows = readCouponRows(COUPON_STORAGE_KEY);
   const settled = rows.filter(row => row.status === "won" || row.status === "lost");
   const visible = settledOnly ? settled : rows.filter(row => row.status === "prepared");
   const stats = window.TahminselCouponEngine.summarize(rows);
   $("rightTitle").textContent = settledOnly ? "SONUÇLANMIŞ KUPONLAR" : "HAZIR KUPONLAR";
+  const couponRows = visible.map(row => {
+    const picks = settledOnly ? "" : (row.picks || []).map(pick =>
+      '<div class="player-insight-match"><b>' + safe(pick.home) + ' – ' + safe(pick.away) +
+      '</b><small>' + safe(pick.market) + ' · ' + safe(pick.selection) +
+      ' · %' + (Number(pick.probability) * 100).toFixed(1) + '</small></div>'
+    ).join("");
+    return '<article class="detail-card"><div class="market-browser-heading"><b>' +
+      safe(row.system || "Sistem") + '</b><span>' + safe(row.matchCount) +
+      ' maç · ' + safe(new Date(row.createdAt).toLocaleString("tr-TR")) +
+      '</span></div>' + picks + (settledOnly
+        ? '<strong>' + (row.status === "won" ? "TUTTU" : "TUTMADI") + '</strong>'
+        : '<div class="form-caption">Sabit kupon · ' + (row.status === "prepared" ? "BEKLEMEDE" : "") + '</div>') +
+      '</article>';
+  }).join("");
   $("content").innerHTML = `
     <section class="detail">
       <button class="back" onclick="closeCoupons()">← Maçlara dön</button>
@@ -3295,9 +3372,9 @@ function renderCoupons(settledOnly) {
         <div class="bot-overview-card"><div class="bot-overview-market">BAŞARI</div><div class="bot-overview-pick">${stats.successRate === null ? "—" : "%" + stats.successRate}</div></div>
         <div class="bot-overview-card"><div class="bot-overview-market">NET KÂR / ZARAR</div><div class="bot-overview-pick">${stats.net.toLocaleString("tr-TR")} TL</div></div>
       </div>
-      <div class="notice">Kuponlar sabitlenir. Sonuç ekranında yalnızca TUTTU / TUTMADI gösterilir. Henüz gerçek maç tahminleriyle üretim bağlantısı tamamlanmadığı için otomatik kupon üretimi etkin değildir.</div>
-      <div class="market-browser-heading"><span>${settledOnly ? "SONUÇLANAN" : "BEKLEYEN"} KUPONLAR</span><b>${visible.length}</b></div>
-      <div class="player-insight-empty">${visible.length ? visible.map(row => '<div class="player-insight-match"><b>'+safe(row.system || "Sistem")+'</b> · '+safe(row.matchCount)+' maç · '+safe(new Date(row.createdAt).toLocaleString("tr-TR"))+' · '+(row.status==="won"?"TUTTU":row.status==="lost"?"TUTMADI":"BEKLEMEDE")+'</div>').join("") : "Henüz kupon kaydı yok."}</div>
+      ${settledOnly ? "" : '<button type="button" class="back" onclick="enableCouponNotifications()">Yeni kupon bildirimlerini aç</button>'}
+      <div class="market-browser-heading"><span>${settledOnly ? "SONUÇLANAN" : "HAZIR"} KUPONLAR</span><b>${visible.length}</b></div>
+      ${couponRows || '<div class="player-insight-empty">Henüz kupon kaydı yok. Yeterli uygun tercih oluştuğunda bot otomatik kupon hazırlayacak.</div>'}
     </section>`;
 }
 function settlePreparedCoupon(id, stake, returned) {
@@ -3351,6 +3428,7 @@ async function refreshOddsData() {
       const count = $("oddsCount");
       if (count) count.textContent = Array.isArray(fresh.results) ? fresh.results.length : 0;
       refreshQuotaAlert();
+      generateAutomaticCoupon();
       render();
     } else if (!previousUpdatedAt && Array.isArray(fresh.results) && fresh.results.length) {
       marketOddsData = fresh;
