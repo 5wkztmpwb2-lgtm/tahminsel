@@ -2482,42 +2482,26 @@ function renderMatch() {
   const playerInsightHtml = (() => {
     if (!showPlayerInsights) return "";
     if (!playerInsight?.available) {
-      const sourceBlocked = playerInsightData.sourceStatus === "unavailable";
-      return '<div class="player-insight-empty">' +
-        (sourceBlocked
-          ? 'ESPN/SofaScore kaynaklarından bu maç için oyuncu kadrosu ve olay kaydı alınamadı. Bu nedenle oyuncu gol, asist veya kart tahmini gösterilmiyor.'
-          : 'Bu maç için eşleşen oyuncu geçmişi henüz bulunamadı. Gerçek oyuncu verisi gelmediği için tahmin uydurulmadı.') +
-        '</div>';
+      return '<div class="player-insight-empty">OYUNCU SEÇİMİ YOK</div>';
     }
     const renderTeam = team => {
       if (!team) return "";
       const groups = [
-        ["Gol atabilir", team.goalCandidates || [], "goalProbability", "gol"],
-        ["Asist yapabilir", team.assistCandidates || [], "assistProbability", "asist"],
-        ["Kart görebilir", team.cardCandidates || [], "cardProbability", "kart"]
+        ["Gol atabilir", team.goalCandidates || []],
+        ["Asist yapabilir", team.assistCandidates || []],
+        ["Kart görebilir", team.cardCandidates || []]
       ];
-      return '<section class="player-insight-team"><div class="player-insight-team-title">' + safe(team.team) + ' · ' + Number(team.matchesAnalyzed || 0) + ' maç incelendi</div>' +
-        groups.map(([heading, players, probabilityKey, kind]) => players.length
-          ? '<div class="player-insight-group"><b>' + heading + '</b><div class="player-insight-candidates">' +
-            players.slice(0, 1).map(player => {
-              const probabilityLabel = 'BOTUN SON SEÇİMİ';
-              const detail = player.eventOnly
-                ? 'Son ' + team.matchesAnalyzed + ' takım maçındaki olaylar · ' + player.goals + ' gol · ' + player.assists + ' asist · ' + (player.yellowCards + player.redCards) + ' kart · süre verisi yok, yüzde hesaplanmadı'
-                : 'Son ' + player.appearances + ' maç · ' + player.goals + ' gol · ' + player.assists + ' asist · ' + (player.yellowCards + player.redCards) + ' kart';
-              return '<div class="player-insight-candidate"><strong>' + safe(player.name) + '</strong><span>' + probabilityLabel + '</span><small>' + detail + '</small></div>';
-            }).join("") +
-            '</div></div>'
-          : '').join("") +
-        ((team.recentMatches || []).length
-          ? '<div class="player-insight-recent"><b>Son maçlardaki oyuncu olayları</b>' +
-            team.recentMatches.map(game => '<div class="player-insight-match"><span>' + safe(game.date.slice(0, 10)) + ' · ' + safe(game.opponent) + ' · ' + safe(game.score) + '</span><small>' +
-              (game.highlights || []).map(item => (item.player ? safe(item.player) : "") + (typeof item.isHome === "boolean" && typeof game.teamIsHome === "boolean" && item.isHome !== game.teamIsHome ? ' (rakip)' : '') + (item.assist ? (item.player ? ' · Asist: ' : 'Asist: ') + safe(item.assist) : '') + ' · ' + safe(item.type) + (item.minute ? ' ' + safe(item.minute) + "'" : '')).join(" / ") +
-            '</small></div>').join("") + '</div>'
-          : '') + '</section>';
+      return '<section class="player-insight-team"><div class="player-insight-team-title">' + safe(team.team) + '</div>' +
+        groups.map(([heading, players]) =>
+          '<div class="player-insight-group"><b>' + heading + '</b><div class="player-insight-candidates">' +
+          (players.length
+            ? '<div class="player-insight-candidate"><strong>' + safe(players[0].name) + '</strong><span>BOTUN SON SEÇİMİ</span></div>'
+            : '<div class="player-insight-candidate"><strong>SEÇİM YOK</strong></div>') +
+          '</div></div>'
+        ).join("") + '</section>';
     };
-    return '<section class="player-insight-panel"><div class="player-insight-heading">OYUNCU ANALİZİ · MAÇ MAÇ GOL / ASİST / KART KAYITLARI</div>' +
-      renderTeam(playerInsight.home) + renderTeam(playerInsight.away) +
-      '<div class="player-insight-footnote">Yüzdeler yalnızca yeterli kadro ve süre verisi olan oyuncular için hesaplanır. Sadece gol, asist veya kart olayı bulunan adaylarda geçmiş olay gösterilir; yüzde uydurulmaz.</div></section>';
+    return '<section class="player-insight-panel"><div class="player-insight-heading">OYUNCU SON SEÇİMLERİ</div>' +
+      renderTeam(playerInsight.home) + renderTeam(playerInsight.away) + '</section>';
   })();
   function botDecisionCategory(decision) {
     const source = (String(decision.category || "") + " " + String(decision.market || "")).toLocaleLowerCase("tr");
