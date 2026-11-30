@@ -31,6 +31,8 @@ jobs:
         run: node scripts/update-bot-performance.js
       - name: Günlük sistem kuponlarını üret ve sonuçlandır
         run: node scripts/generate-coupons.js
+      - name: Yayın öncesi veri bütünlüğü doğrulaması
+        run: node scripts/validate-data.js data
       - name: Merkezi performans verisini kaydet
         run: |
           git config user.name "github-actions[bot]"
