@@ -34,8 +34,7 @@
           body:newlyCreated.length+" yeni kupon hazır. Kuponlar sekmesinden inceleyebilirsin.",
           tag:"tahminsel-coupons-"+new Date().toISOString().slice(0,10),
           renotify:false,
-          icon:"./icons/tahminsel-icon-192.png",
-          badge:"./icons/tahminsel-icon-192.png"
+          icon:"./assets/tahminsel-icon.svg"
         };
         if("serviceWorker" in navigator){
           navigator.serviceWorker.ready
