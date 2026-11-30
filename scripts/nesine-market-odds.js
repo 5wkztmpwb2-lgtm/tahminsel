@@ -235,9 +235,8 @@ function isGenericMarketName(value) {
 
 function marketNameOf(market, group, fallbackId) {
   const direct = String(market?.MN || "").trim();
-  const directKey = normalize(direct);
   const groupName = marketGroupName(group);
-  const generic = /^(?:nesine)?pazari\d+$/.test(directKey) || /^market\d+$/.test(directKey);
+  const generic = isGenericMarketName(direct);
   if (generic && groupName) return groupName;
   return direct || groupName || ("Nesine Pazarı " + fallbackId);
 }
