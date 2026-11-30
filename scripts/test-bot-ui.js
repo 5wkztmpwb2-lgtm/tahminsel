@@ -66,6 +66,41 @@ assert.ok(
   "Bot seçimi gerçek oran kartında kategori ve çizgi üzerinden eşleşmeli."
 );
 
+const providerMarketDecisions = [
+  {
+    category: "Gol",
+    market: "Model · Toplam Gol",
+    market_key: "totals",
+    point: 2.5,
+    pick: { selection: "Üst 2.5", modelProbability: 70 }
+  },
+  {
+    category: "Gol",
+    market: "Model · İlk Yarı Toplam Gol",
+    market_key: "totals_h1",
+    point: 2.5,
+    pick: { selection: "Alt 2.5", modelProbability: 80 }
+  }
+];
+assert.equal(
+  ui.findPick(
+    providerMarketDecisions,
+    { name: "Gerçek Oran · İlk Yarı Toplam Gol", category: "Gol", market_key: "totals_h1", point: 2.5 },
+    { name: "Üst 2.5" }
+  ),
+  null,
+  "Bot başka bir pazar türündeki seçimi aynı kategori diye işaretlememeli."
+);
+assert.equal(
+  ui.findPick(
+    providerMarketDecisions,
+    { name: "Gerçek Oran · İlk Yarı Toplam Gol", category: "Gol", market_key: "totals_h1", point: 2.5 },
+    { name: "Alt 2.5" }
+  ),
+  providerMarketDecisions[1],
+  "Bot aynı API pazar anahtarındaki doğru seçimi eşleştirmeli."
+);
+
 const htftDecision = [{
   market: "Model · İY/MS",
   pick: { selection: "2/1", modelProbability: 8, riskPercent: 92 }
