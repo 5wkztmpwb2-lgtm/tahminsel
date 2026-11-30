@@ -724,6 +724,9 @@
   }
 
   function evaluateModelOnlyMarket(market, samples) {
+    if (samples < DEFAULTS.minSamples) {
+      return { pick: null, preferred: null, reason: "Geçmiş veri örneği bulunamadı", samples };
+    }
     const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
     const valid = outcomes.map(item => ({
       ...item,
