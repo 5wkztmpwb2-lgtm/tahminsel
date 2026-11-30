@@ -111,7 +111,7 @@ function audit(latestData, leagueData, now = Date.now()) {
     const expectedCountry = COUNTRY_BY_PREFIX[prefix] || null;
     const sourceHint = (slug + " " + rawLeague).toLocaleLowerCase("tr");
     const sourceCountry = /afc|asya/.test(sourceHint) ? "Asya"
-      : /uluslararasi|dunya.?kupasi|world.?cup/.test(sourceHint) ? "Uluslararası"
+      : /uluslararasi|dunya.?kup|world.?cup|fifa.*qualif|kadinlar.*kup|women.*world.?cup/.test(sourceHint) ? "Uluslararası"
       : null;
     const rawCountry = meta?.country || match.country || match.countryName || expectedCountry;
     const actualCountry = /^futbol[- ]genel$/i.test(String(rawCountry || "").trim())
