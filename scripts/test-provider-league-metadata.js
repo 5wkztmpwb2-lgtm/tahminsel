@@ -8,6 +8,8 @@ assert.equal(Nesine.countryOf({ COUNTRY: "ENG" }), "İngiltere");
 assert.equal(Nesine.countryOf({ meta: { country: { name: "Norway" } } }), "Norveç");
 assert.equal(Nesine.leagueNameOf({ LN: "1", LEAGUE: "Nesine Futbol", COMPETITIONNAME: "Premier League" }), "Premier League");
 assert.equal(Nesine.leagueNameOf({ LN: "2", LEAGUE: "3" }), null);
+const nesineCatalog = new Map([["42", { LID: 42, N: "1", NAME: "Kuzey Makedonya Birinci Ligi" }]]);
+assert.equal(Nesine.leagueNameOf({ LC: 42 }, nesineCatalog), "Kuzey Makedonya Birinci Ligi");
 const nesineLeagueCatalog = new Map([["1995", { LID: 1995, N: "Ukrayna Premier League" }]]);
 assert.equal(Nesine.leagueNameOf({ LC: 1995 }, nesineLeagueCatalog), "Ukrayna Premier League");
 assert.equal(Nesine.countryFromLeagueName("Ukrayna Premier League"), "Ukrayna");
