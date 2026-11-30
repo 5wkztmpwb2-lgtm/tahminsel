@@ -2694,6 +2694,18 @@ function renderMatch() {
     away: playerInsightRef.awayKey ? playerInsightData.teams?.[playerInsightRef.awayKey] || null : null,
     available: playerInsightRef.available === true
   } : null;
+  const savedMatchReview = (botPerformanceData?.matchReviews || []).find(item => String(item.matchId) === String(match.id));
+  const completedReviewHtml = savedMatchReview
+    ? '<section class="bot-overview-category"><div class="bot-overview-category-title">MAÇ SONU BOT KONTROLÜ · ' + safe(savedMatchReview.finalScore) + '</div>' +
+      (savedMatchReview.picks.length
+        ? '<div class="bot-overview-grid">' + savedMatchReview.picks.map(row => {
+            const state = row.result === "correct" ? "DOĞRU" : row.result === "wrong" ? "YANLIŞ" : "SONUÇ BEKLİYOR";
+            const line = row.point === null || row.point === undefined ? "" : " · " + row.point;
+            return '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(row.market || row.marketKey) + safe(line) + '</div><div class="bot-overview-pick">' + safe(row.selection) + '</div><div class="bot-overview-status">' + state + '</div><div class="bot-overview-reason">' + safe(row.sourceProvider) + (row.bookmaker ? " · " + safe(row.bookmaker) : "") + '</div></div>';
+          }).join("") + '</div>'
+        : '<div class="bot-overview-empty">Bu maç için kayıtlı bot tercihi bulunamadı.</div>') +
+      '</section>'
+    : "";
   const showPlayerInsights = selectedCategory === "Tümü" || selectedCategory === "Oyuncu";
   const playerInsightHtml = (() => {
     if (!showPlayerInsights) return "";
@@ -2951,6 +2963,7 @@ ${
   <div class="bot-overview-heading"><span class="bot-spark">✦</span>BAHİS BOTU TERCİHLERİ</div>
   ${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + '<div class="bot-overview-final-label">BOTUN SON SEÇİMİ</div><div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div>' + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
   ${playerInsightHtml}
+  ${completedReviewHtml}
 </section>
 
       </section>
@@ -3070,7 +3083,7 @@ function renderPerformance() {
           const done=group.correct+group.wrong;
           const rate=done?"%"+(group.correct*100/done).toFixed(1):"—";
           const line=group.point===null||group.point===undefined?"":" · "+group.point;
-          return '<div class="bot-overview-card"><div class="bot-overview-market">'+safe(group.market||"Bahis pazarı")+safe(line)+'</div><div class="bot-overview-reason">'+safe(group.sourceProvider||"Tahminsel")+(group.bookmaker?' · '+safe(group.bookmaker):'')+(group.description?' · '+safe(group.description):'')+'</div><div class="bot-overview-pick">'+rate+'</div><div class="bot-overview-reason">Doğru: '+group.correct+' · Yanlış: '+group.wrong+' · Bekleyen: '+group.pending+'</div></div>';
+          return '<div class="bot-overview-card"><div class="bot-overview-market">'+safe(group.market||"Bahis pazarı")+safe(line)+(group.selection?" · "+safe(group.selection):"")+'</div><div class="bot-overview-reason">'+safe(group.sourceProvider||"Tahminsel")+(group.bookmaker?' · '+safe(group.bookmaker):'')+(group.description?' · '+safe(group.description):'')+'</div><div class="bot-overview-pick">'+rate+'</div><div class="bot-overview-reason">Doğru: '+group.correct+' · Yanlış: '+group.wrong+' · Bekleyen: '+group.pending+'</div></div>';
         }).join("") || '<div class="empty">Henüz kaydedilmiş bot tercihi bulunmuyor.</div>'}
       </div>
       <div class="market-browser-heading" style="margin-top:22px"><span>BOT TERCİH KAYITLARI</span><b>Son 80 kayıt</b></div>
@@ -3171,11 +3184,11 @@ async function loadData() {
     }
 
 
-    // Büyük arşiv yalnızca ilk açılışta ve en fazla 6 saatte bir yenilenir.
+    // Hafif arşiv, 24 saatlik maç inceleme penceresini güncel tutmak için 15 dakikada bir yenilenir.
     // Tam arşiv sunucuda korunur; istemci hafif görünümü indirir.
     if (
       !archiveDatabaseLoadedAt ||
-      Date.now() - archiveDatabaseLoadedAt >= 6 * 60 * 60 * 1000
+      Date.now() - archiveDatabaseLoadedAt >= 15 * 60 * 1000
     ) {
       try {
         const archiveResponse = await fetch(
