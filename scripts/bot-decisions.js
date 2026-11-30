@@ -1235,6 +1235,16 @@
         }
       }
 
+      const selectedPick = bestValue || bestSurprise || bestPreference;
+      const finalPick = selectedPick &&
+        selectedPick.modelProbability == null &&
+        selectedPick.marketProbability != null
+        ? {
+            ...selectedPick,
+            probabilitySource: selectedPick.probabilitySource || "Oranlardan türetilen olasılık"
+          }
+        : selectedPick;
+
       return {
         key,
         category: rows[0].category || "Diğer",
@@ -1244,7 +1254,7 @@
         bookmaker: rows[0].bookmaker || null,
         description: rows[0].description || null,
         point: rows[0].point ?? null,
-        pick: bestValue || bestSurprise || bestPreference,
+        pick: finalPick,
         valueQualified: Boolean(bestValue),
         surpriseCandidate: Boolean(!bestValue && bestSurprise),
         reason,
