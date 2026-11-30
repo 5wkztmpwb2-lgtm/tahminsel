@@ -15,6 +15,9 @@ async function fetchText(url) {
 async function main() {
   console.log("NESİNE KAYNAK KEŞFİ BAŞLADI");
   const html = await fetchText(PAGE);
+  const sgAuthMatch = html.match(/SGAuthKey\s*[:=]\s*["']([^"']+)["']/);
+  console.log("NESİNE SG AUTH:", sgAuthMatch ? "public page key found" : "no page key");
+
   console.log("Sayfa alındı:", html.length, "karakter");
   for (const key of ["FullBultenUrl", "SGBultenUrl", "NewBulletinApiEnabled"]) {
     const at = html.indexOf(key);
@@ -22,7 +25,7 @@ async function main() {
   }
   const probeEndpoint = async (label, url) => {
     try {
-      const response = await fetch(url, { headers: { ...HEADERS, origin: "https://www.nesine.com", referer: PAGE, "x-requested-with": "XMLHttpRequest", "sec-fetch-site": "cross-site", "sec-fetch-mode": "cors", accept: "application/json, text/plain, */*" }, signal: AbortSignal.timeout(25000) });
+      const response = await fetch(url, { headers: { ...HEADERS, origin: "https://www.nesine.com", referer: PAGE, ...(sgAuthMatch ? { Authorization: sgAuthMatch[1] } : {}), "x-requested-with": "XMLHttpRequest", "sec-fetch-site": "cross-site", "sec-fetch-mode": "cors", accept: "application/json, text/plain, */*" }, signal: AbortSignal.timeout(25000) });
       const body = await response.text();
       let parsed = null;
       try { parsed = JSON.parse(body); } catch {}
