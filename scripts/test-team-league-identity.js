@@ -36,6 +36,23 @@ context.database.matches = known;
 
 assert.equal(api.getDirectMatchIdentity(known[0]).country, "İngiltere");
 assert.equal(api.getDirectMatchIdentity(known[0]).league, "Premier League");
+
+const afc = api.getDirectMatchIdentity({
+  leagueSlug: "nesine-futbolgenel-afcasyasampiyonlarligidogu",
+  country: "FUTBOL-GENEL",
+  leagueName: "AFC Asya Şampiyonlar Ligi Doğu",
+  home: "Al Hilal",
+  away: "Al Sadd"
+});
+assert.equal(afc.country, "Asya", "AFC organizasyonları FUTBOL-GENEL diye ülke olarak gösterilmemeli.");
+const international = api.getDirectMatchIdentity({
+  leagueSlug: "nesine-futbolgenel-uluslararasi-hazirlik-kadinlar",
+  country: "FUTBOL-GENEL",
+  leagueName: "Uluslararası Hazırlık Kadınlar",
+  home: "Takım A",
+  away: "Takım B"
+});
+assert.equal(international.country, "Uluslararası", "Uluslararası maçlar sahte bir ülke altında gruplanmamalı.");
 assert.deepEqual(
   JSON.parse(JSON.stringify(api.getTeamLeagueIdentity({ home: "Arsenal", away: "Chelsea" }))),
   { country: "İngiltere", league: "Premier League", key: "İngiltere|Premier League" },
