@@ -172,7 +172,14 @@ function normalizeTeamName(value) {
     psv: "psveindhoven",
     sportinglisbon: "sportingcp",
     benfica: "slbenfica",
-    porto: "fcporto"
+    porto: "fcporto",
+    liverpoolfc: "liverpool", barrowafc: "barrow", falkirkfc: "falkirk",
+    dundeefc: "dundee", stlouiscity: "stlouiscitysc", houstondynamo: "houstondynamofc",
+    sgdynamodresden: "dynamodresden", redbullsalzburg: "fcredbullsalzburg",
+    almerecityfc: "almerecity", jongazalkmaar: "jongaz", usboulognecotedopale: "usboulogne",
+    dijon: "dijonfco", sochaux: "fcsochaux", annecyfc: "annecy", stadelavallois: "laval",
+    sctelstar: "telstar", athleticopr: "athleticoparanaense", athletico: "athleticoparanaense",
+    kaagentreserveu23: "kaagentu23", ksclokeren: "lokeren"
   };
 
   return aliases[name] || name;
