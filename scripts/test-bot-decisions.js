@@ -299,7 +299,7 @@ assert.equal(doubleChance.length, 1);
 assert.equal(doubleChance[0].outcomes.length, 3);
 assert.deepEqual(doubleChance[0].outcomes.map(item => item.name), ["1X", "X2", "12"]);
 
-// 10. Gerçek oranı olmayan seçime bot tahmini verilmemeli
+// 10. Eksik gerçek oran, geçerli model tahminini engellememeli.
 const noOdds = Bot.evaluateMarket({
   market_key: "btts",
   samples: 30,
@@ -310,8 +310,73 @@ const noOdds = Bot.evaluateMarket({
     { name: "Yok", odds: 2.00, model_probability: 35 }
   ]
 });
+assert.ok(noOdds.pick, "Oran eksik olsa da model tercihi gösterilmeli.");
+assert.equal(noOdds.pick.selection, "Var");
+assert.equal(noOdds.pick.odds, null);
+assert.equal(noOdds.pick.modelOnly, true);
+assert.equal(noOdds.valueQualified, false);
 
-assert.equal(noOdds.pick, null);
+// 10b. Oransız model pazarı da bot karar listesine girmeli.
+const modelOnlyBtts = Bot.joinModelAndOdds(
+  [{
+    category: "İlk Yarı",
+    name: "İlk Yarı Karşılıklı Gol",
+    samples: 12,
+    outcomes: [
+      { name: "Var", model_probability: 42 },
+      { name: "Yok", model_probability: 58 }
+    ]
+  }],
+  [],
+  match
+);
+assert.equal(modelOnlyBtts.length, 1);
+assert.equal(modelOnlyBtts[0].modelOnly, true);
+const modelOnlyDecision = Bot.analyzeMarkets(modelOnlyBtts)[0];
+assert.equal(modelOnlyDecision.pick.selection, "Yok");
+assert.equal(modelOnlyDecision.pick.modelProbability, 58);
+
+// 10c. İlk yarı ve ikinci yarı KG ayrı ayrı model tahmini üretmeli.
+for (const [name, key, yes] of [
+  ["İlk Yarı Karşılıklı Gol", "btts_h1", 44],
+  ["İkinci Yarı Karşılıklı Gol", "btts_h2", 61]
+]) {
+  const halfBtts = Bot.joinModelAndOdds(
+    [{
+      category: "KG",
+      name,
+      samples: 8,
+      outcomes: [
+        { name: "Var", model_probability: yes },
+        { name: "Yok", model_probability: 100 - yes }
+      ]
+    }],
+    [],
+    match
+  );
+  assert.equal(halfBtts.length, 1);
+  assert.equal(halfBtts[0].market_key, key);
+  assert.ok(Bot.analyzeMarkets(halfBtts)[0].pick);
+}
+
+// 10d. Sağlayıcı tek taraflı oran döndürürse model tercihi kaybolmamalı.
+const partialOdds = Bot.joinModelAndOdds(
+  [{
+    category: "Gol",
+    name: "Model · Toplam Gol",
+    samples: 20,
+    outcomes: [
+      { name: "Üst 2.5", model_probability: 67 },
+      { name: "Alt 2.5", model_probability: 33 }
+    ]
+  }],
+  oddsData("totals", [
+    { name: "Over", price: 1.80, point: 2.5 }
+  ]),
+  match
+);
+assert.ok(partialOdds.some(item => item.modelOnly), "Eksik pazar için model-only tahmin eklenmeli.");
+assert.ok(Bot.analyzeMarkets(partialOdds).some(item => item.pick));
 
 // 11. Normal toplam gol: totals marketi
 const fullTimeTotals = Bot.joinModelAndOdds(
