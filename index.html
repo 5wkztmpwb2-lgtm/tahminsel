@@ -620,6 +620,8 @@ let bsdHealthData = null;
 let botPerformanceData = { snapshots: [], summary: {} };
 let statsHistoryTeamIndex = null;
 let statsHistoryTeamIndexSource = null;
+let archiveTeamHistoryIndex = null;
+let archiveTeamHistoryIndexSource = null;
 let activeMainView = "matches";
 let selectedLeague = null;
 let selectedMatch = null;
@@ -998,15 +1000,57 @@ function getCrossLeagueTeamRows(match) {
   return [...unique.values()];
 }
 
+function getCrossLeagueArchiveRows(match) {
+  const archived = Array.isArray(archiveDatabase.matches) ? archiveDatabase.matches : [];
+  if (archiveTeamHistoryIndexSource !== archived || !archiveTeamHistoryIndex) {
+    const homeIndex = new Map();
+    const awayIndex = new Map();
+    const add = (index, key, row) => {
+      if (!key) return;
+      if (!index.has(key)) index.set(key, []);
+      index.get(key).push(row);
+    };
+    for (const item of archived) {
+      if (!item || !item.home || !item.away || !item.date) continue;
+      const ftHome = num(item.homeScore ?? item.ft_home);
+      const ftAway = num(item.awayScore ?? item.ft_away);
+      if (ftHome === null || ftAway === null) continue;
+      const row = {
+        date: String(item.date).slice(0, 10),
+        home: item.home,
+        away: item.away,
+        ft_home: ftHome,
+        ft_away: ftAway,
+        ht_home: num(item.halfTimeHomeScore ?? item.htHomeScore ?? item.ht_home),
+        ht_away: num(item.halfTimeAwayScore ?? item.htAwayScore ?? item.ht_away),
+        source: "cross_league_archive_history"
+      };
+      add(homeIndex, normalizeTeam(row.home), row);
+      add(awayIndex, normalizeTeam(row.away), row);
+    }
+    archiveTeamHistoryIndex = { home: homeIndex, away: awayIndex };
+    archiveTeamHistoryIndexSource = archived;
+  }
+
+  const homeKey = normalizeTeam(match.home);
+  const awayKey = normalizeTeam(match.away);
+  const targetDate = String(match.date || "").slice(0, 10);
+  return [
+    ...(archiveTeamHistoryIndex.home.get(homeKey) || []).filter(row => row.date < targetDate),
+    ...(archiveTeamHistoryIndex.away.get(awayKey) || []).filter(row => row.date < targetDate)
+  ];
+}
+
 function getStatsRows(match) {
   const baseRows = database.stats_history?.[match.leagueSlug] || [];
   // Sağlayıcıdan gelen kupa/alt lig fikstürleri ana 47 lig havuzunda olmayabilir.
   // Bu durumda iki takımın kendi geçmiş ev/deplasman maçları kontrollü biçimde eklenir.
   const crossLeagueRows = baseRows.length < 8 ? getCrossLeagueTeamRows(match) : [];
+  const crossArchiveRows = baseRows.length < 8 ? getCrossLeagueArchiveRows(match) : [];
   const archiveRows = getArchiveStatsRows(match);
   const combined = new Map();
 
-  [...baseRows, ...crossLeagueRows, ...archiveRows].forEach(row => {
+  [...baseRows, ...crossLeagueRows, ...crossArchiveRows, ...archiveRows].forEach(row => {
     if (!row.date || !row.home || !row.away) return;
     if (row.date >= String(match.date || "").slice(0, 10)) return;
     if (num(row.ft_home) === null || num(row.ft_away) === null) return;
