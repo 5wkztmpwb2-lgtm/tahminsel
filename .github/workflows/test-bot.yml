@@ -139,6 +139,12 @@ jobs:
       - name: Bilyoner pazar normalizasyon testleri
         run: node scripts/test-bilyoner-market-odds.js
 
+      - name: Kupon motoru testleri
+        run: node scripts/test-coupon-engine.js
+
+      - name: Kupon üretim hattı testleri
+        run: node scripts/test-generate-coupons.js
+
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
 
