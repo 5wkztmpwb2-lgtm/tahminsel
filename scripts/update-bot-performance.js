@@ -99,6 +99,16 @@ function oddsPicksFor(match){
      else if(normalizedName===clean(match.home))selection="Ev Sahibi";
      else if(normalizedName===clean(match.away))selection="Deplasman";
      const marketName=String(market.name||market.key||"Bahis pazarı");
+     const normalizedMarketName=clean(marketName);
+     const isHomeFirstHalfGoals=/evsahibi1yari|home1sthalf/.test(normalizedMarketName);
+     const isAwayFirstHalfGoals=/deplasman1yari|away1sthalf/.test(normalizedMarketName);
+     const isBothHalvesBtts=/1yarive2yari(da)?karsilikligol|bothhalvesbtts/.test(normalizedMarketName);
+     if(isHomeFirstHalfGoals||isAwayFirstHalfGoals){
+      if(/^(ust|over)/.test(normalizedName))selection="Var";
+      else if(/^(alt|under)/.test(normalizedName))selection="Yok";
+     }
+     if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(normalizedName))selection="Var";
+     else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(normalizedName))selection="Yok";
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
      const outputRow = {
       marketKey:"odds:"+sourceMarketKey,
@@ -130,6 +140,12 @@ function oddsPicksFor(match){
       else if (["draw","tie"].includes(candidateName)) candidateSelection = "X";
       else if (["home","home win"].includes(candidateName)) candidateSelection = "1";
       else if (["away","away win"].includes(candidateName)) candidateSelection = "2";
+      if(isHomeFirstHalfGoals||isAwayFirstHalfGoals){
+       if(/^(ust|over)/.test(candidateName))candidateSelection="Var";
+       else if(/^(alt|under)/.test(candidateName))candidateSelection="Yok";
+      }
+      if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(candidateName))candidateSelection="Var";
+      else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(candidateName))candidateSelection="Yok";
       const candidateType = couponEngine.classify({
        market:marketName, market_key:"odds:"+sourceMarketKey, point,
        pick:{selection:candidateSelection}
@@ -282,10 +298,18 @@ function picksFor(match,feature,rows,insights){
     market: row.market, market_key: row.marketKey, point: row.point,
     pick: { selection: row.selection }
    });
-   const samePoint = modelPick.point == null
-    ? row.point == null
-    : Number(row.point) === Number(modelPick.point);
-   return !row.oneSidedMarket && rowType === modelType && norm(row.selection) === norm(modelPick.selection) && samePoint;
+   const samePoint = modelType === "first_half_goal_1_2"
+    ? Number(row.point) === 0.5
+    : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
+   const sideOf = (marketKey, marketName) => {
+    const value = norm(String(marketKey||"")+" "+String(marketName||""));
+    if(/firsthalfgoalhome|evsahibi|home1sthalf/.test(value))return "home";
+    if(/firsthalfgoalaway|deplasman|away1sthalf/.test(value))return "away";
+    return null;
+   };
+   const modelSide=sideOf(modelPick.marketKey,modelPick.market);
+   const sideMatches = modelType !== "first_half_goal_1_2" || Boolean(modelSide && sideOf(row.marketKey,row.market) === modelSide);
+   return !row.oneSidedMarket && rowType === modelType && norm(row.selection) === norm(modelPick.selection) && samePoint && sideMatches;
   }).sort((a,b)=>providerRank(a.sourceProvider)-providerRank(b.sourceProvider));
   const source = matching[0];
   return source ? {
