@@ -3252,7 +3252,7 @@ function renderPerformance() {
             ${rows.map(row=>{
               const state=row.status==="settled"?(row.result==="correct"?"DOĞRU":"YANLIŞ"):"BEKLİYOR";
               const score=row.finalScore||"—";
-              const market=(row.market||"Bahis pazarı")+(row.point===null||row.point===undefined?"":" · "+row.point);
+              const market=(row.market||"Bahis pazarı")+(row.description?" · "+row.description:"")+(row.point===null||row.point===undefined?"":" · "+row.point);
               const probability=row.probability===null||row.probability===undefined?"—":"%"+row.probability;
               return '<tr style="border-top:1px solid rgba(149,177,211,.12)"><td style="padding:9px 6px">'+safe(row.home)+' – '+safe(row.away)+'</td><td>'+safe(row.sourceProvider||"Tahminsel")+(row.bookmaker?' · '+safe(row.bookmaker):'')+'</td><td>'+safe(market)+'</td><td><b>'+safe(row.selection)+'</b></td><td>'+safe(probability)+'</td><td>'+state+'</td><td>'+safe(score)+'</td></tr>';
             }).join("") || '<tr><td colspan="7" style="padding:14px">Henüz kayıt yok.</td></tr>'}
