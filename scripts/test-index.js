@@ -98,6 +98,7 @@ assert.match(html, /grade-red/, "Zayıf seçimler kırmızı renkle ayrılmalı.
 assert.doesNotMatch(html, /setMatchView\(['"]played['"]\)/, "Oynanmış maçlar için ekran filtresi bulunmamalı.");
 assert.match(html, /const matches = upcoming;/, "Ana ekranda yalnızca yaklaşan maçlar gösterilmeli.");
 assert.match(html, /const leagueGroups = new Map\(\)/, "Yaklaşan maçlar lig koduna göre gruplandırılmalı.");
+assert.match(html, /a\.name\.localeCompare\(b\.name, "tr", \{ sensitivity: "base" \}\)/, "Yaklaşan ligler Türkçe alfabetik sıraya göre dizilmeli.");
 assert.match(html, /<details class="upcoming-league">/, "Her lig ayrı açılır başlık olarak gösterilmeli.");
 assert.match(html, /group\.matches\.length/, "Lig başlığındaki maç sayısı gerçek fikstürden hesaplanmalı.");
 assert.match(html, /<b>\(\$\{group\.matches\.length\}\)<\/b>/, "Lig adı yanında dinamik maç sayısı görünmeli.");
