@@ -62,30 +62,32 @@ if (!hasToday) {
 }
 
 let settled = 0;
-for (let i = 0; i < store.coupons.length; i++) {
-  const coupon = store.coupons[i];
-  if (coupon.status === "settled") continue;
-  const results = {};
-  let complete = true;
-  for (const pick of coupon.picks || []) {
-    const snapshot = snapshots.find(row =>
-      String(row.matchId) === String(pick.matchId) &&
-      String(row.marketKey || row.settlementMarketKey || "") === String(pick.marketKey || "") &&
-      String(row.selection || "") === String(pick.selection || "") &&
-      String(row.sourceProvider || "") === String(pick.provider || "") &&
-      row.status === "settled"
-    );
-    if (!snapshot || !["correct", "wrong"].includes(snapshot.result)) {
-      complete = false;
-      break;
+for (const collection of [store.coupons, store.archive]) {
+  for (let i = 0; i < collection.length; i++) {
+    const coupon = collection[i];
+    if (coupon.status === "settled") continue;
+    const results = {};
+    let complete = true;
+    for (const pick of coupon.picks || []) {
+      const snapshot = snapshots.find(row =>
+        String(row.matchId) === String(pick.matchId) &&
+        String(row.marketKey || row.settlementMarketKey || "") === String(pick.marketKey || "") &&
+        String(row.selection || "") === String(pick.selection || "") &&
+        String(row.sourceProvider || "") === String(pick.provider || "") &&
+        row.status === "settled"
+      );
+      if (!snapshot || !["correct", "wrong"].includes(snapshot.result)) {
+        complete = false;
+        break;
+      }
+      results[pick.matchId] = snapshot.result;
     }
-    results[pick.matchId] = snapshot.result;
-  }
-  if (complete) {
-    const result = engine.settleFromPickResults(coupon, results);
-    if (result) {
-      store.coupons[i] = result;
-      settled++;
+    if (complete) {
+      const result = engine.settleFromPickResults(coupon, results);
+      if (result) {
+        collection[i] = result;
+        settled++;
+      }
     }
   }
 }
