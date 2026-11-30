@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const zlib = require("node:zlib");
 const { validateDataDir } = require("./validate-data.js");
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "tahminsel-data-validation-"));
 function write(dir, file, value) {
@@ -23,6 +24,13 @@ try {
   const good = path.join(root, "good");
   validData(good);
   assert.equal(validateDataDir(good).valid, true);
+  const compressed = path.join(root, "compressed");
+  validData(compressed);
+  const performancePath = path.join(compressed, "bot-performance.json");
+  const performanceData = fs.readFileSync(performancePath);
+  fs.writeFileSync(performancePath + ".gz", zlib.gzipSync(performanceData));
+  fs.unlinkSync(performancePath);
+  assert.equal(validateDataDir(compressed).valid, true, "Sıkıştırılmış bot geçmişi zorunlu veri dosyası olarak doğrulanmalı.");
   const duplicate = path.join(root, "duplicate");
   validData(duplicate);
   const latest = JSON.parse(fs.readFileSync(path.join(duplicate, "latest.json"), "utf8"));
