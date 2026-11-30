@@ -53,8 +53,8 @@ assert.deepEqual(
   ]
 );
 assert.equal(new Set(picks.map(p => p.sourceIdentity)).size, 3, "Aynı pazardaki farklı oyuncular ayrı kayıt olmalı.");
-assert.match(source, /return \[\.\.\.markets,\.\.\.oddsPicksFor\(match\),\.\.\.playerPicks\];/,
-  "Gol dağılımı üretilemeyen maçlarda da oyuncu bahisleri performans takibine eklenmeli.");
+assert.match(source, /return \[\.\.\.modelRowsWithOdds,\.\.\.providerRows,\.\.\.playerPicks\];/,
+  "Model tercihleri gerçek sağlayıcı oranlarıyla eşleştirilirken oyuncu bahisleri de korunmalı.");
 
 const match = {
   statistics: {
