@@ -91,7 +91,7 @@
           picksHtml = '<div class="coupon-picks">'+(coupon.picks||[]).map(pick=>
             '<div class="coupon-pick"><b>'+safe(pick.home)+' – '+safe(pick.away)+'</b>'+safe(pick.market)+' · '+safe(pick.selection)+
             '<br>Olasılık: %'+(Number(pick.probability)*100).toFixed(1)+' · Oran: '+Number(pick.odds).toFixed(2)+
-            '<br><span style="color:#91a4bb">'+safe(pick.provider)+'</span></div>'
+            '<br><span style="color:#91a4bb">'+safe(pick.provider)+' · '+safe(pick.probabilitySource||"Olasılık kaynağı doğrulanıyor")+'</span></div>'
           ).join("")+'</div>';
         }
         let actionHtml = "";
