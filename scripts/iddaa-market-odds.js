@@ -25,9 +25,10 @@ function read(file, fallback) {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : fallback;
 }
 function normalize(value) {
-  return String(value || "").toLocaleLowerCase("tr")
+  const name = String(value || "").toLocaleLowerCase("tr")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
+  return ({ besiktasjk: "besiktas", besiktasjkfootballclub: "besiktas" })[name] || name;
 }
 function slug(value) {
   return normalize(value).slice(0, 48) || "unknown";
@@ -181,7 +182,7 @@ async function main() {
   latest.matches = matches;
   latest.updatedAt = latest.updatedAt || new Date().toISOString();
   odds.updatedAt = new Date().toISOString();
-  odds.source = "BSD + iddaa.com";
+  odds.source = "Nesine + BSD + iddaa.com";
   odds.results = [...resultMap.values()];
   odds.iddaa = { fetchedAt: new Date().toISOString(), footballEvents, matchedEvents, addedFixtures, markets: marketCount, outcomes: outcomeCount };
   fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");
