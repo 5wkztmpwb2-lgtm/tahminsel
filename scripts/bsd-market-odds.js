@@ -43,6 +43,22 @@ async function getJSON(endpoint) {
   return { data, quota };
 }
 
+async function getAllPaginatedRows(requestPage, pageSize = 200, maxPages = 100) {
+  const rows = [];
+  let quota = null;
+  for (let pageIndex = 0; pageIndex < maxPages; pageIndex++) {
+    const response = await requestPage(pageIndex * pageSize, pageSize);
+    quota = response.quota || quota;
+    const payload = response.data;
+    const page = Array.isArray(payload) ? payload : (payload.results || []);
+    rows.push(...page);
+    if (Array.isArray(payload) || !payload.next || page.length === 0) {
+      return { rows, quota, pages: pageIndex + 1 };
+    }
+  }
+  throw new Error("BSD sayfalama güvenlik sınırını aştı; eksik veri kaydedilmesin diye işlem durduruldu.");
+}
+
 function languageKey(value) {
   return String(value || "").trim().toLowerCase()
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
