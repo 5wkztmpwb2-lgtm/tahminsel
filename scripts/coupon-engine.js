@@ -88,7 +88,7 @@
         if (!type) continue;
         const p = probability(decision.pick.modelProbability ?? decision.pick.probability);
         const odds = Number(decision.pick.odds ?? decision.pick.price);
-        if (p === null || !Number.isFinite(odds) || odds <= 1) continue;
+        if (p === null || !Number.isFinite(odds) || odds <= 1 || p * odds <= 1) continue;
         const provider = decision.sourceProvider || decision.bookmaker || "";
         if (!PROVIDER_ORDER.some(name => normalize(provider).includes(name))) continue;
         candidates.push({
