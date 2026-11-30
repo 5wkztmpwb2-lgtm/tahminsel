@@ -61,4 +61,15 @@ assert.ok(
   "Bilinmeyen pazar adı veri hattında korunmalı."
 );
 
-console.log("BAŞARILI: Çok dilli ve bilinmeyen BSD pazarları kayıpsız normalize edildi.");
+const unpriced = normalizeMarket(
+  { market: "Player Shots On Target", outcome: "Over", line: 1.5 },
+  match
+);
+assert.ok(unpriced, "Oranı henüz olmayan API seçeneği korunmalı");
+assert.equal(unpriced.price, null);
+const unpricedMarkets = toBookmakers([
+  { market: "Player Shots On Target", outcome: "Over", line: 1.5 }
+], match);
+assert.equal(unpricedMarkets[0].markets[0].outcomes[0].price, null);
+
+console.log("BAŞARILI: Çok dilli, bilinmeyen ve oransız BSD seçenekleri kayıpsız normalize edildi.");
