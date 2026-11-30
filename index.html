@@ -1603,13 +1603,14 @@ function getOddsMarkets(match, modelMarkets) {
   for (const book of [averageBook]) {
     for (const realMarket of book.markets || []) {
       const providerName = String(realMarket.name || realMarket.key || "");
-      const providerNameLower = providerName.toLocaleLowerCase("en");
+      const categorySource = (realMarket.key + " " + providerName).toLocaleLowerCase("tr");
       const definition = definitions[realMarket.key] || [
-        /corner/i.test(realMarket.key + " " + providerName) ? "Korner" :
-        /card|booking/i.test(realMarket.key + " " + providerName) ? "Kart" :
-        /goal|btts|score|total/i.test(realMarket.key + " " + providerName) ? "Gol" :
-        /handicap|spread/i.test(realMarket.key + " " + providerName) ? "Handikap" :
-        /player|shots|assists|scorer|save/i.test(realMarket.key + " " + providerName) ? "Oyuncu" : "Diğer",
+        /corner|korner/.test(categorySource) ? "Korner" :
+        /card|kart|booking/.test(categorySource) ? "Kart" :
+        /btts|both.?teams|karşılıklı.?gol|karsilikli.?gol|(^|[_\s])kg([_\s]|$)/.test(categorySource) ? "KG" :
+        /goal|gol|score|total/.test(categorySource) ? "Gol" :
+        /handicap|spread|handikap/.test(categorySource) ? "Handikap" :
+        /player|oyuncu|shots|şut|assists|scorer|save/.test(categorySource) ? "Oyuncu" : "Diğer",
         null
       ];
 
