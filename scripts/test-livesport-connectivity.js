@@ -92,6 +92,8 @@ async function main() {
     const matchIds = [...firstFeed.matchAll(/AA÷([A-Za-z0-9]+)/g)]
       .map(match => match[1]).filter((value, index, all) => all.indexOf(value) === index);
     console.log("MATCH_IDS", JSON.stringify({ count: matchIds.length, sample: matchIds.slice(0, 5) }));
+    const firstMatchRecord = firstFeed.split("~").find(record => /(?:^|¬)AA÷/.test(record)) || "";
+    console.log("MATCH_RECORD_SAMPLE", firstMatchRecord.slice(0, 1100));
     const eventId = matchIds[0];
     if (eventId) {
       for (const detailFeed of ["df_st_1_", "df_li_1_", "df_sui_1_", "df_tl_1_"]) {
