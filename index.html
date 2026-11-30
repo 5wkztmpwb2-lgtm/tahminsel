@@ -133,6 +133,14 @@ h2{font-size:21px;margin:12px 0 5px}
 }
 .league:hover,.league.active{background:linear-gradient(100deg,rgba(218,180,99,.12),rgba(20,36,58,.65));color:#f0d28b;border-color:rgba(218,180,99,.2)}
 .match-list{padding:10px}
+.upcoming-league{margin:10px 0;border:1px solid rgba(149,177,211,.18);border-radius:13px;overflow:hidden;background:linear-gradient(145deg,rgba(17,32,49,.96),rgba(7,17,29,.98))}
+.upcoming-league>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;color:#e9edf4;font-size:13px;font-weight:850}
+.upcoming-league>summary::-webkit-details-marker{display:none}
+.upcoming-league>summary:after{content:"＋";color:var(--gold);font-size:16px;margin-left:8px}
+.upcoming-league[open]>summary:after{content:"−"}
+.upcoming-league>summary b{margin-left:auto;color:var(--gold);font-size:12px;font-variant-numeric:tabular-nums}
+.upcoming-league[open]>summary{border-bottom:1px solid var(--line);background:rgba(218,180,99,.07)}
+.upcoming-league .match-list{padding:10px}
 .match{
   width:100%;padding:15px;margin-bottom:9px;border:1px solid var(--line);border-radius:12px;
   background:linear-gradient(110deg,rgba(19,36,56,.94),rgba(10,22,36,.96));color:var(--text);
@@ -2238,14 +2246,31 @@ function renderMatches() {
     )
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 
-  const matches = upcoming;
-
   const selectedLeagueMeta = selectedLeague
     ? LEAGUE_META[selectedLeague] || all.find(match => String(match.leagueSlug) === String(selectedLeague))
     : null;
   $("rightTitle").textContent =
     (selectedLeagueMeta?.name || selectedLeagueMeta?.league || selectedLeague) ||
     selectedCountry?.toLocaleUpperCase("tr") || "TÜM MAÇLAR";
+
+  const leagueGroups = new Map();
+  upcoming.forEach(match => {
+    const slug = String(match.leagueSlug || "other");
+    if (!leagueGroups.has(slug)) {
+      const metadata = LEAGUE_META[slug] || {};
+      leagueGroups.set(slug, {
+        slug,
+        name: metadata.name || metadata.league || getLeague(match),
+        matches: []
+      });
+    }
+    leagueGroups.get(slug).matches.push(match);
+  });
+  const sortedGroups = [...leagueGroups.values()]
+    .sort((a, b) => {
+      const dateDifference = Date.parse(a.matches[0]?.date) - Date.parse(b.matches[0]?.date);
+      return dateDifference || a.name.localeCompare(b.name, "tr");
+    });
 
   $("content").innerHTML = `
     <div class="match-list-heading">
@@ -2254,22 +2279,22 @@ function renderMatches() {
     </div>
 
     ${
-      matches.length
-        ? `<div class="match-list">
-            ${matches.map(match => `
-              <button class="match"
-                onclick="selectMatch('${safe(match.id)}')">
-
-                <div class="teams">
-                  ${safe(match.home)} – ${safe(match.away)}
-                </div>
-
-                <div class="meta">
-                  ${safe(formatDate(match.date))} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
-                </div>
-              </button>
-            `).join("")}
-          </div>`
+      sortedGroups.length
+        ? sortedGroups.map(group => `
+            <details class="upcoming-league">
+              <summary><span>${safe(group.name)}</span><b>(${group.matches.length})</b></summary>
+              <div class="match-list">
+                ${group.matches.map(match => `
+                  <button class="match" onclick="selectMatch('${safe(match.id)}')">
+                    <div class="teams">${safe(match.home)} – ${safe(match.away)}</div>
+                    <div class="meta">
+                      ${safe(formatDate(match.date))} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+            </details>
+          `).join("")
         : `<div class="empty">Bu bölümde maç bulunamadı.</div>`
     }
   `;
