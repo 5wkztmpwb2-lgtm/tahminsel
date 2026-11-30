@@ -17,7 +17,8 @@ assert.equal(Nesine.countryOf({ meta: { country: { name: "Norway" } } }), "Norve
 assert.equal(Nesine.countryFromLeagueName("North Macedonia First League"), "Kuzey Makedonya");
 assert.equal(Nesine.countryFromLeagueName("Saudi Arabia Pro League"), "Suudi Arabistan");
 assert.equal(Nesine.countryFromLeagueName("Norway Eliteserien"), "Norveç");
-assert.equal(Nesine.countryFromLeagueName("International Friendly"), null);
+assert.equal(Nesine.countryFromLeagueName("International Friendly"), "Uluslararası");
+assert.equal(Nesine.countryFromLeagueName("Afrika (CAF) Konfederasyon Kupası"), "Uluslararası");
 assert.equal(Nesine.countryFromLeagueName("Jamaika Premier Lig"), "Jamaika");
 assert.equal(Nesine.countryFromLeagueName("Kuveyt Premier Ligi"), "Kuveyt");
 assert.equal(Nesine.countryFromLeagueName("Kuzey İrlanda Premiership"), "Kuzey İrlanda");
