@@ -74,7 +74,7 @@ async function getAllPaginatedRows(requestPage, pageSize = 200, maxPages = 100) 
 
 function languageKey(value) {
   return String(value || "").trim().toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[ø]/g, "o").replace(/[æ]/g, "ae").replace(/[åä]/g, "a").replace(/[ö]/g, "o").replace(/[ð]/g, "d").replace(/[þ]/g, "th").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 }
 
