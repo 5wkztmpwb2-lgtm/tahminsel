@@ -85,6 +85,14 @@ async function main() {
   for (const event of events) typeCounts[String(event.TYPE)] = (typeCounts[String(event.TYPE)] || 0) + 1;
   console.log("NESİNE EVENT DAĞILIMI:", JSON.stringify(typeCounts), "EA:", events.length);
   console.log("NESİNE İLK FUTBOL EVENT ÖRNEKLERİ:", JSON.stringify(events.filter(event => Number(event.TYPE) === 1).slice(0, 5).map(event => ({ C:event.C, TYPE:event.TYPE, HN:event.HN, AN:event.AN, D:event.D, T:event.T, ESD:event.ESD, ED:event.ED }))));
+  const sampleFootballEvent = events.find(event => Number(event.TYPE) === 1);
+  if (sampleFootballEvent) console.log("NESİNE FUTBOL EVENT PAZAR ŞEMASI:", JSON.stringify({
+    keys:Object.keys(sampleFootballEvent),
+    MA:Array.isArray(sampleFootballEvent.MA)?sampleFootballEvent.MA.length:typeof sampleFootballEvent.MA,
+    MSA:Array.isArray(sampleFootballEvent.MSA)?sampleFootballEvent.MSA.length:typeof sampleFootballEvent.MSA,
+    firstMA:Array.isArray(sampleFootballEvent.MA)?sampleFootballEvent.MA.slice(0,2):sampleFootballEvent.MA,
+    firstMSA:Array.isArray(sampleFootballEvent.MSA)?sampleFootballEvent.MSA.slice(0,2):sampleFootballEvent.MSA
+  }));
   const matched = [];
   let footballEvents = 0, marketCount = 0, outcomeCount = 0, addedFixtures = 0;
 
