@@ -1,6 +1,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
+const zlib = require("node:zlib");
 
 const REQUIRED = [
   "latest.json",
@@ -19,7 +20,7 @@ function collectJsonFiles(root, relative = "") {
     const absolute = path.join(root, child);
     if (entry.isSymbolicLink()) throw new Error("Veri klasöründe sembolik bağlantı bulundu: " + child);
     if (entry.isDirectory()) return collectJsonFiles(root, child);
-    return entry.isFile() && entry.name.endsWith(".json") ? [child] : [];
+    return entry.isFile() && (entry.name.endsWith(".json") || entry.name.endsWith(".json.gz")) ? [child] : [];
   }).sort();
 }
 
@@ -31,9 +32,13 @@ function validateDataDir(directory) {
   const parsed = new Map();
   for (const relative of collectJsonFiles(root)) {
     try {
-      const raw = fs.readFileSync(path.join(root, relative), "utf8");
+      const compressed = relative.endsWith(".json.gz");
+      const logicalName = compressed ? relative.slice(0, -3) : relative;
+      const buffer = fs.readFileSync(path.join(root, relative));
+      const raw = compressed ? zlib.gunzipSync(buffer).toString("utf8") : buffer.toString("utf8");
       if (!raw.trim()) throw new Error("Dosya boş.");
-      parsed.set(relative, JSON.parse(raw));
+      if (parsed.has(logicalName)) throw new Error("Aynı veri dosyasının hem sıkıştırılmış hem açık kopyası bulundu.");
+      parsed.set(logicalName, JSON.parse(raw));
     } catch (error) {
       errors.push(relative + ": " + error.message);
     }
