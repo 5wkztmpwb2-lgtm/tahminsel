@@ -526,6 +526,8 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .install-app:active{transform:translateY(1px)}
 @media(max-width:520px){.app-header{padding:10px 12px;min-height:66px}.brand-mark{width:36px;height:36px}.logo{font-size:17px}.brand-caption{font-size:8px}.version{display:none}.install-app{font-size:8px;padding:8px 9px}}
 
+
+.player-insight-panel{margin-top:18px;padding:16px;border:1px solid rgba(218,180,99,.2);border-radius:14px;background:linear-gradient(145deg,rgba(17,31,47,.92),rgba(7,17,29,.96))}.player-insight-heading{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#e7c779;margin-bottom:13px}.player-insight-team{padding:12px 0;border-top:1px solid rgba(149,177,211,.13)}.player-insight-team-title{font-size:12px;font-weight:850;color:#eaf0f8;margin-bottom:10px}.player-insight-group{margin:10px 0}.player-insight-group>b,.player-insight-recent>b{display:block;font-size:10px;color:#aebed0;letter-spacing:.5px;margin-bottom:7px}.player-insight-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px}.player-insight-candidate{padding:9px 10px;border:1px solid rgba(149,177,211,.12);border-radius:9px;background:rgba(3,11,20,.5)}.player-insight-candidate strong{font-size:11px;color:#f2f5fa}.player-insight-candidate>span{float:right;color:#e7c779;font-size:11px;font-weight:850}.player-insight-candidate small,.player-insight-match small{display:block;margin-top:5px;color:#8298ae;font-size:9px;line-height:1.45}.player-insight-recent{margin-top:12px}.player-insight-match{padding:7px 0;border-top:1px solid rgba(149,177,211,.1);font-size:10px;color:#c9d5e2}.player-insight-footnote,.player-insight-empty{margin-top:10px;color:#8fa4b9;font-size:10px;line-height:1.5}.player-insight-empty{padding:14px;border:1px dashed rgba(149,177,211,.22);border-radius:12px;background:rgba(7,16,27,.65)}
 </style>
 </head>
 
@@ -612,6 +614,7 @@ let archiveDatabase = { matches: [] };
 let archiveDatabaseLoadedAt = 0;
 let marketOddsData = { results: [] };
 let matchFeatureData = { features: {} };
+let playerInsightData = { matches: {} };
 let matchFeatureDataLoadedAt = 0;
 let bsdHealthData = null;
 let selectedLeague = null;
@@ -2462,6 +2465,37 @@ function renderMatch() {
   // Bot kararları yalnızca API'nin sunduğu gerçek pazarların seçimlerini işaretlemek için kullanılır.
   // Bot kararları, API pazarlarının veya seçeneklerinin ekranda görünmesini filtrelemez.
   const visibleBotDecisions = botDecisions;
+  const playerInsight = playerInsightData.matches?.[String(match.id)] || null;
+  const showPlayerInsights = selectedCategory === "Tümü" || selectedCategory === "Oyuncu";
+  const playerInsightHtml = (() => {
+    if (!showPlayerInsights) return "";
+    if (!playerInsight?.available) {
+      return '<div class="player-insight-empty">SofaScore oyuncu geçmişi bu maç için henüz eşleşmedi. Gerçek oyuncu verisi gelmediği için gol, asist veya kart tahmini uydurulmadı.</div>';
+    }
+    const renderTeam = team => {
+      if (!team) return "";
+      const groups = [
+        ["Gol atabilir", team.goalCandidates || [], "goalProbability", "gol"],
+        ["Asist yapabilir", team.assistCandidates || [], "assistProbability", "asist"],
+        ["Kart görebilir", team.cardCandidates || [], "cardProbability", "kart"]
+      ];
+      return '<section class="player-insight-team"><div class="player-insight-team-title">' + safe(team.team) + ' · ' + Number(team.matchesAnalyzed || 0) + ' maç incelendi</div>' +
+        groups.map(([heading, players, probabilityKey, kind]) => players.length
+          ? '<div class="player-insight-group"><b>' + heading + '</b><div class="player-insight-candidates">' +
+            players.map(player => '<div class="player-insight-candidate"><strong>' + safe(player.name) + '</strong><span>%' + Number(player[probabilityKey] || 0).toFixed(1) + '</span><small>Son ' + player.appearances + ' maç · ' + player.goals + ' gol · ' + player.assists + ' asist · ' + (player.yellowCards + player.redCards) + ' kart</small></div>').join("") +
+            '</div></div>'
+          : '').join("") +
+        ((team.recentMatches || []).length
+          ? '<div class="player-insight-recent"><b>Son maçlardaki oyuncu olayları</b>' +
+            team.recentMatches.map(game => '<div class="player-insight-match"><span>' + safe(game.date.slice(0, 10)) + ' · ' + safe(game.opponent) + ' · ' + safe(game.score) + '</span><small>' +
+              (game.highlights || []).map(item => safe(item.player || item.assist || "") + (item.assist ? ' (asist)' : '') + ' · ' + safe(item.type) + (item.minute ? ' ' + safe(item.minute) + "'" : '')).join(" / ") +
+            '</small></div>').join("") + '</div>'
+          : '') + '</section>';
+    };
+    return '<section class="player-insight-panel"><div class="player-insight-heading">OYUNCU ANALİZİ · SOFASCORE MAÇ GEÇMİŞİ</div>' +
+      renderTeam(playerInsight.home) + renderTeam(playerInsight.away) +
+      '<div class="player-insight-footnote">Oyuncu olasılıkları son maçlardaki gerçek kadro, süre ve olay kayıtlarından türetilir; kesinleşmemiş ilk 11 bilgisi varsayılmaz.</div></section>';
+  })();
   function botDecisionCategory(decision) {
     const source = (String(decision.category || "") + " " + String(decision.market || "")).toLocaleLowerCase("tr");
     if (/corner|korner/.test(source)) return "Korner";
@@ -2492,7 +2526,7 @@ function renderMatch() {
   );
 
   // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
-  const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...botDecisionGroups.map(group => group.category)])];
+  const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...botDecisionGroups.map(group => group.category), ...(playerInsight?.available ? ["Oyuncu"] : [])])];
   const priorityCategories = ["Tümü", "Gol", "KG", "Skor", "Oyuncu", "Takım", "Korner", "Kart", "Şut"];
   const categories = [...priorityCategories, ...availableCategories.filter(category => !priorityCategories.includes(category)).sort((a,b) => a.localeCompare(b,"tr"))];
   if (!categories.includes(selectedCategory)) selectedCategory = "Tümü";
@@ -2683,6 +2717,7 @@ ${
   <!-- BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ: tüm tercihleri kategori çatısı altında tut -->
   <div class="bot-overview-heading"><span class="bot-spark">✦</span>BAHİS BOTU TERCİHLERİ</div>
   ${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + (decision.pick ? '<div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div><div class="bot-overview-prob">%'+ Number(decision.pick.modelProbability).toFixed(1) + ' model olasılığı</div><div class="bot-overview-risk">Gerçekleşmeme riski: %' + Number(decision.pick.riskPercent ?? (100 - decision.pick.modelProbability)).toFixed(1) + '</div>' + (decision.pick.surpriseCandidate || decision.surpriseCandidate ? '<div class="bot-overview-surprise">✦ SÜRPRİZ ADAYI</div>' : '') + '<div class="bot-overview-status ' + (decision.valueQualified ? 'qualified' : '') + '">' + (decision.valueQualified ? 'ORAN AVANTAJI BULUNDU' : 'MODELİN TERCİHİ') + '</div>' : '<div class="bot-overview-no-pick">Seçim üretilemedi</div>') + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
+  ${playerInsightHtml}
 </section>
 
       </section>
@@ -2868,6 +2903,19 @@ async function loadData() {
         if (!matchFeatureDataLoadedAt) matchFeatureData = { features: {} };
       }
     }
+    try {
+      const playerResponse = await fetch(
+        "data/player-insights.json",
+        { cache: "no-cache" }
+      );
+      if (playerResponse.ok) {
+        playerInsightData = await playerResponse.json();
+      }
+    } catch (playerError) {
+      console.warn("Oyuncu geçmiş performans verisi yüklenemedi; oyuncu tahmini gösterilmeyecek.", playerError);
+      playerInsightData = { matches: {} };
+    }
+
     try {
       const availabilityResponse = await fetch(
         "data/market-availability.json",
