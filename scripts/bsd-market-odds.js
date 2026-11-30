@@ -62,8 +62,8 @@ function normalizeOutcome(rawOutcome, key, match, row = {}) {
     if (draw && key.startsWith("h2h_3_way")) return "Beraberlik";
   }
   if (key.startsWith("alternate_totals") || key === "alternate_totals_corners") {
-    if (/^(over|more than|mas de|oltre|piu di|superior|acima de|uber|plus)$/.test(value)) return "Üst";
-    if (/^(under|less than|menos de|meno di|sotto|inferior|abaixo de|unter|minus)$/.test(value)) return "Alt";
+    if (/^(over|more than|mas de|oltre|piu di|superior|acima de|uber|plus|above)$/.test(value)) return "Üst";
+    if (/^(under|less than|menos de|meno di|sotto|inferior|abaixo de|unter|minus|below)$/.test(value)) return "Alt";
   }
   if (key.startsWith("btts")) {
     if (["yes", "y", "true", "var", "evet", "si", "oui", "ja", "sim", "оба"].includes(value)) return "Var";
@@ -109,7 +109,7 @@ function normalizeMarket(row, match) {
   else if (/clean.?sheet|team.?to.?score.?no|keep.?a.?clean/.test(raw)) key = "clean_sheet";
   else if (/win.?to.?nil|win.?without.?conceding/.test(raw)) key = "win_to_nil";
   else if (/total.?corners|corners_total|totale.*corner/.test(raw)) key = "alternate_totals_corners";
-  else if (/over.?under|total.?goals|goals_total|totale.*gol|total.*goles|gesamt.*tore/.test(raw)) {
+  else if (/^(over under|overunder|total goals|goals total)$/.test(raw) || /over.?under|total.?goals|goals_total|totale.*gol|total.*goles|gesamt.*tore/.test(raw)) {
     key = suffix ? "alternate_totals" + suffix : "alternate_totals";
     if (point == null) {
       const matchLine = raw.match(/(?:over.?under|total.?goals|goals_total|total.?goles)[ _-]?(\d)[ _.-]?(\d)?/);
