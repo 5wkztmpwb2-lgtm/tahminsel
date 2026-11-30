@@ -5,10 +5,10 @@ const Iddaa = require("./iddaa-market-odds");
 
 assert.equal(Nesine.countryOf({ COUNTRYNAME: "Türkiye" }), "Türkiye");
 assert.equal(Nesine.countryOf({ COUNTRY: "ENG" }), "İngiltere");
-assert.equal(Nesine.countryOf({ meta: { country: { name: "Norway" } } }), "Norway");
+assert.equal(Nesine.countryOf({ meta: { country: { name: "Norway" } } }), "Norveç");
 assert.equal(Nesine.leagueNameOf({ LN: "1", LEAGUE: "Nesine Futbol", COMPETITIONNAME: "Premier League" }), "Premier League");
 assert.equal(Nesine.leagueNameOf({ LN: "2", LEAGUE: "3" }), null);
-assert.equal(Iddaa.countryOfCompetition({ country: { name: "Denmark" } }), "Denmark");
+assert.equal(Iddaa.countryOfCompetition({ country: { name: "Denmark" } }), "Danimarka");
 assert.equal(Iddaa.countryOfCompetition({ nation: { code: "ENG" } }), "İngiltere");
 assert.equal(Iddaa.countryOfCompetition({ n: "Championship" }), null);
 console.log("BAŞARILI: Nesine ve iddaa ülke/lig metadata çıkarımı testleri geçti.");
