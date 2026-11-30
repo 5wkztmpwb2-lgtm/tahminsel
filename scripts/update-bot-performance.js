@@ -74,7 +74,9 @@ function outcome(snapshot,match,historyRows=[]){
  const completed=match.completed===true||match.status==="post"||match.status==="Final";
  const hg=Number(match.homeScore),ag=Number(match.awayScore);
  if(!completed||!Number.isFinite(hg)||!Number.isFinite(ag))return null;
- const history=(historyRows||[]).find(row=>norm(row.home)===norm(match.home)&&norm(row.away)===norm(match.away)&&Math.abs(Date.parse(row.date||"")-Date.parse(match.date||""))<36*3600000)||{};\n const rawHtH=match.halfTimeHomeScore??match.htHomeScore??history.ht_home,rawHtA=match.halfTimeAwayScore??match.htAwayScore??history.ht_away;\n const htH=rawHtH===null||rawHtH===undefined||rawHtH===""?NaN:Number(rawHtH),htA=rawHtA===null||rawHtA===undefined||rawHtA===""?NaN:Number(rawHtA);
+ const history=(historyRows||[]).find(row=>norm(row.home)===norm(match.home)&&norm(row.away)===norm(match.away)&&Math.abs(Date.parse(row.date||"")-Date.parse(match.date||""))<36*3600000)||{};
+  const rawHtH=match.halfTimeHomeScore??match.htHomeScore??history.ht_home,rawHtA=match.halfTimeAwayScore??match.htAwayScore??history.ht_away;
+  const htH=rawHtH===null||rawHtH===undefined||rawHtH===""?NaN:Number(rawHtH),htA=rawHtA===null||rawHtA===undefined||rawHtA===""?NaN:Number(rawHtA);
  const key=snapshot.marketKey,sel=snapshot.selection,point=snapshot.point;
  if(key==="match_result")return sel===(hg>ag?"Ev Sahibi":hg<ag?"Deplasman":"Beraberlik");
  if(key==="correct_score")return sel===hg+":"+ag;
