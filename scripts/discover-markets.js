@@ -34,11 +34,47 @@ async function main() {
   };
   inspect(html, "HTML");
   let scanned = 0;
+  const sourceFiles = [];
   for (const url of allScripts) {
-    try { const source = await fetchText(url); scanned++; inspect(source, new URL(url).pathname.split("/").pop()); }
-    catch (error) { console.log("JS okunamadı:", url, error.message); }
+    try {
+      const source = await fetchText(url);
+      scanned++;
+      sourceFiles.push({ url, source });
+      inspect(source, new URL(url).pathname.split("/").pop());
+    } catch (error) { console.log("JS okunamadı:", url, error.message); }
+  }
+  // React bülten paketleri react-app-loader içinden dinamik olarak çağrılıyor.
+  const dynamicBundles = new Set();
+  const bundlePattern = /(?:https?:)?\\/\\/cdnsc\\.nesine\\.com\\/[^"']+\\/www\\/nsn-react\\/public\\/js\\/[^"'\\s]+\\.js/gi;
+  for (const item of sourceFiles) {
+    for (const match of item.source.matchAll(bundlePattern)) {
+      dynamicBundles.add(new URL(match[0].startsWith("//") ? "https:" + match[0] : match[0]).href);
+    }
+  }
+  console.log("Dinamik bülten paketi:", dynamicBundles.size);
+  for (const url of dynamicBundles) {
+    if (allScripts.includes(url)) continue;
+    try {
+      const source = await fetchText(url);
+      scanned++;
+      sourceFiles.push({ url, source });
+      inspect(source, new URL(url).pathname.split("/").pop());
+    } catch (error) { console.log("Bülten paketi okunamadı:", url, error.message); }
   }
   console.log("İncelenen JS:", scanned);
+  const apiContexts = [];
+  for (const item of sourceFiles) {
+    const pattern = /(?:fetch\\s*\\(|axios\\.|\\.get\\s*\\(|XMLHttpRequest|baseURL|apiUrl|/gi;
+    let match;
+    while ((match = pattern.exec(item.source)) && apiContexts.length < 80) {
+      const around = item.source.slice(Math.max(0, match.index - 100), Math.min(item.source.length, match.index + 260));
+      if (/api|market|event|odd|bulletin|bulten|sport/i.test(around)) {
+        apiContexts.push(item.url.split("/").pop() + " :: " + around.replace(/\\s+/g, " ").slice(0, 360));
+      }
+    }
+  }
+  console.log("API İSTEK KODU ÖRNEKLERİ:", apiContexts.length);
+  for (const item of apiContexts) console.log(item);
   console.log("OLASI BAHİS API ROTALARI:", candidates.size);
   for (const item of [...candidates].slice(0, 160)) console.log(item);
   if (!candidates.size) console.log("Açık API rotası bulunamadı; ağ çağrısı keşfi gerekiyor.");
