@@ -48,16 +48,20 @@ function languageKey(value) {
     .replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
 }
 
-function normalizeOutcome(rawOutcome, key, match) {
+function normalizeOutcome(rawOutcome, key, match, row = {}) {
   const value = languageKey(rawOutcome);
-  const compact = value.replace(/\\s/g, "");
-  if (["h2h_3_way", "h2h_3_way_h1", "h2h_3_way_h2"].includes(key)) {
-    if (["home", "home win", "1", "local", "casa", "domicile", "heim", "equipo local", "squadra di casa"].includes(value)) return match.home;
-    if (["draw", "tie", "x", "empate", "pareggio", "nul", "remis", "unentschieden"].includes(value)) return "Beraberlik";
-    if (["away", "away win", "2", "visitor", "visiting", "visitante", "ospite", "trasferta", "auswaerts", "equipo visitante"].includes(value)) return match.away;
+  const compact = value.replace(/\s/g, "");
+  const home = ["home", "home win", "1", "local", "casa", "domicile", "heim", "equipo local", "squadra di casa"].includes(value);
+  const away = ["away", "away win", "2", "visitor", "visiting", "visitante", "ospite", "trasferta", "auswaerts", "equipo visitante"].includes(value);
+  const draw = ["draw", "tie", "x", "empate", "pareggio", "nul", "remis", "unentschieden"].includes(value);
+
+  if (["h2h_3_way", "h2h_3_way_h1", "h2h_3_way_h2", "draw_no_bet", "clean_sheet", "win_to_nil"].includes(key)) {
+    if (home) return match.home;
+    if (away) return match.away;
+    if (draw && key.startsWith("h2h_3_way")) return "Beraberlik";
   }
-  if (key.startsWith("alternate_totals")) {
-    if (/^(over|more than|mas de|oltre|piu di|superior|acima de|uber|plus|over)$/.test(value)) return "Üst";
+  if (key.startsWith("alternate_totals") || key === "alternate_totals_corners") {
+    if (/^(over|more than|mas de|oltre|piu di|superior|acima de|uber|plus)$/.test(value)) return "Üst";
     if (/^(under|less than|menos de|meno di|sotto|inferior|abaixo de|unter|minus)$/.test(value)) return "Alt";
   }
   if (key.startsWith("btts")) {
@@ -80,7 +84,7 @@ function normalizeOutcome(rawOutcome, key, match) {
       if (["away", "2", "visitor", "visitante", "ospite", "trasferta", "auswaerts"].includes(p)) return "2";
       return null;
     };
-    const parts = String(rawOutcome || "").split(/[\\/\\-]/).map(translate);
+    const parts = String(rawOutcome || "").split(/[\/\-]/).map(translate);
     if (parts.length === 2 && parts.every(Boolean)) return parts.join("/");
   }
   return String(rawOutcome || "").trim();
@@ -89,31 +93,35 @@ function normalizeOutcome(rawOutcome, key, match) {
 function normalizeMarket(row, match) {
   const raw = languageKey(row.market || row.market_key || row.market_name || "");
   const period = languageKey(row.period || row.time_period || "");
-  const isFirst = /first|1st|half.?1|h1|primo tempo|primer tiempo|erste halbzeit|premiere mi.?temps/.test(raw + " " + period);
-  const isSecond = /second|2nd|half.?2|h2|secondo tempo|segundo tiempo|zweite halbzeit|deuxieme mi.?temps/.test(raw + " " + period);
+  const combined = raw + " " + period;
+  const isFirst = /first|1st|half.?1|h1|primo tempo|primer tiempo|erste halbzeit|premiere mi.?temps/.test(combined);
+  const isSecond = /second|2nd|half.?2|h2|secondo tempo|zweite halbzeit|deuxieme mi.?temps/.test(combined);
   const suffix = isFirst ? "_h1" : isSecond ? "_h2" : "";
   const lineRaw = row.line ?? row.point ?? row.handicap ?? row.total ?? null;
   let key = null;
   let point = lineRaw == null ? null : Number(lineRaw);
 
-  if (/^(1x2|match result|match winner|risultato finale|esito finale|resultado del partido|spielausgang)(_|$)/.test(raw)) key = "h2h_3_way" + suffix;
+  if (/^(1x2|match result|match winner|match_result|1x2 result|risultato finale|esito finale|resultado del partido|spielausgang)(_|$)/.test(raw)) key = "h2h_3_way" + suffix;
+  else if (/draw.?no.?bet|dnb|empate no apuesta|rembours/.test(raw)) key = "draw_no_bet";
   else if (/double.?chance|doppia.?chance|doble.?oportunidad/.test(raw)) key = "double_chance";
   else if (/btts|both.?teams|entrambe.*segn|ambos.*marcan|beide.*treffen/.test(raw)) key = "btts" + suffix;
+  else if (/clean.?sheet|team.?to.?score.?no|keep.?a.?clean/.test(raw)) key = "clean_sheet";
+  else if (/win.?to.?nil|win.?without.?conceding/.test(raw)) key = "win_to_nil";
+  else if (/total.?corners|corners_total|totale.*corner/.test(raw)) key = "alternate_totals_corners";
   else if (/over.?under|total.?goals|goals_total|totale.*gol|total.*goles|gesamt.*tore/.test(raw)) {
     key = suffix ? "alternate_totals" + suffix : "alternate_totals";
     if (point == null) {
-      const matchLine = raw.match(/(?:over.?under|total.?goals|total.?goles)[ _-]?(\\d+)(?:[.,](\\d))?/);
+      const matchLine = raw.match(/(?:over.?under|total.?goals|goals_total|total.?goles)[ _-]?(\d)[ _.-]?(\d)?/);
       if (matchLine) point = Number(matchLine[1]) + Number("0." + (matchLine[2] || "0"));
     }
-  } else if (/total.?corners|corners_total|totale.*corner/.test(raw)) key = "alternate_totals_corners";
-  else if (/half.?time.?full.?time|ht.?ft|intervallo.?finale|descanso.?final/.test(raw)) key = "halftime_fulltime";
+  } else if (/half.?time.?full.?time|ht.?ft|intervallo.?finale|descanso.?final/.test(raw)) key = "halftime_fulltime";
 
   if (!key) return null;
-  if (key === "alternate_totals" && point != null && ![0.5, 1.5, 2.5, 3.5, 5.5].includes(point)) return null;
-  if (["alternate_totals_h1", "alternate_totals_h2"].includes(key) && point != null && ![0.5, 1.5, 2.5, 3.5].includes(point)) return null;
+  if (["alternate_totals", "alternate_totals_h1", "alternate_totals_h2"].includes(key) && point != null && ![0.5, 1.5, 2.5, 3.5].includes(point)) return null;
+  if (key === "alternate_totals_corners" && point != null && ![7.5, 8.5, 9.5, 10.5, 11.5].includes(point)) return null;
 
   const rawOutcome = String(row.outcome || row.outcome_name || row.selection || "").trim();
-  const name = normalizeOutcome(rawOutcome, key, match);
+  const name = normalizeOutcome(rawOutcome, key, match, row);
   if (!name) return null;
   const price = Number(row.decimal_odds ?? row.price ?? row.odds);
   if (!Number.isFinite(price) || price <= 1) return null;
