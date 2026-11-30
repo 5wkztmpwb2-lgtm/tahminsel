@@ -59,6 +59,13 @@ for (const id of ["794", "797", "798", "799", "855", "858", "859", "890", "942"]
 assert.equal(fallbackMarketName("3"), "Çifte Şans");
 assert.equal(fallbackMarketName("92"), "Çifte Şans");
 assert.equal(fallbackMarketName("100"), "Maç Handikapı");
+assert.equal(fallbackMarketName("60"), "İlk Yarı Gol");
+assert.equal(fallbackMarketName("86"), "Maç Sonu Doğru Skor");
+assert.equal(fallbackMarketName("101"), "Toplam Gol");
+assert.equal(fallbackMarketName("603"), "Ev Sahibi Gol");
+assert.equal(fallbackMarketName("604"), "Deplasman Gol");
+assert.equal(fallbackMarketName("717"), "İlk Yarı Doğru Skor");
+assert.equal(fallbackMarketName("792"), "Oyuncu Bahisleri");
 assert.equal(fallbackMarketName("830"), "Maç Özel Bahisleri");
 assert.equal(fallbackMarketName("937"), "Kombine İstatistik Bahisleri");
 assert.equal(marketNameOf({ MN: "Nesine Pazarı 799" }, null, 799), "Oyuncu Bahisleri");
