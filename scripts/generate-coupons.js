@@ -53,7 +53,8 @@ const candidates = engine.collectCandidates([...matchMap.values()], match => {
       selection: row.selection,
       modelProbability: row.probability,
       odds: row.odds,
-      probabilitySource: row.probabilitySource
+      probabilitySource: row.probabilitySource,
+      riskLevel: row.riskLevel
     }
   }));
 });
