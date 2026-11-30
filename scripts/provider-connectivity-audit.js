@@ -28,7 +28,13 @@ async function request(name, url, options = {}) {
       itemCount: Array.isArray(json) ? json.length :
         Array.isArray(json?.response) ? json.response.length :
         Array.isArray(json?.data) ? json.data.length :
-        Array.isArray(json?.results) ? json.results.length : null
+        Array.isArray(json?.results) ? json.results.length : null,
+      sampleKeys: (() => {
+        const rows = Array.isArray(json) ? json :
+          Array.isArray(json?.data) ? json.data :
+          Array.isArray(json?.response) ? json.response : [];
+        return rows[0] && typeof rows[0] === "object" ? Object.keys(rows[0]).slice(0, 40) : [];
+      })()
     };
   } catch (error) {
     return {
@@ -54,6 +60,11 @@ async function main() {
   checks.push(await request(
     "footyStats_demo",
     "https://api.football-data-api.com/league-list?key=example"
+  ));
+  // Real sample match-stat endpoint for EPL 2024/25; capped to five rows.
+  checks.push(await request(
+    "footyStats_demo_match_stats",
+    "https://api.football-data-api.com/league-matches?key=example&season_id=12325&max_per_page=5"
   ));
   checks.push(await keyed(
     "footyStats_account",
