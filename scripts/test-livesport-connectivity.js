@@ -62,7 +62,8 @@ async function main() {
     "/x/feed/f_1_0_3_en_1"
   ];
 
-  let success = false;\n  let firstFeed = "";
+  let success = false;
+  let firstFeed = "";
   for (const endpoint of endpoints) {
     try {
       const result = await request(BASE + endpoint, {
