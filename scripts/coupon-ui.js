@@ -131,9 +131,9 @@
         } else if(activeCouponTab === "ready") {
           actionHtml = '<div class="coupon-actions"><button class="coupon-action" onclick="saveCouponStake(&quot;'+safe(coupon.id)+'&quot;)">BU KUPONU OYNADIM</button></div>';
         }
+        const metaHtml = activeCouponTab === "ready" ? '<div class="coupon-meta">'+new Date(coupon.createdAt).toLocaleString("tr-TR")+' · '+(coupon.picks||[]).length+' maç · '+system+' sistem · '+(coupon.lineCount||0)+' kolon<br>Sistem başarı ihtimali: '+(Number.isFinite(prob)?"%"+(prob*100).toFixed(1):"—")+' · Sabit kupon</div>' : "";
         return '<article class="coupon-card"><div class="coupon-card-head"><div class="coupon-card-title">SİSTEM KUPONU '+(index+1)+'</div><span class="coupon-pill '+pill+'">'+outcome+'</span></div>'+
-          '<div class="coupon-meta">'+new Date(coupon.createdAt).toLocaleString("tr-TR")+' · '+(coupon.picks||[]).length+' maç · '+system+' sistem · '+(coupon.lineCount||0)+' kolon<br>Sistem başarı ihtimali: '+(Number.isFinite(prob)?"%"+(prob*100).toFixed(1):"—")+' · Sabit kupon</div>'+
-          picksHtml+actionHtml+'</article>';
+          metaHtml+picksHtml+actionHtml+'</article>';
       }).join("");
     } else {
       html += '<div class="coupon-empty">'+(activeCouponTab==="ready"?"Henüz hazır sistem kuponu yok. Bot, bugünün maçlarında yeterli ve doğrulanmış seçim bulduğunda kuponları otomatik oluşturacak.":"Henüz sonuçlanmış kupon bulunmuyor.")+'</div>';
