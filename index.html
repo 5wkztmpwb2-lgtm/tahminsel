@@ -107,7 +107,7 @@ main{max-width:1380px;margin:0 auto;padding:26px clamp(12px,3vw,34px) 54px}
 .source-strip-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#9eb2c9;font-size:9px;font-weight:900;letter-spacing:1.8px}
 .source-strip-live{display:flex;align-items:center;gap:7px;color:#7bdcbb;font-size:8px;letter-spacing:1.1px}
 .source-strip-live i{width:6px;height:6px;border-radius:50%;background:#63e0b7;box-shadow:0 0 10px #63e0b7}
-.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
 .source-card{min-width:0;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid rgba(149,177,211,.12);border-radius:11px;background:rgba(3,11,20,.55)}
 .source-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:rgba(218,180,99,.1);color:#e7c779;font-size:17px}
 .source-card b{display:block;color:#e0eaf5;font-size:10px;letter-spacing:.1px}
@@ -2750,13 +2750,32 @@ async function loadData() {
       const statsStatus = bsdStatsVerified
         ? "Örnek geçmiş maç verisi doğrulandı"
         : "İstatistik doğrulaması bekleniyor";
+      const providerStats = new Map();
+      for (const row of marketOddsData.results || []) {
+        const provider = String(row.sourceProvider || "").toLowerCase();
+        if (!providerStats.has(provider)) providerStats.set(provider, { matches: 0, selections: 0 });
+        const stats = providerStats.get(provider);
+        stats.matches++;
+        for (const book of row.bookmakers || []) {
+          for (const market of book.markets || []) stats.selections += (market.outcomes || []).length;
+        }
+      }
+      const providerStatus = key => {
+        const stats = providerStats.get(key) || { matches: 0, selections: 0 };
+        return stats.matches
+          ? stats.matches + " maç · " + stats.selections.toLocaleString("tr-TR") + " seçenek"
+          : "Veri bekleniyor";
+      };
       const oddsStatus = oddsMatchCount
         ? oddsMatchCount + " maç için gerçek oran verisi"
         : "Şu anda oranlı maç bulunmuyor";
       sourceGrid.innerHTML = [
         ["◉", "Fikstür & sonuçlar", fixtureStatus, database.matches.length > 0],
         ["⌁", "BSD maç istatistikleri", statsStatus, bsdStatsVerified],
-        ["↗", "Gerçek bahis oranları", oddsStatus, oddsMatchCount > 0]
+        ["↗", "Nesine", providerStatus("nesine"), providerStats.has("nesine")],
+        ["↗", "iddaa.com", providerStatus("iddaa"), providerStats.has("iddaa")],
+        ["↗", "BSD oran ağı", providerStatus("bsd"), providerStats.has("bsd")],
+        ["◎", "Oranlı maç havuzu", oddsStatus, oddsMatchCount > 0]
       ].map(([icon, title, status, active]) =>
         '<div class="source-card"><span class="source-icon">' + icon +
         '</span><div><b>' + safe(title) + '</b><small>' + safe(status) +
