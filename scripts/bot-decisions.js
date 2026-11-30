@@ -11,7 +11,7 @@
   "use strict";
 
   const DEFAULTS = {
-    minSamples: 8,
+    minSamples: 1,
     minEdge: 2,
     minExpectedValue: 2.5,
     minOdds: 1.2,
