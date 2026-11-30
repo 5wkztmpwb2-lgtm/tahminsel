@@ -3,6 +3,7 @@ name: Tahminsel BSD API Bağlantı Testi
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - ".github/workflows/test-bsd-api.yml"
       - "scripts/test-bsd-api.js"
