@@ -53,7 +53,7 @@ function normalize(value) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]/g, "");
   name = name.replace(/^(afc|fc|cf|rc|us|ac|as|sc)/, "");
-  name = name.replace(/(fc|cf|sk|srl)$/, "");
+  name = name.replace(/(fc|cf|sk|srl|afc)$/, "");
   const aliases = {
     liverpoolfc: "liverpool",
     afcbournemouth: "bournemouth",
@@ -61,7 +61,7 @@ function normalize(value) {
     blackpoolfc: "blackpool",
     fcbarcelona: "barcelona",
     atleticomadrid: "atleticodemadrid",
-    usavellino1912: "avellino",
+    avellino1912: "avellino",
     lillestromsk: "lillestrom",
     hamarkameratene: "hamkam",
     odenseboldklub: "odense",
