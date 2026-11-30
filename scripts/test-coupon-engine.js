@@ -20,6 +20,8 @@ assert.match(performanceSource,/isHomeFirstHalfGoals/);
 assert.match(performanceSource,/isAwayFirstHalfGoals/);
 assert.match(performanceSource,/sideMatches/);
 assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
+assert.match(performanceSource,/modelType === "iyms"/);
+assert.match(performanceSource,/Number\(row\.point\) === 0/);
 assert.match(performanceSource,/isBothHalvesBtts/);
 assert.match(performanceSource,/hayirhayir/);
 assert.match(performanceSource,/candidateSelection="Yok"/);
