@@ -37,12 +37,22 @@ function dateValue(value) {
 }
 
 function normalizeTeam(value) {
-  return String(value || "")
+  const name = String(value || "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\\u0300-\\u036f]/g, "")
     .replace(/&/g, "and")
     .replace(/[^a-z0-9]/g, "");
+  const aliases = {
+    liverpoolfc: "liverpool", barrowafc: "barrow", falkirkfc: "falkirk",
+    dundeefc: "dundee", stlouiscity: "stlouiscitysc", houstondynamo: "houstondynamofc",
+    sgdynamodresden: "dynamodresden", redbullsalzburg: "fcredbullsalzburg",
+    almerecityfc: "almerecity", jongazalkmaar: "jongaz", usboulognecotedopale: "usboulogne",
+    dijon: "dijonfco", sochaux: "fcsochaux", annecyfc: "annecy", stadelavallois: "laval",
+    sctelstar: "telstar", athleticopr: "athleticoparanaense", athletico: "athleticoparanaense",
+    kaagentreserveu23: "kaagentu23", ksclokeren: "lokeren"
+  };
+  return aliases[name] || name;
 }
 
 function metricRow(row) {
