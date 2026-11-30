@@ -99,7 +99,7 @@ const mergedHome = mergedSources.teams[mergedSources.matches["gs-fixture"].homeK
 assert.equal(mergedHome.matchesAnalyzed, 2, "Aynı maçın iki sağlayıcı kaydı iki ayrı maç sayılmamalı.");
 assert.equal(mergedHome.goalCandidates.find(player => player.name === "Lucas Torreira").goals, 2,
   "Aynı gol olayı ESPN ve SofaScore kaynaklarından iki kez sayılmamalı.");
-assert.ok(mergedHome.goalCandidates.some(player => player.name === "ESPN Extra Player"),
+assert.ok(mergedHome.assistCandidates.some(player => player.name === "ESPN Extra Player"),
   "Kaynaklardan gelen farklı oyuncu istatistikleri birleştirilmeli.");
 
 const unknownStatsRecord = require("./build-player-insights.js").playerMatchRecord(
