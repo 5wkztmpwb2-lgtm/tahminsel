@@ -2961,8 +2961,8 @@ function renderPerformance() {
   const accuracy = settled.length ? "%" + (correct * 100 / settled.length).toFixed(2) : "—";
   const groups = new Map();
   rows.forEach(row => {
-    const key = [row.marketKey, row.point ?? ""].join("|");
-    if (!groups.has(key)) groups.set(key, { market: row.market, point: row.point, total: 0, correct: 0, wrong: 0, pending: 0 });
+    const key = [row.marketKey, row.point ?? "", row.sourceProvider || "Tahminsel", row.bookmaker || ""].join("|");
+    if (!groups.has(key)) groups.set(key, { market: row.market, point: row.point, sourceProvider: row.sourceProvider || "Tahminsel", bookmaker: row.bookmaker || "", total: 0, correct: 0, wrong: 0, pending: 0 });
     const group = groups.get(key);
     if (row.status === "settled") {
       group.total++;
@@ -2989,20 +2989,20 @@ function renderPerformance() {
           const done=group.correct+group.wrong;
           const rate=done?(group.correct*100/done).toFixed(1):"—";
           const line=group.point===null||group.point===undefined?"":" · "+group.point;
-          return '<div class="bot-overview-card"><div class="bot-overview-market">'+safe(group.market||"Bahis pazarı")+safe(line)+'</div><div class="bot-overview-pick">'+(done?"%"+rate:"—")+'</div><div class="bot-overview-reason">Doğru: '+group.correct+' · Yanlış: '+group.wrong+' · Bekleyen: '+group.pending+'</div></div>';
+          return '<div class="bot-overview-card"><div class="bot-overview-market">'+safe(group.market||"Bahis pazarı")+safe(line)+'</div><div class="bot-overview-reason">'+safe(group.sourceProvider)+(group.bookmaker?' · '+safe(group.bookmaker):'')+'</div><div class="bot-overview-pick">'+(done?"%"+rate:"—")+'</div><div class="bot-overview-reason">Doğru: '+group.correct+' · Yanlış: '+group.wrong+' · Bekleyen: '+group.pending+'</div></div>';
         }).join("") || '<div class="empty">Henüz kaydedilmiş bot tercihi bulunmuyor. İlk otomatik veri güncellemesinde kayıtlar oluşturulacak.</div>'}
       </div>
       <div class="market-browser-heading" style="margin-top:22px"><span>BOT TERCİH KAYITLARI</span><b>Son 80 kayıt</b></div>
       <div style="overflow-x:auto;margin-top:8px">
         <table style="width:100%;border-collapse:collapse;min-width:680px;font-size:11px">
-          <thead><tr style="color:#9fb1c7;text-align:left"><th style="padding:9px">MAÇ</th><th>PAZAR</th><th>BOT TERCİHİ</th><th>OLASILIK</th><th>SONUÇ</th><th>SKOR</th></tr></thead>
+          <thead><tr style="color:#9fb1c7;text-align:left"><th style="padding:9px">MAÇ</th><th>KAYNAK</th><th>PAZAR</th><th>BOT TERCİHİ</th><th>OLASILIK</th><th>SONUÇ</th><th>SKOR</th></tr></thead>
           <tbody>
             ${[...rows].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,80).map(row=>{
               const state=row.status==="settled"?(row.result==="correct"?"DOĞRU":"YANLIŞ"):"BEKLİYOR";
               const score=row.finalScore||"—";
               const market=row.market+(row.point===null||row.point===undefined?"":" · "+row.point);
-              return '<tr style="border-top:1px solid rgba(149,177,211,.12)"><td style="padding:9px 6px">'+safe(row.home)+' – '+safe(row.away)+'</td><td>'+safe(market)+'</td><td><b>'+safe(row.selection)+'</b></td><td>%'+safe(row.probability)+'</td><td>'+state+'</td><td>'+safe(score)+'</td></tr>';
-            }).join("") || '<tr><td colspan="6" style="padding:14px">Henüz kayıt yok.</td></tr>'}
+              return '<tr style="border-top:1px solid rgba(149,177,211,.12)"><td style="padding:9px 6px">'+safe(row.home)+' – '+safe(row.away)+'</td><td>'+safe(row.sourceProvider||"Tahminsel")+(row.bookmaker?' · '+safe(row.bookmaker):'')+'</td><td>'+safe(market)+'</td><td><b>'+safe(row.selection)+'</b></td><td>%'+safe(row.probability)+'</td><td>'+state+'</td><td>'+safe(score)+'</td></tr>';
+            }).join("") || '<tr><td colspan="7" style="padding:14px">Henüz kayıt yok.</td></tr>'}
           </tbody>
         </table>
       </div>
