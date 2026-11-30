@@ -157,7 +157,7 @@
         keys: [],
         type: "binary"
       },
-      "model her iki yarida 1.5 ust": {
+      "model her iki yarida 1 5 ust": {
         key: "model_both_halves_over15",
         keys: [],
         type: "binary"
