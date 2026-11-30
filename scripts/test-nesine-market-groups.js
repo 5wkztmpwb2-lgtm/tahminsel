@@ -56,6 +56,9 @@ for (const id of ["794", "797", "798", "799", "855", "858", "859", "890", "942"]
   assert.equal(fallbackMarketName(id), "Oyuncu Bahisleri",
     "Oyuncu isimli pazarlar genel Nesine kodu yerine oyuncu kategorisinde gösterilmeli: " + id);
 }
+assert.equal(fallbackMarketName("3"), "Çifte Şans");
+assert.equal(fallbackMarketName("92"), "Çifte Şans");
+assert.equal(fallbackMarketName("100"), "Maç Handikapı");
 assert.equal(fallbackMarketName("830"), "Maç Özel Bahisleri");
 assert.equal(fallbackMarketName("937"), "Kombine İstatistik Bahisleri");
 assert.equal(marketNameOf({ MN: "Nesine Pazarı 799" }, null, 799), "Oyuncu Bahisleri");
