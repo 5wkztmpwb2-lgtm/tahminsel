@@ -2073,7 +2073,7 @@ function renderLeagues() {
   const matches = getMatches();
   const counts = new Map();
   matches.forEach(match => {
-    if (match.completed || !isWithinUpcomingWindow(match) || isArchivedMatch(match)) return;
+    if (isMatchCompleted(match) || !isWithinUpcomingWindow(match) || isArchivedMatch(match)) return;
     const slug = String(match.leagueSlug || "");
     if (slug) counts.set(slug, (counts.get(slug) || 0) + 1);
   });
@@ -2101,6 +2101,8 @@ function renderLeagues() {
     });
   });
   const allVisibleLeagues = [...configured, ...dynamicLeagues.values()];
+  const leagueCountDisplay = $("leagueCount");
+  if (leagueCountDisplay) leagueCountDisplay.textContent = allVisibleLeagues.length;
   const groups = new Map();
   allVisibleLeagues.forEach(league => {
     const country = league.country || "Diğer";
@@ -2350,7 +2352,7 @@ function renderMatch() {
     if (/offside|ofsayt/.test(source)) return "Ofsayt";
     if (/goal.?kick|kale vuruş/.test(source)) return "Kale Vuruşu";
     if (/save|kurtarış/.test(source)) return "Kurtarış";
-    if (/btts|both.?teams|karşılıklı.?gol|(^|\\s)kg(\\s|$)/.test(source)) return "KG";
+    if (/btts|both.?teams|karşılıklı.?gol|(^|\s)kg(\s|$)/.test(source)) return "KG";
     if (/goal|gol|score|total|üst|alt/.test(source)) return "Gol";
     if (/player|oyuncu|assists|scorer/.test(source)) return "Oyuncu";
     return decision.category || "Diğer";
