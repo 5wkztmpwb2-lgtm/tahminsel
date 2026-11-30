@@ -29,11 +29,22 @@
       try { localStorage.setItem("tahminselKnownCouponIdsV1", JSON.stringify(freshIds)); } catch {}
       couponData = fresh;
       if(newlyCreated.length && "Notification" in window && Notification.permission === "granted"){
-        new Notification("Tahminsel yeni sistem kuponu hazırladı", {
+        const title = "Tahminsel yeni sistem kuponu hazırladı";
+        const options = {
           body:newlyCreated.length+" yeni kupon hazır. Kuponlar sekmesinden inceleyebilirsin.",
           tag:"tahminsel-coupons-"+new Date().toISOString().slice(0,10),
-          renotify:false
-        });
+          renotify:false,
+          icon:"./icons/tahminsel-icon-192.png",
+          badge:"./icons/tahminsel-icon-192.png"
+        };
+        if("serviceWorker" in navigator){
+          navigator.serviceWorker.ready
+            .then(registration => registration.showNotification(title, options))
+            .catch(error => console.warn("Kupon bildirimi gösterilemedi.", error));
+        } else {
+          try { new Notification(title, options); }
+          catch(error) { console.warn("Kupon bildirimi gösterilemedi.", error); }
+        }
       }
       if(activeMainView === "coupons")renderCoupons();
     } catch(error) {
