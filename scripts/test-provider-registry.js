@@ -1,0 +1,59 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const {
+  observationKey, deduplicateObservations, selectObservation,
+  canProviderWriteField, PROVIDERS, FIELD_POLICY
+} = require("./provider-registry");
+
+const base = {
+  matchId: "bsd-1001", provider: "apiFootball", metric: "shotsOnTarget",
+  period: "full_time", entityType: "team", entityId: "team-home",
+  value: 5, observedAt: "2026-11-30T12:00:00Z"
+};
+
+assert.equal(
+  observationKey({ ...base, model: "xg-v1" }),
+  observationKey({ ...base, model: "xg-v1" })
+);
+assert.notEqual(
+  observationKey({ ...base, provider: "apiFootball" }),
+  observationKey({ ...base, provider: "highlightly" }),
+  "Different providers must remain separately auditable"
+);
+assert.notEqual(
+  observationKey({ ...base, metric: "xg", model: "provider-a" }),
+  observationKey({ ...base, metric: "xg", model: "provider-b" }),
+  "Provider-specific model metrics must never collapse"
+);
+
+const merged = deduplicateObservations([
+  base,
+  { ...base, value: 6, observedAt: "2026-11-30T13:00:00Z" },
+  { ...base, provider: "highlightly", value: 5 }
+]);
+assert.equal(merged.length, 2, "Same-source duplicates collapse; cross-source records remain");
+assert.equal(merged.find(x => x.provider === "apiFootball").value, 6,
+  "Latest observation from the same provider wins");
+
+const chosen = selectObservation([
+  { ...base, provider: "highlightly", value: 7 },
+  { ...base, provider: "apiFootball", value: 5 }
+], { priority: ["apiFootball", "highlightly"], tolerance: 0 });
+assert.equal(chosen.selected.provider, "apiFootball");
+assert.equal(chosen.status, "conflict");
+assert.equal(chosen.conflicts.length, 1, "Disagreement is surfaced, never averaged");
+
+const missing = selectObservation([
+  { ...base, provider: "apiFootball", value: null }
+], { priority: ["apiFootball"] });
+assert.equal(missing.status, "missing", "Null is missing, not zero");
+
+assert.equal(canProviderWriteField("bsd", "odds"), true);
+assert.equal(canProviderWriteField("apiFootball", "odds"), false);
+assert.equal(canProviderWriteField("highlightly", "fixture"), false);
+assert.deepEqual(FIELD_POLICY.odds, ["bsd"]);
+assert.equal(PROVIDERS.bsd.production, true);
+assert.equal(Object.values(PROVIDERS).filter(p => p.production && p.role !== "fixtures_markets_odds").length, 0);
+
+console.log("Provider registry tests: PASS");
