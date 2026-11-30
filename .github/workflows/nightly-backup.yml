@@ -2,7 +2,7 @@ name: Tahminsel Gece Yedekleme
 on:
   workflow_dispatch:
   schedule:
-    - cron: "30 21 * * *"
+    - cron: "0 21 * * *"
 permissions:
   contents: read
 concurrency:
@@ -20,8 +20,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Veriyi yedekle ve bütünlüğünü doğrula
-        run: node scripts/create-backup.js data backup-output
+      - name: Yedek öncesi veri şemasını doğrula
+        run: node scripts/validate-data.js data
+      - name: Gece yedeğini oluştur ve geri yüklemeyi doğrula
+        run: |
+          node scripts/create-backup.js data backup-output
+          node scripts/restore-backup.js backup-output /tmp/tahminsel-nightly-restore
+          node scripts/validate-data.js /tmp/tahminsel-nightly-restore
       - name: Gece yedeğini 90 gün sakla
         uses: actions/upload-artifact@v4
         with:
