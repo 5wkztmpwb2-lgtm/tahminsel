@@ -75,6 +75,17 @@ async function main() {
   }
   console.log("API İSTEK KODU ÖRNEKLERİ:", apiContexts.length);
   for (const item of apiContexts) console.log(item);
+  const bulletinContexts = [];
+  for (const item of sourceFiles.filter(item => /(Bulletin|IddaaPre|NsnBulletinGlobal)/i.test(item.url))) {
+    const patterns = /(window\.[A-Za-z0-9_]*(?:ApiUrl|Url)|(?:Get|Load|Fetch)[A-Za-z0-9_]*(?:Event|Market|Odds|Bulletin|Program)[A-Za-z0-9_]*)/gi;
+    let match;
+    while ((match = patterns.exec(item.source)) && bulletinContexts.length < 100) {
+      const around = item.source.slice(Math.max(0, match.index - 180), Math.min(item.source.length, match.index + 420));
+      bulletinContexts.push(item.url.split("/").pop() + " :: " + around.replace(/\s+/g, " ").slice(0, 560));
+    }
+  }
+  console.log("BÜLTEN API AYRINTILARI:", bulletinContexts.length);
+  for (const item of bulletinContexts) console.log(item);
   console.log("OLASI BAHİS API ROTALARI:", candidates.size);
   for (const item of [...candidates].slice(0, 160)) console.log(item);
   if (!candidates.size) console.log("Açık API rotası bulunamadı; ağ çağrısı keşfi gerekiyor.");
