@@ -475,7 +475,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
     <div class="hero-copy">
       <div class="hero-kicker"><span class="kicker-line"></span> MATCH INTELLIGENCE PLATFORM</div>
       <h1>Futbolun verisi.<br><span>Kararın arkasındaki güç.</span></h1>
-      <p>Takım performanslarını incele, bahis pazarlarını ayrı ayrı değerlendir ve her tahminin sonucunu arşivde takip et.</p>
+      <p>Takım performanslarını incele, bahis seçeneklerini ve oranlarını ayrı ayrı değerlendir ve her tahminin sonucunu arşivde takip et.</p>
       <div class="hero-tags">
         <span>● <b id="leagueCount">—</b> LİG</span><span>● GERÇEK ORAN VERİSİ</span><span>● KALICI MAÇ ARŞİVİ</span>
       </div>
@@ -1665,7 +1665,7 @@ function getOddsMarkets(match, modelMarkets) {
              "alternate_totals_cards",
              "alternate_team_totals_corners"].includes(realMarket.key)
           ) {
-            const sideName = ["over", "üst"].includes(realName)
+            const sideName = /^(over|ust)(?:\\b|\\s|$)/.test(realName)
               ? "Üst"
               : "Alt";
 
@@ -1754,8 +1754,8 @@ function getOddsMarkets(match, modelMarkets) {
         output.push({
           category,
           name: displayName || providerName || `Gerçek Oran · ${realMarket.key}`,
-          source: "Ortalama piyasa oranı",
-          bookmaker: "Ortalama piyasa oranı",
+          source: "Kaynakların ortalama oranı",
+          bookmaker: "Kaynakların ortalama oranı",
           market_key: realMarket.key,
           model_name: modelName,
           point,
@@ -2347,14 +2347,14 @@ function renderMatch() {
         `).join("")}
       </div>
 
-      <div class="market-note">Yalnızca BSD API tarafından sunulan gerçek bahis pazarları gösterilir. Eksik pazar veya oran üretilmez.</div>
+      <div class="market-note">Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir. Eksik seçenek veya oran üretilmez.</div>
 
       ${
         filtered.length
           ? filtered.map(market => `
               <div class="market">
                 <div class="market-title">
-                  <span>${safe(market.name || "Bahis pazarı")}</span>
+                  <span>${safe(market.name || "Bahis seçeneği")}</span>
 
                   <span class="market-source">
                     ${safe(
@@ -2401,7 +2401,7 @@ function renderMatch() {
 
       <div class="notice">
         Bu ekranda yalnızca BSD API'nin maç için gönderdiği gerçek pazarlar ve seçenekler gösterilir.
-        Oranlar, desteklenen bahis şirketlerinden alınan ortalama değerlerdir.
+        Oranlar, eşleşen aynı bahis seçeneği için kaynaklardan alınan ortalama değerlerdir.
         Botun model verisi veya seçim kararı, API'den gelen pazarları ve seçenekleri gizlemez.
         Model verisi yetersiz olan seçeneklerde bot tahmin uydurmaz.
       </div>
