@@ -41,13 +41,13 @@
     if (key === "halftime fulltime" || /iy ms|halftime fulltime/.test(market)) {
       return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "")) ? "iyms" : null;
     }
-    if (/model both halves btts|her iki yarida karsilikli gol/.test(key + " " + market)) {
+    if (/model both halves btts|both halves btts|her iki yarida karsilikli gol/.test(key + " " + market)) {
       return /^(var|yes|evet)$/.test(selection) ? "both_halves_btts" : null;
     }
     if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(key + " " + market)) {
       return /^(diger|other|diger skor|other score)$/.test(selection) ? "first_half_other" : null;
     }
-    if (/btts h1|ilk yari karsilikli gol|ilk yari kg/.test(key + " " + market)) {
+    if (/btts h1|btts first half|ilk yari karsilikli gol|ilk yari kg/.test(key + " " + market)) {
       return /^(var|yes|evet)$/.test(selection) ? "first_half_btts" : null;
     }
     if (/ilk yari gol var/.test(market) || /first half goal yes/.test(market)) {
@@ -56,7 +56,7 @@
     if (/6\s*\+\s*gol|\+\s*6\s*gol|6\s*gol ve ustu/.test(market)) {
       return /^(var|yes|evet|ust|over|6\+|6 gol ve ustu)$/.test(selection) ? "over_six_goals" : null;
     }
-    if (/alternate totals|toplam gol/.test(key + " " + market) &&
+    if (/alternate totals|total goals|toplam gol/.test(key + " " + market) &&
         Number.isFinite(point) && point >= 5.5 &&
         /^(ust|over)$/.test(selection.split(/\s/)[0])) {
       return "over_six_goals";
@@ -218,7 +218,7 @@
     const probabilityRank = [...unique].sort((a,b)=>b.probability-a.probability || b.expectedValue-a.expectedValue);
     const valueRank = [...unique].sort((a,b)=>b.expectedValue-a.expectedValue || b.probability-a.probability);
     const riskRank = [...unique].sort((a,b)=>b.odds-a.odds || b.expectedValue-a.expectedValue);
-    const variants = [probabilityRank, valueRank, riskRank];
+    const variants = [probabilityRank.slice(0, MAX_MATCHES), valueRank.slice(0, Math.max(2, Math.min(MAX_MATCHES, unique.length - 2))), riskRank.slice(0, Math.max(2, Math.min(MAX_MATCHES, unique.length - 4)))];
     const coupons = [];
     const signatures = new Set();
     for (let i=0;i<variants.length;i++) {
@@ -249,7 +249,7 @@
     const keep = [];
     const moved = [];
     for (const coupon of store.coupons || []) {
-      if (String(coupon.date || "").slice(0,7) < month && coupon.status === "settled") moved.push(coupon);
+      if (String(coupon.date || "").slice(0,7) < month) moved.push(coupon);
       else keep.push(coupon);
     }
     store.coupons = keep;
@@ -257,7 +257,7 @@
     return store;
   }
 
-  function settleByReturn(coupon, stakeAmount, returnAmount) {
+  function settleFromPickResults(coupon, resultsByMatchId) {\n    const picks = coupon.picks || [];\n    if (!picks.length || picks.some(item => !resultsByMatchId || !resultsByMatchId[item.matchId])) return null;\n    const lines = buildLines(picks, coupon.system || []);\n    const returned = lines.reduce((sum, line) => {\n      const won = line.matchIds.every(id => resultsByMatchId[id] === "correct");\n      return sum + (won ? line.odds : 0);\n    }, 0);\n    const stake = lines.length;\n    return { ...coupon, status: "settled", settledAt: new Date().toISOString(), simulatedStakeUnits: stake, simulatedReturnUnits: returned, simulatedNetUnits: returned - stake, outcome: returned > stake ? "won" : "lost" };\n  }\n\n  function settleByReturn(coupon, stakeAmount, returnAmount) {
     const stake = Number(stakeAmount);
     const returned = Number(returnAmount);
     if (!Number.isFinite(stake) || stake <= 0 || !Number.isFinite(returned) || returned < 0) return null;
