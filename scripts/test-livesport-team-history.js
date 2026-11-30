@@ -61,8 +61,32 @@ async function main() {
   }
   console.log("TEAM_FEED_SAMPLES", JSON.stringify(samples));
   console.log("TEAM_RAW_BLOCK", feed.body.split("~").find(block => block.includes("AA÷"))?.slice(0, 1200));
+  const { parseH2HFeed, fetchLivesportEvent } = require("./livesport-player-data.js");
+  const parsedHistory = parseH2HFeed(h2h.body, 5);
+  const sectionCounts = Object.fromEntries(Object.entries(parsedHistory.teams).map(([team, matches]) => [team, matches.length]));
+  const firstSection = Object.values(parsedHistory.teams)[0] || [];
+  const previousMatch = firstSection.find(item => item.id !== event.AA);
+  let historicalDetail = null;
+  if (previousMatch) {
+    const detail = await fetchLivesportEvent(previousMatch.id, previousMatch);
+    historicalDetail = {
+      id: detail.id,
+      date: detail.date,
+      home: detail.home,
+      away: detail.away,
+      players: detail.players.length,
+      playersWithStats: detail.players.filter(player => Object.keys(player.statistics || {}).length > 0).length,
+      playersWithRatings: detail.players.filter(player => Number.isFinite(player.statistics?.rating)).length
+    };
+    if (detail.players.length < 18) throw new Error("Historical match player detail coverage below 18 players.");
+  }
+  if (Object.keys(parsedHistory.teams).length < 2 || !previousMatch) {
+    throw new Error("Recent matches for both teams were not parsed.");
+  }
   console.log("TEAM_GRAPHQL_PARTICIPANTS", JSON.stringify(participantIds));
   console.log("MATCH_H2H_FEED", JSON.stringify({status:h2h.status,bytes:Buffer.byteLength(h2h.body),matchIds:[...new Set(h2hIds)].slice(0,30),sample:h2h.body.slice(0,1800)}));
+  console.log("RECENT_TEAM_SECTIONS", JSON.stringify(sectionCounts));
+  console.log("HISTORICAL_PLAYER_DETAIL", JSON.stringify(historicalDetail));
   console.log("TEAM_HISTORY_PAGES", JSON.stringify(targets));
   console.log("TEAM_HISTORY_TEST=PASS");
 }
