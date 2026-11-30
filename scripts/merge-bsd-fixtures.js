@@ -39,7 +39,7 @@ const LEAGUE_ALIASES = {
   "irl.1":["premierdivision"],"bra.1":["seriea","brasileiraoseriea"],
   "bra.2":["serieb","brasileiraoserieb"],"arg.1":["primeradivision","ligaprofesional"],
   "chn.1":["superleague","chinasuperleague"],"aut.1":["bundesliga"],
-  "sui.1":["superleague"],"tur.1":["superlig"],"gre.1":["superleague"],
+  "sui.1":["superleague"],"tur.1":["superlig","trendyolsuperlig","turkishsuperlig","turkishsuperleague","superleague"],"gre.1":["superleague"],
   "cyp.1":["firstdivision"],"rus.1":["premierleague"],"usa.1":["mls"],
   "eng.w.1":["womenssuperleague"],"uefa.champions":["uefachampionsleague","championsleague"],
   "uefa.europa":["uefaeuropaleague","europaleague"],
@@ -92,15 +92,18 @@ async function getPages(pathname, params) {
   }
   return rows;
 }
+function matchesConfiguredLeagueName(config, value) {
+  const name = leagueKey(value);
+  const accepted = [leagueKey(config.name), ...(LEAGUE_ALIASES[config.slug] || []).map(norm)];
+  return accepted.some(alias => name === alias || (alias.length >= 7 && name.includes(alias)));
+}
 function matchConfiguredLeague(item, providerLeagueById) {
   const byId = providerLeagueById.get(getLeagueId(item));
   if (byId) return byId;
   const country = countryKey(getCountry(item));
-  const name = leagueKey(getLeagueName(item));
-  return LEAGUES.find(config => {
-    const accepted = [leagueKey(config.name), ...(LEAGUE_ALIASES[config.slug] || []).map(norm)];
-    return countryKey(config.country) === country && accepted.includes(name);
-  }) || null;
+  return LEAGUES.find(config =>
+    countryKey(config.country) === country && matchesConfiguredLeagueName(config, getLeagueName(item))
+  ) || null;
 }
 function sameFixture(a,b,league) {
   return a.leagueSlug === league.slug &&
@@ -131,8 +134,7 @@ async function main() {
     const country = countryKey(provider.country?.name || provider.country_name || provider.country);
     const name = leagueKey(provider.name || provider.display_name);
     const config = LEAGUES.find(item => {
-      const accepted = [leagueKey(item.name), ...(LEAGUE_ALIASES[item.slug] || []).map(norm)];
-      return countryKey(item.country) === country && accepted.includes(name);
+      return countryKey(item.country) === country && matchesConfiguredLeagueName(item, name);
     });
     if (config && provider.id != null) providerLeagueById.set(String(provider.id), config);
   }
@@ -217,4 +219,8 @@ async function main() {
     unmatchedSample: unmatched.slice(0,10)
   }, null, 2));
 }
-main().catch(error => { console.error("BSD fikstür birleştirme hatası:", error); process.exitCode = 1; });
+if (require.main === module) {
+  main().catch(error => { console.error("BSD fikstür birleştirme hatası:", error); process.exitCode = 1; });
+}
+
+module.exports = { norm, countryKey, leagueKey, matchesConfiguredLeagueName, matchConfiguredLeague, LEAGUE_ALIASES };
