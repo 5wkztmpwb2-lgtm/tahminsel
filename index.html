@@ -964,8 +964,16 @@ function getDirectMatchIdentity(match) {
 }
 
 let teamLeagueIdentityIndex = null;
+let teamLeagueIdentitySources = null;
 function getTeamLeagueIdentity(match) {
-  if (!teamLeagueIdentityIndex) {
+  const sources = [
+    database?.matches,
+    archiveDatabase?.matches,
+    marketOddsData?.results
+  ];
+  const sourcesChanged = !teamLeagueIdentitySources ||
+    sources.some((source, index) => source !== teamLeagueIdentitySources[index]);
+  if (!teamLeagueIdentityIndex || sourcesChanged) {
     const index = new Map();
     for (const candidate of getMatches()) {
       const identity = getDirectMatchIdentity(candidate);
@@ -978,6 +986,7 @@ function getTeamLeagueIdentity(match) {
       }
     }
     teamLeagueIdentityIndex = index;
+    teamLeagueIdentitySources = sources;
   }
   const home = teamLeagueIdentityIndex.get(normalizeTeam(match?.home));
   const away = teamLeagueIdentityIndex.get(normalizeTeam(match?.away));
