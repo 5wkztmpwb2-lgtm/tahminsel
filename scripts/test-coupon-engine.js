@@ -1,0 +1,50 @@
+"use strict";
+const assert = require("node:assert/strict");
+const engine = require("./coupon-engine.js");
+
+const match = {id:"m1",home:"Home",away:"Away",date:new Date(Date.now()+3600000).toISOString()};
+const decision = (market, market_key, selection, p=.72, odds=1.9, sourceProvider="Nesine") => ({
+  market, market_key, sourceProvider, pick:{selection,modelProbability:p,odds}
+});
+
+assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime","X/2")), "iyms");
+assert.equal(engine.classify(decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var")), "first_half_btts");
+assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var")), "both_halves_btts");
+assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1","Diğer")), "first_half_other");
+assert.equal(engine.classify(decision("İlk Yarı Gol Var 1","first_half_goal_yes_home","Var")), "first_half_goal_1_2");
+assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Üst 5.5"),point:5.5}), "over_six_goals");
+assert.equal(engine.classify(decision("Maç Sonucu","h2h_3_way","1")), null);
+
+const candidates = engine.collectCandidates([match], () => [
+  decision("Model · İY/MS","halftime_fulltime","X/2"),
+  decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var"),
+  decision("Maç Sonucu","h2h_3_way","1"),
+  decision("Model · İY/MS","halftime_fulltime","X/2",.75,2.1,"Bilyoner")
+]);
+assert.equal(candidates.length,2);
+const negativeValue = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.3,2.0,"Nesine")]);
+assert.equal(negativeValue.length,0,"Negatif beklenen değerli seçim kupona alınmamalı.");
+assert.equal(candidates.find(x=>x.type==="iyms").provider,"Nesine","Nesine must be preferred over fallback provider");
+assert.deepEqual(engine.suggestSystem(10),[2,3,4]);
+assert.deepEqual(engine.availableSystemSizes(5),[2,3,4,5]);
+assert.equal(engine.buildLines(Array.from({length:4},(_,i)=>({matchId:String(i),odds:2,probability:.5})),[2,3]).length,10);
+assert.ok(engine.systemProfitProbability([
+ {matchId:"1",odds:2,probability:.9},
+ {matchId:"2",odds:2,probability:.9}
+],[2]) > .7);
+const coupon=engine.makeCoupon([candidates[0],
+ {matchId:"m2",home:"A",away:"B",kickoff:match.date,type:"iyms",market:"İY/MS",selection:"1/1",probability:.6,odds:2,provider:"Nesine",expectedValue:.2}
+],"2026-12-01","test");
+assert.equal(coupon.frozen,true);
+assert.ok(coupon.picks.length<=10);
+const simulated=engine.settleFromPickResults(coupon,{m1:"correct",m2:"correct"});
+assert.equal(simulated.status,"settled");
+const settled=engine.settleByReturn(coupon,200,1200);
+assert.equal(settled.outcome,"won");
+assert.equal(settled.net,1000);
+assert.equal(engine.settleByReturn(coupon,200,200).outcome,"lost");
+const store={coupons:[{date:"2026-11-30",status:"settled"},{date:"2026-11-30",status:"ready"}],archive:[]};
+engine.archivePreviousMonths(store,new Date("2026-12-01T00:00:00Z"));
+assert.equal(store.archive.length,1);
+assert.equal(store.coupons.length,1);
+console.log("Tahminsel kupon motoru testleri başarılı.");

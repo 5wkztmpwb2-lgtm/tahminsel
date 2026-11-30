@@ -13,11 +13,13 @@ const MODEL_VERSION="all-markets-v3";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
 const { picksForMatchReview } = require("./match-review.js");
 const { isCompletedMatchForSettlement } = require("./match-settlement.js");
+const couponEngine = require("./coupon-engine.js");
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
 if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
 const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
 const clamp=(v,max)=>Math.max(.01,Math.min(max,v));
 function norm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");}
+function riskLevelForProbability(value){const n=Number(value);if(!Number.isFinite(n))return null;const p=n>1?n/100:n;if(p<=0||p>=1)return null;const risk=1-p;return risk>=.8?"Çok yüksek":risk>=.65?"Yüksek":risk>=.4?"Orta":"Düşük";}
 function avg(values){const v=values.filter(Number.isFinite);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;}
 function weighted(values){const v=values.filter(Number.isFinite);if(!v.length)return null;let s=0,w=0;v.forEach((x,i)=>{const k=1+i/Math.max(1,v.length-1)*.75;s+=x*k;w+=k;});return s/w;}
 function estimate(match,rows,hf,af){
@@ -98,7 +100,7 @@ function oddsPicksFor(match){
      else if(normalizedName===clean(match.away))selection="Deplasman";
      const marketName=String(market.name||market.key||"Bahis pazarı");
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
-     output.push({
+     const outputRow = {
       marketKey:"odds:"+sourceMarketKey,
       settlementMarketKey:sourceMarketKey,
       market:marketName,
@@ -112,8 +114,49 @@ function oddsPicksFor(match){
       oneSidedMarket:items.length===1,
       sourceProvider,
       bookmaker:sourceBookmaker,
-      sourceIdentity
-     });
+      sourceIdentity:sourceIdentity+"|"+norm(selection)
+     };
+     output.push(outputRow);
+     // İzinli kupon pazarlarında yalnızca favori sonucu değil, modelin seçebileceği tüm gerçek oranlı sonuçları sakla.
+     for (const entry of ranked) {
+      if (norm(entry.item.name) === norm(best.item.name)) continue;
+      const candidateRaw = String(entry.item.name);
+      const candidateName = clean(candidateRaw);
+      let candidateSelection = candidateRaw;
+      if (["yes","true","gg"].includes(candidateName)) candidateSelection = "Var";
+      else if (["no","false","ng"].includes(candidateName)) candidateSelection = "Yok";
+      else if (["over","up"].includes(candidateName)) candidateSelection = "Üst " + point;
+      else if (["under","down"].includes(candidateName)) candidateSelection = "Alt " + point;
+      else if (["draw","tie"].includes(candidateName)) candidateSelection = "X";
+      else if (["home","home win"].includes(candidateName)) candidateSelection = "1";
+      else if (["away","away win"].includes(candidateName)) candidateSelection = "2";
+      const candidateType = couponEngine.classify({
+       market:marketName, market_key:"odds:"+sourceMarketKey, point,
+       pick:{selection:candidateSelection}
+      });
+      if (!candidateType || candidateType === "first_half_other") continue;
+      output.push({
+       ...outputRow,
+       selection:candidateSelection,
+       originalSelection:candidateSelection,
+       odds:entry.item.price,
+       probability:+(entry.probability*100).toFixed(2),
+       sourceIdentity:sourceIdentity+"|"+norm(candidateSelection)
+      });
+     }
+     const firstHalfCorrectScore = /correct score h1|ilk yari dogru skor|ilk yari diger skor|first half correct score/.test(clean(sourceMarketKey+" "+marketName));
+     const otherOutcome = firstHalfCorrectScore ? ranked.find(entry => ["diger","other"].includes(clean(entry.item.name))) : null;
+     if (otherOutcome) {
+      output.push({
+       ...outputRow,
+       selection: String(otherOutcome.item.name),
+       originalSelection: String(otherOutcome.item.name),
+       odds: otherOutcome.item.price,
+       probability: +(otherOutcome.probability*100).toFixed(2),
+       scoreOutcomes: items.map(entry => String(entry.name)),
+       sourceIdentity: sourceIdentity + "|other"
+      });
+     }
     }
    }
   }
@@ -197,6 +240,8 @@ function picksFor(match,feature,rows,insights){
  for(const line of [0.5,1.5,2.5,3.5,4.5,5.5]){const p=sum(c=>c.hh+c.ha+c.sh+c.sa>line);add("total_goals_"+line,"Toplam Gol",[{name:"Üst "+line,p},{name:"Alt "+line,p:1-p}],line);}
  binary("btts","Karşılıklı Gol",sum(c=>c.hh+c.sh>0&&c.ha+c.sa>0));
  binary("btts_first_half","İlk Yarı Karşılıklı Gol",sum(c=>c.hh>0&&c.ha>0));
+ binary("first_half_goal_home","İlk Yarı Gol Var 1",sum(c=>c.hh>0));
+ binary("first_half_goal_away","İlk Yarı Gol Var 2",sum(c=>c.ha>0));
  binary("btts_second_half","İkinci Yarı Karşılıklı Gol",sum(c=>c.sh>0&&c.sa>0));
  binary("both_halves_btts","Her İki Yarı KG",sum(c=>c.hh>0&&c.ha>0&&c.sh>0&&c.sa>0));
  binary("both_halves_over15","Her İki Yarı 1.5 Üst",sum(c=>c.hh+c.ha>=2&&c.sh+c.sa>=2));
@@ -220,7 +265,66 @@ function picksFor(match,feature,rows,insights){
  const result={home:0,draw:0,away:0};
  for(const c of cells){const h=c.hh+c.sh,a=c.ha+c.sa;result[h>a?"home":h<a?"away":"draw"]+=c.p;}
  add("match_result","Maç Sonucu",[{name:"Ev Sahibi",p:result.home},{name:"Beraberlik",p:result.draw},{name:"Deplasman",p:result.away}]);
- return [...markets,...oddsPicksFor(match),...playerPicks];
+ const providerRows = oddsPicksFor(match);
+ const providerRank = value => {
+  const name = norm(value);
+  const index = couponEngine.PROVIDER_ORDER.findIndex(provider => name.includes(provider));
+  return index < 0 ? 999 : index;
+ };
+ const modelRowsWithOdds = markets.map(modelPick => {
+  const modelType = couponEngine.classify({
+   market: modelPick.market, market_key: modelPick.marketKey, point: modelPick.point,
+   pick: { selection: modelPick.selection }
+  });
+  if (!modelType) return modelPick;
+  const matching = providerRows.filter(row => {
+   const rowType = couponEngine.classify({
+    market: row.market, market_key: row.marketKey, point: row.point,
+    pick: { selection: row.selection }
+   });
+   const samePoint = modelPick.point == null
+    ? row.point == null
+    : Number(row.point) === Number(modelPick.point);
+   return !row.oneSidedMarket && rowType === modelType && norm(row.selection) === norm(modelPick.selection) && samePoint;
+  }).sort((a,b)=>providerRank(a.sourceProvider)-providerRank(b.sourceProvider));
+  const source = matching[0];
+  return source ? {
+   ...modelPick,
+   odds: source.odds,
+   sourceProvider: source.sourceProvider,
+   bookmaker: source.bookmaker,
+   providerProbability: source.probability,
+   probabilitySource: "Tahminsel istatistik modeli",
+   riskLevel: riskLevelForProbability(modelPick.probability),
+   sourceIdentity: "model"
+  } : { ...modelPick, probabilitySource: "Tahminsel istatistik modeli", riskLevel: riskLevelForProbability(modelPick.probability) };
+ });
+ const firstHalfOtherRows = providerRows.filter(row =>
+  /correct score h1|ilk yari dogru skor|ilk yari diger skor|first half correct score/.test(norm([row.marketKey,row.settlementMarketKey,row.market].join(" "))) &&
+  ["diger","other"].includes(norm(row.selection))
+ ).map(row => {
+  const listed = new Set((row.scoreOutcomes || []).map(value => {
+   const match = String(value).match(/(\d+)\s*[-:–]\s*(\d+)/);
+   return match ? Number(match[1]) + ":" + Number(match[2]) : null;
+  }).filter(Boolean));
+  const otherProbability = sum(cell => !listed.has(Number(cell.hh) + ":" + Number(cell.ha)));
+  return {
+   marketKey:"correct_score_h1",
+   settlementMarketKey:"correct_score_h1",
+   market:"İlk Yarı Doğru Skor",
+   point:null,
+   selection:"Diğer",
+   probability:+(otherProbability*100).toFixed(2),
+   riskLevel:riskLevelForProbability(otherProbability),
+   odds:row.odds,
+   sourceProvider:row.sourceProvider,
+   bookmaker:row.bookmaker,
+   scoreOutcomes:row.scoreOutcomes || [],
+   probabilitySource:"Tahminsel istatistik modeli",
+   sourceIdentity:"model|other"
+  };
+ });
+ return [...modelRowsWithOdds,...firstHalfOtherRows,...providerRows,...playerPicks];
 }
 function numericStat(stat){
  const raw=stat?.value??stat?.displayValue??stat?.display_value;
@@ -327,7 +431,7 @@ function outcome(snapshot,match,historyRows=[]){
   return choice==="1x"?(result==="1"||result==="X"):choice==="12"?(result==="1"||result==="2"):choice==="x2"?(result==="X"||result==="2"):null;
  }
  if(key==="correct_score")return sel===hg+":"+ag;
- if(key==="correct_score_h1")return Number.isFinite(htH)&&Number.isFinite(htA)?sel===htH+":"+htA:null;
+ if(key==="correct_score_h1"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const actual=htH+":"+htA;if(["diger","other"].includes(norm(sel))){const listed=new Set((snapshot.scoreOutcomes||[]).map(value=>{const match=String(value).match(/(\d+)\s*[-:–]\s*(\d+)/);return match?Number(match[1])+":"+Number(match[2]):null;}).filter(Boolean));return !listed.has(actual);}return sel===actual;}
  if(key==="halftime_fulltime"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const s=(h,a)=>h>a?"1":h<a?"2":"X";return sel===s(htH,htA)+"/"+s(hg,ag);}
  if(key.startsWith("total_goals_")||key==="alternate_totals"||key==="totals"){
   if(point===null||point===undefined)return null;
@@ -337,6 +441,8 @@ function outcome(snapshot,match,historyRows=[]){
  if(key==="first_half_result"||key==="second_half_result"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const h=key==="first_half_result"?htH:hg-htH,a=key==="first_half_result"?htA:ag-htA;return sel===(h>a?"Ev Sahibi":h<a?"Deplasman":"Beraberlik");}
  if(key==="btts")return sel==="Var"?(hg>0&&ag>0):!(hg>0&&ag>0);
  if(key==="btts_first_half")return Number.isFinite(htH)&&Number.isFinite(htA)?(sel==="Var"?(htH>0&&htA>0):!(htH>0&&htA>0)):null;
+ if(key==="first_half_goal_home")return Number.isFinite(htH)?(sel==="Var"?htH>0:htH===0):null;
+ if(key==="first_half_goal_away")return Number.isFinite(htA)?(sel==="Var"?htA>0:htA===0):null;
  if(key==="btts_second_half"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=hg-htH>0&&ag-htA>0;return sel==="Var"?yes:!yes;}
  if(key==="both_halves_btts"||key==="both_halves_over15"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=key==="both_halves_btts"?htH>0&&htA>0&&hg-htH>0&&ag-htA>0:htH+htA>=2&&hg+ag-htH-htA>=2;return sel==="Var"?yes:!yes;}
  return settleStatMarket(snapshot,match,hg,ag,htH,htA);
@@ -402,8 +508,19 @@ for(const m of candidateMatches){
  const historyRows=[...historyMap.values()].filter(row=>String(row.date||"")<String(m.date||"").slice(0,10)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  for(const pick of picksFor(m,feature,historyRows,playerInsights)){
   const id=[m.id,pick.marketKey,pick.point??"",pick.sourceIdentity||"model"].join("|");
-  if(byKey.has(id))continue;
-  const row={id,matchId:String(m.id),league:m.league||"",leagueSlug:m.leagueSlug||"",home:m.home,away:m.away,kickoff:m.date,marketKey:pick.marketKey,settlementMarketKey:pick.settlementMarketKey||pick.marketKey,market:pick.market,point:pick.point,selection:pick.selection,originalSelection:pick.originalSelection||null,description:pick.description||null,probability:pick.probability,odds:pick.odds??null,probabilitySource:pick.probabilitySource||"Tahminsel istatistik modeli",oneSidedMarket:pick.oneSidedMarket===true,sourceProvider:pick.sourceProvider||"Tahminsel",bookmaker:pick.bookmaker||null,sourceIdentity:pick.sourceIdentity||"model",status:"pending",createdAt:new Date().toISOString(),result:null};
+  const existing=byKey.get(id);
+  if(existing){
+   if(!existing.riskLevel&&pick.probabilitySource==="Tahminsel istatistik modeli")existing.riskLevel=pick.riskLevel||riskLevelForProbability(existing.probability);
+   // Model tahmini değişmeden kalır; sonradan doğrulanan bookmaker fiyatı yalnızca eksik odds alanını tamamlar.
+   if(existing.status==="pending"&&existing.selection===pick.selection&&!(Number(existing.odds)>1)&&Number(pick.odds)>1&&pick.probabilitySource==="Tahminsel istatistik modeli"){
+    existing.odds=pick.odds;
+    existing.sourceProvider=pick.sourceProvider||existing.sourceProvider;
+    existing.bookmaker=pick.bookmaker||existing.bookmaker;
+    existing.probabilitySource=pick.probabilitySource;
+   }
+   continue;
+  }
+  const row={id,matchId:String(m.id),league:m.league||"",leagueSlug:m.leagueSlug||"",home:m.home,away:m.away,kickoff:m.date,marketKey:pick.marketKey,settlementMarketKey:pick.settlementMarketKey||pick.marketKey,market:pick.market,point:pick.point,selection:pick.selection,originalSelection:pick.originalSelection||null,description:pick.description||null,scoreOutcomes:pick.scoreOutcomes||null,probability:pick.probability,odds:pick.odds??null,riskLevel:pick.riskLevel||null,probabilitySource:pick.probabilitySource||"Tahminsel istatistik modeli",oneSidedMarket:pick.oneSidedMarket===true,sourceProvider:pick.sourceProvider||"Tahminsel",bookmaker:pick.bookmaker||null,sourceIdentity:pick.sourceIdentity||"model",status:"pending",createdAt:new Date().toISOString(),result:null};
   file.snapshots.push(row);byKey.set(id,row);created++;
  }
 }
@@ -464,6 +581,18 @@ const snapshotKeys=new Set(snapshotsThisScope.filter(s=>s.sourceProvider!=="Tahm
 const trackedGroups=new Set([...availableGroups].filter(key=>snapshotKeys.has(key)));
 const trackedMatchesWithOdds=new Set([...trackedGroups].map(key=>key.split("|")[0]));
 file.summary={total:file.snapshots.length,pending:file.snapshots.filter(x=>x.status==="pending").length,settled:file.snapshots.filter(x=>x.status==="settled").length,correct:file.snapshots.filter(x=>x.result==="correct").length,wrong:file.snapshots.filter(x=>x.result==="wrong").length,createdThisRun:created,settledThisRun:settled,uniqueMatches:new Set(file.snapshots.map(x=>x.matchId)).size,sourceSummary,oddsMarketsTracked:file.snapshots.filter(x=>x.sourceProvider&&x.sourceProvider!=="Tahminsel").length,oneSidedOddsPicks:file.snapshots.filter(x=>x.oneSidedMarket===true).length,coverage:{upcomingMatches:upcoming.length,matchesInside12HourCutoff:allUpcoming.length-upcoming.length,skippedInsideCutoff,matchesWithOdds:matchesWithOddsSet.size,matchesWithTrackedOdds:trackedMatchesWithOdds.size,availableOddsGroups:availableGroups.size,trackedOddsGroups:trackedGroups.size,untrackedOddsGroups:Math.max(0,availableGroups.size-trackedGroups.size),oneSidedOddsGroups:oneSidedGroups.size,matchesWithAnyPick:new Set(snapshotsThisScope.map(s=>s.matchId)).size,matchesWithoutAnyPick:upcoming.filter(m=>!snapshotsThisScope.some(s=>String(s.matchId)===String(m.id))).length}};
+const riskGroups=new Map(["Çok yüksek","Yüksek","Orta","Düşük"].map(level=>[level,{riskLevel:level,total:0,correct:0,wrong:0,pending:0}]));
+for(const row of file.snapshots){
+ if(row.probabilitySource!=="Tahminsel istatistik modeli"||!row.riskLevel||!riskGroups.has(row.riskLevel))continue;
+ const group=riskGroups.get(row.riskLevel);group.total++;
+ if(row.status==="settled"&&row.result==="correct")group.correct++;
+ else if(row.status==="settled"&&row.result==="wrong")group.wrong++;
+ else group.pending++;
+}
+file.summary.riskPerformance=[...riskGroups.values()].map(group=>({
+ ...group,settled:group.correct+group.wrong,
+ accuracy:group.correct+group.wrong?Number((group.correct*100/(group.correct+group.wrong)).toFixed(2)):null
+}));
 const performanceGroups=new Map();
 for(const row of file.snapshots){
  const key=[row.marketKey,row.point??"",row.selection||"",row.sourceProvider||"Tahminsel",row.bookmaker||"",norm(row.description||"")].join("|");
@@ -509,7 +638,7 @@ const marketStats=[...performanceGroups.values()].map(group=>({
 const recent=[...file.snapshots].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,80).map(row=>({
  matchId:row.matchId,home:row.home,away:row.away,marketKey:row.marketKey,market:row.market,
  point:row.point??null,description:row.description||null,selection:row.selection,
- probability:row.probability,odds:row.odds??null,probabilitySource:row.probabilitySource||null,
+ probability:row.probability,odds:row.odds??null,riskLevel:row.riskLevel||null,probabilitySource:row.probabilitySource||null,
  sourceProvider:row.sourceProvider||"Tahminsel",bookmaker:row.bookmaker||null,
  status:row.status,result:row.result||null,finalScore:row.finalScore||null,createdAt:row.createdAt
 }));

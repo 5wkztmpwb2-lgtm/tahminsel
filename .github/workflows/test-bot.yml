@@ -3,6 +3,7 @@ name: Tahminsel Otomatik Testler
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "index.html"
       - "manifest.webmanifest"
@@ -10,6 +11,10 @@ on:
       - "data/leagues.json"
       - "scripts/**"
       - ".github/workflows/test-bot.yml"
+      - ".github/workflows/bot-performance.yml"
+      - ".github/workflows/market-odds.yml"
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -26,6 +31,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Ana arayüz JavaScript sözdizimi
+        run: node scripts/test-index-syntax.js
+
+      - name: Sistem durumu testleri
+        run: node scripts/test-system-status.js
+
+      - name: Yedekleme ve geri yükleme testleri
+        run: node scripts/test-data-backup.js
 
       - name: Veri hattı JavaScript sözdizimi
         run: |
@@ -52,11 +66,17 @@ jobs:
           node --check scripts/test-nordic-team-normalization.js
           node --check scripts/bot-decisions.js
           node --check scripts/bot-ui.js
+          node --check scripts/provider-registry.js
+          node --check scripts/coupon-engine.js
+          node --check scripts/coupon-ui.js
+          node --check scripts/generate-coupons.js
           node --check scripts/update-bot-performance.js
           node --check scripts/market-name-repair.js
           node --check scripts/test-market-name-repair.js
           node --check scripts/test-bot-performance-category.js
           node --check scripts/test-player-bet-performance.js
+          node --check scripts/system-status.js
+          node --check scripts/verify-data-backup.js
           node --check scripts/build-match-features.js
           node --check scripts/audit-league-metadata.js
           node --check scripts/test-team-league-identity.js
@@ -136,11 +156,32 @@ jobs:
       - name: Bilyoner pazar normalizasyon testleri
         run: node scripts/test-bilyoner-market-odds.js
 
+      - name: Sağlayıcı önceliği testleri
+        run: node scripts/test-provider-registry.js
+
+      - name: Kupon motoru testleri
+        run: node scripts/test-coupon-engine.js
+
+      - name: Kupon üretim hattı testleri
+        run: node scripts/test-generate-coupons.js
+
+      - name: Mevcut veri havuzunda bot tahminlerini ve oran eşleşmelerini güncelle
+        run: node scripts/update-bot-performance.js
+
+      - name: Mevcut veri havuzunda kupon üretim denemesi
+        run: node scripts/generate-coupons.js
+
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
 
       - name: Bot arayüz testleri
         run: node scripts/test-bot-ui.js
+
+      - name: Kupon motoru testleri
+        run: node scripts/test-coupon-engine.js
+
+      - name: Kupon üretim hattı testleri
+        run: node scripts/test-generate-coupons.js
 
       - name: ESPN oyuncu kadro ve olay çıkarımı testleri
         run: node scripts/test-player-data.js

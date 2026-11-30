@@ -76,3 +76,14 @@ Son başarılı otomatik veri güncellemesinde aynı maç eşleştirmesi ve boş
 - Norveç 1. Division (`nor.2`) ve 3. Division (`nor.3`) için BSD sağlayıcı lig kimliği bulunamadı. Bu ligler için istatistik varmış gibi gösterilmiyor; ayrı odds/fixture kaynakları bulunursa yalnızca o veriler eklenebilir.
 
 Bahis oranı havuzunun aynı günkü raporu: Odense–Nordsjælland 284 seçenek/71 pazar; Lillestrøm–HamKam 282 seçenek/70 pazar. iddaa.com tarafında 193 maçta oran kaydı bulundu. Nesine, iddaa ve BSD kayıtları kaynak bazında ayrı tutuluyor; The Odds API entegrasyonu ise ücretsiz API anahtarı eklenene kadar beklemede.
+
+
+## 01.12.2026 — Bahis sağlayıcısı önceliği ve kupon motoru
+
+- Kanonik fikstür, başlama saati ve maç durumu kaynağı BSD olarak korunur.
+- Bookmaker pazarları/oranları için öncelik Nesine'dir. Bilyoner ve iddaa.com destekleyici sağlayıcı olarak etkin kalır.
+- Oley ve Misli için bu depoda doğrulanmış üretim toplayıcısı bulunmadığından kayıt defterinde devre dışıdır; erişim ve kullanım koşulları doğrulanmadan etkinleştirilmeyecek.
+- Sağlayıcı verileri birbirine karıştırılmaz. Kupon motoru, modelin seçtiği sonuç ile sağlayıcıda bulunan gerçek fiyat aynı maç/pazar/seçim için eşleştiğinde kupona aday üretir. Eşleşen fiyat yoksa seçim kupona alınmaz.
+- Kupon motorunun izin verdiği pazarlar: İY/MS, ilk yarı KG, ilk yarı diğer skor, her iki yarıda KG, ilk yarı gol var 1/2 ve +6 gol. Diğer pazarlar kupon havuzuna giremez.
+- Kupon sonuçları, tüm seçimler sonuçlandıktan sonra sistem kolonlarının gerçek geri dönüş mantığıyla simüle edilir. Kullanıcının gerçek oynama tutarı ve geri dönüşü ise mevcut statik GitHub Pages sürümünde cihazın yerel kaydında tutulur.
+- Tarayıcı bildirimi için kullanıcı izni gerekir. Sayfa kapalıyken gerçek push bildirimi göndermek için ayrıca push sunucusu ve abonelik saklama altyapısı gerekir; mevcut sürüm bunu henüz sağlamaz.

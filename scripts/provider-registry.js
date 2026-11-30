@@ -3,7 +3,12 @@
 // Field-scoped provider registry. No provider is enabled for production ingestion
 // merely by being listed here; promotion requires a passing benchmark and rights review.
 const PROVIDERS = Object.freeze({
-  bsd: { enabled: true, role: "fixtures_markets_odds_and_selected_stats", auth: "BSD_API_KEY", production: true },
+  bsd: { enabled: true, role: "fixtures_and_selected_stats", auth: "BSD_API_KEY", production: true },
+  nesine: { enabled: true, role: "bookmaker_markets_odds", auth: null, production: true },
+  bilyoner: { enabled: true, role: "bookmaker_markets_odds", auth: null, production: true },
+  iddaa: { enabled: true, role: "bookmaker_markets_odds", auth: null, production: true },
+  oley: { enabled: false, role: "bookmaker_markets_odds_fallback", auth: null, production: false },
+  misli: { enabled: false, role: "bookmaker_markets_odds_fallback", auth: null, production: false },
   theOddsApi: { enabled: false, role: "secondary_bookmaker_odds", auth: "THE_ODDS_API_KEY", production: false },
   apiFootball: { enabled: false, role: "statistics", auth: "API_FOOTBALL_KEY", production: false },
   highlightly: { enabled: false, role: "statistics_events_lineups", auth: "HIGHLIGHTLY_API_KEY", production: false },
@@ -23,8 +28,9 @@ const FIELD_POLICY = Object.freeze({
   fixture: ["bsd"],
   kickoff: ["bsd"],
   matchStatus: ["bsd"],
-  market: ["bsd"],
-  odds: ["bsd"],
+  // Nesine primary; fallback priority is explicit and source records remain separate.
+  market: ["nesine", "oley", "bilyoner", "iddaa", "misli"],
+  odds: ["nesine", "oley", "bilyoner", "iddaa", "misli"],
   // Statistics remain disabled until same-match benchmark results are reviewed.
   shots: [],
   shotsOnTarget: [],
@@ -97,6 +103,7 @@ function selectObservation(observations, policy = {}) {
 }
 
 function canProviderWriteField(provider, metric, leagueSlug = null) {
+  if (!PROVIDERS[provider]?.enabled) return false;
   const scoped = leagueSlug && LEAGUE_FIELD_POLICY[leagueSlug]?.[metric];
   const owners = Array.isArray(scoped) ? scoped : FIELD_POLICY[metric];
   return Array.isArray(owners) && owners.includes(provider);
@@ -105,6 +112,7 @@ function canProviderWriteField(provider, metric, leagueSlug = null) {
 module.exports = {
   PROVIDERS,
   FIELD_POLICY,
+  BOOKMAKER_PRIORITY: FIELD_POLICY.odds,
   LEAGUE_FIELD_POLICY,
   observationKey,
   deduplicateObservations,

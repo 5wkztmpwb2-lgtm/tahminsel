@@ -839,7 +839,7 @@ const oneSidedGeneric = Bot.joinModelAndOdds([], {
 assert.equal(oneSidedGeneric.length, 1);
 assert.equal(oneSidedGeneric[0].marketOddsFallback, true);
 assert.equal(oneSidedGeneric[0].outcomes[0].model_probability, 50);
-assert.ok(Bot.analyzeMarkets(oneSidedGeneric)[0].pick);
+assert.equal(Bot.analyzeMarkets(oneSidedGeneric)[0].pick, null, "Tek taraflı pazarın karşı sonucu yoksa bot kupon seçimi üretmemeli.");
 
 // 22. Aynı pazar farklı sağlayıcılarda ayrı kararlar olarak kalmalı.
 const splitSources = Bot.joinModelAndOdds([], {

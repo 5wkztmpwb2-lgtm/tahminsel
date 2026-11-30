@@ -16,6 +16,7 @@ on:
       - ".github/workflows/update-data.yml"
   schedule:
     - cron: "0 */6 * * *"
+    - cron: "0 21 * * *"
 
 permissions:
   contents: write

@@ -2,17 +2,6 @@ name: Tahminsel Bot Başarı Takibi
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "scripts/update-bot-performance.js"
-      - "scripts/nesine-market-odds.js"
-      - "scripts/market-name-repair.js"
-      - "scripts/test-player-bet-performance.js"
-      - ".github/workflows/bot-performance.yml"
-      - "data/latest.json"
-      - "data/match-features.json"
-      - "data/market-odds.json"
-      - "data/player-insights.json"
   schedule:
     - cron: "*/15 * * * *"
 
@@ -35,13 +24,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Nesine ana bahis pazarlarını 15 dakikada bir yenile
+        run: node scripts/nesine-market-odds.js
+        continue-on-error: true
       - name: Bot tercihlerini kaydet ve sonuçları işle
         run: node scripts/update-bot-performance.js
+      - name: Günlük sistem kuponlarını üret ve sonuçlandır
+        run: node scripts/generate-coupons.js
       - name: Merkezi performans verisini kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bot-performance.json data/bot-performance-summary.json
+          git add data/latest.json data/market-odds.json data/bot-performance.json data/bot-performance-summary.json data/coupons.json
           git diff --cached --quiet || git commit -m "Tahminsel bot başarı takibi güncellemesi"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main

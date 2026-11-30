@@ -527,6 +527,47 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 
 
 .player-insight-panel{margin-top:18px;padding:16px;border:1px solid rgba(218,180,99,.2);border-radius:14px;background:linear-gradient(145deg,rgba(17,31,47,.92),rgba(7,17,29,.96))}.player-insight-heading{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#e7c779;margin-bottom:13px}.player-insight-team{padding:12px 0;border-top:1px solid rgba(149,177,211,.13)}.player-insight-team-title{font-size:12px;font-weight:850;color:#eaf0f8;margin-bottom:10px}.player-insight-group{margin:10px 0}.player-insight-group>b,.player-insight-recent>b{display:block;font-size:10px;color:#aebed0;letter-spacing:.5px;margin-bottom:7px}.player-insight-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px}.player-insight-candidate{padding:9px 10px;border:1px solid rgba(149,177,211,.12);border-radius:9px;background:rgba(3,11,20,.5)}.player-insight-candidate strong{font-size:11px;color:#f2f5fa}.player-insight-candidate>span{float:right;color:#e7c779;font-size:11px;font-weight:850}.player-insight-candidate small,.player-insight-match small{display:block;margin-top:5px;color:#8298ae;font-size:9px;line-height:1.45}.player-insight-recent{margin-top:12px}.player-insight-match{padding:7px 0;border-top:1px solid rgba(149,177,211,.1);font-size:10px;color:#c9d5e2}.player-insight-footnote,.player-insight-empty{margin-top:10px;color:#8fa4b9;font-size:10px;line-height:1.5}.player-insight-empty{padding:14px;border:1px dashed rgba(149,177,211,.22);border-radius:12px;background:rgba(7,16,27,.65)}
+
+/* Kupon merkezi */
+.coupon-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.coupon-tab{border:1px solid var(--line);background:#101f32;color:#9fb1c7;border-radius:22px;padding:9px 14px;font-size:11px;font-weight:850;cursor:pointer}
+.coupon-tab.active{background:rgba(218,180,99,.14);color:#f1d18b;border-color:rgba(218,180,99,.58)}
+.coupon-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:14px 0}
+.coupon-stat{padding:13px;border:1px solid var(--line);border-radius:11px;background:rgba(7,15,25,.8)}
+.coupon-stat small{display:block;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:1px}
+.coupon-stat strong{display:block;color:#f0d28b;font-size:20px;margin-top:6px}
+.coupon-card{margin:12px 0;padding:15px;border:1px solid rgba(149,177,211,.18);border-radius:13px;background:linear-gradient(145deg,rgba(17,32,49,.96),rgba(7,17,29,.98))}
+.coupon-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.coupon-card-title{font-size:12px;font-weight:900;color:#f0d28b;letter-spacing:.7px}
+.coupon-pill{font-size:9px;font-weight:900;letter-spacing:.7px;padding:6px 9px;border-radius:20px;background:rgba(231,189,103,.12);color:#e7c16c;border:1px solid rgba(231,189,103,.2)}
+.coupon-pill.won{background:rgba(72,196,143,.12);color:#6ce0b1;border-color:rgba(72,196,143,.24)}
+.coupon-pill.lost{background:rgba(230,104,104,.12);color:#ef9696;border-color:rgba(230,104,104,.24)}
+.coupon-meta{font-size:10px;color:#91a4bb;line-height:1.6;margin:9px 0}
+.coupon-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-top:12px}
+.coupon-pick{padding:10px;border:1px solid rgba(149,177,211,.12);border-radius:9px;background:rgba(3,10,18,.55);font-size:10px;color:#b7c6d8;line-height:1.5}
+.coupon-pick b{display:block;color:#edf4ff;font-size:11px;margin-bottom:3px}
+.coupon-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.coupon-action{border:1px solid rgba(218,180,99,.35);background:rgba(218,180,99,.1);color:#f0d28b;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:850;cursor:pointer}
+.coupon-chart{display:grid;gap:8px;margin:12px 0}
+.coupon-chart-row{display:grid;grid-template-columns:minmax(76px,1fr) 3fr auto;align-items:center;gap:8px;font-size:10px;color:#aab8c8}
+.coupon-chart-track{height:9px;border-radius:8px;background:rgba(149,177,211,.12);overflow:hidden}
+.coupon-chart-bar{height:100%;border-radius:8px;background:linear-gradient(90deg,#3cae8d,#72e1b9)}
+.coupon-chart-bar.negative{background:linear-gradient(90deg,#a64e57,#e58b8b)}
+.coupon-empty{padding:22px;border:1px dashed rgba(149,177,211,.2);border-radius:11px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+
+.system-status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:14px 0 20px}
+.system-status-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(12,23,37,.72)}
+.system-status-card b{display:block;font-size:12px;color:var(--text);margin-bottom:6px}
+.system-status-card small{display:block;font-size:10px;color:var(--muted);line-height:1.5}
+.system-status-pill{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:850;letter-spacing:.4px;background:rgba(145,164,189,.12);color:#b7c5d5}
+.system-status-pill.success{background:rgba(85,224,181,.12);color:#6ce0b1}
+.system-status-pill.warning,.system-status-pill.stale{background:rgba(243,201,105,.12);color:#f3c969}
+.system-status-pill.failure{background:rgba(239,150,150,.12);color:#ef9696}
+.system-operation{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.system-operation b{display:block;font-size:11px;color:var(--text)}
+.system-operation small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
+.system-operation a{color:#9fc2ff;font-size:10px;text-decoration:none;white-space:nowrap}
+.system-operation a:hover{text-decoration:underline}
 </style>
 </head>
 
@@ -542,7 +583,9 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
   <div class="header-right">
     <span class="live-dot"></span>
     <span class="version">VERİ MERKEZİ AKTİF</span>
+    <button class="install-app" type="button" onclick="openSystemStatus()">SİSTEM DURUMU</button>
     <button class="install-app" type="button" onclick="openPerformance()">BOT BAŞARI YÜZDESİ</button>
+    <button class="install-app" type="button" onclick="openCoupons()">KUPONLAR</button>
     <button class="install-app" id="installApp" type="button">UYGULAMAYI YÜKLE</button>
   </div>
 </header>
@@ -602,6 +645,8 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 </main>
 <script src="scripts/bot-decisions.js"></script>
 <script src="scripts/bot-ui.js"></script>
+<script src="scripts/coupon-engine.js"></script>
+<script src="scripts/coupon-ui.js"></script>
 <script>
 "use strict";
 
@@ -618,6 +663,10 @@ let playerInsightData = { matches: {} };
 let matchFeatureDataLoadedAt = 0;
 let bsdHealthData = null;
 let botPerformanceData = { snapshots: [], summary: {} };
+let couponData = { coupons: [], archive: [] };
+let activeCouponTab = "ready";
+let couponUserStore = { records: {} };
+let systemStatusData = { overallStatus: "unknown", freshness: [], operations: [], generatedAt: null };
 let statsHistoryTeamIndex = null;
 let statsHistoryTeamIndexSource = null;
 let archiveTeamHistoryIndex = null;
@@ -3199,6 +3248,7 @@ function renderPerformance() {
   const rows = Array.isArray(botPerformanceData?.recent) ? botPerformanceData.recent : [];
   const groups = Array.isArray(botPerformanceData?.marketStats) ? botPerformanceData.marketStats : [];
   const categories = Array.isArray(botPerformanceData?.categoryStats) ? botPerformanceData.categoryStats : [];
+  const riskGroups = Array.isArray(summary.riskPerformance) ? summary.riskPerformance : [];
   const correct = Number(summary.correct) || 0;
   const wrong = Number(summary.wrong) || 0;
   const pending = Number(summary.pending) || 0;
@@ -3235,6 +3285,15 @@ function renderPerformance() {
         }).join("") || '<div class="empty">Bahis türü istatistikleri ilk bot güncellemesinde oluşacak.</div>'}
       </div>
       <div class="notice">Yüzde yalnızca sonucu kesinleşmiş tercihlerden hesaplanır. Bekleyen veya maç istatistiği doğrulanamayan kayıtlar başarı oranına katılmaz.</div>
+      <div class="market-browser-heading" style="margin-top:22px"><span>RİSK SEVİYESİNE GÖRE BAŞARI</span><b>Model tercihleri</b></div>
+      <div class="bot-overview-grid">
+        ${riskGroups.map(group=>{
+          const done=Number(group.correct||0)+Number(group.wrong||0);
+          const rate=done?"%"+(Number(group.correct||0)*100/done).toFixed(1):"—";
+          return '<div class="bot-overview-card"><div class="bot-overview-market">'+safe(group.riskLevel)+'</div><div class="bot-overview-pick">'+rate+'</div><div class="bot-overview-reason">Doğru: '+group.correct+' · Yanlış: '+group.wrong+' · Bekleyen: '+group.pending+'</div><div class="bot-overview-reason">Toplam tercih: '+group.total+'</div></div>';
+        }).join("") || '<div class="empty">Risk bazlı başarı verileri ilk model güncellemesinden sonra oluşacak.</div>'}
+      </div>
+      <div class="notice">Risk sınıfı botun hesapladığı güven düzeyinden türetilir. Kupon kartlarında risk etiketi gösterilmez; performansı burada ayrıca izlenir.</div>
       <div class="market-browser-heading"><span>PAZAR / ÇİZGİ BAZINDA PERFORMANS</span><b>${settledCount.toLocaleString("tr-TR")} sonuçlanmış tercih</b></div>
       <div class="bot-overview-grid">
         ${sorted.map(group=>{
@@ -3263,8 +3322,46 @@ function renderPerformance() {
     </section>
   `;
 }
+async function refreshSystemStatus() {
+  try {
+    const response = await fetch("data/system-status.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Sistem durum verisi alınamadı.");
+    systemStatusData = await response.json();
+    if (activeMainView === "systemStatus") renderSystemStatus();
+  } catch (error) {
+    console.warn("Sistem durumu yenilenemedi; son kayıt korunuyor.", error);
+  }
+}
+function openSystemStatus() {
+  activeMainView = "systemStatus";
+  selectedMatch = null;
+  renderSystemStatus();
+  refreshSystemStatus();
+}
+function systemStatusText(status) {
+  return ({ success: "BAŞARILI", warning: "UYARI", stale: "ESKİ VERİ", failure: "HATA", in_progress: "ÇALIŞIYOR", queued: "SIRADA", unknown: "BİLİNMİYOR" })[status] || String(status || "BİLİNMİYOR").toLocaleUpperCase("tr-TR");
+}
+function renderSystemStatus() {
+  const freshness = Array.isArray(systemStatusData.freshness) ? systemStatusData.freshness : [];
+  const operations = Array.isArray(systemStatusData.operations) ? systemStatusData.operations : [];
+  const badge = status => '<span class="system-status-pill ' + safe(status) + '">' + safe(systemStatusText(status)) + '</span>';
+  $("rightTitle").textContent = "SİSTEM DURUMU";
+  $("content").innerHTML = `
+    <section class="detail">
+      <div class="market-browser-heading"><span>TAHMİNSEL OTOMASYON VE SAĞLIK KONTROLÜ</span>${badge(systemStatusData.overallStatus || "unknown")}</div>
+      <p class="form-caption">Son kayıt: ${systemStatusData.generatedAt ? safe(new Date(systemStatusData.generatedAt).toLocaleString("tr-TR")) : "Henüz kayıt yok"} · İşlemler GitHub Actions geçmişinden alınır.</p>
+      <div class="system-status-grid">
+        ${freshness.map(item => '<article class="system-status-card"><b>' + safe(item.label) + '</b><small>Son veri: ' + safe(item.updatedAt ? new Date(item.updatedAt).toLocaleString("tr-TR") : "Kayıt yok") + '</small><small>' + (item.ageMinutes !== null && Number.isFinite(Number(item.ageMinutes)) ? "Güncellik: " + Math.floor(Number(item.ageMinutes) / 60) + " sa " + (Number(item.ageMinutes) % 60) + " dk" : "Güncellik ölçülemedi") + '</small>' + badge(item.status) + '</article>').join("")}
+      </div>
+      <div class="market-browser-heading"><span>ZAMAN DAMGALI İŞLEM GÜNLÜĞÜ</span><b>${operations.length} kayıt</b></div>
+      ${operations.map(item => '<div class="system-operation"><div><b>' + safe(item.label || item.name) + '</b><small>' + safe(item.createdAt ? new Date(item.createdAt).toLocaleString("tr-TR") : "Tarih yok") + ' · ' + safe(item.event || "işlem") + '</small></div><div>' + badge(item.status === "completed" ? item.conclusion : item.status) + (item.url ? '<br><a href="' + safe(item.url) + '" target="_blank" rel="noopener">İşlem ayrıntısı</a>' : '') + '</div></div>').join("") || '<div class="player-insight-empty">Henüz işlem kaydı yok. İlk durum denetimi tamamlandığında burada görünecek.</div>'}
+      <div class="coupon-toolbar"><button class="coupon-tab" type="button" onclick="refreshSystemStatus()">DURUMU YENİLE</button></div>
+    </section>`;
+}
 function render() {
   if (activeMainView === "performance") { renderPerformance(); return; }
+  if (activeMainView === "coupons") { TahminselCouponUI.render(); return; }
+  if (activeMainView === "systemStatus") { renderSystemStatus(); return; }
   renderLeagues();
 
   if (selectedMatch !== null) {
@@ -3337,6 +3434,8 @@ async function loadData() {
     try {
       const performanceResponse = await fetch("data/bot-performance-summary.json", { cache: "no-cache" });
       if (performanceResponse.ok) botPerformanceData = await performanceResponse.json();
+      const couponResponse = await fetch("data/coupons.json", { cache: "no-cache" });
+      if (couponResponse.ok) couponData = await couponResponse.json();
     } catch (performanceError) {
       console.warn("Bot başarı geçmişi yüklenemedi; mevcut kayıtlar korunuyor.", performanceError);
     }
@@ -3560,8 +3659,10 @@ if ("serviceWorker" in navigator) {
 
 loadData();
 setInterval(refreshOddsData, 60000);
+setInterval(() => TahminselCouponUI.refresh(), 60000);
+setInterval(() => { if (activeMainView === "systemStatus") refreshSystemStatus(); }, 60000);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") refreshOddsData();
+  if (document.visibilityState === "visible") { refreshOddsData(); TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); }
 });
 setInterval(loadData, 300000);
 </script>

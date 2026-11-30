@@ -3,11 +3,15 @@ name: Tahminsel BSD Oranlarını Manuel Güncelle
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "scripts/nesine-market-odds.js"
       - "scripts/bsd-market-odds.js"
       - "scripts/iddaa-market-odds.js"
       - "scripts/bilyoner-market-odds.js"
+      - "scripts/update-bot-performance.js"
+      - "scripts/coupon-engine.js"
+      - "scripts/generate-coupons.js"
       - "scripts/the-odds-api.js"
       - ".github/workflows/market-odds.yml"
   schedule:
@@ -39,16 +43,21 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: Nesine gerçek futbol bahis pazarlarını ve oranlarını çek
         run: node scripts/nesine-market-odds.js
+        continue-on-error: true
       - name: BSD gerçek oranlarını ve pazarları çek
         run: node scripts/bsd-market-odds.js
+        continue-on-error: true
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: iddaa.com futbol pazarlarını ve seçeneklerini çek
         run: node scripts/iddaa-market-odds.js
+        continue-on-error: true
       - name: Bilyoner futbol bahis pazarlarını ve oranlarını çek
         run: node scripts/bilyoner-market-odds.js
+        continue-on-error: true
       - name: The Odds API Danimarka ve Norveç oranlarını tamamla
         run: node scripts/the-odds-api.js
+        continue-on-error: true
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
       - name: Maç başına benzersiz bahis seçeneklerini raporla
@@ -56,11 +65,13 @@ jobs:
 
       - name: Bot tercihlerini ve başarı sonuçlarını güncelle
         run: node scripts/update-bot-performance.js
+      - name: Günlük sistem kuponlarını üret ve sonuçlandır
+        run: node scripts/generate-coupons.js
       - name: Oranları ve pazarları kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/market-odds.json data/market-availability.json data/the-odds-api-state.json data/bot-performance.json data/bot-performance-summary.json
+          git add data/latest.json data/market-odds.json data/market-availability.json data/the-odds-api-state.json data/bot-performance.json data/bot-performance-summary.json data/coupons.json
           if git diff --cached --quiet; then
             echo "Yeni oran veya pazar verisi yok."
           else

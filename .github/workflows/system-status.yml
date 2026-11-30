@@ -1,0 +1,46 @@
+name: Tahminsel Sistem Durumu Güncellemesi
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: tahminsel-system-status
+  cancel-in-progress: false
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Son işlemleri ve veri güncelliğini denetle
+        run: node scripts/system-status.js
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Sistem durumunu kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/system-status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Tahminsel sistem durumunu ve işlem günlüğünü güncelle"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then exit 0; fi
+            echo "Durum kaydı push çakışması; tekrar denenecek (${attempt}/5)."
+            sleep $((attempt * 3))
+          done
+          exit 1
