@@ -30,6 +30,7 @@ jobs:
       - name: Veri hattı JavaScript sözdizimi
         run: |
           node --check scripts/update-data.js
+          node --check scripts/test-archive-metadata.js
           node --check scripts/merge-bsd-fixtures.js
           node --check scripts/test-merge-bsd-fixtures.js
           node --check scripts/enrich-bsd-league-stats.js
@@ -80,6 +81,9 @@ jobs:
 
       - name: BSD fikstür ülke ve lig metadata testleri
         run: node scripts/test-merge-bsd-fixtures.js
+
+      - name: Eski arşiv ülke ve lig metadata testi
+        run: node scripts/test-archive-metadata.js
 
       - name: Nesine pazar sözlüğü ve eski kayıt onarımı
         run: node scripts/test-nesine-market-groups.js
