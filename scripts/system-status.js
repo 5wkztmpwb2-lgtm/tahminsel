@@ -32,7 +32,6 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
     { id: "odds", label: "Gerçek bahis oranları", updatedAt: data.odds?.updatedAt || data.odds?.generatedAt || null, maxAgeHours: 2 },
     { id: "bot", label: "Bot tahmin ve başarı verisi", updatedAt: data.performance?.generatedAt || null, maxAgeHours: 2 },
     { id: "coupons", label: "Sistem kupon havuzu", updatedAt: data.coupons?.generatedAt || null, maxAgeHours: 26 },
-    { id: "providers", label: "Sağlayıcı bağlantı denetimi", updatedAt: data.providerAudit?.generatedAt || null, maxAgeHours: 12 }
   ].map(item => ({ ...item, ...ageStatus(item.updatedAt, item.maxAgeHours, now) }));
 
   const operations = runs
@@ -93,7 +92,6 @@ async function main() {
     odds: readJson("market-odds.json"),
     performance: readJson("bot-performance.json"),
     coupons: readJson("coupons.json"),
-    providerAudit: readJson("provider-audit.json")
   };
   const next = buildStatus({ runs: payload.workflow_runs || [], data });
   const target = path.join(ROOT, "system-status.json");
