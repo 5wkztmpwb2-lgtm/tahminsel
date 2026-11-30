@@ -1,0 +1,27 @@
+name: Tahminsel Veri Kaynağı Güvenlik Testleri
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/provider-registry.js"
+      - "scripts/test-provider-registry.js"
+      - ".github/workflows/test-provider-registry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  provider-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sözdizimi kontrolü
+        run: node --check scripts/provider-registry.js
+      - name: Kaynak çakışması ve tekilleştirme testleri
+        run: node scripts/test-provider-registry.js
