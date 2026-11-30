@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:51:05.247Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:21:27.391Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "11550",
+        "teamId": 3120,
         "team": "Odense Boldklub",
         "statistics": [
           {
@@ -278,11 +278,67 @@
               "displayValue": "23",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 20,
+            "displayValue": "20",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 12,
+            "displayValue": "12",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 10,
+            "displayValue": "10",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 48,
+            "displayValue": "48",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 2.05,
+            "displayValue": "2.05",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "607",
+        "teamId": 1374,
         "team": "Silkeborg IF",
         "statistics": [
           {
@@ -537,6 +593,62 @@
               "displayValue": "20",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 52,
+            "displayValue": "52",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.39,
+            "displayValue": "0.39",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -854,10 +966,15 @@
         "period": 2,
         "text": "Mikkel Øxenberg (Silkeborg IF) Substitution at 89'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:51:05.247Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.247Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.247Z",
+  "bsdEventId": "221549",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
 }

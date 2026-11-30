@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-11-30T17:19:29.221Z",
+  "updated_at": "2026-11-30T17:21:33.505Z",
   "source": "ESPN public soccer API",
   "description": "Tamamlanmış maçların kalıcı skor ve istatistik arşivi",
   "total_matches": 1293,
-  "matches_with_statistics": 1210,
+  "matches_with_statistics": 1211,
   "matches_waiting_for_statistics": 83,
   "matches": [
     {
@@ -17276,14 +17276,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:44.053Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "510",
+            "teamId": 2076,
             "team": "Viking FK",
             "statistics": [
               {
@@ -17538,6 +17538,62 @@
                   "displayValue": "13",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 28,
+                "displayValue": "28",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 18,
+                "displayValue": "18",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 67,
+                "displayValue": "67",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.99,
+                "displayValue": "2.99",
+                "sourceProvider": "BSD"
               }
             ]
           },
@@ -17797,6 +17853,68 @@
                   "displayValue": "39",
                   "label": "Clearances"
                 }
+              }
+            ]
+          },
+          {
+            "teamId": 2084,
+            "team": "Vålerenga IF",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 33,
+                "displayValue": "33",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.33,
+                "displayValue": "1.33",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -18184,12 +18302,17 @@
             "period": 2,
             "text": "Veton Berisha (Viking FK) Goal at 90'+6'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.836Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:44.053Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.053Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.053Z",
+      "bsdEventId": "207131",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "por.1-401885390",
@@ -31035,14 +31158,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:44.306Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "620",
+            "teamId": 141,
             "team": "SK Brann",
             "statistics": [
               {
@@ -31297,11 +31420,67 @@
                   "displayValue": "18",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 19,
+                "displayValue": "19",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 75,
+                "displayValue": "75",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.96,
+                "displayValue": "1.96",
+                "sourceProvider": "BSD"
               }
             ]
           },
           {
-            "teamId": "6672",
+            "teamId": 2079,
             "team": "Kristiansund BK",
             "statistics": [
               {
@@ -31556,6 +31735,62 @@
                   "displayValue": "35",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 6,
+                "displayValue": "6",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 25,
+                "displayValue": "25",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.38,
+                "displayValue": "0.38",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -31831,12 +32066,17 @@
             "period": 2,
             "text": "Julian Laegreid (SK Brann) Goal at 90'+3'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.836Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:44.306Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.306Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.306Z",
+      "bsdEventId": "207129",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "aut.1-401881742",
@@ -58979,8 +59219,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:44.872Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -59502,6 +59742,130 @@
                 }
               }
             ]
+          },
+          {
+            "teamId": 410,
+            "team": "Fredrikstad FK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 32,
+                "displayValue": "32",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 66,
+                "displayValue": "66",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.77,
+                "displayValue": "2.77",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 2080,
+            "team": "Aalesunds FK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 17,
+                "displayValue": "17",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 34,
+                "displayValue": "34",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.5,
+                "displayValue": "1.5",
+                "sourceProvider": "BSD"
+              }
+            ]
           }
         ],
         "playerStatistics": [
@@ -59817,12 +60181,17 @@
             "period": 2,
             "text": "Philip Aukland (Aalesund) Yellow Card at 90'+11'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.835Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:44.872Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.872Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.872Z",
+      "bsdEventId": "207125",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "aut.1-401881743",
@@ -63348,8 +63717,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:44.971Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:27.391Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -63614,7 +63983,7 @@
             ]
           },
           {
-            "teamId": "3153",
+            "teamId": 1376,
             "team": "Viborg FF",
             "statistics": [
               {
@@ -63869,6 +64238,124 @@
                   "displayValue": "40",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 18,
+                "displayValue": "18",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 15,
+                "displayValue": "15",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 30,
+                "displayValue": "30",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.7,
+                "displayValue": "1.7",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 1370,
+            "team": "Lyngby",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 21,
+                "displayValue": "21",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 70,
+                "displayValue": "70",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.95,
+                "displayValue": "1.95",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -64242,12 +64729,17 @@
             "period": 2,
             "text": "Ruben Alte (Viborg FF) Substitution at 86'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.835Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:44.971Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.971Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.971Z",
+      "bsdEventId": "221565",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
     },
     {
       "id": "den.1-401874725",
@@ -64267,14 +64759,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:44.967Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:27.391Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "3132",
+            "teamId": 1373,
             "team": "Randers FC",
             "statistics": [
               {
@@ -64529,11 +65021,67 @@
                   "displayValue": "15",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 15,
+                "displayValue": "15",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 6,
+                "displayValue": "6",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 47,
+                "displayValue": "47",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.5,
+                "displayValue": "2.5",
+                "sourceProvider": "BSD"
               }
             ]
           },
           {
-            "teamId": "3585",
+            "teamId": 3444,
             "team": "AC Horsens",
             "statistics": [
               {
@@ -64788,6 +65336,62 @@
                   "displayValue": "20",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 53,
+                "displayValue": "53",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.58,
+                "displayValue": "0.58",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -65035,12 +65639,17 @@
             "period": 2,
             "text": "Ivan Milicevic (AC Horsens) Substitution at 88'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.835Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:44.967Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.967Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.967Z",
+      "bsdEventId": "221567",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
     },
     {
       "id": "tur.1-401888242",
@@ -108650,8 +109259,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:45.959Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -109173,6 +109782,130 @@
                 }
               }
             ]
+          },
+          {
+            "teamId": 2078,
+            "team": "Rosenborg BK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 24,
+                "displayValue": "24",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 51,
+                "displayValue": "51",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 3.22,
+                "displayValue": "3.22",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 2077,
+            "team": "Molde FK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 49,
+                "displayValue": "49",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.52,
+                "displayValue": "0.52",
+                "sourceProvider": "BSD"
+              }
+            ]
           }
         ],
         "playerStatistics": [
@@ -109488,12 +110221,17 @@
             "period": 2,
             "text": "Maciej Soboczynski (Rosenborg) Substitution at 90'+6'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.835Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:45.959Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.959Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.959Z",
+      "bsdEventId": "207128",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "fra.1-401876394",
@@ -321531,14 +322269,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:50.535Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "22165",
+            "teamId": 2082,
             "team": "KFUM Oslo",
             "statistics": [
               {
@@ -321793,11 +322531,67 @@
                   "displayValue": "21",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 15,
+                "displayValue": "15",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 6,
+                "displayValue": "6",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 19,
+                "displayValue": "19",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 41,
+                "displayValue": "41",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.25,
+                "displayValue": "1.25",
+                "sourceProvider": "BSD"
               }
             ]
           },
           {
-            "teamId": "620",
+            "teamId": 141,
             "team": "SK Brann",
             "statistics": [
               {
@@ -322052,6 +322846,62 @@
                   "displayValue": "16",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 6,
+                "displayValue": "6",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 59,
+                "displayValue": "59",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.22,
+                "displayValue": "2.22",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -322425,12 +323275,17 @@
             "period": 2,
             "text": "Håkon Hoseth (KFUM Oslo) Yellow Card at 90'+3'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.835Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:50.535Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.535Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.535Z",
+      "bsdEventId": "207118",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "esp.1-401882801",
@@ -333482,8 +334337,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:50.765Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -334005,6 +334860,130 @@
                 }
               }
             ]
+          },
+          {
+            "teamId": 2080,
+            "team": "Aalesunds FK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 12,
+                "displayValue": "12",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 41,
+                "displayValue": "41",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.27,
+                "displayValue": "1.27",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 2078,
+            "team": "Rosenborg BK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 20,
+                "displayValue": "20",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 19,
+                "displayValue": "19",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 59,
+                "displayValue": "59",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.2,
+                "displayValue": "2.2",
+                "sourceProvider": "BSD"
+              }
+            ]
           }
         ],
         "playerStatistics": [
@@ -334334,12 +335313,17 @@
             "period": 2,
             "text": "Philip Aukland (Aalesund) Yellow Card at 90'+7'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.835Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:50.765Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.765Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.765Z",
+      "bsdEventId": "207116",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "nor.1-401843487",
@@ -334359,14 +335343,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:50.853Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "6672",
+            "teamId": 2079,
             "team": "Kristiansund BK",
             "statistics": [
               {
@@ -334621,6 +335605,62 @@
                   "displayValue": "36",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 19,
+                "displayValue": "19",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 12,
+                "displayValue": "12",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 39,
+                "displayValue": "39",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.36,
+                "displayValue": "2.36",
+                "sourceProvider": "BSD"
               }
             ]
           },
@@ -334880,6 +335920,68 @@
                   "displayValue": "38",
                   "label": "Clearances"
                 }
+              }
+            ]
+          },
+          {
+            "teamId": 2085,
+            "team": "Sandefjord Fotball",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 15,
+                "displayValue": "15",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 61,
+                "displayValue": "61",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.12,
+                "displayValue": "1.12",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -335197,12 +336299,17 @@
             "period": 2,
             "text": "Júlíus Júlíusson (Kristiansund BK) Substitution at 90'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.835Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:50.853Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.853Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.853Z",
+      "bsdEventId": "207119",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "aut.1-401881747",
@@ -362066,14 +363173,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:51.455Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:27.391Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "3585",
+            "teamId": 3444,
             "team": "AC Horsens",
             "statistics": [
               {
@@ -362328,11 +363435,67 @@
                   "displayValue": "6",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 21,
+                "displayValue": "21",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 53,
+                "displayValue": "53",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.58,
+                "displayValue": "2.58",
+                "sourceProvider": "BSD"
               }
             ]
           },
           {
-            "teamId": "607",
+            "teamId": 1374,
             "team": "Silkeborg IF",
             "statistics": [
               {
@@ -362587,6 +363750,62 @@
                   "displayValue": "23",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 47,
+                "displayValue": "47",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.37,
+                "displayValue": "0.37",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -362918,12 +364137,17 @@
             "period": 2,
             "text": "John Batigi (AC Horsens) Yellow Card at 90'+1'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.835Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:51.455Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.455Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.455Z",
+      "bsdEventId": "221558",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
     },
     {
       "id": "den.1-401874558",
@@ -362943,14 +364167,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:51.442Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:27.391Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "3153",
+            "teamId": 1376,
             "team": "Viborg FF",
             "statistics": [
               {
@@ -363205,11 +364429,67 @@
                   "displayValue": "18",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 17,
+                "displayValue": "17",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 6,
+                "displayValue": "6",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 60,
+                "displayValue": "60",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.95,
+                "displayValue": "1.95",
+                "sourceProvider": "BSD"
               }
             ]
           },
           {
-            "teamId": "3132",
+            "teamId": 1373,
             "team": "Randers FC",
             "statistics": [
               {
@@ -363464,6 +364744,62 @@
                   "displayValue": "42",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 40,
+                "displayValue": "40",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.52,
+                "displayValue": "0.52",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -363725,12 +365061,17 @@
             "period": 2,
             "text": "Adam Kleis-Kristoffersen (Viborg FF) Substitution at 82'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.835Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:51.442Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.442Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.442Z",
+      "bsdEventId": "221563",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
     },
     {
       "id": "tur.1-401888248",
@@ -407495,8 +408836,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:52.413Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -407761,7 +409102,7 @@
             ]
           },
           {
-            "teamId": "6750",
+            "teamId": 2083,
             "team": "IK Start",
             "statistics": [
               {
@@ -408016,6 +409357,124 @@
                   "displayValue": "52",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 19,
+                "displayValue": "19",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 38,
+                "displayValue": "38",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.02,
+                "displayValue": "1.02",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 2084,
+            "team": "Vålerenga IF",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 16,
+                "displayValue": "16",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 62,
+                "displayValue": "62",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.87,
+                "displayValue": "1.87",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -408333,12 +409792,17 @@
             "period": 2,
             "text": "Sebastian Griesbeck (IK Start) Substitution at 90'+4'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.834Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.941Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:52.413Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.413Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.413Z",
+      "bsdEventId": "207123",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "rus.1-401879803",
@@ -577209,14 +578673,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:56.271Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "6672",
+            "teamId": 2079,
             "team": "Kristiansund BK",
             "statistics": [
               {
@@ -577471,6 +578935,62 @@
                   "displayValue": "32",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 18,
+                "displayValue": "18",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 6,
+                "displayValue": "6",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 31,
+                "displayValue": "31",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.54,
+                "displayValue": "1.54",
+                "sourceProvider": "BSD"
               }
             ]
           },
@@ -577730,6 +579250,68 @@
                   "displayValue": "14",
                   "label": "Clearances"
                 }
+              }
+            ]
+          },
+          {
+            "teamId": 2084,
+            "team": "Vålerenga IF",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 12,
+                "displayValue": "12",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 69,
+                "displayValue": "69",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.86,
+                "displayValue": "0.86",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -578033,12 +579615,17 @@
             "period": 2,
             "text": "Tobias Hammer Svendsen (Kristiansund BK) Yellow Card at 90'+5'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.834Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:56.271Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.271Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.271Z",
+      "bsdEventId": "654033",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "arg.1-401841668",
@@ -591322,8 +592909,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:56.546Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -591588,7 +593175,7 @@
             ]
           },
           {
-            "teamId": "620",
+            "teamId": 141,
             "team": "SK Brann",
             "statistics": [
               {
@@ -591843,6 +593430,124 @@
                   "displayValue": "15",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 54,
+                "displayValue": "54",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.88,
+                "displayValue": "0.88",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 410,
+            "team": "Fredrikstad FK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 20,
+                "displayValue": "20",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 46,
+                "displayValue": "46",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.32,
+                "displayValue": "2.32",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -592174,12 +593879,17 @@
             "period": 2,
             "text": "Bard Finne (SK Brann) Goal at 90'+6'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.834Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:56.546Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.546Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.546Z",
+      "bsdEventId": "207108",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "por.1-401885394",
@@ -609332,8 +611042,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:56.960Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -609855,6 +611565,130 @@
                 }
               }
             ]
+          },
+          {
+            "teamId": 2085,
+            "team": "Sandefjord Fotball",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 22,
+                "displayValue": "22",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 33,
+                "displayValue": "33",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.21,
+                "displayValue": "2.21",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 2077,
+            "team": "Molde FK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 26,
+                "displayValue": "26",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 67,
+                "displayValue": "67",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.95,
+                "displayValue": "2.95",
+                "sourceProvider": "BSD"
+              }
+            ]
           }
         ],
         "playerStatistics": [
@@ -610268,12 +612102,17 @@
             "period": 2,
             "text": "Martin Hellan (Sandefjord) Substitution at 90'+9'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.834Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:56.960Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.960Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.960Z",
+      "bsdEventId": "207113",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "nor.1-401843482",
@@ -610293,14 +612132,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:56.978Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "510",
+            "teamId": 2076,
             "team": "Viking FK",
             "statistics": [
               {
@@ -610555,11 +612394,67 @@
                   "displayValue": "15",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 29,
+                "displayValue": "29",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 11,
+                "displayValue": "11",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 51,
+                "displayValue": "51",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 3.4,
+                "displayValue": "3.4",
+                "sourceProvider": "BSD"
               }
             ]
           },
           {
-            "teamId": "22165",
+            "teamId": 2082,
             "team": "KFUM Oslo",
             "statistics": [
               {
@@ -610814,6 +612709,62 @@
                   "displayValue": "22",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 12,
+                "displayValue": "12",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 49,
+                "displayValue": "49",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.76,
+                "displayValue": "0.76",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -611145,12 +613096,17 @@
             "period": 2,
             "text": "Niklas Fuglestad (Viking FK) Goal at 90'+2'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.834Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:56.978Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.978Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.978Z",
+      "bsdEventId": "207115",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "sco.1-401878343",
@@ -713780,8 +715736,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:59.265Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -714046,7 +716002,7 @@
             ]
           },
           {
-            "teamId": "6750",
+            "teamId": 2083,
             "team": "IK Start",
             "statistics": [
               {
@@ -714301,6 +716257,124 @@
                   "displayValue": "32",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 29,
+                "displayValue": "29",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.6,
+                "displayValue": "0.6",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 2078,
+            "team": "Rosenborg BK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 17,
+                "displayValue": "17",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 6,
+                "displayValue": "6",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 71,
+                "displayValue": "71",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.97,
+                "displayValue": "1.97",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -714632,12 +716706,17 @@
             "period": 2,
             "text": "Deni Dasjajev (IK Start) Own Goal at 90'+5'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.833Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:59.265Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.265Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.265Z",
+      "bsdEventId": "207112",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "den.1-401874499",
@@ -714657,14 +716736,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:59.244Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:27.391Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "11550",
+            "teamId": 3120,
             "team": "Odense Boldklub",
             "statistics": [
               {
@@ -714919,11 +716998,67 @@
                   "displayValue": "24",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 14,
+                "displayValue": "14",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 55,
+                "displayValue": "55",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.02,
+                "displayValue": "1.02",
+                "sourceProvider": "BSD"
               }
             ]
           },
           {
-            "teamId": "3153",
+            "teamId": 1376,
             "team": "Viborg FF",
             "statistics": [
               {
@@ -715178,6 +717313,62 @@
                   "displayValue": "33",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 45,
+                "displayValue": "45",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.37,
+                "displayValue": "1.37",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -715467,12 +717658,17 @@
             "period": 2,
             "text": "Adam Kleis-Kristoffersen (Viborg FF) Substitution at 87'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.833Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:50:59.244Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.244Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.244Z",
+      "bsdEventId": "221555",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
     },
     {
       "id": "swe.1-401842878",
@@ -794506,14 +796702,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:51:01.058Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:27.391Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "607",
+            "teamId": 1374,
             "team": "Silkeborg IF",
             "statistics": [
               {
@@ -794768,6 +796964,62 @@
                   "displayValue": "27",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 16,
+                "displayValue": "16",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 48,
+                "displayValue": "48",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.88,
+                "displayValue": "0.88",
+                "sourceProvider": "BSD"
               }
             ]
           },
@@ -795029,6 +797281,68 @@
                 }
               }
             ]
+          },
+          {
+            "teamId": 1370,
+            "team": "Lyngby",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 52,
+                "displayValue": "52",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.17,
+                "displayValue": "0.17",
+                "sourceProvider": "BSD"
+              }
+            ]
           }
         ],
         "playerStatistics": [
@@ -795288,12 +797602,17 @@
             "period": 2,
             "text": "Nemanja Nedic (Lyngby Boldklub) Substitution at 90'+1'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.833Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.959Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:51:01.058Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.058Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.058Z",
+      "bsdEventId": "221557",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
     },
     {
       "id": "arg.1-401841670",
@@ -969298,14 +971617,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:51:05.109Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "620",
+            "teamId": 141,
             "team": "SK Brann",
             "statistics": [
               {
@@ -969560,6 +971879,62 @@
                   "displayValue": "30",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 15,
+                "displayValue": "15",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 33,
+                "displayValue": "33",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.6,
+                "displayValue": "1.6",
+                "sourceProvider": "BSD"
               }
             ]
           },
@@ -969819,6 +972194,68 @@
                   "displayValue": "18",
                   "label": "Clearances"
                 }
+              }
+            ]
+          },
+          {
+            "teamId": 2077,
+            "team": "Molde FK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 17,
+                "displayValue": "17",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 67,
+                "displayValue": "67",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 3.47,
+                "displayValue": "3.47",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -970206,12 +972643,17 @@
             "period": 2,
             "text": "Thore Baardsen Pedersen (SK Brann) Yellow Card at 90'+2'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.833Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:51:05.109Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.109Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.109Z",
+      "bsdEventId": "207105",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "aut.1-401881761",
@@ -975477,14 +977919,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:51:05.247Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:27.391Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "11550",
+            "teamId": 3120,
             "team": "Odense Boldklub",
             "statistics": [
               {
@@ -975739,11 +978181,67 @@
                   "displayValue": "23",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 20,
+                "displayValue": "20",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 12,
+                "displayValue": "12",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 48,
+                "displayValue": "48",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.05,
+                "displayValue": "2.05",
+                "sourceProvider": "BSD"
               }
             ]
           },
           {
-            "teamId": "607",
+            "teamId": 1374,
             "team": "Silkeborg IF",
             "statistics": [
               {
@@ -975998,6 +978496,62 @@
                   "displayValue": "20",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 6,
+                "displayValue": "6",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 52,
+                "displayValue": "52",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.39,
+                "displayValue": "0.39",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -976315,12 +978869,17 @@
             "period": 2,
             "text": "Mikkel Øxenberg (Silkeborg IF) Substitution at 89'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.833Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:51:05.247Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.247Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.247Z",
+      "bsdEventId": "221549",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
     },
     {
       "id": "den.1-401874491",
@@ -976340,14 +978899,14 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:51:05.333Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:27.391Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
         "teamStatistics": [
           {
-            "teamId": "3153",
+            "teamId": 1376,
             "team": "Viborg FF",
             "statistics": [
               {
@@ -976602,11 +979161,67 @@
                   "displayValue": "15",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 22,
+                "displayValue": "22",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 6,
+                "displayValue": "6",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 55,
+                "displayValue": "55",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 3.19,
+                "displayValue": "3.19",
+                "sourceProvider": "BSD"
               }
             ]
           },
           {
-            "teamId": "3585",
+            "teamId": 3444,
             "team": "AC Horsens",
             "statistics": [
               {
@@ -976861,6 +979476,62 @@
                   "displayValue": "37",
                   "label": "Clearances"
                 }
+              },
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 2,
+                "displayValue": "2",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 16,
+                "displayValue": "16",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 45,
+                "displayValue": "45",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 0.7,
+                "displayValue": "0.7",
+                "sourceProvider": "BSD"
               }
             ]
           }
@@ -977122,12 +979793,17 @@
             "period": 2,
             "text": "Fallou Sene (AC Horsens) Substitution at 87'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.833Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:51:05.333Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.333Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.333Z",
+      "bsdEventId": "221551",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
     },
     {
       "id": "sco.1-401878349",
@@ -1024677,8 +1027353,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:51:06.391Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -1025200,6 +1027876,130 @@
                 }
               }
             ]
+          },
+          {
+            "teamId": 2080,
+            "team": "Aalesunds FK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 17,
+                "displayValue": "17",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 16,
+                "displayValue": "16",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 36,
+                "displayValue": "36",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.71,
+                "displayValue": "1.71",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 2085,
+            "team": "Sandefjord Fotball",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 19,
+                "displayValue": "19",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 9,
+                "displayValue": "9",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 12,
+                "displayValue": "12",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 7,
+                "displayValue": "7",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 64,
+                "displayValue": "64",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 3.06,
+                "displayValue": "3.06",
+                "sourceProvider": "BSD"
+              }
+            ]
           }
         ],
         "playerStatistics": [
@@ -1025599,12 +1028399,17 @@
             "period": 2,
             "text": "Endre Osenbroch (Aalesund) Yellow Card at 90'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.832Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.967Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:51:06.391Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.391Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.391Z",
+      "bsdEventId": "207100",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "gre.1-401896738",
@@ -1063040,8 +1065845,8 @@
       "markets": [],
       "archived": true,
       "statistics": {
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:51:07.224Z",
+        "source": "ESPN public soccer summary API + BSD",
+        "fetchedAt": "2026-11-30T17:21:33.465Z",
         "available": true,
         "statisticsStatus": "available",
         "playerDataStatus": "available",
@@ -1063563,6 +1066368,130 @@
                 }
               }
             ]
+          },
+          {
+            "teamId": 410,
+            "team": "Fredrikstad FK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 15,
+                "displayValue": "15",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 5,
+                "displayValue": "5",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 13,
+                "displayValue": "13",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 49,
+                "displayValue": "49",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 1.46,
+                "displayValue": "1.46",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 2078,
+            "team": "Rosenborg BK",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 18,
+                "displayValue": "18",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 10,
+                "displayValue": "10",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 51,
+                "displayValue": "51",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.35,
+                "displayValue": "2.35",
+                "sourceProvider": "BSD"
+              }
+            ]
           }
         ],
         "playerStatistics": [
@@ -1063878,12 +1066807,17 @@
             "period": 2,
             "text": "Dávid Duris (Rosenborg) Substitution at 90'+4'"
           }
+        ],
+        "sourceProviders": [
+          "BSD"
         ]
       },
       "firstSeenAt": "2026-11-29T23:31:33.832Z",
       "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
       "lastStatisticsAttemptAt": "2026-11-30T05:51:07.224Z",
-      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.224Z"
+      "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.224Z",
+      "bsdEventId": "207102",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
     },
     {
       "id": "sco.1-401878347",
@@ -1097299,9 +1100233,147 @@
       "winner": "home",
       "markets": [],
       "archived": true,
-      "statistics": null,
+      "statistics": {
+        "source": "BSD",
+        "sourceProviders": [
+          "BSD"
+        ],
+        "fetchedAt": "2026-11-30T17:21:27.391Z",
+        "available": true,
+        "statisticsStatus": "available",
+        "teamStatistics": [
+          {
+            "teamId": 1370,
+            "team": "Lyngby",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 15,
+                "displayValue": "15",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 8,
+                "displayValue": "8",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 12,
+                "displayValue": "12",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 1,
+                "displayValue": "1",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 51,
+                "displayValue": "51",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.72,
+                "displayValue": "2.72",
+                "sourceProvider": "BSD"
+              }
+            ]
+          },
+          {
+            "teamId": 1373,
+            "team": "Randers FC",
+            "statistics": [
+              {
+                "name": "total_shots",
+                "abbreviation": "S",
+                "value": 20,
+                "displayValue": "20",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "shots_on_target",
+                "abbreviation": "SOT",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "fouls",
+                "abbreviation": "F",
+                "value": 12,
+                "displayValue": "12",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "corner_kicks",
+                "abbreviation": "COR",
+                "value": 4,
+                "displayValue": "4",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "yellow_cards",
+                "abbreviation": "YC",
+                "value": 3,
+                "displayValue": "3",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "red_cards",
+                "abbreviation": "RC",
+                "value": 0,
+                "displayValue": "0",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "ball_possession",
+                "abbreviation": "POS",
+                "value": 49,
+                "displayValue": "49",
+                "sourceProvider": "BSD"
+              },
+              {
+                "name": "xg.actual",
+                "abbreviation": "xG",
+                "value": 2.23,
+                "displayValue": "2.23",
+                "sourceProvider": "BSD"
+              }
+            ]
+          }
+        ],
+        "playerStatistics": [],
+        "playerEvents": []
+      },
       "firstSeenAt": "2026-11-29T23:31:33.832Z",
-      "lastUpdatedAt": "2026-11-29T23:43:13.756Z"
+      "lastUpdatedAt": "2026-11-29T23:43:13.756Z",
+      "bsdEventId": "221548",
+      "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:27.391Z"
     },
     {
       "id": "ger.2-401885068",

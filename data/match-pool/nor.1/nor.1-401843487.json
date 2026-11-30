@@ -16,14 +16,14 @@
   "markets": [],
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T05:50:50.853Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-11-30T17:21:33.465Z",
     "available": true,
     "statisticsStatus": "available",
     "playerDataStatus": "available",
     "teamStatistics": [
       {
-        "teamId": "6672",
+        "teamId": 2079,
         "team": "Kristiansund BK",
         "statistics": [
           {
@@ -278,6 +278,62 @@
               "displayValue": "36",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 19,
+            "displayValue": "19",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 8,
+            "displayValue": "8",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 12,
+            "displayValue": "12",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 39,
+            "displayValue": "39",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 2.36,
+            "displayValue": "2.36",
+            "sourceProvider": "BSD"
           }
         ]
       },
@@ -537,6 +593,68 @@
               "displayValue": "38",
               "label": "Clearances"
             }
+          }
+        ]
+      },
+      {
+        "teamId": 2085,
+        "team": "Sandefjord Fotball",
+        "statistics": [
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 14,
+            "displayValue": "14",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 15,
+            "displayValue": "15",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 8,
+            "displayValue": "8",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 61,
+            "displayValue": "61",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.12,
+            "displayValue": "1.12",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -854,10 +972,15 @@
         "period": 2,
         "text": "Júlíus Júlíusson (Kristiansund BK) Substitution at 90'"
       }
+    ],
+    "sourceProviders": [
+      "BSD"
     ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
   "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
   "lastStatisticsAttemptAt": "2026-11-30T05:50:50.853Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.853Z"
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.853Z",
+  "bsdEventId": "207119",
+  "lastBsdStatisticsAttemptAt": "2026-11-30T17:21:33.465Z"
 }
