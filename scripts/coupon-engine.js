@@ -22,7 +22,7 @@
   }
 
   function marketId(row) {
-    const key = normalize(row.marketKey || row.market_key || row.source_market_key || row.key || "");
+    const key = normalize(row.marketKey || row.market_key || row.source_market_key || row.key || "").replace(/\\s/g, "");
     const name = normalize(row.market || row.marketName || row.name || "");
     const selection = normalize(row.selection || row.pick?.selection || row.outcome || "");
     const point = Number(row.point ?? row.line);
@@ -30,7 +30,7 @@
     if (key.includes("bothhalvesbtts") || name.includes("her iki yarida") && (name.includes("kg") || name.includes("karsilikli gol"))) return "both_halves_btts";
     if (["bttsh1","bttsfirsthalf"].includes(key) || name.includes("ilk yari karsilikli gol") || name.includes("ilk yari kg")) return "first_half_btts";
     if ((key.includes("correctscoreh1") || name.includes("ilk yari")) && /diger|other/.test(selection + " " + name)) return "first_half_correct_score_other";
-    if (key.includes("firsthalftotalgoals") || name.includes("ilk yari toplam gol") || name.includes("ilk yari gol var")) {
+    if (key.includes("firsthalftotalgoals") || key.includes("totalsh1") || key.includes("h1totalgoals") || name.includes("ilk yari toplam gol") || name.includes("ilk yari gol var")) {
       if (/^(1|2)$/.test(selection) || /^(over|ust) ?(0.5|1.5)?$/.test(selection) || point === 0.5 || point === 1.5) return "first_half_goal_1_2";
     }
     if ((key.includes("totalgoals6") || key.includes("totalgoals55") || point === 5.5 || name.includes("+6 gol") || selection.includes("6 gol")) && /^(over|ust|var)/.test(selection)) return "over_6_goals";
@@ -38,7 +38,7 @@
   }
 
   function probability(row) {
-    const raw = row.probability ?? row.modelProbability ?? row.model_probability ?? row.pick?.probability ?? row.pick?.modelProbability ?? row.pick?.model_probability;
+    const raw = row.probability ?? row.modelProbability ?? row.model_probability ?? row.marketProbability ?? row.market_probability ?? row.pick?.probability ?? row.pick?.modelProbability ?? row.pick?.model_probability ?? row.pick?.marketProbability;
     const n = Number(raw);
     if (!Number.isFinite(n)) return null;
     const p = n > 1 ? n / 100 : n;
