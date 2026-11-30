@@ -49,6 +49,15 @@ assert.match(html, /const modelMarkets = markets\.filter\(market => !market\.isO
 assert.match(html, /Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir/, "Gerçek bahis seçenekleri açıklaması eksik.");
 assert.match(html, /getMarkets\(match\)\.filter\(market => market\.isOddsOnly\)\.reduce/, "Maç kartında pazar değil bahis seçeneği sayısı gösterilmeli.");
 assert.match(html, /realName\.startsWith\("over"\) \|\| realName\.startsWith\("ust"\)/, "Üst bahis seçenekleri Türkçe normalizasyonda Alt olarak gösterilmemeli.");
+
+const botOverviewStart = html.indexOf('<section class="bot-overview">');
+const botOverviewEnd = html.indexOf("${playerInsightHtml}", botOverviewStart);
+assert.ok(botOverviewStart >= 0 && botOverviewEnd > botOverviewStart, "Bot tercih alanı bulunamadı.");
+const botOverviewMarkup = html.slice(botOverviewStart, botOverviewEnd);
+assert.match(botOverviewMarkup, /BOTUN SON SEÇİMİ/, "Bot ekranında her pazar için son seçim etiketi gösterilmeli.");
+assert.doesNotMatch(botOverviewMarkup, /bot-overview-prob|bot-overview-risk|modelProbability|riskPercent/, "Bot tercih ekranında alt alta olasılık ve risk yüzdeleri gösterilmemeli.");
+assert.match(botOverviewMarkup, /SON SEÇİM YOK/, "Seçim üretilemeyen pazarlarda durum açıkça gösterilmeli.");
+
 assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
