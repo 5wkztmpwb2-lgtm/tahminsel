@@ -89,8 +89,10 @@ function audit(latestData, leagueData, now = Date.now()) {
     missingLeagueNameCount: missingLeague.length,
     missingCountryCount: missingCountry.length,
     countryMismatchCount: countryMismatch.length,
-    unresolvedLeagueCount: unresolvedSlugs.size,
-    unresolvedLeagueSlugs: [...unresolvedSlugs.entries()].sort((a,b) => b[1]-a[1]).slice(0,40).map(([slug,fixtures])=>({slug,fixtures})),
+    metadataCompleteFixtureCount: fixtures.length - missingLeague.length - missingCountry.length,
+    metadataCompletePercent: fixtures.length ? Number(((fixtures.length - missingLeague.length - missingCountry.length) * 100 / fixtures.length).toFixed(2)) : 0,
+    unconfiguredLeagueCount: unresolvedSlugs.size,
+    unconfiguredLeagueSlugs: [...unresolvedSlugs.entries()].sort((a,b) => b[1]-a[1]).slice(0,40).map(([slug,fixtures])=>({slug,fixtures})),
     countryCounts: Object.fromEntries([...countryCounts.entries()].sort((a,b)=>a[0].localeCompare(b[0],"tr"))),
     examples: {
       missingLeague: missingLeague.slice(0,15),
