@@ -176,12 +176,17 @@ async function main() {
             const body = result.text.trim();
             let parsed = null;
             try { parsed = JSON.parse(body); } catch (_) {}
+            const eventDetail = parsed?.data?.findEventById || null;
             console.log("LINEUP_GRAPHQL", JSON.stringify({
               projectId,
               status: result.status,
               bytes: Buffer.byteLength(body),
               dataKeys: Object.keys(parsed?.data || {}),
-              sample: body.slice(0, 260)
+              eventKeys: Object.keys(eventDetail || {}),
+              participants: (eventDetail?.eventParticipants || []).slice(0, 2).map(item => ({
+                keys: Object.keys(item || {}),
+                sample: JSON.stringify(item).slice(0, 700)
+              }))
             }));
           } catch (error) {
             console.log("LINEUP_GRAPHQL_ERROR", projectId, error.message);
