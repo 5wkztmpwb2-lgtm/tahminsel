@@ -106,8 +106,19 @@ function extractHalfTimeScore(detail) {
     const result = pair(candidate);
     if (result) return result;
   }
-  const flatHome = number(root.home_score_ht ?? root.home_ht_score ?? root.home_score_half_time ?? root.ht_home);
-  const flatAway = number(root.away_score_ht ?? root.away_ht_score ?? root.away_score_half_time ?? root.ht_away);
+  const firstHalf = root.first_half || root.firstHalf;
+  if (firstHalf?.home && firstHalf?.away) {
+    const home = number(firstHalf.home.goals ?? firstHalf.home.score ?? firstHalf.home.goals_scored);
+    const away = number(firstHalf.away.goals ?? firstHalf.away.score ?? firstHalf.away.goals_scored);
+    if (home !== null && away !== null) return { ht_home: home, ht_away: away };
+  }
+  if (Array.isArray(root.scores)) {
+    const half = root.scores.find(item => /half|ht/i.test(String(item.period || item.type || item.name || "")));
+    const result = pair(half);
+    if (result) return result;
+  }
+  const flatHome = number(root.home_score_ht ?? root.home_ht_score ?? root.home_score_half_time ?? root.home_score_halftime ?? root.home_halftime_score ?? root.ht_home);
+  const flatAway = number(root.away_score_ht ?? root.away_ht_score ?? root.away_score_half_time ?? root.away_score_halftime ?? root.away_halftime_score ?? root.ht_away);
   return flatHome !== null && flatAway !== null ? { ht_home: flatHome, ht_away: flatAway } : null;
 }
 function statsFields(payload) {
