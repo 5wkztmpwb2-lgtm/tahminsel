@@ -377,7 +377,7 @@ const matches=[...(latest.matches||[]),...(archive.matches||[]),...candidateMatc
 const byId=new Map(matches.map(m=>[String(m.id),m]));
 const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
 const repairedHistoricalNesineMarketNames=repairNesineSnapshotMarketNames(file.snapshots,oddsData.results||[]);
-const PICK_CUTOFF_MS=12*60*60*1000;
+const PICK_CUTOFF_MS=0; // Başlamamış tüm maçlarda, başlama saatine bakılmaksızın tercih üret.
 let created=0,settled=0,skippedInsideCutoff=0;
 for(const m of candidateMatches){
  if(m.completed||!m.id||!m.home||!m.away)continue;
