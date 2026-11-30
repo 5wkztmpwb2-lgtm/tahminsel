@@ -376,18 +376,36 @@ function extractPlayerStatistics(summary) {
 
   // ESPN futbol özetlerinde oyuncu maç kadrosu çoğu zaman boxscore.players
   // yerine rosters alanında gelir. İlk 11 ve oyuna giren yedekler burada.
-  const rosters = Array.isArray(summary.rosters) ? summary.rosters : [];
-  for (let teamIndex = 0; teamIndex < rosters.length; teamIndex++) {
-    const rosterGroup = rosters[teamIndex] || {};
+  const rawRosters = summary.rosters;
+  const rosterGroups = Array.isArray(rawRosters)
+    ? rawRosters.map((group, index) => ({
+        group,
+        side: index === 0 ? "home" : "away"
+      }))
+    : Object.entries(rawRosters || {}).map(([key, group]) => ({
+        group,
+        side: /away|visitor/i.test(key) ? "away" : /home|host/i.test(key) ? "home" : null
+      })).filter(item => item.group && typeof item.group === "object");
+  for (let teamIndex = 0; teamIndex < rosterGroups.length; teamIndex++) {
+    const rosterGroup = rosterGroups[teamIndex].group || {};
+    const side = rosterGroups[teamIndex].side || (teamIndex === 0 ? "home" : "away");
     const formTeam = summary.boxscore?.form?.[teamIndex]?.team;
     const boxTeam = summary.boxscore?.teams?.[teamIndex]?.team;
     const competitor = summary.header?.competitions?.[0]?.competitors?.find(item =>
-      item.homeAway === (teamIndex === 0 ? "home" : "away")
+      item.homeAway === side
     );
-    const teamName = formTeam?.displayName || boxTeam?.displayName ||
-      competitor?.team?.displayName || (teamIndex === 0 ? summary.__match?.home : summary.__match?.away) || "";
+    const teamName = rosterGroup.team?.displayName || rosterGroup.team?.name ||
+      formTeam?.displayName || boxTeam?.displayName ||
+      competitor?.team?.displayName || (side === "home" ? summary.__match?.home : summary.__match?.away) || "";
+    const rosterEntries = Array.isArray(rosterGroup.roster)
+      ? rosterGroup.roster
+      : Array.isArray(rosterGroup.athletes)
+        ? rosterGroup.athletes
+        : Array.isArray(rosterGroup.players)
+          ? rosterGroup.players
+          : [];
 
-    for (const entry of rosterGroup.roster || []) {
+    for (const entry of rosterEntries) {
       const athlete = entry.athlete || {};
       const stats = Array.isArray(entry.stats) ? entry.stats.map(item => ({
         name: item.name || item.label || "",
