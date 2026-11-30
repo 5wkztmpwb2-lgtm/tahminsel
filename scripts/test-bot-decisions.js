@@ -667,7 +667,31 @@ assert.equal(genericMarket[0].marketOddsFallback, true);
 assert.equal(genericMarket[0].sourceProvider, "Nesine");
 assert.ok(Bot.analyzeMarkets(genericMarket)[0].pick);
 
-// 20. Aynı pazar farklı sağlayıcılarda ayrı kararlar olarak kalmalı.
+// 20. Bilinen maç sonucu pazarı model yokken de takım isimleriyle eşleşmeli.
+const genericResult = Bot.joinModelAndOdds([], {
+  results: [{
+    sourceProvider: "iddaa",
+    league: "eng.1",
+    match: "Arsenal - Manchester City",
+    bookmakers: [{
+      name: "iddaa.com",
+      markets: [{
+        key: "h2h_3_way",
+        name: "1x2",
+        outcomes: [
+          { name: "Arsenal", price: 1.8 },
+          { name: "Draw", price: 3.4 },
+          { name: "Manchester City", price: 4.2 }
+        ]
+      }]
+    }]
+  }]
+}, match);
+assert.equal(genericResult.length, 1);
+assert.equal(genericResult[0].category, "Maç Sonucu");
+assert.ok(["Ev Sahibi","Beraberlik","Deplasman"].includes(Bot.analyzeMarkets(genericResult)[0].pick.selection));
+
+// 21. Aynı pazar farklı sağlayıcılarda ayrı kararlar olarak kalmalı.
 const splitSources = Bot.joinModelAndOdds([], {
   results: ["Nesine", "iddaa"].map((provider, index) => ({
     sourceProvider: provider,
@@ -690,5 +714,5 @@ const splitDecisions = Bot.analyzeMarkets(splitSources);
 assert.equal(splitDecisions.length, 2);
 assert.deepEqual(splitDecisions.map(item => item.sourceProvider).sort(), ["Nesine", "iddaa"]);
 
-console.log("BAŞARILI: 27 bot kontrolü tamamlandı.");
+console.log("BAŞARILI: 28 bot kontrolü tamamlandı.");
 
