@@ -44,5 +44,6 @@ assert.equal(fallbackHealthy.overallStatus, "success", "Maçkolik 403 olursa sa�
 assert.equal(fallbackHealthy.sources[0].status, "warning");
 assert.match(fallbackHealthy.sources[0].detail, /403/);
 assert.equal(fallbackHealthy.sources[1].status, "success");
+assert.equal(fallbackHealthy.operations.some(item => ["cancelled", "skipped"].includes(item.conclusion)), false, "İptal edilen ve atlanan işlemler son durum listesini kirletmemeli.");
 
 console.log("Tahminsel sistem durumu testleri başarılı.");
