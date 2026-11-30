@@ -2,7 +2,7 @@ name: Tahminsel Gece Yedeği
 on:
   workflow_dispatch:
   schedule:
-    - cron: "30 21 * * *"
+    - cron: "0 21 * * *"
 permissions:
   contents: read
 concurrency:
