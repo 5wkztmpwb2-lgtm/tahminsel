@@ -1,13 +1,13 @@
 # Tahminsel Harici Veri Kaynakları Denetimi
 
-**Denetim zamanı:** 30.11.2026 16:25 UTC  
+**Denetim zamanı:** 30.11.2026 17:22 UTC  
 **Amaç:** Bağlantı/erişim kontrolü. Bu çalışma hiçbir harici veriyi üretim maç havuzuna yazmaz.
 
 ## Sonuçlar
 
 | Kaynak | Deneme | Sonuç | Üretim kararı |
 |---|---|---|---|
-| BSD | Kimlik doğrulamalı API; fikstür, oran ve tamamlanmış maç istatistik örneği | Başarılı. Son rapor 13:56 UTC: 30 etkinlik örneği, genel oran akışında 100 satır; tamamlanmış örnek maçta takım/ilk yarı/ikinci yarı/xG/şut haritası mevcut. Kontrol edilen 15 yaklaşan maçın hiçbirinde oran yayımlanmamış; genel akışta oran var | Fikstür/pazar/oran için tek ana kaynak olarak kalır |
+| BSD | Kimlik doğrulamalı API; fikstür, pazar, oran ve takım istatistikleri | Başarılı. Fikstür/pazar/oran ana kaynağı; ayrıca yalnızca Danimarka Superliga (den.1) ve Norveç Eliteserien (nor.1) için /events/{id}/stats/ üretim zenginleştirmesi etkin. Son eşleştirme: Danimarka 31, Norveç 69 maç; 2.000 takım-istatistik alanı dolduruldu, 25 arşiv maçı zenginleştirildi, 0 istek hatası | Fikstür/pazar/oran ana kaynak; takım istatistiği yalnızca bu iki ligde yedek/tamamlayıcı kaynak |
 | FootyStats | Belgelenmiş demo lig listesi ve 2024/25 EPL maç-istatistik endpoint'i; gerçek hesap anahtarı kontrolü | Lig listesi: HTTP 200, 1.745 kayıt. Maç endpoint'i: HTTP 200, 5 örnek maç; gol, korner, ofsayt, kart, şut, faul, topa sahip olma ve ilk yarı alanları döndü. `FOOTYSTATS_API_KEY` tanımlı değil | Demo örneği yalnızca şema/alan testidir. Beş maçın tamamı normalizer'dan hatasız geçti; 340 oran alanı dışarıda bırakıldı. Maç tarihleri 16–17.08.2024; mevcut arşiv 30.10.2026–05.12.2026 aralığında olduğundan tarihsel kesişim yok ve maç eşleşme oranı ölçülemedi. Dönen oran alanları normalizer tarafından dışlanır; gerçek hesap/plan ve hak kontrolü olmadan üretime alınmayacak |
 | StatsBomb Open Data | Resmî açık veri deposundaki competitions.json | HTTP 200, geçerli JSON, 80 yarışma-sezon kaydı | Tarihsel araştırma/backtest alanı; canlı veri kaynağı değil |
 | API-Football | Resmî durum endpoint'i | Atlandı: `API_FOOTBALL_KEY` tanımlı değil | Anahtar eklenene kadar test bekliyor |
@@ -31,7 +31,7 @@
 - FootyStats normalizer: **PASS**; ev/deplasman yönü korunuyor, ilk yarı ve maç sonu skorları ayrılıyor, eksik değer sıfıra çevrilmiyor ve oran alanları dışarıda bırakılıyor.
 - Ana uygulama otomatik test paketi: **PASS**.
 - Harici kaynak bağlantı denetimi: **PASS** (anahtarsız kaynaklar açıkça atlandı; sayfa erişimi API başarısı olarak sayılmadı).
-- Üretim veri havuzuna yeni sağlayıcı kaydı eklenmedi.
+- BSD takım istatistikleri yalnızca den.1 ve nor.1 için üretime açıldı; lig dışı alan sahipliği kapalı kaldı.
 
 ## Önemli ayrım
 
@@ -43,3 +43,13 @@ HTTP 200 ana sayfa yanıtı, kullanılabilir futbol API'si veya veri lisansı an
 2. Aynı tamamlanmış maçlarda kaynaklar arası alan/oyuncu/maç eşleşme oranını ölçmek.
 3. Her alan ve lig için birincil/yedek kaynak seçmek.
 4. Yalnızca başarılı test ve hak kontrolünden geçen alanları üretime açmak.
+
+
+## 30.11.2026 — Danimarka/Norveç takım istatistiği entegrasyonu
+
+- Open Matchday 2026/27 CSV dosyalarında Danimarka Superliga için 95, Norveç Eliteserien için 105 skor kaydı vardı; ancak bu dosyalardaki ayrıntılı şut, korner, faul, kart ve devre istatistikleri boştu.
+- BSD lig kimlikleri doğrulandı: Danimarka 84, Norveç 54.
+- Son eşleştirme ve istatistik çekimi: Danimarka 31 maç, Norveç 69 maç; toplam 100 maç isteği, 2.000 alan doldurma ve 25 arşiv maçı zenginleştirme. İstek hatası: 0.
+- Takım yönü (ev/deplasman), gerçek sıfır ve bilinmeyen null değerleri korunur. Mevcut dolu Open Matchday değerleri BSD ile ezilmez.
+- Entegrasyon 24 saatlik tekrar deneme aralığı kullanır; her 6 saatlik işte aynı maçlar tekrar sorgulanmaz.
+- Norveç 1. Division, Norveç 3. Division, İsveç Superettan, Hollanda Tweede Divisie ve İngiltere Women's Super League için aynı kapsam doğrulanmadı; bunlar otomatik olarak BSD istatistik kaynağına açılmadı.
