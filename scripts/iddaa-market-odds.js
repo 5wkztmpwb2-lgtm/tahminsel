@@ -164,6 +164,7 @@ async function main() {
         iddaaEventId: String(event.i),
         sourceProvider: "iddaa",
         league: country ? country + " · " + leagueName : leagueName,
+        leagueName: competition?.n || competition?.sn || null,
         ...(country ? { country } : {}),
         leagueSlug: "iddaa-" + (event.ci || slug(leagueName)),
         home: event.hn,
@@ -180,6 +181,11 @@ async function main() {
       addedFixtures++;
     } else {
       match.iddaaEventId = String(event.i);
+      const resolvedCountry = countryOfCompetition(competition);
+      if (!match.country && resolvedCountry) match.country = resolvedCountry;
+      if (!match.leagueName && (competition?.n || competition?.sn)) {
+        match.leagueName = competition.n || competition.sn;
+      }
     }
     const eventId = String(event.i);
     const previous = resultMap.get("iddaa|" + eventId);
