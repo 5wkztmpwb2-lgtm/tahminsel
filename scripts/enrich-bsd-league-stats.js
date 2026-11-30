@@ -238,8 +238,8 @@ function providerLeagueMatch(provider, config) {
   const n = normalize(name);
   if (config.slug === "den.1") return c.includes("denmark") && n.includes("superliga");
   if (config.slug === "nor.1") return c.includes("norway") && n === "eliteserien";
-  if (config.slug === "nor.2") return c.includes("norway") && (n.includes("obosligaen") || n.includes("1division") || n.includes("division1") || n.includes("firstdivision"));
-  if (config.slug === "nor.3") return c.includes("norway") && (n.includes("3division") || n.includes("3rddivision") || n.includes("thirddivision"));
+  if (config.slug === "nor.2") return c.includes("norway") && (n.includes("obosligaen") || n.includes("1division") || n.includes("1divisjon") || n.includes("division1") || n.includes("firstdivision"));
+  if (config.slug === "nor.3") return c.includes("norway") && (n.includes("2division") || n.includes("2divisjon") || n.includes("division2") || n.includes("seconddivision") || n.includes("postnordligaen") || n.includes("3division") || n.includes("3rddivision") || n.includes("thirddivision"));
   if (config.slug === "swe.2") return c.includes("sweden") && n.includes("superettan");
   if (config.slug === "ned.2") return c.includes("netherlands") && (n.includes("eerstedivisie") || n.includes("keukenkampioendivisie"));
   if (config.slug === "por.2") return c.includes("portugal") && (n.includes("ligaportugal2") || n.includes("segundaliga") || n.includes("segunda"));
