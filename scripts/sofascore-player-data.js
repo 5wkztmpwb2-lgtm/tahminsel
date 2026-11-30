@@ -88,10 +88,10 @@ async function runPool(items, worker) {
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, runOne));
   return { results, errors };
 }
-function simplifyPlayers(lineups) {
+function simplifyPlayers(lineups, fixture) {
   const output = [];
   for (const side of ["home", "away"]) {
-    const team = lineups?.[side]?.team?.name || lineups?.[side]?.name || "";
+    const team = lineups?.[side]?.team?.name || lineups?.[side]?.name || (side === "home" ? fixture?.home : fixture?.away) || "";
     for (const entry of lineups?.[side]?.players || []) {
       const player = entry.player || entry;
       const stats = entry.statistics || {};
@@ -187,7 +187,7 @@ async function main() {
       fetchedAt: new Date().toISOString(),
       lineupsAvailable: !lineups._error && Boolean(lineups.home || lineups.away),
       incidentsAvailable: !incidents._error && Array.isArray(incidents.incidents),
-      players: simplifyPlayers(lineups),
+      players: simplifyPlayers(lineups, pair.fixture),
       incidents: simplifyIncidents(incidents),
       errors: [lineups._error, incidents._error].filter(Boolean)
     };
