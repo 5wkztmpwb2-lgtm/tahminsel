@@ -10,6 +10,7 @@ const OUTPUT_FILE = path.join(DATA, "sofascore-archive.json");
 const DAYS_BACK = 14;
 const DAYS_AHEAD = 1;
 const CONCURRENCY = 3;
+const SOFASCORE_BASES = ["https://api.sofascore.com/api/v1", "https://www.sofascore.com/api/v1"];
 
 function readJSON(file, fallback) {
   if (!fs.existsSync(file)) return fallback;
@@ -49,24 +50,28 @@ function sameTeam(a, b) {
   ];
   return aliases.some(pair => pair.includes(x) && pair.includes(y));
 }
-async function getJSON(url) {
+async function getJSON(endpoint) {
   let error;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const response = await fetch(url, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (compatible; Tahminsel/1.0; +https://5wkztmpwb2-lgtm.github.io/tahminsel/)",
-          "Accept": "application/json, text/plain, */*",
-          "Referer": "https://www.sofascore.com/",
-          "Origin": "https://www.sofascore.com"
-        },
-        signal: AbortSignal.timeout(15000)
-      });
-      if (!response.ok) throw new Error("SofaScore HTTP " + response.status);
-      return await response.json();
-    } catch (e) {
-      error = e;
-      if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 800));
+  for (const base of SOFASCORE_BASES) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const url = endpoint.startsWith("http") ? endpoint : base + endpoint;
+        const response = await fetch(url, {
+          headers: {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Referer": "https://www.sofascore.com/",
+            "Origin": "https://www.sofascore.com",
+            "Cache-Control": "no-cache"
+          },
+          signal: AbortSignal.timeout(12000)
+        });
+        if (!response.ok) throw new Error("SofaScore HTTP " + response.status);
+        return await response.json();
+      } catch (e) {
+        error = e;
+        if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 600));
+      }
     }
   }
   throw error;
@@ -138,7 +143,7 @@ async function main() {
 
   const scheduleResults = await runPool(dates, async date => {
     await new Promise(resolve => setTimeout(resolve, 180));
-    const data = await getJSON("https://www.sofascore.com/api/v1/sport/football/scheduled-events/" + date);
+    const data = await getJSON("/sport/football/scheduled-events/" + date);
     return { date, events: data.events || [] };
   });
 
@@ -168,7 +173,7 @@ async function main() {
 
   const fetched = await runPool(candidates, async ([id, pair]) => {
     await new Promise(resolve => setTimeout(resolve, 250));
-    const base = "https://www.sofascore.com/api/v1/event/" + encodeURIComponent(id);
+    const base = "/event/" + encodeURIComponent(id);
     const [lineups, incidents] = await Promise.all([
       getJSON(base + "/lineups").catch(error => ({ _error: error.message })),
       getJSON(base + "/incidents").catch(error => ({ _error: error.message }))
