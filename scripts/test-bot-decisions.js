@@ -638,5 +638,52 @@ for (const [name, key] of [
   assert.ok(Bot.analyzeMarkets(connected)[0].pick, name + " için tek tercih üretilmeli.");
 }
 
-console.log("BAŞARILI: 25 bot kontrolü tamamlandı.");
+// 19. Model tanımı olmayan tüm sağlayıcı pazarları için piyasa-kökenli seçim üret.
+const genericMarket = Bot.joinModelAndOdds([], {
+  results: [{
+    sourceProvider: "Nesine",
+    league: "eng.1",
+    match: "Arsenal - Manchester City",
+    bookmakers: [{
+      name: "Nesine",
+      markets: [{
+        key: "nesine_market_777",
+        name: "Özel İstatistik Pazarı",
+        outcomes: [
+          { name: "1", price: 1.8, point: 0.5 },
+          { name: "2", price: 2.2, point: 0.5 }
+        ]
+      }]
+    }]
+  }]
+}, match);
+assert.equal(genericMarket.length, 1);
+assert.equal(genericMarket[0].marketOddsFallback, true);
+assert.equal(genericMarket[0].sourceProvider, "Nesine");
+assert.ok(Bot.analyzeMarkets(genericMarket)[0].pick);
+
+// 20. Aynı pazar farklı sağlayıcılarda ayrı kararlar olarak kalmalı.
+const splitSources = Bot.joinModelAndOdds([], {
+  results: ["Nesine", "iddaa"].map((provider, index) => ({
+    sourceProvider: provider,
+    league: "eng.1",
+    match: "Arsenal - Manchester City",
+    bookmakers: [{
+      name: provider,
+      markets: [{
+        key: "provider_specific_total",
+        name: "Toplam",
+        outcomes: [
+          { name: "Over", price: index ? 2.1 : 1.7, point: 2.5 },
+          { name: "Under", price: index ? 1.7 : 2.1, point: 2.5 }
+        ]
+      }]
+    }]
+  }))
+}, match);
+const splitDecisions = Bot.analyzeMarkets(splitSources);
+assert.equal(splitDecisions.length, 2);
+assert.deepEqual(splitDecisions.map(item => item.sourceProvider).sort(), ["Nesine", "iddaa"]);
+
+console.log("BAŞARILI: 27 bot kontrolü tamamlandı.");
 
