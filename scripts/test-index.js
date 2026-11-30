@@ -126,7 +126,7 @@ assert.ok(iddaaCollector.includes("row.sourceProvider === provider"), "iddaa yal
 assert.ok(iddaaCollector.includes('hasExistingOddsForMatch(odds.results, match, kickoffMs, "iddaa")'), "iddaa kaynak izolasyonu uygulanmalı.");
 
 assert.match(iddaaCollector, /return "iddaa_market_" \+ slug\(n\)/, "İddaa bilinmeyen pazarları type\/subtype nedeniyle birleştirilmemeli.");
-assert.match(html, /markets: \[\.\.\.providerMarkets\.values\(\)\]/, "Sağlayıcı pazarları kendi kaynak kimliğiyle ayrı aktarılmalıdır.");
+assert.ok(html.includes("markets: [...providerMarkets.values()]"), "Sağlayıcı pazarları kendi kaynak kimliğiyle ayrı aktarılmalıdır.");
 assert.match(html, /getOutcomeAnalysis\(market, outcome\)/, "Her bahis seçeneğinde botun yıldızlı yorumu gösterilmeli.");
 assert.match(html, /bot-grade-line/, "Bahis seçeneklerinde yıldız ve karar seviyesi görünmeli.");
 assert.match(html, /grade-green/, "Güçlü seçimler yeşil renkle ayrılmalı.");
