@@ -164,6 +164,30 @@ async function main() {
         checked: Math.min(24, matchIds.length),
         note: "No player-stat entries or ratings found in this sample."
       }));
+      if (playerStatsSample) {
+        for (const projectId of [1, 2]) {
+          try {
+            const lineupUrl = "https://1.ds.lsapp.eu/pq_graphql?_hash=dlie2&eventId=" + encodeURIComponent(playerStatsSample.eventId) + "&projectId=" + projectId;
+            const result = await request(lineupUrl, {
+              "x-fsign": signature,
+              "Accept": "application/json, text/plain, */*",
+              "Referer": BASE + "/en/"
+            });
+            const body = result.text.trim();
+            let parsed = null;
+            try { parsed = JSON.parse(body); } catch (_) {}
+            console.log("LINEUP_GRAPHQL", JSON.stringify({
+              projectId,
+              status: result.status,
+              bytes: Buffer.byteLength(body),
+              dataKeys: Object.keys(parsed?.data || {}),
+              sample: body.slice(0, 260)
+            }));
+          } catch (error) {
+            console.log("LINEUP_GRAPHQL_ERROR", projectId, error.message);
+          }
+        }
+      };
     }
   }
 
