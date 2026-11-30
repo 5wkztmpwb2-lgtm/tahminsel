@@ -140,7 +140,7 @@ const matchListSource = html.slice(
 );
 assert.doesNotMatch(matchListSource, /Oynandı|homeScore|awayScore/, "Oynanmış maç skoru ana listede gösterilmemeli.");
 
-assert.match(html, /Seçim üretilemedi/, "Veri yetersizliğinde sahte tahmin yerine durum gösterilmeli.");
+assert.match(html, /SON SEÇİM YOK/, "Veri yetersizliğinde sahte tahmin yerine durum gösterilmeli.");
 
 
 assert.match(html, /cache:\s*"no-cache"/, "Merkezi lig listesi güncel olmayan tarayıcı önbelleğinden okunabilir.");
