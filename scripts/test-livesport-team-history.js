@@ -27,7 +27,7 @@ async function main() {
     homePath: item.WU, awayPath: item.WV, tournament: item.ZA, date: item.AD
   }));
   const targets = [];
-  const event = events[0];
+  const event = events.find(item => /rosario-central/i.test(item.WU || "")) || events[5] || events[0];
   const graph = await get("https://1.ds.lsapp.eu/pq_graphql?_hash=dlie2&eventId=" + encodeURIComponent(event.AA) + "&projectId=1");
   let graphData = {};
   try { graphData = JSON.parse(graph.body)?.data?.findEventById || {}; } catch {}
