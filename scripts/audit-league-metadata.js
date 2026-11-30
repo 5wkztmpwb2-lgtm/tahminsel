@@ -29,6 +29,20 @@ function clean(value) {
     .replace(/ı/g, "i").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+function teamKey(value) {
+  const name = clean(value).replace(/\s+/g, "");
+  const aliases = {
+    manutd:"manchesterunited", manchesterunitedfc:"manchesterunited",
+    mancity:"manchestercity", spurs:"tottenhamhotspur", tottenham:"tottenhamhotspur",
+    wolves:"wolverhamptonwanderers", westham:"westhamunited", inter:"internazionale",
+    intermilan:"internazionale", bayernmunich:"fcbayernmunchen", psg:"parissaintgermain",
+    ajaxamsterdam:"ajax", psv:"psveindhoven", sportinglisbon:"sportingcp",
+    benfica:"slbenfica", porto:"fcporto", besiktasjk:"besiktas",
+    besiktasjkfootballclub:"besiktas"
+  };
+  return aliases[name] || name;
+}
+
 function audit(latestData, leagueData, now = Date.now()) {
   const leagues = Array.isArray(leagueData.leagues) ? leagueData.leagues : [];
   const matches = Array.isArray(latestData.matches) ? latestData.matches : [];
@@ -61,7 +75,7 @@ function audit(latestData, leagueData, now = Date.now()) {
   const homeHistoryIndex = new Map();
   const awayHistoryIndex = new Map();
   for (const row of allHistoryRows) {
-    const homeKey = clean(row.home), awayKey = clean(row.away);
+    const homeKey = teamKey(row.home), awayKey = teamKey(row.away);
     if (!homeHistoryIndex.has(homeKey)) homeHistoryIndex.set(homeKey, []);
     if (!awayHistoryIndex.has(awayKey)) awayHistoryIndex.set(awayKey, []);
     homeHistoryIndex.get(homeKey).push(row);
@@ -103,12 +117,12 @@ function audit(latestData, leagueData, now = Date.now()) {
     }
     if (slug) leagueCounts.set(slug, (leagueCounts.get(slug) || 0) + 1);
     const targetDate = String(match.date || "").slice(0, 10);
-    const homeKey = clean(match.home), awayKey = clean(match.away);
+    const homeKey = teamKey(match.home), awayKey = teamKey(match.away);
     const homeAll = (homeHistoryIndex.get(homeKey) || []).filter(row => String(row.date) < targetDate);
     const awayAll = (awayHistoryIndex.get(awayKey) || []).filter(row => String(row.date) < targetDate);
     const leagueRows = Array.isArray(latestData.stats_history?.[slug]) ? latestData.stats_history[slug] : [];
-    const homeInLeague = leagueRows.filter(row => clean(row.home) === homeKey && String(row.date) < targetDate);
-    const awayInLeague = leagueRows.filter(row => clean(row.away) === awayKey && String(row.date) < targetDate);
+    const homeInLeague = leagueRows.filter(row => teamKey(row.home) === homeKey && String(row.date) < targetDate);
+    const awayInLeague = leagueRows.filter(row => teamKey(row.away) === awayKey && String(row.date) < targetDate);
     if (homeAll.length && awayAll.length) {
       fixturesWithBothTeamHistory++;
       if (!homeInLeague.length || !awayInLeague.length) fixturesUsingCrossLeagueHistory++;
