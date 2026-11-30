@@ -2,6 +2,8 @@
   "id": "nor.1-401843497",
   "eventId": "401843497",
   "league": "Norveç · Eliteserien",
+  "leagueName": "Eliteserien",
+  "country": "Norveç",
   "leagueSlug": "nor.1",
   "home": "Rosenborg",
   "away": "Molde",
@@ -14,13 +16,13 @@
   "awayScore": 1,
   "winner": "home",
   "markets": [],
+  "completedAt": "2026-11-30T23:42:05.424Z",
+  "archivedAt": "2026-11-30T23:42:05.424Z",
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API + BSD",
-    "fetchedAt": "2026-11-30T17:27:05.806Z",
+    "source": "ESPN public soccer summary API",
+    "fetchedAt": "2026-11-30T23:42:07.930Z",
     "available": true,
-    "statisticsStatus": "available",
-    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "438",
@@ -539,137 +541,761 @@
             }
           }
         ]
-      },
-      {
-        "teamId": 2078,
-        "team": "Rosenborg BK",
-        "statistics": [
-          {
-            "name": "total_shots",
-            "abbreviation": "S",
-            "value": 24,
-            "displayValue": "24",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "shots_on_target",
-            "abbreviation": "SOT",
-            "value": 7,
-            "displayValue": "7",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "fouls",
-            "abbreviation": "F",
-            "value": 11,
-            "displayValue": "11",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "corner_kicks",
-            "abbreviation": "COR",
-            "value": 13,
-            "displayValue": "13",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "yellow_cards",
-            "abbreviation": "YC",
-            "value": 2,
-            "displayValue": "2",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "red_cards",
-            "abbreviation": "RC",
-            "value": 0,
-            "displayValue": "0",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "ball_possession",
-            "abbreviation": "POS",
-            "value": 51,
-            "displayValue": "51",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "xg.actual",
-            "abbreviation": "xG",
-            "value": 3.22,
-            "displayValue": "3.22",
-            "sourceProvider": "BSD"
-          }
-        ]
-      },
-      {
-        "teamId": 2077,
-        "team": "Molde FK",
-        "statistics": [
-          {
-            "name": "total_shots",
-            "abbreviation": "S",
-            "value": 8,
-            "displayValue": "8",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "shots_on_target",
-            "abbreviation": "SOT",
-            "value": 4,
-            "displayValue": "4",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "fouls",
-            "abbreviation": "F",
-            "value": 11,
-            "displayValue": "11",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "corner_kicks",
-            "abbreviation": "COR",
-            "value": 0,
-            "displayValue": "0",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "yellow_cards",
-            "abbreviation": "YC",
-            "value": 2,
-            "displayValue": "2",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "red_cards",
-            "abbreviation": "RC",
-            "value": 0,
-            "displayValue": "0",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "ball_possession",
-            "abbreviation": "POS",
-            "value": 49,
-            "displayValue": "49",
-            "sourceProvider": "BSD"
-          },
-          {
-            "name": "xg.actual",
-            "abbreviation": "xG",
-            "value": 0.52,
-            "displayValue": "0.52",
-            "sourceProvider": "BSD"
-          }
-        ]
       }
     ],
     "playerStatistics": [
       {
-        "team": "Molde",
-        "player": "Kristian Lonebu",
-        "playerId": "415427",
+        "team": "Rosenborg",
+        "player": "Leopold Wahlstedt",
+        "playerId": "272474",
+        "started": true,
+        "minutes": 90,
+        "position": "Goalkeeper",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 3
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Tomas Nemcik",
+        "playerId": "304964",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Left Defender",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Mikkel Konradsen Ceïde",
+        "playerId": "307723",
+        "started": true,
+        "minutes": 85,
+        "position": "Center Right Defender",
+        "subbedInAt": null,
+        "subbedOutAt": 85,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Jonas Svensson",
+        "playerId": "146896",
+        "started": true,
+        "minutes": 90,
+        "position": "Left Back",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Aslak Witry",
+        "playerId": "205159",
+        "started": true,
+        "minutes": 68,
+        "position": "Right Back",
+        "subbedInAt": null,
+        "subbedOutAt": 68,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Ole Selnaes",
+        "playerId": "205636",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Left Midfielder",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 4
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Mads Bomholt",
+        "playerId": "386356",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Midfielder",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Mathias Kjølø",
+        "playerId": "293644",
+        "started": true,
+        "minutes": 85,
+        "position": "Left Midfielder",
+        "subbedInAt": null,
+        "subbedOutAt": 85,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 6
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Noah Sahsah",
+        "playerId": "337029",
+        "started": true,
+        "minutes": 68,
+        "position": "Right Midfielder",
+        "subbedInAt": null,
+        "subbedOutAt": 68,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Emil Konradsen Ceïde",
+        "playerId": "275113",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Left Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 3
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 2
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Amin Chiakha",
+        "playerId": "387488",
+        "started": true,
+        "minutes": 96,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": 96,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Rasmus Sandberg",
+        "playerId": "277211",
         "started": false,
         "minutes": 0,
         "position": "Substitute",
@@ -731,9 +1357,1909 @@
           {
             "name": "totalShots",
             "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Maciej Soboczynski",
+        "playerId": "3108508",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": 96,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
           },
           {
             "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Jonas Mortensen",
+        "playerId": "278152",
+        "started": false,
+        "minutes": 22,
+        "position": "Substitute",
+        "subbedInAt": 68,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Dávid Duris",
+        "playerId": "304963",
+        "started": false,
+        "minutes": 22,
+        "position": "Substitute",
+        "subbedInAt": 68,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Tobias Solheim",
+        "playerId": "341301",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Iver Fossum",
+        "playerId": "186078",
+        "started": false,
+        "minutes": 5,
+        "position": "Substitute",
+        "subbedInAt": 85,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Dino Islamovic",
+        "playerId": "181637",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Mark Mampasi",
+        "playerId": "308983",
+        "started": false,
+        "minutes": 5,
+        "position": "Substitute",
+        "subbedInAt": 85,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Rosenborg",
+        "player": "Jesper Reitan-Sunde",
+        "playerId": "359502",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Mads Myklebust",
+        "playerId": "376500",
+        "started": true,
+        "minutes": 90,
+        "position": "Goalkeeper",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 5
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Fredrik Dahl",
+        "playerId": "359186",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Left Defender",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Sivert Hansen",
+        "playerId": "416561",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Defender",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Mathias Løvik",
+        "playerId": "323788",
+        "started": true,
+        "minutes": 67,
+        "position": "Left Back",
+        "subbedInAt": null,
+        "subbedOutAt": 67,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Halldor Stenevik",
+        "playerId": "240684",
+        "started": true,
+        "minutes": 90,
+        "position": "Right Back",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Sondre Granaas",
+        "playerId": "379152",
+        "started": true,
+        "minutes": 61,
+        "position": "Center Left Midfielder",
+        "subbedInAt": null,
+        "subbedOutAt": 61,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Niklas Odegard",
+        "playerId": "325047",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Midfielder",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Oskar Spiten-Nysæter",
+        "playerId": "360409",
+        "started": true,
+        "minutes": 60,
+        "position": "Left Midfielder",
+        "subbedInAt": null,
+        "subbedOutAt": 60,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 2
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Eirik Hestad",
+        "playerId": "179157",
+        "started": true,
+        "minutes": 45,
+        "position": "Right Midfielder",
+        "subbedInAt": null,
+        "subbedOutAt": 45,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Sander Kilen",
+        "playerId": "361822",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Left Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 4
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Emil Breivik",
+        "playerId": "280801",
+        "started": true,
+        "minutes": 80,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": 80,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Peder Hoel Lervik",
+        "playerId": "320181",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Viktor Larsen",
+        "playerId": "418362",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Daniel Daga",
+        "playerId": "362269",
+        "started": false,
+        "minutes": 45,
+        "position": "Substitute",
+        "subbedInAt": 45,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Mats Daehli",
+        "playerId": "182347",
+        "started": false,
+        "minutes": 29,
+        "position": "Substitute",
+        "subbedInAt": 61,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Caleb Sery",
+        "playerId": "280651",
+        "started": false,
+        "minutes": 10,
+        "position": "Substitute",
+        "subbedInAt": 80,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Birk Risa",
+        "playerId": "255259",
+        "started": false,
+        "minutes": 23,
+        "position": "Substitute",
+        "subbedInAt": 67,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Jalal Abdulai",
+        "playerId": "364995",
+        "started": false,
+        "minutes": 30,
+        "position": "Substitute",
+        "subbedInAt": 60,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Trent Kone-Doherty",
+        "playerId": "342686",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "team": "Molde",
+        "player": "Kristian Lonebu",
+        "playerId": "415427",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
             "value": 0
           }
         ]
@@ -979,21 +3505,11 @@
         "text": "Maciej Soboczynski (Rosenborg) Substitution at 90'+6'"
       }
     ],
-    "sourceProviders": [
-      "BSD"
-    ]
+    "playerDataStatus": "available",
+    "statisticsStatus": "available"
   },
-  "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T20:11:34.567Z",
-  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.959Z",
-  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.959Z",
-  "bsdEventId": "207128",
-  "lastBsdStatisticsAttemptAt": "2026-11-30T17:27:05.806Z",
-  "ht_home": 1,
-  "ht_away": 1,
-  "halfTimeScoreSource": "BSD",
-  "leagueName": "Eliteserien",
-  "country": "Norveç",
-  "completedAt": "2026-11-30T20:11:34.566Z",
-  "archivedAt": "2026-11-30T20:11:34.566Z"
+  "firstSeenAt": "2026-11-30T23:42:05.424Z",
+  "lastUpdatedAt": "2026-11-30T23:42:08.652Z",
+  "lastStatisticsAttemptAt": "2026-11-30T23:42:07.930Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T23:42:07.930Z"
 }
