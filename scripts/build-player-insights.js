@@ -90,7 +90,14 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
   const eventMap = new Map();
   for (const event of [...(sofaData.events || []), ...espnEvents]) {
     if (!event.date || !(event.players?.length || event.incidents?.length)) continue;
-    const key = String(event.id || [event.date, event.home, event.away].join("|"));
+    const fixtureKey = [
+      String(event.date).slice(0, 10),
+      normalize(event.home),
+      normalize(event.away)
+    ].join("|");
+    const key = fixtureKey.replace(/\\|/g, "").length > 10
+      ? fixtureKey
+      : String(event.id || fixtureKey);
     const previous = eventMap.get(key);
     if (!previous) {
       eventMap.set(key, event);
@@ -98,13 +105,32 @@ function buildPlayerInsights(latest, sofaData, espnEvents = []) {
     }
     const players = new Map();
     for (const player of [...(previous.players || []), ...(event.players || [])]) {
-      players.set(String(player.id || normalize(player.name)) + "|" + normalize(player.team), player);
+      const playerKey = normalize(player.name) + "|" + normalize(player.team);
+      const old = players.get(playerKey);
+      players.set(playerKey, old ? {
+        ...old,
+        ...player,
+        id: old.id ?? player.id ?? null,
+        statistics: { ...(old.statistics || {}), ...(player.statistics || {}) }
+      } : player);
+    }
+    const incidents = new Map();
+    for (const incident of [...(previous.incidents || []), ...(event.incidents || [])]) {
+      const incidentKey = [
+        incident.minute ?? incident.time ?? "",
+        normalize(incident.type || incident.incidentType || incident.class),
+        normalize(incident.player),
+        normalize(incident.assist),
+        normalize(incident.team)
+      ].join("|");
+      incidents.set(incidentKey, incident);
     }
     eventMap.set(key, {
       ...previous,
       ...event,
+      id: previous.id || event.id,
       players: [...players.values()],
-      incidents: event.incidents?.length ? event.incidents : previous.incidents || []
+      incidents: [...incidents.values()]
     });
   }
   const events = [...eventMap.values()];
