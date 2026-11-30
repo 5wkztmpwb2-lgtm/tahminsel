@@ -118,7 +118,15 @@ function countryFromLeagueName(value) {
     croatia: "Hırvatistan", hirvatistan: "Hırvatistan", serbia: "Sırbistan", sirbistan: "Sırbistan",
     algeria: "Cezayir", cezayir: "Cezayir", morocco: "Fas", fas: "Fas",
     egypt: "Mısır", misir: "Mısır", uganda: "Uganda", belarus: "Belarus",
-    uruguay: "Uruguay", bulgaria: "Bulgaristan", bulgaristan: "Bulgaristan"
+    uruguay: "Uruguay", bulgaria: "Bulgaristan", bulgaristan: "Bulgaristan",
+    ecuador: "Ekvador", ekvador: "Ekvador", jamaica: "Jamaika", jamaika: "Jamaika",
+    iran: "İran", endonezya: "Endonezya", indonesia: "Endonezya",
+    kuwait: "Kuveyt", kuveyt: "Kuveyt", georgia: "Gürcistan", gurcistan: "Gürcistan",
+    northernireland: "Kuzey İrlanda", kuzeyirlanda: "Kuzey İrlanda",
+    colombia: "Kolombiya", kolombiya: "Kolombiya", bolivia: "Bolivya", bolivya: "Bolivya",
+    zambia: "Zambiya", zambiya: "Zambiya",
+    bosniaandherzegovina: "Bosna-Hersek", bosnahersek: "Bosna-Hersek",
+    chile: "Şili", sili: "Şili"
   };
   for (const [prefix, country] of Object.entries(countries)) {
     if (name === prefix || name.startsWith(prefix)) return country;
