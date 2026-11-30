@@ -34,6 +34,8 @@ jobs:
           node --check scripts/test-archive-metadata.js
           node --check scripts/match-review.js
           node --check scripts/test-match-review.js
+          node --check scripts/match-settlement.js
+          node --check scripts/test-match-settlement.js
           node --check scripts/merge-bsd-fixtures.js
           node --check scripts/test-merge-bsd-fixtures.js
           node --check scripts/enrich-bsd-league-stats.js
@@ -85,6 +87,9 @@ jobs:
 
       - name: Maç sonu bot tercih eşleştirme testleri
         run: node scripts/test-match-review.js
+
+      - name: Maç sonuçlandırma zaman doğrulama testleri
+        run: node scripts/test-match-settlement.js
 
       - name: Takım adı ülke ve lig çözümleme testleri
         run: node scripts/test-team-league-identity.js
