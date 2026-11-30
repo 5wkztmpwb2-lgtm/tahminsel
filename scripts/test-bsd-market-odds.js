@@ -1,6 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
-const { normalizeMarket, toBookmakers } = require("./bsd-market-odds.js");
+const { normalizeMarket, toBookmakers, getAllPaginatedRows } = require("./bsd-market-odds.js");
 const match = { home: "Inter", away: "Milan" };
 
 const cases = [
@@ -83,4 +83,31 @@ const unpricedMarkets = toBookmakers([
 ], match);
 assert.equal(unpricedMarkets[0].markets[0].outcomes[0].price, null);
 
-console.log("BAŞARILI: Çok dilli, bilinmeyen ve oransız BSD seçenekleri kayıpsız normalize edildi.");
+async function testPagination() {
+  const requestedOffsets = [];
+  const result = await getAllPaginatedRows(async (offset, limit) => {
+    requestedOffsets.push({ offset, limit });
+    const start = offset;
+    const end = Math.min(offset + limit, 450);
+    const rows = Array.from({ length: end - start }, (_, i) => ({ id: start + i }));
+    return {
+      data: {
+        count: 450,
+        next: end < 450 ? "https://provider.test/odds/?offset=" + end : null,
+        results: rows
+      },
+      quota: { remaining: 90 - requestedOffsets.length }
+    };
+  });
+  assert.equal(result.rows.length, 450, "Tüm sayfalardaki seçenekler alınmalı.");
+  assert.equal(result.pages, 3);
+  assert.deepEqual(requestedOffsets.map(x => x.offset), [0, 200, 400]);
+  assert.ok(requestedOffsets.every(x => x.limit === 200));
+  assert.equal(result.rows[449].id, 449);
+}
+testPagination().then(() => {
+  console.log("BAŞARILI: Çok dilli, bilinmeyen, oransız ve sayfalanmış BSD seçenekleri kayıpsız alındı.");
+}).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
