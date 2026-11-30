@@ -50,11 +50,34 @@ async function keyed(name, key, url, headers) {
 async function main() {
   const checks = [];
 
-  // Public, documented sample endpoint: validates FootyStats API response shape.
+  // Public documented sample key validates response shape; a real account key is optional.
   checks.push(await request(
     "footyStats_demo",
     "https://api.football-data-api.com/league-list?key=example"
   ));
+  checks.push(await keyed(
+    "footyStats_account",
+    process.env.FOOTYSTATS_API_KEY,
+    "https://api.football-data-api.com/league-list?key=" + encodeURIComponent(process.env.FOOTYSTATS_API_KEY || ""),
+    () => ({})
+  ));
+
+  // Include the latest authenticated BSD health report without exposing odds payloads.
+  try {
+    const bsd = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "bsd-api-health.json"), "utf8"));
+    checks.push({
+      provider: "bsd",
+      status: bsd.authenticated ? "authenticated_report" : "not_authenticated",
+      checkedAt: bsd.checkedAt || null,
+      upcomingEventsSample: bsd.eventsEndpoint?.sampleCount ?? null,
+      globalOddsSample: bsd.globalOddsFeed?.rowCount ?? null,
+      historicalStatsAvailable: Boolean(bsd.historicalMatchCheck?.homeStatsAvailable && bsd.historicalMatchCheck?.awayStatsAvailable),
+      firstHalfAvailable: Boolean(bsd.historicalMatchCheck?.firstHalfAvailable),
+      secondHalfAvailable: Boolean(bsd.historicalMatchCheck?.secondHalfAvailable)
+    });
+  } catch {
+    checks.push({ provider: "bsd", status: "health_report_unavailable" });
+  }
 
   // Public research dataset. Do not mirror it into the production match pool.
   checks.push(await request(
