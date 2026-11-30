@@ -3278,7 +3278,7 @@ function renderPerformance() {
           return '<div class="bot-overview-card"><div class="bot-overview-market">'+safe(group.riskLevel)+'</div><div class="bot-overview-pick">'+rate+'</div><div class="bot-overview-reason">Doğru: '+group.correct+' · Yanlış: '+group.wrong+' · Bekleyen: '+group.pending+'</div><div class="bot-overview-reason">Toplam tercih: '+group.total+'</div></div>';
         }).join("") || '<div class="empty">Risk bazlı başarı verileri ilk model güncellemesinden sonra oluşacak.</div>'}
       </div>
-      <div class="notice">Risk seviyesi, botun model olasılığından türetilir. Kupon kartlarında risk etiketi gösterilmez; performansı burada ayrıca izlenir.</div>
+      <div class="notice">Risk sınıfı botun hesapladığı güven düzeyinden türetilir. Kupon kartlarında risk etiketi gösterilmez; performansı burada ayrıca izlenir.</div>
       <div class="market-browser-heading"><span>PAZAR / ÇİZGİ BAZINDA PERFORMANS</span><b>${settledCount.toLocaleString("tr-TR")} sonuçlanmış tercih</b></div>
       <div class="bot-overview-grid">
         ${sorted.map(group=>{
