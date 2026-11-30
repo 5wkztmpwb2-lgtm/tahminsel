@@ -79,11 +79,16 @@ function countryOf(event) {
     const current = queue.shift();
     if (!current.value || typeof current.value !== "object" || current.depth > 3) continue;
     for (const [key, value] of Object.entries(current.value)) {
-      if (/country|nation|region/i.test(key) && typeof value === "string" && value.trim() && !/^\d+$/.test(value.trim())) {
-        const raw = value.trim();
-        const mapped = codes[raw.toUpperCase()];
-        if (mapped) return mapped;
-        if (!/^[a-z]{2,3}$/i.test(raw)) return names[raw.toLowerCase()] || raw;
+      if (/country|nation|region/i.test(key)) {
+        const candidate = value && typeof value === "object"
+          ? (value.name || value.n || value.title || value.code)
+          : value;
+        if (typeof candidate === "string" && candidate.trim() && !/^\d+$/.test(candidate.trim())) {
+          const raw = candidate.trim();
+          const mapped = codes[raw.toUpperCase()];
+          if (mapped) return mapped;
+          if (!/^[a-z]{2,3}$/i.test(raw)) return names[raw.toLowerCase()] || raw;
+        }
       }
       if (value && typeof value === "object") queue.push({ value, depth: current.depth + 1 });
     }
