@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Ana arayüz JavaScript sözdizimi
+        run: node scripts/test-index-syntax.js
+
       - name: Veri hattı JavaScript sözdizimi
         run: |
           node --check scripts/update-data.js
