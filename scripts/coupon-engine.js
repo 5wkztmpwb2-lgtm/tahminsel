@@ -22,7 +22,7 @@
   }
 
   function marketId(row) {
-    const key = normalize(row.marketKey || row.market_key || row.source_market_key || row.key || "").replace(/\\s/g, "");
+    const key = normalize(row.marketKey || row.market_key || row.source_market_key || row.key || "").replace(/\s/g, "");
     const name = normalize(row.market || row.marketName || row.name || "");
     const selection = normalize(row.selection || row.pick?.selection || row.outcome || "");
     const point = Number(row.point ?? row.line);
