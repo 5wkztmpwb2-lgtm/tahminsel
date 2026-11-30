@@ -250,9 +250,11 @@ async function main() {
     const kickoff = kickoffOf(event);
     if (!Number.isFinite(kickoff) || kickoff < now - 4 * 60 * 60 * 1000) continue;
     footballEvents++;
-    const eventCountry = countryOf(event) || (leagueCatalogEntry ? countryOf(leagueCatalogEntry) : null) || countryFromLeagueName(eventLeagueName);
     const leagueCatalogEntry = leagueCatalog.get(String(event.LC));
     const eventLeagueName = leagueNameOf(event, leagueCatalog);
+    const eventCountry = countryOf(event) ||
+      (leagueCatalogEntry ? countryOf(leagueCatalogEntry) : null) ||
+      countryFromLeagueName(eventLeagueName);
     if ((!eventCountry || !eventLeagueName) && metadataDiagnostics.length < 12) {
       metadataDiagnostics.push({
         eventId: event.C || event.NID || null,
