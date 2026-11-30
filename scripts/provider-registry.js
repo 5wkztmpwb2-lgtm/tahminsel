@@ -3,7 +3,8 @@
 // Field-scoped provider registry. No provider is enabled for production ingestion
 // merely by being listed here; promotion requires a passing benchmark and rights review.
 const PROVIDERS = Object.freeze({
-  bsd: { enabled: true, role: "fixtures_and_selected_stats", auth: "BSD_API_KEY", production: true },
+  mackolik: { enabled: false, role: "preferred_fixtures_results_live", auth: null, production: false, reason: "Feed health and rights review required before production ingestion" },
+  bsd: { enabled: true, role: "fixture_fallback_and_selected_stats", auth: "BSD_API_KEY", production: true },
   nesine: { enabled: true, role: "bookmaker_markets_odds", auth: null, production: true },
   bilyoner: { enabled: true, role: "bookmaker_markets_odds", auth: null, production: true },
   iddaa: { enabled: true, role: "bookmaker_markets_odds", auth: null, production: true },
@@ -25,9 +26,11 @@ const PROVIDERS = Object.freeze({
 
 const FIELD_POLICY = Object.freeze({
   // BSD owns these domains. No enrichment provider can override them.
-  fixture: ["bsd"],
-  kickoff: ["bsd"],
-  matchStatus: ["bsd"],
+  // Maçkolik is the preferred fixture/result source; BSD remains the verified fallback.
+  // Maçkolik stays disabled for production writes until its live feed and usage rights pass review.
+  fixture: ["mackolik", "bsd"],
+  kickoff: ["mackolik", "bsd"],
+  matchStatus: ["mackolik", "bsd"],
   // Nesine primary; fallback priority is explicit and source records remain separate.
   market: ["nesine", "oley", "bilyoner", "iddaa", "misli"],
   odds: ["nesine", "oley", "bilyoner", "iddaa", "misli"],

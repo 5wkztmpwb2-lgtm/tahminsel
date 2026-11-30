@@ -50,6 +50,10 @@ const missing = selectObservation([
 assert.equal(missing.status, "missing", "Null is missing, not zero");
 
 assert.equal(canProviderWriteField("bsd", "fixture"), true);
+assert.equal(canProviderWriteField("mackolik", "fixture"), false, "Maçkolik remains gated until live feed and rights review pass.");
+assert.equal(canProviderWriteField("mackolik", "kickoff"), false);
+assert.deepEqual(FIELD_POLICY.fixture, ["mackolik", "bsd"]);
+assert.deepEqual(FIELD_POLICY.kickoff, ["mackolik", "bsd"]);
 assert.equal(canProviderWriteField("bsd", "odds"), false);
 assert.equal(canProviderWriteField("nesine", "odds"), true);
 assert.equal(canProviderWriteField("bilyoner", "odds"), true);
@@ -69,6 +73,8 @@ assert.equal(canProviderWriteField("bsd", "shots", "nor.2"), false, "BSD stats a
 assert.equal(canProviderWriteField("bsd", "shots"), false, "Unapproved leagues must not inherit BSD stats ownership.");
 assert.deepEqual(FIELD_POLICY.odds, ["nesine", "oley", "bilyoner", "iddaa", "misli"]);
 assert.equal(PROVIDERS.bsd.production, true);
+assert.equal(PROVIDERS.mackolik.production, false);
+assert.equal(PROVIDERS.mackolik.enabled, false);
 assert.equal(PROVIDERS.nesine.production, true);
 assert.equal(PROVIDERS.oley.production, false);
 assert.equal(PROVIDERS.misli.production, false);

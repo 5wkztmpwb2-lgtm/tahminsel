@@ -27,11 +27,13 @@ async function request(name, url, options = {}) {
       contentType: response.headers.get("content-type"),
       json: Boolean(json),
       itemCount: Array.isArray(json) ? json.length :
+        Array.isArray(json?.m) ? json.m.length :
         Array.isArray(json?.response) ? json.response.length :
         Array.isArray(json?.data) ? json.data.length :
         Array.isArray(json?.results) ? json.results.length : null,
       sampleKeys: (() => {
         const rows = Array.isArray(json) ? json :
+          Array.isArray(json?.m) ? json.m :
           Array.isArray(json?.data) ? json.data :
           Array.isArray(json?.response) ? json.response : [];
         return rows[0] && typeof rows[0] === "object" ? Object.keys(rows[0]).slice(0, 40) : [];
@@ -126,6 +128,26 @@ function numberOrNull(value) {
 }
 async function main() {
   const checks = [];
+
+  // Maçkolik public daily feed health probe. This is read-only and is not production ingestion.
+  const mackolikDate = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Istanbul", day: "2-digit", month: "2-digit", year: "numeric"
+  }).format(new Date());
+  const mackolik = await request(
+    "mackolik_livedata",
+    "https://vd.mackolik.com/livedata?date=" + encodeURIComponent(mackolikDate),
+    { headers: {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "Referer": "https://arsiv.mackolik.com/Canli-Sonuclar",
+      "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8"
+    }}
+  );
+  if (mackolik.status === "reachable" && mackolik.json && mackolik.itemCount !== null) {
+    mackolik.status = "feed_ok";
+  } else if (mackolik.httpStatus === 403 || mackolik.httpStatus === 429) {
+    mackolik.status = "blocked";
+  }
+  checks.push(mackolik);
 
   // Public documented sample key validates response shape; a real account key is optional.
   checks.push(await request(

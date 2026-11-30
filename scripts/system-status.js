@@ -34,6 +34,18 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
     { id: "bot", label: "Bot tahmin ve başarı verisi", updatedAt: data.performance?.generatedAt || null, maxAgeHours: 2 },
     { id: "coupons", label: "Sistem kupon havuzu", updatedAt: data.coupons?.generatedAt || null, maxAgeHours: 26 },
   ].map(item => ({ ...item, ...ageStatus(item.updatedAt, item.maxAgeHours, now) }));
+  const providerCheck = (data.providerAudit?.providers || []).find(item => item.provider === "mackolik_livedata");
+  const providerFreshness = {
+    id: "providers",
+    label: "Maçkolik ve kaynak bağlantısı",
+    updatedAt: data.providerAudit?.generatedAt || null,
+    maxAgeHours: 12,
+    ...ageStatus(data.providerAudit?.generatedAt, 12, now)
+  };
+  if (providerFreshness.status === "success" && providerCheck?.status !== "feed_ok") {
+    providerFreshness.status = "warning";
+  }
+  freshness.push(providerFreshness);
 
   const operations = runs
     .filter(run => run && run.head_branch === "main" && !String(run.name || "").includes("Sistem Durumu Güncellemesi"))
@@ -58,8 +70,9 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
     Date.parse(item.updatedAt || item.createdAt || "") >= now.getTime() - 24 * 3600000
   );
   const staleData = freshness.some(item => item.status === "stale");
+  const providerWarning = freshness.some(item => item.id === "providers" && item.status === "warning");
   const unknownData = freshness.some(item => item.status === "unknown");
-  const overallStatus = recentFailure || staleData ? "warning" : unknownData ? "unknown" : "success";
+  const overallStatus = recentFailure || staleData || providerWarning ? "warning" : unknownData ? "unknown" : "success";
   const signature = JSON.stringify({
     freshness: freshness.map(item => [item.id, item.updatedAt, item.status]),
     operations: operations.map(item => [item.id, item.status, item.conclusion, item.updatedAt])
@@ -93,6 +106,7 @@ async function main() {
     odds: readJson("market-odds.json"),
     performance: readJson("bot-performance.json"),
     coupons: readJson("coupons.json"),
+    providerAudit: readJson("provider-audit.json"),
   };
   const next = buildStatus({ runs: payload.workflow_runs || [], data });
   const target = path.join(ROOT, "system-status.json");

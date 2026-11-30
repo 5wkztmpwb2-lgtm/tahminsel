@@ -25,4 +25,32 @@ assert.equal(result.operations.length, 2);
 assert.equal(result.operations[0].label, "Bot tahminleri ve sonuçları");
 assert.equal(result.operations[0].url, "https://github.com/example/run/1");
 assert.equal(result.operations[1].conclusion, "failure");
+
+const healthyProvider = buildStatus({
+  now,
+  data: {
+    latest: { updated_at: "2026-11-30T23:00:00.000Z" },
+    odds: { updatedAt: "2026-11-30T23:30:00.000Z" },
+    performance: { generatedAt: "2026-11-30T23:45:00.000Z" },
+    coupons: { generatedAt: "2026-11-30T23:50:00.000Z" },
+    providerAudit: { generatedAt: "2026-11-30T23:55:00.000Z", providers: [{ provider: "mackolik_livedata", status: "feed_ok" }] }
+  },
+  runs: []
+});
+assert.equal(healthyProvider.overallStatus, "success");
+assert.equal(healthyProvider.freshness.find(item => item.id === "providers").status, "success");
+
+const blockedProvider = buildStatus({
+  now,
+  data: {
+    latest: { updated_at: "2026-11-30T23:00:00.000Z" },
+    odds: { updatedAt: "2026-11-30T23:30:00.000Z" },
+    performance: { generatedAt: "2026-11-30T23:45:00.000Z" },
+    coupons: { generatedAt: "2026-11-30T23:50:00.000Z" },
+    providerAudit: { generatedAt: "2026-11-30T23:55:00.000Z", providers: [{ provider: "mackolik_livedata", status: "blocked" }] }
+  },
+  runs: []
+});
+assert.equal(blockedProvider.overallStatus, "warning");
+assert.equal(blockedProvider.freshness.find(item => item.id === "providers").status, "warning");
 console.log("Tahminsel sistem durumu testleri başarılı.");
