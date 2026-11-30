@@ -10,6 +10,8 @@ on:
       - "scripts/create-backup.js"
       - "scripts/restore-backup.js"
       - "scripts/test-backup-restore.js"
+      - "scripts/validate-data.js"
+      - "scripts/test-validate-data.js"
       - ".github/workflows/nightly-backup.yml"
       - ".github/workflows/restore-backup.yml"
       - "index.html"
