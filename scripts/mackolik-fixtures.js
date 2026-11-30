@@ -57,6 +57,28 @@ function parseMatchRow(row){
  };
 }
 function parseLivedata(payload){const data=typeof payload==="string"?JSON.parse(payload):payload;const rows=Array.isArray(data&&data.m)?data.m:[];return rows.map(parseMatchRow).filter(Boolean);}
+const COUNTRY_ALIASES={
+ "turkiye":["turkiye","turkey"],
+ "ingiltere":["ingiltere","england","unitedkingdom","greatbritain"],
+ "ispanya":["ispanya","spain"],
+ "almanya":["almanya","germany"],
+ "italya":["italya","italy"],
+ "fransa":["fransa","france"],
+ "hollanda":["hollanda","netherlands"],
+ "portekiz":["portekiz","portugal"],
+ "abd":["abd","usa","unitedstates","amerika"],
+ "cin":["cin","china"],
+ "belcika":["belcika","belgium"],
+ "isvec":["isvec","sweden"],
+ "norvec":["norvec","norway"],
+ "danimarka":["danimarka","denmark"],
+ "iskocya":["iskocya","scotland"]
+};
+function normalizeCountry(value){
+ const key=normalize(value);
+ for(const [canonical,aliases] of Object.entries(COUNTRY_ALIASES))if(aliases.includes(key))return canonical;
+ return key;
+}
 const LEAGUE_ALIASES={
  "tur.1":["superlig","trendyolsuperlig","turkishsuperlig"],
  "tur.2":["1lig","turkiye1lig","firstleague"],
@@ -78,9 +100,9 @@ const LEAGUE_ALIASES={
  "usa.1":["mls"],"chn.1":["chinasuperleague"]
 };
 function resolveLeague(match,leagues){
- const country=normalize(match.country),name=normalize(match.mackolikLeague);
+ const country=normalizeCountry(match.country),name=normalize(match.mackolikLeague);
  if(!name)return null;
- const exact=(leagues||[]).find(item=>normalize(item.country)===country&&(normalize(item.name)===name||normalize(item.league)===name));
+ const exact=(leagues||[]).find(item=>normalizeCountry(item.country)===country&&(normalize(item.name)===name||normalize(item.league)===name));
  if(exact)return exact;
  return (leagues||[]).find(item=>normalize(item.country)===country&&(LEAGUE_ALIASES[item.slug]||[]).includes(name))||null;
 }
