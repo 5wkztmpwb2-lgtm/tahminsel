@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T23:23:02.274Z",
+  "generatedAt": "2026-11-30T23:23:26.244Z",
   "overallStatus": "success",
   "freshness": [
     {
@@ -17,7 +17,7 @@
       "updatedAt": "2026-11-30T23:19:53.327Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 3
+      "ageMinutes": 4
     },
     {
       "id": "bot",
@@ -38,6 +38,42 @@
   ],
   "operations": [
     {
+      "id": 46536157463,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-11-30T23:23:19Z",
+      "updatedAt": "2026-11-30T23:23:20Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536157463"
+    },
+    {
+      "id": 46536148293,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-11-30T23:23:15Z",
+      "updatedAt": "2026-11-30T23:23:23Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536148293"
+    },
+    {
+      "id": 46536123960,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "createdAt": "2026-11-30T23:23:06Z",
+      "updatedAt": "2026-11-30T23:23:20Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536123960"
+    },
+    {
       "id": 46536081524,
       "name": "Tahminsel Otomatik Testler",
       "label": "Otomatik testler",
@@ -55,10 +91,10 @@
       "label": "pages build and deployment",
       "branch": "main",
       "event": "dynamic",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "cancelled",
       "createdAt": "2026-11-30T23:22:49Z",
-      "updatedAt": "2026-11-30T23:22:55Z",
+      "updatedAt": "2026-11-30T23:23:10Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46536079974"
     },
     {
@@ -360,43 +396,7 @@
       "createdAt": "2026-11-30T23:19:16Z",
       "updatedAt": "2026-11-30T23:20:55Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535539639"
-    },
-    {
-      "id": 46535537577,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "createdAt": "2026-11-30T23:19:15Z",
-      "updatedAt": "2026-11-30T23:19:21Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535537577"
-    },
-    {
-      "id": 46535467524,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "createdAt": "2026-11-30T23:18:47Z",
-      "updatedAt": "2026-11-30T23:19:21Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535467524"
-    },
-    {
-      "id": 46535467500,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-11-30T23:18:47Z",
-      "updatedAt": "2026-11-30T23:20:32Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46535467500"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-11-30T23:10:31.449Z\",\"success\"],[\"odds\",\"2026-11-30T23:19:53.327Z\",\"success\"],[\"bot\",\"2026-11-30T23:20:23.467Z\",\"success\"],[\"coupons\",\"2026-11-30T23:20:30.817Z\",\"success\"]],\"operations\":[[46536081524,\"in_progress\",null,\"2026-11-30T23:22:55Z\"],[46536079974,\"in_progress\",null,\"2026-11-30T23:22:55Z\"],[46536073850,\"completed\",\"cancelled\",\"2026-11-30T23:22:59Z\"],[46536073796,\"completed\",\"cancelled\",\"2026-11-30T23:22:51Z\"],[46536068021,\"completed\",\"cancelled\",\"2026-11-30T23:22:49Z\"],[46536067955,\"in_progress\",null,\"2026-11-30T23:22:48Z\"],[46536066858,\"completed\",\"cancelled\",\"2026-11-30T23:22:52Z\"],[46535769997,\"completed\",\"success\",\"2026-11-30T23:21:44Z\"],[46535751951,\"completed\",\"cancelled\",\"2026-11-30T23:20:52Z\"],[46535703273,\"completed\",\"cancelled\",\"2026-11-30T23:20:47Z\"],[46535678002,\"completed\",\"success\",\"2026-11-30T23:21:33Z\"],[46535677106,\"completed\",\"cancelled\",\"2026-11-30T23:20:26Z\"],[46535669268,\"completed\",\"cancelled\",\"2026-11-30T23:20:15Z\"],[46535668983,\"completed\",\"cancelled\",\"2026-11-30T23:20:15Z\"],[46535647083,\"completed\",\"cancelled\",\"2026-11-30T23:20:13Z\"],[46535645028,\"completed\",\"cancelled\",\"2026-11-30T23:20:13Z\"],[46535644174,\"completed\",\"cancelled\",\"2026-11-30T23:20:03Z\"],[46535639460,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535638404,\"completed\",\"cancelled\",\"2026-11-30T23:20:01Z\"],[46535598741,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535598415,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535569071,\"completed\",\"cancelled\",\"2026-11-30T23:19:43Z\"],[46535568264,\"completed\",\"cancelled\",\"2026-11-30T23:19:43Z\"],[46535545036,\"completed\",\"success\",\"2026-11-30T23:20:57Z\"],[46535544507,\"completed\",\"cancelled\",\"2026-11-30T23:19:31Z\"],[46535539918,\"completed\",\"success\",\"2026-11-30T23:20:43Z\"],[46535539639,\"completed\",\"success\",\"2026-11-30T23:20:55Z\"],[46535537577,\"completed\",\"cancelled\",\"2026-11-30T23:19:21Z\"],[46535467524,\"completed\",\"cancelled\",\"2026-11-30T23:19:21Z\"],[46535467500,\"completed\",\"success\",\"2026-11-30T23:20:32Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-11-30T23:10:31.449Z\",\"success\"],[\"odds\",\"2026-11-30T23:19:53.327Z\",\"success\"],[\"bot\",\"2026-11-30T23:20:23.467Z\",\"success\"],[\"coupons\",\"2026-11-30T23:20:30.817Z\",\"success\"]],\"operations\":[[46536157463,\"pending\",null,\"2026-11-30T23:23:20Z\"],[46536148293,\"in_progress\",null,\"2026-11-30T23:23:23Z\"],[46536123960,\"completed\",\"cancelled\",\"2026-11-30T23:23:20Z\"],[46536081524,\"in_progress\",null,\"2026-11-30T23:22:55Z\"],[46536079974,\"completed\",\"cancelled\",\"2026-11-30T23:23:10Z\"],[46536073850,\"completed\",\"cancelled\",\"2026-11-30T23:22:59Z\"],[46536073796,\"completed\",\"cancelled\",\"2026-11-30T23:22:51Z\"],[46536068021,\"completed\",\"cancelled\",\"2026-11-30T23:22:49Z\"],[46536067955,\"in_progress\",null,\"2026-11-30T23:22:48Z\"],[46536066858,\"completed\",\"cancelled\",\"2026-11-30T23:22:52Z\"],[46535769997,\"completed\",\"success\",\"2026-11-30T23:21:44Z\"],[46535751951,\"completed\",\"cancelled\",\"2026-11-30T23:20:52Z\"],[46535703273,\"completed\",\"cancelled\",\"2026-11-30T23:20:47Z\"],[46535678002,\"completed\",\"success\",\"2026-11-30T23:21:33Z\"],[46535677106,\"completed\",\"cancelled\",\"2026-11-30T23:20:26Z\"],[46535669268,\"completed\",\"cancelled\",\"2026-11-30T23:20:15Z\"],[46535668983,\"completed\",\"cancelled\",\"2026-11-30T23:20:15Z\"],[46535647083,\"completed\",\"cancelled\",\"2026-11-30T23:20:13Z\"],[46535645028,\"completed\",\"cancelled\",\"2026-11-30T23:20:13Z\"],[46535644174,\"completed\",\"cancelled\",\"2026-11-30T23:20:03Z\"],[46535639460,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535638404,\"completed\",\"cancelled\",\"2026-11-30T23:20:01Z\"],[46535598741,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535598415,\"completed\",\"cancelled\",\"2026-11-30T23:20:00Z\"],[46535569071,\"completed\",\"cancelled\",\"2026-11-30T23:19:43Z\"],[46535568264,\"completed\",\"cancelled\",\"2026-11-30T23:19:43Z\"],[46535545036,\"completed\",\"success\",\"2026-11-30T23:20:57Z\"],[46535544507,\"completed\",\"cancelled\",\"2026-11-30T23:19:31Z\"],[46535539918,\"completed\",\"success\",\"2026-11-30T23:20:43Z\"],[46535539639,\"completed\",\"success\",\"2026-11-30T23:20:55Z\"]]}"
 }
