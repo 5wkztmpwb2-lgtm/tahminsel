@@ -618,6 +618,8 @@ let playerInsightData = { matches: {} };
 let matchFeatureDataLoadedAt = 0;
 let bsdHealthData = null;
 let botPerformanceData = { snapshots: [], summary: {} };
+let statsHistoryTeamIndex = null;
+let statsHistoryTeamIndexSource = null;
 let activeMainView = "matches";
 let selectedLeague = null;
 let selectedMatch = null;
@@ -961,12 +963,50 @@ function getArchiveStatsRows(match) {
     );
 }
 
+function getCrossLeagueTeamRows(match) {
+  const source = database.stats_history || {};
+  if (statsHistoryTeamIndexSource !== source || !statsHistoryTeamIndex) {
+    const index = new Map();
+    const add = (teamKey, row) => {
+      if (!teamKey) return;
+      if (!index.has(teamKey)) index.set(teamKey, []);
+      index.get(teamKey).push(row);
+    };
+    Object.values(source).forEach(leagueRows => {
+      if (!Array.isArray(leagueRows)) return;
+      leagueRows.forEach(row => {
+        if (!row?.home || !row?.away) return;
+        add(normalizeTeam(row.home), row);
+        add(normalizeTeam(row.away), row);
+      });
+    });
+    statsHistoryTeamIndex = index;
+    statsHistoryTeamIndexSource = source;
+  }
+
+  const homeKey = normalizeTeam(match.home);
+  const awayKey = normalizeTeam(match.away);
+  const rows = [
+    ...(statsHistoryTeamIndex.get(homeKey) || []).filter(row => normalizeTeam(row.home) === homeKey),
+    ...(statsHistoryTeamIndex.get(awayKey) || []).filter(row => normalizeTeam(row.away) === awayKey)
+  ];
+  const unique = new Map();
+  rows.forEach(row => {
+    const key = [row.date, normalizeTeam(row.home), normalizeTeam(row.away)].join("|");
+    if (!unique.has(key)) unique.set(key, { ...row, source: row.source || "cross_league_team_history" });
+  });
+  return [...unique.values()];
+}
+
 function getStatsRows(match) {
   const baseRows = database.stats_history?.[match.leagueSlug] || [];
+  // Sağlayıcıdan gelen kupa/alt lig fikstürleri ana 47 lig havuzunda olmayabilir.
+  // Bu durumda iki takımın kendi geçmiş ev/deplasman maçları kontrollü biçimde eklenir.
+  const crossLeagueRows = baseRows.length < 8 ? getCrossLeagueTeamRows(match) : [];
   const archiveRows = getArchiveStatsRows(match);
   const combined = new Map();
 
-  [...baseRows, ...archiveRows].forEach(row => {
+  [...baseRows, ...crossLeagueRows, ...archiveRows].forEach(row => {
     if (!row.date || !row.home || !row.away) return;
     if (row.date >= String(match.date || "").slice(0, 10)) return;
     if (num(row.ft_home) === null || num(row.ft_away) === null) return;
