@@ -135,8 +135,9 @@ function countryFromLeagueName(value) {
     chile: "Şili", sili: "Şili"
   };
   for (const [prefix, country] of Object.entries(countries)) {
-    if (name === prefix || name.startsWith(prefix)) return country;\n  if (/worldcup|dunyakup|kadinlar.*kup|women.*worldcup|fifa.*qualif/.test(name)) return "Uluslararası";
+    if (name === prefix || name.startsWith(prefix)) return country;
   }
+  if (/worldcup|dunyakup|kadinlar.*kup|women.*worldcup|fifa.*qualif/.test(name)) return "Uluslararası";
   return null;
 }
 
