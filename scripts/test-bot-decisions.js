@@ -177,12 +177,12 @@ const reversedMatch = Bot.joinModelAndOdds(
 
 assert.equal(reversedMatch.length, 0);
 
-// 6. Yetersiz geçmiş maç verisiyle eşleşme yapılmamalı
+// 6. Tek bir geçmiş maç verisi bile varsa model eşleşmesi yapılmalı.
 const lowSamples = Bot.joinModelAndOdds(
   [{
     category: "KG",
     name: "Model · Karşılıklı Gol",
-    samples: 3,
+    samples: 1,
     outcomes: [
       { name: "Var", model_probability: 60 },
       { name: "Yok", model_probability: 40 }
@@ -194,8 +194,21 @@ const lowSamples = Bot.joinModelAndOdds(
   ]),
   match
 );
+assert.equal(lowSamples.length, 1);
+assert.equal(lowSamples[0].samples, 1);
 
-assert.equal(lowSamples.length, 0);
+const singleSampleEvaluation = Bot.evaluateMarket({
+  market_key: "btts",
+  samples: 1,
+  updatedAt: fresh,
+  outcomeCount: 2,
+  outcomes: [
+    { name: "Var", odds: 1.80, model_probability: 60 },
+    { name: "Yok", odds: 2.00, model_probability: 40 }
+  ]
+});
+assert.equal(singleSampleEvaluation.samples, 1);
+assert.ok(singleSampleEvaluation.preferred, "Tek maçlık veriyle de model tercihi hesaplanmalı.");
 
 // 7. Eski oran verisiyle seçim yapılmamalı
 const staleResult = Bot.evaluateMarket({
