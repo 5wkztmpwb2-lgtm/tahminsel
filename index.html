@@ -1518,9 +1518,11 @@ function getOddsMarkets(match, modelMarkets) {
     for (const sourceMarket of sourceBook.markets || []) {
       for (const sourceOutcome of sourceMarket.outcomes || []) {
         const point = sourceOutcome.point ?? null;
-        const key = [sourceMarket.key, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
+        const marketName = sourceMarket.name || sourceMarket.key;
+        const key = [sourceMarket.key, marketName, point ?? "none", sourceOutcome.description || "", normalizeTeam(sourceOutcome.name)].join("|");
         if (!aggregate.has(key)) aggregate.set(key, {
           marketKey: sourceMarket.key,
+          marketName,
           point,
           description: sourceOutcome.description || null,
           name: sourceOutcome.name,
@@ -1537,10 +1539,11 @@ function getOddsMarkets(match, modelMarkets) {
 
   const averagedMarkets = new Map();
   for (const entry of aggregate.values()) {
-    if (!averagedMarkets.has(entry.marketKey)) averagedMarkets.set(entry.marketKey, []);
+    const marketIdentity = `${entry.marketKey}|${entry.marketName}`;
+    if (!averagedMarkets.has(marketIdentity)) averagedMarkets.set(marketIdentity, { key: entry.marketKey, name: entry.marketName, outcomes: [] });
     const prices = [...entry.prices.values()];
     if (!prices.length) continue;
-    averagedMarkets.get(entry.marketKey).push({
+    averagedMarkets.get(marketIdentity).outcomes.push({
       name: entry.name,
       price: prices.reduce((sum, price) => sum + price, 0) / prices.length,
       point: entry.point,
@@ -1549,7 +1552,7 @@ function getOddsMarkets(match, modelMarkets) {
   }
   const averageBook = {
     name: "Ortalama piyasa oranı",
-    markets: [...averagedMarkets.entries()].map(([key, outcomes]) => ({ key, outcomes }))
+    markets: [...averagedMarkets.values()]
   };
 
   const definitions = {
@@ -1577,10 +1580,14 @@ function getOddsMarkets(match, modelMarkets) {
 
   for (const book of [averageBook]) {
     for (const realMarket of book.markets || []) {
+      const providerName = String(realMarket.name || realMarket.key || "");
+      const providerNameLower = providerName.toLocaleLowerCase("en");
       const definition = definitions[realMarket.key] || [
-        /corner/i.test(realMarket.key + " " + (realMarket.name || "")) ? "Korner" :
-        /card|booking/i.test(realMarket.key + " " + (realMarket.name || "")) ? "Kart" :
-        /goal|btts|score|total/i.test(realMarket.key + " " + (realMarket.name || "")) ? "Gol" : "Diğer",
+        /corner/i.test(realMarket.key + " " + providerName) ? "Korner" :
+        /card|booking/i.test(realMarket.key + " " + providerName) ? "Kart" :
+        /goal|btts|score|total/i.test(realMarket.key + " " + providerName) ? "Gol" :
+        /handicap|spread/i.test(realMarket.key + " " + providerName) ? "Handikap" :
+        /player|shots|assists|scorer|save/i.test(realMarket.key + " " + providerName) ? "Oyuncu" : "Diğer",
         null
       ];
 
@@ -1733,7 +1740,7 @@ function getOddsMarkets(match, modelMarkets) {
 
         output.push({
           category,
-          name: displayName || realMarket.name || `Gerçek Oran · ${realMarket.key}`,
+          name: displayName || providerName || `Gerçek Oran · ${realMarket.key}`,
           source: "Ortalama piyasa oranı",
           bookmaker: "Ortalama piyasa oranı",
           market_key: realMarket.key,
