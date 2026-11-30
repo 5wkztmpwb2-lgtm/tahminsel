@@ -43,6 +43,10 @@ const candidates = engine.collectCandidates([match], () => [
   decision("Model · İY/MS","halftime_fulltime","X/2",.75,2.1,"Bilyoner")
 ]);
 assert.equal(candidates.length,2);
+const negativeMarket = engine.collectCandidates([match], () => [decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Yok",.8,2.0,"Nesine")]);
+assert.equal(negativeMarket.length,0,"İzinli KG var pazarında KG yok seçimi kupona alınmamalı.");
+const negativeHalfGoal = engine.collectCandidates([match], () => [decision("Model · İlk Yarı Gol Var 1","first_half_goal_home","Yok",.8,2.0,"Nesine")]);
+assert.equal(negativeHalfGoal.length,0,"İlk yarı takım golü pazarında Yok seçimi kupona alınmamalı.");
 const negativeValue = engine.collectCandidates([match], () => [decision("Model · İY/MS","halftime_fulltime","1/2",.3,2.0,"Nesine")]);
 assert.equal(negativeValue.length,0,"Negatif beklenen değerli seçim kupona alınmamalı.");
 assert.equal(candidates.find(x=>x.type==="iyms").provider,"Nesine","Nesine must be preferred over fallback provider");
