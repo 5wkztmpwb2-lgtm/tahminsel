@@ -38,7 +38,7 @@
     const selection = normalize(decision?.pick?.selection || decision?.selection || "");
     const point = Number(decision?.point ?? decision?.pick?.point);
 
-    if (key === "halftime fulltime" || /iy ms|halftime fulltime|ilk yari mac sonucu|1\.? yari mac sonucu/.test(market)) {
+    if (key === "halftime fulltime" || /iy ms|halftime fulltime|ilk yari mac sonucu|1\.?\s*yari\s*\/?\s*mac sonucu/.test(market)) {
       return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "")) ? "iyms" : null;
     }
     if (/model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg|1\.? yari ve 2\.? yari.*karsilikli gol/.test(key + " " + market)) {
