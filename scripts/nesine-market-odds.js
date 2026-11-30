@@ -266,10 +266,10 @@ function marketNameOf(market, group, fallbackId) {
   const groupName = marketGroupName(group);
   const fallbackName = fallbackMarketName(fallbackId);
   const generic = isGenericMarketName(direct);
-  if (generic && fallbackName) return fallbackName;
   if (generic && groupName) return groupName;
+  if (generic && fallbackName) return fallbackName;
   if (generic) return direct;
-  return direct || fallbackName || groupName || ("Nesine Pazarı " + fallbackId);
+  return direct || groupName || fallbackName || ("Nesine Pazarı " + fallbackId);
 }
 
 function buildObservedMarketNameIndex(events, marketGroups) {
