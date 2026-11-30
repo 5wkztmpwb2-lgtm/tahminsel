@@ -43,6 +43,12 @@ jobs:
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
 
+      - name: SofaScore maç maç oyuncu ve olay verilerini topla
+        run: node scripts/sofascore-player-data.js
+
+      - name: Oyuncu gol, asist ve kart tahminlerini hesapla
+        run: node scripts/build-player-insights.js
+
       - name: Maç öncesi istatistik özelliklerini hesapla
         run: node scripts/build-match-features.js
 
