@@ -30,6 +30,7 @@ jobs:
       - name: Veri hattı JavaScript sözdizimi
         run: |
           node --check scripts/update-data.js
+          node --check scripts/test-espn-league-config.js
           node --check scripts/test-archive-metadata.js
           node --check scripts/match-review.js
           node --check scripts/test-match-review.js
@@ -92,6 +93,9 @@ jobs:
 
       - name: Eski arşiv ülke ve lig metadata testi
         run: node scripts/test-archive-metadata.js
+
+      - name: ESPN desteklenmeyen lig çağrıları testi
+        run: node scripts/test-espn-league-config.js
 
       - name: Nesine pazar sözlüğü ve eski kayıt onarımı
         run: node scripts/test-nesine-market-groups.js
