@@ -34,26 +34,70 @@ function kickoffOf(event) {
   return NaN;
 }
 function countryOf(event) {
-  const values = [
-    event.COUNTRYNAME, event.COUNTRY_NAME, event.COUNTRY,
-    event.CN, event.COUNTRYTITLE
-  ];
   const codes = {
-    TR: "Türkiye", TUR: "Türkiye", ENG: "İngiltere", GB: "İngiltere",
-    ES: "İspanya", ESP: "İspanya", DE: "Almanya", GER: "Almanya",
-    IT: "İtalya", ITA: "İtalya", FR: "Fransa", FRA: "Fransa",
-    NL: "Hollanda", NED: "Hollanda", PT: "Portekiz", POR: "Portekiz",
-    BE: "Belçika", BEL: "Belçika", BR: "Brezilya", BRA: "Brezilya",
-    AR: "Arjantin", ARG: "Arjantin", CN: "Çin", CHN: "Çin",
-    US: "ABD", USA: "ABD", SC: "İskoçya", SCO: "İskoçya"
+    TR:"Türkiye", TUR:"Türkiye", ENG:"İngiltere", GB:"İngiltere", GBR:"İngiltere",
+    ES:"İspanya", ESP:"İspanya", DE:"Almanya", GER:"Almanya", IT:"İtalya", ITA:"İtalya",
+    FR:"Fransa", FRA:"Fransa", NL:"Hollanda", NED:"Hollanda", PT:"Portekiz", POR:"Portekiz",
+    BE:"Belçika", BEL:"Belçika", BR:"Brezilya", BRA:"Brezilya", AR:"Arjantin", ARG:"Arjantin",
+    CN:"Çin", CHN:"Çin", US:"ABD", USA:"ABD", SC:"İskoçya", SCO:"İskoçya",
+    DK:"Danimarka", DEN:"Danimarka", NO:"Norveç", NOR:"Norveç", SE:"İsveç", SWE:"İsveç",
+    FI:"Finlandiya", FIN:"Finlandiya", AT:"Avusturya", AUT:"Avusturya", CH:"İsviçre", SUI:"İsviçre",
+    PL:"Polonya", POL:"Polonya", CZ:"Çekya", CZE:"Çekya", HU:"Macaristan", HUN:"Macaristan",
+    UA:"Ukrayna", UKR:"Ukrayna", SA:"Suudi Arabistan", KSA:"Suudi Arabistan",
+    JP:"Japonya", JPN:"Japonya", KR:"Güney Kore", KOR:"Güney Kore", AU:"Avustralya", AUS:"Avustralya",
+    MX:"Meksika", MEX:"Meksika", CA:"Kanada", CAN:"Kanada", GR:"Yunanistan", GRE:"Yunanistan",
+    IE:"İrlanda", IRL:"İrlanda", RU:"Rusya", RUS:"Rusya", RO:"Romanya", ROU:"Romanya",
+    HR:"Hırvatistan", CRO:"Hırvatistan", RS:"Sırbistan", SRB:"Sırbistan"
   };
-  for (const raw of values) {
-    if (typeof raw !== "string" || !raw.trim()) continue;
+  const direct = [
+    event.COUNTRYNAME, event.COUNTRY_NAME, event.COUNTRY,
+    event.CN, event.COUNTRYTITLE, event.COUNTRY_TITLE,
+    event.COUNTRYDESC, event.COUNTRY_DESC, event.NATION
+  ];
+  for (const raw of direct) {
+    if (typeof raw !== "string" || !raw.trim() || /^\d+$/.test(raw.trim())) continue;
     const value = raw.trim();
     const mapped = codes[value.toUpperCase()];
     if (mapped) return mapped;
     if (/^[a-z]{2,3}$/i.test(value)) continue;
     return value;
+  }
+  const queue = [{ value: event, depth: 0 }];
+  while (queue.length) {
+    const current = queue.shift();
+    if (!current.value || typeof current.value !== "object" || current.depth > 3) continue;
+    for (const [key, value] of Object.entries(current.value)) {
+      if (/country|nation|region/i.test(key) && typeof value === "string" && value.trim() && !/^\d+$/.test(value.trim())) {
+        const raw = value.trim();
+        const mapped = codes[raw.toUpperCase()];
+        if (mapped) return mapped;
+        if (!/^[a-z]{2,3}$/i.test(raw)) return raw;
+      }
+      if (value && typeof value === "object") queue.push({ value, depth: current.depth + 1 });
+    }
+  }
+  return null;
+}
+function leagueNameOf(event) {
+  const direct = [
+    event.LN, event.LEAGUE, event.LE, event.COMPETITIONNAME,
+    event.COMPETITION_NAME, event.TOURNAMENTNAME, event.TOURNAMENT_NAME,
+    event.GROUPNAME, event.GN, event.LT
+  ];
+  for (const raw of direct) {
+    if (typeof raw === "string" && raw.trim() &&
+        !/^\d+$/.test(raw.trim()) &&
+        !/^(nesine futbol|futbol)$/i.test(raw.trim())) return raw.trim();
+  }
+  const queue = [{ value: event, depth: 0 }];
+  while (queue.length) {
+    const current = queue.shift();
+    if (!current.value || typeof current.value !== "object" || current.depth > 3) continue;
+    for (const [key, value] of Object.entries(current.value)) {
+      if (/league|competition|tournament|championship|division/i.test(key) &&
+          typeof value === "string" && value.trim() && !/^\d+$/.test(value.trim())) return value.trim();
+      if (value && typeof value === "object") queue.push({ value, depth: current.depth + 1 });
+    }
   }
   return null;
 }
@@ -157,15 +201,17 @@ async function main() {
       Math.abs(Date.parse(item.date) - kickoff) < 4 * 60 * 60 * 1000
     );
     if (!match) {
-      const leagueName = String(event.LN || event.LEAGUE || event.LE || "Nesine Futbol");
+      const country = countryOf(event);
+      const leagueName = leagueNameOf(event);
+      const displayLeague = leagueName || "Lig adı doğrulanıyor";
       match = {
         id: "nesine-" + String(event.C || event.NID),
         eventId: String(event.C || event.NID),
         nesineEventId: String(event.C || event.NID),
         sourceProvider: "Nesine",
-        league: leagueName,
-        ...(countryOf(event) ? { country: countryOf(event) } : {}),
-        leagueSlug: "nesine-" + normalize(leagueName).slice(0, 40),
+        league: country ? country + " · " + displayLeague : displayLeague,
+        ...(country ? { country } : {}),
+        leagueSlug: "nesine-" + normalize(country || "unresolved") + "-" + normalize(leagueName || "unresolved").slice(0, 30),
         home: event.HN,
         away: event.AN,
         date: new Date(kickoff).toISOString(),
