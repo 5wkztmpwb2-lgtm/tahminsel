@@ -40,7 +40,7 @@ const insights = {
 const picks = context.api.playerPicksFor({ id: "match-1" }, insights);
 assert.equal(picks.length, 3, "Yalnızca örnek sayısı ve olasılığı geçerli oyuncu tercihleri üretilmeli.");
 assert.deepEqual(
-  picks.map(p => [p.marketKey, p.description, p.selection]),
+  JSON.parse(JSON.stringify(picks.map(p => [p.marketKey, p.description, p.selection]))),
   [
     ["player_goal", "Forward One", "Gol Atar"],
     ["player_assist", "Midfielder One", "Asist Yapmaz"],
