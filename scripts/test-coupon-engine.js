@@ -9,6 +9,7 @@ assert.equal(engine.marketId({ marketKey: "both_halves_btts", market: "Her İki 
 assert.equal(engine.marketId({ marketKey: "correct_score_h1", market: "İlk Yarı Doğru Skor", selection: "Diğer" }), "first_half_correct_score_other");
 assert.equal(engine.marketId({ marketKey: "first_half_total_goals", market: "İlk Yarı Toplam Gol", point: 1.5, selection: "Üst" }), "first_half_goal_1_2");
 assert.equal(engine.marketId({ marketKey: "total_goals_6.5", market: "Toplam Gol", selection: "Üst" }), "over_6_goals");
+assert.equal(engine.marketId({ market: "Model · Toplam Gol", selection: "Üst 5.5 · 6+ Gol" }), "over_6_goals");
 assert.equal(engine.probability({ pick: { modelProbability: 74 } }), 0.74);
 assert.equal(engine.probability({ probability: 72 }), 0.72);
 assert.equal(engine.probability({ probability: 0.72 }), 0.72);
@@ -34,6 +35,7 @@ assert.deepEqual(coupon.systemLegs, [2, 3, 4]);
 assert.equal(coupon.tierProbabilities.length, 3);
 assert.ok(coupon.successProbability >= 0 && coupon.successProbability <= 1);
 assert.equal(engine.buildCoupon([picks[0]], {}), null);
+assert.equal(engine.buildCoupon([...picks, { ...picks[0], probability: 0.99 }]).matchCount, 10);
 
 const won = engine.settleCoupon(coupon, 200, 1200, "2026-12-01T01:00:00.000Z");
 assert.equal(won.status, "won");
@@ -46,5 +48,5 @@ assert.equal(summary.won, 1);
 assert.equal(summary.lost, 1);
 assert.equal(summary.pending, 1);
 assert.equal(summary.successRate, 50);
-assert.equal(summary.net, 800);
+assert.equal(summary.net, 1000);
 console.log("BAŞARILI: kupon oluşturma, 10 maç sınırı, sistem olasılığı, sabitleme ve kâr-zarar testleri geçti.");
