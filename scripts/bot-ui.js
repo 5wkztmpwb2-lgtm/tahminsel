@@ -147,7 +147,8 @@ function findPick(decisions, market, outcome) {
   const sameProviderMarket = decision =>
     (!decision.market_key || !market.market_key || decision.market_key === market.market_key) &&
     (!decision.sourceProvider || !market.sourceProvider || decision.sourceProvider === market.sourceProvider) &&
-    (!decision.bookmaker || !market.bookmaker || decision.bookmaker === market.bookmaker);
+    (!decision.bookmaker || !market.bookmaker || decision.bookmaker === market.bookmaker) &&
+    (!decision.description || !outcome.description || normalize(decision.description) === normalize(outcome.description));
 
   if (marketName.includes("iy ms") || marketName.includes("halftime fulltime")) {
     for (const decision of decisions) {
@@ -184,7 +185,12 @@ function findPick(decisions, market, outcome) {
   }
 
   const outcomeSide = side(outcome.name);
-  const outcomeLine = numberIn(outcome.name);
+  const directPoint = outcome.point !== null && outcome.point !== undefined && outcome.point !== ""
+    ? Number(outcome.point)
+    : null;
+  const outcomeLine = directPoint !== null && Number.isFinite(directPoint)
+    ? directPoint
+    : numberIn(outcome.name);
 
   for (const decision of decisions) {
     if (!sameProviderMarket(decision)) continue;
