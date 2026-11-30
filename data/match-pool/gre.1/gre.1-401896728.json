@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.887Z",
+    "fetchedAt": "2026-11-30T05:50:50.132Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "8354",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Aris",
+        "player": "Christos Kamtsis",
+        "playerId": "417374",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Asteras Tripoli",
+        "isHome": true,
+        "player": "Alex Méndez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Alex Méndez (Asteras Tripoli) Yellow Card at 38'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aris",
+        "isHome": false,
+        "player": "Tino Kadewere",
+        "assist": null,
+        "playerIn": "Tino Kadewere",
+        "playerOut": "Tom Dele-Bashiru",
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Tino Kadewere (Aris) Substitution at 45'+2'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aris",
+        "isHome": false,
+        "player": "Jeremy Petris",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Jeremy Petris (Aris) Yellow Card at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Asteras Tripoli",
+        "isHome": true,
+        "player": "Julián Chicco",
+        "assist": null,
+        "playerIn": "Julián Chicco",
+        "playerOut": "Bruno Pérez",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Julián Chicco (Asteras Tripoli) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Asteras Tripoli",
+        "isHome": true,
+        "player": "Chrysanthos Gezos",
+        "assist": null,
+        "playerIn": "Chrysanthos Gezos",
+        "playerOut": "Benjamin Mgunga-Kimpioka",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Chrysanthos Gezos (Asteras Tripoli) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Asteras Tripoli",
+        "isHome": true,
+        "player": "Ricardinho",
+        "assist": null,
+        "playerIn": "Ricardinho",
+        "playerOut": "Giannis Bouzoukis",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Ricardinho (Asteras Tripoli) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aris",
+        "isHome": false,
+        "player": "Giannis Gianniotas",
+        "assist": null,
+        "playerIn": "Giannis Gianniotas",
+        "playerOut": "Bruma",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Giannis Gianniotas (Aris) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aris",
+        "isHome": false,
+        "player": "Lorenzo Morón",
+        "assist": null,
+        "playerIn": "Lorenzo Morón",
+        "playerOut": "Christian Kouamé",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Lorenzo Morón (Aris) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aris",
+        "isHome": false,
+        "player": "Noah Fadiga",
+        "assist": null,
+        "playerIn": "Noah Fadiga",
+        "playerOut": "Jeremy Petris",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Noah Fadiga (Aris) Substitution at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Asteras Tripoli",
+        "isHome": true,
+        "player": "Jordan Silva",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Jordan Silva (Asteras Tripoli) Yellow Card at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aris",
+        "isHome": false,
+        "player": "Sebastián Palacios",
+        "assist": null,
+        "playerIn": "Sebastián Palacios",
+        "playerOut": "Benjamin Garre",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Sebastián Palacios (Aris) Substitution at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Asteras Tripoli",
+        "isHome": true,
+        "player": "Franco Orozco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Franco Orozco (Asteras Tripoli) Yellow Card at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Asteras Tripoli",
+        "isHome": true,
+        "player": "Ketu Jih Kalvin",
+        "assist": null,
+        "playerIn": "Ketu Jih Kalvin",
+        "playerOut": "Franco Orozco",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Ketu Jih Kalvin (Asteras Tripoli) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Asteras Tripoli",
+        "isHome": true,
+        "player": "Giannis Gitersos",
+        "assist": null,
+        "playerIn": "Giannis Gitersos",
+        "playerOut": "Federico Macheda",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Giannis Gitersos (Asteras Tripoli) Substitution at 88'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Aris",
+        "isHome": false,
+        "player": "Konstantinos Chrisopoulos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Konstantinos Chrisopoulos (Asteras Tripoli) Own Goal at 90'+4'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.936Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.132Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.132Z"
 }

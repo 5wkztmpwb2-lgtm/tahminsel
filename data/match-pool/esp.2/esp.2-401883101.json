@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.605Z",
+    "fetchedAt": "2026-11-30T05:50:47.181Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "98",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Andorra",
+        "player": "Nacho Quintana",
+        "playerId": "332016",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Moró Sidibe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Moró Sidibe (FC Andorra) Goal at 7'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Jesé",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Jesé (Las Palmas) Yellow Card at 20'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Manu Fuster",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Manu Fuster (Las Palmas) Goal at 48'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Valentín Pezzolesi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Valentín Pezzolesi (Las Palmas) Yellow Card at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Efe Akman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Efe Akman (FC Andorra) Yellow Card at 59'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Valentín Pezzolesi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Valentín Pezzolesi (Las Palmas) Goal at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Jefté",
+        "assist": null,
+        "playerIn": "Jefté",
+        "playerOut": "Jesé",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Jefté (Las Palmas) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Julian Rijkhoff",
+        "assist": null,
+        "playerIn": "Julian Rijkhoff",
+        "playerOut": "Lautaro De León",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Julian Rijkhoff (FC Andorra) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Randy Schneider",
+        "assist": null,
+        "playerIn": "Randy Schneider",
+        "playerOut": "Efe Akman",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Randy Schneider (FC Andorra) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Nacho Quintana",
+        "assist": null,
+        "playerIn": "Nacho Quintana",
+        "playerOut": "Hugo López",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Nacho Quintana (FC Andorra) Substitution at 71'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Jefté",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Jefté (Las Palmas) Goal at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Enes Sali",
+        "assist": null,
+        "playerIn": "Enes Sali",
+        "playerOut": "Thomas Carrique",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Enes Sali (FC Andorra) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Elias Romero",
+        "assist": null,
+        "playerIn": "Elias Romero",
+        "playerOut": "Manu Fuster",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Elias Romero (Las Palmas) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Iñaki González",
+        "assist": null,
+        "playerIn": "Iñaki González",
+        "playerOut": "Enzo Loiodice",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Iñaki González (Las Palmas) Substitution at 77'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Taisei Miyashiro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Taisei Miyashiro (Las Palmas) Goal at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Diego Alende",
+        "assist": null,
+        "playerIn": "Diego Alende",
+        "playerOut": "Gael Alonso",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Diego Alende (FC Andorra) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Jeremía Recoba",
+        "assist": null,
+        "playerIn": "Jeremía Recoba",
+        "playerOut": "Taisei Miyashiro",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Jeremía Recoba (Las Palmas) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Las Palmas",
+        "isHome": true,
+        "player": "Andrés Rodríguez",
+        "assist": null,
+        "playerIn": "Andrés Rodríguez",
+        "playerOut": "Valentín Pezzolesi",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Andrés Rodríguez (Las Palmas) Substitution at 85'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.181Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.181Z"
 }

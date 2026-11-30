@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.363Z",
+    "fetchedAt": "2026-11-30T05:50:47.660Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17534",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "CD Sabadell",
+        "player": "Nikolai Óbolo",
+        "playerId": "218510",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Óscar Sanz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Óscar Sanz (CD Sabadell) Yellow Card at 2'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Miguel Atienza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Miguel Atienza (Leganés) Yellow Card at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Dani Rodríguez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Dani Rodríguez (Leganés) Yellow Card at 25'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Álvaro Morata",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Álvaro Morata (Leganés) Yellow Card at 38'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Yanis Rahmani",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Yanis Rahmani (CD Sabadell) Yellow Card at 41'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Unax Del Cura",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Unax Del Cura (Leganés) Yellow Card at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "José Luis Català Vázquez",
+        "assist": null,
+        "playerIn": "José Luis Català Vázquez",
+        "playerOut": "Óscar Sanz",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "José Luis Català Vázquez (CD Sabadell) Substitution at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Javi López",
+        "assist": null,
+        "playerIn": "Javi López",
+        "playerOut": "Yanis Rahmani",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Javi López (CD Sabadell) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Eneko Aguilar",
+        "assist": null,
+        "playerIn": "Eneko Aguilar",
+        "playerOut": "Alain Ribeiro",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Eneko Aguilar (CD Sabadell) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Amadou Diawara",
+        "assist": null,
+        "playerIn": "Amadou Diawara",
+        "playerOut": "Unax Del Cura",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Amadou Diawara (Leganés) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Ismaël Gharbi",
+        "assist": null,
+        "playerIn": "Ismaël Gharbi",
+        "playerOut": "Dani Rodríguez",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Ismaël Gharbi (Leganés) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Naim García",
+        "assist": null,
+        "playerIn": "Naim García",
+        "playerOut": "Álex Millán",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Naim García (Leganés) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Álvaro Tejero",
+        "assist": null,
+        "playerIn": "Álvaro Tejero",
+        "playerOut": "Jorge Martínez Jiménez",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Álvaro Tejero (Leganés) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Gastón Valles",
+        "assist": null,
+        "playerIn": "Gastón Valles",
+        "playerOut": "Joel Priego",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Gastón Valles (CD Sabadell) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Yussif Owusu",
+        "assist": null,
+        "playerIn": "Yussif Owusu",
+        "playerOut": "Miquel Codina",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Yussif Owusu (CD Sabadell) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Serge Patrick Njoh",
+        "assist": null,
+        "playerIn": "Serge Patrick Njoh",
+        "playerOut": "Álex Sancris",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Serge Patrick Njoh (Leganés) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.928Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.660Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.660Z"
 }

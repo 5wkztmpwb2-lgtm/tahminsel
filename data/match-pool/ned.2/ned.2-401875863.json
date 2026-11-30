@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.573Z",
+    "fetchedAt": "2026-11-30T05:51:00.896Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3732",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Jong Ajax",
+        "player": "Jeshurun Simeon",
+        "playerId": "3124022",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Rens Boon",
+        "assist": null,
+        "playerIn": "Rens Boon",
+        "playerOut": "Junior Poortvliet",
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Rens Boon (FC Eindhoven) Substitution at 24'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Jong Ajax",
+        "isHome": false,
+        "player": "Emre Ünüvar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Emre Ünüvar (Jong Ajax) Goal at 41'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Jong Ajax",
+        "isHome": false,
+        "player": "Levi Acheampong",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Levi Acheampong (Jong Ajax) Goal at 53'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong Ajax",
+        "isHome": false,
+        "player": "Mark Verkuijl",
+        "assist": null,
+        "playerIn": "Mark Verkuijl",
+        "playerOut": "Jano Monserrate",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Mark Verkuijl (Jong Ajax) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Gideon Constancia",
+        "assist": null,
+        "playerIn": "Gideon Constancia",
+        "playerOut": "Raf Van De Riet",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Gideon Constancia (FC Eindhoven) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Antonio Bazdaric",
+        "assist": null,
+        "playerIn": "Antonio Bazdaric",
+        "playerOut": "Siegert Baartmans",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Antonio Bazdaric (FC Eindhoven) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong Ajax",
+        "isHome": false,
+        "player": "Leo Salazar Hinojosa",
+        "assist": null,
+        "playerIn": "Leo Salazar Hinojosa",
+        "playerOut": "Emre Ünüvar",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Leo Salazar Hinojosa (Jong Ajax) Substitution at 71'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Jong Ajax",
+        "isHome": false,
+        "player": "Pharell Nash",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Pharell Nash (Jong Ajax) Yellow Card at 74'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Jong Ajax",
+        "isHome": false,
+        "player": "Diego Pugno",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Diego Pugno (Jong Ajax) Penalty - Scored at 76'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Jong Ajax",
+        "isHome": false,
+        "player": "Pharell Nash",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Pharell Nash (Jong Ajax) Red Card at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Niek Munsters",
+        "assist": null,
+        "playerIn": "Niek Munsters",
+        "playerOut": "Xander Blomme",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Niek Munsters (FC Eindhoven) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Lasse Abildgaard",
+        "assist": null,
+        "playerIn": "Lasse Abildgaard",
+        "playerOut": "Hugo Deenen",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Lasse Abildgaard (FC Eindhoven) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong Ajax",
+        "isHome": false,
+        "player": "Mylo Van Der Lans",
+        "assist": null,
+        "playerIn": "Mylo Van Der Lans",
+        "playerOut": "Ryan Van De Pavert",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Mylo Van Der Lans (Jong Ajax) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong Ajax",
+        "isHome": false,
+        "player": "Avery Appiah",
+        "assist": null,
+        "playerIn": "Avery Appiah",
+        "playerOut": "Levi Acheampong",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Avery Appiah (Jong Ajax) Substitution at 85'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.959Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.896Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.896Z"
 }

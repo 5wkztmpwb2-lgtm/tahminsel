@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.766Z",
+    "fetchedAt": "2026-11-30T05:51:04.649Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "22163",
@@ -539,9 +541,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "IF Brommapojkarna",
+        "player": "Rasmus Bergvall",
+        "playerId": "418192",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Västerås SK",
+        "isHome": true,
+        "player": "Jack Tagesson",
+        "assist": null,
+        "playerIn": "Jack Tagesson",
+        "playerOut": "Frederic Nsabiyumva",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Jack Tagesson (Västerås SK) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Västerås SK",
+        "isHome": true,
+        "player": "Bonaventure Lendambi",
+        "assist": null,
+        "playerIn": "Bonaventure Lendambi",
+        "playerOut": "Abdelrahman Boudah Saidi",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Bonaventure Lendambi (Västerås SK) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Västerås SK",
+        "isHome": true,
+        "player": "Jonathan Ring",
+        "assist": null,
+        "playerIn": "Jonathan Ring",
+        "playerOut": "Ismet Lushaku",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Jonathan Ring (Västerås SK) Substitution at 57'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Andreas Troelsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Andreas Troelsen (IF Brommapojkarna) Yellow Card at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Obilor Okeke",
+        "assist": null,
+        "playerIn": "Obilor Okeke",
+        "playerOut": "Anton Kurochkin",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Obilor Okeke (IF Brommapojkarna) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Lukas Björklund",
+        "assist": null,
+        "playerIn": "Lukas Björklund",
+        "playerOut": "Kaare Barslund",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Lukas Björklund (IF Brommapojkarna) Substitution at 74'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Västerås SK",
+        "isHome": true,
+        "player": "Jens Magnusson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Jens Magnusson (Västerås SK) Goal at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Västerås SK",
+        "isHome": true,
+        "player": "Marcus Baggesen",
+        "assist": null,
+        "playerIn": "Marcus Baggesen",
+        "playerOut": "Jonathan Karlsson",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Marcus Baggesen (Västerås SK) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "David Isso",
+        "assist": null,
+        "playerIn": "David Isso",
+        "playerOut": "Oliver Berg",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "David Isso (IF Brommapojkarna) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Bidemi Amole",
+        "assist": null,
+        "playerIn": "Bidemi Amole",
+        "playerOut": "Mads Hansen",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Bidemi Amole (IF Brommapojkarna) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Rasmus Bergvall",
+        "assist": null,
+        "playerIn": "Rasmus Bergvall",
+        "playerOut": "Rasmus Örqvist",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Rasmus Bergvall (IF Brommapojkarna) Substitution at 84'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Västerås SK",
+        "isHome": true,
+        "player": "Bonaventure Lendambi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Bonaventure Lendambi (Västerås SK) Yellow Card at 88'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.649Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.649Z"
 }

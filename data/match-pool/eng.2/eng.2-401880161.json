@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.012Z",
+    "fetchedAt": "2026-11-30T05:51:00.262Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "352",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Wolverhampton Wanderers",
+        "player": "Sean Neave",
+        "playerId": "358245",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Adam Armstrong",
+        "assist": "Nasser Djiga",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Wrexham 0, Wolverhampton Wanderers 1. Adam Armstrong (Wolverhampton Wanderers) right footed shot from the centre of the box to the bottom left corner. Assisted by Nasser Djiga with a through ball."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Lewis O'Brien",
+        "assist": "Issa Kaboré",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Goal! Wrexham 1, Wolverhampton Wanderers 1. Lewis O'Brien (Wrexham) header from the centre of the box to the top left corner. Assisted by Issa Kaboré with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Toti Gomes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Toti Gomes (Wolverhampton Wanderers) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Jacques Ekomie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Jacques Ekomié (Wrexham) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "André",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "André (Wolverhampton Wanderers) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Rafiki Said",
+        "assist": null,
+        "playerIn": "Rafiki Said",
+        "playerOut": "Rodrigo Gomes",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Wolverhampton Wanderers. Rafiki Saïd replaces Rodrigo Gomes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "George Thomason",
+        "assist": null,
+        "playerIn": "George Thomason",
+        "playerOut": "Oliver Rathbone",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Wrexham. George Thomason replaces Oliver Rathbone."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Tommy Doyle",
+        "assist": null,
+        "playerIn": "Tommy Doyle",
+        "playerOut": "Mateus Mané",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Wolverhampton Wanderers. Tommy Doyle replaces Mateus Mané."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Hugo Bueno",
+        "assist": null,
+        "playerIn": "Hugo Bueno",
+        "playerOut": "Toti Gomes",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Wolverhampton Wanderers. Hugo Bueno replaces Toti Gomes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Bailey Cadamarteri",
+        "assist": null,
+        "playerIn": "Bailey Cadamarteri",
+        "playerOut": "Kieffer Moore",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Wrexham. Bailey Cadamarteri replaces Kieffer Moore."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Matty James",
+        "assist": null,
+        "playerIn": "Matty James",
+        "playerOut": "Benjamin Whiteman",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Wrexham. Matty James replaces Benjamin Whiteman."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Ben Sheaf",
+        "assist": null,
+        "playerIn": "Ben Sheaf",
+        "playerOut": "George Dobson",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Wrexham. Ben Sheaf replaces George Dobson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Danny Imray",
+        "assist": null,
+        "playerIn": "Danny Imray",
+        "playerOut": "Issa Kaboré",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Wrexham. Danny Imray replaces Issa Kaboré because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Jean-Ricner Bellegarde",
+        "assist": null,
+        "playerIn": "Jean-Ricner Bellegarde",
+        "playerOut": "Fernando López",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Wolverhampton Wanderers. Jean-Ricner Bellegarde replaces Fer López."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Sean Neave",
+        "assist": null,
+        "playerIn": "Sean Neave",
+        "playerOut": "Adam Armstrong",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Wolverhampton Wanderers. Sean Neave replaces Adam Armstrong."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Matty James",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Matty James (Wrexham) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.262Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.262Z"
 }

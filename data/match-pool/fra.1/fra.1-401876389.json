@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.917Z",
+    "fetchedAt": "2026-11-30T05:50:43.898Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "167",
@@ -93,11 +95,11 @@
           {
             "name": "possessionPct",
             "abbreviation": null,
-            "displayValue": "60.1",
+            "displayValue": "60.3",
             "value": null,
             "raw": {
               "name": "possessionPct",
-              "displayValue": "60.1",
+              "displayValue": "60.3",
               "label": "Possession"
             }
           },
@@ -159,22 +161,22 @@
           {
             "name": "accuratePasses",
             "abbreviation": null,
-            "displayValue": "546",
+            "displayValue": "548",
             "value": null,
             "raw": {
               "name": "accuratePasses",
-              "displayValue": "546",
+              "displayValue": "548",
               "label": "Accurate Passes"
             }
           },
           {
             "name": "totalPasses",
             "abbreviation": null,
-            "displayValue": "617",
+            "displayValue": "621",
             "value": null,
             "raw": {
               "name": "totalPasses",
-              "displayValue": "617",
+              "displayValue": "621",
               "label": "Passes"
             }
           },
@@ -225,22 +227,22 @@
           {
             "name": "totalLongBalls",
             "abbreviation": null,
-            "displayValue": "40",
+            "displayValue": "43",
             "value": null,
             "raw": {
               "name": "totalLongBalls",
-              "displayValue": "40",
+              "displayValue": "43",
               "label": "Long Balls"
             }
           },
           {
             "name": "accurateLongBalls",
             "abbreviation": null,
-            "displayValue": "20",
+            "displayValue": "23",
             "value": null,
             "raw": {
               "name": "accurateLongBalls",
-              "displayValue": "20",
+              "displayValue": "23",
               "label": "Accurate Long Balls"
             }
           },
@@ -269,11 +271,11 @@
           {
             "name": "effectiveTackles",
             "abbreviation": null,
-            "displayValue": "12",
+            "displayValue": "11",
             "value": null,
             "raw": {
               "name": "effectiveTackles",
-              "displayValue": "12",
+              "displayValue": "11",
               "label": "Effective Tackles"
             }
           },
@@ -291,11 +293,11 @@
           {
             "name": "tacklePct",
             "abbreviation": null,
-            "displayValue": "0.7",
+            "displayValue": "0.6",
             "value": null,
             "raw": {
               "name": "tacklePct",
-              "displayValue": "0.7",
+              "displayValue": "0.6",
               "label": "Tackle %"
             }
           },
@@ -407,22 +409,22 @@
           {
             "name": "possessionPct",
             "abbreviation": null,
-            "displayValue": "39.9",
+            "displayValue": "39.7",
             "value": null,
             "raw": {
               "name": "possessionPct",
-              "displayValue": "39.9",
+              "displayValue": "39.7",
               "label": "Possession"
             }
           },
           {
             "name": "totalShots",
             "abbreviation": null,
-            "displayValue": "16",
+            "displayValue": "15",
             "value": null,
             "raw": {
               "name": "totalShots",
-              "displayValue": "16",
+              "displayValue": "15",
               "label": "SHOTS"
             }
           },
@@ -473,22 +475,22 @@
           {
             "name": "accuratePasses",
             "abbreviation": null,
-            "displayValue": "342",
+            "displayValue": "343",
             "value": null,
             "raw": {
               "name": "accuratePasses",
-              "displayValue": "342",
+              "displayValue": "343",
               "label": "Accurate Passes"
             }
           },
           {
             "name": "totalPasses",
             "abbreviation": null,
-            "displayValue": "412",
+            "displayValue": "411",
             "value": null,
             "raw": {
               "name": "totalPasses",
-              "displayValue": "412",
+              "displayValue": "411",
               "label": "Passes"
             }
           },
@@ -517,11 +519,11 @@
           {
             "name": "totalCrosses",
             "abbreviation": null,
-            "displayValue": "9",
+            "displayValue": "10",
             "value": null,
             "raw": {
               "name": "totalCrosses",
-              "displayValue": "9",
+              "displayValue": "10",
               "label": "Crosses"
             }
           },
@@ -539,22 +541,22 @@
           {
             "name": "totalLongBalls",
             "abbreviation": null,
-            "displayValue": "47",
+            "displayValue": "48",
             "value": null,
             "raw": {
               "name": "totalLongBalls",
-              "displayValue": "47",
+              "displayValue": "48",
               "label": "Long Balls"
             }
           },
           {
             "name": "accurateLongBalls",
             "abbreviation": null,
-            "displayValue": "13",
+            "displayValue": "16",
             "value": null,
             "raw": {
               "name": "accurateLongBalls",
-              "displayValue": "13",
+              "displayValue": "16",
               "label": "Accurate Long Balls"
             }
           },
@@ -572,11 +574,11 @@
           {
             "name": "blockedShots",
             "abbreviation": null,
-            "displayValue": "7",
+            "displayValue": "6",
             "value": null,
             "raw": {
               "name": "blockedShots",
-              "displayValue": "7",
+              "displayValue": "6",
               "label": "Blocked Shots"
             }
           },
@@ -627,31 +629,317 @@
           {
             "name": "effectiveClearance",
             "abbreviation": null,
-            "displayValue": "33",
+            "displayValue": "34",
             "value": null,
             "raw": {
               "name": "effectiveClearance",
-              "displayValue": "33",
+              "displayValue": "34",
               "label": "Effective Clearances"
             }
           },
           {
             "name": "totalClearance",
             "abbreviation": null,
-            "displayValue": "33",
+            "displayValue": "34",
             "value": null,
             "raw": {
               "name": "totalClearance",
-              "displayValue": "33",
+              "displayValue": "34",
               "label": "Clearances"
             }
           }
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "AS Monaco",
+        "player": "Anis Soubeir",
+        "playerId": "3124795",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Keito Nakamura",
+        "assist": "Abner",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Lyon 1, Monaco 0. Keito Nakamura (Lyon) right footed shot from the centre of the box to the bottom left corner. Assisted by Abner Vinícius."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AS Monaco",
+        "isHome": false,
+        "player": "Matthis Abline",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Goal! Lyon 1, Monaco 1. Matthis Abline (Monaco) right footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AS Monaco",
+        "isHome": false,
+        "player": "Vanderson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Vanderson (Monaco) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AS Monaco",
+        "isHome": false,
+        "player": "Eric Dier",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Eric Dier (Monaco) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Ernest Nuamah",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Ernest Nuamah (Lyon) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AS Monaco",
+        "isHome": false,
+        "player": "Vanderson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Goal! Lyon 1, Monaco 2. Vanderson (Monaco) left footed shot from very close range to the centre of the goal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Kail Boudache",
+        "assist": null,
+        "playerIn": "Kail Boudache",
+        "playerOut": "Ernest Nuamah",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Lyon. Kaïl Boudache replaces Ernest Nuamah."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Alejandro Rodríguez",
+        "assist": null,
+        "playerIn": "Alejandro Rodríguez",
+        "playerOut": "Khalis Merah",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Lyon. Alejandro Gomes Rodríguez replaces Khalis Merah."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Monaco",
+        "isHome": false,
+        "player": "Názinho",
+        "assist": null,
+        "playerIn": "Názinho",
+        "playerOut": "Vanderson",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Monaco. Flávio Nazinho replaces Vanderson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Nicolás Tagliafico",
+        "assist": null,
+        "playerIn": "Nicolás Tagliafico",
+        "playerOut": "Felix Bacher",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Lyon. Nicolás Tagliafico replaces Felix Bacher."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Monaco",
+        "isHome": false,
+        "player": "Edan Diop",
+        "assist": null,
+        "playerIn": "Edan Diop",
+        "playerOut": "Matthis Abline",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Monaco. Edan Diop replaces Matthis Abline."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Monaco",
+        "isHome": false,
+        "player": "Anis Soubeir",
+        "assist": null,
+        "playerIn": "Anis Soubeir",
+        "playerOut": "Takumi Minamino",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Monaco. Anis Soubeir replaces Takumi Minamino."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Noah Nartey",
+        "assist": null,
+        "playerIn": "Noah Nartey",
+        "playerOut": "Keito Nakamura",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Lyon. Noah Nartey replaces Keito Nakamura because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Kail Boudache",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Kaïl Boudache (Lyon) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AS Monaco",
+        "isHome": false,
+        "player": "Folarin Balogun",
+        "assist": "Názinho",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 100,
+        "clock": "90'+10'",
+        "period": 2,
+        "text": "Goal! Lyon 1, Monaco 3. Folarin Balogun (Monaco) left footed shot from the centre of the box to the centre of the goal. Assisted by Flávio Nazinho following a fast break."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.921Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:43.898Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:43.898Z"
 }

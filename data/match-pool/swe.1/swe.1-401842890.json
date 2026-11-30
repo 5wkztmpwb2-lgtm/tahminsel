@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.935Z",
+    "fetchedAt": "2026-11-30T05:50:44.712Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20856",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Örgryte IS",
+        "player": "Adam Andersson",
+        "playerId": "219406",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Degerfors IF",
+        "isHome": true,
+        "player": "Samba Diatara",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Samba Diatara (Degerfors IF) Yellow Card at 41'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Degerfors IF",
+        "isHome": true,
+        "player": "Ahmad Faqa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Ahmad Faqa (Degerfors IF) Yellow Card at 49'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Viktor Ekblom",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Viktor Ekblom (Örgryte IS) Yellow Card at 57'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Benjamin Laturnus",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Benjamin Laturnus (Örgryte IS) Yellow Card at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "William Hofvander",
+        "assist": null,
+        "playerIn": "William Hofvander",
+        "playerOut": "Rasmus Alm",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "William Hofvander (Örgryte IS) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Degerfors IF",
+        "isHome": true,
+        "player": "Dijan Vukojevic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Dijan Vukojevic (Degerfors IF) Yellow Card at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Adam Andersson",
+        "assist": null,
+        "playerIn": "Adam Andersson",
+        "playerOut": "Anton Andreasson",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Adam Andersson (Örgryte IS) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Jonathan Azulay",
+        "assist": null,
+        "playerIn": "Jonathan Azulay",
+        "playerOut": "Christoffer Styffe",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Jonathan Azulay (Örgryte IS) Substitution at 67'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Degerfors IF",
+        "isHome": true,
+        "player": "Nahom Netabay",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Nahom Netabay (Degerfors IF) Yellow Card at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Degerfors IF",
+        "isHome": true,
+        "player": "Karim Boutera",
+        "assist": null,
+        "playerIn": "Karim Boutera",
+        "playerOut": "Noel Milleskog",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Karim Boutera (Degerfors IF) Substitution at 70'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Tobias Sana",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Tobias Sana (Örgryte IS) Goal at 75'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Viktor Ekblom",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Viktor Ekblom (Örgryte IS) Goal at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Liam Andersson",
+        "assist": null,
+        "playerIn": "Liam Andersson",
+        "playerOut": "Tobias Sana",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Liam Andersson (Örgryte IS) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Charlie Rikard Vindehall",
+        "assist": null,
+        "playerIn": "Charlie Rikard Vindehall",
+        "playerOut": "Viktor Ekblom",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Charlie Rikard Vindehall (Örgryte IS) Substitution at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Liam Andersson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Liam Andersson (Örgryte IS) Yellow Card at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Degerfors IF",
+        "isHome": true,
+        "player": "Kazper Karlsson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Kazper Karlsson (Degerfors IF) Yellow Card at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Degerfors IF",
+        "isHome": true,
+        "player": "Elias Barsoum",
+        "assist": null,
+        "playerIn": "Elias Barsoum",
+        "playerOut": "Samba Diatara",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Elias Barsoum (Degerfors IF) Substitution at 84'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Daniel Paulson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Daniel Paulson (Örgryte IS) Yellow Card at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Degerfors IF",
+        "isHome": true,
+        "player": "Karim Boutera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Karim Boutera (Degerfors IF) Yellow Card at 85'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.712Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.712Z"
 }

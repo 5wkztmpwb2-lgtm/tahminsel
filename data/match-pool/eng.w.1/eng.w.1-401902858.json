@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.701Z",
+    "fetchedAt": "2026-11-30T05:50:51.062Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19973",
@@ -649,9 +651,197 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "West Ham United",
+        "player": "Ebony Salmon",
+        "playerId": "294246",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Caitlin Foord",
+        "assist": null,
+        "playerIn": "Caitlin Foord",
+        "playerOut": "Lisa Baum",
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Substitution, Arsenal Women. Caitlin Foord replaces Lisa Baum because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Eva Nyström",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Eva Nyström (West Ham United Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Kyra Cooney-Cross",
+        "assist": null,
+        "playerIn": "Kyra Cooney-Cross",
+        "playerOut": "Georgia Stanway",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Arsenal Women. Kyra Cooney-Cross replaces Georgia Stanway."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Riko Ueki",
+        "assist": null,
+        "playerIn": "Riko Ueki",
+        "playerOut": "Leila Wandeler",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, West Ham United Women. Riko Ueki replaces Leila Wandeler."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Taylor Hinds",
+        "assist": null,
+        "playerIn": "Taylor Hinds",
+        "playerOut": "Smilla Holmberg",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Arsenal Women. Taylor Hinds replaces Smilla Holmberg."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Ebony Salmon",
+        "assist": null,
+        "playerIn": "Ebony Salmon",
+        "playerOut": "Kelly Gago",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, West Ham United Women. Ebony Salmon replaces Kelly Gago."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Ylinn Tennebø",
+        "assist": null,
+        "playerIn": "Ylinn Tennebø",
+        "playerOut": "Seraina Piubel",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, West Ham United Women. Ylinn Tennebø replaces Seraina Piubel."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Élisa De Almeida",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Élisa De Almeida (Arsenal Women) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.938Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.062Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.062Z"
 }

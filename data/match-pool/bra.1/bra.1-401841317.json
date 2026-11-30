@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.538Z",
+    "fetchedAt": "2026-11-30T05:50:54.785Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3457",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Red Bull Bragantino",
+        "player": "Jhuan Nunes",
+        "playerId": "421416",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Fernando",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 1,
+        "clock": "1'",
+        "period": 1,
+        "text": "Fernando (RB Bragantino) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Emanuel Britez",
+        "assist": "Erick",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Goal! Vitória 1, RB Bragantino 0. Emanuel Brítez (Vitória) header from the centre of the box to the bottom right corner. Assisted by Erick with a cross following a set piece situation."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Juninho Capixaba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Juninho Capixaba (RB Bragantino) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Renê",
+        "assist": "Matheusinho",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Goal! Vitória 2, RB Bragantino 0. Renê (Vitória) left footed shot from very close range to the bottom left corner. Assisted by Mateus Silva with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Matheusinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Mateus Silva (Vitória) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Gustavinho",
+        "assist": null,
+        "playerIn": "Gustavinho",
+        "playerOut": "José Herrera",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. Gustavinho replaces José Herrera."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Alix Vinicius",
+        "assist": null,
+        "playerIn": "Alix Vinicius",
+        "playerOut": "Guzmán Rodríguez",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. Alix replaces Guzmán Rodríguez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Caique",
+        "assist": null,
+        "playerIn": "Caique",
+        "playerOut": "Matheus",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Vitória. Caíque Gonçalves replaces Matheuzinho because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Marinho",
+        "assist": null,
+        "playerIn": "Marinho",
+        "playerOut": "Erick",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Vitória. Marinho replaces Erick because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Fabinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Fabinho (RB Bragantino) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Henry Mosquera",
+        "assist": null,
+        "playerIn": "Henry Mosquera",
+        "playerOut": "Fabinho",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. Henry Mosquera replaces Fabinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Vinicinho",
+        "assist": null,
+        "playerIn": "Vinicinho",
+        "playerOut": "Fernando",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. Vinicinho replaces Fernando."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Gean",
+        "assist": null,
+        "playerIn": "Gean",
+        "playerOut": "Matheusinho",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Vitória. Gean replaces Mateus Silva."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Henry Mosquera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! Vitória 2, RB Bragantino 1. Henry Mosquera (RB Bragantino) with an attempt from very close range to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Renato Kayzer",
+        "assist": null,
+        "playerIn": "Renato Kayzer",
+        "playerOut": "Gabriel Baralhas",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Vitória. Renato Kayzer replaces Gabriel Baralhas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Zé Vitor",
+        "assist": null,
+        "playerIn": "Zé Vitor",
+        "playerOut": "Renê",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Vitória. Zé Vitor replaces Renê."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Matheus Fernandes",
+        "assist": null,
+        "playerIn": "Matheus Fernandes",
+        "playerOut": "Ramires",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. Matheus Fernandes replaces Eric Ramires."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Gustavo Marques",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Gustavo Marques (RB Bragantino) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Matheus Fernandes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Matheus Fernandes (RB Bragantino) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": false,
+        "player": "Wallace Yan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Wallace Yan (RB Bragantino) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Gean",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Gean (Vitória) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.946Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.785Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.785Z"
 }

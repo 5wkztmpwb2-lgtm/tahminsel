@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.350Z",
+    "fetchedAt": "2026-11-30T05:50:54.118Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "18285",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Baltika Kaliningrad",
+        "player": "Maksim Petrov",
+        "playerId": "323992",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Danila Khotulev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Danila Khotulev (Gazovik Orenburg) Own Goal at 13'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Nathan Gassama",
+        "assist": null,
+        "playerIn": "Nathan Gassama",
+        "playerOut": "Loris Mouyokolo",
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Nathan Gassama (FC Baltika Kaliningrad) Substitution at 37'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Dmitri Rybchinsky",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "45'+4'",
+        "period": 1,
+        "text": "Dmitri Rybchinsky (Gazovik Orenburg) Yellow Card at 45'+4'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Dmitrii Vasilev",
+        "assist": null,
+        "playerIn": "Dmitrii Vasilev",
+        "playerOut": "Ruslan Kul",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Dmitrii Vasilev (Gazovik Orenburg) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Andrey Mendel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Andrey Mendel (FC Baltika Kaliningrad) Yellow Card at 52'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Ivan Belikov",
+        "assist": null,
+        "playerIn": "Ivan Belikov",
+        "playerOut": "Andrey Mendel",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Ivan Belikov (FC Baltika Kaliningrad) Substitution at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Maksim Petrov",
+        "assist": null,
+        "playerIn": "Maksim Petrov",
+        "playerOut": "Konstantin Shiltsov",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Maksim Petrov (FC Baltika Kaliningrad) Substitution at 55'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Egor Golenkov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Egor Golenkov (FC Baltika Kaliningrad) Yellow Card at 59'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Egor Golenkov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Egor Golenkov (FC Baltika Kaliningrad) Goal at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Andrey Kasadzhikov",
+        "assist": null,
+        "playerIn": "Andrey Kasadzhikov",
+        "playerOut": "Dmitri Rybchinsky",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Andrey Kasadzhikov (Gazovik Orenburg) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Renat Golybin",
+        "assist": null,
+        "playerIn": "Renat Golybin",
+        "playerOut": "Damián Puebla",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Renat Golybin (Gazovik Orenburg) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Alexandre Jesus",
+        "assist": null,
+        "playerIn": "Alexandre Jesus",
+        "playerOut": "Gedeon Guzina",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Alexandre Jesus (Gazovik Orenburg) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Ilya Porokhov",
+        "assist": null,
+        "playerIn": "Ilya Porokhov",
+        "playerOut": "Fahd Moufi",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Ilya Porokhov (FC Baltika Kaliningrad) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Brayan Gil",
+        "assist": null,
+        "playerIn": "Brayan Gil",
+        "playerOut": "Egor Golenkov",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Brayan Gil (FC Baltika Kaliningrad) Substitution at 76'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": false,
+        "player": "Ilya Porokhov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Ilya Porokhov (FC Baltika Kaliningrad) Yellow Card at 81'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Maxime Sivis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Maxime Sivis (Gazovik Orenburg) Yellow Card at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Maksim Savelyev",
+        "assist": null,
+        "playerIn": "Maksim Savelyev",
+        "playerOut": "Evgeni Bolotov",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Maksim Savelyev (Gazovik Orenburg) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.118Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.118Z"
 }

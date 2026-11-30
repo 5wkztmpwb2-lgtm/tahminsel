@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.164Z",
+    "fetchedAt": "2026-11-30T05:51:04.192Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "442",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Spartak Moscow",
+        "player": "Alexander Djiku",
+        "playerId": "180573",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Aleksandr Rudenko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Aleksandr Rudenko (Lokomotiv Moscow) Own Goal at 11'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Victor Parada",
+        "assist": null,
+        "playerIn": "Victor Parada",
+        "playerOut": "Igor Dmitriev",
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Victor Parada (Spartak Moscow) Substitution at 30'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Victor Parada",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Victor Parada (Spartak Moscow) Goal at 33'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Manfred Ugalde",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Manfred Ugalde (Spartak Moscow) Goal at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Aleksandr Kovalenko",
+        "assist": null,
+        "playerIn": "Aleksandr Kovalenko",
+        "playerOut": "Zelimkhan Bakaev",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Aleksandr Kovalenko (Lokomotiv Moscow) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Sergei Pinyaev",
+        "assist": null,
+        "playerIn": "Sergei Pinyaev",
+        "playerOut": "Aleksandr Rudenko",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Sergei Pinyaev (Lokomotiv Moscow) Substitution at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Danil Prutsev",
+        "assist": null,
+        "playerIn": "Danil Prutsev",
+        "playerOut": "Roman Zobnin",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Danil Prutsev (Spartak Moscow) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Marquinhos",
+        "assist": null,
+        "playerIn": "Marquinhos",
+        "playerOut": "Pablo Solari",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Marquinhos (Spartak Moscow) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Mirlind Daku",
+        "assist": null,
+        "playerIn": "Mirlind Daku",
+        "playerOut": "Manfred Ugalde",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Mirlind Daku (Spartak Moscow) Substitution at 73'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Ezequiel Barco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Ezequiel Barco (Spartak Moscow) Penalty - Scored at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Danil Denisov",
+        "assist": null,
+        "playerIn": "Danil Denisov",
+        "playerOut": "Ruslan Litvinov",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Danil Denisov (Spartak Moscow) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Mikhail Shchetinin",
+        "assist": null,
+        "playerIn": "Mikhail Shchetinin",
+        "playerOut": "Sergey Babkin",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Mikhail Shchetinin (Lokomotiv Moscow) Substitution at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Mikhail Shchetinin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Mikhail Shchetinin (Lokomotiv Moscow) Yellow Card at 84'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Vadim Rakov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Vadim Rakov (Lokomotiv Moscow) Yellow Card at 86'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Nikolay Komlichenko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Nikolay Komlichenko (Lokomotiv Moscow) Yellow Card at 90'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Spartak Moscow",
+        "isHome": false,
+        "player": "Nail Umiarov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Nail Umiarov (Spartak Moscow) Yellow Card at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.192Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.192Z"
 }

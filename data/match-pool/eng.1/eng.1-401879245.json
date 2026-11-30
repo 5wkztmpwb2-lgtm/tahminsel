@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:27.885Z",
+    "fetchedAt": "2026-11-30T05:51:06.762Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "382",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Brighton & Hove Albion",
+        "player": "Malick Yalcouyé",
+        "playerId": "359097",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Yasin Ayari",
+        "assist": "Maxim De Cuyper",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Goal! Manchester City 0, Brighton and Hove Albion 1. Yasin Ayari (Brighton and Hove Albion) left footed shot from the centre of the box to the bottom right corner. Assisted by Maxim De Cuyper following a set piece situation."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Chema Andrés",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Chema Andrés (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Maxim De Cuyper",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Maxim De Cuyper (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Rayan Cherki",
+        "assist": null,
+        "playerIn": "Rayan Cherki",
+        "playerOut": "Ayyoub Bouaddi",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Manchester City. Rayan Cherki replaces Ayyoub Bouaddi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Jaouen Hadjam",
+        "assist": null,
+        "playerIn": "Jaouen Hadjam",
+        "playerOut": "Olivier Boscagli",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Jaouen Hadjam replaces Olivier Boscagli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Mats Wieffer",
+        "assist": null,
+        "playerIn": "Mats Wieffer",
+        "playerOut": "Chema Andrés",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Mats Wieffer replaces Chema Andrés."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Nico O'Reilly",
+        "assist": null,
+        "playerIn": "Nico O'Reilly",
+        "playerOut": "Enzo Fernández",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Manchester City. Nico O'Reilly replaces Enzo Fernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Malick Yalcouyé",
+        "assist": null,
+        "playerIn": "Malick Yalcouyé",
+        "playerOut": "Maxim De Cuyper",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Malick Yalcouyé replaces Maxim De Cuyper."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Jack Hinshelwood",
+        "assist": null,
+        "playerIn": "Jack Hinshelwood",
+        "playerOut": "Charalambos Kostoulas",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Jack Hinshelwood replaces Charalampos Kostoulas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Allan Elias",
+        "assist": null,
+        "playerIn": "Allan Elias",
+        "playerOut": "Iliman Ndiaye",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Manchester City. Allan replaces Iliman Ndiaye."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Phil Foden",
+        "assist": null,
+        "playerIn": "Phil Foden",
+        "playerOut": "Josko Gvardiol",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Manchester City. Phil Foden replaces Josko Gvardiol."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Pascal Gross",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Pascal Groß (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Georginio Rutter",
+        "assist": null,
+        "playerIn": "Georginio Rutter",
+        "playerOut": "Diego Gómez",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Georginio Rutter replaces Diego Gómez."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.967Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.762Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.762Z"
 }

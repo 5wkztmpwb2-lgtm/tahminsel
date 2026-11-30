@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.299Z",
+    "fetchedAt": "2026-11-30T05:50:52.167Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21846",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Rapid Vienna",
+        "player": "Nikolaus Wurmbrand",
+        "playerId": "390503",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rapid Vienna",
+        "isHome": false,
+        "player": "Ercan Kara",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Ercan Kara (Rapid Vienna) Goal at 3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Liam Hermesh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Liam Hermesh (Grazer AK) Yellow Card at 9'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Liam Hermesh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Liam Hermesh (Grazer AK) Red Card at 26'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rapid Vienna",
+        "isHome": false,
+        "player": "Yusuf Demir",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Yusuf Demir (Rapid Vienna) Goal at 50'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rapid Vienna",
+        "isHome": false,
+        "player": "Yusuf Demir",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Yusuf Demir (Rapid Vienna) Yellow Card at 59'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rapid Vienna",
+        "isHome": false,
+        "player": "Yusuf Demir",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Yusuf Demir (Rapid Vienna) Goal at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Mark Grosse",
+        "assist": null,
+        "playerIn": "Mark Grosse",
+        "playerOut": "Alexander Hofleitner",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Mark Grosse (Grazer AK) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Anthony Smits",
+        "assist": null,
+        "playerIn": "Anthony Smits",
+        "playerOut": "Jacob Italiano",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Anthony Smits (Grazer AK) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rapid Vienna",
+        "isHome": false,
+        "player": "Claudy Mbuyi",
+        "assist": null,
+        "playerIn": "Claudy Mbuyi",
+        "playerOut": "Ercan Kara",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Claudy Mbuyi (Rapid Vienna) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rapid Vienna",
+        "isHome": false,
+        "player": "Marco Tilio",
+        "assist": null,
+        "playerIn": "Marco Tilio",
+        "playerOut": "Yusuf Demir",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Marco Tilio (Rapid Vienna) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rapid Vienna",
+        "isHome": false,
+        "player": "Louis Schaub",
+        "assist": null,
+        "playerIn": "Louis Schaub",
+        "playerOut": "Nicolas Bajlicz",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Louis Schaub (Rapid Vienna) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rapid Vienna",
+        "isHome": false,
+        "player": "Nikolaus Wurmbrand",
+        "assist": null,
+        "playerIn": "Nikolaus Wurmbrand",
+        "playerOut": "Petter Dahl",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Nikolaus Wurmbrand (Rapid Vienna) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Petar Markovic",
+        "assist": null,
+        "playerIn": "Petar Markovic",
+        "playerOut": "Peter Michorl",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Petar Markovic (Grazer AK) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rapid Vienna",
+        "isHome": false,
+        "player": "Furkan Demir",
+        "assist": null,
+        "playerIn": "Furkan Demir",
+        "playerOut": "Jannes Horn",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Furkan Demir (Rapid Vienna) Substitution at 90'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Jonas Ulbel",
+        "assist": null,
+        "playerIn": "Jonas Ulbel",
+        "playerOut": "Leon Klassen",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Jonas Ulbel (Grazer AK) Substitution at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.940Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.167Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.167Z"
 }

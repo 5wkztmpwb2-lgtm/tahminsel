@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:14.923Z",
+    "fetchedAt": "2026-11-30T05:51:05.593Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "184",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Chicago Fire FC",
+        "player": "Andreas Hanche-Olsen",
+        "playerId": "218646",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Morgan Whittaker",
+        "assist": "Georgi Minoungou",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! Colorado Rapids 1, Chicago Fire FC 0. Morgan Whittaker (Colorado Rapids) left footed shot from the centre of the box to the top right corner. Assisted by Georgi Minoungou."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Jonathan Bamba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Goal! Colorado Rapids 1, Chicago Fire FC 1. Jonathan Bamba (Chicago Fire FC) right footed shot from very close range to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Noah Allen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Noah Allen (Chicago Fire FC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Miguel Navarro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Miguel Navarro (Colorado Rapids) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Jonathan Bamba",
+        "assist": "Jonathan Dean",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Goal! Colorado Rapids 1, Chicago Fire FC 2. Jonathan Bamba (Chicago Fire FC) left footed shot from very close range to the bottom left corner. Assisted by Jonathan Dean with a cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Paxten Aaronson",
+        "assist": "Georgi Minoungou",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Colorado Rapids 2, Chicago Fire FC 2. Paxten Aaronson (Colorado Rapids) left footed shot from the left side of the six yard box to the bottom left corner. Assisted by Georgi Minoungou with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Noah Cobb",
+        "assist": null,
+        "playerIn": "Noah Cobb",
+        "playerOut": "Keegan Rosenberry",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Colorado Rapids. Noah Cobb replaces Keegan Rosenberry."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Donavan Phillip",
+        "assist": null,
+        "playerIn": "Donavan Phillip",
+        "playerOut": "Darren Yapi",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Colorado Rapids. Donavan Phillip replaces Darren Yapi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Anzor Mekvabishvili",
+        "assist": null,
+        "playerIn": "Anzor Mekvabishvili",
+        "playerOut": "D'Avilla Dje Tah",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Chicago Fire FC. Anzor Mekvabishvili replaces Djé D'Avilla."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Robert Lewandowski",
+        "assist": null,
+        "playerIn": "Robert Lewandowski",
+        "playerOut": "Maren Haile-Selassie",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Chicago Fire FC. Robert Lewandowski replaces Maren Haile-Selassie."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Ted Ku-Dipietro",
+        "assist": null,
+        "playerIn": "Ted Ku-Dipietro",
+        "playerOut": "Georgi Minoungou",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Colorado Rapids. Ted Ku-DiPietro replaces Georgi Minoungou because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Hamzat Ojediran",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Hamzat Ojediran (Colorado Rapids) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Ted Ku-Dipietro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Ted Ku-DiPietro (Colorado Rapids) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Robert Lewandowski",
+        "assist": "Philip Zinckernagel",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Goal! Colorado Rapids 2, Chicago Fire FC 3. Robert Lewandowski (Chicago Fire FC) left footed shot from the centre of the box to the bottom left corner. Assisted by Philip Zinckernagel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Saied Abu Farchi",
+        "assist": null,
+        "playerIn": "Saied Abu Farchi",
+        "playerOut": "Hamzat Ojediran",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Colorado Rapids. Sayed Abu Farhi replaces Hamzat Ojediran."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "André Franco",
+        "assist": null,
+        "playerIn": "André Franco",
+        "playerOut": "Johan Gómez",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Chicago Fire FC. André Franco replaces Johan Gómez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Andrew Gutman",
+        "assist": null,
+        "playerIn": "Andrew Gutman",
+        "playerOut": "Noah Allen",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Chicago Fire FC. Andrew Gutman replaces Noah Allen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Puso Dithejane",
+        "assist": null,
+        "playerIn": "Puso Dithejane",
+        "playerOut": "Philip Zinckernagel",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Chicago Fire FC. Puso Dithejane replaces Philip Zinckernagel."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Puso Dithejane",
+        "assist": "Robert Lewandowski",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Goal! Colorado Rapids 2, Chicago Fire FC 4. Puso Dithejane (Chicago Fire FC) right footed shot from the right side of the six yard box to the bottom left corner. Assisted by Robert Lewandowski with a through ball."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Colorado Rapids",
+        "isHome": true,
+        "player": "Rob Holding",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Rob Holding (Colorado Rapids) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chicago Fire FC",
+        "isHome": false,
+        "player": "Andrew Gutman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Andrew Gutman (Chicago Fire FC) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.593Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.593Z"
 }

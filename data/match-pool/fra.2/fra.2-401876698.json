@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.468Z",
+    "fetchedAt": "2026-11-30T05:51:00.822Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3170",
@@ -539,9 +541,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Red Star FC 93",
+        "player": "Godson Kyeremeh",
+        "playerId": "285840",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": false,
+        "player": "Saif-Eddine Khaoui",
+        "assist": null,
+        "playerIn": "Saif-Eddine Khaoui",
+        "playerOut": "Idrissa Sabaly",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Saif-Eddine Khaoui (Red Star FC 93) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": true,
+        "player": "Yanis Barka",
+        "assist": null,
+        "playerIn": "Yanis Barka",
+        "playerOut": "Ange Lago",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Yanis Barka (Dijon FCO) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": true,
+        "player": "Samy Chouchane",
+        "assist": null,
+        "playerIn": "Samy Chouchane",
+        "playerOut": "Paul Bellon",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Samy Chouchane (Dijon FCO) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": false,
+        "player": "Jovany Ikanga",
+        "assist": null,
+        "playerIn": "Jovany Ikanga",
+        "playerOut": "Kémo Cissé",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Jovany Ikanga (Red Star FC 93) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": false,
+        "player": "Matthieu Huard",
+        "assist": null,
+        "playerIn": "Matthieu Huard",
+        "playerOut": "Leonardo Buta",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Matthieu Huard (Red Star FC 93) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": false,
+        "player": "Godson Kyeremeh",
+        "assist": null,
+        "playerIn": "Godson Kyeremeh",
+        "playerOut": "Damien Durand",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Godson Kyeremeh (Red Star FC 93) Substitution at 70'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Star FC 93",
+        "isHome": false,
+        "player": "Godson Kyeremeh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Godson Kyeremeh (Red Star FC 93) Yellow Card at 71'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dijon FCO",
+        "isHome": true,
+        "player": "Yanis Barka",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Yanis Barka (Dijon FCO) Goal at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": false,
+        "player": "Cheick Konate",
+        "assist": null,
+        "playerIn": "Cheick Konate",
+        "playerOut": "Samuel Renel",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Cheick Konate (Red Star FC 93) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": true,
+        "player": "Boubacar Diallo",
+        "assist": null,
+        "playerIn": "Boubacar Diallo",
+        "playerOut": "Moussa Faty",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Boubacar Diallo (Dijon FCO) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": true,
+        "player": "Hugo Vargas Ríos",
+        "assist": null,
+        "playerIn": "Hugo Vargas Ríos",
+        "playerOut": "Adel Lembezat",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Hugo Vargas Ríos (Dijon FCO) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": true,
+        "player": "Ylan Aka",
+        "assist": null,
+        "playerIn": "Ylan Aka",
+        "playerOut": "Jordan Marié",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Ylan Aka (Dijon FCO) Substitution at 84'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.959Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.822Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.822Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.473Z",
+    "fetchedAt": "2026-11-30T05:51:00.171Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19970",
@@ -649,9 +651,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Everton",
+        "player": "Rylee Foster",
+        "playerId": "278276",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Sandy Baltimore",
+        "assist": "Lucy Bronze",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Goal! Chelsea Women 1, Everton Women 0. Sandy Baltimore (Chelsea Women) header from very close range to the centre of the goal. Assisted by Lucy Bronze with a headed pass following a corner."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Lucy Bronze",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Own Goal by Lucy Bronze, Chelsea Women. Chelsea Women 1, Everton Women 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Lexi Potter",
+        "assist": null,
+        "playerIn": "Lexi Potter",
+        "playerOut": "Manaka Matsukubo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Lexi Potter replaces Manaka Matsukubo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Alyssa Thompson",
+        "assist": null,
+        "playerIn": "Alyssa Thompson",
+        "playerOut": "Sandy Baltimore",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Alyssa Thompson replaces Sandy Baltimore."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Sjoeke Nüsken",
+        "assist": null,
+        "playerIn": "Sjoeke Nüsken",
+        "playerOut": "Wieke Kaptein",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Sjoeke Nüsken replaces Wieke Kaptein."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Aggie Beever-Jones",
+        "assist": null,
+        "playerIn": "Aggie Beever-Jones",
+        "playerOut": "Erin Cuthbert",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Aggie Beever-Jones replaces Erin Cuthbert."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Giulia Dragoni",
+        "assist": null,
+        "playerIn": "Giulia Dragoni",
+        "playerOut": "Melvine Malard",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Giulia Dragoni replaces Melvine Malard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Noémie Mouchon",
+        "assist": null,
+        "playerIn": "Noémie Mouchon",
+        "playerOut": "Yuka Momiki",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Everton Women. Noémie Mouchon replaces Yuka Momiki."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Hannah Blundell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Hannah Blundell (Everton Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Ruby Mace",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Ruby Mace (Everton Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Aurora Galli",
+        "assist": null,
+        "playerIn": "Aurora Galli",
+        "playerOut": "Rosa van Gool",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Everton Women. Aurora Galli replaces Rosa van Gool."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.171Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.171Z"
 }

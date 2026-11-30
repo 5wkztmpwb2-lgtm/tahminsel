@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.133Z",
+    "fetchedAt": "2026-11-30T05:50:57.289Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2533",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Rostov",
+        "player": "Dmitriy Chistyakov",
+        "playerId": "290009",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Viktor Melekhin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Viktor Melekhin (Rostov) Yellow Card at 13'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Zenit St Petersburg",
+        "isHome": true,
+        "player": "Douglas Santos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Douglas Santos (Zenit St Petersburg) Goal at 15'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Kevin Andrade",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Kevin Andrade (Zenit St Petersburg) Own Goal at 53'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Zenit St Petersburg",
+        "isHome": true,
+        "player": "Luiz Henrique",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Luiz Henrique (Zenit St Petersburg) Goal at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zenit St Petersburg",
+        "isHome": true,
+        "player": "Igor Diveev",
+        "assist": null,
+        "playerIn": "Igor Diveev",
+        "playerOut": "Aleksandr Sobolev",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Igor Diveev (Zenit St Petersburg) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zenit St Petersburg",
+        "isHome": true,
+        "player": "Wendel",
+        "assist": null,
+        "playerIn": "Wendel",
+        "playerOut": "Gustavo Mantuan",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Wendel (Zenit St Petersburg) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Ivan Komarov",
+        "assist": null,
+        "playerIn": "Ivan Komarov",
+        "playerOut": "Timur Suleymanov",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Ivan Komarov (Rostov) Substitution at 69'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Zenit St Petersburg",
+        "isHome": true,
+        "player": "Maksim Glushenkov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Maksim Glushenkov (Zenit St Petersburg) Yellow Card at 71'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Danila Prokhin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Danila Prokhin (Rostov) Yellow Card at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Zenit St Petersburg",
+        "isHome": true,
+        "player": "Wilmar Barrios",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Wilmar Barrios (Zenit St Petersburg) Yellow Card at 76'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Ivan Komarov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Ivan Komarov (Rostov) Goal at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zenit St Petersburg",
+        "isHome": true,
+        "player": "Felipe",
+        "assist": null,
+        "playerIn": "Felipe",
+        "playerOut": "Pedro Henrique",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Felipe (Zenit St Petersburg) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zenit St Petersburg",
+        "isHome": true,
+        "player": "Jhonatan",
+        "assist": null,
+        "playerIn": "Jhonatan",
+        "playerOut": "Wilmar Barrios",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Jhonatan (Zenit St Petersburg) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Daniel Shantaliy",
+        "assist": null,
+        "playerIn": "Daniel Shantaliy",
+        "playerOut": "Konstantin Kuchaev",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Daniel Shantaliy (Rostov) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.289Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.289Z"
 }

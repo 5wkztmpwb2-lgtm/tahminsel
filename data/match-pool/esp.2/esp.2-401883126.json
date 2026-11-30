@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.112Z",
+    "fetchedAt": "2026-11-30T05:51:05.945Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2737",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "CD Sabadell",
+        "player": "Quim Utgés",
+        "playerId": "412261",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Óscar Sanz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Óscar Sanz (CD Sabadell) Yellow Card at 2'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Óscar Sanz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Óscar Sanz (CD Sabadell) Own Goal at 10'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Diego Fuoli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Diego Fuoli (CD Sabadell) Own Goal at 38'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "José Corpas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "José Corpas (Albacete) Red Card at 42'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Pere Pons",
+        "assist": null,
+        "playerIn": "Pere Pons",
+        "playerOut": "Quadri Liameed",
+        "minute": 51,
+        "clock": "45'+6'",
+        "period": 1,
+        "text": "Pere Pons (CD Sabadell) Substitution at 45'+6'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Gastón Valles",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "45'+10'",
+        "period": 1,
+        "text": "Gastón Valles (CD Sabadell) Yellow Card at 45'+10'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Eneko Aguilar",
+        "assist": null,
+        "playerIn": "Eneko Aguilar",
+        "playerOut": "Óscar Sanz",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Eneko Aguilar (CD Sabadell) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Ángel Baena",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Ángel Baena (CD Sabadell) Yellow Card at 48'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Daniel Bernabeu",
+        "assist": null,
+        "playerIn": "Daniel Bernabeu",
+        "playerOut": "Víctor Valverde Da Silva",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Daniel Bernabeu (Albacete) Substitution at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Javi Villar",
+        "assist": null,
+        "playerIn": "Javi Villar",
+        "playerOut": "Victor San Bartolomé",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Javi Villar (Albacete) Substitution at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Javi López",
+        "assist": null,
+        "playerIn": "Javi López",
+        "playerOut": "Ton Ripoll",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Javi López (CD Sabadell) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Agus Medina",
+        "assist": null,
+        "playerIn": "Agus Medina",
+        "playerOut": "Lorenzo Aguado",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Agus Medina (Albacete) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Álex Rubio",
+        "assist": null,
+        "playerIn": "Álex Rubio",
+        "playerOut": "Higinio Marín",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Álex Rubio (Albacete) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Alain Ribeiro",
+        "assist": null,
+        "playerIn": "Alain Ribeiro",
+        "playerOut": "Arthur Bonaldo",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Alain Ribeiro (CD Sabadell) Substitution at 70'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Álex Rubio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Álex Rubio (Albacete) Yellow Card at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Nikolai Óbolo",
+        "assist": null,
+        "playerIn": "Nikolai Óbolo",
+        "playerOut": "Joel Priego",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Nikolai Óbolo (CD Sabadell) Substitution at 76'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "CD Sabadell",
+        "isHome": false,
+        "player": "Eneko Aguilar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Eneko Aguilar (CD Sabadell) Goal at 81'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.966Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.945Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.945Z"
 }

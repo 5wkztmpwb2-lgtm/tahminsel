@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.948Z",
+    "fetchedAt": "2026-11-30T05:51:03.802Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2994",
@@ -649,9 +651,407 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Famalicao",
+        "player": "Ivan Zlobin",
+        "playerId": "240259",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Sorriso",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Sorriso (Famalicão) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Vítor Carvalho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Vítor Carvalho (Sporting Braga) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Mathias De Amorim",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Mathias de Amorim (Famalicão) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Finn van Breemen",
+        "assist": null,
+        "playerIn": "Finn van Breemen",
+        "playerOut": "Léo Realpe",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Famalicão. Finn van Breemen replaces Léo Realpe."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Gorby",
+        "assist": null,
+        "playerIn": "Gorby",
+        "playerOut": "Vítor Carvalho",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Jean-Baptiste Gorby replaces Vítor Carvalho."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Ricardo Horta",
+        "assist": "Adrian Leon Barisic",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Sporting Braga 1, Famalicão 0. Ricardo Horta (Sporting Braga) left footed shot from the left side of the box to the bottom right corner. Assisted by Adrian Barisic with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Gabri Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Gabri Martínez (Sporting Braga) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Pedro Bondo",
+        "assist": null,
+        "playerIn": "Pedro Bondo",
+        "playerOut": "Gustavo Garcia",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Famalicão. Pedro Bondo replaces Gustavo Garcia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Óscar Aranda",
+        "assist": null,
+        "playerIn": "Óscar Aranda",
+        "playerOut": "Sorriso",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Famalicão. Óscar Aranda replaces Sorriso."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Víctor Rofino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Own Goal by Víctor Rofino, Famalicão. Sporting Braga 2, Famalicão 0."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Rodrigo Pinheiro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Rodrigo Pinheiro (Famalicão) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Rodrigo Pinheiro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Second yellow card to Rodrigo Pinheiro (Famalicão)."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Diego Rodrigues",
+        "assist": null,
+        "playerIn": "Diego Rodrigues",
+        "playerOut": "Ricardo Horta",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Diego Rodrigues replaces Ricardo Horta."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Flinto Augusto Patrão Da Costa",
+        "assist": null,
+        "playerIn": "Flinto Augusto Patrão Da Costa",
+        "playerOut": "Gabri Martínez",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Flinto Costa replaces Gabri Martínez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Juvenal Augusto Gomes Correia",
+        "assist": null,
+        "playerIn": "Juvenal Augusto Gomes Correia",
+        "playerOut": "Roméo Beney",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Famalicão. Juvenal Correia replaces Roméo Beney."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Gil Dias",
+        "assist": null,
+        "playerIn": "Gil Dias",
+        "playerOut": "Pedro Santos",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Famalicão. Gil Dias replaces Pedro Santos."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Famalicao",
+        "isHome": false,
+        "player": "Óscar Aranda",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Óscar Aranda (Famalicão) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Fran Navarro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Fran Navarro (Sporting Braga) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Pau Víctor",
+        "assist": null,
+        "playerIn": "Pau Víctor",
+        "playerOut": "Fran Navarro",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Pau Víctor replaces Fran Navarro."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Sergio Barcia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Sergio Barcia (Sporting Braga) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Pau Víctor",
+        "assist": "Víctor Gómez",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Goal! Sporting Braga 3, Famalicão 0. Pau Víctor (Sporting Braga) right footed shot from the centre of the box to the bottom right corner. Assisted by Víctor Gómez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Denis Huseinbasic",
+        "assist": null,
+        "playerIn": "Denis Huseinbasic",
+        "playerOut": "Mario Dorgeles",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Denis Huseinbasic replaces Mario Dorgeles."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Braga",
+        "isHome": true,
+        "player": "Gorby",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Jean-Baptiste Gorby (Sporting Braga) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.802Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.802Z"
 }

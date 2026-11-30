@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.488Z",
+    "fetchedAt": "2026-11-30T05:50:56.536Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "936",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Zulte-Waregem",
+        "player": "Nikola Mituljikic",
+        "playerId": "314071",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sint-Truidense",
+        "isHome": true,
+        "player": "Shion Shinkawa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Shion Shinkawa (Sint-Truidense) Goal at 7'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sint-Truidense",
+        "isHome": true,
+        "player": "Nelson Ishiwatari",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Nelson Ishiwatari (Sint-Truidense) Goal at 12'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Zulte-Waregem",
+        "isHome": false,
+        "player": "István Átrok",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "István Átrok (Zulte-Waregem) Goal at 14'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Zulte-Waregem",
+        "isHome": false,
+        "player": "István Átrok",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "István Átrok (Zulte-Waregem) Yellow Card at 27'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Zulte-Waregem",
+        "isHome": false,
+        "player": "Franz Tangala",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Franz Tangala (Zulte-Waregem) Yellow Card at 42'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Zulte-Waregem",
+        "isHome": false,
+        "player": "Enrique Lofolomo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Enrique Lofolomo (Zulte-Waregem) Yellow Card at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zulte-Waregem",
+        "isHome": false,
+        "player": "Youssoupha Mbodji",
+        "assist": null,
+        "playerIn": "Youssoupha Mbodji",
+        "playerOut": "Franz Tangala",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Youssoupha Mbodji (Zulte-Waregem) Substitution at 45'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Sint-Truidense",
+        "isHome": true,
+        "player": "Ilias Sebaoui",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Ilias Sebaoui (Sint-Truidense) Penalty - Scored at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sint-Truidense",
+        "isHome": true,
+        "player": "Arbnor Muja",
+        "assist": null,
+        "playerIn": "Arbnor Muja",
+        "playerOut": "Shion Shinkawa",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Arbnor Muja (Sint-Truidense) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sint-Truidense",
+        "isHome": true,
+        "player": "Frédéric Soèllé Soèllé",
+        "assist": null,
+        "playerIn": "Frédéric Soèllé Soèllé",
+        "playerOut": "Samed Bazdar",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Frédéric Soèllé Soèllé (Sint-Truidense) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sint-Truidense",
+        "isHome": true,
+        "player": "Kaito Matsuzawa",
+        "assist": null,
+        "playerIn": "Kaito Matsuzawa",
+        "playerOut": "Nathanaël Mbuku",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Kaito Matsuzawa (Sint-Truidense) Substitution at 65'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sint-Truidense",
+        "isHome": true,
+        "player": "Kaito Matsuzawa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Kaito Matsuzawa (Sint-Truidense) Goal at 66'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Zulte-Waregem",
+        "isHome": false,
+        "player": "Youssoupha Mbodji",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Youssoupha Mbodji (Zulte-Waregem) Red Card at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zulte-Waregem",
+        "isHome": false,
+        "player": "Serxho Ujka",
+        "assist": null,
+        "playerIn": "Serxho Ujka",
+        "playerOut": "István Átrok",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Serxho Ujka (Zulte-Waregem) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zulte-Waregem",
+        "isHome": false,
+        "player": "Malick Mbaye",
+        "assist": null,
+        "playerIn": "Malick Mbaye",
+        "playerOut": "Anosike Ementa",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Malick Mbaye (Zulte-Waregem) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sint-Truidense",
+        "isHome": true,
+        "player": "Taiga Hata",
+        "assist": null,
+        "playerIn": "Taiga Hata",
+        "playerOut": "Robert-Jan Vanwesemael",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Taiga Hata (Sint-Truidense) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sint-Truidense",
+        "isHome": true,
+        "player": "Ryan Merlen",
+        "assist": null,
+        "playerIn": "Ryan Merlen",
+        "playerOut": "Ilias Sebaoui",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Ryan Merlen (Sint-Truidense) Substitution at 85'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.536Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.536Z"
 }

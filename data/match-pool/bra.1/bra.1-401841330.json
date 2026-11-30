@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:47.458Z",
+    "fetchedAt": "2026-11-30T05:50:43.799Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9169",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Athletico Paranaense",
+        "player": "Gilberto",
+        "playerId": "198761",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Carlos Eduardo",
+        "assist": "Zé Roberto",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Mirassol 1, Athletico Paranaense 0. Eduardo (Mirassol) right footed shot from the centre of the box to the centre of the goal. Assisted by Zé Roberto.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Edson Carioca",
+        "assist": "Igor Marques",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Goal! Mirassol 2, Athletico Paranaense 0. Edson Carioca (Mirassol) right footed shot from the centre of the box to the centre of the goal. Assisted by Igor Formiga following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Lucas Oliveira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Lucas Oliveira (Mirassol) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Zé Roberto",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Zé Roberto (Mirassol) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Gilberto",
+        "assist": null,
+        "playerIn": "Gilberto",
+        "playerOut": "Leozinho",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. Gilberto replaces Leozinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Jorge Rivaldo",
+        "assist": null,
+        "playerIn": "Jorge Rivaldo",
+        "playerOut": "João Cruz",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. Jorge Rivaldo replaces João Cruz."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Jádson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Jádson (Athletico Paranaense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Chico",
+        "assist": null,
+        "playerIn": "Chico",
+        "playerOut": "Zé Roberto",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Chico replaces Zé Roberto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Bruno Santos",
+        "assist": null,
+        "playerIn": "Bruno Santos",
+        "playerOut": "Edson Carioca",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Bruno Santos replaces Edson Carioca."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Luiz Gustavo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Own Goal by Luiz Gustavo, Athletico Paranaense. Mirassol 3, Athletico Paranaense 0."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Igor Marques",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Igor Formiga (Mirassol) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Eduardo",
+        "assist": null,
+        "playerIn": "Eduardo",
+        "playerOut": "Kerwin Vargas",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. Dudu Kogitzki replaces Kerwin Vargas because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Bruno Zapelli",
+        "assist": null,
+        "playerIn": "Bruno Zapelli",
+        "playerOut": "Gastón Benavídez",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. Bruno Zapelli replaces Gastón Benavídez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Carlos Eduardo",
+        "assist": null,
+        "playerIn": "Carlos Eduardo",
+        "playerOut": "Alesson",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Carlos Eduardo replaces Alesson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "João Wellington",
+        "assist": null,
+        "playerIn": "João Wellington",
+        "playerOut": "Carlos Eduardo",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Japa replaces Eduardo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Filipinho",
+        "assist": null,
+        "playerIn": "Filipinho",
+        "playerOut": "Luiz Gustavo",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. Felipinho replaces Luiz Gustavo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Victor Luis",
+        "assist": null,
+        "playerIn": "Victor Luis",
+        "playerOut": "Reinaldo",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Victor Luís replaces Reinaldo."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.836Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.921Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:43.799Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:43.799Z"
 }

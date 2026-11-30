@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.249Z",
+    "fetchedAt": "2026-11-30T05:50:48.825Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "493",
@@ -649,9 +651,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Fenerbahce",
+        "player": "Irfan Can Kahveci",
+        "playerId": "211923",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fenerbahce",
+        "isHome": false,
+        "player": "Ismail Yüksek",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "İsmail Yüksek (Fenerbahce) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shakhtar Donetsk",
+        "isHome": true,
+        "player": "Isaque",
+        "assist": null,
+        "playerIn": "Isaque",
+        "playerOut": "Marlon Gomes",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Shakhtar Donetsk. Isaque replaces Marlon Gomes."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fenerbahce",
+        "isHome": false,
+        "player": "Vedat Muriqi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Goal! Shakhtar Donetsk 0, Fenerbahce 1. Vedat Muriqi (Fenerbahce) left footed shot from very close range to the centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shakhtar Donetsk",
+        "isHome": true,
+        "player": "Valeriy Bondar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Valerii Bondar (Shakhtar Donetsk) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fenerbahce",
+        "isHome": false,
+        "player": "Irfan Can Kahveci",
+        "assist": null,
+        "playerIn": "Irfan Can Kahveci",
+        "playerOut": "Kerem Aktürkoglu",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Fenerbahce. Irfan Can Kahveci replaces Kerem Aktürkoglu."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shakhtar Donetsk",
+        "isHome": true,
+        "player": "Pedrinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Pedro Henrique (Shakhtar Donetsk) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fenerbahce",
+        "isHome": false,
+        "player": "Matteo Guendouzi",
+        "assist": null,
+        "playerIn": "Matteo Guendouzi",
+        "playerOut": "Mason Greenwood",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Fenerbahce. Mattéo Guendouzi replaces Mason Greenwood."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shakhtar Donetsk",
+        "isHome": true,
+        "player": "Irakli Azarovi",
+        "assist": null,
+        "playerIn": "Irakli Azarovi",
+        "playerOut": "Vinícius Tobias",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Shakhtar Donetsk. Irakli Azarovi replaces Vinícius Tobias."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shakhtar Donetsk",
+        "isHome": true,
+        "player": "Luca Meirelles",
+        "assist": null,
+        "playerIn": "Luca Meirelles",
+        "playerOut": "Lassina Traoré",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Shakhtar Donetsk. Luca Meirelles replaces Lassina Traoré."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fenerbahce",
+        "isHome": false,
+        "player": "Romelu Lukaku",
+        "assist": null,
+        "playerIn": "Romelu Lukaku",
+        "playerOut": "Vedat Muriqi",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Fenerbahce. Romelu Lukaku replaces Vedat Muriqi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shakhtar Donetsk",
+        "isHome": true,
+        "player": "Prosper Obah",
+        "assist": null,
+        "playerIn": "Prosper Obah",
+        "playerOut": "Yehor Nazaryna",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Shakhtar Donetsk. Prosper Obah replaces Yehor Nazaryna."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.933Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.825Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.825Z"
 }

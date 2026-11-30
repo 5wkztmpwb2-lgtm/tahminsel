@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.812Z",
+    "fetchedAt": "2026-11-30T05:50:44.394Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2565",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "AZ Alkmaar",
+        "player": "Julian Oerip",
+        "playerId": "347263",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Sydney van Hooijdonk",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Sydney van Hooijdonk (PEC Zwolle) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Wouter Goes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Wouter Goes (AZ) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Simon Graves",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Simon Graves (PEC Zwolle) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Sydney van Hooijdonk",
+        "assist": "Damian Van Der Haar",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Goal! PEC Zwolle 1, AZ 0. Sydney van Hooijdonk (PEC Zwolle) header from very close range to the bottom right corner. Assisted by Damian van der Haar with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Jordy Clasie",
+        "assist": null,
+        "playerIn": "Jordy Clasie",
+        "playerOut": "Wouter Goes",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, AZ. Jordy Clasie replaces Wouter Goes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Calvin Stengs",
+        "assist": null,
+        "playerIn": "Calvin Stengs",
+        "playerOut": "Valdemar Byskov",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, AZ. Calvin Stengs replaces Valdemar Byskov."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Jan Bürger",
+        "assist": null,
+        "playerIn": "Jan Bürger",
+        "playerOut": "Ibrahim Cissoko",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Jan Bürger replaces Ibrahim Cissoko."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Tobias Sommer",
+        "assist": null,
+        "playerIn": "Tobias Sommer",
+        "playerOut": "Dylan Mbayo",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Tobias Sommer replaces Dylan Mbayo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Sherel Floranus",
+        "assist": null,
+        "playerIn": "Sherel Floranus",
+        "playerOut": "Ryan Thomas",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Sherel Floranus replaces Ryan Thomas because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Gilles Van Der Wal",
+        "assist": null,
+        "playerIn": "Gilles Van Der Wal",
+        "playerOut": "Younes Namli",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Gilles van der Wal replaces Younes Namli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Denso Kasius",
+        "assist": null,
+        "playerIn": "Denso Kasius",
+        "playerOut": "Elijah Dijkstra",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, AZ. Denso Kasius replaces Elijah Dijkstra."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Mees De Wit",
+        "assist": null,
+        "playerIn": "Mees De Wit",
+        "playerOut": "Mateo Chávez",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, AZ. Mees de Wit replaces Mateo Chávez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Bendegúz Kovács",
+        "assist": null,
+        "playerIn": "Bendegúz Kovács",
+        "playerOut": "Wesley Hoedt",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, AZ. Bendegúz Kovács replaces Wesley Hoedt."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Jordy Clasie",
+        "assist": "Bendegúz Kovács",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! PEC Zwolle 1, AZ 1. Jordy Clasie (AZ) left footed shot from outside the box to the bottom right corner. Assisted by Bendegúz Kovács."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Tijs Velthuis",
+        "assist": null,
+        "playerIn": "Tijs Velthuis",
+        "playerOut": "Damian Van Der Haar",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Tijs Velthuis replaces Damian van der Haar."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.394Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.394Z"
 }

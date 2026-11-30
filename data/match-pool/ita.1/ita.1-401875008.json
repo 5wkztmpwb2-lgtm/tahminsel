@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.340Z",
+    "fetchedAt": "2026-11-30T05:50:51.669Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "111",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Venezia",
+        "player": "Lorenzo Montipò",
+        "playerId": "184737",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Nick Woltemade",
+        "assist": null,
+        "playerIn": "Nick Woltemade",
+        "playerOut": "Kerim Alajbegovic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Juventus. Nick Woltemade replaces Kerim Alajbegovic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Pape Matar Sarr",
+        "assist": null,
+        "playerIn": "Pape Matar Sarr",
+        "playerOut": "Douglas Luiz",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Juventus. Pape Matar Sarr replaces Douglas Luiz."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Nick Woltemade",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Juventus 1, Venezia 0. Nick Woltemade (Juventus) right footed shot from very close range to the high centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Teun Koopmeiners",
+        "assist": "Nick Woltemade",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Goal! Juventus 2, Venezia 0. Teun Koopmeiners (Juventus) left footed shot from the centre of the box to the bottom right corner. Assisted by Nick Woltemade."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Juan Cabal",
+        "assist": "Edon Zhegrova",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Goal! Juventus 3, Venezia 0. Juan Cabal (Juventus) header from very close range to the high centre of the goal. Assisted by Edon Zhegrova with a cross following a corner.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Matteo Dagasso",
+        "assist": null,
+        "playerIn": "Matteo Dagasso",
+        "playerOut": "Simon Sohm",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Venezia. Matteo Dagasso replaces Simon Sohm."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "John Yeboah",
+        "assist": null,
+        "playerIn": "John Yeboah",
+        "playerOut": "Lion Lauberbach",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Venezia. John Yeboah replaces Lion Lauberbach."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Federico Gatti",
+        "assist": null,
+        "playerIn": "Federico Gatti",
+        "playerOut": "Zeki Çelik",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Juventus. Federico Gatti replaces Zeki Çelik."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Randal Kolo Muani",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Goal! Juventus 4, Venezia 0. Randal Kolo Muani (Juventus) converts the penalty with a right footed shot to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Andrea Cambiaso",
+        "assist": null,
+        "playerIn": "Andrea Cambiaso",
+        "playerOut": "Juan Cabal",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Juventus. Andrea Cambiaso replaces Juan Cabal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Lamine Dabo",
+        "assist": null,
+        "playerIn": "Lamine Dabo",
+        "playerOut": "Enrique Perez",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Venezia. Lamine Fanne replaces Kike Pérez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Richie Sagrado",
+        "assist": null,
+        "playerIn": "Richie Sagrado",
+        "playerOut": "Antoine Hainaut",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Venezia. Richie Sagrado replaces Antoine Hainaut."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Jérémie Boga",
+        "assist": null,
+        "playerIn": "Jérémie Boga",
+        "playerOut": "Randal Kolo Muani",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Juventus. Jérémie Boga replaces Randal Kolo Muani."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Albion Rrahmani",
+        "assist": null,
+        "playerIn": "Albion Rrahmani",
+        "playerOut": "Akor Adams",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Venezia. Albion Rrahmani replaces Akor Adams."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.669Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.669Z"
 }

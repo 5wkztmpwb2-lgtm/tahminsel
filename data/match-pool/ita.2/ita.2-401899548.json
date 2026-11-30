@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:42.171Z",
+    "fetchedAt": "2026-11-30T05:50:53.566Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3346",
@@ -539,9 +541,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Vicenza",
+        "player": "Riccardo Marchizza",
+        "playerId": "227272",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Giuseppe Cuomo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Giuseppe Cuomo (Vicenza) Goal at 9'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ascoli",
+        "isHome": true,
+        "player": "Samuele Damiani",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Samuele Damiani (Ascoli) Yellow Card at 12'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Ascoli",
+        "isHome": true,
+        "player": "Don Bolsius",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Don Bolsius (Ascoli) Goal at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ascoli",
+        "isHome": true,
+        "player": "Don Bolsius",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Don Bolsius (Ascoli) Yellow Card at 24'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Giuseppe Cuomo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Giuseppe Cuomo (Vicenza) Red Card at 38'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Loris Zonta",
+        "assist": null,
+        "playerIn": "Loris Zonta",
+        "playerOut": "Filippo Alessio",
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Loris Zonta (Vicenza) Substitution at 44'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": true,
+        "player": "Mohammed Amine Chakir",
+        "assist": null,
+        "playerIn": "Mohammed Amine Chakir",
+        "playerOut": "Don Bolsius",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Mohammed Amine Chakir (Ascoli) Substitution at 58'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Ascoli",
+        "isHome": true,
+        "player": "Matteo Brunori Sandri",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Matteo Brunori Sandri (Ascoli) Penalty - Scored at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Filippo Costa",
+        "assist": null,
+        "playerIn": "Filippo Costa",
+        "playerOut": "Armand Rada",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Filippo Costa (Vicenza) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Raul Talarico",
+        "assist": null,
+        "playerIn": "Raul Talarico",
+        "playerOut": "Tommaso Corazza",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Raul Talarico (Vicenza) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": true,
+        "player": "Tommaso Milanese",
+        "assist": null,
+        "playerIn": "Tommaso Milanese",
+        "playerOut": "Giovanni Corradini",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Tommaso Milanese (Ascoli) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": true,
+        "player": "Gabriele Gori",
+        "assist": null,
+        "playerIn": "Gabriele Gori",
+        "playerOut": "Matteo Brunori Sandri",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Gabriele Gori (Ascoli) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": true,
+        "player": "Giacomo De Pieri",
+        "assist": null,
+        "playerIn": "Giacomo De Pieri",
+        "playerOut": "Andrea Silipo",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Giacomo De Pieri (Ascoli) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Nicola Rauti",
+        "assist": null,
+        "playerIn": "Nicola Rauti",
+        "playerOut": "Silvio Merkaj",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Nicola Rauti (Vicenza) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Claudio Morra",
+        "assist": null,
+        "playerIn": "Claudio Morra",
+        "playerOut": "Gabriele Moncini",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Claudio Morra (Vicenza) Substitution at 69'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Thomas Sandon",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Thomas Sandon (Vicenza) Yellow Card at 79'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Claudio Morra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Claudio Morra (Vicenza) Goal at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Maxime Leverbe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Maxime Leverbe (Vicenza) Yellow Card at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": true,
+        "player": "Andrea Oliveri",
+        "assist": null,
+        "playerIn": "Andrea Oliveri",
+        "playerOut": "Lorenzo Venuti",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Andrea Oliveri (Ascoli) Substitution at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vicenza",
+        "isHome": false,
+        "player": "Raul Talarico",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Raul Talarico (Vicenza) Yellow Card at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.943Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.566Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.566Z"
 }

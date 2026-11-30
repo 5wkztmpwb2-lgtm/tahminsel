@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.552Z",
+    "fetchedAt": "2026-11-30T05:50:51.765Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20232",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Columbus Crew",
+        "player": "Sékou Tidiany Bangoura",
+        "playerId": "346869",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Gonzalo Tapia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Goal! Inter Miami CF 0, Columbus Crew 1. Gonzalo Tapia (Columbus Crew) converts the penalty with a right footed shot to the centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Gonzalo Luján",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Gonzalo Luján (Inter Miami CF) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Gonzalo Luján",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Second yellow card to Gonzalo Luján (Inter Miami CF) for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Dylan Chambost",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Dylan Chambost (Columbus Crew) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Lionel Messi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "45'+4'",
+        "period": 1,
+        "text": "Lionel Messi (Inter Miami CF) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Gonzalo Tapia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "45'+4'",
+        "period": 1,
+        "text": "Gonzalo Tapia (Columbus Crew) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Yannick Bright",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "45'+5'",
+        "period": 1,
+        "text": "Yannick Bright (Inter Miami CF) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Matías Galarza",
+        "assist": null,
+        "playerIn": "Matías Galarza",
+        "playerOut": "Luis Suárez",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Inter Miami CF. Matías Galarza replaces Luis Suárez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Germán Berterame",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Germán Berterame (Inter Miami CF) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Taha Habroune",
+        "assist": "Brais Méndez",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Goal! Inter Miami CF 0, Columbus Crew 2. Taha Habroune (Columbus Crew) right footed shot from the centre of the box to the bottom right corner. Assisted by Brais Méndez."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Gonzalo Tapia",
+        "assist": "Steven Moreira",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Inter Miami CF 0, Columbus Crew 3. Gonzalo Tapia (Columbus Crew) right footed shot from the centre of the box to the bottom left corner. Assisted by Steven Moreira."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Josef Martínez",
+        "assist": null,
+        "playerIn": "Josef Martínez",
+        "playerOut": "Gonzalo Tapia",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Columbus Crew. Josef Martínez replaces Gonzalo Tapia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "André Gomes",
+        "assist": null,
+        "playerIn": "André Gomes",
+        "playerOut": "Dylan Chambost",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Columbus Crew. André Gomes replaces Dylan Chambost."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Alexander Shaw",
+        "assist": null,
+        "playerIn": "Alexander Shaw",
+        "playerOut": "Yannick Bright",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Inter Miami CF. Alexander Shaw replaces Yannick Bright."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Ian Fray",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Ian Fray (Inter Miami CF) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Fricio Caicedo",
+        "assist": null,
+        "playerIn": "Fricio Caicedo",
+        "playerOut": "Telasco Segovia",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Inter Miami CF. Fricio Caicedo replaces Telasco Segovia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Eric Bailly",
+        "assist": null,
+        "playerIn": "Eric Bailly",
+        "playerOut": "Steven Moreira",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Columbus Crew. Eric Bailly replaces Steven Moreira."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Sékou Tidiany Bangoura",
+        "assist": null,
+        "playerIn": "Sékou Tidiany Bangoura",
+        "playerOut": "Santiago Rodríguez",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Columbus Crew. Sékou Bangoura replaces Santiago Rodríguez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Inter Miami CF",
+        "isHome": true,
+        "player": "Facundo Mura",
+        "assist": null,
+        "playerIn": "Facundo Mura",
+        "playerOut": "Ian Fray",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Inter Miami CF. Facundo Mura replaces Ian Fray."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Josef Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Josef Martínez (Columbus Crew) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Columbus Crew",
+        "isHome": false,
+        "player": "Brooks Lennon",
+        "assist": null,
+        "playerIn": "Brooks Lennon",
+        "playerOut": "Taha Habroune",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Columbus Crew. Brooks Lennon replaces Taha Habroune."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.765Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.765Z"
 }

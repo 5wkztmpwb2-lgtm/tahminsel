@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.739Z",
+    "fetchedAt": "2026-11-30T05:50:46.389Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "371",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Stoke City",
+        "player": "Joshua Griffiths",
+        "playerId": "281728",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Mohamadou Kanté",
+        "assist": null,
+        "playerIn": "Mohamadou Kanté",
+        "playerOut": "Jarrod Bowen",
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Substitution, West Ham United. Mohamadou Kanté replaces Jarrod Bowen because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Edson Álvarez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Edson Álvarez (West Ham United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Sam Gallagher",
+        "assist": null,
+        "playerIn": "Sam Gallagher",
+        "playerOut": "George Hirst",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Sam Gallagher replaces George Hirst."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Bosun Lawal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Bosun Lawal (Stoke City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Konstantinos Mavropanos",
+        "assist": "Arne Engels",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Goal! West Ham United 1, Stoke City 0. Konstantinos Mavropanos (West Ham United) header from the centre of the box to the high centre of the goal. Assisted by Arne Engels with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Joël Piroe",
+        "assist": null,
+        "playerIn": "Joël Piroe",
+        "playerOut": "Valentín Castellanos",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Joël Piroe replaces Valentín Castellanos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Junior Tchamadeu",
+        "assist": null,
+        "playerIn": "Junior Tchamadeu",
+        "playerOut": "Bosun Lawal",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Junior Tchamadeu replaces Bosun Lawal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Svante Ingelsson",
+        "assist": null,
+        "playerIn": "Svante Ingelsson",
+        "playerOut": "Bae Jun-Ho",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Svante Ingelsson replaces Bae Jun-Ho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Million Manhoef",
+        "assist": null,
+        "playerIn": "Million Manhoef",
+        "playerOut": "Justin Devenny",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Million Manhoef replaces Justin Devenny."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Pablo",
+        "assist": null,
+        "playerIn": "Pablo",
+        "playerOut": "Edvin Austbø",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Pablo replaces Edvin Austbø."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Soungoutou Magassa",
+        "assist": null,
+        "playerIn": "Soungoutou Magassa",
+        "playerOut": "Divine Mukasa",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Soungoutou Magassa replaces Divine Mukasa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Róbert Bozeník",
+        "assist": null,
+        "playerIn": "Róbert Bozeník",
+        "playerOut": "Ben Johnson",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Róbert Bozeník replaces Ben Johnson."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Ben Wilmot",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Ben Wilmot (Stoke City) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.926Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.389Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.389Z"
 }

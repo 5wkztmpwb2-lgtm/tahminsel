@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.650Z",
+    "fetchedAt": "2026-11-30T05:50:51.442Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3153",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Randers FC",
+        "player": "Amady Camara",
+        "playerId": "376215",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Randers FC",
+        "isHome": false,
+        "player": "Oliver Jones",
+        "assist": null,
+        "playerIn": "Oliver Jones",
+        "playerOut": "Daniel Høegh",
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Oliver Jones (Randers FC) Substitution at 25'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Randers FC",
+        "isHome": false,
+        "player": "Oliver Jones",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Oliver Jones (Randers FC) Yellow Card at 27'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Asker Bech",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Asker Bech (Viborg FF) Yellow Card at 41'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Randers FC",
+        "isHome": false,
+        "player": "Elies Mahmoud",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Elies Mahmoud (Randers FC) Yellow Card at 49'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Lasso Coulibaly",
+        "assist": null,
+        "playerIn": "Lasso Coulibaly",
+        "playerOut": "Charly Horneman",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Lasso Coulibaly (Viborg FF) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Ruben Alte",
+        "assist": null,
+        "playerIn": "Ruben Alte",
+        "playerOut": "Mads Søndergaard",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Ruben Alte (Viborg FF) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Randers FC",
+        "isHome": false,
+        "player": "Kasper Junker",
+        "assist": null,
+        "playerIn": "Kasper Junker",
+        "playerOut": "Mohamed Sankoh",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Kasper Junker (Randers FC) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Randers FC",
+        "isHome": false,
+        "player": "Axel Henriksson",
+        "assist": null,
+        "playerIn": "Axel Henriksson",
+        "playerOut": "Elies Mahmoud",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Axel Henriksson (Randers FC) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Valgeir Lunddal Fridriksson",
+        "assist": null,
+        "playerIn": "Valgeir Lunddal Fridriksson",
+        "playerOut": "Hjalte Bidstrup",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Valgeir Lunddal Fridriksson (Viborg FF) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Randers FC",
+        "isHome": false,
+        "player": "Martin Sjolstad",
+        "assist": null,
+        "playerIn": "Martin Sjolstad",
+        "playerOut": "Nikolas Dyhr",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Martin Sjolstad (Randers FC) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Randers FC",
+        "isHome": false,
+        "player": "Amady Camara",
+        "assist": null,
+        "playerIn": "Amady Camara",
+        "playerOut": "Mike Themsen",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Amady Camara (Randers FC) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Giulio",
+        "assist": null,
+        "playerIn": "Giulio",
+        "playerOut": "Sami Jalal",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Giulio (Viborg FF) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Adam Kleis-Kristoffersen",
+        "assist": null,
+        "playerIn": "Adam Kleis-Kristoffersen",
+        "playerOut": "Dorian Hanza",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Adam Kleis-Kristoffersen (Viborg FF) Substitution at 82'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.442Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.442Z"
 }

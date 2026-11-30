@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:27.636Z",
+    "fetchedAt": "2026-11-30T05:51:07.364Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "131",
@@ -649,9 +651,407 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "VfB Stuttgart",
+        "player": "Dzenan Pejcinovic",
+        "playerId": "345905",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Ermedin Demirovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Goal! Bayer 04 Leverkusen 0, Stuttgart 1. Ermedin Demirovic (Stuttgart) left footed shot from the centre of the box to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Ezequiel Fernández",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Equi Fernández (Bayer 04 Leverkusen) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Jamie Leweling",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! Bayer 04 Leverkusen 0, Stuttgart 2. Jamie Leweling (Stuttgart) left footed shot from very close range to the centre of the goal following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Patrik Schick",
+        "assist": "Aleix García",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Goal! Bayer 04 Leverkusen 1, Stuttgart 2. Patrik Schick (Bayer 04 Leverkusen) header from very close range to the centre of the goal. Assisted by Aleix García with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Facundo Medina",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Facundo Medina (Bayer 04 Leverkusen) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Aleix García",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Aleix García (Bayer 04 Leverkusen) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Jeff Chabot",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Jeff Chabot (Stuttgart) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Luca Jaquez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Luca Jaquez (Stuttgart) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Bilal El Khannouss",
+        "assist": "Chris Führich",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Goal! Bayer 04 Leverkusen 1, Stuttgart 3. Bilal El Khannouss (Stuttgart) right footed shot from outside the box to the bottom right corner. Assisted by Chris Führich."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Ibrahim Maza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Ibrahim Maza (Bayer 04 Leverkusen) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Atakan Karazor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Atakan Karazor (Stuttgart) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Jonas Hofmann",
+        "assist": null,
+        "playerIn": "Jonas Hofmann",
+        "playerOut": "Lucas Vázquez",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Bayer 04 Leverkusen. Jonas Hofmann replaces Lucas Vázquez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Ermedin Demirovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Ermedin Demirovic (Stuttgart) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Maximilian Mittelstädt",
+        "assist": null,
+        "playerIn": "Maximilian Mittelstädt",
+        "playerOut": "Chris Führich",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Maximilian Mittelstädt replaces Chris Führich."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Finn Jeltsch",
+        "assist": null,
+        "playerIn": "Finn Jeltsch",
+        "playerOut": "Luca Jaquez",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Finn Jeltsch replaces Luca Jaquez."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Ermedin Demirovic",
+        "assist": "Deniz Undav",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Goal! Bayer 04 Leverkusen 1, Stuttgart 4. Ermedin Demirovic (Stuttgart) right footed shot from the right side of the six yard box to the top right corner. Assisted by Deniz Undav following a fast break.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Nikolas Nartey",
+        "assist": null,
+        "playerIn": "Nikolas Nartey",
+        "playerOut": "Deniz Undav",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Nikolas Nartey replaces Deniz Undav."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Malik Tillman",
+        "assist": null,
+        "playerIn": "Malik Tillman",
+        "playerOut": "Afonso Moreira",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Bayer 04 Leverkusen. Malik Tillman replaces Afonso Moreira."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Robert Andrich",
+        "assist": null,
+        "playerIn": "Robert Andrich",
+        "playerOut": "Ezequiel Fernández",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Bayer 04 Leverkusen. Robert Andrich replaces Equi Fernández."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Ibrahim Maza",
+        "assist": "Miguel Gutiérrez",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Goal! Bayer 04 Leverkusen 2, Stuttgart 4. Ibrahim Maza (Bayer 04 Leverkusen) header from the centre of the box to the bottom right corner. Assisted by Miguel Gutiérrez with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayer Leverkusen",
+        "isHome": true,
+        "player": "Victor Boniface",
+        "assist": null,
+        "playerIn": "Victor Boniface",
+        "playerOut": "Aleix García",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Bayer 04 Leverkusen. Victor Boniface replaces Aleix García."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Dzenan Pejcinovic",
+        "assist": null,
+        "playerIn": "Dzenan Pejcinovic",
+        "playerOut": "Bilal El Khannouss",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Dzenan Pejcinovic replaces Bilal El Khannouss."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Ameen Al Dakhil",
+        "assist": null,
+        "playerIn": "Ameen Al Dakhil",
+        "playerOut": "Jamie Leweling",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Ameen Al-Dakhil replaces Jamie Leweling."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.364Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.364Z"
 }

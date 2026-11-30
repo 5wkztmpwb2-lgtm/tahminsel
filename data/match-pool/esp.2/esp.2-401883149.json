@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.899Z",
+    "fetchedAt": "2026-11-30T05:51:04.090Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "12597",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Castellón",
+        "player": "Amir Saipi",
+        "playerId": "288729",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Israel Suero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Israel Suero (Castellón) Goal at 2'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Burgos",
+        "isHome": true,
+        "player": "Curro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Curro (Burgos) Yellow Card at 41'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Burgos",
+        "isHome": true,
+        "player": "Oier Luengo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Oier Luengo (Burgos) Goal at 45'+1'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Burgos",
+        "isHome": true,
+        "player": "Gregorio Sierra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Gregorio Sierra (Burgos) Yellow Card at 45'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Ilias Kostis",
+        "assist": null,
+        "playerIn": "Ilias Kostis",
+        "playerOut": "Jeremy Mellot",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Ilias Kostis (Castellón) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Burgos",
+        "isHome": true,
+        "player": "Pablo Galdames",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Pablo Galdames (Burgos) Yellow Card at 50'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Matías Orozco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Matías Orozco (Castellón) Red Card at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Agustín Sienra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Agustín Sienra (Castellón) Yellow Card at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Burgos",
+        "isHome": true,
+        "player": "José Gragera",
+        "assist": null,
+        "playerIn": "José Gragera",
+        "playerOut": "Pablo Galdames",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "José Gragera (Burgos) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Burgos",
+        "isHome": true,
+        "player": "Sergio González",
+        "assist": null,
+        "playerIn": "Sergio González",
+        "playerOut": "Gregorio Sierra",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Sergio González (Burgos) Substitution at 62'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Adam Jakobsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Adam Jakobsen (Castellón) Yellow Card at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Antonio Gala",
+        "assist": null,
+        "playerIn": "Antonio Gala",
+        "playerOut": "Agustín Sienra",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Antonio Gala (Castellón) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Juanjo",
+        "assist": null,
+        "playerIn": "Juanjo",
+        "playerOut": "Israel Suero",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Juanjo (Castellón) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Varo",
+        "assist": null,
+        "playerIn": "Varo",
+        "playerOut": "Adam Jakobsen",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Varo (Castellón) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Burgos",
+        "isHome": true,
+        "player": "Victor Mollejo",
+        "assist": null,
+        "playerIn": "Victor Mollejo",
+        "playerOut": "Curro",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Victor Mollejo (Burgos) Substitution at 77'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Juanjo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Juanjo (Castellón) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Rodrigo Rêgo",
+        "assist": null,
+        "playerIn": "Rodrigo Rêgo",
+        "playerOut": "Pablo Santiago",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Rodrigo Rêgo (Castellón) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Burgos",
+        "isHome": true,
+        "player": "Kevin Appin",
+        "assist": null,
+        "playerIn": "Kevin Appin",
+        "playerOut": "Javi Llabrés",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Kevin Appin (Burgos) Substitution at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Castellón",
+        "isHome": false,
+        "player": "Romain Matthys",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Romain Matthys (Castellón) Yellow Card at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.090Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.090Z"
 }

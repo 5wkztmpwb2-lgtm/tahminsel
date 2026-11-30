@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.953Z",
+    "fetchedAt": "2026-11-30T05:50:55.265Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "7635",
@@ -649,9 +651,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Goiás",
+        "player": "Halerrandrio",
+        "playerId": "361503",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Patrick",
+        "assist": null,
+        "playerIn": "Patrick",
+        "playerOut": "Marcelo",
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Substitution, Sport Recife. Patrick replaces Marcelo Ajul because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Chrystian",
+        "assist": "Carlos De Peña",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! Sport Recife 1, Goiás 0. Chrystian Barletta (Sport Recife) right footed shot from the centre of the box to the bottom right corner. Assisted by Carlos de Pena with a through ball following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Carlos De Peña",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Carlos de Pena (Sport Recife) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Pedro Perotti",
+        "assist": "Carlos De Peña",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Goal! Sport Recife 2, Goiás 0. Perotti (Sport Recife) right footed shot from the right side of the six yard box to the high centre of the goal. Assisted by Carlos de Pena following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goiás",
+        "isHome": false,
+        "player": "Kadu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Kadu (Goiás) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Pedro Perotti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Perotti (Sport Recife) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": false,
+        "player": "Jean Carlos Alves Ferreira",
+        "assist": null,
+        "playerIn": "Jean Carlos Alves Ferreira",
+        "playerOut": "Gegê",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Goiás. Jean Carlos replaces Gegê."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": false,
+        "player": "Anselmo Ramon",
+        "assist": null,
+        "playerIn": "Anselmo Ramon",
+        "playerOut": "Felipe Clemente",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Goiás. Anselmo Ramon replaces Felipe Clemente."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Claudinho",
+        "assist": null,
+        "playerIn": "Claudinho",
+        "playerOut": "Augusto Pucci",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Sport Recife. Claudinho replaces Augusto Pucci."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Fernando Sobral",
+        "assist": null,
+        "playerIn": "Fernando Sobral",
+        "playerOut": "Diego Hernández",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Sport Recife. Fernando Sobral replaces Diego Hernández."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Claudinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Claudinho (Sport Recife) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": false,
+        "player": "Rodrigo",
+        "assist": null,
+        "playerIn": "Rodrigo",
+        "playerOut": "Silva",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Goiás. Rodrigo Soares replaces Djalma Silva."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": false,
+        "player": "Juninho",
+        "assist": null,
+        "playerIn": "Juninho",
+        "playerOut": "Luiz Felipe",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Goiás. Juninho replaces Luiz Felipe."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": false,
+        "player": "Danilo Cunha",
+        "assist": null,
+        "playerIn": "Danilo Cunha",
+        "playerOut": "Kadu",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Goiás. Danilo replaces Kadu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Neto",
+        "assist": null,
+        "playerIn": "Neto",
+        "playerOut": "Pedro Perotti",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Sport Recife. Neto Pessoa replaces Perotti."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goiás",
+        "isHome": false,
+        "player": "Danilo Cunha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Danilo (Goiás) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Habraão",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Habraão (Sport Recife) is shown the red card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sport",
+        "isHome": true,
+        "player": "José Gabriel",
+        "assist": null,
+        "playerIn": "José Gabriel",
+        "playerOut": "Carlos De Peña",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Sport Recife. Zé Gabriel replaces Carlos de Pena."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goiás",
+        "isHome": false,
+        "player": "Lucas Ribeiro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Lucas Ribeiro (Goiás) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sport",
+        "isHome": true,
+        "player": "Biel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Goal! Sport Recife 3, Goiás 0. Biel (Sport Recife) left footed shot from the centre of the box to the bottom left corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.947Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.265Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.265Z"
 }

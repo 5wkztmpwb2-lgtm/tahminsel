@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.424Z",
+    "fetchedAt": "2026-11-30T05:50:53.520Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3851",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Zenit St Petersburg",
+        "player": "Felipe",
+        "playerId": "315626",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rubin Kazan",
+        "isHome": true,
+        "player": "Ulvi Babaev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Ulvi Babaev (Rubin Kazan) Goal at 27'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rubin Kazan",
+        "isHome": true,
+        "player": "Igor Vujacic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Igor Vujacic (Rubin Kazan) Goal at 30'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Zenit St Petersburg",
+        "isHome": false,
+        "player": "Igor Diveev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Igor Diveev (Zenit St Petersburg) Yellow Card at 34'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zenit St Petersburg",
+        "isHome": false,
+        "player": "Román Vega",
+        "assist": null,
+        "playerIn": "Román Vega",
+        "playerOut": "Igor Diveev",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Román Vega (Zenit St Petersburg) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Zenit St Petersburg",
+        "isHome": false,
+        "player": "Luiz Henrique",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Luiz Henrique (Zenit St Petersburg) Goal at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rubin Kazan",
+        "isHome": true,
+        "player": "Veldin Hodza",
+        "assist": null,
+        "playerIn": "Veldin Hodza",
+        "playerOut": "Bogdan Jocic",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Veldin Hodza (Rubin Kazan) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rubin Kazan",
+        "isHome": true,
+        "player": "Jacques Siwe",
+        "assist": null,
+        "playerIn": "Jacques Siwe",
+        "playerOut": "Eddie Salcedo",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Jacques Siwe (Rubin Kazan) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rubin Kazan",
+        "isHome": true,
+        "player": "Dardan Shabanhaxhaj",
+        "assist": null,
+        "playerIn": "Dardan Shabanhaxhaj",
+        "playerOut": "Ulvi Babaev",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Dardan Shabanhaxhaj (Rubin Kazan) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rubin Kazan",
+        "isHome": true,
+        "player": "Ilya Rozhkov",
+        "assist": null,
+        "playerIn": "Ilya Rozhkov",
+        "playerOut": "Ilya Samoshnikov",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Ilya Rozhkov (Rubin Kazan) Substitution at 66'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rubin Kazan",
+        "isHome": true,
+        "player": "Veldin Hodza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Veldin Hodza (Rubin Kazan) Goal at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zenit St Petersburg",
+        "isHome": false,
+        "player": "Wendel",
+        "assist": null,
+        "playerIn": "Wendel",
+        "playerOut": "Wilmar Barrios",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Wendel (Zenit St Petersburg) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zenit St Petersburg",
+        "isHome": false,
+        "player": "Jhonatan",
+        "assist": null,
+        "playerIn": "Jhonatan",
+        "playerOut": "Gustavo Mantuan",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Jhonatan (Zenit St Petersburg) Substitution at 70'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rubin Kazan",
+        "isHome": true,
+        "player": "Jacques Siwe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Jacques Siwe (Rubin Kazan) Yellow Card at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zenit St Petersburg",
+        "isHome": false,
+        "player": "Felipe",
+        "assist": null,
+        "playerIn": "Felipe",
+        "playerOut": "Aleksandr Sobolev",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Felipe (Zenit St Petersburg) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Zenit St Petersburg",
+        "isHome": false,
+        "player": "Amir Musaev",
+        "assist": null,
+        "playerIn": "Amir Musaev",
+        "playerOut": "Artem Karpukas",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Amir Musaev (Zenit St Petersburg) Substitution at 81'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Zenit St Petersburg",
+        "isHome": false,
+        "player": "Wendel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Wendel (Zenit St Petersburg) Yellow Card at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rubin Kazan",
+        "isHome": true,
+        "player": "Denil Maldonado",
+        "assist": null,
+        "playerIn": "Denil Maldonado",
+        "playerOut": "Ignacio Saavedra",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Denil Maldonado (Rubin Kazan) Substitution at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.943Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.520Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.520Z"
 }

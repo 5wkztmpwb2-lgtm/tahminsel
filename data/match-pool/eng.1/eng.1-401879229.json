@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.500Z",
+    "fetchedAt": "2026-11-30T05:50:45.119Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "368",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Liverpool",
+        "player": "Joe Gomez",
+        "playerId": "102053",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Dominik Szoboszlai",
+        "assist": "Florian Wirtz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Goal! Everton 0, Liverpool 1. Dominik Szoboszlai (Liverpool) right footed shot from the centre of the box to the bottom left corner. Assisted by Florian Wirtz."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Jeremie Frimpong",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Own Goal by Jeremie Frimpong, Liverpool. Everton 1, Liverpool 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Trey Nyoni",
+        "assist": null,
+        "playerIn": "Trey Nyoni",
+        "playerOut": "Rio Ngumoha",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Liverpool. Trey Nyoni replaces Rio Ngumoha."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Jack Grealish",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Jack Grealish (Everton) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Harrison Armstrong",
+        "assist": null,
+        "playerIn": "Harrison Armstrong",
+        "playerOut": "Hayden Hackney",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Everton. Harrison Armstrong replaces Hayden Hackney."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Tyrique George",
+        "assist": null,
+        "playerIn": "Tyrique George",
+        "playerOut": "Tyler Dibling",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Everton. Tyrique George replaces Tyler Dibling."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Víctor Muñoz",
+        "assist": null,
+        "playerIn": "Víctor Muñoz",
+        "playerOut": "Jeremie Frimpong",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Liverpool. Víctor Muñoz replaces Jeremie Frimpong."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Ronald Araujo",
+        "assist": null,
+        "playerIn": "Ronald Araujo",
+        "playerOut": "Bradley Barcola",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Liverpool. Ronald Araujo replaces Bradley Barcola."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Vitaliy Mykolenko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Vitalii Mykolenko (Everton) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Trey Nyoni",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Trey Nyoni (Liverpool) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Charly Alcaraz",
+        "assist": null,
+        "playerIn": "Charly Alcaraz",
+        "playerOut": "Kiernan Dewsbury-Hall",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Everton. Charly Alcaraz replaces Kiernan Dewsbury-Hall."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Brennan Johnson",
+        "assist": null,
+        "playerIn": "Brennan Johnson",
+        "playerOut": "Jack Grealish",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Everton. Brennan Johnson replaces Jack Grealish."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Lewis Koumas",
+        "assist": null,
+        "playerIn": "Lewis Koumas",
+        "playerOut": "Florian Wirtz",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Liverpool. Lewis Koumas replaces Florian Wirtz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Merlin Röhl",
+        "assist": null,
+        "playerIn": "Merlin Röhl",
+        "playerOut": "Thierno Barry",
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Substitution, Everton. Merlin Röhl replaces Thierno Barry."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.119Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.119Z"
 }

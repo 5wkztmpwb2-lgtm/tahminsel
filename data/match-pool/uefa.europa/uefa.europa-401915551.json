@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.557Z",
+    "fetchedAt": "2026-11-30T05:51:02.344Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "169",
@@ -649,9 +651,225 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Olympiacos",
+        "player": "Lorenzo Pirola",
+        "playerId": "290069",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Olympiacos",
+        "isHome": false,
+        "player": "Marcus Holmgren Pedersen",
+        "assist": null,
+        "playerIn": "Marcus Holmgren Pedersen",
+        "playerOut": "Manolis Saliakas",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Olympiakos. Marcus Pedersen replaces Manolis Saliakas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Olympiacos",
+        "isHome": false,
+        "player": "Roman Yaremchuk",
+        "assist": null,
+        "playerIn": "Roman Yaremchuk",
+        "playerOut": "Armando González",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Olympiakos. Roman Yaremchuk replaces Armando González."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Olympiacos",
+        "isHome": false,
+        "player": "Gelson Martins",
+        "assist": null,
+        "playerIn": "Gelson Martins",
+        "playerOut": "Leon Bailey",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Olympiakos. Gelson Martins replaces Leon Bailey."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Valentin Rongier",
+        "assist": null,
+        "playerIn": "Valentin Rongier",
+        "playerOut": "Sebastian Szymanski",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Rennes. Valentin Rongier replaces Sebastian Szymanski."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Olympiacos",
+        "isHome": false,
+        "player": "Chiquinho",
+        "assist": null,
+        "playerIn": "Chiquinho",
+        "playerOut": "Gustavo Sá",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Olympiakos. Chiquinho replaces Gustavo Sá."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Ludovic Blas",
+        "assist": null,
+        "playerIn": "Ludovic Blas",
+        "playerOut": "Mousa Al-Tamari",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Rennes. Ludovic Blas replaces Mousa Al Tamari."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Eliezer Mayenda",
+        "assist": null,
+        "playerIn": "Eliezer Mayenda",
+        "playerOut": "Boulaye Dia",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Rennes. Eliezer Mayenda replaces Boulaye Dia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Djaoui Cissé",
+        "assist": null,
+        "playerIn": "Djaoui Cissé",
+        "playerOut": "Adrien Thomasson",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Rennes. Djaoui Cissé replaces Adrien Thomasson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Olympiacos",
+        "isHome": false,
+        "player": "Nayair Tiknizyan",
+        "assist": null,
+        "playerIn": "Nayair Tiknizyan",
+        "playerOut": "Bruno Onyemaechi",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Olympiakos. Nayair Tiknizyan replaces Bruno Onyemaechi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Valentin Rongier",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Valentin Rongier (Rennes) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.344Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.344Z"
 }

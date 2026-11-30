@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.969Z",
+    "fetchedAt": "2026-11-30T05:51:03.133Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "105",
@@ -649,9 +651,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Parma",
+        "player": "Nesta Elphege",
+        "playerId": "361749",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Parma",
+        "isHome": false,
+        "player": "Giovanni Fabbian",
+        "assist": "Vincent Sierro",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Goal! Atalanta 0, Parma 1. Giovanni Fabbian (Parma) header from very close range to the centre of the goal. Assisted by Vincent Sierro with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Parma",
+        "isHome": false,
+        "player": "Abdoulaye Ndiaye",
+        "assist": null,
+        "playerIn": "Abdoulaye Ndiaye",
+        "playerOut": "Dominik Drobnic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Parma. Abdoulaye Ndiaye replaces Dominik Drobnic."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Parma",
+        "isHome": false,
+        "player": "Davide Zappacosta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Own Goal by Davide Zappacosta, Atalanta. Atalanta 0, Parma 2."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Parma",
+        "isHome": false,
+        "player": "Simone Lontani",
+        "assist": "Giovanni Fabbian",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Atalanta 0, Parma 3. Simone Lontani (Parma) right footed shot from outside the box to the bottom right corner. Assisted by Giovanni Fabbian."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Eljif Elmas",
+        "assist": null,
+        "playerIn": "Eljif Elmas",
+        "playerOut": "Éderson",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Eljif Elmas replaces Éderson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Kamaldeen Sulemana",
+        "assist": null,
+        "playerIn": "Kamaldeen Sulemana",
+        "playerOut": "Jon Rowe",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Kamaldeen Sulemana replaces Jonathan Rowe."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Parma",
+        "isHome": false,
+        "player": "Christian Ordoñez",
+        "assist": null,
+        "playerIn": "Christian Ordoñez",
+        "playerOut": "Simone Lontani",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Parma. Christian Ordóñez replaces Simone Lontani."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Parma",
+        "isHome": false,
+        "player": "Nesta Elphege",
+        "assist": null,
+        "playerIn": "Nesta Elphege",
+        "playerOut": "El Bilal Toure",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Parma. Nesta Elphege replaces El Bilal Touré."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Parma",
+        "isHome": false,
+        "player": "Matija Frigan",
+        "assist": null,
+        "playerIn": "Matija Frigan",
+        "playerOut": "Giovanni Fabbian",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Parma. Matija Frigan replaces Giovanni Fabbian."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Lazar Samardzic",
+        "assist": null,
+        "playerIn": "Lazar Samardzic",
+        "playerOut": "Nicola Zalewski",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Lazar Samardzic replaces Nicola Zalewski."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Javison Idele",
+        "assist": null,
+        "playerIn": "Javison Idele",
+        "playerOut": "Davide Zappacosta",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Javison Idele replaces Davide Zappacosta."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Parma",
+        "isHome": false,
+        "player": "Hans Nicolussi Caviglia",
+        "assist": null,
+        "playerIn": "Hans Nicolussi Caviglia",
+        "playerOut": "Vincent Sierro",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Parma. Hans Nicolussi Caviglia replaces Vincent Sierro."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.962Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.133Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.133Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.882Z",
+    "fetchedAt": "2026-11-30T05:50:55.338Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9970",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Ceará",
+        "player": "Ryan Bonfim De Santana",
+        "playerId": "3096372",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Enzo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Enzo (Ceará) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Júlio César",
+        "assist": "Rafael Ramos",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Goal! CRB 0, Ceará 1. Júlio César (Ceará) header from the centre of the box to the bottom right corner. Assisted by Rafael Ramos with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CRB",
+        "isHome": true,
+        "player": "Douglas Baggio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Douglas Baggio (CRB) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Richardson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Richardson (Ceará) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CRB",
+        "isHome": true,
+        "player": "Joao Neto",
+        "assist": null,
+        "playerIn": "Joao Neto",
+        "playerOut": "Patrick de Lucca",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, CRB. João Neto replaces De Lucca."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Gabriel",
+        "assist": null,
+        "playerIn": "Gabriel",
+        "playerOut": "Júlio César",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Ceará. Gabriel Rocha replaces Júlio César."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Nicolás Ferreira",
+        "assist": null,
+        "playerIn": "Nicolás Ferreira",
+        "playerOut": "João Gabriel",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Ceará. Nicolás Ferreira replaces João Gabriel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Lenny Lobato",
+        "assist": null,
+        "playerIn": "Lenny Lobato",
+        "playerOut": "Melk",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Ceará. Lenny Lobato replaces Melk."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CRB",
+        "isHome": true,
+        "player": "Saymom",
+        "assist": null,
+        "playerIn": "Saymom",
+        "playerOut": "Thiago Fernandes",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, CRB. Saymom replaces Thiaguinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Bryan",
+        "assist": null,
+        "playerIn": "Bryan",
+        "playerOut": "Rafael Ramos",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Ceará. Bryan replaces Rafael Ramos because of an injury."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Luiz Otavio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Luiz Otávio (Ceará) is shown the red card for violent conduct."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Caio",
+        "assist": null,
+        "playerIn": "Caio",
+        "playerOut": "Saulo",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Ceará. Caio replaces Saulo Mineiro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CRB",
+        "isHome": true,
+        "player": "Igor Catatau",
+        "assist": null,
+        "playerIn": "Igor Catatau",
+        "playerOut": "Lyncon",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, CRB. Ygor Catatau replaces Lyncon."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CRB",
+        "isHome": true,
+        "player": "Kevin",
+        "assist": null,
+        "playerIn": "Kevin",
+        "playerOut": "Hereda",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, CRB. Kevin replaces Hereda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CRB",
+        "isHome": true,
+        "player": "Estevao Barreto",
+        "assist": null,
+        "playerIn": "Estevao Barreto",
+        "playerOut": "Danielzinho",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, CRB. Estêvão replaces Danielzinho."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CRB",
+        "isHome": true,
+        "player": "Joao Neto",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "João Neto (CRB) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "CRB",
+        "isHome": true,
+        "player": "Igor Catatau",
+        "assist": "Saymom",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Goal! CRB 1, Ceará 1. Ygor Catatau (CRB) right footed shot from very close range to the centre of the goal. Assisted by Saymom with a headed pass."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Richard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Richard (Ceará) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.947Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.338Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.338Z"
 }

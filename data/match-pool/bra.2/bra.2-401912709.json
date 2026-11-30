@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.621Z",
+    "fetchedAt": "2026-11-30T05:50:45.333Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6272",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Criciúma",
+        "player": "Rodrigo",
+        "playerId": "198592",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Lucas Xavier Gazal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Gazal (Fortaleza) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Criciúma",
+        "isHome": false,
+        "player": "Rómulo Otero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Rómulo Otero (Criciúma) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Maílton dos Santos",
+        "assist": "Vitinho",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Goal! Fortaleza 1, Criciúma 0. Maílton (Fortaleza) right footed shot from outside the box to the top right corner. Assisted by Vitinho."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Lucas Xavier Gazal",
+        "assist": "Luiz Fernando",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "45'+4'",
+        "period": 1,
+        "text": "Goal! Fortaleza 2, Criciúma 0. Gazal (Fortaleza) right footed shot from the centre of the box to the bottom left corner. Assisted by Luiz Fernando following a set piece situation."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Criciúma",
+        "isHome": false,
+        "player": "Nicolás",
+        "assist": null,
+        "playerIn": "Nicolás",
+        "playerOut": "Rómulo Otero",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Criciúma. Nicolas replaces Rómulo Otero."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Criciúma",
+        "isHome": false,
+        "player": "Gabriel Capella Chaves",
+        "assist": null,
+        "playerIn": "Gabriel Capella Chaves",
+        "playerOut": "Marcinho",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Criciúma. Capella replaces Marcinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Criciúma",
+        "isHome": false,
+        "player": "Gui Lobo",
+        "assist": null,
+        "playerIn": "Gui Lobo",
+        "playerOut": "Ronald",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Criciúma. Gui Lobo replaces Ronald."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Rodrigo Santos",
+        "assist": null,
+        "playerIn": "Rodrigo Santos",
+        "playerOut": "Pedro Henrique",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Fortaleza. Rodrigo replaces Pedro Henrique."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Paulo Baya",
+        "assist": null,
+        "playerIn": "Paulo Baya",
+        "playerOut": "Luiz Fernando",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Fortaleza. Paulo Baya replaces Luiz Fernando."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Jailson",
+        "assist": null,
+        "playerIn": "Jailson",
+        "playerOut": "Ronald Falkoski",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Fortaleza. Jailson replaces Ronald."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Lucca",
+        "assist": null,
+        "playerIn": "Lucca",
+        "playerOut": "Vitinho",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Fortaleza. Lucca Prior replaces Vitinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Criciúma",
+        "isHome": false,
+        "player": "Romarinho",
+        "assist": null,
+        "playerIn": "Romarinho",
+        "playerOut": "Willean Lepu",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Criciúma. Romarinho replaces Willean Lepo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Criciúma",
+        "isHome": false,
+        "player": "Diego",
+        "assist": null,
+        "playerIn": "Diego",
+        "playerOut": "Eduardo",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Criciúma. Diego Gonçalves replaces Eduardo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Luan",
+        "assist": null,
+        "playerIn": "Luan",
+        "playerOut": "Maílton dos Santos",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Fortaleza. Luan Freitas replaces Maílton."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.333Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.333Z"
 }

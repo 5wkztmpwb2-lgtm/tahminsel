@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.092Z",
+    "fetchedAt": "2026-11-30T05:50:49.283Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "521",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Real Betis",
+        "player": "Pablo Fornals",
+        "playerId": "227714",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Facundo Bernal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Facundo Bernal (Real Betis) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Slovan Bratislava",
+        "isHome": true,
+        "player": "Rahim Ibrahim",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Rahim Ibrahim (Slovan Bratislava) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Cucho Hernández",
+        "assist": "Ángel Ortiz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Goal! Slovan Bratislava 0, Real Betis 1. Cucho Hernández (Real Betis) header from the centre of the box to the bottom left corner. Assisted by Ángel Ortiz with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Marc Roca",
+        "assist": null,
+        "playerIn": "Marc Roca",
+        "playerOut": "Facundo Bernal",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Real Betis. Marc Roca replaces Facundo Bernal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Cucho Hernández",
+        "assist": "Isco",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Goal! Slovan Bratislava 0, Real Betis 2. Cucho Hernández (Real Betis) header from the centre of the box to the high centre of the goal. Assisted by Isco with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Álvaro Fidalgo",
+        "assist": null,
+        "playerIn": "Álvaro Fidalgo",
+        "playerOut": "Isco",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Real Betis. Álvaro Fidalgo replaces Isco."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Troy Parrott",
+        "assist": null,
+        "playerIn": "Troy Parrott",
+        "playerOut": "Cucho Hernández",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Real Betis. Troy Parrott replaces Cucho Hernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Slovan Bratislava",
+        "isHome": true,
+        "player": "Alasana Yirajang",
+        "assist": null,
+        "playerIn": "Alasana Yirajang",
+        "playerOut": "Nino Marcelli",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Slovan Bratislava. Alasana Yirajang replaces Nino Marcelli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Slovan Bratislava",
+        "isHome": true,
+        "player": "Cristian Martínez",
+        "assist": null,
+        "playerIn": "Cristian Martínez",
+        "playerOut": "Rahim Ibrahim",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Slovan Bratislava. Cristian Martínez replaces Rahim Ibrahim."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Aitor Ruibal",
+        "assist": null,
+        "playerIn": "Aitor Ruibal",
+        "playerOut": "Antony",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Real Betis. Aitor Ruibal replaces Antony."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Slovan Bratislava",
+        "isHome": true,
+        "player": "Adam Griger",
+        "assist": null,
+        "playerIn": "Adam Griger",
+        "playerOut": "Andraz Sporar",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Slovan Bratislava. Adam Griger replaces Andraz Sporar."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Slovan Bratislava",
+        "isHome": true,
+        "player": "Alexej Maros",
+        "assist": null,
+        "playerIn": "Alexej Maros",
+        "playerOut": "Tigran Barseghyan",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Slovan Bratislava. Alexej Maros replaces Tigran Barseghyan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Rodrigo Riquelme",
+        "assist": null,
+        "playerIn": "Rodrigo Riquelme",
+        "playerOut": "Abde Ezzalzouli",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Real Betis. Rodrigo Riquelme replaces Abde Ezzalzouli."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.934Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.283Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.283Z"
 }

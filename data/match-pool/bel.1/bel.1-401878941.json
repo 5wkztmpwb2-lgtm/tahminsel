@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.650Z",
+    "fetchedAt": "2026-11-30T05:50:50.557Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "441",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Oud-Heverlee Leuven",
+        "player": "Kiany Vroman",
+        "playerId": "331075",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Mario Stroeykens",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Mario Stroeykens (Anderlecht) Yellow Card at 19'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Marten Winkler",
+        "assist": null,
+        "playerIn": "Marten Winkler",
+        "playerOut": "Danylo Sikan",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Marten Winkler (Anderlecht) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Thelo Aasgaard",
+        "assist": null,
+        "playerIn": "Thelo Aasgaard",
+        "playerOut": "Enric Llansana",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Thelo Aasgaard (Anderlecht) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Oud-Heverlee Leuven",
+        "isHome": false,
+        "player": "Óscar Gil",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Óscar Gil (Oud-Heverlee Leuven) Yellow Card at 53'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Oud-Heverlee Leuven",
+        "isHome": false,
+        "player": "Siebe Schrijvers",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Siebe Schrijvers (Oud-Heverlee Leuven) Yellow Card at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Tawfik Bentayeb",
+        "assist": null,
+        "playerIn": "Tawfik Bentayeb",
+        "playerOut": "Jayden Onia-Seke",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Tawfik Bentayeb (Anderlecht) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Marten Winkler",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Marten Winkler (Anderlecht) Yellow Card at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Oud-Heverlee Leuven",
+        "isHome": false,
+        "player": "Kyan Vaesen",
+        "assist": null,
+        "playerIn": "Kyan Vaesen",
+        "playerOut": "Emmanuel Addai",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Kyan Vaesen (Oud-Heverlee Leuven) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Killian Sardella",
+        "assist": null,
+        "playerIn": "Killian Sardella",
+        "playerOut": "Ali Maamar",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Killian Sardella (Anderlecht) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Adriano Bertaccini",
+        "assist": null,
+        "playerIn": "Adriano Bertaccini",
+        "playerOut": "Mihajlo Cvetkovic",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Adriano Bertaccini (Anderlecht) Substitution at 81'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Adriano Bertaccini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Adriano Bertaccini (Anderlecht) Penalty - Scored at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Oud-Heverlee Leuven",
+        "isHome": false,
+        "player": "Chukwubuikem Ikwuemesi",
+        "assist": null,
+        "playerIn": "Chukwubuikem Ikwuemesi",
+        "playerOut": "Robin Mirisola",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Chukwubuikem Ikwuemesi (Oud-Heverlee Leuven) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Oud-Heverlee Leuven",
+        "isHome": false,
+        "player": "Lukasz Lakomy",
+        "assist": null,
+        "playerIn": "Lukasz Lakomy",
+        "playerOut": "William Balikwisha",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Lukasz Lakomy (Oud-Heverlee Leuven) Substitution at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Oud-Heverlee Leuven",
+        "isHome": false,
+        "player": "Davis Opoku",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Davis Opoku (Oud-Heverlee Leuven) Yellow Card at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.557Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.557Z"
 }

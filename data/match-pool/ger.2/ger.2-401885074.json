@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:33.969Z",
+    "fetchedAt": "2026-11-30T05:51:07.893Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "138",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "VfL Osnabruck",
+        "player": "Joel Abu Hanna",
+        "playerId": "228506",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfL Wolfsburg",
+        "isHome": true,
+        "player": "Fabian Reese",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Fabian Reese (VfL Wolfsburg) Goal at 30'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Jannik Müller",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Jannik Müller (VfL Osnabruck) Yellow Card at 35'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfL Wolfsburg",
+        "isHome": true,
+        "player": "Muhammed Damar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Muhammed Damar (VfL Wolfsburg) Yellow Card at 44'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfL Wolfsburg",
+        "isHome": true,
+        "player": "Muhammed Damar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Muhammed Damar (VfL Wolfsburg) Goal at 49'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Ismail Badjie",
+        "assist": null,
+        "playerIn": "Ismail Badjie",
+        "playerOut": "Bjarke Jacobsen",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Ismail Badjie (VfL Osnabruck) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Leon Flach",
+        "assist": null,
+        "playerIn": "Leon Flach",
+        "playerOut": "Leonhard Munst",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Leon Flach (VfL Osnabruck) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Wolfsburg",
+        "isHome": true,
+        "player": "Kento Shiogai",
+        "assist": null,
+        "playerIn": "Kento Shiogai",
+        "playerOut": "Muhammed Damar",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Kento Shiogai (VfL Wolfsburg) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Luca Raimund",
+        "assist": null,
+        "playerIn": "Luca Raimund",
+        "playerOut": "Jonathan Gomez",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Luca Raimund (VfL Osnabruck) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Bernd Riesselmann",
+        "assist": null,
+        "playerIn": "Bernd Riesselmann",
+        "playerOut": "Daniel-Kofi Kyereh",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Bernd Riesselmann (VfL Osnabruck) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Wolfsburg",
+        "isHome": true,
+        "player": "Bence Dárdai",
+        "assist": null,
+        "playerIn": "Bence Dárdai",
+        "playerOut": "Robert Glatzel",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Bence Dárdai (VfL Wolfsburg) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Wolfsburg",
+        "isHome": true,
+        "player": "Alessio Besio",
+        "assist": null,
+        "playerIn": "Alessio Besio",
+        "playerOut": "Alexander Bernhardsson",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Alessio Besio (VfL Wolfsburg) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Wolfsburg",
+        "isHome": true,
+        "player": "Yannick Gerhardt",
+        "assist": null,
+        "playerIn": "Yannick Gerhardt",
+        "playerOut": "Maximilian Arnold",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Yannick Gerhardt (VfL Wolfsburg) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Joel Abu Hanna",
+        "assist": null,
+        "playerIn": "Joel Abu Hanna",
+        "playerOut": "Robin Meißner",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Joel Abu Hanna (VfL Osnabruck) Substitution at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.971Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.893Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.893Z"
 }

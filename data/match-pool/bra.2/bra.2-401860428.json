@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.044Z",
+    "fetchedAt": "2026-11-30T05:50:56.332Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3395",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Ponte Preta",
+        "player": "Guilherme Martins",
+        "playerId": "419977",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Wellington Rato",
+        "assist": null,
+        "playerIn": "Wellington Rato",
+        "playerOut": "Lucas Lima",
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Substitution, Goiás. Wellington Rato replaces Lucas Lima."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Tadeu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Tadeu (Goiás) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Lucas Ribeiro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Lucas Ribeiro (Goiás) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Ramon Menezes",
+        "assist": null,
+        "playerIn": "Ramon Menezes",
+        "playerOut": "Lucas Ribeiro",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Goiás. Ramon replaces Lucas Ribeiro."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ponte Preta",
+        "isHome": false,
+        "player": "Karl",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Karl (Ponte Preta) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Anselmo Ramon",
+        "assist": null,
+        "playerIn": "Anselmo Ramon",
+        "playerOut": "Cadu",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Goiás. Anselmo Ramon replaces Cadu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Jean Carlos Alves Ferreira",
+        "assist": null,
+        "playerIn": "Jean Carlos Alves Ferreira",
+        "playerOut": "Felipe Clemente",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Goiás. Jean Carlos replaces Felipe Clemente."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ponte Preta",
+        "isHome": false,
+        "player": "Ryan Henrique Pereira Andrade",
+        "assist": null,
+        "playerIn": "Ryan Henrique Pereira Andrade",
+        "playerOut": "Emanuell Silva Ferreira",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Ponte Preta. Ryan Andrade replaces Emanuell Ferreira."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Kadu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Kadu (Goiás) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Rodrigo",
+        "assist": null,
+        "playerIn": "Rodrigo",
+        "playerOut": "Silva",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Goiás. Rodrigo Soares replaces Djalma Silva."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ponte Preta",
+        "isHome": false,
+        "player": "Julio De Oliveira",
+        "assist": null,
+        "playerIn": "Julio De Oliveira",
+        "playerOut": "Gustavo Teles",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Ponte Preta. Julio replaces Gustavo Teles."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ponte Preta",
+        "isHome": false,
+        "player": "Miguel",
+        "assist": null,
+        "playerIn": "Miguel",
+        "playerOut": "Danilo",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Ponte Preta. Miguel replaces Danilo Peu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ponte Preta",
+        "isHome": false,
+        "player": "Vítor Ribeiro",
+        "assist": null,
+        "playerIn": "Vítor Ribeiro",
+        "playerOut": "Karl",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Ponte Preta. Vítor Ribeiro replaces Karl."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ponte Preta",
+        "isHome": false,
+        "player": "Juan Rodrigues Leopoldino",
+        "assist": null,
+        "playerIn": "Juan Rodrigues Leopoldino",
+        "playerOut": "Felipe Di Mauro Reis Coutinho",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Ponte Preta. Juan replaces Di Mauro."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Nicolas",
+        "assist": "Rodrigo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Goal! Goiás 1, Ponte Preta 0. Nicolas (Goiás) header from the centre of the box to the bottom left corner. Assisted by Rodrigo Soares with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Nicolas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 100,
+        "clock": "90'+10'",
+        "period": 2,
+        "text": "Nicolas (Goiás) is shown the yellow card for excessive celebration."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goiás",
+        "isHome": true,
+        "player": "Anselmo Ramon",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 101,
+        "clock": "90'+11'",
+        "period": 2,
+        "text": "Anselmo Ramon (Goiás) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.332Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.332Z"
 }

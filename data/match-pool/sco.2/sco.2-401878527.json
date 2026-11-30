@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:42:02.611Z",
+    "fetchedAt": "2026-11-30T05:51:00.732Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "249",
@@ -539,9 +541,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Dunfermline Athletic",
+        "player": "Olly Thomas",
+        "playerId": "358305",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Raith Rovers",
+        "isHome": true,
+        "player": "Anton Dowds",
+        "assist": null,
+        "playerIn": "Anton Dowds",
+        "playerOut": "George Oakley",
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Anton Dowds (Raith Rovers) Substitution at 31'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dunfermline Athletic",
+        "isHome": false,
+        "player": "Robbie Fraser",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Robbie Fraser (Dunfermline Athletic) Yellow Card at 35'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dunfermline Athletic",
+        "isHome": false,
+        "player": "Keith Bray",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Keith Bray (Dunfermline Athletic) Yellow Card at 50'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dunfermline Athletic",
+        "isHome": false,
+        "player": "Adams Alade",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Adams Alade (Dunfermline Athletic) Yellow Card at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dunfermline Athletic",
+        "isHome": false,
+        "player": "Rory Macleod",
+        "assist": null,
+        "playerIn": "Rory Macleod",
+        "playerOut": "Oliver Shaw",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Rory Macleod (Dunfermline Athletic) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dunfermline Athletic",
+        "isHome": false,
+        "player": "Charlie Gilmour",
+        "assist": null,
+        "playerIn": "Charlie Gilmour",
+        "playerOut": "Alfons Amade",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Charlie Gilmour (Dunfermline Athletic) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dunfermline Athletic",
+        "isHome": false,
+        "player": "Olly Thomas",
+        "assist": null,
+        "playerIn": "Olly Thomas",
+        "playerOut": "Keith Bray",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Olly Thomas (Dunfermline Athletic) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dunfermline Athletic",
+        "isHome": false,
+        "player": "John Tod",
+        "assist": null,
+        "playerIn": "John Tod",
+        "playerOut": "Robbie Fraser",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "John Tod (Dunfermline Athletic) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Raith Rovers",
+        "isHome": true,
+        "player": "Kai Montagu",
+        "assist": null,
+        "playerIn": "Kai Montagu",
+        "playerOut": "Paul McMullan",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Kai Montagu (Raith Rovers) Substitution at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Raith Rovers",
+        "isHome": true,
+        "player": "Anton Dowds",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Anton Dowds (Raith Rovers) Yellow Card at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Raith Rovers",
+        "isHome": true,
+        "player": "Lewis Vaughan",
+        "assist": null,
+        "playerIn": "Lewis Vaughan",
+        "playerOut": "Kyle Turner",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Lewis Vaughan (Raith Rovers) Substitution at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Raith Rovers",
+        "isHome": true,
+        "player": "Scott Tiffoney",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Scott Tiffoney (Raith Rovers) Yellow Card at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:42:02.069Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.732Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.732Z"
 }

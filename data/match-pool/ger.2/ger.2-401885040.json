@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.747Z",
+    "fetchedAt": "2026-11-30T05:50:45.042Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3070",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Arminia Bielefeld",
+        "player": "Leo Oppermann",
+        "playerId": "295429",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arminia Bielefeld",
+        "isHome": false,
+        "player": "Maximilian Grober",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Maximilian Grober (Arminia Bielefeld) Yellow Card at 12'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SpVgg Greuther Fürth",
+        "isHome": true,
+        "player": "Paul Will",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Paul Will (SpVgg Greuther Fürth) Yellow Card at 32'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SpVgg Greuther Fürth",
+        "isHome": true,
+        "player": "Faton Ademi",
+        "assist": null,
+        "playerIn": "Faton Ademi",
+        "playerOut": "Ole Pohlmann",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Faton Ademi (SpVgg Greuther Fürth) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SpVgg Greuther Fürth",
+        "isHome": true,
+        "player": "Omar Sillah",
+        "assist": null,
+        "playerIn": "Omar Sillah",
+        "playerOut": "Shinta Appelkamp",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Omar Sillah (SpVgg Greuther Fürth) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arminia Bielefeld",
+        "isHome": false,
+        "player": "Isaiah Young",
+        "assist": null,
+        "playerIn": "Isaiah Young",
+        "playerOut": "Monju Momuluh",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Isaiah Young (Arminia Bielefeld) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arminia Bielefeld",
+        "isHome": false,
+        "player": "Joe Felix",
+        "assist": null,
+        "playerIn": "Joe Felix",
+        "playerOut": "Maximilian Grober",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Joe Felix (Arminia Bielefeld) Substitution at 68'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arminia Bielefeld",
+        "isHome": false,
+        "player": "Leon Jensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Leon Jensen (Arminia Bielefeld) Yellow Card at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arminia Bielefeld",
+        "isHome": false,
+        "player": "Leon Schneider",
+        "assist": null,
+        "playerIn": "Leon Schneider",
+        "playerOut": "Leon Jensen",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Leon Schneider (Arminia Bielefeld) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arminia Bielefeld",
+        "isHome": false,
+        "player": "Benjamin Boakye",
+        "assist": null,
+        "playerIn": "Benjamin Boakye",
+        "playerOut": "Joel Grodowski",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Benjamin Boakye (Arminia Bielefeld) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SpVgg Greuther Fürth",
+        "isHome": true,
+        "player": "Benjamin Zank",
+        "assist": null,
+        "playerIn": "Benjamin Zank",
+        "playerOut": "Aaron Keller",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Benjamin Zank (SpVgg Greuther Fürth) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SpVgg Greuther Fürth",
+        "isHome": true,
+        "player": "Lukas Reich",
+        "assist": null,
+        "playerIn": "Lukas Reich",
+        "playerOut": "Jannick Dehm",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Lukas Reich (SpVgg Greuther Fürth) Substitution at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SpVgg Greuther Fürth",
+        "isHome": true,
+        "player": "Jannis Heuer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Jannis Heuer (SpVgg Greuther Fürth) Yellow Card at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SpVgg Greuther Fürth",
+        "isHome": true,
+        "player": "Doni Arifi",
+        "assist": null,
+        "playerIn": "Doni Arifi",
+        "playerOut": "Dennis Srbeny",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Doni Arifi (SpVgg Greuther Fürth) Substitution at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.042Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.042Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.892Z",
+    "fetchedAt": "2026-11-30T05:50:46.532Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "285",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Blackpool",
+        "player": "Dion Charles",
+        "playerId": "192029",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 3
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 5
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 3
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 3
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stevenage",
+        "isHome": true,
+        "player": "Carl Piergianni",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Carl Piergianni (Stevenage) Yellow Card at 4'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Blackpool",
+        "isHome": false,
+        "player": "Andy Lyons",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Andy Lyons (Blackpool) Yellow Card at 27'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stevenage",
+        "isHome": true,
+        "player": "Daniel Phillips",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Daniel Phillips (Stevenage) Yellow Card at 35'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Blackpool",
+        "isHome": false,
+        "player": "Jordan Brown",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Jordan Brown (Blackpool) Yellow Card at 44'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stevenage",
+        "isHome": true,
+        "player": "Phoenix Patterson",
+        "assist": null,
+        "playerIn": "Phoenix Patterson",
+        "playerOut": "Oliver Sanderson",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Phoenix Patterson (Stevenage) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stevenage",
+        "isHome": true,
+        "player": "Louis Thompson",
+        "assist": null,
+        "playerIn": "Louis Thompson",
+        "playerOut": "Daniel Phillips",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Louis Thompson (Stevenage) Substitution at 62'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stevenage",
+        "isHome": true,
+        "player": "Louis Thompson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Louis Thompson (Stevenage) Yellow Card at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stevenage",
+        "isHome": true,
+        "player": "Michael Mellon",
+        "assist": null,
+        "playerIn": "Michael Mellon",
+        "playerOut": "Wanya Marcal-Madivadua",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Michael Mellon (Stevenage) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Blackpool",
+        "isHome": false,
+        "player": "Christopher Hamilton",
+        "assist": null,
+        "playerIn": "Christopher Hamilton",
+        "playerOut": "Ilmari Niskanen",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Christopher Hamilton (Blackpool) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Blackpool",
+        "isHome": false,
+        "player": "Leighton Clarkson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Leighton Clarkson (Blackpool) Yellow Card at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Blackpool",
+        "isHome": false,
+        "player": "Niall Ennis",
+        "assist": null,
+        "playerIn": "Niall Ennis",
+        "playerOut": "Jerry Yates",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Niall Ennis (Blackpool) Substitution at 77'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Blackpool",
+        "isHome": false,
+        "player": "Oliver Casey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Oliver Casey (Blackpool) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stevenage",
+        "isHome": true,
+        "player": "Terry Taylor",
+        "assist": null,
+        "playerIn": "Terry Taylor",
+        "playerOut": "Matthew Smith",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Terry Taylor (Stevenage) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stevenage",
+        "isHome": true,
+        "player": "Tugra Turhan",
+        "assist": null,
+        "playerIn": "Tugra Turhan",
+        "playerOut": "Josh Magennis",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Tugra Turhan (Stevenage) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Blackpool",
+        "isHome": false,
+        "player": "Jordan Williams",
+        "assist": null,
+        "playerIn": "Jordan Williams",
+        "playerOut": "Josh Bowler",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Jordan Williams (Blackpool) Substitution at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Blackpool",
+        "isHome": false,
+        "player": "Jordan Williams",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Jordan Williams (Blackpool) Yellow Card at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.926Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.532Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.532Z"
 }

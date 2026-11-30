@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.072Z",
+    "fetchedAt": "2026-11-30T05:51:04.776Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21035",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Chelsea",
+        "player": "Lucy Bronze",
+        "playerId": "188448",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Nathalie Björn",
+        "assist": "Katie McCabe",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Goal! Charlton Athletic Women 0, Chelsea Women 1. Nathalie Björn (Chelsea Women) header from the centre of the box to the bottom left corner. Assisted by Katie McCabe with a cross following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Melvine Malard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Goal! Charlton Athletic Women 0, Chelsea Women 2. Melvine Malard (Chelsea Women) with an attempt from very close range to the centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Ellie Carpenter",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Goal! Charlton Athletic Women 0, Chelsea Women 3. Ellie Carpenter (Chelsea Women) right footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Melvine Malard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Goal! Charlton Athletic Women 0, Chelsea Women 4. Melvine Malard (Chelsea Women) right footed shot from very close range to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Erin Cuthbert",
+        "assist": null,
+        "playerIn": "Erin Cuthbert",
+        "playerOut": "Lauren James",
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Substitution, Chelsea Women. Erin Cuthbert replaces Lauren James because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Aggie Beever-Jones",
+        "assist": null,
+        "playerIn": "Aggie Beever-Jones",
+        "playerOut": "Melvine Malard",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Aggie Beever-Jones replaces Melvine Malard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlton Athletic",
+        "isHome": true,
+        "player": "Gillian Kenney",
+        "assist": null,
+        "playerIn": "Gillian Kenney",
+        "playerOut": "Emily van Egmond",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Charlton Athletic Women. Gillian Kenney replaces Emily van Egmond."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Charlton Athletic",
+        "isHome": true,
+        "player": "Jodie Hutton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Jodie Hutton (Charlton Athletic Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Aggie Beever-Jones",
+        "assist": "Keira Walsh",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Goal! Charlton Athletic Women 0, Chelsea Women 5. Aggie Beever-Jones (Chelsea Women) right footed shot from the centre of the box to the bottom left corner. Assisted by Keira Walsh."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlton Athletic",
+        "isHome": true,
+        "player": "Lizzie Waldie",
+        "assist": null,
+        "playerIn": "Lizzie Waldie",
+        "playerOut": "Ellie Mason",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Charlton Athletic Women. Lizzie Waldie replaces Ellie Mason."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlton Athletic",
+        "isHome": true,
+        "player": "Lucy Fitzgerald",
+        "assist": null,
+        "playerIn": "Lucy Fitzgerald",
+        "playerOut": "Cassandra Korhonen",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Charlton Athletic Women. Lucy Fitzgerald replaces Cassandra Korhonen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Giulia Dragoni",
+        "assist": null,
+        "playerIn": "Giulia Dragoni",
+        "playerOut": "Keira Walsh",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Giulia Dragoni replaces Keira Walsh."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Maika Hamano",
+        "assist": null,
+        "playerIn": "Maika Hamano",
+        "playerOut": "Manaka Matsukubo",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Maika Hamano replaces Manaka Matsukubo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Alyssa Thompson",
+        "assist": null,
+        "playerIn": "Alyssa Thompson",
+        "playerOut": "Nathalie Björn",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Alyssa Thompson replaces Nathalie Björn."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Giulia Dragoni",
+        "assist": "Alyssa Thompson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Goal! Charlton Athletic Women 0, Chelsea Women 6. Giulia Dragoni (Chelsea Women) right footed shot from the centre of the box to the bottom left corner. Assisted by Alyssa Thompson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlton Athletic",
+        "isHome": true,
+        "player": "Katie Lockwood",
+        "assist": null,
+        "playerIn": "Katie Lockwood",
+        "playerOut": "Jodie Hutton",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Charlton Athletic Women. Katie Lockwood replaces Jodie Hutton."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlton Athletic",
+        "isHome": true,
+        "player": "Leighanne Robe",
+        "assist": null,
+        "playerIn": "Leighanne Robe",
+        "playerOut": "Grace Johnston",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Charlton Athletic Women. Leighanne Robe replaces Grace Johnston."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.776Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.776Z"
 }

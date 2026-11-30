@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.293Z",
+    "fetchedAt": "2026-11-30T05:50:48.662Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2528",
@@ -649,9 +651,225 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Mjällby AIF",
+        "player": "Max Nielsen",
+        "playerId": "416646",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Kairat Almaty",
+        "isHome": true,
+        "player": "Erkin Tapalov",
+        "assist": "Marc Gual",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Goal! Kairat 1, Mjällby 0. Erkin Tapalov (Kairat) left footed shot from the right side of the box to the bottom right corner. Assisted by Marc Gual following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kairat Almaty",
+        "isHome": true,
+        "player": "Luis Mata",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Luís Mata (Kairat) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kairat Almaty",
+        "isHome": true,
+        "player": "Azamat Tuyakbayev",
+        "assist": null,
+        "playerIn": "Azamat Tuyakbayev",
+        "playerOut": "Oiva Jukkola",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Kairat. Azamat Tuyakbayev replaces Oiva Jukkola."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": false,
+        "player": "Áki Debes Samuelsen",
+        "assist": null,
+        "playerIn": "Áki Debes Samuelsen",
+        "playerOut": "Romeo Leandersson",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Mjällby. Áki Samuelsen replaces Romeo Leandersson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": false,
+        "player": "Max Nielsen",
+        "assist": null,
+        "playerIn": "Max Nielsen",
+        "playerOut": "Martin Agnarsson",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Mjällby. Max Nielsen replaces Martin Agnarsson."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mjällby AIF",
+        "isHome": false,
+        "player": "Viktor Gustafson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Viktor Gustafson (Mjällby) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kairat Almaty",
+        "isHome": true,
+        "player": "Aleksandr Mrynskiy",
+        "assist": null,
+        "playerIn": "Aleksandr Mrynskiy",
+        "playerOut": "Erkin Tapalov",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Kairat. Aleksandr Mrynskiy replaces Erkin Tapalov."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kairat Almaty",
+        "isHome": true,
+        "player": "Ismail Bekbolat",
+        "assist": null,
+        "playerIn": "Ismail Bekbolat",
+        "playerOut": "Edmilson",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Kairat. Ismail Bekbolat replaces Edmilson."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kairat Almaty",
+        "isHome": true,
+        "player": "Damir Kasabulat",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Damir Kasabulat (Kairat) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kairat Almaty",
+        "isHome": true,
+        "player": "Mansur Birkurmanov",
+        "assist": null,
+        "playerIn": "Mansur Birkurmanov",
+        "playerOut": "Marc Gual",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Kairat. Mansur Birkurmanov replaces Marc Gual."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.930Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.662Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.662Z"
 }

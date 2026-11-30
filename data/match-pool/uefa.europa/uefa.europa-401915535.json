@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.838Z",
+    "fetchedAt": "2026-11-30T05:51:01.760Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "147",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Omonia Nicosia",
+        "player": "Luuk Brouwers",
+        "playerId": "218528",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": true,
+        "player": "Willum Thór Willumsson",
+        "assist": null,
+        "playerIn": "Willum Thór Willumsson",
+        "playerOut": "Perr Schuurs",
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Substitution, NEC. Willum Willumsson replaces Perr Schuurs because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Loïs Diony",
+        "assist": "Panagiotis Andreou",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Goal! NEC 0, Omonia Nicosia 1. Loïs Diony (Omonia Nicosia) right footed shot from the right side of the box to the bottom left corner. Assisted by Panagiotis Andreou."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "NEC Nijmegen",
+        "isHome": true,
+        "player": "Clement Bischoff",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Clement Bischoff (NEC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "NEC Nijmegen",
+        "isHome": true,
+        "player": "Bryan Linssen",
+        "assist": "Tjaronn Chery",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Goal! NEC 1, Omonia Nicosia 1. Bryan Linssen (NEC) header from the centre of the box to the bottom right corner. Assisted by Tjaronn Chery with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Stefan Simic",
+        "assist": null,
+        "playerIn": "Stefan Simic",
+        "playerOut": "Mihlali Mayambela",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Stefan Simic replaces Mihlali Mayambela."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": true,
+        "player": "Kevin Kers",
+        "assist": null,
+        "playerIn": "Kevin Kers",
+        "playerOut": "Ayodele Thomas",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, NEC. Kevin Kers replaces Ayodele Thomas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": true,
+        "player": "Philippe Sandler",
+        "assist": null,
+        "playerIn": "Philippe Sandler",
+        "playerOut": "Tjaronn Chery",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, NEC. Philippe Sandler replaces Tjaronn Chery."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": true,
+        "player": "Dusan Tadic",
+        "assist": null,
+        "playerIn": "Dusan Tadic",
+        "playerOut": "Jamiro Monteiro",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, NEC. Dusan Tadic replaces Jamiro Monteiro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Luuk Brouwers",
+        "assist": null,
+        "playerIn": "Luuk Brouwers",
+        "playerOut": "Florin Tanase",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Luuk Brouwers replaces Florin Tanase."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Angelos Neophytou",
+        "assist": null,
+        "playerIn": "Angelos Neophytou",
+        "playerOut": "Loïs Diony",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Angelos Neophytou replaces Loïs Diony."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "NEC Nijmegen",
+        "isHome": true,
+        "player": "Clement Bischoff",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Goal! NEC 2, Omonia Nicosia 1. Clement Bischoff (NEC) right footed shot from the left side of the six yard box to the top left corner following a fast break."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "NEC Nijmegen",
+        "isHome": true,
+        "player": "Bryan Linssen",
+        "assist": "Dusan Tadic",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Goal! NEC 3, Omonia Nicosia 1. Bryan Linssen (NEC) left footed shot from the left side of the box to the bottom left corner. Assisted by Dusan Tadic with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Christos Konstantinidis",
+        "assist": null,
+        "playerIn": "Christos Konstantinidis",
+        "playerOut": "Panagiotis Andreou",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Christos Konstantinidis replaces Panagiotis Andreou."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Panagiotis Christoforou",
+        "assist": null,
+        "playerIn": "Panagiotis Christoforou",
+        "playerOut": "Ewandro",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Panagiotis Christoforou replaces Ewandro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": true,
+        "player": "Kaj Sierhuis",
+        "assist": null,
+        "playerIn": "Kaj Sierhuis",
+        "playerOut": "Bryan Linssen",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, NEC. Kaj Sierhuis replaces Bryan Linssen."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.760Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.760Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.099Z",
+    "fetchedAt": "2026-11-30T05:50:52.498Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "4411",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "TSV Hartberg",
+        "player": "Jed Drew",
+        "playerId": "338744",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Moses Usor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Moses Usor (LASK Linz) Yellow Card at 10'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Manoël Louis-Philippe Verhaeghe",
+        "assist": null,
+        "playerIn": "Manoël Louis-Philippe Verhaeghe",
+        "playerOut": "Andrés Andrade",
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Manoël Louis-Philippe Verhaeghe (LASK Linz) Substitution at 21'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Manoël Louis-Philippe Verhaeghe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Manoël Louis-Philippe Verhaeghe (LASK Linz) Yellow Card at 25'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Xavier Mbuyamba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Xavier Mbuyamba (LASK Linz) Goal at 27'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Alemão",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Alemão (LASK Linz) Yellow Card at 29'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Kasper Jørgensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Kasper Jørgensen (LASK Linz) Goal at 34'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Magnus Dalpiaz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Magnus Dalpiaz (TSV Hartberg) Yellow Card at 36'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Oliver Lukic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Oliver Lukic (TSV Hartberg) Goal at 40'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Krystof Danek",
+        "assist": null,
+        "playerIn": "Krystof Danek",
+        "playerOut": "Melayro Bogarde",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Krystof Danek (LASK Linz) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Samuel Adeniran",
+        "assist": null,
+        "playerIn": "Samuel Adeniran",
+        "playerOut": "Sasa Kalajdzic",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Samuel Adeniran (LASK Linz) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Tobias Kainz",
+        "assist": null,
+        "playerIn": "Tobias Kainz",
+        "playerOut": "Oliver Lukic",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Tobias Kainz (TSV Hartberg) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Manuel Pfeifer",
+        "assist": null,
+        "playerIn": "Manuel Pfeifer",
+        "playerOut": "Luca Pazourek",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Manuel Pfeifer (TSV Hartberg) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Andrija Radulovic",
+        "assist": null,
+        "playerIn": "Andrija Radulovic",
+        "playerOut": "Nikolaus Feldhofer",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Andrija Radulovic (TSV Hartberg) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Jed Drew",
+        "assist": null,
+        "playerIn": "Jed Drew",
+        "playerOut": "Angelo Gattermayer",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Jed Drew (TSV Hartberg) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Alessandro Schöpf",
+        "assist": null,
+        "playerIn": "Alessandro Schöpf",
+        "playerOut": "Sascha Horvath",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Alessandro Schöpf (LASK Linz) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Christoph Lang",
+        "assist": null,
+        "playerIn": "Christoph Lang",
+        "playerOut": "Moses Usor",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Christoph Lang (LASK Linz) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Matthias Postl",
+        "assist": null,
+        "playerIn": "Matthias Postl",
+        "playerOut": "Youba Diarra",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Matthias Postl (TSV Hartberg) Substitution at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.941Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.498Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.498Z"
 }

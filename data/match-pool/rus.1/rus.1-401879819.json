@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:14.918Z",
+    "fetchedAt": "2026-11-30T05:51:05.580Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "18285",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "CSKA Moscow",
+        "player": "Matija Popovic",
+        "playerId": "379720",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Jhon Palacios",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Jhon Palacios (Gazovik Orenburg) Yellow Card at 12'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Ruslan Kul",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Ruslan Kul (Gazovik Orenburg) Yellow Card at 31'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CSKA Moscow",
+        "isHome": false,
+        "player": "Matvey Lukin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Matvey Lukin (CSKA Moscow) Yellow Card at 34'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Damián Puebla",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Damián Puebla (Gazovik Orenburg) Yellow Card at 39'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CSKA Moscow",
+        "isHome": false,
+        "player": "Luciano Gondou",
+        "assist": null,
+        "playerIn": "Luciano Gondou",
+        "playerOut": "Tamerlan Musaev",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Luciano Gondou (CSKA Moscow) Substitution at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Evgeni Bolotov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Evgeni Bolotov (Gazovik Orenburg) Yellow Card at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CSKA Moscow",
+        "isHome": false,
+        "player": "Danil Krugovoi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Danil Krugovoi (CSKA Moscow) Yellow Card at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Jordhy Thompson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Jordhy Thompson (Gazovik Orenburg) Yellow Card at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CSKA Moscow",
+        "isHome": false,
+        "player": "Ivan Oleynikov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Ivan Oleynikov (CSKA Moscow) Yellow Card at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Bogdan Ovsyannikov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Bogdan Ovsyannikov (Gazovik Orenburg) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Andrey Kasadzhikov",
+        "assist": null,
+        "playerIn": "Andrey Kasadzhikov",
+        "playerOut": "Damián Puebla",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Andrey Kasadzhikov (Gazovik Orenburg) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CSKA Moscow",
+        "isHome": false,
+        "player": "Matheus Alves",
+        "assist": null,
+        "playerIn": "Matheus Alves",
+        "playerOut": "Ivan Oleynikov",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Matheus Alves (CSKA Moscow) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Renat Golybin",
+        "assist": null,
+        "playerIn": "Renat Golybin",
+        "playerOut": "Jordhy Thompson",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Renat Golybin (Gazovik Orenburg) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Anton Lukashov",
+        "assist": null,
+        "playerIn": "Anton Lukashov",
+        "playerOut": "Dmitri Rybchinsky",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Anton Lukashov (Gazovik Orenburg) Substitution at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Gedeon Guzina",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Gedeon Guzina (Gazovik Orenburg) Yellow Card at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CSKA Moscow",
+        "isHome": false,
+        "player": "Henrique Carmo",
+        "assist": null,
+        "playerIn": "Henrique Carmo",
+        "playerOut": "Kirill Glebov",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Henrique Carmo (CSKA Moscow) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": true,
+        "player": "Egor Nazarenko",
+        "assist": null,
+        "playerIn": "Egor Nazarenko",
+        "playerOut": "Gedeon Guzina",
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Egor Nazarenko (Gazovik Orenburg) Substitution at 90'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CSKA Moscow",
+        "isHome": false,
+        "player": "Aleksandr Vakulich",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Aleksandr Vakulich (CSKA Moscow) Yellow Card at 90'+9'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.580Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.580Z"
 }

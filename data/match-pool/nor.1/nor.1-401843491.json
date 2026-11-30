@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:47.162Z",
+    "fetchedAt": "2026-11-30T05:50:44.309Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6750",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Sarpsborg FK",
+        "player": "Michael Opoku",
+        "playerId": "380656",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "IK Start",
+        "isHome": true,
+        "player": "Jesper Cornelius",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Jesper Cornelius (IK Start) Goal at 29'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sarpsborg FK",
+        "isHome": false,
+        "player": "Olaus Skarsem",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Olaus Skarsem (Sarpsborg FK) Goal at 41'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IK Start",
+        "isHome": true,
+        "player": "Erlend Segberg",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Erlend Segberg (IK Start) Yellow Card at 43'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sarpsborg FK",
+        "isHome": false,
+        "player": "Sander Christiansen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Sander Christiansen (Sarpsborg FK) Yellow Card at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IK Start",
+        "isHome": true,
+        "player": "Hakon Lorentzen",
+        "assist": null,
+        "playerIn": "Hakon Lorentzen",
+        "playerOut": "Marius Nordal",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Hakon Lorentzen (IK Start) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IK Start",
+        "isHome": true,
+        "player": "Mikael Ugland",
+        "assist": null,
+        "playerIn": "Mikael Ugland",
+        "playerOut": "Steve Regis Mvoue",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Mikael Ugland (IK Start) Substitution at 64'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "IK Start",
+        "isHome": true,
+        "player": "Mikael Ugland",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Mikael Ugland (IK Start) Goal at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": false,
+        "player": "Aimar Sher",
+        "assist": null,
+        "playerIn": "Aimar Sher",
+        "playerOut": "Victor Halvorsen",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Aimar Sher (Sarpsborg FK) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": false,
+        "player": "Andreas Nibe Hansen",
+        "assist": null,
+        "playerIn": "Andreas Nibe Hansen",
+        "playerOut": "Sander Christiansen",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Andreas Nibe Hansen (Sarpsborg FK) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": false,
+        "player": "Michael Opoku",
+        "assist": null,
+        "playerIn": "Michael Opoku",
+        "playerOut": "Sondre Sörli",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Michael Opoku (Sarpsborg FK) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": false,
+        "player": "Eirik Wichne",
+        "assist": null,
+        "playerIn": "Eirik Wichne",
+        "playerOut": "Peter Reinhardsen",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Eirik Wichne (Sarpsborg FK) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IK Start",
+        "isHome": true,
+        "player": "Nikolas Koutsakos",
+        "assist": null,
+        "playerIn": "Nikolas Koutsakos",
+        "playerOut": "Eirik Schulze",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Nikolas Koutsakos (IK Start) Substitution at 77'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sarpsborg FK",
+        "isHome": false,
+        "player": "Eirik Wichne",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Eirik Wichne (Sarpsborg FK) Yellow Card at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": false,
+        "player": "Sigurd Rosted",
+        "assist": null,
+        "playerIn": "Sigurd Rosted",
+        "playerOut": "Marius Lode",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Sigurd Rosted (Sarpsborg FK) Substitution at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IK Start",
+        "isHome": true,
+        "player": "Johan Meyer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Johan Meyer (IK Start) Yellow Card at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.836Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.309Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.309Z"
 }

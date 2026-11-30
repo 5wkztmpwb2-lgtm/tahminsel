@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.160Z",
+    "fetchedAt": "2026-11-30T05:51:01.441Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3746",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "NK Celje",
+        "player": "Zan Zuzek",
+        "playerId": "239754",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "NK Celje",
+        "isHome": false,
+        "player": "Artemijus Tutyskinas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Artemijus Tutyskinas (Celje) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "NK Celje",
+        "isHome": false,
+        "player": "Svit Seslar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Goal! Sturm Graz 0, Celje 1. Svit Seslar (Celje) left footed shot from the centre of the box to the centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Oumar Diakité",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Goal! Sturm Graz 1, Celje 1. Oumar Diakité (Sturm Graz) right footed shot from the centre of the box to the top right corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "NK Celje",
+        "isHome": false,
+        "player": "Benjamin Verbic",
+        "assist": "Milot Avdyli",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Goal! Sturm Graz 1, Celje 2. Benjamin Verbic (Celje) right footed shot from the centre of the box to the top right corner. Assisted by Milot Avdyli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NK Celje",
+        "isHome": false,
+        "player": "Mario Kvesic",
+        "assist": null,
+        "playerIn": "Mario Kvesic",
+        "playerOut": "Benjamin Verbic",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Celje. Mario Kvesic replaces Benjamin Verbic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NK Celje",
+        "isHome": false,
+        "player": "Zan Zuzek",
+        "assist": null,
+        "playerIn": "Zan Zuzek",
+        "playerOut": "Papa Daniel",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Celje. Zan Zuzek replaces Papa Daniel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Jacob Peter Hödl",
+        "assist": null,
+        "playerIn": "Jacob Peter Hödl",
+        "playerOut": "Valmir Matoshi",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Sturm Graz. Jacob Hödl replaces Valmir Matoshi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NK Celje",
+        "isHome": false,
+        "player": "Blaz Kramer",
+        "assist": null,
+        "playerIn": "Blaz Kramer",
+        "playerOut": "Veton Tusha",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Celje. Blaz Kramer replaces Veton Tusha."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Oumar Diakité",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Oumar Diakité (Sturm Graz) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "NK Celje",
+        "isHome": false,
+        "player": "Svit Seslar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! Sturm Graz 1, Celje 3. Svit Seslar (Celje) left footed shot from very close range to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Belmin Beganovic",
+        "assist": null,
+        "playerIn": "Belmin Beganovic",
+        "playerOut": "Arjan Malic",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Sturm Graz. Belmin Beganovic replaces Arjan Malic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NK Celje",
+        "isHome": false,
+        "player": "Darko Hrka",
+        "assist": null,
+        "playerIn": "Darko Hrka",
+        "playerOut": "Armandas Kucys",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Celje. Darko Hrka replaces Armandas Kucys."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Gizo Mamageishvili",
+        "assist": null,
+        "playerIn": "Gizo Mamageishvili",
+        "playerOut": "Simon Seidl",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Sturm Graz. Gizo Mamageishvili replaces Simon Seidl."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "NK Celje",
+        "isHome": false,
+        "player": "Milot Avdyli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Milot Avdyli (Celje) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Oumar Diakité",
+        "assist": "Gizo Mamageishvili",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Goal! Sturm Graz 2, Celje 3. Oumar Diakité (Sturm Graz) right footed shot from the centre of the box to the bottom left corner. Assisted by Gizo Mamageishvili with a cross following a set piece situation."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.959Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.441Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.441Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.898Z",
+    "fetchedAt": "2026-11-30T05:50:50.758Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3345",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Padova",
+        "player": "Louis Mouquet",
+        "playerId": "366298",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Leonardo Mancuso",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Leonardo Mancuso (Arezzo) Goal at 3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Andrea Cagnano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Andrea Cagnano (Arezzo) Yellow Card at 10'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Mattia Sala",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Mattia Sala (Arezzo) Yellow Card at 23'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": false,
+        "player": "Kevin Varas Marcillo",
+        "assist": null,
+        "playerIn": "Kevin Varas Marcillo",
+        "playerOut": "Emanuele Zuelli",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Kevin Varas Marcillo (Padova) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Samuele Righetti",
+        "assist": null,
+        "playerIn": "Samuele Righetti",
+        "playerOut": "Andrea Cagnano",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Samuele Righetti (Arezzo) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Alessandro Renzi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "46'",
+        "period": 2,
+        "text": "Alessandro Renzi (Arezzo) Yellow Card at 46'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Padova",
+        "isHome": false,
+        "player": "Matteo Cocchi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Matteo Cocchi (Padova) Yellow Card at 51'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": false,
+        "player": "Antonio Barreca",
+        "assist": null,
+        "playerIn": "Antonio Barreca",
+        "playerOut": "Matteo Cocchi",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Antonio Barreca (Padova) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": false,
+        "player": "Alessandro Seghetti",
+        "assist": null,
+        "playerIn": "Alessandro Seghetti",
+        "playerOut": "Alessandro Capelli",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Alessandro Seghetti (Padova) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Emiliano Pattarello",
+        "assist": null,
+        "playerIn": "Emiliano Pattarello",
+        "playerOut": "Alessandro Arena",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Emiliano Pattarello (Arezzo) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Gennaro Iaccarino",
+        "assist": null,
+        "playerIn": "Gennaro Iaccarino",
+        "playerOut": "Shaka Mawuli",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Gennaro Iaccarino (Arezzo) Substitution at 61'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Padova",
+        "isHome": false,
+        "player": "Gabriele Artistico",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Gabriele Artistico (Padova) Goal at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": false,
+        "player": "Luca Zanimacchia",
+        "assist": null,
+        "playerIn": "Luca Zanimacchia",
+        "playerOut": "Francesco Di Mariano",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Luca Zanimacchia (Padova) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Alberto Cerri",
+        "assist": null,
+        "playerIn": "Alberto Cerri",
+        "playerOut": "Leonardo Mancuso",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Alberto Cerri (Arezzo) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": false,
+        "player": "Luca Moro",
+        "assist": null,
+        "playerIn": "Luca Moro",
+        "playerOut": "Gabriele Artistico",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Luca Moro (Padova) Substitution at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Padova",
+        "isHome": false,
+        "player": "Christian Pastina",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Christian Pastina (Padova) Yellow Card at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.758Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.758Z"
 }

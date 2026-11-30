@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:42:03.036Z",
+    "fetchedAt": "2026-11-30T05:50:54.278Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "253",
@@ -627,9 +629,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Ayr United",
+        "player": "Liam Russell",
+        "playerId": "370608",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Inverness Caledonian Thistle",
+        "isHome": true,
+        "player": "Alfie Stewart",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Alfie Stewart (Inverness Caledonian Thistle) Yellow Card at 25'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ayr United",
+        "isHome": false,
+        "player": "Nicholas Mcallister",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Nicholas Mcallister (Ayr United) Yellow Card at 53'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Inverness Caledonian Thistle",
+        "isHome": true,
+        "player": "Alfie Bavidge",
+        "assist": null,
+        "playerIn": "Alfie Bavidge",
+        "playerOut": "Liam Sole",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Alfie Bavidge (Inverness Caledonian Thistle) Substitution at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ayr United",
+        "isHome": false,
+        "player": "Marco Rus",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Marco Rus (Ayr United) Yellow Card at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ayr United",
+        "isHome": false,
+        "player": "Mark McKenzie",
+        "assist": null,
+        "playerIn": "Mark McKenzie",
+        "playerOut": "Marco Rus",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Mark McKenzie (Ayr United) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Inverness Caledonian Thistle",
+        "isHome": true,
+        "player": "Ryan Duncan",
+        "assist": null,
+        "playerIn": "Ryan Duncan",
+        "playerOut": "Adam Mackinnon",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Ryan Duncan (Inverness Caledonian Thistle) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Inverness Caledonian Thistle",
+        "isHome": true,
+        "player": "Detlef Esapa Osong",
+        "assist": null,
+        "playerIn": "Detlef Esapa Osong",
+        "playerOut": "Layton Stewart",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Detlef Esapa Osong (Inverness Caledonian Thistle) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ayr United",
+        "isHome": false,
+        "player": "Olly Whyte",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Olly Whyte (Ayr United) Yellow Card at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ayr United",
+        "isHome": false,
+        "player": "Jamie Murphy",
+        "assist": null,
+        "playerIn": "Jamie Murphy",
+        "playerOut": "Ben Summers",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Jamie Murphy (Ayr United) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ayr United",
+        "isHome": false,
+        "player": "Owen Stirton",
+        "assist": null,
+        "playerIn": "Owen Stirton",
+        "playerOut": "Kieran Shanks",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Owen Stirton (Ayr United) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Inverness Caledonian Thistle",
+        "isHome": true,
+        "player": "Daniel Mackay",
+        "assist": null,
+        "playerIn": "Daniel Mackay",
+        "playerOut": "Luis Longstaff",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Daniel Mackay (Inverness Caledonian Thistle) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Inverness Caledonian Thistle",
+        "isHome": true,
+        "player": "Paul Allan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Paul Allan (Inverness Caledonian Thistle) Yellow Card at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ayr United",
+        "isHome": false,
+        "player": "Dylan Watret",
+        "assist": null,
+        "playerIn": "Dylan Watret",
+        "playerOut": "Ross Taylor",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Dylan Watret (Ayr United) Substitution at 88'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:42:02.070Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.278Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.278Z"
 }

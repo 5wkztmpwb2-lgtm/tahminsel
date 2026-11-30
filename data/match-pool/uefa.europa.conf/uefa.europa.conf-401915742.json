@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.001Z",
+    "fetchedAt": "2026-11-30T05:51:01.898Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17856",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Hajduk Split",
+        "player": "Marko Livaja",
+        "playerId": "165580",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lincoln Red Imps",
+        "isHome": true,
+        "player": "Christian Rutjens",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Christian Rutjens (Lincoln Red Imps) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lincoln Red Imps",
+        "isHome": true,
+        "player": "Enrique Gómez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Kike Gómez (Lincoln Red Imps) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hajduk Split",
+        "isHome": false,
+        "player": "Marin Soticek",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Marin Soticek (Hajduk Split) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln Red Imps",
+        "isHome": true,
+        "player": "Facundo Álvarez",
+        "assist": null,
+        "playerIn": "Facundo Álvarez",
+        "playerOut": "Julliani Eersteling",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Lincoln Red Imps. Facundo Álvarez replaces Julliani Eersteling because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hajduk Split",
+        "isHome": false,
+        "player": "Abdoulie Sanyang",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Abdoulie Sanyang (Hajduk Split) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hajduk Split",
+        "isHome": false,
+        "player": "Dario Maresic",
+        "assist": null,
+        "playerIn": "Dario Maresic",
+        "playerOut": "Alec Van Hoorenbeeck",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Hajduk Split. Dario Maresic replaces Alec Van Hoorenbeeck."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hajduk Split",
+        "isHome": false,
+        "player": "Carlos Martín",
+        "assist": null,
+        "playerIn": "Carlos Martín",
+        "playerOut": "Michele Sego",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Hajduk Split. Carlos Martín replaces Michele Sego."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hajduk Split",
+        "isHome": false,
+        "player": "Marko Livaja",
+        "assist": null,
+        "playerIn": "Marko Livaja",
+        "playerOut": "Dali",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Hajduk Split. Marko Livaja replaces Dali."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lincoln Red Imps",
+        "isHome": true,
+        "player": "Graeme Torrilla",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Graeme Torrilla (Lincoln Red Imps) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln Red Imps",
+        "isHome": true,
+        "player": "Alejandro Mula",
+        "assist": null,
+        "playerIn": "Alejandro Mula",
+        "playerOut": "Toni",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Lincoln Red Imps. Álex Mula replaces Toni García."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln Red Imps",
+        "isHome": true,
+        "player": "Álvaro Romero",
+        "assist": null,
+        "playerIn": "Álvaro Romero",
+        "playerOut": "Manu Toledano",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Lincoln Red Imps. Álvaro Romero replaces Manuel Toledano."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hajduk Split",
+        "isHome": false,
+        "player": "Adam Abdelilah Guram",
+        "assist": null,
+        "playerIn": "Adam Abdelilah Guram",
+        "playerOut": "Marin Soticek",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Hajduk Split. Adam Huram replaces Marin Soticek."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hajduk Split",
+        "isHome": false,
+        "player": "Anđelo Šutalo",
+        "assist": null,
+        "playerIn": "Anđelo Šutalo",
+        "playerOut": "Abdoulie Sanyang",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Hajduk Split. Andjelo Sutalo replaces Abdoulie Sanyang."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln Red Imps",
+        "isHome": true,
+        "player": "Yussef Flalhi Idrissi",
+        "assist": null,
+        "playerIn": "Yussef Flalhi Idrissi",
+        "playerOut": "Enrique Gómez",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Lincoln Red Imps. Yussef Flalhi Idrissi replaces Kike Gómez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln Red Imps",
+        "isHome": true,
+        "player": "Joe",
+        "assist": null,
+        "playerIn": "Joe",
+        "playerOut": "Gabri Cardozo",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Lincoln Red Imps. Joe replaces Gabri Cardozo."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Lincoln Red Imps",
+        "isHome": true,
+        "player": "Dennis Hadzikadunic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Own Goal by Dennis Hadzikadunic, Hajduk Split. Lincoln Red Imps 1, Hajduk Split 0."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hajduk Split",
+        "isHome": false,
+        "player": "Mathieu Acapandié",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Mathieu Acapandié (Hajduk Split) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hajduk Split",
+        "isHome": false,
+        "player": "Dario Maresic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Dario Maresic (Hajduk Split) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.898Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.898Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.728Z",
+    "fetchedAt": "2026-11-30T05:50:49.479Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3129",
@@ -539,9 +541,225 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Wycombe Wanderers",
+        "player": "Sam Parker",
+        "playerId": "375120",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wycombe Wanderers",
+        "isHome": false,
+        "player": "Anders Hagelskjaer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Anders Hagelskjaer (Wycombe Wanderers) Yellow Card at 49'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Bromley",
+        "isHome": true,
+        "player": "Kamarl Grant",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Kamarl Grant (Bromley) Goal at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wycombe Wanderers",
+        "isHome": false,
+        "player": "Silko Thomas",
+        "assist": null,
+        "playerIn": "Silko Thomas",
+        "playerOut": "Cauley Woodrow",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Silko Thomas (Wycombe Wanderers) Substitution at 59'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Wycombe Wanderers",
+        "isHome": false,
+        "player": "Jayden Wareham",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Jayden Wareham (Wycombe Wanderers) Goal at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bromley",
+        "isHome": true,
+        "player": "Nicke Kabamba",
+        "assist": null,
+        "playerIn": "Nicke Kabamba",
+        "playerOut": "Victor Adeboyejo",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Nicke Kabamba (Bromley) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bromley",
+        "isHome": true,
+        "player": "Mickel Miller",
+        "assist": null,
+        "playerIn": "Mickel Miller",
+        "playerOut": "Mitchell Pinnock",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Mickel Miller (Bromley) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bromley",
+        "isHome": true,
+        "player": "Jodi Jones",
+        "assist": null,
+        "playerIn": "Jodi Jones",
+        "playerOut": "Ethon Archer",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Jodi Jones (Bromley) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wycombe Wanderers",
+        "isHome": false,
+        "player": "Sam Parker",
+        "assist": null,
+        "playerIn": "Sam Parker",
+        "playerOut": "Josh Scowen",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Sam Parker (Wycombe Wanderers) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wycombe Wanderers",
+        "isHome": false,
+        "player": "Emre Tezgel",
+        "assist": null,
+        "playerIn": "Emre Tezgel",
+        "playerOut": "Malik Mothersille",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Emre Tezgel (Wycombe Wanderers) Substitution at 77'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wycombe Wanderers",
+        "isHome": false,
+        "player": "Aaron Morley",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Aaron Morley (Wycombe Wanderers) Yellow Card at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.934Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.479Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.479Z"
 }

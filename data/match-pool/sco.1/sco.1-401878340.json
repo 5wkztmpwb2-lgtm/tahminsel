@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.829Z",
+    "fetchedAt": "2026-11-30T05:50:58.788Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "250",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Rangers",
+        "player": "Tochi Phil Chukwuani",
+        "playerId": "293872",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St Mirren",
+        "isHome": true,
+        "player": "Calvin Ramsay",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Calvin Ramsay (St Mirren) Yellow Card at 3'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Ryan Naderi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Ryan Naderi (Rangers) Penalty - Scored at 18'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St Mirren",
+        "isHome": true,
+        "player": "Fraser Taylor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Fraser Taylor (St Mirren) Yellow Card at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Kim Min-Su",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Kim Min-Su (Rangers) Yellow Card at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Nicolas Raskin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Nicolas Raskin (Rangers) Yellow Card at 60'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Daniel Neil",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Daniel Neil (Rangers) Goal at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Mirren",
+        "isHome": true,
+        "player": "Luke Thomas",
+        "assist": null,
+        "playerIn": "Luke Thomas",
+        "playerOut": "Samuel Ramos",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Luke Thomas (St Mirren) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Mirren",
+        "isHome": true,
+        "player": "Liam Donnelly",
+        "assist": null,
+        "playerIn": "Liam Donnelly",
+        "playerOut": "Fraser Taylor",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Liam Donnelly (St Mirren) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Mirren",
+        "isHome": true,
+        "player": "Eseosa Sule",
+        "assist": null,
+        "playerIn": "Eseosa Sule",
+        "playerOut": "Jake Young",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Eseosa Sule (St Mirren) Substitution at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St Mirren",
+        "isHome": true,
+        "player": "Liam Donnelly",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Liam Donnelly (St Mirren) Yellow Card at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Djeidi Gassama",
+        "assist": null,
+        "playerIn": "Djeidi Gassama",
+        "playerOut": "Badredine Bouanani",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Djeidi Gassama (Rangers) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Findlay Curtis",
+        "assist": null,
+        "playerIn": "Findlay Curtis",
+        "playerOut": "Kim Min-Su",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Findlay Curtis (Rangers) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Tuur Rommens",
+        "assist": null,
+        "playerIn": "Tuur Rommens",
+        "playerOut": "James Penrice",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Tuur Rommens (Rangers) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Tochi Phil Chukwuani",
+        "assist": null,
+        "playerIn": "Tochi Phil Chukwuani",
+        "playerOut": "Kevin Kelsy",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Tochi Phil Chukwuani (Rangers) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Mirren",
+        "isHome": true,
+        "player": "Luke Douglas",
+        "assist": null,
+        "playerIn": "Luke Douglas",
+        "playerOut": "Alexander Gogic",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Luke Douglas (St Mirren) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Vanja Dragojevic",
+        "assist": null,
+        "playerIn": "Vanja Dragojevic",
+        "playerOut": "Daniel Neil",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Vanja Dragojevic (Rangers) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.788Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.788Z"
 }

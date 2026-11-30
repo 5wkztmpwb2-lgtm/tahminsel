@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.145Z",
+    "fetchedAt": "2026-11-30T05:50:58.154Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "7521",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Chengdu Rongcheng",
+        "player": "Liao Lisheng",
+        "playerId": "197213",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chengdu Rongcheng",
+        "isHome": false,
+        "player": "Matheus Jussa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Matheus Jussa (Chengdu Rongcheng) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Raphaël Merkies",
+        "assist": null,
+        "playerIn": "Raphaël Merkies",
+        "playerOut": "Xie Wenneng",
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Substitution, Shandong Taishan. Raphaël Merkies replaces Xie Wenneng because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Raphaël Merkies",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Raphaël Merkies (Shandong Taishan) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Raphaël Merkies",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Shandong Taishan 1, Chengdu Rongcheng 0. Raphaël Merkies (Shandong Taishan) right footed shot from outside the box to the high centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Guilherme Madruga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Goal! Shandong Taishan 2, Chengdu Rongcheng 0. Guilherme Madruga (Shandong Taishan) left footed shot from very close range to the centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chengdu Rongcheng",
+        "isHome": false,
+        "player": "Felipe Sousa",
+        "assist": "Hu Hetao",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Goal! Shandong Taishan 2, Chengdu Rongcheng 1. Felipe (Chengdu Rongcheng) left footed shot from the centre of the box to the bottom left corner. Assisted by Hu Hetao with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Huang Zhengyu",
+        "assist": null,
+        "playerIn": "Huang Zhengyu",
+        "playerOut": "Li Yuanyi",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Shandong Taishan. Huang Zhengyu replaces Li Yuanyi."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Crysan",
+        "assist": "Zeca",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Goal! Shandong Taishan 3, Chengdu Rongcheng 1. Cryzan (Shandong Taishan) right footed shot from the right side of the box to the bottom right corner. Assisted by Zeca."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Crysan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Cryzan (Shandong Taishan) is shown the yellow card for excessive celebration."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chengdu Rongcheng",
+        "isHome": false,
+        "player": "Wang Ziming",
+        "assist": null,
+        "playerIn": "Wang Ziming",
+        "playerOut": "Behram Abduweli",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Chengdu Rongcheng. Wang Ziming replaces Behram Abduweli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chengdu Rongcheng",
+        "isHome": false,
+        "player": "Liao Lisheng",
+        "assist": null,
+        "playerIn": "Liao Lisheng",
+        "playerOut": "Ming-Yang Yang",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Chengdu Rongcheng. Liao Lisheng replaces Yang Mingyang."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Imran Memet",
+        "assist": null,
+        "playerIn": "Imran Memet",
+        "playerOut": "Peng Xiao",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Shandong Taishan. Imran Memet replaces Peng Xiao."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chengdu Rongcheng",
+        "isHome": false,
+        "player": "Liao Lisheng",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Liao Lisheng (Chengdu Rongcheng) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chengdu Rongcheng",
+        "isHome": false,
+        "player": "Dongsheng Wang",
+        "assist": null,
+        "playerIn": "Dongsheng Wang",
+        "playerOut": "He Yiran",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Chengdu Rongcheng. Wang Dongsheng replaces He Yiran."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chengdu Rongcheng",
+        "isHome": false,
+        "player": "Wellington Silva",
+        "assist": "Matheus Jussa",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Goal! Shandong Taishan 3, Chengdu Rongcheng 2. Wellington Silva (Chengdu Rongcheng) right footed shot from outside the box to the bottom right corner. Assisted by Matheus Jussa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Wang Tong",
+        "assist": null,
+        "playerIn": "Wang Tong",
+        "playerOut": "Chen Pu",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Shandong Taishan. Wang Tong replaces Chen Pu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Yang Ruiqi",
+        "assist": null,
+        "playerIn": "Yang Ruiqi",
+        "playerOut": "Zeca",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Shandong Taishan. Yang Ruiqi replaces Zeca."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shandong Taishan",
+        "isHome": true,
+        "player": "Huang Zhengyu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Huang Zhengyu (Shandong Taishan) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.154Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.154Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:42.328Z",
+    "fetchedAt": "2026-11-30T05:50:53.700Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "994",
@@ -539,9 +541,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Degerfors IF",
+        "player": "Karim Boutera",
+        "playerId": "3124421",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Degerfors IF",
+        "isHome": false,
+        "player": "Ludvig Fritzson",
+        "assist": null,
+        "playerIn": "Ludvig Fritzson",
+        "playerOut": "Noel Milleskog",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Ludvig Fritzson (Degerfors IF) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AIK",
+        "isHome": true,
+        "player": "Kevin Filling",
+        "assist": null,
+        "playerIn": "Kevin Filling",
+        "playerOut": "Lucas Assadi",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Kevin Filling (AIK) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AIK",
+        "isHome": true,
+        "player": "Linus Carlstrand",
+        "assist": null,
+        "playerIn": "Linus Carlstrand",
+        "playerOut": "Sixten Gustafsson",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Linus Carlstrand (AIK) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AIK",
+        "isHome": true,
+        "player": "Fredrik Nissen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Fredrik Nissen (AIK) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AIK",
+        "isHome": true,
+        "player": "Wilmer Olofsson",
+        "assist": null,
+        "playerIn": "Wilmer Olofsson",
+        "playerOut": "Fredrik Nissen",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Wilmer Olofsson (AIK) Substitution at 79'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Degerfors IF",
+        "isHome": false,
+        "player": "Daniel Sundgren",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Daniel Sundgren (Degerfors IF) Yellow Card at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Degerfors IF",
+        "isHome": false,
+        "player": "Elias Barsoum",
+        "assist": null,
+        "playerIn": "Elias Barsoum",
+        "playerOut": "Robin Dzabic",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Elias Barsoum (Degerfors IF) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AIK",
+        "isHome": true,
+        "player": "Abdihakim Ali",
+        "assist": null,
+        "playerIn": "Abdihakim Ali",
+        "playerOut": "Dino Besirovic",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Abdihakim Ali (AIK) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AIK",
+        "isHome": true,
+        "player": "Martin Ellingsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Martin Ellingsen (AIK) Yellow Card at 86'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Degerfors IF",
+        "isHome": false,
+        "player": "Gideon Yaw",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Gideon Yaw (Degerfors IF) Yellow Card at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Degerfors IF",
+        "isHome": false,
+        "player": "Karim Boutera",
+        "assist": null,
+        "playerIn": "Karim Boutera",
+        "playerOut": "Nahom Netabay",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Karim Boutera (Degerfors IF) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.943Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.700Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.700Z"
 }

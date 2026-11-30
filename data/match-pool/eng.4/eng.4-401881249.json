@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.552Z",
+    "fetchedAt": "2026-11-30T05:50:47.331Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "324",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Crawley Town",
+        "player": "Ade Adeyemo",
+        "playerId": "310078",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crawley Town",
+        "isHome": false,
+        "player": "Jonathan Russell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Jonathan Russell (Crawley Town) Yellow Card at 37'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": false,
+        "player": "Ade Adeyemo",
+        "assist": null,
+        "playerIn": "Ade Adeyemo",
+        "playerOut": "Kellan Gordon",
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Ade Adeyemo (Crawley Town) Substitution at 44'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crawley Town",
+        "isHome": false,
+        "player": "Charlie Barker",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Charlie Barker (Crawley Town) Yellow Card at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": false,
+        "player": "Stephen Duke-McKenna",
+        "assist": null,
+        "playerIn": "Stephen Duke-McKenna",
+        "playerOut": "Dylan Morgan",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Stephen Duke-McKenna (Crawley Town) Substitution at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Sonny Cox",
+        "assist": null,
+        "playerIn": "Sonny Cox",
+        "playerOut": "Ethan Sutherland",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Sonny Cox (Exeter City) Substitution at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Taylor Perry",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Taylor Perry (Exeter City) Yellow Card at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Danny Rose",
+        "assist": null,
+        "playerIn": "Danny Rose",
+        "playerOut": "Taylor Perry",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Danny Rose (Exeter City) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": false,
+        "player": "Nathan Tinsdale",
+        "assist": null,
+        "playerIn": "Nathan Tinsdale",
+        "playerOut": "Danilo Orsi-Dadomo",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Nathan Tinsdale (Crawley Town) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": false,
+        "player": "Gianmarco Di Biase",
+        "assist": null,
+        "playerIn": "Gianmarco Di Biase",
+        "playerOut": "Oluwalopemiwa Aderoju",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Gianmarco Di Biase (Crawley Town) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": false,
+        "player": "Lewis Richardson",
+        "assist": null,
+        "playerIn": "Lewis Richardson",
+        "playerOut": "Jonathan Russell",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Lewis Richards (Crawley Town) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Vincent Harper",
+        "assist": null,
+        "playerIn": "Vincent Harper",
+        "playerOut": "Josh Gordon",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Vincent Harper (Exeter City) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Harry Kite",
+        "assist": null,
+        "playerIn": "Harry Kite",
+        "playerOut": "Jake Doyle-Hayes",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Harry Kite (Exeter City) Substitution at 81'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crawley Town",
+        "isHome": false,
+        "player": "Ade Adeyemo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Ade Adeyemo (Crawley Town) Yellow Card at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.331Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.331Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.333Z",
+    "fetchedAt": "2026-11-30T05:50:48.349Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "85",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "AFC Bournemouth",
+        "player": "Mack Allan",
+        "playerId": "3130136",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Iago Aspas",
+        "assist": "Javi Rueda",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Goal! Celta Vigo 1, Bournemouth 0. Iago Aspas (Celta Vigo) left footed shot from the right side of the box to the bottom left corner. Assisted by Javi Rueda."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Bafodé Diakité",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Bafodé Diakité (Bournemouth) is shown the red card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Álvaro Rodríguez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Álvaro Rodríguez (Bournemouth) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Alex Scott",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Alex Scott (Bournemouth) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Tyler Adams",
+        "assist": null,
+        "playerIn": "Tyler Adams",
+        "playerOut": "Justin Kluivert",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Bournemouth. Tyler Adams replaces Justin Kluivert."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Álvaro Rodríguez",
+        "assist": "Amine Adli",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Goal! Celta Vigo 1, Bournemouth 1. Álvaro Rodríguez (Bournemouth) header from the centre of the box to the bottom left corner. Assisted by Amine Adli with a cross following a set piece situation."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Javi Rodríguez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Javi Rodríguez (Celta Vigo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Javi Rueda",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Javi Rueda (Celta Vigo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Ryan Christie",
+        "assist": null,
+        "playerIn": "Ryan Christie",
+        "playerOut": "Alex Scott",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Bournemouth. Ryan Christie replaces Alex Scott."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Álvaro Núñez",
+        "assist": null,
+        "playerIn": "Álvaro Núñez",
+        "playerOut": "Couhaib Driouech",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Álvaro Núñez replaces Couhaib Driouech."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Hugo Álvarez",
+        "assist": null,
+        "playerIn": "Hugo Álvarez",
+        "playerOut": "Javi Rueda",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Hugo Álvarez replaces Javi Rueda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Adrien Truffert",
+        "assist": null,
+        "playerIn": "Adrien Truffert",
+        "playerOut": "Julio Soler",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Bournemouth. Adrien Truffert replaces Julio Soler."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Rayan",
+        "assist": null,
+        "playerIn": "Rayan",
+        "playerOut": "Amine Adli",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Bournemouth. Rayan replaces Amine Adli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Marcus Tavernier",
+        "assist": null,
+        "playerIn": "Marcus Tavernier",
+        "playerOut": "David Brooks",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Bournemouth. Marcus Tavernier replaces David Brooks."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Ferran Jutglà",
+        "assist": null,
+        "playerIn": "Ferran Jutglà",
+        "playerOut": "Pablo Durán",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Ferran Jutglà replaces Pablo Durán."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Williot Swedberg",
+        "assist": null,
+        "playerIn": "Williot Swedberg",
+        "playerOut": "Javi Rodríguez",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Williot Swedberg replaces Javi Rodríguez."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AFC Bournemouth",
+        "isHome": false,
+        "player": "Rayan",
+        "assist": "Marcus Tavernier",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Goal! Celta Vigo 1, Bournemouth 2. Rayan (Bournemouth) left footed shot from the centre of the box to the centre of the goal. Assisted by Marcus Tavernier following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Iago Aspas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Iago Aspas (Celta Vigo) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Ángel Arcos",
+        "assist": null,
+        "playerIn": "Ángel Arcos",
+        "playerOut": "Hugo Burcio",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Ángel Arcos replaces Hugo Burcio."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.929Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.349Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.349Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.213Z",
+    "fetchedAt": "2026-11-30T05:50:46.829Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "264",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "St Johnstone",
+        "player": "Ross Sinclair",
+        "playerId": "240727",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Daniel Bennie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Daniel Bennie (Dundee United) Goal at 10'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Josh Campbell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Josh Campbell (St Johnstone) Penalty - Scored at 20'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Kai Fotheringham",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Kai Fotheringham (St Johnstone) Goal at 21'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Enes Alic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Enes Alic (St Johnstone) Goal at 35'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Joel Cotterill",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Joel Cotterill (St Johnstone) Goal at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Samuel Stanton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Samuel Stanton (St Johnstone) Goal at 53'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Jason Holt",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Jason Holt (St Johnstone) Yellow Card at 57'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Joshua Rawlins",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Joshua Rawlins (Dundee United) Goal at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Abdoulaye Yoro",
+        "assist": null,
+        "playerIn": "Abdoulaye Yoro",
+        "playerOut": "Dylan Tait",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Abdoulaye Yoro (Dundee United) Substitution at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Panutche Camara",
+        "assist": null,
+        "playerIn": "Panutche Camara",
+        "playerOut": "Daniel Bennie",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Panutche Camara (Dundee United) Substitution at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Taylor Steven",
+        "assist": null,
+        "playerIn": "Taylor Steven",
+        "playerOut": "Logan Chalmers",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Taylor Steven (St Johnstone) Substitution at 60'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Josh Campbell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Josh Campbell (St Johnstone) Goal at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Dario Naamo",
+        "assist": null,
+        "playerIn": "Dario Naamo",
+        "playerOut": "Joshua Rawlins",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Dario Naamo (Dundee United) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Idjessi Metoko",
+        "assist": null,
+        "playerIn": "Idjessi Metoko",
+        "playerOut": "Zachary Sapsford",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Idjessi Metoko (Dundee United) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Danny Schmidt",
+        "assist": null,
+        "playerIn": "Danny Schmidt",
+        "playerOut": "Kai Fotheringham",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Danny Schmidt (St Johnstone) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Emmanuel Agyei",
+        "assist": null,
+        "playerIn": "Emmanuel Agyei",
+        "playerOut": "Zidane Iqbal",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Emmanuel Agyei (Dundee United) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Reece McAlear",
+        "assist": null,
+        "playerIn": "Reece McAlear",
+        "playerOut": "Joel Cotterill",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Reece McAlear (St Johnstone) Substitution at 87'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "St Johnstone",
+        "isHome": false,
+        "player": "Josh Campbell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Josh Campbell (St Johnstone) Goal at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.829Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.829Z"
 }

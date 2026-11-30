@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.918Z",
+    "fetchedAt": "2026-11-30T05:50:58.008Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3850",
@@ -539,9 +541,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Gazovik Orenburg",
+        "player": "Egor Nazarenko",
+        "playerId": "376325",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Amar Rahmanovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Amar Rahmanovic (Krylia Sovetov) Goal at 4'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Aleksei Tataev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Aleksei Tataev (Gazovik Orenburg) Yellow Card at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Jhon Palacios",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Jhon Palacios (Gazovik Orenburg) Yellow Card at 22'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Maksim Vityugov",
+        "assist": null,
+        "playerIn": "Maksim Vityugov",
+        "playerOut": "Kirill Stolbov",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Maksim Vityugov (Krylia Sovetov) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Nikolai Rasskazov",
+        "assist": null,
+        "playerIn": "Nikolai Rasskazov",
+        "playerOut": "Vladislav Shitov",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Nikolai Rasskazov (Krylia Sovetov) Substitution at 45'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Aleksei Tataev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Aleksei Tataev (Gazovik Orenburg) Red Card at 51'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Amar Rahmanovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Amar Rahmanovic (Krylia Sovetov) Yellow Card at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Kazbek Mukailov",
+        "assist": null,
+        "playerIn": "Kazbek Mukailov",
+        "playerOut": "Amar Rahmanovic",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Kazbek Mukailov (Krylia Sovetov) Substitution at 61'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Jhon Palacios",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Jhon Palacios (Gazovik Orenburg) Red Card at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "João Silva",
+        "assist": null,
+        "playerIn": "João Silva",
+        "playerOut": "Damián Puebla",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "João Silva (Gazovik Orenburg) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Renat Golybin",
+        "assist": null,
+        "playerIn": "Renat Golybin",
+        "playerOut": "Gedeon Guzina",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Renat Golybin (Gazovik Orenburg) Substitution at 68'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Kazbek Mukailov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Kazbek Mukailov (Krylia Sovetov) Goal at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Ilzat Akhmetov",
+        "assist": null,
+        "playerIn": "Ilzat Akhmetov",
+        "playerOut": "Dani Fernández",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Ilzat Akhmetov (Krylia Sovetov) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Mikhail Pykhcheev",
+        "assist": null,
+        "playerIn": "Mikhail Pykhcheev",
+        "playerOut": "Dmitri Rybchinsky",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Mikhail Pykhcheev (Gazovik Orenburg) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Danila Vedernikov",
+        "assist": null,
+        "playerIn": "Danila Vedernikov",
+        "playerOut": "Evgeni Bolotov",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Danila Vedernikov (Gazovik Orenburg) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Islam Chesnokov",
+        "assist": null,
+        "playerIn": "Islam Chesnokov",
+        "playerOut": "Nikita Saltykov",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Islam Chesnokov (Krylia Sovetov) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Jersson González",
+        "assist": null,
+        "playerIn": "Jersson González",
+        "playerOut": "Jordhy Thompson",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Jersson González (Gazovik Orenburg) Substitution at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "João Silva",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "João Silva (Gazovik Orenburg) Yellow Card at 90'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Danila Vedernikov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Danila Vedernikov (Gazovik Orenburg) Yellow Card at 90'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Yuri Gorshkov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Yuri Gorshkov (Krylia Sovetov) Yellow Card at 90'+4'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gazovik Orenburg",
+        "isHome": false,
+        "player": "Ruslan Kul",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Ruslan Kul (Gazovik Orenburg) Yellow Card at 90'+4'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.954Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.008Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.008Z"
 }

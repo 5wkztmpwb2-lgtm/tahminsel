@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.989Z",
+    "fetchedAt": "2026-11-30T05:50:55.080Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9318",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Vasco da Gama",
+        "player": "Adson",
+        "playerId": "315293",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Robert",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Robert Renan (Vasco da Gama) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Bruno Duarte",
+        "assist": "Andrés Gómez",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Goal! Chapecoense 0, Vasco da Gama 1. Bruno Duarte (Vasco da Gama) header from very close range to the high centre of the goal. Assisted by Andrés Gómez with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "David",
+        "assist": null,
+        "playerIn": "David",
+        "playerOut": "Yago Felipe",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. David replaces Yago Felipe."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Dylan Borrero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Dylan Borrero (Chapecoense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Fernando",
+        "assist": null,
+        "playerIn": "Fernando",
+        "playerOut": "Dylan Borrero",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Fernando replaces Dylan Borrero."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Lucas Freitas",
+        "assist": null,
+        "playerIn": "Lucas Freitas",
+        "playerOut": "Robert",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Vasco da Gama. Lucas Freitas replaces Robert Renan because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Ramon Rique",
+        "assist": null,
+        "playerIn": "Ramon Rique",
+        "playerOut": "Marino Hinestroza",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Vasco da Gama. Ramon Rique replaces Marino Hinestroza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Loide",
+        "assist": null,
+        "playerIn": "Loide",
+        "playerOut": "Facundo Colidio",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Vasco da Gama. Loide Augusto replaces Facundo Colidio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Cuiabano",
+        "assist": null,
+        "playerIn": "Cuiabano",
+        "playerOut": "Lucas Piton",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Vasco da Gama. Cuiabano replaces Lucas Piton."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Rodrigo Endrio Azevedo Tiago",
+        "assist": null,
+        "playerIn": "Rodrigo Endrio Azevedo Tiago",
+        "playerOut": "Max",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Rodrigo Endrio replaces Max."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Camilo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Camilo (Chapecoense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Bruno Duarte",
+        "assist": "Loide",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! Chapecoense 0, Vasco da Gama 2. Bruno Duarte (Vasco da Gama) right footed shot from the centre of the box to the bottom left corner. Assisted by Loide Augusto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Brenner",
+        "assist": null,
+        "playerIn": "Brenner",
+        "playerOut": "Bruno Duarte",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Vasco da Gama. Brenner replaces Bruno Duarte."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Bruno Pacheco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Bruno Pacheco (Chapecoense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Miguel Carvalho",
+        "assist": null,
+        "playerIn": "Miguel Carvalho",
+        "playerOut": "Giovanni Augusto",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Miguel Carvalho replaces Giovanni Augusto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Vinicius Eduardo De Almeida Gomes Da Silva",
+        "assist": null,
+        "playerIn": "Vinicius Eduardo De Almeida Gomes Da Silva",
+        "playerOut": "Victor Caetano",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Vinicius replaces Victor Caetano."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.946Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.080Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.080Z"
 }

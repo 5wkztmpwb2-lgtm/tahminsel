@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.115Z",
+    "fetchedAt": "2026-11-30T05:51:04.444Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "11431",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "OFI Crete",
+        "player": "Zisis Karachalios",
+        "playerId": "243191",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "OFI Crete",
+        "isHome": false,
+        "player": "Achilleas Poungouras",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Achilleas Poungouras (OFI Crete) Yellow Card at 26'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panetolikos",
+        "isHome": true,
+        "player": "David Galiatsos",
+        "assist": null,
+        "playerIn": "David Galiatsos",
+        "playerOut": "Charalampos Mavrias",
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "David Galiatsos (Panetolikos) Substitution at 41'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Panetolikos",
+        "isHome": true,
+        "player": "Athanasios Prodromitis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Athanasios Prodromitis (Panetolikos) Yellow Card at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panetolikos",
+        "isHome": true,
+        "player": "Youssouph Badji",
+        "assist": null,
+        "playerIn": "Youssouph Badji",
+        "playerOut": "Kwadwo Opoku",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Youssouph Badji (Panetolikos) Substitution at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panetolikos",
+        "isHome": true,
+        "player": "Salifou Soumah",
+        "assist": null,
+        "playerIn": "Salifou Soumah",
+        "playerOut": "Moussa Djenepo",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Salifou Soumah (Panetolikos) Substitution at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "OFI Crete",
+        "isHome": false,
+        "player": "Kenan Kodro",
+        "assist": null,
+        "playerIn": "Kenan Kodro",
+        "playerOut": "Aitor Cantalapiedra",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Kenan Kodro (OFI Crete) Substitution at 68'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Panetolikos",
+        "isHome": true,
+        "player": "Athanasios Prodromitis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Athanasios Prodromitis (Panetolikos) Red Card at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "OFI Crete",
+        "isHome": false,
+        "player": "Konstantinos Kostoulas",
+        "assist": null,
+        "playerIn": "Konstantinos Kostoulas",
+        "playerOut": "Achilleas Poungouras",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Konstantinos Kostoulas (OFI Crete) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panetolikos",
+        "isHome": true,
+        "player": "Vangelis Nikolaou",
+        "assist": null,
+        "playerIn": "Vangelis Nikolaou",
+        "playerOut": "Diego Esteban",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Vangelis Nikolaou (Panetolikos) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panetolikos",
+        "isHome": true,
+        "player": "Konstantinos Thymianis",
+        "assist": null,
+        "playerIn": "Konstantinos Thymianis",
+        "playerOut": "Novica Erakovic",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Konstantinos Thymianis (Panetolikos) Substitution at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Panetolikos",
+        "isHome": true,
+        "player": "David Galiatsos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "David Galiatsos (Panetolikos) Yellow Card at 76'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "OFI Crete",
+        "isHome": false,
+        "player": "Kenan Kodro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Kenan Kodro (OFI Crete) Goal at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "OFI Crete",
+        "isHome": false,
+        "player": "Zisis Karachalios",
+        "assist": null,
+        "playerIn": "Zisis Karachalios",
+        "playerOut": "Thiago Thomas Nuss",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Zisis Karachalios (OFI Crete) Substitution at 90'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "OFI Crete",
+        "isHome": false,
+        "player": "Anastasios Chatzigiovanis",
+        "assist": null,
+        "playerIn": "Anastasios Chatzigiovanis",
+        "playerOut": "Taxiarchis Fountas",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Anastasios Chatzigiovanis (OFI Crete) Substitution at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.444Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.444Z"
 }

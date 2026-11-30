@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.346Z",
+    "fetchedAt": "2026-11-30T05:50:51.547Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "13450",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "KAA Gent",
+        "player": "Aime Omgba",
+        "playerId": "356927",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Elohim Kaboré",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Elohim Kaboré (Waasland-Beveren) Yellow Card at 38'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Arno Verschueren",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Arno Verschueren (Waasland-Beveren) Red Card at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Leo Da Silva Lopes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Leo Da Silva Lopes (KAA Gent) Yellow Card at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Chris Lokesa",
+        "assist": null,
+        "playerIn": "Chris Lokesa",
+        "playerOut": "Kurt Abrahams",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Chris Lokesa (Waasland-Beveren) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Cheick Oumar Conde",
+        "assist": null,
+        "playerIn": "Cheick Oumar Conde",
+        "playerOut": "Christian Brüls",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Cheick Oumar Conde (Waasland-Beveren) Substitution at 61'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Jearl Margaritha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Jearl Margaritha (Waasland-Beveren) Goal at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Ibrahima Cisse",
+        "assist": null,
+        "playerIn": "Ibrahima Cisse",
+        "playerOut": "Abdelkahar Kadri",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Ibrahima Cisse (KAA Gent) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Gilles De Meyer",
+        "assist": null,
+        "playerIn": "Gilles De Meyer",
+        "playerOut": "Matties Volckaert",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Gilles De Meyer (KAA Gent) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Lennart Mertens",
+        "assist": null,
+        "playerIn": "Lennart Mertens",
+        "playerOut": "Elohim Kaboré",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Lennart Mertens (Waasland-Beveren) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Dominic Thompson",
+        "assist": null,
+        "playerIn": "Dominic Thompson",
+        "playerOut": "Jearl Margaritha",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Dominic Thompson (Waasland-Beveren) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Jannik Robatsch",
+        "assist": null,
+        "playerIn": "Jannik Robatsch",
+        "playerOut": "Yoni Gomis",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Jannik Robatsch (Waasland-Beveren) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Max Dean",
+        "assist": null,
+        "playerIn": "Max Dean",
+        "playerOut": "Hyllarion Goore",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Max Dean (KAA Gent) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "El Hadji Seck",
+        "assist": null,
+        "playerIn": "El Hadji Seck",
+        "playerOut": "Mathias Delorge-Knieper",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "El Hadji Seck (KAA Gent) Substitution at 86'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Jannik Robatsch",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Jannik Robatsch (Waasland-Beveren) Yellow Card at 90'+1'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Maksim Paskotši",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Maksim Paskotši (KAA Gent) Yellow Card at 90'+4'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Aime Omgba",
+        "assist": null,
+        "playerIn": "Aime Omgba",
+        "playerOut": "Maksim Paskotši",
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Aime Omgba (KAA Gent) Substitution at 90'+6'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Waasland-Beveren",
+        "isHome": true,
+        "player": "Lennart Mertens",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 98,
+        "clock": "90'+8'",
+        "period": 2,
+        "text": "Lennart Mertens (Waasland-Beveren) Yellow Card at 90'+8'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.547Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.547Z"
 }

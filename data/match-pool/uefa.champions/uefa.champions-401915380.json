@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.925Z",
+    "fetchedAt": "2026-11-30T05:50:49.773Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2980",
@@ -649,9 +651,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "LASK Linz",
+        "player": "Tobias Schützenauer",
+        "playerId": "224704",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Moses Usor",
+        "assist": null,
+        "playerIn": "Moses Usor",
+        "playerOut": "Christoph Lang",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, LASK. Moses Usor replaces Christoph Lang because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Sascha Horvath",
+        "assist": null,
+        "playerIn": "Sascha Horvath",
+        "playerOut": "Alessandro Schöpf",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, LASK. Sascha Horvath replaces Alessandro Schöpf."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Krystof Danek",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Krystof Danek (LASK) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Daniel Elfadli",
+        "assist": null,
+        "playerIn": "Daniel Elfadli",
+        "playerOut": "Krystof Danek",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, LASK. Daniel Elfadli replaces Krystof Danek."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bodo/Glimt",
+        "isHome": true,
+        "player": "Ulrik Saltnes",
+        "assist": null,
+        "playerIn": "Ulrik Saltnes",
+        "playerOut": "Sondre Brunstad Fet",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Bodø/Glimt. Ulrik Saltnes replaces Sondre Fet."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bodo/Glimt",
+        "isHome": true,
+        "player": "Joshua Kitolano",
+        "assist": null,
+        "playerIn": "Joshua Kitolano",
+        "playerOut": "Sondre Auklend",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Bodø/Glimt. Joshua Kitolano replaces Sondre Auklend."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bodo/Glimt",
+        "isHome": true,
+        "player": "Andreas Helmersen",
+        "assist": null,
+        "playerIn": "Andreas Helmersen",
+        "playerOut": "Ola Brynhildsen",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Bodø/Glimt. Andreas Helmersen replaces Ola Brynhildsen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Sasa Kalajdzic",
+        "assist": null,
+        "playerIn": "Sasa Kalajdzic",
+        "playerOut": "Samuel Adeniran",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, LASK. Sasa Kalajdzic replaces Samuel Adeniran."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Melayro Bogarde",
+        "assist": null,
+        "playerIn": "Melayro Bogarde",
+        "playerOut": "Kasper Jørgensen",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, LASK. Melayro Bogarde replaces Kasper Jørgensen."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bodo/Glimt",
+        "isHome": true,
+        "player": "Jostein Gundersen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Jostein Gundersen (Bodø/Glimt) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bodo/Glimt",
+        "isHome": true,
+        "player": "Isak Dybvik Määttä",
+        "assist": null,
+        "playerIn": "Isak Dybvik Määttä",
+        "playerOut": "Jens Petter Hauge",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Bodø/Glimt. Isak Määttä replaces Jens Petter Hauge."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Bodo/Glimt",
+        "isHome": true,
+        "player": "Melayro Bogarde",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Own Goal by Melayro Bogarde, LASK. Bodø/Glimt 1, LASK 0."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.935Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.773Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.773Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.672Z",
+    "fetchedAt": "2026-11-30T05:51:02.740Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "385",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Swansea City",
+        "player": "Zan Vipotnik",
+        "playerId": "322158",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Ebrima Adams",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Ebou Adams (Portsmouth) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Ben Cabango",
+        "assist": null,
+        "playerIn": "Ben Cabango",
+        "playerOut": "Stephen Welsh",
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Substitution, Swansea City. Ben Cabango replaces Stephen Welsh because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Terry Devlin",
+        "assist": "Odin Bailey",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Goal! Portsmouth 1, Swansea City 0. Terry Devlin (Portsmouth) right footed shot from the centre of the box to the bottom left corner. Assisted by Odin Bailey."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Elijah Just",
+        "assist": null,
+        "playerIn": "Elijah Just",
+        "playerOut": "Melker Widell",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Swansea City. Elijah Just replaces Melker Widell."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Marlon Pack",
+        "assist": null,
+        "playerIn": "Marlon Pack",
+        "playerOut": "Iyad Mohamed",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Marlon Pack replaces Iyad Mohamed."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Zan Vipotnik",
+        "assist": null,
+        "playerIn": "Zan Vipotnik",
+        "playerOut": "Adam Idah",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Swansea City. Zan Vipotnik replaces Adam Idah."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Abu Kamara",
+        "assist": null,
+        "playerIn": "Abu Kamara",
+        "playerOut": "Adrian Segecic",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Abu Kamara replaces Adrian Segecic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Josh Murphy",
+        "assist": null,
+        "playerIn": "Josh Murphy",
+        "playerOut": "Ebrima Adams",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Josh Murphy replaces Ebou Adams."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Thomas Waddingham",
+        "assist": null,
+        "playerIn": "Thomas Waddingham",
+        "playerOut": "Marko Milovanovic",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Thomas Waddingham replaces Marezi because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Ross Stewart",
+        "assist": null,
+        "playerIn": "Ross Stewart",
+        "playerOut": "Jay Fulton",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Swansea City. Ross Stewart replaces Jay Fulton."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Joshua Key",
+        "assist": null,
+        "playerIn": "Joshua Key",
+        "playerOut": "Filip Lissah",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Swansea City. Joshua Key replaces Filip Lissah."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Zak Swanson",
+        "assist": null,
+        "playerIn": "Zak Swanson",
+        "playerOut": "Tyrese Shade",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Zak Swanson replaces Tyrese Shade."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Regan Poole",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Regan Poole (Portsmouth) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Zan Vipotnik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Goal! Portsmouth 1, Swansea City 1. Zan Vipotnik (Swansea City) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Terry Devlin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Goal! Portsmouth 2, Swansea City 1. Terry Devlin (Portsmouth) right footed shot from the centre of the box to the bottom left corner following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Thomas Waddingham",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 98,
+        "clock": "90'+8'",
+        "period": 2,
+        "text": "Goal! Portsmouth 3, Swansea City 1. Thomas Waddingham (Portsmouth) right footed shot from the centre of the box to the bottom left corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.740Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.740Z"
 }

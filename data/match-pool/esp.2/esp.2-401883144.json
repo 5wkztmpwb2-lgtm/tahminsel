@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.131Z",
+    "fetchedAt": "2026-11-30T05:51:03.561Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "245",
@@ -539,9 +541,435 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Andorra",
+        "player": "Jordi Cano",
+        "playerId": "331370",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Christian Gomis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Christian Gomis (Tenerife) Goal at 3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Lautaro Spatz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Lautaro Spatz (FC Andorra) Yellow Card at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Lautaro De León",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Lautaro De León (FC Andorra) Yellow Card at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Efe Akman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Efe Akman (FC Andorra) Yellow Card at 26'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Marti Vila Garcia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Marti Vila Garcia (FC Andorra) Yellow Card at 37'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Moró Sidibe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Moró Sidibe (FC Andorra) Yellow Card at 37'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Enric Gallego",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Enric Gallego (Tenerife) Penalty - Scored at 39'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Enric Gallego",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Enric Gallego (Tenerife) Yellow Card at 45'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Sergio Molina",
+        "assist": null,
+        "playerIn": "Sergio Molina",
+        "playerOut": "Efe Akman",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Sergio Molina (FC Andorra) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Stefan Golubović",
+        "assist": null,
+        "playerIn": "Stefan Golubović",
+        "playerOut": "Marti Vila Garcia",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Stefan Golubović (FC Andorra) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Jesús De Miguel",
+        "assist": null,
+        "playerIn": "Jesús De Miguel",
+        "playerOut": "Enric Gallego",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Jesús De Miguel (Tenerife) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Fabricio",
+        "assist": null,
+        "playerIn": "Fabricio",
+        "playerOut": "Jesús Álvarez",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Fabricio (Tenerife) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Anes Krdzalic",
+        "assist": null,
+        "playerIn": "Anes Krdzalic",
+        "playerOut": "Juanjo",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Anes Krdzalic (Tenerife) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Nacho Quintana",
+        "assist": null,
+        "playerIn": "Nacho Quintana",
+        "playerOut": "Diego Diaz",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Nacho Quintana (FC Andorra) Substitution at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Diego Alende",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Diego Alende (FC Andorra) Yellow Card at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Hugo López",
+        "assist": null,
+        "playerIn": "Hugo López",
+        "playerOut": "Randy Schneider",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Hugo López (FC Andorra) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Víctor Moreno",
+        "assist": null,
+        "playerIn": "Víctor Moreno",
+        "playerOut": "Christian Gomis",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Víctor Moreno (Tenerife) Substitution at 72'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Lautaro De León",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Lautaro De León (FC Andorra) Penalty - Scored at 83'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Lautaro De León",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Lautaro De León (FC Andorra) Red Card at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Dani Martín",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Dani Martín (Tenerife) Yellow Card at 84'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Dani Martín",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Dani Martín (Tenerife) Red Card at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Gabriel Lozano",
+        "assist": null,
+        "playerIn": "Gabriel Lozano",
+        "playerOut": "Noel López",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Gabriel Lozano (Tenerife) Substitution at 86'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Stefan Golubović",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Stefan Golubović (FC Andorra) Goal at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tenerife",
+        "isHome": true,
+        "player": "Anes Krdzalic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Anes Krdzalic (Tenerife) Yellow Card at 90'+4'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "FC Andorra",
+        "isHome": false,
+        "player": "Jesús Owono",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Jesús Owono (FC Andorra) Red Card at 90'+7'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.561Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.561Z"
 }

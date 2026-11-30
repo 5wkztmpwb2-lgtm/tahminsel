@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.386Z",
+    "fetchedAt": "2026-11-30T05:50:46.039Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20070",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Amed SFK",
+        "player": "Mohamed Khalil",
+        "playerId": "380373",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Amed SFK",
+        "isHome": false,
+        "player": "Gift Orban",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "46'",
+        "period": 2,
+        "text": "Gift Orban (Amed SFK) Goal at 46'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Amed SFK",
+        "isHome": false,
+        "player": "Gift Orban",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Gift Orban (Amed SFK) Yellow Card at 48'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Amed SFK",
+        "isHome": false,
+        "player": "Gift Orban",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Gift Orban (Amed SFK) Goal at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gaziantep FK",
+        "isHome": true,
+        "player": "Serdar Dursun",
+        "assist": null,
+        "playerIn": "Serdar Dursun",
+        "playerOut": "Ogün Özçiçek",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Serdar Dursun (Gaziantep FK) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gaziantep FK",
+        "isHome": true,
+        "player": "Luis Pérez",
+        "assist": null,
+        "playerIn": "Luis Pérez",
+        "playerOut": "Victor Gidado",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Luis Pérez (Gaziantep FK) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gaziantep FK",
+        "isHome": true,
+        "player": "Alexandru Maxim",
+        "assist": null,
+        "playerIn": "Alexandru Maxim",
+        "playerOut": "Kacper Kozlowski",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Alexandru Maxim (Gaziantep FK) Substitution at 63'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Amed SFK",
+        "isHome": false,
+        "player": "Rayan Lutin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Rayan Lutin (Amed SFK) Yellow Card at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gaziantep FK",
+        "isHome": true,
+        "player": "Ulrich Meleke",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Ulrich Meleke (Gaziantep FK) Yellow Card at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Amed SFK",
+        "isHome": false,
+        "player": "Mohamed Khalil",
+        "assist": null,
+        "playerIn": "Mohamed Khalil",
+        "playerOut": "Rayan Lutin",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Mohamed Khalil (Amed SFK) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Amed SFK",
+        "isHome": false,
+        "player": "Cem Üstündag",
+        "assist": null,
+        "playerIn": "Cem Üstündag",
+        "playerOut": "Yira Sor",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Cem Üstündag (Amed SFK) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gaziantep FK",
+        "isHome": true,
+        "player": "Kerim Çalhanoglu",
+        "assist": null,
+        "playerIn": "Kerim Çalhanoglu",
+        "playerOut": "Efe Sarikaya",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Kerim Çalhanoglu (Gaziantep FK) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gaziantep FK",
+        "isHome": true,
+        "player": "Sontje Hansen",
+        "assist": null,
+        "playerIn": "Sontje Hansen",
+        "playerOut": "Drissa Camara",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Sontje Hansen (Gaziantep FK) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Amed SFK",
+        "isHome": false,
+        "player": "Miraç Acer",
+        "assist": null,
+        "playerIn": "Miraç Acer",
+        "playerOut": "Mehmet Yesil",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Miraç Acer (Amed SFK) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Amed SFK",
+        "isHome": false,
+        "player": "Gökhan Gül",
+        "assist": null,
+        "playerIn": "Gökhan Gül",
+        "playerOut": "Furkan Soyalp",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Gökhan Gül (Amed SFK) Substitution at 90'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Gaziantep FK",
+        "isHome": true,
+        "player": "Serdar Dursun",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Serdar Dursun (Gaziantep FK) Goal at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.039Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.039Z"
 }

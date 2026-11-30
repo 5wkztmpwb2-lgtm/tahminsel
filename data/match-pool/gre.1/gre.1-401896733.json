@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.079Z",
+    "fetchedAt": "2026-11-30T05:50:57.374Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "887",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Levadiakos",
+        "player": "Georgios Vrakas",
+        "playerId": "269164",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Levadiakos",
+        "isHome": false,
+        "player": "Moses Cobnan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Moses Cobnan (Levadiakos) Goal at 26'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Mijat Gacinovic",
+        "assist": null,
+        "playerIn": "Mijat Gacinovic",
+        "playerOut": "Spyros Christakopoulos",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Mijat Gacinovic (AEK Athens) Substitution at 45'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Luka Jovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Luka Jovic (AEK Athens) Penalty - Scored at 51'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Barnabás Varga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Barnabás Varga (AEK Athens) Goal at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": false,
+        "player": "Panagiotis Simelidis",
+        "assist": null,
+        "playerIn": "Panagiotis Simelidis",
+        "playerOut": "Adrian Sut",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Panagiotis Simelidis (Levadiakos) Substitution at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Milán Vitális",
+        "assist": null,
+        "playerIn": "Milán Vitális",
+        "playerOut": "Petros Mantalos",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Milán Vitális (AEK Athens) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Mijat Gacinovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Mijat Gacinovic (AEK Athens) Yellow Card at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Barnabás Varga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Barnabás Varga (AEK Athens) Yellow Card at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": false,
+        "player": "Dimitrios Emmanouilidis",
+        "assist": null,
+        "playerIn": "Dimitrios Emmanouilidis",
+        "playerOut": "Moses Cobnan",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Dimitrios Emmanouilidis (Levadiakos) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": false,
+        "player": "Juan Bauza",
+        "assist": null,
+        "playerIn": "Juan Bauza",
+        "playerOut": "Giorgos Nikas",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Juan Bauza (Levadiakos) Substitution at 78'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Razvan Marin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Razvan Marin (AEK Athens) Red Card at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Kervin Arriaga",
+        "assist": null,
+        "playerIn": "Kervin Arriaga",
+        "playerOut": "Luka Jovic",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Kervin Arriaga (AEK Athens) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": false,
+        "player": "Konstantinos Goumas",
+        "assist": null,
+        "playerIn": "Konstantinos Goumas",
+        "playerOut": "Ioannis Kosti",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Konstantinos Goumas (Levadiakos) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": false,
+        "player": "Agustín Urzi",
+        "assist": null,
+        "playerIn": "Agustín Urzi",
+        "playerOut": "Jonathan Panzo",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Agustín Urzi (Levadiakos) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Aboubakary Koita",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Aboubakary Koita (AEK Athens) Yellow Card at 90'+4'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Kaan Kairinen",
+        "assist": null,
+        "playerIn": "Kaan Kairinen",
+        "playerOut": "Lovro Majer",
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Kaan Kairinen (AEK Athens) Substitution at 90'+6'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Dereck Kutesa",
+        "assist": null,
+        "playerIn": "Dereck Kutesa",
+        "playerOut": "Aboubakary Koita",
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Dereck Kutesa (AEK Athens) Substitution at 90'+6'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.951Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.374Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.374Z"
 }

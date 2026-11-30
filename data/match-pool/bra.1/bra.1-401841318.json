@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.056Z",
+    "fetchedAt": "2026-11-30T05:50:50.449Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3458",
@@ -649,9 +651,435 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Remo",
+        "player": "Marllon",
+        "playerId": "157743",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Stiven Mendoza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Goal! Athletico Paranaense 1, Remo 0. Steven Mendoza (Athletico Paranaense) left footed shot from the centre of the box to the centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Remo",
+        "isHome": false,
+        "player": "José Welison",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Zé Welison (Remo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Kerwin Vargas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Goal! Athletico Paranaense 2, Remo 0. Kerwin Vargas (Athletico Paranaense) right footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Edson Fernando",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Edson Fernando (Remo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Zé Ivaldo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Zé Ivaldo (Remo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Yago Pikachu",
+        "assist": null,
+        "playerIn": "Yago Pikachu",
+        "playerOut": "Marcelinho",
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Substitution, Remo. Yago Pikachu replaces Marcelinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Jorge Rivaldo",
+        "assist": null,
+        "playerIn": "Jorge Rivaldo",
+        "playerOut": "Luiz Gustavo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. Jorge Rivaldo replaces Luiz Gustavo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Antonio Galeano",
+        "assist": null,
+        "playerIn": "Antonio Galeano",
+        "playerOut": "Mayk",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Remo. Antonio Galeano replaces Mayk."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Marllon",
+        "assist": null,
+        "playerIn": "Marllon",
+        "playerOut": "Edson Fernando",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Remo. Marllon replaces Edson Fernando because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Stiven Mendoza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Steven Mendoza (Athletico Paranaense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Marllon",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Marllon (Remo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Filipinho",
+        "assist": null,
+        "playerIn": "Filipinho",
+        "playerOut": "Bruno Zapelli",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. Felipinho replaces Bruno Zapelli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Gilberto",
+        "assist": null,
+        "playerIn": "Gilberto",
+        "playerOut": "Stiven Mendoza",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. Gilberto replaces Steven Mendoza."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Duplexe Tchamba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Duplexe Tchamba (Remo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Dantas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Dantas (Athletico Paranaense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Remo",
+        "isHome": false,
+        "player": "David Francisco",
+        "assist": "Antonio Galeano",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Athletico Paranaense 2, Remo 1. David Braga (Remo) left footed shot from outside the box to the centre of the goal. Assisted by Antonio Galeano."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Lucas Esquivel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Lucas Esquivel (Athletico Paranaense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Jajá",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Jája Silva (Remo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "João Cruz",
+        "assist": null,
+        "playerIn": "João Cruz",
+        "playerOut": "Kerwin Vargas",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. João Cruz replaces Kerwin Vargas because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Leozinho",
+        "assist": "João Cruz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Goal! Athletico Paranaense 3, Remo 1. Leozinho (Athletico Paranaense) left footed shot from the centre of the box to the centre of the goal. Assisted by João Cruz with a through ball following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Gabriel Poveda",
+        "assist": null,
+        "playerIn": "Gabriel Poveda",
+        "playerOut": "Jajá",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Remo. Gabriel Poveda replaces Jája Silva."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Zé Ricardo",
+        "assist": null,
+        "playerIn": "Zé Ricardo",
+        "playerOut": "Patrick",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Remo. Zé Ricardo replaces Patrick."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Leonardo Derik",
+        "assist": null,
+        "playerIn": "Leonardo Derik",
+        "playerOut": "Lucas Esquivel",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Athletico Paranaense. Léo Derik replaces Lucas Esquivel because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Athletico Paranaense",
+        "isHome": false,
+        "player": "Jorge Rivaldo",
+        "assist": "João Cruz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Goal! Athletico Paranaense 4, Remo 1. Jorge Rivaldo (Athletico Paranaense) right footed shot from the centre of the box to the bottom right corner. Assisted by João Cruz."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Remo",
+        "isHome": false,
+        "player": "Antonio Galeano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Goal! Athletico Paranaense 4, Remo 2. Antonio Galeano (Remo) header from very close range to the bottom left corner following a fast break."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.936Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.449Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.449Z"
 }

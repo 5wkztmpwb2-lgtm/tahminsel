@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.172Z",
+    "fetchedAt": "2026-11-30T05:50:50.231Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6079",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Vasco da Gama",
+        "player": "Lucas Freitas",
+        "playerId": "312657",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Gabriel Pereira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Gabriel Pereira (Vasco da Gama) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "Juninho Capixaba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Juninho Capixaba (RB Bragantino) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Marino Hinestroza",
+        "assist": null,
+        "playerIn": "Marino Hinestroza",
+        "playerOut": "Facundo Colidio",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Vasco da Gama. Marino Hinestroza replaces Facundo Colidio."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "Eduardo Sasha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Goal! RB Bragantino 1, Vasco da Gama 0. Eduardo Sasha (RB Bragantino) header from very close range to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "Isidro Pitta",
+        "assist": null,
+        "playerIn": "Isidro Pitta",
+        "playerOut": "Eduardo Sasha",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. Isidro Pitta replaces Eduardo Sasha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "Agustín Sant'Anna",
+        "assist": null,
+        "playerIn": "Agustín Sant'Anna",
+        "playerOut": "Ryan Augusto",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. Agustín Sant'Anna replaces Ryan Augusto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "Vinicinho",
+        "assist": null,
+        "playerIn": "Vinicinho",
+        "playerOut": "Henry Mosquera",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. Vinicinho replaces Henry Mosquera."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "Alix Vinicius",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Alix (RB Bragantino) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Paulo Henrique",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Paulo Henrique (Vasco da Gama) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "José Luis Rodríguez",
+        "assist": null,
+        "playerIn": "José Luis Rodríguez",
+        "playerOut": "Paulo Henrique",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Vasco da Gama. José Rodríguez replaces Paulo Henrique."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Brenner",
+        "assist": null,
+        "playerIn": "Brenner",
+        "playerOut": "Gabriel Pereira",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Vasco da Gama. Brenner replaces Gabriel Pereira."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "Wallace Yan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Wallace Yan (RB Bragantino) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "Gabriel",
+        "assist": null,
+        "playerIn": "Gabriel",
+        "playerOut": "Ramires",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. Gabriel replaces Eric Ramires."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Lucas Piton",
+        "assist": null,
+        "playerIn": "Lucas Piton",
+        "playerOut": "Cuiabano",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Vasco da Gama. Lucas Piton replaces Cuiabano."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "José Herrera",
+        "assist": null,
+        "playerIn": "José Herrera",
+        "playerOut": "Wallace Yan",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, RB Bragantino. José Herrera replaces Wallace Yan."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Vasco da Gama",
+        "isHome": false,
+        "player": "Robert",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Robert Renan (Vasco da Gama) is shown the red card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull Bragantino",
+        "isHome": true,
+        "player": "Agustín Sant'Anna",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Agustín Sant'Anna (RB Bragantino) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.936Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.231Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.231Z"
 }

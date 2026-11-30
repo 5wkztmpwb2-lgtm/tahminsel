@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.673Z",
+    "fetchedAt": "2026-11-30T05:50:47.139Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2574",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Hellas Verona",
+        "player": "Nicolò Calabrese",
+        "playerId": "374070",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Edoardo Iannoni",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Edoardo Iannoni (Hellas Verona) Yellow Card at 14'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Empoli",
+        "isHome": true,
+        "player": "Filippo Bandinelli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Filippo Bandinelli (Empoli) Goal at 16'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Daniel Mosquera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Daniel Mosquera (Hellas Verona) Goal at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Empoli",
+        "isHome": true,
+        "player": "Dawid Bembnista",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Dawid Bembnista (Empoli) Yellow Card at 27'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Empoli",
+        "isHome": true,
+        "player": "Edoardo Saporiti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Edoardo Saporiti (Empoli) Penalty - Scored at 57'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Andrias Edmundsson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Andrias Edmundsson (Hellas Verona) Yellow Card at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Suat Serdar",
+        "assist": null,
+        "playerIn": "Suat Serdar",
+        "playerOut": "Edoardo Iannoni",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Suat Serdar (Hellas Verona) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Caleb Ekuban",
+        "assist": null,
+        "playerIn": "Caleb Ekuban",
+        "playerOut": "Abdou Harroui",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Caleb Ekuban (Hellas Verona) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Empoli",
+        "isHome": true,
+        "player": "Luca Belardinelli",
+        "assist": null,
+        "playerIn": "Luca Belardinelli",
+        "playerOut": "Filippo Distefano",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Luca Belardinelli (Empoli) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Empoli",
+        "isHome": true,
+        "player": "Filippo Bandinelli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Filippo Bandinelli (Empoli) Yellow Card at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Andréa Leborgne",
+        "assist": null,
+        "playerIn": "Andréa Leborgne",
+        "playerOut": "Nunzio Lella",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Andréa Leborgne (Hellas Verona) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Ruben Akalé",
+        "assist": null,
+        "playerIn": "Ruben Akalé",
+        "playerOut": "Dailon Livramento",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Ruben Akalé (Hellas Verona) Substitution at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Martin Frese",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Martin Frese (Hellas Verona) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Empoli",
+        "isHome": true,
+        "player": "Matteo Egan",
+        "assist": null,
+        "playerIn": "Matteo Egan",
+        "playerOut": "Edoardo Saporiti",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Matteo Egan (Empoli) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Empoli",
+        "isHome": true,
+        "player": "Duccio Degli Innocenti",
+        "assist": null,
+        "playerIn": "Duccio Degli Innocenti",
+        "playerOut": "Filippo Bandinelli",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Duccio Degli Innocenti (Empoli) Substitution at 79'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Daniel Mosquera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Daniel Mosquera (Hellas Verona) Goal at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Empoli",
+        "isHome": true,
+        "player": "Edoardo Biondini",
+        "assist": null,
+        "playerIn": "Edoardo Biondini",
+        "playerOut": "Joseph Ceesay",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Edoardo Biondini (Empoli) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Kacper Sezonienko",
+        "assist": null,
+        "playerIn": "Kacper Sezonienko",
+        "playerOut": "Amin Sarr",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Kacper Sezonienko (Hellas Verona) Substitution at 89'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hellas Verona",
+        "isHome": false,
+        "player": "Andréa Leborgne",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Andréa Leborgne (Hellas Verona) Yellow Card at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.139Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.139Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.608Z",
+    "fetchedAt": "2026-11-30T05:50:54.380Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "11884",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Pau",
+        "player": "Luan Gadegbeku",
+        "playerId": "408785",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Leonardo Buta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Leonardo Buta (Red Star FC 93) Goal at 22'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Pau",
+        "isHome": false,
+        "player": "Gaëtan Paquiez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Gaëtan Paquiez (Pau) Yellow Card at 45'+1'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Pau",
+        "isHome": false,
+        "player": "Rony Mimb Baheng",
+        "assist": null,
+        "playerIn": "Rony Mimb Baheng",
+        "playerOut": "Axel Dodote",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Rony Mimb Baheng (Pau) Substitution at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Pau",
+        "isHome": false,
+        "player": "Brahimi Bilal",
+        "assist": null,
+        "playerIn": "Brahimi Bilal",
+        "playerOut": "Lorenzo Rajot",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Brahimi Bilal (Pau) Substitution at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Pau",
+        "isHome": false,
+        "player": "Jeremy Sebas",
+        "assist": null,
+        "playerIn": "Jeremy Sebas",
+        "playerOut": "Babacar Leye",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Jeremy Sebas (Pau) Substitution at 54'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Pau",
+        "isHome": false,
+        "player": "Rony Mimb Baheng",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Rony Mimb Baheng (Pau) Yellow Card at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Bradley Danger",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Bradley Danger (Red Star FC 93) Yellow Card at 67'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Dylan Durivaux",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Dylan Durivaux (Red Star FC 93) Yellow Card at 67'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Pau",
+        "isHome": false,
+        "player": "Jeremy Sebas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Jeremy Sebas (Pau) Goal at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Godson Kyeremeh",
+        "assist": null,
+        "playerIn": "Godson Kyeremeh",
+        "playerOut": "Jovany Ikanga",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Godson Kyeremeh (Red Star FC 93) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Cheick Konate",
+        "assist": null,
+        "playerIn": "Cheick Konate",
+        "playerOut": "Islamdine Halifa",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Cheick Konate (Red Star FC 93) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Guilaume Trani",
+        "assist": null,
+        "playerIn": "Guilaume Trani",
+        "playerOut": "Saif-Eddine Khaoui",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Guilaume Trani (Red Star FC 93) Substitution at 70'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Cheick Konate",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Cheick Konate (Red Star FC 93) Yellow Card at 90'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Idrissa Sabaly",
+        "assist": null,
+        "playerIn": "Idrissa Sabaly",
+        "playerOut": "Kémo Cissé",
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Idrissa Sabaly (Red Star FC 93) Substitution at 90'+5'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Ilija Despotovic",
+        "assist": null,
+        "playerIn": "Ilija Despotovic",
+        "playerOut": "Kévin Cabral",
+        "minute": 98,
+        "clock": "90'+8'",
+        "period": 2,
+        "text": "Ilija Despotovic (Red Star FC 93) Substitution at 90'+8'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Pau",
+        "isHome": false,
+        "player": "Tom Saettel",
+        "assist": null,
+        "playerIn": "Tom Saettel",
+        "playerOut": "Hacène Benali",
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Tom Saettel (Pau) Substitution at 90'+9'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Ilija Despotovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 101,
+        "clock": "90'+11'",
+        "period": 2,
+        "text": "Ilija Despotovic (Red Star FC 93) Goal at 90'+11'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Star FC 93",
+        "isHome": true,
+        "player": "Ilija Despotovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 102,
+        "clock": "90'+12'",
+        "period": 2,
+        "text": "Ilija Despotovic (Red Star FC 93) Yellow Card at 90'+12'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.945Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.380Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.380Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.710Z",
+    "fetchedAt": "2026-11-30T05:50:58.898Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "178",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Stade Laval",
+        "player": "Ethan Clavreul",
+        "playerId": "408533",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 4
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "João Ferreira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "João Ferreira (Saint-Étienne) Yellow Card at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stade Laval",
+        "isHome": false,
+        "player": "Mathys Houdayer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Mathys Houdayer (Stade Laval) Yellow Card at 25'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "Irvin Cardona",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Irvin Cardona (Saint-Étienne) Goal at 45'+1'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "Jakob Breum",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Jakob Breum (Saint-Étienne) Goal at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Laval",
+        "isHome": false,
+        "player": "Amine Moussaoui",
+        "assist": null,
+        "playerIn": "Amine Moussaoui",
+        "playerOut": "Oumar Konaté",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Amine Moussaoui (Stade Laval) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Laval",
+        "isHome": false,
+        "player": "Chafik Gourichy",
+        "assist": null,
+        "playerIn": "Chafik Gourichy",
+        "playerOut": "Teddy Bouriaud",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Chafik Gourichy (Stade Laval) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "Chico Lamba",
+        "assist": null,
+        "playerIn": "Chico Lamba",
+        "playerOut": "João Ferreira",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Chico Lamba (Saint-Étienne) Substitution at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "Chico Lamba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Chico Lamba (Saint-Étienne) Yellow Card at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "Julien Le Cardinal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Julien Le Cardinal (Saint-Étienne) Yellow Card at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "Zuriko Davitashvili",
+        "assist": null,
+        "playerIn": "Zuriko Davitashvili",
+        "playerOut": "Augustine Boakye",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Zuriko Davitashvili (Saint-Étienne) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "Mahmoud Jaber",
+        "assist": null,
+        "playerIn": "Mahmoud Jaber",
+        "playerOut": "Jakob Breum",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Mahmoud Jaber (Saint-Étienne) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "Joshua Duffus",
+        "assist": null,
+        "playerIn": "Joshua Duffus",
+        "playerOut": "Irvin Cardona",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Joshua Duffus (Saint-Étienne) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Saint-Étienne",
+        "isHome": true,
+        "player": "Nadir El Jamali",
+        "assist": null,
+        "playerIn": "Nadir El Jamali",
+        "playerOut": "Maxime Bernauer",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Nadir El Jamali (Saint-Étienne) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Laval",
+        "isHome": false,
+        "player": "Jules Gaudin",
+        "assist": null,
+        "playerIn": "Jules Gaudin",
+        "playerOut": "Ethan Clavreul",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Jules Gaudin (Stade Laval) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Laval",
+        "isHome": false,
+        "player": "Julien Maggiotti",
+        "assist": null,
+        "playerIn": "Julien Maggiotti",
+        "playerOut": "Sam Sanna",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Julien Maggiotti (Stade Laval) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Laval",
+        "isHome": false,
+        "player": "Cyril Mandouki",
+        "assist": null,
+        "playerIn": "Cyril Mandouki",
+        "playerOut": "Joseph Layousse",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Cyril Mandouki (Stade Laval) Substitution at 82'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.898Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.898Z"
 }

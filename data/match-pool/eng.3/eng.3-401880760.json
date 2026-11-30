@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.516Z",
+    "fetchedAt": "2026-11-30T05:51:06.969Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "342",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Luton Town",
+        "player": "Joshua Keeley",
+        "playerId": "342864",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Luton Town",
+        "isHome": false,
+        "player": "Jordan Clark",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Jordan Clark (Luton Town) Goal at 3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Harry Ashfield",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Harry Ashfield (Peterborough United) Yellow Card at 9'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Luton Town",
+        "isHome": false,
+        "player": "Jamie Donley",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Jamie Donley (Luton Town) Yellow Card at 43'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Matthew Garbett",
+        "assist": null,
+        "playerIn": "Matthew Garbett",
+        "playerOut": "Harry Ashfield",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Matthew Garbett (Peterborough United) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Brandon Khela",
+        "assist": null,
+        "playerIn": "Brandon Khela",
+        "playerOut": "Vernon Masara",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Brandon Khela (Peterborough United) Substitution at 45'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Luton Town",
+        "isHome": false,
+        "player": "Liam Kelly",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "46'",
+        "period": 2,
+        "text": "Liam Kelly (Peterborough United) Own Goal at 46'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Luton Town",
+        "isHome": false,
+        "player": "Nahki Wells",
+        "assist": null,
+        "playerIn": "Nahki Wells",
+        "playerOut": "Callum Marshall",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Nahki Wells (Luton Town) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Luton Town",
+        "isHome": false,
+        "player": "Daniel Gore",
+        "assist": null,
+        "playerIn": "Daniel Gore",
+        "playerOut": "Liam Walsh",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Daniel Gore (Luton Town) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Sam Hughes",
+        "assist": null,
+        "playerIn": "Sam Hughes",
+        "playerOut": "Carl Johnston",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Sam Hughes (Peterborough United) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Danny Ormerod",
+        "assist": null,
+        "playerIn": "Danny Ormerod",
+        "playerOut": "Ethan Williams",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Danny Ormerod (Peterborough United) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Luton Town",
+        "isHome": false,
+        "player": "Tudor Mendel-Idowu",
+        "assist": null,
+        "playerIn": "Tudor Mendel-Idowu",
+        "playerOut": "Jake Richards",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Tudor Mendel-Idowu (Luton Town) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Declan Frith",
+        "assist": null,
+        "playerIn": "Declan Frith",
+        "playerOut": "Harley Mills",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Declan Frith (Peterborough United) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Luton Town",
+        "isHome": false,
+        "player": "Kasey Palmer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Kasey Palmer (Luton Town) Yellow Card at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Luton Town",
+        "isHome": false,
+        "player": "Harrison Ashby",
+        "assist": null,
+        "playerIn": "Harrison Ashby",
+        "playerOut": "Isaiah Jones",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Harrison Ashby (Luton Town) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Luton Town",
+        "isHome": false,
+        "player": "Emilio Lawrence",
+        "assist": null,
+        "playerIn": "Emilio Lawrence",
+        "playerOut": "Kasey Palmer",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Emilio Lawrence (Luton Town) Substitution at 85'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.969Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.969Z"
 }

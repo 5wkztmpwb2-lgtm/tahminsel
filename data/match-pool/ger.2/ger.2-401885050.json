@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.590Z",
+    "fetchedAt": "2026-11-30T05:50:51.605Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "4471",
@@ -539,9 +541,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "VfL Osnabruck",
+        "player": "Leon Opitz",
+        "playerId": "360880",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Leon Flach",
+        "assist": null,
+        "playerIn": "Leon Flach",
+        "playerOut": "Fridolin Wagner",
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Leon Flach (VfL Osnabruck) Substitution at 24'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Bernd Riesselmann",
+        "assist": null,
+        "playerIn": "Bernd Riesselmann",
+        "playerOut": "Bjarke Jacobsen",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Bernd Riesselmann (VfL Osnabruck) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Leon Opitz",
+        "assist": null,
+        "playerIn": "Leon Opitz",
+        "playerOut": "Robin Meißner",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Leon Opitz (VfL Osnabruck) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Adrian Beck",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Adrian Beck (VfL Osnabruck) Yellow Card at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Karlsruher SC",
+        "isHome": true,
+        "player": "Christoph Kobald",
+        "assist": null,
+        "playerIn": "Christoph Kobald",
+        "playerOut": "Paul Scholl",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Christoph Kobald (Karlsruher SC) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Karlsruher SC",
+        "isHome": true,
+        "player": "Sebastian Jung",
+        "assist": null,
+        "playerIn": "Sebastian Jung",
+        "playerOut": "Rafael Pedrosa",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Sebastian Jung (Karlsruher SC) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Karlsruher SC",
+        "isHome": true,
+        "player": "Helintón",
+        "assist": null,
+        "playerIn": "Helintón",
+        "playerOut": "Marcel Franke",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Helintón (Karlsruher SC) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Karlsruher SC",
+        "isHome": true,
+        "player": "Noel Eichinger",
+        "assist": null,
+        "playerIn": "Noel Eichinger",
+        "playerOut": "Kevin Wiethaup",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Noel Eichinger (Karlsruher SC) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Joel Abu Hanna",
+        "assist": null,
+        "playerIn": "Joel Abu Hanna",
+        "playerOut": "Ismail Badjie",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Joel Abu Hanna (VfL Osnabruck) Substitution at 90'+1'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Konrad Faber",
+        "assist": null,
+        "playerIn": "Konrad Faber",
+        "playerOut": "Patrick Kammerbauer",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Konrad Faber (VfL Osnabruck) Substitution at 90'+1'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfL Osnabruck",
+        "isHome": false,
+        "player": "Joel Abu Hanna",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Joel Abu Hanna (VfL Osnabruck) Yellow Card at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.605Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.605Z"
 }

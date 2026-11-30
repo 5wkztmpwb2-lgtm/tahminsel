@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.563Z",
+    "fetchedAt": "2026-11-30T05:50:59.186Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17534",
@@ -539,9 +541,449 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Albacete",
+        "player": "Álex Rubio",
+        "playerId": "375419",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 6
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Antonio Pacheco Ruiz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Antonio Pacheco Ruiz (Albacete) Goal at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Álex Rubio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Álex Rubio (Albacete) Yellow Card at 34'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Álex Rubio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Álex Rubio (Albacete) Goal at 45'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Jesús Vallejo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "45'+6'",
+        "period": 1,
+        "text": "Jesús Vallejo (Albacete) Yellow Card at 45'+6'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Zico Buurmeester",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "45'+7'",
+        "period": 1,
+        "text": "Zico Buurmeester (Leganés) Yellow Card at 45'+7'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Álvaro Tejero",
+        "assist": null,
+        "playerIn": "Álvaro Tejero",
+        "playerOut": "Rubén Peña",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Álvaro Tejero (Leganés) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Serge Patrick Njoh",
+        "assist": null,
+        "playerIn": "Serge Patrick Njoh",
+        "playerOut": "Álex Millán",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Serge Patrick Njoh (Leganés) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Roberto González",
+        "assist": null,
+        "playerIn": "Roberto González",
+        "playerOut": "Álex Rubio",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Roberto González (Albacete) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Unax Del Cura",
+        "assist": null,
+        "playerIn": "Unax Del Cura",
+        "playerOut": "Zico Buurmeester",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Unax Del Cura (Leganés) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Victor San Bartolomé",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Victor San Bartolomé (Albacete) Yellow Card at 47'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Serge Patrick Njoh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Serge Patrick Njoh (Leganés) Yellow Card at 57'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Higinio Marín",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Higinio Marín (Albacete) Penalty - Scored at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Agus Medina",
+        "assist": null,
+        "playerIn": "Agus Medina",
+        "playerOut": "Victor San Bartolomé",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Agus Medina (Albacete) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Mario Soberón",
+        "assist": null,
+        "playerIn": "Mario Soberón",
+        "playerOut": "Higinio Marín",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Mario Soberón (Albacete) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Álvaro Tejero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Álvaro Tejero (Leganés) Yellow Card at 65'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Álvaro Morata",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Álvaro Morata (Leganés) Goal at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Andrés Campos",
+        "assist": null,
+        "playerIn": "Andrés Campos",
+        "playerOut": "Ismaël Gharbi",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Andrés Campos (Leganés) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Daniel Bernabeu",
+        "assist": null,
+        "playerIn": "Daniel Bernabeu",
+        "playerOut": "Víctor Valverde Da Silva",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Daniel Bernabeu (Albacete) Substitution at 71'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Unax Del Cura",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Unax Del Cura (Leganés) Yellow Card at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Carlos Neva",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Carlos Neva (Albacete) Yellow Card at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Pepe Sanchez",
+        "assist": null,
+        "playerIn": "Pepe Sanchez",
+        "playerOut": "Jesús Vallejo",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Pepe Sanchez (Albacete) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Suleiman El Haddadi Mohamed",
+        "assist": null,
+        "playerIn": "Suleiman El Haddadi Mohamed",
+        "playerOut": "Enric Franquesa",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Suleiman El Haddadi Mohamed (Leganés) Substitution at 81'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Pepe Sanchez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Pepe Sanchez (Albacete) Yellow Card at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": false,
+        "player": "Diego Mariño",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Diego Mariño (Albacete) Yellow Card at 84'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Álvaro Morata",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Álvaro Morata (Leganés) Yellow Card at 85'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Francisco Montero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Francisco Montero (Leganés) Red Card at 90'+9'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.186Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.186Z"
 }

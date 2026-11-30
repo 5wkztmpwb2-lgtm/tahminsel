@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.526Z",
+    "fetchedAt": "2026-11-30T05:50:46.115Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "1382",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Wolfsberger",
+        "player": "Niklas Ramsbacher",
+        "playerId": "3121382",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 3
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Aleksandar Dragovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Aleksandar Dragovic (Austria Vienna) Yellow Card at 14'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Johannes Eggestein",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Johannes Eggestein (Austria Vienna) Goal at 16'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wolfsberger",
+        "isHome": false,
+        "player": "Donis Avdijaj",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Donis Avdijaj (Wolfsberger) Yellow Card at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wolfsberger",
+        "isHome": false,
+        "player": "Sankara Karamoko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Sankara Karamoko (Wolfsberger) Yellow Card at 25'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Aleksandar Dragovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Aleksandar Dragovic (Austria Vienna) Red Card at 38'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Jonas Feddersen",
+        "assist": null,
+        "playerIn": "Jonas Feddersen",
+        "playerOut": "Sanel Saljic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Jonas Feddersen (Austria Vienna) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolfsberger",
+        "isHome": false,
+        "player": "Niklas Ramsbacher",
+        "assist": null,
+        "playerIn": "Niklas Ramsbacher",
+        "playerOut": "Sankara Karamoko",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Niklas Ramsbacher (Wolfsberger) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolfsberger",
+        "isHome": false,
+        "player": "Markus Pink",
+        "assist": null,
+        "playerIn": "Markus Pink",
+        "playerOut": "Donis Avdijaj",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Markus Pink (Wolfsberger) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Kelvin Boateng",
+        "assist": null,
+        "playerIn": "Kelvin Boateng",
+        "playerOut": "Johannes Eggestein",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Kelvin Boateng (Austria Vienna) Substitution at 82'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Valentino Müller",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Valentino Müller (Austria Vienna) Goal at 83'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Manfred Fischer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Manfred Fischer (Austria Vienna) Goal at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Daniel Nnodim",
+        "assist": null,
+        "playerIn": "Daniel Nnodim",
+        "playerOut": "Florian Wustinger",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Daniel Nnodim (Austria Vienna) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Lee Tae-Seok",
+        "assist": null,
+        "playerIn": "Lee Tae-Seok",
+        "playerOut": "Matteo Schablas",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Lee Tae-Seok (Austria Vienna) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Bruno Jerabek",
+        "assist": null,
+        "playerIn": "Bruno Jerabek",
+        "playerOut": "Vasilije Markovic",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Bruno Jerabek (Austria Vienna) Substitution at 90'+1'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Wolfsberger",
+        "isHome": false,
+        "player": "Matteo Kitz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Matteo Kitz (Wolfsberger) Goal at 90'+1'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Austria Vienna",
+        "isHome": true,
+        "player": "Kelvin Boateng",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Kelvin Boateng (Austria Vienna) Goal at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.115Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.115Z"
 }

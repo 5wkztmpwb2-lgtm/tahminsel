@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.223Z",
+    "fetchedAt": "2026-11-30T05:51:05.610Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "8",
@@ -649,9 +651,449 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Instituto (Córdoba)",
+        "player": "Matias Tissera",
+        "playerId": "241622",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Facundo Suárez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Goal! Estudiantes de La Plata 0, Instituto 1. Facundo Suárez (Instituto) left footed shot from the centre of the box to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Fernando Alarcón",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Fernando Alarcón (Instituto) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Diego Sosa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Diego Sosa (Instituto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Ezequiel Piovi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Ezequiel Piovi (Estudiantes de La Plata) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Santiago Núñez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Santiago Núñez (Estudiantes de La Plata) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Leonel Mosevich",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Leonel Mosevich (Instituto) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Jhon Córdoba",
+        "assist": null,
+        "playerIn": "Jhon Córdoba",
+        "playerOut": "Jeremías Lázaro",
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Substitution, Instituto. Jhon Córdoba replaces Jeremías Lázaro because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Alexis Castro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Alexis Castro (Estudiantes de La Plata) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Leonel Mosevich",
+        "assist": "Alex Luna",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! Estudiantes de La Plata 0, Instituto 2. Leonel Mosevich (Instituto) header from very close range to the bottom left corner. Assisted by Alex Luna with a cross following a corner."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Santiago Núñez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Second yellow card to Santiago Núñez (Estudiantes de La Plata) for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Jhon Córdoba",
+        "assist": "Alex Luna",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Goal! Estudiantes de La Plata 0, Instituto 3. Jhon Córdoba (Instituto) right footed shot from a difficult angle on the right to the centre of the goal. Assisted by Alex Luna."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Bautista Kociubinski",
+        "assist": null,
+        "playerIn": "Bautista Kociubinski",
+        "playerOut": "Alexis Castro",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Bautista Kociubinski replaces Alexis Castro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Ramiro Funes Mori",
+        "assist": null,
+        "playerIn": "Ramiro Funes Mori",
+        "playerOut": "Joaquín Correa",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Ramiro Funes Mori replaces Joaquín Correa."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Guido Carrillo",
+        "assist": "Ezequiel Piovi",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Estudiantes de La Plata 1, Instituto 3. Guido Carrillo (Estudiantes de La Plata) header from the centre of the box to the bottom right corner. Assisted by Ezequiel Piovi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Agustín Massaccesi",
+        "assist": null,
+        "playerIn": "Agustín Massaccesi",
+        "playerOut": "Jonathan Galván",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Instituto. Agustín Massaccesi replaces Jonathan Galván."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Hernán De La Fuente",
+        "assist": null,
+        "playerIn": "Hernán De La Fuente",
+        "playerOut": "Giuliano Cerato",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Instituto. Hernán de la Fuente replaces Giuliano Cerato."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Matias Tissera",
+        "assist": null,
+        "playerIn": "Matias Tissera",
+        "playerOut": "Facundo Suárez",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Instituto. Matías Tissera replaces Facundo Suárez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Eros Mancuso",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Eros Mancuso (Estudiantes de La Plata) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Hernán De La Fuente",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Hernán de la Fuente (Instituto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Tiago Palacios",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Goal! Estudiantes de La Plata 2, Instituto 3. Tiago Palacios (Estudiantes de La Plata) from a free kick with a left footed shot to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Baltasar Rodríguez",
+        "assist": null,
+        "playerIn": "Baltasar Rodríguez",
+        "playerOut": "Ezequiel Piovi",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Baltasar Rodríguez replaces Ezequiel Piovi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Agustín Massaccesi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Agustín Massaccesi (Instituto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": false,
+        "player": "Juan Mendez",
+        "assist": null,
+        "playerIn": "Juan Mendez",
+        "playerOut": "Alex Luna",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Instituto. Juan Ignacio Méndez replaces Alex Luna."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Edwin Cetre",
+        "assist": null,
+        "playerIn": "Edwin Cetre",
+        "playerOut": "Tiago Palacios",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Edwuin Cetré replaces Tiago Palacios."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Fabricio Pérez",
+        "assist": null,
+        "playerIn": "Fabricio Pérez",
+        "playerOut": "Gastón Benedetti",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Fabricio Pérez replaces Gastón Benedetti."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Estudiantes de La Plata",
+        "isHome": true,
+        "player": "Fabricio Pérez",
+        "assist": "Edwin Cetre",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Goal! Estudiantes de La Plata 3, Instituto 3. Fabricio Pérez (Estudiantes de La Plata) left footed shot from very close range to the high centre of the goal. Assisted by Edwuin Cetré."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.610Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.610Z"
 }

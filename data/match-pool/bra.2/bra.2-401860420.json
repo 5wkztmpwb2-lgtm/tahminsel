@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.400Z",
+    "fetchedAt": "2026-11-30T05:51:03.419Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6272",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Atlético Goianiense",
+        "player": "Bruno José",
+        "playerId": "285371",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Goianiense",
+        "isHome": false,
+        "player": "David Terans",
+        "assist": null,
+        "playerIn": "David Terans",
+        "playerOut": "Marrony",
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Substitution, Atlético Goianiense. David Terans replaces Marrony because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Tomás Cardona",
+        "assist": null,
+        "playerIn": "Tomás Cardona",
+        "playerOut": "Neris",
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Substitution, Fortaleza. Tomás Cardona replaces Neris because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Bastos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Bastos (Fortaleza) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético Goianiense",
+        "isHome": false,
+        "player": "Cristiano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Cristiano (Atlético Goianiense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Kaio Henrique Diogo Domingos",
+        "assist": null,
+        "playerIn": "Kaio Henrique Diogo Domingos",
+        "playerOut": "Lucca",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Fortaleza. Kaio Henrique replaces Lucca Prior."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético Goianiense",
+        "isHome": false,
+        "player": "Henrique",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Henrique Freitas (Atlético Goianiense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético Goianiense",
+        "isHome": false,
+        "player": "Gustavo Maia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Gustavo Maia (Atlético Goianiense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Paulo Baya",
+        "assist": null,
+        "playerIn": "Paulo Baya",
+        "playerOut": "Ryan",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Fortaleza. Paulo Baya replaces Ryan Gustavo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Goianiense",
+        "isHome": false,
+        "player": "Bruno José",
+        "assist": null,
+        "playerIn": "Bruno José",
+        "playerOut": "Gustavo Maia",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Atlético Goianiense. Bruno José replaces Gustavo Maia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Goianiense",
+        "isHome": false,
+        "player": "Ewerton",
+        "assist": null,
+        "playerIn": "Ewerton",
+        "playerOut": "Warley",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Atlético Goianiense. Ewerthon replaces Warley."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Goianiense",
+        "isHome": false,
+        "player": "Klebert De Oliveira Pereira",
+        "assist": null,
+        "playerIn": "Klebert De Oliveira Pereira",
+        "playerOut": "Henrique",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Atlético Goianiense. Klebert replaces Henrique Freitas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Goianiense",
+        "isHome": false,
+        "player": "Matheuzinho",
+        "assist": null,
+        "playerIn": "Matheuzinho",
+        "playerOut": "Geovany Soares",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Atlético Goianiense. Matheusinho replaces Geovany Soares."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Lucas Sasha",
+        "assist": null,
+        "playerIn": "Lucas Sasha",
+        "playerOut": "Chico",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Fortaleza. Lucas Sasha replaces Chico da Costa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Nathan Fogaça",
+        "assist": null,
+        "playerIn": "Nathan Fogaça",
+        "playerOut": "Jailson",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Fortaleza. Nathan Fogaça replaces Jailson."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Rodriguinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Rodriguinho (Fortaleza) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Pierre",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Pierre (Fortaleza) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fortaleza",
+        "isHome": true,
+        "player": "Maílton dos Santos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Maílton (Fortaleza) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.962Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.419Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.419Z"
 }

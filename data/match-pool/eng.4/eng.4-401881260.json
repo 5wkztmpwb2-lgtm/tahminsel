@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:42.747Z",
+    "fetchedAt": "2026-11-30T05:50:53.223Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2594",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Fleetwood Town",
+        "player": "Ronan Coughlan",
+        "playerId": "221993",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 5
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Kai Jennings",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Kai Jennings (Crawley Town) Goal at 5'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Oluwalopemiwa Aderoju",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "46'",
+        "period": 2,
+        "text": "Oluwalopemiwa Aderoju (Crawley Town) Goal at 46'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fleetwood Town",
+        "isHome": false,
+        "player": "Ched Evans",
+        "assist": null,
+        "playerIn": "Ched Evans",
+        "playerOut": "Aaron Loupalo-Bi",
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Ched Evans (Fleetwood Town) Substitution at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fleetwood Town",
+        "isHome": false,
+        "player": "Lewis Mccann",
+        "assist": null,
+        "playerIn": "Lewis Mccann",
+        "playerOut": "Conor Haughey",
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Lewis Mccann (Fleetwood Town) Substitution at 51'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fleetwood Town",
+        "isHome": false,
+        "player": "Will Davies",
+        "assist": null,
+        "playerIn": "Will Davies",
+        "playerOut": "Andrew Cannon",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Will Davies (Fleetwood Town) Substitution at 68'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Jude Arthurs",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Jude Arthurs (Crawley Town) Yellow Card at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Stephen Duke-McKenna",
+        "assist": null,
+        "playerIn": "Stephen Duke-McKenna",
+        "playerOut": "Dylan Morgan",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Stephen Duke-McKenna (Crawley Town) Substitution at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fleetwood Town",
+        "isHome": false,
+        "player": "Shaun Rooney",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Shaun Rooney (Fleetwood Town) Yellow Card at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Lewis Richardson",
+        "assist": null,
+        "playerIn": "Lewis Richardson",
+        "playerOut": "Jonathan Russell",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Lewis Richards (Crawley Town) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fleetwood Town",
+        "isHome": false,
+        "player": "Josh Robertson",
+        "assist": null,
+        "playerIn": "Josh Robertson",
+        "playerOut": "Ronan Coughlan",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Josh Robertson (Fleetwood Town) Substitution at 76'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Danilo Orsi-Dadomo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Danilo Orsi-Dadomo (Crawley Town) Yellow Card at 78'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Fleetwood Town",
+        "isHome": false,
+        "player": "Will Davies",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Will Davies (Fleetwood Town) Goal at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Ade Adeyemo",
+        "assist": null,
+        "playerIn": "Ade Adeyemo",
+        "playerOut": "Danilo Orsi-Dadomo",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Ade Adeyemo (Crawley Town) Substitution at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fleetwood Town",
+        "isHome": false,
+        "player": "Ched Evans",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Ched Evans (Fleetwood Town) Yellow Card at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.943Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.223Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.223Z"
 }

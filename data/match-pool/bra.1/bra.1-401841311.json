@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.126Z",
+    "fetchedAt": "2026-11-30T05:50:55.151Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9169",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Atlético-MG",
+        "player": "Samuel Barros",
+        "playerId": "379721",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Neto Moura",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Neto Moura (Mirassol) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "José Aldo",
+        "assist": null,
+        "playerIn": "José Aldo",
+        "playerOut": "Neto Moura",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Mirassol. José Aldo replaces Neto Moura."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Alesson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Alesson (Mirassol) is shown the yellow card for handball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Edson Carioca",
+        "assist": null,
+        "playerIn": "Edson Carioca",
+        "playerOut": "Carlos Eduardo",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Edson Carioca replaces Carlos Eduardo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético-MG",
+        "isHome": false,
+        "player": "Mamady Cissé",
+        "assist": null,
+        "playerIn": "Mamady Cissé",
+        "playerOut": "Fred",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Atlético Mineiro. Mamady Cissé replaces Fred."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético-MG",
+        "isHome": false,
+        "player": "Alexsander",
+        "assist": null,
+        "playerIn": "Alexsander",
+        "playerOut": "Bernard",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Atlético Mineiro. Alexsander replaces Bernard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Carlos Eduardo",
+        "assist": null,
+        "playerIn": "Carlos Eduardo",
+        "playerOut": "Shaylon",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Eduardo replaces Shaylon."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Fernando",
+        "assist": null,
+        "playerIn": "Fernando",
+        "playerOut": "Alesson",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Fernandinho replaces Alesson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético-MG",
+        "isHome": false,
+        "player": "Gustavo Scarpa",
+        "assist": null,
+        "playerIn": "Gustavo Scarpa",
+        "playerOut": "Igor Gomes",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Atlético Mineiro. Gustavo Scarpa replaces Igor Gomes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético-MG",
+        "isHome": false,
+        "player": "Dudu",
+        "assist": null,
+        "playerIn": "Dudu",
+        "playerOut": "Tomás Cuello",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Atlético Mineiro. Dudu replaces Tomás Cuello."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Chico",
+        "assist": null,
+        "playerIn": "Chico",
+        "playerOut": "Denilson",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Chico replaces Denilson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético-MG",
+        "isHome": false,
+        "player": "Vitor Hugo",
+        "assist": null,
+        "playerIn": "Vitor Hugo",
+        "playerOut": "Ruan",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Atlético Mineiro. Vitor Hugo replaces Ruan Tressoldi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "José Aldo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "José Aldo (Mirassol) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético-MG",
+        "isHome": false,
+        "player": "Natanael",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Natanael (Atlético Mineiro) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Mirassol",
+        "isHome": true,
+        "player": "Edson Carioca",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Edson Carioca (Mirassol) is shown the red card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.947Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.151Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.151Z"
 }

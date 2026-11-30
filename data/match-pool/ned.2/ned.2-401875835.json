@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.308Z",
+    "fetchedAt": "2026-11-30T05:50:50.022Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9983",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Jong FC Utrecht",
+        "player": "Levi Rietveld",
+        "playerId": "3125075",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Jong PSV",
+        "isHome": true,
+        "player": "Amir Bouhamdi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Amir Bouhamdi (Jong PSV) Goal at 16'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Jong FC Utrecht",
+        "isHome": false,
+        "player": "Jaygo Van Ommeren",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Jaygo Van Ommeren (Jong FC Utrecht) Goal at 29'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Jong PSV",
+        "isHome": true,
+        "player": "Sol Sidibe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Sol Sidibe (Jong PSV) Yellow Card at 37'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Jong FC Utrecht",
+        "isHome": false,
+        "player": "Wessel Kooy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Wessel Kooy (Jong FC Utrecht) Goal at 43'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong FC Utrecht",
+        "isHome": false,
+        "player": "Tijn Den Boggende",
+        "assist": null,
+        "playerIn": "Tijn Den Boggende",
+        "playerOut": "Noa Dundas",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Tijn Den Boggende (Jong FC Utrecht) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong PSV",
+        "isHome": true,
+        "player": "Fabio Kluit",
+        "assist": null,
+        "playerIn": "Fabio Kluit",
+        "playerOut": "Samuel Chukwuebuka Dumbili",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Fabio Kluit (Jong PSV) Substitution at 65'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Jong PSV",
+        "isHome": true,
+        "player": "Shuryjano Cornecion",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Shuryjano Cornecion (Jong PSV) Goal at 69'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Jong PSV",
+        "isHome": true,
+        "player": "Sol Sidibe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Sol Sidibe (Jong PSV) Goal at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong FC Utrecht",
+        "isHome": false,
+        "player": "Mohammed Nour Bouhilal",
+        "assist": null,
+        "playerIn": "Mohammed Nour Bouhilal",
+        "playerOut": "Jaygo Van Ommeren",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Mohammed Nour Bouhilal (Jong FC Utrecht) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong FC Utrecht",
+        "isHome": false,
+        "player": "Levi Rietveld",
+        "assist": null,
+        "playerIn": "Levi Rietveld",
+        "playerOut": "Kenji Goes",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Levi Rietveld (Jong FC Utrecht) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong FC Utrecht",
+        "isHome": false,
+        "player": "Richie Omorowa",
+        "assist": null,
+        "playerIn": "Richie Omorowa",
+        "playerOut": "Emmanuel Owen",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Richie Omorowa (Jong FC Utrecht) Substitution at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Jong PSV",
+        "isHome": true,
+        "player": "Austyn Jones",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Austyn Jones (Jong PSV) Yellow Card at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong PSV",
+        "isHome": true,
+        "player": "Philip Holseter-Karlsen",
+        "assist": null,
+        "playerIn": "Philip Holseter-Karlsen",
+        "playerOut": "Sol Sidibe",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Philip Holseter-Karlsen (Jong PSV) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Jong PSV",
+        "isHome": true,
+        "player": "Rivas Manuhutu",
+        "assist": null,
+        "playerIn": "Rivas Manuhutu",
+        "playerOut": "Michael Bresser",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Rivas Manuhutu (Jong PSV) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.936Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.022Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.022Z"
 }

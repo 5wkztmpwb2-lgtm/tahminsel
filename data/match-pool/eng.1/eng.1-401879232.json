@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.083Z",
+    "fetchedAt": "2026-11-30T05:50:52.285Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "361",
@@ -649,9 +651,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Arsenal",
+        "player": "Viktor Gyökeres",
+        "playerId": "258906",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Amar Dedic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Amar Dedic (Newcastle United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Eberechi Eze",
+        "assist": "Kai Havertz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Goal! Newcastle United 0, Arsenal 1. Eberechi Eze (Arsenal) right footed shot from the centre of the box to the top left corner. Assisted by Kai Havertz with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Jacob Ramsey",
+        "assist": null,
+        "playerIn": "Jacob Ramsey",
+        "playerOut": "Sean Steur",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Jacob Ramsey replaces Sean Steur."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Tino Livramento",
+        "assist": null,
+        "playerIn": "Tino Livramento",
+        "playerOut": "Amar Dedic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Tino Livramento replaces Amar Dedic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Anthony Elanga",
+        "assist": null,
+        "playerIn": "Anthony Elanga",
+        "playerOut": "Jacob Murphy",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Anthony Elanga replaces Jacob Murphy."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Harvey Barnes",
+        "assist": "William Osula",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Goal! Newcastle United 1, Arsenal 1. Harvey Barnes (Newcastle United) right footed shot from the centre of the box to the bottom left corner. Assisted by William Osula."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Declan Rice",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Declan Rice (Arsenal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Harvey Barnes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Harvey Barnes (Newcastle United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Malick Thiaw",
+        "assist": "Joe Willock",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Newcastle United 2, Arsenal 1. Malick Thiaw (Newcastle United) right footed shot from very close range to the bottom left corner. Assisted by Joe Willock following a corner.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Myles Lewis-Skelly",
+        "assist": null,
+        "playerIn": "Myles Lewis-Skelly",
+        "playerOut": "Bruno Guimarães",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Arsenal. Myles Lewis-Skelly replaces Bruno Guimarães."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Kepa Arrizabalaga",
+        "assist": null,
+        "playerIn": "Kepa Arrizabalaga",
+        "playerOut": "David Raya",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Arsenal. Kepa Arrizabalaga replaces David Raya because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Christos Tzolis",
+        "assist": null,
+        "playerIn": "Christos Tzolis",
+        "playerOut": "Eberechi Eze",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Arsenal. Christos Tzolis replaces Eberechi Eze."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Noni Madueke",
+        "assist": "Martin Ødegaard",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Goal! Newcastle United 2, Arsenal 2. Noni Madueke (Arsenal) left footed shot from the centre of the box to the bottom left corner. Assisted by Martin Ødegaard."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Dan Burn",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Dan Burn (Newcastle United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Noni Madueke",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Noni Madueke (Arsenal) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Yoane Wissa",
+        "assist": null,
+        "playerIn": "Yoane Wissa",
+        "playerOut": "Joe Willock",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Yoane Wissa replaces Joe Willock."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Sven Botman",
+        "assist": null,
+        "playerIn": "Sven Botman",
+        "playerOut": "Lewis Hall",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Sven Botman replaces Lewis Hall because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Viktor Gyökeres",
+        "assist": null,
+        "playerIn": "Viktor Gyökeres",
+        "playerOut": "Kai Havertz",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Substitution, Arsenal. Viktor Gyökeres replaces Kai Havertz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Mikel Merino",
+        "assist": null,
+        "playerIn": "Mikel Merino",
+        "playerOut": "Martin Ødegaard",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Substitution, Arsenal. Mikel Merino replaces Martin Ødegaard."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arsenal",
+        "isHome": false,
+        "player": "Viktor Gyökeres",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 100,
+        "clock": "90'+10'",
+        "period": 2,
+        "text": "Viktor Gyökeres (Arsenal) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.941Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.285Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.285Z"
 }

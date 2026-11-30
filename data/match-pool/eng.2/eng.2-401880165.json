@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.263Z",
+    "fetchedAt": "2026-11-30T05:50:59.656Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "394",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Southampton",
+        "player": "Ryan Manning",
+        "playerId": "251399",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Stanley Mills",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Stanley Mills (Preston North End) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Southampton",
+        "isHome": false,
+        "player": "Zach Abbott",
+        "assist": null,
+        "playerIn": "Zach Abbott",
+        "playerOut": "Keven Schlotterbeck",
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Substitution, Southampton. Zach Abbott replaces Keven Schlotterbeck because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Liam Lindsay",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Liam Lindsay (Preston North End) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Jordan Thompson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Goal! Preston North End 1, Southampton 0. Jordan Thompson (Preston North End) left footed shot from outside the box to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Andrew Hughes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Andrew Hughes (Preston North End) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Ed Nolan",
+        "assist": null,
+        "playerIn": "Ed Nolan",
+        "playerOut": "Stanley Mills",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Ed Nolan replaces Stanley Mills."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Caleb Wiley",
+        "assist": null,
+        "playerIn": "Caleb Wiley",
+        "playerOut": "Andrew Hughes",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Caleb Wiley replaces Andrew Hughes because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Delano Burgzorg",
+        "assist": null,
+        "playerIn": "Delano Burgzorg",
+        "playerOut": "Callum Lang",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Delano Burgzorg replaces Callum Lang."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Greg Docherty",
+        "assist": null,
+        "playerIn": "Greg Docherty",
+        "playerOut": "Alfie Devine",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Greg Docherty replaces Alfie Devine."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Ed Nolan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Ed Nolan (Preston North End) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Southampton",
+        "isHome": false,
+        "player": "Samuel Edozie",
+        "assist": null,
+        "playerIn": "Samuel Edozie",
+        "playerOut": "James Bree",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Southampton. Samuel Edozie replaces James Bree."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Southampton",
+        "isHome": false,
+        "player": "Ryan Manning",
+        "assist": null,
+        "playerIn": "Ryan Manning",
+        "playerOut": "Welington",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Southampton. Ryan Manning replaces Welington."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Southampton",
+        "isHome": false,
+        "player": "Divin Mubama",
+        "assist": null,
+        "playerIn": "Divin Mubama",
+        "playerOut": "Lewis Dobbin",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Southampton. Divin Mubama replaces Lewis Dobbin."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Jordan Storey",
+        "assist": null,
+        "playerIn": "Jordan Storey",
+        "playerOut": "Andrija Vukcevic",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Jordan Storey replaces Andrija Vukcevic because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Thierry Small",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Thierry Small (Preston North End) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.656Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.656Z"
 }

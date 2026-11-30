@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.292Z",
+    "fetchedAt": "2026-11-30T05:51:00.554Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "12698",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Arouca",
+        "player": "Mario Climent",
+        "playerId": "354651",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arouca",
+        "isHome": false,
+        "player": "Javi Sánchez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Javi Sánchez (Arouca) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Famalicao",
+        "isHome": true,
+        "player": "Pedro Santos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Pedro Santos (Famalicão) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": false,
+        "player": "Brian Mansilla",
+        "assist": null,
+        "playerIn": "Brian Mansilla",
+        "playerOut": "Alfonso Trezza",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Arouca. Brian Mansilla replaces Alfonso Trezza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": false,
+        "player": "Pablo Gozálbez",
+        "assist": null,
+        "playerIn": "Pablo Gozálbez",
+        "playerOut": "Mateo Flores",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Arouca. Pablo Gozálbez replaces Mateo Flores."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Famalicao",
+        "isHome": true,
+        "player": "Paulo Moreira",
+        "assist": null,
+        "playerIn": "Paulo Moreira",
+        "playerOut": "Sorriso",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Famalicão. Paulo Moreira replaces Sorriso."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Famalicao",
+        "isHome": true,
+        "player": "Óscar Aranda",
+        "assist": null,
+        "playerIn": "Óscar Aranda",
+        "playerOut": "Pedro Santos",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Famalicão. Óscar Aranda replaces Pedro Santos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": false,
+        "player": "Dylan Nandín",
+        "assist": null,
+        "playerIn": "Dylan Nandín",
+        "playerOut": "Barbero",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Arouca. Dylan Nandín replaces Barbero."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Famalicao",
+        "isHome": true,
+        "player": "Gil Dias",
+        "assist": null,
+        "playerIn": "Gil Dias",
+        "playerOut": "Roméo Beney",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Famalicão. Gil Dias replaces Roméo Beney."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Famalicao",
+        "isHome": true,
+        "player": "Patricio Salas",
+        "assist": null,
+        "playerIn": "Patricio Salas",
+        "playerOut": "Georgios Koutsias",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Famalicão. Pato Salas replaces Georgios Koutsias."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Famalicao",
+        "isHome": true,
+        "player": "Óscar Aranda",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Óscar Aranda (Famalicão) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": false,
+        "player": "Gabrijel Rukavina",
+        "assist": null,
+        "playerIn": "Gabrijel Rukavina",
+        "playerOut": "Näis Djouahra",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Arouca. Gabriel Rukavina replaces Naïs Djouahra."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": false,
+        "player": "Lee Hyun-Ju",
+        "assist": null,
+        "playerIn": "Lee Hyun-Ju",
+        "playerOut": "Taichi Fukui",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Arouca. Lee Hyun-Ju replaces Taichi Fukui."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arouca",
+        "isHome": false,
+        "player": "Espen Van Ee",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Espen van Ee (Arouca) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arouca",
+        "isHome": false,
+        "player": "José Fontán",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "José Fontán (Arouca) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Famalicao",
+        "isHome": true,
+        "player": "Paulo Moreira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Goal! Famalicão 1, Arouca 0. Paulo Moreira (Famalicão) right footed shot from the centre of the box to the bottom right corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.554Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.554Z"
 }

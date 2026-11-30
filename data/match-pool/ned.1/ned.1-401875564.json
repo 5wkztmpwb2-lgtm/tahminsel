@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.171Z",
+    "fetchedAt": "2026-11-30T05:51:06.227Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "148",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Willem II",
+        "player": "Kasper Boogaard",
+        "playerId": "380174",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Mauro Júnior",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Goal! PSV Eindhoven 1, Willem II 0. Mauro Júnior (PSV Eindhoven) right footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Maxim Dekker",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Maxim Dekker (Willem II) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Guus Til",
+        "assist": "Armando Obispo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Goal! PSV Eindhoven 2, Willem II 0. Guus Til (PSV Eindhoven) right footed shot from very close range to the bottom left corner. Assisted by Armando Obispo following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Sven Mijnans",
+        "assist": "Sergiño Dest",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Goal! PSV Eindhoven 3, Willem II 0. Sven Mijnans (PSV Eindhoven) left footed shot from the left side of the box to the top right corner. Assisted by Sergiño Dest."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Ruben Van Bommel",
+        "assist": "Sven Mijnans",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! PSV Eindhoven 4, Willem II 0. Ruben van Bommel (PSV Eindhoven) header from very close range to the top left corner. Assisted by Sven Mijnans with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Noah Fernandez",
+        "assist": null,
+        "playerIn": "Noah Fernandez",
+        "playerOut": "Mauro Júnior",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, PSV Eindhoven. Noah Fernandez replaces Mauro Júnior."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Ricardo Pepi",
+        "assist": null,
+        "playerIn": "Ricardo Pepi",
+        "playerOut": "Ivan Perisic",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, PSV Eindhoven. Ricardo Pepi replaces Ivan Perisic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Per Van Loon",
+        "assist": null,
+        "playerIn": "Per Van Loon",
+        "playerOut": "Hidde ter Avest",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Willem II. Per van Loon replaces Hidde ter Avest."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Ayoni Santos",
+        "assist": null,
+        "playerIn": "Ayoni Santos",
+        "playerOut": "Ruben Van Bommel",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, PSV Eindhoven. Ayoni Santos replaces Ruben van Bommel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Esmir Bajraktarevic",
+        "assist": null,
+        "playerIn": "Esmir Bajraktarevic",
+        "playerOut": "Sergiño Dest",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, PSV Eindhoven. Esmir Bajraktarevic replaces Sergiño Dest."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Ricardo Pepi",
+        "assist": "Esmir Bajraktarevic",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! PSV Eindhoven 5, Willem II 0. Ricardo Pepi (PSV Eindhoven) header from the centre of the box to the top left corner. Assisted by Esmir Bajraktarevic with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Kasper Boogaard",
+        "assist": null,
+        "playerIn": "Kasper Boogaard",
+        "playerOut": "Anass Zarrouk",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Willem II. Kasper Boogaard replaces Anass Zarrouk."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Tonny Vilhena",
+        "assist": null,
+        "playerIn": "Tonny Vilhena",
+        "playerOut": "Vito van Crooij",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Willem II. Tonny Vilhena replaces Vito van Crooij."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Finn Stam",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Finn Stam (Willem II) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Kodai Sano",
+        "assist": "Ricardo Pepi",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Goal! PSV Eindhoven 6, Willem II 0. Kodai Sano (PSV Eindhoven) right footed shot from the centre of the box to the bottom left corner. Assisted by Ricardo Pepi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Shuryjano Cornecion",
+        "assist": null,
+        "playerIn": "Shuryjano Cornecion",
+        "playerOut": "Guus Til",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, PSV Eindhoven. Shuryjano Cornecion replaces Guus Til."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Alessandro Ciranni",
+        "assist": null,
+        "playerIn": "Alessandro Ciranni",
+        "playerOut": "Uriel Van Aalst",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Willem II. Alessandro Ciranni replaces Uriel van Aalst."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Amine Et-Taibi",
+        "assist": null,
+        "playerIn": "Amine Et-Taibi",
+        "playerOut": "Finn Stam",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Willem II. Amine Et-Taïbi replaces Finn Stam."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PSV Eindhoven",
+        "isHome": true,
+        "player": "Shuryjano Cornecion",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! PSV Eindhoven 7, Willem II 0. Shuryjano Cornecion (PSV Eindhoven) right footed shot from a difficult angle on the right to the bottom left corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.966Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.227Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.227Z"
 }

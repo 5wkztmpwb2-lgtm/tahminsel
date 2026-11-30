@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.400Z",
+    "fetchedAt": "2026-11-30T05:50:51.891Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "266",
@@ -539,9 +541,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Rangers",
+        "player": "Kevin Kelsy",
+        "playerId": "354979",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Emmanuel Fernandez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Emmanuel Fernandez (Rangers) Goal at 8'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Regan Charles-Cook",
+        "assist": null,
+        "playerIn": "Regan Charles-Cook",
+        "playerOut": "Ibrahim Sa'Id",
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Regan Charles-Cook (Motherwell) Substitution at 14'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Jake Girdwood-Reich",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Jake Girdwood-Reich (Motherwell) Goal at 21'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Callum Hendry",
+        "assist": null,
+        "playerIn": "Callum Hendry",
+        "playerOut": "Seb Palmer-Houlden",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Callum Hendry (Motherwell) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Jardell Kanga",
+        "assist": null,
+        "playerIn": "Jardell Kanga",
+        "playerOut": "Regan Charles-Cook",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Jardell Kanga (Motherwell) Substitution at 63'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Callum Hendry",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Callum Hendry (Motherwell) Yellow Card at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Kevin Kelsy",
+        "assist": null,
+        "playerIn": "Kevin Kelsy",
+        "playerOut": "Djeidi Gassama",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Kevin Kelsy (Rangers) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Findlay Curtis",
+        "assist": null,
+        "playerIn": "Findlay Curtis",
+        "playerOut": "Kim Min-Su",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Findlay Curtis (Rangers) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Eythor Bjørgolfsson",
+        "assist": null,
+        "playerIn": "Eythor Bjørgolfsson",
+        "playerOut": "Joseph Hodge",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Eythor Bjørgolfsson (Motherwell) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Tochi Phil Chukwuani",
+        "assist": null,
+        "playerIn": "Tochi Phil Chukwuani",
+        "playerOut": "Daniel Neil",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Tochi Phil Chukwuani (Rangers) Substitution at 86'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Ryan Naderi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Ryan Naderi (Rangers) Goal at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rangers",
+        "isHome": false,
+        "player": "Ryan Naderi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Ryan Naderi (Rangers) Yellow Card at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.940Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.891Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.891Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.137Z",
+    "fetchedAt": "2026-11-30T05:50:56.828Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "1010",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Atromitos",
+        "player": "Seny Dieng",
+        "playerId": "205253",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "OFI Crete",
+        "isHome": true,
+        "player": "Taxiarchis Fountas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Taxiarchis Fountas (OFI Crete) Yellow Card at 13'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "OFI Crete",
+        "isHome": true,
+        "player": "Thanasis Androutsos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Thanasis Androutsos (OFI Crete) Yellow Card at 37'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "OFI Crete",
+        "isHome": true,
+        "player": "Christos Shelis",
+        "assist": null,
+        "playerIn": "Christos Shelis",
+        "playerOut": "Kresimir Krizmanic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Christos Shelis (OFI Crete) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "OFI Crete",
+        "isHome": true,
+        "player": "Andreas Bouchalakis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Andreas Bouchalakis (OFI Crete) Yellow Card at 51'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Serginho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Serginho (Atromitos) Yellow Card at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "OFI Crete",
+        "isHome": true,
+        "player": "Zisis Karachalios",
+        "assist": null,
+        "playerIn": "Zisis Karachalios",
+        "playerOut": "Andreas Bouchalakis",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Zisis Karachalios (OFI Crete) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "OFI Crete",
+        "isHome": true,
+        "player": "Anastasios Chatzigiovanis",
+        "assist": null,
+        "playerIn": "Anastasios Chatzigiovanis",
+        "playerOut": "Lorenzo Dickmann",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Anastasios Chatzigiovanis (OFI Crete) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Stavros Pnevmonidis",
+        "assist": null,
+        "playerIn": "Stavros Pnevmonidis",
+        "playerOut": "Serginho",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Stavros Pnevmonidis (Atromitos) Substitution at 69'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Juan Perea",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Juan Perea (Atromitos) Yellow Card at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "OFI Crete",
+        "isHome": true,
+        "player": "Aitor Cantalapiedra",
+        "assist": null,
+        "playerIn": "Aitor Cantalapiedra",
+        "playerOut": "Thiago Thomas Nuss",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Aitor Cantalapiedra (OFI Crete) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Eleutherios Lyratzis",
+        "assist": null,
+        "playerIn": "Eleutherios Lyratzis",
+        "playerOut": "Kelvin Ofori",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Eleutherios Lyratzis (Atromitos) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Stavros Pnevmonidis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Stavros Pnevmonidis (Atromitos) Yellow Card at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Panagiotis Tsantilas",
+        "assist": null,
+        "playerIn": "Panagiotis Tsantilas",
+        "playerOut": "Juan Perea",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Panagiotis Tsantilas (Atromitos) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Theocharis Tsiggaras",
+        "assist": null,
+        "playerIn": "Theocharis Tsiggaras",
+        "playerOut": "Samuel Moutoussamy",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Theocharis Tsiggaras (Atromitos) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Jere Uronen",
+        "assist": null,
+        "playerIn": "Jere Uronen",
+        "playerOut": "Georgios Papadopoulos",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Jere Uronen (Atromitos) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "OFI Crete",
+        "isHome": true,
+        "player": "Borja González",
+        "assist": null,
+        "playerIn": "Borja González",
+        "playerOut": "Dimitris Nikolaou",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Borja González (OFI Crete) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.828Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.828Z"
 }

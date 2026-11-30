@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.898Z",
+    "fetchedAt": "2026-11-30T05:50:58.642Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "5",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Defensa y Justicia",
+        "player": "Lucas Souto",
+        "playerId": "292176",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leandro Paredes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Leandro Paredes (Boca Juniors) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Defensa y Justicia",
+        "isHome": false,
+        "player": "Maximiliano Porcel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Maximiliano Porcel (Defensa y Justicia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Tomás Aranda",
+        "assist": null,
+        "playerIn": "Tomás Aranda",
+        "playerOut": "Alan Velasco",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Tomás Aranda replaces Alan Velasco."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leonel Flores",
+        "assist": null,
+        "playerIn": "Leonel Flores",
+        "playerOut": "Sebastián Villa",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Leonel Flores replaces Sebastián Villa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": false,
+        "player": "Aaron Molinas",
+        "assist": null,
+        "playerIn": "Aaron Molinas",
+        "playerOut": "Jeremías Lucco",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. Aarón Molinas replaces Jeremías Lucco."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": false,
+        "player": "David Barbona",
+        "assist": null,
+        "playerIn": "David Barbona",
+        "playerOut": "Maximiliano Porcel",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. David Barbona replaces Maximiliano Porcel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Enner Valencia",
+        "assist": null,
+        "playerIn": "Enner Valencia",
+        "playerOut": "Leandro Paredes",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Enner Valencia replaces Leandro Paredes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": false,
+        "player": "Tiziano Perrota",
+        "assist": null,
+        "playerIn": "Tiziano Perrota",
+        "playerOut": "Leandro Miguel Fernandez",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. Tiziano Perrotta replaces Leandro Fernández."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Defensa y Justicia",
+        "isHome": false,
+        "player": "Tiziano Perrota",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Tiziano Perrotta (Defensa y Justicia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": false,
+        "player": "Ezequiel Burdin Márquez",
+        "assist": null,
+        "playerIn": "Ezequiel Burdin Márquez",
+        "playerOut": "César Pérez",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. Ezequiel Burdín replaces César Pérez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": false,
+        "player": "Ayrton Portillo",
+        "assist": null,
+        "playerIn": "Ayrton Portillo",
+        "playerOut": "Juan Gutiérrez",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. Ayrton Portillo replaces Juan Gutiérrez."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Enner Valencia",
+        "assist": "Lautaro Di Lollo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Goal! Boca Juniors 1, Defensa y Justicia 0. Enner Valencia (Boca Juniors) right footed shot from the centre of the box to the centre of the goal. Assisted by Lautaro Di Lollo with a headed pass."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Tomás Belmonte",
+        "assist": null,
+        "playerIn": "Tomás Belmonte",
+        "playerOut": "Miguel Merentiel",
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Tomás Belmonte replaces Miguel Merentiel."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Defensa y Justicia",
+        "isHome": false,
+        "player": "Santiago Sosa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Santiago Sosa (Defensa y Justicia) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Defensa y Justicia",
+        "isHome": false,
+        "player": "Valentín Loza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Valentín Loza (Defensa y Justicia) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.642Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.642Z"
 }

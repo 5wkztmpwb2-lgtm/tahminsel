@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.842Z",
+    "fetchedAt": "2026-11-30T05:51:02.400Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "1936",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Coritiba",
+        "player": "Vini Paulista",
+        "playerId": "316781",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "Vitinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Vitinho (Internacional) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Coritiba",
+        "isHome": false,
+        "player": "Tiago",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Tiago Cóser (Coritiba) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Coritiba",
+        "isHome": false,
+        "player": "Nicolás Fonseca",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Nicolás Fonseca (Coritiba) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Coritiba",
+        "isHome": false,
+        "player": "Rodrigo Moledo",
+        "assist": null,
+        "playerIn": "Rodrigo Moledo",
+        "playerOut": "Jacy Maranhão",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Coritiba. Rodrigo Moledo replaces Jacy because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "Alexander Bernabei",
+        "assist": null,
+        "playerIn": "Alexander Bernabei",
+        "playerOut": "Matheus Bahia",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Internacional. Alexandro Bernabéi replaces Matheus Bahia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Coritiba",
+        "isHome": false,
+        "player": "Joaquín Lavega",
+        "assist": null,
+        "playerIn": "Joaquín Lavega",
+        "playerOut": "Breno",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Coritiba. Joaquín Lavega replaces Breno Lopes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Coritiba",
+        "isHome": false,
+        "player": "Vini Paulista",
+        "assist": null,
+        "playerIn": "Vini Paulista",
+        "playerOut": "Nicolás Fonseca",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Coritiba. Vini Paulista replaces Nicolás Fonseca."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Coritiba",
+        "isHome": false,
+        "player": "Fabricio Bustos",
+        "assist": null,
+        "playerIn": "Fabricio Bustos",
+        "playerOut": "Pedro Rocha",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Coritiba. Fabricio Bustos replaces Pedro Rocha."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "Thiago Maia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Thiago Maia (Internacional) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "Bruno Henrique",
+        "assist": null,
+        "playerIn": "Bruno Henrique",
+        "playerOut": "Thiago Maia",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Internacional. Bruno Henrique replaces Thiago Maia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "Calebe",
+        "assist": null,
+        "playerIn": "Calebe",
+        "playerOut": "Brian Aguirre",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Internacional. Calebe replaces Braian Aguirre."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "Ronaldo",
+        "assist": null,
+        "playerIn": "Ronaldo",
+        "playerOut": "Bruno Gomes",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Internacional. Ronaldo replaces Bruno Gomes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "João Bezerra",
+        "assist": null,
+        "playerIn": "João Bezerra",
+        "playerOut": "Johan Carbonero",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Internacional. João Bezerra replaces Johan Carbonero."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "João Bezerra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "João Bezerra (Internacional) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Coritiba",
+        "isHome": false,
+        "player": "Richard",
+        "assist": null,
+        "playerIn": "Richard",
+        "playerOut": "Thiago Santos",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Coritiba. Richard replaces Thiago Santos."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Coritiba",
+        "isHome": false,
+        "player": "Rodrigo Moledo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Rodrigo Moledo (Coritiba) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "Alerrando",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Goal! Internacional 1, Coritiba 0. Alerrandro (Internacional) converts the penalty with a right footed shot to the top left corner."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Internacional",
+        "isHome": true,
+        "player": "Guillermo Maripán",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Guillermo Maripán (Internacional) is shown the red card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Coritiba",
+        "isHome": false,
+        "player": "Bruno Melo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 98,
+        "clock": "90'+8'",
+        "period": 2,
+        "text": "Bruno Melo (Coritiba) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.400Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.400Z"
 }

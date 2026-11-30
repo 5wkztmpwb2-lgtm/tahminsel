@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.069Z",
+    "fetchedAt": "2026-11-30T05:50:47.024Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2950",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "1. FC Union Berlin",
+        "player": "Christopher Trimmel",
+        "playerId": "146485",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "1. FC Union Berlin",
+        "isHome": false,
+        "player": "Janik Haberer",
+        "assist": "Kastriot Imeri",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Goal! Mainz 0, Union Berlin 1. Janik Haberer (Union Berlin) header from the left side of the six yard box to the bottom right corner. Assisted by Kastriot Imeri with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mainz",
+        "isHome": true,
+        "player": "Anthony Caci",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Anthony Caci (Mainz) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mainz",
+        "isHome": true,
+        "player": "Ransford-Yeboah Königsdörffer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Ransford Königsdörffer (Mainz) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mainz",
+        "isHome": true,
+        "player": "Danny da Costa",
+        "assist": null,
+        "playerIn": "Danny da Costa",
+        "playerOut": "Kacper Potulski",
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Substitution, Mainz. Danny da Costa replaces Kacper Potulski because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "1. FC Union Berlin",
+        "isHome": false,
+        "player": "Frederik Ronnow",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Frederik Rønnow (Union Berlin) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mainz",
+        "isHome": true,
+        "player": "Phillip Tietz",
+        "assist": null,
+        "playerIn": "Phillip Tietz",
+        "playerOut": "Eric Martel",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Mainz. Phillip Tietz replaces Eric Martel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mainz",
+        "isHome": true,
+        "player": "Benedict Hollerbach",
+        "assist": null,
+        "playerIn": "Benedict Hollerbach",
+        "playerOut": "Sheraldo Becker",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Mainz. Benedict Hollerbach replaces Sheraldo Becker."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Union Berlin",
+        "isHome": false,
+        "player": "Christopher Trimmel",
+        "assist": null,
+        "playerIn": "Christopher Trimmel",
+        "playerOut": "Oliver Burke",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Union Berlin. Christopher Trimmel replaces Oliver Burke."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Union Berlin",
+        "isHome": false,
+        "player": "Aljoscha Kemlein",
+        "assist": null,
+        "playerIn": "Aljoscha Kemlein",
+        "playerOut": "Kastriot Imeri",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Union Berlin. Aljoscha Kemlein replaces Kastriot Imeri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mainz",
+        "isHome": true,
+        "player": "Lee Jae-Sung",
+        "assist": null,
+        "playerIn": "Lee Jae-Sung",
+        "playerOut": "Ransford-Yeboah Königsdörffer",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Mainz. Lee Jae-Sung replaces Ransford Königsdörffer."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mainz",
+        "isHome": true,
+        "player": "Paul Nebel",
+        "assist": null,
+        "playerIn": "Paul Nebel",
+        "playerOut": "Silvan Widmer",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Mainz. Paul Nebel replaces Silvan Widmer."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Union Berlin",
+        "isHome": false,
+        "player": "Tim Skarke",
+        "assist": null,
+        "playerIn": "Tim Skarke",
+        "playerOut": "Jeong Woo-Yeong",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Union Berlin. Tim Skarke replaces Jeong Woo-Yeong."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Union Berlin",
+        "isHome": false,
+        "player": "Mekhi Anthony Gray",
+        "assist": null,
+        "playerIn": "Mekhi Anthony Gray",
+        "playerOut": "Andrej Ilic",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Union Berlin. Mekhi Gray replaces Andrej Ilic."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Mainz",
+        "isHome": true,
+        "player": "Phillip Tietz",
+        "assist": "Nadiem Amiri",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Goal! Mainz 1, Union Berlin 1. Phillip Tietz (Mainz) header from very close range to the centre of the goal. Assisted by Nadiem Amiri following a set piece situation."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Mainz",
+        "isHome": true,
+        "player": "Anthony Caci",
+        "assist": "Nadiem Amiri",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Goal! Mainz 2, Union Berlin 1. Anthony Caci (Mainz) right footed shot from the centre of the box to the centre of the goal. Assisted by Nadiem Amiri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Union Berlin",
+        "isHome": false,
+        "player": "Marin Ljubicic",
+        "assist": null,
+        "playerIn": "Marin Ljubicic",
+        "playerOut": "Janik Haberer",
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Substitution, Union Berlin. Marin Ljubicic replaces Janik Haberer."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.024Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.024Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.376Z",
+    "fetchedAt": "2026-11-30T05:50:49.998Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "272",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Dunkerque",
+        "player": "Lenny Vallier",
+        "playerId": "251494",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sochaux",
+        "isHome": true,
+        "player": "Louicius Deedson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Louicius Deedson (Sochaux) Goal at 6'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Khalil Ayari",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Khalil Ayari (Dunkerque) Yellow Card at 26'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Arthylio Nade",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Arthylio Nade (Dunkerque) Goal at 40'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sochaux",
+        "isHome": true,
+        "player": "Mathis Claricia",
+        "assist": null,
+        "playerIn": "Mathis Claricia",
+        "playerOut": "Kapitbafan Djoco",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Mathis Claricia (Sochaux) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Abner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Abner (Dunkerque) Yellow Card at 52'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Arthylio Nade",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Arthylio Nade (Dunkerque) Goal at 56'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Khalil Ayari",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Khalil Ayari (Dunkerque) Goal at 58'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sochaux",
+        "isHome": true,
+        "player": "Mathieu Peybernes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Mathieu Peybernes (Sochaux) Yellow Card at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sochaux",
+        "isHome": true,
+        "player": "Bakary Diawara",
+        "assist": null,
+        "playerIn": "Bakary Diawara",
+        "playerOut": "Honoré Bayanginisa",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Bakary Diawara (Sochaux) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sochaux",
+        "isHome": true,
+        "player": "Benjaloud Youssouf",
+        "assist": null,
+        "playerIn": "Benjaloud Youssouf",
+        "playerOut": "Dalangunypole Gomis",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Benjaloud Youssouf (Sochaux) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Théna Massock",
+        "assist": null,
+        "playerIn": "Théna Massock",
+        "playerOut": "Steven N'Zonzi",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Théna Massock (Dunkerque) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Souleymane Keita",
+        "assist": null,
+        "playerIn": "Souleymane Keita",
+        "playerOut": "Egor Prutsev",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Souleymane Keita (Dunkerque) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sochaux",
+        "isHome": true,
+        "player": "Victor Monthieu",
+        "assist": null,
+        "playerIn": "Victor Monthieu",
+        "playerOut": "Victor Lobry",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Victor Monthieu (Sochaux) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Alex Daho",
+        "assist": null,
+        "playerIn": "Alex Daho",
+        "playerOut": "Khalil Ayari",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Alex Daho (Dunkerque) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Lenny Vallier",
+        "assist": null,
+        "playerIn": "Lenny Vallier",
+        "playerOut": "Victor Mayela",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Lenny Vallier (Dunkerque) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sochaux",
+        "isHome": true,
+        "player": "Yohan Demoncy",
+        "assist": null,
+        "playerIn": "Yohan Demoncy",
+        "playerOut": "Samy Baghdadi",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Yohan Demoncy (Sochaux) Substitution at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Allan Linguet",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Allan Linguet (Dunkerque) Yellow Card at 75'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Sochaux",
+        "isHome": true,
+        "player": "Yohan Demoncy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Yohan Demoncy (Sochaux) Penalty - Scored at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dunkerque",
+        "isHome": false,
+        "player": "Franck Atoen",
+        "assist": null,
+        "playerIn": "Franck Atoen",
+        "playerOut": "Adrien Lebeau",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Franck Atoen (Dunkerque) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.935Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.998Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.998Z"
 }

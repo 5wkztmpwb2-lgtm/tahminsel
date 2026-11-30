@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.372Z",
+    "fetchedAt": "2026-11-30T05:50:48.359Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "176",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Levski Sofia",
+        "player": "Everton Bala",
+        "playerId": "333970",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levski Sofia",
+        "isHome": false,
+        "player": "Aldair",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Aldair (Levski Sofia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Marseille",
+        "isHome": true,
+        "player": "Amine Gouiri",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Goal! Marseille 1, Levski Sofia 0. Amine Gouiri (Marseille) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "penalty---saved",
+        "team": "Marseille",
+        "isHome": true,
+        "player": "Amine Gouiri",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Penalty saved. Amine Gouiri (Marseille) right footed shot saved in the top centre of the goal by Svetoslav Vutsov (Levski Sofia)."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Marseille",
+        "isHome": true,
+        "player": "Neal Maupay",
+        "assist": null,
+        "playerIn": "Neal Maupay",
+        "playerOut": "Amine Gouiri",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Marseille. Neal Maupay replaces Amine Gouiri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levski Sofia",
+        "isHome": false,
+        "player": "Everton Bala",
+        "assist": null,
+        "playerIn": "Everton Bala",
+        "playerOut": "Armstrong Oko-Flex",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Levski Sofia. Everton Bala replaces Armstrong Oko-Flex."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levski Sofia",
+        "isHome": false,
+        "player": "Álex Centelles",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Álex Centelles (Levski Sofia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Marseille",
+        "isHome": true,
+        "player": "Neal Maupay",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Neal Maupay (Marseille) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levski Sofia",
+        "isHome": false,
+        "player": "Mazire Soula",
+        "assist": null,
+        "playerIn": "Mazire Soula",
+        "playerOut": "Aldair",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Levski Sofia. Mazire Soula replaces Aldair."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levski Sofia",
+        "isHome": false,
+        "player": "Maicon",
+        "assist": null,
+        "playerIn": "Maicon",
+        "playerOut": "Álex Centelles",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Levski Sofia. Maicon replaces Álex Centelles."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Marseille",
+        "isHome": true,
+        "player": "Amine Harit",
+        "assist": null,
+        "playerIn": "Amine Harit",
+        "playerOut": "Igor Paixão",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Marseille. Amine Harit replaces Igor Paixão."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Marseille",
+        "isHome": true,
+        "player": "Tochukwu Nnadi",
+        "assist": null,
+        "playerIn": "Tochukwu Nnadi",
+        "playerOut": "Angel Gomes",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Marseille. Tochukwu Nnadi replaces Angel Gomes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levski Sofia",
+        "isHome": false,
+        "player": "Asen Mitkov",
+        "assist": null,
+        "playerIn": "Asen Mitkov",
+        "playerOut": "El Mehdi El Moubarik",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Levski Sofia. Asen Mitkov replaces Mehdi El Moubarik."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levski Sofia",
+        "isHome": false,
+        "player": "Juan Esteban Perea Sanchez",
+        "assist": null,
+        "playerIn": "Juan Esteban Perea Sanchez",
+        "playerOut": "Akram Bouras",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Levski Sofia. Juan Esteban Perea Sanchez replaces Akram Bouras."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.929Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.359Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.359Z"
 }

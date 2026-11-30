@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.910Z",
+    "fetchedAt": "2026-11-30T05:50:57.024Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3746",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "RB Salzburg",
+        "player": "Anrie Chase",
+        "playerId": "362672",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Haris Tabakovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Haris Tabakovic (RB Salzburg) Goal at 5'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Oumar Diakité",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Oumar Diakité (SK Sturm Graz) Goal at 14'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Oumar Diakité",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Oumar Diakité (SK Sturm Graz) Goal at 18'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Leandro Morgalla",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Leandro Morgalla (RB Salzburg) Goal at 29'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Soumaïla Diabaté",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Soumaïla Diabaté (RB Salzburg) Yellow Card at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Yorbe Vertessen",
+        "assist": null,
+        "playerIn": "Yorbe Vertessen",
+        "playerOut": "Soumaïla Diabaté",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Yorbe Vertessen (RB Salzburg) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Valmir Matoshi",
+        "assist": null,
+        "playerIn": "Valmir Matoshi",
+        "playerOut": "Jacob Peter Hödl",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Valmir Matoshi (SK Sturm Graz) Substitution at 66'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Damir Redzic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Damir Redzic (RB Salzburg) Goal at 67'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Jon Gorenc Stankovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Jon Gorenc Stankovic (SK Sturm Graz) Goal at 70'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Jesper Lindstrom",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Jesper Lindstrom (RB Salzburg) Goal at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Arjan Malic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Arjan Malic (SK Sturm Graz) Yellow Card at 75'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Haris Tabakovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Haris Tabakovic (RB Salzburg) Yellow Card at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Edmund Baidoo",
+        "assist": null,
+        "playerIn": "Edmund Baidoo",
+        "playerOut": "Damir Redzic",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Edmund Baidoo (RB Salzburg) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Gizo Mamageishvili",
+        "assist": null,
+        "playerIn": "Gizo Mamageishvili",
+        "playerOut": "Jürgen Heil",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Gizo Mamageishvili (SK Sturm Graz) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Seedy Jatta",
+        "assist": null,
+        "playerIn": "Seedy Jatta",
+        "playerOut": "Simon Seidl",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Seedy Jatta (SK Sturm Graz) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Umut Tohumcu",
+        "assist": null,
+        "playerIn": "Umut Tohumcu",
+        "playerOut": "Jesper Lindstrom",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Umut Tohumcu (RB Salzburg) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Anrie Chase",
+        "assist": null,
+        "playerIn": "Anrie Chase",
+        "playerOut": "Leandro Morgalla",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Anrie Chase (RB Salzburg) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Sturm Graz",
+        "isHome": true,
+        "player": "Albert Vallci",
+        "assist": null,
+        "playerIn": "Albert Vallci",
+        "playerOut": "Luís Balbo",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Albert Vallci (SK Sturm Graz) Substitution at 89'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Umut Tohumcu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Umut Tohumcu (RB Salzburg) Yellow Card at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.024Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.024Z"
 }

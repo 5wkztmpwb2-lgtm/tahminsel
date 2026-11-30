@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.789Z",
+    "fetchedAt": "2026-11-30T05:50:49.930Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "1538",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Elche",
+        "player": "Matia Barzic",
+        "playerId": "389448",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Nacho Pérez",
+        "assist": null,
+        "playerIn": "Nacho Pérez",
+        "playerOut": "Jeremy Toljan",
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Substitution, Levante. Nacho Pérez replaces Jeremy Toljan because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Aïssa Mandi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Aïssa Mandi (Levante) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": false,
+        "player": "Thomas Lemar",
+        "assist": null,
+        "playerIn": "Thomas Lemar",
+        "playerOut": "Abiel Osorio",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Elche. Thomas Lemar replaces Abiel Osorio."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Thiago Fernandez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Thiago Fernández (Levante) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Marc Santos Gavilán",
+        "assist": null,
+        "playerIn": "Marc Santos Gavilán",
+        "playerOut": "Manu Sánchez",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Levante. Marc Santos replaces Manu Sánchez because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Elche",
+        "isHome": false,
+        "player": "Roy Revivo",
+        "assist": "Germán Valera",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Levante 0, Elche 1. Roy Revivo (Elche) right footed shot from a difficult angle on the left to the bottom right corner. Assisted by Germán Valera."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": false,
+        "player": "Martim Neto",
+        "assist": null,
+        "playerIn": "Martim Neto",
+        "playerOut": "Gonzalo Villar",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Elche. Martim Neto replaces Gonzalo Villar."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Orio Rey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Oriol Rey (Levante) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Petar Ratkov",
+        "assist": null,
+        "playerIn": "Petar Ratkov",
+        "playerOut": "Iván Romero",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Levante. Petar Ratkov replaces Iván Romero."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Etta Eyong",
+        "assist": null,
+        "playerIn": "Etta Eyong",
+        "playerOut": "Orio Rey",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Levante. Karl Etta Eyong replaces Oriol Rey."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": false,
+        "player": "José Antonio Morente",
+        "assist": null,
+        "playerIn": "José Antonio Morente",
+        "playerOut": "Lucas Cepeda",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Elche. Tete Morente replaces Lucas Cepeda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": false,
+        "player": "Matia Barzic",
+        "assist": null,
+        "playerIn": "Matia Barzic",
+        "playerOut": "Roy Revivo",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Elche. Matia Barzic replaces Roy Revivo."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Elche",
+        "isHome": false,
+        "player": "Federico Redondo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Federico Redondo (Elche) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Dani Requena",
+        "assist": "Jon Ander Olasagasti",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Goal! Levante 1, Elche 1. Dani Requena (Levante) right footed shot from the centre of the box to the bottom right corner. Assisted by Jon Ander Olasagasti with a headed pass."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": false,
+        "player": "Grady Diangana",
+        "assist": null,
+        "playerIn": "Grady Diangana",
+        "playerOut": "Thomas Lemar",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Elche. Grady Diangana replaces Thomas Lemar."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Dani Requena",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Dani Requena (Levante) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.935Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.930Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.930Z"
 }

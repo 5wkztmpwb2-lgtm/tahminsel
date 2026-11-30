@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:19.344Z",
+    "fetchedAt": "2026-11-30T05:50:44.514Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6790",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Panathinaikos",
+        "player": "Elmin Rastoder",
+        "playerId": "320850",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atromitos",
+        "isHome": true,
+        "player": "Mattheos Mountes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Mattheos Mountes (Atromitos) Yellow Card at 11'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Panathinaikos",
+        "isHome": false,
+        "player": "Cyriel Dessers",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Cyriel Dessers (Panathinaikos) Penalty - Scored at 44'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atromitos",
+        "isHome": true,
+        "player": "Serginho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Serginho (Atromitos) Yellow Card at 45'+3'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": true,
+        "player": "Kelvin Ofori",
+        "assist": null,
+        "playerIn": "Kelvin Ofori",
+        "playerOut": "Thanasis Karamanis",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Kelvin Ofori (Atromitos) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": true,
+        "player": "Eleutherios Lyratzis",
+        "assist": null,
+        "playerIn": "Eleutherios Lyratzis",
+        "playerOut": "Mattheos Mountes",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Eleutherios Lyratzis (Atromitos) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Panathinaikos",
+        "isHome": false,
+        "player": "Stefan de Vrij",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Stefan de Vrij (Panathinaikos) Goal at 49'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Panathinaikos",
+        "isHome": false,
+        "player": "Levi García",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Levi García (Panathinaikos) Goal at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panathinaikos",
+        "isHome": false,
+        "player": "Elmin Rastoder",
+        "assist": null,
+        "playerIn": "Elmin Rastoder",
+        "playerOut": "Cyriel Dessers",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Elmin Rastoder (Panathinaikos) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panathinaikos",
+        "isHome": false,
+        "player": "Adriano Jagusic",
+        "assist": null,
+        "playerIn": "Adriano Jagusic",
+        "playerOut": "Levi García",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Adriano Jagusic (Panathinaikos) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": true,
+        "player": "Theocharis Tsiggaras",
+        "assist": null,
+        "playerIn": "Theocharis Tsiggaras",
+        "playerOut": "Samuel Moutoussamy",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Theocharis Tsiggaras (Atromitos) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": true,
+        "player": "Christopher Nuñez",
+        "assist": null,
+        "playerIn": "Christopher Nuñez",
+        "playerOut": "Serginho",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Christopher Nuñez (Atromitos) Substitution at 66'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Panathinaikos",
+        "isHome": false,
+        "player": "Andrews Tetteh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Andrews Tetteh (Panathinaikos) Goal at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panathinaikos",
+        "isHome": false,
+        "player": "Sotiris Kontouris",
+        "assist": null,
+        "playerIn": "Sotiris Kontouris",
+        "playerOut": "Etienne Camara",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Sotiris Kontouris (Panathinaikos) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panathinaikos",
+        "isHome": false,
+        "player": "Victor Kristiansen",
+        "assist": null,
+        "playerIn": "Victor Kristiansen",
+        "playerOut": "Vicente Taborda",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Victor Kristiansen (Panathinaikos) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Panathinaikos",
+        "isHome": false,
+        "player": "Pedro Chirivella",
+        "assist": null,
+        "playerIn": "Pedro Chirivella",
+        "playerOut": "Kings Kangwa",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Pedro Chirivella (Panathinaikos) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": true,
+        "player": "Panagiotis Tsantilas",
+        "assist": null,
+        "playerIn": "Panagiotis Tsantilas",
+        "playerOut": "Juan Perea",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Panagiotis Tsantilas (Atromitos) Substitution at 77'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.761Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.514Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.514Z"
 }

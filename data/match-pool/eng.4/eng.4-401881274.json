@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.512Z",
+    "fetchedAt": "2026-11-30T05:50:55.904Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "396",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Newport County",
+        "player": "Kieron Evans",
+        "playerId": "306817",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newport County",
+        "isHome": false,
+        "player": "Ciaran Brennan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 1,
+        "clock": "1'",
+        "period": 1,
+        "text": "Ciaran Brennan (Newport County) Yellow Card at 1'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Newport County",
+        "isHome": false,
+        "player": "Luke Offord",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Luke Offord (Crewe Alexandra) Own Goal at 3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Jordan Gibson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Jordan Gibson (Crewe Alexandra) Yellow Card at 15'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Newport County",
+        "isHome": false,
+        "player": "Dan Sassi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Dan Sassi (Newport County) Goal at 34'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Charlie McNeill",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Charlie McNeill (Crewe Alexandra) Yellow Card at 38'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Matús Holícek",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Matús Holícek (Crewe Alexandra) Yellow Card at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Owen Lunt",
+        "assist": null,
+        "playerIn": "Owen Lunt",
+        "playerOut": "Jordan Gibson",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Owen Lunt (Crewe Alexandra) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Joel Tabiner",
+        "assist": null,
+        "playerIn": "Joel Tabiner",
+        "playerOut": "Conor Thomas",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Joel Tabiner (Crewe Alexandra) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Adrien Thibaut",
+        "assist": null,
+        "playerIn": "Adrien Thibaut",
+        "playerOut": "Josh March",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Adrien Thibaut (Crewe Alexandra) Substitution at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newport County",
+        "isHome": false,
+        "player": "Kion Etete",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Kion Etete (Newport County) Yellow Card at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Adrien Thibaut",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Adrien Thibaut (Crewe Alexandra) Yellow Card at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newport County",
+        "isHome": false,
+        "player": "Michael Adu-Poku",
+        "assist": null,
+        "playerIn": "Michael Adu-Poku",
+        "playerOut": "Yahya Bamba",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Michael Adu-Poku (Newport County) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newport County",
+        "isHome": false,
+        "player": "Tom Davies",
+        "assist": null,
+        "playerIn": "Tom Davies",
+        "playerOut": "Matty Jacob",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Tom Davies (Newport County) Substitution at 70'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Charlie McNeill",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Charlie McNeill (Crewe Alexandra) Goal at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Calum Agius",
+        "assist": null,
+        "playerIn": "Calum Agius",
+        "playerOut": "Lewis Billington",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Calum Agius (Crewe Alexandra) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newport County",
+        "isHome": false,
+        "player": "Shaquille Gwengwe",
+        "assist": null,
+        "playerIn": "Shaquille Gwengwe",
+        "playerOut": "Kion Etete",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Shaquille Gwengwe (Newport County) Substitution at 87'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "Joshua Stephenson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Joshua Stephenson (Crewe Alexandra) Goal at 90'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crewe Alexandra",
+        "isHome": true,
+        "player": "James Jones",
+        "assist": null,
+        "playerIn": "James Jones",
+        "playerOut": "Matús Holícek",
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "James Jones (Crewe Alexandra) Substitution at 90'+5'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.904Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.904Z"
 }

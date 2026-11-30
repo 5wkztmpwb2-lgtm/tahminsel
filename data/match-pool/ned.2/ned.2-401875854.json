@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.637Z",
+    "fetchedAt": "2026-11-30T05:50:55.591Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "141",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Emmen",
+        "player": "Christian Østergaard",
+        "playerId": "387400",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 4
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NAC Breda",
+        "isHome": true,
+        "player": "Pepijn Reulen",
+        "assist": null,
+        "playerIn": "Pepijn Reulen",
+        "playerOut": "Leo Greiml",
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Pepijn Reulen (NAC Breda) Substitution at 6'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Jack Cooper Love",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Jack Cooper Love (FC Emmen) Penalty - Scored at 32'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Michael Breij",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Michael Breij (FC Emmen) Yellow Card at 36'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Christian Østergaard",
+        "assist": null,
+        "playerIn": "Christian Østergaard",
+        "playerOut": "Rodney Kongolo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Christian Østergaard (FC Emmen) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "NAC Breda",
+        "isHome": true,
+        "player": "Boyd Lucassen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Boyd Lucassen (NAC Breda) Goal at 52'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "NAC Breda",
+        "isHome": true,
+        "player": "Rio Hillen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Rio Hillen (NAC Breda) Yellow Card at 54'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Alessandro Hojabrpour",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Alessandro Hojabrpour (FC Emmen) Yellow Card at 55'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "NAC Breda",
+        "isHome": true,
+        "player": "Moussa Soumano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Moussa Soumano (NAC Breda) Goal at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Stan Van Manen",
+        "assist": null,
+        "playerIn": "Stan Van Manen",
+        "playerOut": "Mustafa Abdullatif",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Stan Van Manen (FC Emmen) Substitution at 65'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Jack Cooper Love",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Jack Cooper Love (FC Emmen) Goal at 65'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "NAC Breda",
+        "isHome": true,
+        "player": "Maximilien Balard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Maximilien Balard (NAC Breda) Goal at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Freddy Quispel",
+        "assist": null,
+        "playerIn": "Freddy Quispel",
+        "playerOut": "Michael Breij",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Freddy Quispel (FC Emmen) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NAC Breda",
+        "isHome": true,
+        "player": "Mats Seuntjens",
+        "assist": null,
+        "playerIn": "Mats Seuntjens",
+        "playerOut": "Pepijn Reulen",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Mats Seuntjens (NAC Breda) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Luca Denk",
+        "assist": null,
+        "playerIn": "Luca Denk",
+        "playerOut": "Alessandro Hojabrpour",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Luca Denk (FC Emmen) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Daan Lambers",
+        "assist": null,
+        "playerIn": "Daan Lambers",
+        "playerOut": "Luca Everink",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Daan Lambers (FC Emmen) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NAC Breda",
+        "isHome": true,
+        "player": "Paul Gladon",
+        "assist": null,
+        "playerIn": "Paul Gladon",
+        "playerOut": "Moussa Soumano",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Paul Gladon (NAC Breda) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NAC Breda",
+        "isHome": true,
+        "player": "Jayden Candelaria",
+        "assist": null,
+        "playerIn": "Jayden Candelaria",
+        "playerOut": "Fredrik Oldrup Jensen",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Jayden Candelaria (NAC Breda) Substitution at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Emmen",
+        "isHome": false,
+        "player": "Joshua Mukeh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Joshua Mukeh (FC Emmen) Yellow Card at 90'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "NAC Breda",
+        "isHome": true,
+        "player": "Mats Seuntjens",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Mats Seuntjens (NAC Breda) Goal at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.947Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.591Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.591Z"
 }

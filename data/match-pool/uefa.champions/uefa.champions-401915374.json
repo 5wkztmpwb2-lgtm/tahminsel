@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.377Z",
+    "fetchedAt": "2026-11-30T05:50:48.807Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "160",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "AS Roma",
+        "player": "Daniele Ghilardi",
+        "playerId": "340705",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Mario Hermoso",
+        "assist": "Matìas Soulè",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Goal! Paris Saint Germain 0, Roma 1. Mario Hermoso (Roma) left footed shot from the centre of the box to the centre of the goal. Assisted by Matías Soulé."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Illia Zabarnyi",
+        "assist": "Senny Mayulu",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Goal! Paris Saint Germain 1, Roma 1. Illia Zabarnyi (Paris Saint Germain) header from the right side of the six yard box to the top right corner. Assisted by Senny Mayulu with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Gianluca Mancini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Gianluca Mancini (Roma) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Warren Zaïre-Emery",
+        "assist": null,
+        "playerIn": "Warren Zaïre-Emery",
+        "playerOut": "Nuno Mendes",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Warren Zaïre-Emery replaces Nuno Mendes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Ousmane Dembélé",
+        "assist": null,
+        "playerIn": "Ousmane Dembélé",
+        "playerOut": "Ferran Torres",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Ousmane Dembélé replaces Ferran Torres."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Wesley",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Wesley (Roma) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Ousmane Dembélé",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Paris Saint Germain 2, Roma 1. Ousmane Dembélé (Paris Saint Germain) converts the penalty with a right footed shot to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Bryan Cristante",
+        "assist": null,
+        "playerIn": "Bryan Cristante",
+        "playerOut": "Manu Koné",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Roma. Bryan Cristante replaces Manu Koné."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Paulo Dybala",
+        "assist": null,
+        "playerIn": "Paulo Dybala",
+        "playerOut": "Santiago Castro",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Roma. Paulo Dybala replaces Santiago Castro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Daniele Ghilardi",
+        "assist": null,
+        "playerIn": "Daniele Ghilardi",
+        "playerOut": "Gianluca Mancini",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Roma. Daniele Ghilardi replaces Gianluca Mancini."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Donyell Malen",
+        "assist": null,
+        "playerIn": "Donyell Malen",
+        "playerOut": "Nahuel Molina",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Roma. Donyell Malen replaces Nahuel Molina."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Mika Godts",
+        "assist": null,
+        "playerIn": "Mika Godts",
+        "playerOut": "Senny Mayulu",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Mika Godts replaces Senny Mayulu."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Donyell Malen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Goal! Paris Saint Germain 2, Roma 2. Donyell Malen (Roma) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Quentin Ndjantou",
+        "assist": null,
+        "playerIn": "Quentin Ndjantou",
+        "playerOut": "Maghnes Akliouche",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Quentin Ndjantou replaces Maghnes Akliouche."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Lucas Hernández",
+        "assist": null,
+        "playerIn": "Lucas Hernández",
+        "playerOut": "João Neves",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Lucas Hernández replaces João Neves."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Emanuele Lulli",
+        "assist": null,
+        "playerIn": "Emanuele Lulli",
+        "playerOut": "Matìas Soulè",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Roma. Emanuele Lulli replaces Matías Soulé."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.933Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.807Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.807Z"
 }

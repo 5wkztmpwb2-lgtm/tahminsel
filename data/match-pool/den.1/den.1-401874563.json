@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.145Z",
+    "fetchedAt": "2026-11-30T05:50:47.858Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "8118",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Brøndby IF",
+        "player": "Casper Winther",
+        "playerId": "296747",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Sønderjyske Fodbold",
+        "isHome": true,
+        "player": "Jordi Vanlerberghe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Jordi Vanlerberghe (Brøndby IF) Own Goal at 12'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brøndby IF",
+        "isHome": false,
+        "player": "Oliver Villadsen",
+        "assist": null,
+        "playerIn": "Oliver Villadsen",
+        "playerOut": "Christopher Olivier",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Oliver Villadsen (Brøndby IF) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brøndby IF",
+        "isHome": false,
+        "player": "Patrick Mortensen",
+        "assist": null,
+        "playerIn": "Patrick Mortensen",
+        "playerOut": "Marcus Younis",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Patrick Mortensen (Brøndby IF) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sønderjyske Fodbold",
+        "isHome": true,
+        "player": "Lirim Kjamili",
+        "assist": null,
+        "playerIn": "Lirim Kjamili",
+        "playerOut": "Anders Pedersen",
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Lirim Kjamili (Sønderjyske Fodbold) Substitution at 53'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brøndby IF",
+        "isHome": false,
+        "player": "Emmanuel Dennis",
+        "assist": null,
+        "playerIn": "Emmanuel Dennis",
+        "playerOut": "Jacob Ambæk",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Emmanuel Dennis (Brøndby IF) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brøndby IF",
+        "isHome": false,
+        "player": "Mats Köhlert",
+        "assist": null,
+        "playerIn": "Mats Köhlert",
+        "playerOut": "Filip Bundgaard",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Mats Köhlert (Brøndby IF) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sønderjyske Fodbold",
+        "isHome": true,
+        "player": "Anders Hoeg",
+        "assist": null,
+        "playerIn": "Anders Hoeg",
+        "playerOut": "Sefer Emini",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Anders Hoeg (Sønderjyske Fodbold) Substitution at 70'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Brøndby IF",
+        "isHome": false,
+        "player": "Patrick Mortensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Patrick Mortensen (Brøndby IF) Goal at 75'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brøndby IF",
+        "isHome": false,
+        "player": "Mats Köhlert",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Mats Köhlert (Brøndby IF) Yellow Card at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sønderjyske Fodbold",
+        "isHome": true,
+        "player": "Mathias Olesen",
+        "assist": null,
+        "playerIn": "Mathias Olesen",
+        "playerOut": "Ismaïl Seydi",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Mathias Olesen (Sønderjyske Fodbold) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sønderjyske Fodbold",
+        "isHome": true,
+        "player": "Brynjar Bjarnason",
+        "assist": null,
+        "playerIn": "Brynjar Bjarnason",
+        "playerOut": "Mohamed Haidara",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Brynjar Bjarnason (Sønderjyske Fodbold) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brøndby IF",
+        "isHome": false,
+        "player": "Casper Winther",
+        "assist": null,
+        "playerIn": "Casper Winther",
+        "playerOut": "Jordi Vanlerberghe",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Casper Winther (Brøndby IF) Substitution at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sønderjyske Fodbold",
+        "isHome": true,
+        "player": "Pachanga Kristensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Pachanga Kristensen (Sønderjyske Fodbold) Yellow Card at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.928Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.858Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.858Z"
 }

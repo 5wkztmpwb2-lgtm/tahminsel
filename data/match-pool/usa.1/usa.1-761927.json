@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.184Z",
+    "fetchedAt": "2026-11-30T05:51:03.841Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9727",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Seattle Sounders FC",
+        "player": "Stuart Hawkins",
+        "playerId": "371080",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Brian White",
+        "assist": "Bruno Caicedo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 1,
+        "clock": "1'",
+        "period": 1,
+        "text": "Goal! Vancouver Whitecaps FC 1, Seattle Sounders FC 0. Brian White (Vancouver Whitecaps FC) header from very close range to the top right corner. Assisted by Bruno Caicedo."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Ryan Gauld",
+        "assist": "Édier Ocampo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Goal! Vancouver Whitecaps FC 2, Seattle Sounders FC 0. Ryan Gauld (Vancouver Whitecaps FC) left footed shot from the centre of the box to the top right corner. Assisted by Édier Ocampo.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Mathías Laborda",
+        "assist": "Ryan Gauld",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Goal! Vancouver Whitecaps FC 3, Seattle Sounders FC 0. Mathías Laborda (Vancouver Whitecaps FC) header from the left side of the six yard box to the bottom right corner. Assisted by Ryan Gauld with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Bruno Caicedo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Bruno Caicedo (Vancouver Whitecaps FC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Seattle Sounders FC",
+        "isHome": false,
+        "player": "Jesús Ferreira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Jesús Ferreira (Seattle Sounders FC) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Seattle Sounders FC",
+        "isHome": false,
+        "player": "Paul Arriola",
+        "assist": null,
+        "playerIn": "Paul Arriola",
+        "playerOut": "Kalani Kossa-Rienzi",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Seattle Sounders FC. Paul Arriola replaces Kalani Kossa-Rienzi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Seattle Sounders FC",
+        "isHome": false,
+        "player": "Sebastian Gomez",
+        "assist": null,
+        "playerIn": "Sebastian Gomez",
+        "playerOut": "Jesús Ferreira",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Seattle Sounders FC. Sebastian Gomez replaces Jesús Ferreira."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Seattle Sounders FC",
+        "isHome": false,
+        "player": "Stuart Hawkins",
+        "assist": null,
+        "playerIn": "Stuart Hawkins",
+        "playerOut": "Nouhou Tolo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Seattle Sounders FC. Stuart Hawkins replaces Nouhou Tolo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Seattle Sounders FC",
+        "isHome": false,
+        "player": "Hassani Dotson",
+        "assist": null,
+        "playerIn": "Hassani Dotson",
+        "playerOut": "Snyder Brunell",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Seattle Sounders FC. Hassani Dotson replaces Snyder Brunell."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Brian White",
+        "assist": "Bruno Caicedo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Vancouver Whitecaps FC 4, Seattle Sounders FC 0. Brian White (Vancouver Whitecaps FC) left footed shot from very close range to the bottom right corner. Assisted by Bruno Caicedo."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Seattle Sounders FC",
+        "isHome": false,
+        "player": "Jordan Morris",
+        "assist": "Albert Rusnák",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Vancouver Whitecaps FC 4, Seattle Sounders FC 1. Jordan Morris (Seattle Sounders FC) right footed shot from the centre of the box to the bottom left corner. Assisted by Albert Rusnák with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Cheick Sabaly",
+        "assist": null,
+        "playerIn": "Cheick Sabaly",
+        "playerOut": "Bruno Caicedo",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Vancouver Whitecaps FC. Cheikh Sabaly replaces Bruno Caicedo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Ranko Veselinovic",
+        "assist": null,
+        "playerIn": "Ranko Veselinovic",
+        "playerOut": "Édier Ocampo",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Vancouver Whitecaps FC. Ranko Veselinovic replaces Édier Ocampo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Kwasi Poku",
+        "assist": null,
+        "playerIn": "Kwasi Poku",
+        "playerOut": "Brian White",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Vancouver Whitecaps FC. Kwasi Poku replaces Brian White."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Aleksa Cvetković",
+        "assist": "Cheick Sabaly",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Goal! Vancouver Whitecaps FC 5, Seattle Sounders FC 1. Aleksa Cvetkovic (Vancouver Whitecaps FC) right footed shot from the centre of the box to the bottom left corner. Assisted by Cheikh Sabaly."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Ralph Priso-Mbongue",
+        "assist": null,
+        "playerIn": "Ralph Priso-Mbongue",
+        "playerOut": "Ryan Gauld",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Vancouver Whitecaps FC. Ralph Priso replaces Ryan Gauld."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Seattle Sounders FC",
+        "isHome": false,
+        "player": "Kim Kee-Hee",
+        "assist": null,
+        "playerIn": "Kim Kee-Hee",
+        "playerOut": "Jordan Morris",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Seattle Sounders FC. Kim Kee-Hee replaces Jordan Morris."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vancouver Whitecaps",
+        "isHome": true,
+        "player": "Mihail Gherasimencov",
+        "assist": null,
+        "playerIn": "Mihail Gherasimencov",
+        "playerOut": "Tate Johnson",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Vancouver Whitecaps FC. Mihail Gherasimencov replaces Tate Johnson."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.841Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.841Z"
 }

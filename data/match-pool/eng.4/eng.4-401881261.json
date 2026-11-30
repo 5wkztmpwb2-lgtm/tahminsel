@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:42.733Z",
+    "fetchedAt": "2026-11-30T05:50:53.157Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "343",
@@ -539,9 +541,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Shrewsbury Town",
+        "player": "Isaac Fletcher",
+        "playerId": "312554",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Dylan Duffy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Dylan Duffy (Chesterfield) Goal at 11'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Joel Randall",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Joel Randall (Chesterfield) Goal at 18'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Shrewsbury Town",
+        "isHome": false,
+        "player": "Kian McMahon-Brown",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Kian McMahon-Brown (Shrewsbury Town) Goal at 33'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Dylan Duffy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Dylan Duffy (Chesterfield) Yellow Card at 35'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Dylan Duffy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Dylan Duffy (Chesterfield) Goal at 37'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shrewsbury Town",
+        "isHome": false,
+        "player": "Thomas Sang",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Thomas Sang (Shrewsbury Town) Yellow Card at 45'+3'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": false,
+        "player": "Michael Golding",
+        "assist": null,
+        "playerIn": "Michael Golding",
+        "playerOut": "Josh Davison",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Michael Golding (Shrewsbury Town) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Ryan Stirk",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Ryan Stirk (Chesterfield) Yellow Card at 53'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Dilan Kumar Markanday",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Dilan Kumar Markanday (Chesterfield) Goal at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Liam Mandeville",
+        "assist": null,
+        "playerIn": "Liam Mandeville",
+        "playerOut": "Dilan Kumar Markanday",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Liam Mandeville (Chesterfield) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Tom Naylor",
+        "assist": null,
+        "playerIn": "Tom Naylor",
+        "playerOut": "Dylan Duffy",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Tom Naylor (Chesterfield) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": false,
+        "player": "Arkell Jude-Boyd",
+        "assist": null,
+        "playerIn": "Arkell Jude-Boyd",
+        "playerOut": "Luca Hoole",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Arkell Jude-Boyd (Shrewsbury Town) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": false,
+        "player": "Joseph Gbode",
+        "assist": null,
+        "playerIn": "Joseph Gbode",
+        "playerOut": "Joshua Ruffels",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Joseph Gbode (Shrewsbury Town) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Josh Koroma",
+        "assist": null,
+        "playerIn": "Josh Koroma",
+        "playerOut": "Louie Marsh",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Josh Koroma (Chesterfield) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Ruel Sotiriou",
+        "assist": null,
+        "playerIn": "Ruel Sotiriou",
+        "playerOut": "Joel Randall",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Ruel Sotiriou (Chesterfield) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": false,
+        "player": "Will Gray",
+        "assist": null,
+        "playerIn": "Will Gray",
+        "playerOut": "Thomas Sang",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Will Gray (Shrewsbury Town) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": false,
+        "player": "Isaac Fletcher",
+        "assist": null,
+        "playerIn": "Isaac Fletcher",
+        "playerOut": "George Lloyd",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Isaac Fletcher (Shrewsbury Town) Substitution at 77'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Jack Simpson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Jack Simpson (Chesterfield) Yellow Card at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shrewsbury Town",
+        "isHome": false,
+        "player": "Michael Golding",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Michael Golding (Shrewsbury Town) Yellow Card at 90'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chesterfield",
+        "isHome": true,
+        "player": "Junior Eccleston",
+        "assist": null,
+        "playerIn": "Junior Eccleston",
+        "playerOut": "Remeao Hutton",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Junior Eccleston (Chesterfield) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.943Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.157Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.157Z"
 }

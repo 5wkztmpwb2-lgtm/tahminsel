@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.807Z",
+    "fetchedAt": "2026-11-30T05:51:07.250Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "266",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "St Mirren",
+        "player": "Declan John",
+        "playerId": "133463",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Joseph Hodge",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Joseph Hodge (Motherwell) Yellow Card at 38'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St Mirren",
+        "isHome": false,
+        "player": "Marcus Fraser",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Marcus Fraser (St Mirren) Yellow Card at 50'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St Mirren",
+        "isHome": false,
+        "player": "Ryan Carr",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Ryan Carr (St Mirren) Yellow Card at 51'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Mirren",
+        "isHome": false,
+        "player": "Jake Young",
+        "assist": null,
+        "playerIn": "Jake Young",
+        "playerOut": "Eseosa Sule",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Jake Young (St Mirren) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Mirren",
+        "isHome": false,
+        "player": "Samuel Ramos",
+        "assist": null,
+        "playerIn": "Samuel Ramos",
+        "playerOut": "Ryan Carr",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Samuel Ramos (St Mirren) Substitution at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Martin Moormann",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Martin Moormann (Motherwell) Yellow Card at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Oscar Priestman",
+        "assist": null,
+        "playerIn": "Oscar Priestman",
+        "playerOut": "Joseph Hodge",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Oscar Priestman (Motherwell) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Regan Charles-Cook",
+        "assist": null,
+        "playerIn": "Regan Charles-Cook",
+        "playerOut": "Jardell Kanga",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Regan Charles-Cook (Motherwell) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Mirren",
+        "isHome": false,
+        "player": "Declan John",
+        "assist": null,
+        "playerIn": "Declan John",
+        "playerOut": "Luke Thomas",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Declan John (St Mirren) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Callum Hendry",
+        "assist": null,
+        "playerIn": "Callum Hendry",
+        "playerOut": "Tawanda Maswanhise",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Callum Hendry (Motherwell) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Eythor Bjørgolfsson",
+        "assist": null,
+        "playerIn": "Eythor Bjørgolfsson",
+        "playerOut": "Seb Palmer-Houlden",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Eythor Bjørgolfsson (Motherwell) Substitution at 73'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Lukas Fadinger",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Lukas Fadinger (Motherwell) Penalty - Scored at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St Mirren",
+        "isHome": false,
+        "player": "Chris Mochrie",
+        "assist": null,
+        "playerIn": "Chris Mochrie",
+        "playerOut": "Henry Fieldson",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Chris Mochrie (St Mirren) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St Mirren",
+        "isHome": false,
+        "player": "Alexander Gogic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Alexander Gogic (St Mirren) Yellow Card at 86'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Regan Charles-Cook",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Regan Charles-Cook (Motherwell) Yellow Card at 89'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Emmanuel Longelo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Emmanuel Longelo (Motherwell) Yellow Card at 90'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St Mirren",
+        "isHome": false,
+        "player": "Samuel Ramos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Samuel Ramos (St Mirren) Yellow Card at 90'+1'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St Mirren",
+        "isHome": false,
+        "player": "Killian Phillips",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Killian Phillips (St Mirren) Yellow Card at 90'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": true,
+        "player": "Paul McGinn",
+        "assist": null,
+        "playerIn": "Paul McGinn",
+        "playerOut": "Ibrahim Sa'Id",
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Paul McGinn (Motherwell) Substitution at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.250Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.250Z"
 }

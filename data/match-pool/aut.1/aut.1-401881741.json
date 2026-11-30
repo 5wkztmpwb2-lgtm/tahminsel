@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.885Z",
+    "fetchedAt": "2026-11-30T05:50:44.899Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3759",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "TSV Hartberg",
+        "player": "Luka Maric",
+        "playerId": "190314",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Moegamat Yusuf Maart",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Moegamat Yusuf Maart (SV Josko Ried) Yellow Card at 21'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Youba Diarra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Youba Diarra (TSV Hartberg) Yellow Card at 34'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Andreas Leitner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Andreas Leitner (SV Josko Ried) Yellow Card at 40'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Konstantin Schopp",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Konstantin Schopp (TSV Hartberg) Yellow Card at 40'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Martin Rasner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Martin Rasner (SV Josko Ried) Yellow Card at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Niama Sissoko",
+        "assist": null,
+        "playerIn": "Niama Sissoko",
+        "playerOut": "Jaeden Rhodes",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Niama Sissoko (SV Josko Ried) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Jed Drew",
+        "assist": null,
+        "playerIn": "Jed Drew",
+        "playerOut": "Angelo Gattermayer",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Jed Drew (TSV Hartberg) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Tobias Kainz",
+        "assist": null,
+        "playerIn": "Tobias Kainz",
+        "playerOut": "Youba Diarra",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Tobias Kainz (TSV Hartberg) Substitution at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Philipp Pomer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Philipp Pomer (SV Josko Ried) Yellow Card at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Lukas Malicsek",
+        "assist": null,
+        "playerIn": "Lukas Malicsek",
+        "playerOut": "Martin Rasner",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Lukas Malicsek (SV Josko Ried) Substitution at 77'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Oliver Lukic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Oliver Lukic (TSV Hartberg) Yellow Card at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Luca Pazourek",
+        "assist": null,
+        "playerIn": "Luca Pazourek",
+        "playerOut": "Magnus Dalpiaz",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Luca Pazourek (TSV Hartberg) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": false,
+        "player": "Andrija Radulovic",
+        "assist": null,
+        "playerIn": "Andrija Radulovic",
+        "playerOut": "Nikolaus Feldhofer",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Andrija Radulovic (TSV Hartberg) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Evan Eghosa",
+        "assist": null,
+        "playerIn": "Evan Eghosa",
+        "playerOut": "Stefan Schwab",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Evan Eghosa (SV Josko Ried) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Oliver Sorg",
+        "assist": null,
+        "playerIn": "Oliver Sorg",
+        "playerOut": "Isaac Kiese Thelin",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Oliver Sorg (SV Josko Ried) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.899Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.899Z"
 }

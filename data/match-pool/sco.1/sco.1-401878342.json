@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.319Z",
+    "fetchedAt": "2026-11-30T05:50:59.752Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "264",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Motherwell",
+        "player": "Matty Connolly",
+        "playerId": "291429",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Dylan Tait",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Dylan Tait (Dundee United) Yellow Card at 9'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Motherwell",
+        "isHome": false,
+        "player": "Lukas Fadinger",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Lukas Fadinger (Motherwell) Penalty - Scored at 9'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Zachary Sapsford",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Zachary Sapsford (Dundee United) Yellow Card at 11'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Jesse Randall",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Jesse Randall (Dundee United) Goal at 41'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Motherwell",
+        "isHome": false,
+        "player": "Martin Moormann",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Martin Moormann (Motherwell) Yellow Card at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": false,
+        "player": "Regan Charles-Cook",
+        "assist": null,
+        "playerIn": "Regan Charles-Cook",
+        "playerOut": "Jardell Kanga",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Regan Charles-Cook (Motherwell) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": false,
+        "player": "Oscar Priestman",
+        "assist": null,
+        "playerIn": "Oscar Priestman",
+        "playerOut": "Lukas Fadinger",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Oscar Priestman (Motherwell) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Abdoulaye Yoro",
+        "assist": null,
+        "playerIn": "Abdoulaye Yoro",
+        "playerOut": "Daniel Bennie",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Abdoulaye Yoro (Dundee United) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Panutche Camara",
+        "assist": null,
+        "playerIn": "Panutche Camara",
+        "playerOut": "Dylan Tait",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Panutche Camara (Dundee United) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Idjessi Metoko",
+        "assist": null,
+        "playerIn": "Idjessi Metoko",
+        "playerOut": "Zachary Sapsford",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Idjessi Metoko (Dundee United) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": false,
+        "player": "Callum Hendry",
+        "assist": null,
+        "playerIn": "Callum Hendry",
+        "playerOut": "Ibrahim Sa'Id",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Callum Hendry (Motherwell) Substitution at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Motherwell",
+        "isHome": false,
+        "player": "Callum Hendry",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Callum Hendry (Motherwell) Yellow Card at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dundee United",
+        "isHome": true,
+        "player": "Lachlan Rose",
+        "assist": null,
+        "playerIn": "Lachlan Rose",
+        "playerOut": "Lyall Cameron",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Lachlan Rose (Dundee United) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Motherwell",
+        "isHome": false,
+        "player": "Eythor Bjørgolfsson",
+        "assist": null,
+        "playerIn": "Eythor Bjørgolfsson",
+        "playerOut": "Seb Palmer-Houlden",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Eythor Bjørgolfsson (Motherwell) Substitution at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.752Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.752Z"
 }

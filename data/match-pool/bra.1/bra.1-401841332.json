@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:47.422Z",
+    "fetchedAt": "2026-11-30T05:50:43.962Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3457",
@@ -649,9 +651,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Santos",
+        "player": "Philippe Coutinho",
+        "playerId": "130372",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Gonzalo Escobar",
+        "assist": null,
+        "playerIn": "Gonzalo Escobar",
+        "playerOut": "João Alencar",
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Substitution, Santos. Gonzalo Escobar replaces João Alencar because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Willian Arão",
+        "assist": "Neymar",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Vitória 0, Santos 1. Willian Arão (Santos) header from the centre of the box to the top left corner. Assisted by Neymar with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Gabriel Bontempo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Gabriel Bontempo (Santos) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Gonzalo Escobar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Gonzalo Escobar (Santos) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Gabriel Baralhas",
+        "assist": "Renê",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Goal! Vitória 1, Santos 1. Gabriel Baralhas (Vitória) right footed shot from outside the box to the top right corner. Assisted by Renê."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Renato Kayzer",
+        "assist": null,
+        "playerIn": "Renato Kayzer",
+        "playerOut": "Diego Tarzia",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Vitória. Renato Kayzer replaces Diego Tarzia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Zé Vitor",
+        "assist": null,
+        "playerIn": "Zé Vitor",
+        "playerOut": "Caique",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Vitória. Zé Vitor replaces Caíque Gonçalves."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Zé Vitor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Zé Vitor (Vitória) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Neymar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Vitória 1, Santos 2. Neymar (Santos) from a free kick with a right footed shot to the top right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Renato Kayzer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Renato Kayzer (Vitória) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Osvaldo",
+        "assist": null,
+        "playerIn": "Osvaldo",
+        "playerOut": "Erick",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Vitória. Osvaldo replaces Erick."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Marinho",
+        "assist": null,
+        "playerIn": "Marinho",
+        "playerOut": "Matheus",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Vitória. Marinho replaces Matheuzinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Matheusinho",
+        "assist": null,
+        "playerIn": "Matheusinho",
+        "playerOut": "Jamerson",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Vitória. Mateus Silva replaces Jamerson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Christian Oliva",
+        "assist": null,
+        "playerIn": "Christian Oliva",
+        "playerOut": "Arthur",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Santos. Christian Oliva replaces Arthur."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Igor",
+        "assist": null,
+        "playerIn": "Igor",
+        "playerOut": "Gabriel Barbosa",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Santos. Igor Vinícius replaces Gabriel Barbosa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Philippe Coutinho",
+        "assist": null,
+        "playerIn": "Philippe Coutinho",
+        "playerOut": "Rodinei",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Santos. Philippe Coutinho replaces Rodinei."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Neymar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Goal! Vitória 1, Santos 3. Neymar (Santos) converts the penalty with a right footed shot to the top left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Gustavo Henrique",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Gustavo Henrique (Santos) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Benjamín Rollheiser",
+        "assist": null,
+        "playerIn": "Benjamín Rollheiser",
+        "playerOut": "Neymar",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Santos. Benjamín Rollheiser replaces Neymar."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Renê",
+        "assist": "Renato Kayzer",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Goal! Vitória 2, Santos 3. Renê (Vitória) header from very close range to the bottom left corner. Assisted by Renato Kayzer with a headed pass."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.836Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:43.962Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:43.962Z"
 }

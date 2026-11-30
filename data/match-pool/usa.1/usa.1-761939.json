@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.753Z",
+    "fetchedAt": "2026-11-30T05:50:58.579Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "190",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Atlanta United FC",
+        "player": "Jay Fortune",
+        "playerId": "304153",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Red Bull New York",
+        "isHome": true,
+        "player": "Adri Mehmeti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Goal! New York Red Bulls 1, Atlanta United 0. Adri Mehmeti (New York Red Bulls) right footed shot from the right side of the six yard box to the high centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Red Bull New York",
+        "isHome": true,
+        "player": "Cade Cowell",
+        "assist": "Sékou Koné",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Goal! New York Red Bulls 2, Atlanta United 0. Cade Cowell (New York Red Bulls) left footed shot from the centre of the box to the centre of the goal. Assisted by Sekou Kone with a through ball.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlanta United FC",
+        "isHome": false,
+        "player": "Cooper Sanchez",
+        "assist": null,
+        "playerIn": "Cooper Sanchez",
+        "playerOut": "Tristan Muyumba",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Atlanta United. Cooper Sanchez replaces Tristan Muyumba."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlanta United FC",
+        "isHome": false,
+        "player": "Giuliano Galoppo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Giuliano Galoppo (Atlanta United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull New York",
+        "isHome": true,
+        "player": "Rafael Mosquera",
+        "assist": null,
+        "playerIn": "Rafael Mosquera",
+        "playerOut": "Cade Cowell",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, New York Red Bulls. Rafael Mosquera replaces Cade Cowell."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull New York",
+        "isHome": true,
+        "player": "Mijahir Ameth Jiménez Murillo",
+        "assist": null,
+        "playerIn": "Mijahir Ameth Jiménez Murillo",
+        "playerOut": "Jorge Ruvalcaba",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, New York Red Bulls. Mijahir Jiménez replaces Jorge Ruvalcaba."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Red Bull New York",
+        "isHome": true,
+        "player": "Julián Bazán",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Julián Bazán (New York Red Bulls) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlanta United FC",
+        "isHome": false,
+        "player": "Matt Edwards",
+        "assist": null,
+        "playerIn": "Matt Edwards",
+        "playerOut": "Elías Baez",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Atlanta United. Matt Edwards replaces Elías Báez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlanta United FC",
+        "isHome": false,
+        "player": "Jay Fortune",
+        "assist": null,
+        "playerIn": "Jay Fortune",
+        "playerOut": "Giuliano Galoppo",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Atlanta United. Jay Fortune replaces Giuliano Galoppo."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Red Bull New York",
+        "isHome": true,
+        "player": "Jahkeele Marshall-Rutty",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! New York Red Bulls 3, Atlanta United 0. Jahkeele Marshall-Rutty (New York Red Bulls) from a free kick with a right footed shot to the top right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull New York",
+        "isHome": true,
+        "player": "Matthew Dos Santos",
+        "assist": null,
+        "playerIn": "Matthew Dos Santos",
+        "playerOut": "Devin Padelford",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, New York Red Bulls. Matthew Dos Santos replaces Devin Padelford."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull New York",
+        "isHome": true,
+        "player": "Emil Forsberg",
+        "assist": null,
+        "playerIn": "Emil Forsberg",
+        "playerOut": "Adri Mehmeti",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, New York Red Bulls. Emil Forsberg replaces Adri Mehmeti."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlanta United FC",
+        "isHome": false,
+        "player": "Sergio Santos",
+        "assist": null,
+        "playerIn": "Sergio Santos",
+        "playerOut": "Breel Embolo",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Atlanta United. Sérgio Santos replaces Breel Embolo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlanta United FC",
+        "isHome": false,
+        "player": "Luke Brennan",
+        "assist": null,
+        "playerIn": "Luke Brennan",
+        "playerOut": "Miguel Almirón",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Atlanta United. Luke Brennan replaces Miguel Almirón."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Red Bull New York",
+        "isHome": true,
+        "player": "Tim Parker",
+        "assist": null,
+        "playerIn": "Tim Parker",
+        "playerOut": "Sékou Koné",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, New York Red Bulls. Tim Parker replaces Sekou Kone."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.579Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.579Z"
 }

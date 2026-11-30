@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.433Z",
+    "fetchedAt": "2026-11-30T05:50:58.919Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9966",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "São Bernardo",
+        "player": "Mário Sérgio",
+        "playerId": "201721",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": false,
+        "player": "Daniel Davi Simao Roque",
+        "assist": null,
+        "playerIn": "Daniel Davi Simao Roque",
+        "playerOut": "Pedrinho",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Daniel Davi replaces Pedrinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": false,
+        "player": "Breno Ruan Melo Almeida",
+        "assist": null,
+        "playerIn": "Breno Ruan Melo Almeida",
+        "playerOut": "Lucas Fernandes",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Breno Melo replaces Lucas Fernandes."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Bernardo",
+        "isHome": false,
+        "player": "Hugo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Hugo Sanches (São Bernardo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Avaí",
+        "isHome": true,
+        "player": "Luis Eduardo",
+        "assist": null,
+        "playerIn": "Luis Eduardo",
+        "playerOut": "Hyan",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Avaí. Gaspar replaces Hyan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Avaí",
+        "isHome": true,
+        "player": "Kauã Gabriel Pereira Dos Santos",
+        "assist": null,
+        "playerIn": "Kauã Gabriel Pereira Dos Santos",
+        "playerOut": "Luiz Henrique",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Avaí. Kauã Gabriel replaces Luiz Henrique."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Avaí",
+        "isHome": true,
+        "player": "Marcio Vitor",
+        "assist": null,
+        "playerIn": "Marcio Vitor",
+        "playerOut": "Léo Gamalho",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Avaí. Marcio Vitor replaces Léo Gamalho."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "São Bernardo",
+        "isHome": false,
+        "player": "Fabrício Daniel",
+        "assist": "Pará",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Goal! Avaí 0, São Bernardo 1. Fabrício Daniel (São Bernardo) left footed shot from the centre of the box to the high centre of the goal. Assisted by Pará."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Avaí",
+        "isHome": true,
+        "player": "Wallison",
+        "assist": null,
+        "playerIn": "Wallison",
+        "playerOut": "João Vitor",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Avaí. Wallison replaces João Vitor."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": false,
+        "player": "Felipe Garcia",
+        "assist": null,
+        "playerIn": "Felipe Garcia",
+        "playerOut": "Fabrício Daniel",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Felipe Garcia replaces Fabrício Daniel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": false,
+        "player": "Foguinho",
+        "assist": null,
+        "playerIn": "Foguinho",
+        "playerOut": "Eduardo",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Foguinho replaces Dudu Miraíma."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Avaí",
+        "isHome": true,
+        "player": "Pará",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Own Goal by Pará, São Bernardo. Avaí 1, São Bernardo 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Avaí",
+        "isHome": true,
+        "player": "Gabriel Frederico Cipriano",
+        "assist": null,
+        "playerIn": "Gabriel Frederico Cipriano",
+        "playerOut": "Wenderson",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Avaí. Gabriel Cipriano replaces Wenderson."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Avaí",
+        "isHome": true,
+        "player": "Luis Eduardo",
+        "assist": "Marcio Vitor",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Goal! Avaí 2, São Bernardo 1. Gaspar (Avaí) right footed shot from the centre of the box to the bottom right corner. Assisted by Marcio Vitor."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": false,
+        "player": "Daniel Amorim",
+        "assist": null,
+        "playerIn": "Daniel Amorim",
+        "playerOut": "Hugo",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Daniel Amorim replaces Hugo Sanches."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Bernardo",
+        "isHome": false,
+        "player": "Marcão Silva",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Marcão (São Bernardo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Bernardo",
+        "isHome": false,
+        "player": "Breno Ruan Melo Almeida",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Breno Melo (São Bernardo) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.919Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.919Z"
 }

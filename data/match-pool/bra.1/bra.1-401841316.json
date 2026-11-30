@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.266Z",
+    "fetchedAt": "2026-11-30T05:50:54.797Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "874",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Botafogo",
+        "player": "Mateo Ponte",
+        "playerId": "359977",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Kaio",
+        "assist": "Vitinho",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Goal! Corinthians 1, Botafogo 0. Kaio César (Corinthians) left footed shot from the centre of the box to the centre of the goal. Assisted by Vitinho with a cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Memphis Depay",
+        "assist": "Kaio",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Goal! Corinthians 2, Botafogo 0. Memphis Depay (Corinthians) right footed shot from the centre of the box to the bottom left corner. Assisted by Kaio César."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Botafogo",
+        "isHome": false,
+        "player": "Alex Telles",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Alex Telles (Botafogo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": false,
+        "player": "Kaio",
+        "assist": null,
+        "playerIn": "Kaio",
+        "playerOut": "Arthur Chaves",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Kaio Pantaleão replaces Arthur Chaves."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": false,
+        "player": "Paulo Victor",
+        "assist": null,
+        "playerIn": "Paulo Victor",
+        "playerOut": "Alex Telles",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Paulinho replaces Alex Telles."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "André Carrillo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "André Carrillo (Corinthians) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Raniele",
+        "assist": null,
+        "playerIn": "Raniele",
+        "playerOut": "André Carrillo",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Corinthians. Raniele replaces André Carrillo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": false,
+        "player": "Hakim Ziyech",
+        "assist": null,
+        "playerIn": "Hakim Ziyech",
+        "playerOut": "Edenilson",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Hakim Ziyech replaces Edenílson."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Kaio",
+        "assist": "Memphis Depay",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Goal! Corinthians 3, Botafogo 0. Kaio César (Corinthians) left footed shot from the centre of the box to the centre of the goal. Assisted by Memphis Depay."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Botafogo",
+        "isHome": false,
+        "player": "Victor Hugo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Huguinho (Botafogo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": false,
+        "player": "Kauan Toledo",
+        "assist": null,
+        "playerIn": "Kauan Toledo",
+        "playerOut": "Fernando Marçal",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Kauan Toledo replaces Marçal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Kaio",
+        "assist": "Vitinho",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Goal! Corinthians 4, Botafogo 0. Kaio César (Corinthians) right footed shot from the right side of the box to the bottom left corner. Assisted by Vitinho."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Kaio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Kaio César (Corinthians) is shown the yellow card for excessive celebration."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Jesse Lingard",
+        "assist": null,
+        "playerIn": "Jesse Lingard",
+        "playerOut": "Memphis Depay",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Corinthians. Jesse Lingard replaces Memphis Depay."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Alex Santana",
+        "assist": null,
+        "playerIn": "Alex Santana",
+        "playerOut": "Breno Bidon",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Corinthians. Alex Santana replaces Breno Bidon."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Pedro Raúl",
+        "assist": null,
+        "playerIn": "Pedro Raúl",
+        "playerOut": "Matheus Bidu",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Corinthians. Pedro Raul replaces Matheus Bidu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Dieguinho",
+        "assist": null,
+        "playerIn": "Dieguinho",
+        "playerOut": "Kaio",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Corinthians. Dieguinho replaces Kaio César."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": false,
+        "player": "Júnior Santos",
+        "assist": null,
+        "playerIn": "Júnior Santos",
+        "playerOut": "Matheus Martins",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Júnior Santos replaces Matheus Martins."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Raniele",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Raniele (Corinthians) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.946Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.797Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.797Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.530Z",
+    "fetchedAt": "2026-11-30T05:51:05.109Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "620",
@@ -539,9 +541,393 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Molde",
+        "player": "Trent Kone-Doherty",
+        "playerId": "342686",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Jonas Torsvik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 1,
+        "clock": "1'",
+        "period": 1,
+        "text": "Jonas Torsvik (SK Brann) Goal at 1'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Saevar Atli Magnússon",
+        "assist": null,
+        "playerIn": "Saevar Atli Magnússon",
+        "playerOut": "Eggert Aron Gudmundsson",
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Saevar Atli Magnússon (SK Brann) Substitution at 10'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Sander Kilen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Sander Kilen (Molde) Goal at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Saevar Atli Magnússon",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Saevar Atli Magnússon (SK Brann) Yellow Card at 34'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Daniel Daga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Daniel Daga (Molde) Yellow Card at 35'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Fredrik Knudsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "45'+5'",
+        "period": 1,
+        "text": "Fredrik Knudsen (SK Brann) Yellow Card at 45'+5'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Thore Baardsen Pedersen",
+        "assist": null,
+        "playerIn": "Thore Baardsen Pedersen",
+        "playerOut": "Kristian Eriksen",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Thore Baardsen Pedersen (SK Brann) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Mats Daehli",
+        "assist": null,
+        "playerIn": "Mats Daehli",
+        "playerOut": "Daniel Daga",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Mats Daehli (Molde) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Noah Holm",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Noah Holm (SK Brann) Goal at 61'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Kristian Lonebu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Kristian Lonebu (Molde) Penalty - Scored at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Ulrick Mathisen",
+        "assist": null,
+        "playerIn": "Ulrick Mathisen",
+        "playerOut": "Saevar Atli Magnússon",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Ulrick Mathisen (SK Brann) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Leo Cornic",
+        "assist": null,
+        "playerIn": "Leo Cornic",
+        "playerOut": "Jonas Torsvik",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Leo Cornic (SK Brann) Substitution at 69'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Kristall Máni Ingason",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Kristall Máni Ingason (SK Brann) Yellow Card at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Viktor Larsen",
+        "assist": null,
+        "playerIn": "Viktor Larsen",
+        "playerOut": "Martin Linnes",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Viktor Larsen (Molde) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Trent Kone-Doherty",
+        "assist": null,
+        "playerIn": "Trent Kone-Doherty",
+        "playerOut": "Sander Kilen",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Trent Kone-Doherty (Molde) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Jalal Abdulai",
+        "assist": null,
+        "playerIn": "Jalal Abdulai",
+        "playerOut": "Kristian Lonebu",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Jalal Abdulai (Molde) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Vetle Dragsnes",
+        "assist": null,
+        "playerIn": "Vetle Dragsnes",
+        "playerOut": "Joachim Soltvedt",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Vetle Dragsnes (SK Brann) Substitution at 79'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Kristall Máni Ingason",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Kristall Máni Ingason (SK Brann) Goal at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Mathias Løvik",
+        "assist": null,
+        "playerIn": "Mathias Løvik",
+        "playerOut": "Birk Risa",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Mathias Løvik (Molde) Substitution at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Simen Vidtun Nilsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Simen Vidtun Nilsen (SK Brann) Yellow Card at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Mathias Løvik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Mathias Løvik (Molde) Yellow Card at 90'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SK Brann",
+        "isHome": true,
+        "player": "Thore Baardsen Pedersen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Thore Baardsen Pedersen (SK Brann) Yellow Card at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.109Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.109Z"
 }

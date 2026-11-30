@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:47.396Z",
+    "fetchedAt": "2026-11-30T05:50:44.053Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "510",
@@ -539,9 +541,393 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Vålerenga",
+        "player": "Sander Åke Andreas Lønning",
+        "playerId": "3114085",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Henrik Heggheim",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Henrik Heggheim (Viking FK) Goal at 2'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Gianni Stensness",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Gianni Stensness (Viking FK) Goal at 24'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Erik Botheim",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Erik Botheim (Viking FK) Goal at 32'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Gianni Stensness",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Gianni Stensness (Viking FK) Yellow Card at 34'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Henrik Heggheim",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Henrik Heggheim (Viking FK) Goal at 43'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vålerenga",
+        "isHome": false,
+        "player": "Dennis Gjengaar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Dennis Gjengaar (Valerenga) Yellow Card at 45'+3'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Jesper Daland",
+        "assist": null,
+        "playerIn": "Jesper Daland",
+        "playerOut": "Henrik Falchener",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Jesper Daland (Viking FK) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vålerenga",
+        "isHome": false,
+        "player": "Ivan Näsberg",
+        "assist": null,
+        "playerIn": "Ivan Näsberg",
+        "playerOut": "Magnus Westergaard",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Ivan Näsberg (Valerenga) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vålerenga",
+        "isHome": false,
+        "player": "Gabriel Oddvar Opsahl",
+        "assist": null,
+        "playerIn": "Gabriel Oddvar Opsahl",
+        "playerOut": "Fidele Brice Ambina",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Gabriel Oddvar Opsahl (Valerenga) Substitution at 62'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Erik Botheim",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Erik Botheim (Viking FK) Goal at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Niklas Fuglestad",
+        "assist": null,
+        "playerIn": "Niklas Fuglestad",
+        "playerOut": "Henrik Heggheim",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Niklas Fuglestad (Viking FK) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Simen Kvia-Egeskog",
+        "assist": null,
+        "playerIn": "Simen Kvia-Egeskog",
+        "playerOut": "Kristoffer Askildsen",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Simen Kvia-Egeskog (Viking FK) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vålerenga",
+        "isHome": false,
+        "player": "Håkon Sjåtil",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Håkon Sjåtil (Valerenga) Yellow Card at 73'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Gianni Stensness",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Gianni Stensness (Viking FK) Goal at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vålerenga",
+        "isHome": false,
+        "player": "Mohamed El Fezani",
+        "assist": null,
+        "playerIn": "Mohamed El Fezani",
+        "playerOut": "Gabriel Rajkovic",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Mohamed El Fezani (Valerenga) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vålerenga",
+        "isHome": false,
+        "player": "Odin Holm",
+        "assist": null,
+        "playerIn": "Odin Holm",
+        "playerOut": "Ghayas Zahid",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Odin Holm (Valerenga) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vålerenga",
+        "isHome": false,
+        "player": "Havard Nielsen",
+        "assist": null,
+        "playerIn": "Havard Nielsen",
+        "playerOut": "Lucas Haren",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Havard Nielsen (Valerenga) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Veton Berisha",
+        "assist": null,
+        "playerIn": "Veton Berisha",
+        "playerOut": "Zlatko Tripic",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Veton Berisha (Viking FK) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Romano Postema",
+        "assist": null,
+        "playerIn": "Romano Postema",
+        "playerOut": "Henrik Bjørdal",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Romano Postema (Viking FK) Substitution at 87'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vålerenga",
+        "isHome": false,
+        "player": "Havard Nielsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Havard Nielsen (Valerenga) Goal at 90'+2'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vålerenga",
+        "isHome": false,
+        "player": "Havard Nielsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Havard Nielsen (Valerenga) Goal at 90'+4'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viking FK",
+        "isHome": true,
+        "player": "Veton Berisha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Veton Berisha (Viking FK) Goal at 90'+6'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.836Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.053Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.053Z"
 }

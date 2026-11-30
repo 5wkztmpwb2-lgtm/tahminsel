@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.272Z",
+    "fetchedAt": "2026-11-30T05:50:59.750Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "334",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Lincoln City",
+        "player": "Ryley Towler",
+        "playerId": "306847",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lincoln City",
+        "isHome": false,
+        "player": "Conor McGrandles",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 1,
+        "clock": "1'",
+        "period": 1,
+        "text": "Conor McGrandles (Lincoln City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Queens Park Rangers",
+        "isHome": true,
+        "player": "Paul Smyth",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Paul Smyth (Queens Park Rangers) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Queens Park Rangers",
+        "isHome": true,
+        "player": "Richard Kone",
+        "assist": "Boy Kemper",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Goal! Queens Park Rangers 1, Lincoln City 0. Richard Kone (Queens Park Rangers) header from the centre of the box to the bottom right corner. Assisted by Boy Kemper with a headed pass."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lincoln City",
+        "isHome": false,
+        "player": "Dom Jefferies",
+        "assist": "Freddie Draper",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Goal! Queens Park Rangers 1, Lincoln City 1. Dom Jefferies (Lincoln City) right footed shot from the centre of the box to the bottom left corner. Assisted by Freddie Draper following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lincoln City",
+        "isHome": false,
+        "player": "Yunus Konak",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Yunus Konak (Lincoln City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln City",
+        "isHome": false,
+        "player": "Robert Street",
+        "assist": null,
+        "playerIn": "Robert Street",
+        "playerOut": "Mikkel Ladefoged",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Lincoln City. Rob Street replaces Mikkel Ladefoged."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Queens Park Rangers",
+        "isHome": true,
+        "player": "Ilias Chair",
+        "assist": null,
+        "playerIn": "Ilias Chair",
+        "playerOut": "Harvey Vale",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Queens Park Rangers. Ilias Chair replaces Harvey Vale."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Queens Park Rangers",
+        "isHome": true,
+        "player": "Karamoko Dembele",
+        "assist": null,
+        "playerIn": "Karamoko Dembele",
+        "playerOut": "Kwame Poku",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Queens Park Rangers. Karamoko Dembélé replaces Kwame Poku."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Queens Park Rangers",
+        "isHome": true,
+        "player": "Dennis Cirkin",
+        "assist": null,
+        "playerIn": "Dennis Cirkin",
+        "playerOut": "Boy Kemper",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Queens Park Rangers. Dennis Cirkin replaces Boy Kemper."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln City",
+        "isHome": false,
+        "player": "Tom Bayliss",
+        "assist": null,
+        "playerIn": "Tom Bayliss",
+        "playerOut": "Yunus Konak",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Lincoln City. Tom Bayliss replaces Yunus Konak."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln City",
+        "isHome": false,
+        "player": "Thomas Hamer",
+        "assist": null,
+        "playerIn": "Thomas Hamer",
+        "playerOut": "Recco Hackett-Fairchild",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Lincoln City. Tom Hamer replaces Reeco Hackett."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Queens Park Rangers",
+        "isHome": true,
+        "player": "Koki Saito",
+        "assist": null,
+        "playerIn": "Koki Saito",
+        "playerOut": "Paul Smyth",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Queens Park Rangers. Koki Saito replaces Paul Smyth."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Queens Park Rangers",
+        "isHome": true,
+        "player": "Justin Obikwu",
+        "assist": null,
+        "playerIn": "Justin Obikwu",
+        "playerOut": "Richard Kone",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Queens Park Rangers. Justin Obikwu replaces Richard Kone."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Queens Park Rangers",
+        "isHome": true,
+        "player": "Glen Kamara",
+        "assist": "Ilias Chair",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Goal! Queens Park Rangers 2, Lincoln City 1. Glen Kamara (Queens Park Rangers) left footed shot from the centre of the box to the bottom left corner. Assisted by Ilias Chair."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln City",
+        "isHome": false,
+        "player": "Isaac Olaofe",
+        "assist": null,
+        "playerIn": "Isaac Olaofe",
+        "playerOut": "Dom Jefferies",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Lincoln City. Isaac Olaofe replaces Dom Jefferies."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln City",
+        "isHome": false,
+        "player": "Chiedozie Ogbene",
+        "assist": null,
+        "playerIn": "Chiedozie Ogbene",
+        "playerOut": "Daniel Oyegoke",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Lincoln City. Chiedozie Ogbene replaces Daniel Oyegoke."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Queens Park Rangers",
+        "isHome": true,
+        "player": "Dennis Cirkin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Dennis Cirkin (Queens Park Rangers) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.750Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.750Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.654Z",
+    "fetchedAt": "2026-11-30T05:50:50.574Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "97",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Málaga",
+        "player": "Izan Merino",
+        "playerId": "371564",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Ante Budimir",
+        "assist": "Valentin Rosier",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Goal! Osasuna 1, Malaga 0. Ante Budimir (Osasuna) header from the centre of the box to the bottom left corner. Assisted by Valentin Rosier with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Alejandro Catena",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Alejandro Catena (Osasuna) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Málaga",
+        "isHome": false,
+        "player": "Ramón Enríquez",
+        "assist": null,
+        "playerIn": "Ramón Enríquez",
+        "playerOut": "Rafa Rodríguez",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Malaga. Ramón Enríquez replaces Rafa Rodríguez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Málaga",
+        "isHome": false,
+        "player": "Carlos Puga",
+        "assist": null,
+        "playerIn": "Carlos Puga",
+        "playerOut": "Álex Pastor",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Malaga. Carlos Puga replaces Álex Pastor."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Málaga",
+        "isHome": false,
+        "player": "Daniel Lorenzo",
+        "assist": null,
+        "playerIn": "Daniel Lorenzo",
+        "playerOut": "Joaquín Muñoz",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Malaga. Dani Lorenzo replaces Joaquín Muñoz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Asier Osambela",
+        "assist": null,
+        "playerIn": "Asier Osambela",
+        "playerOut": "Aimar Oroz",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Asier Osambela replaces Aimar Oroz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Raúl Moro",
+        "assist": null,
+        "playerIn": "Raúl Moro",
+        "playerOut": "Enrique Barja",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Raúl Moro replaces Kike Barja."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Asier Osambela",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Asier Osambela (Osasuna) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Iker Muñoz",
+        "assist": null,
+        "playerIn": "Iker Muñoz",
+        "playerOut": "Rubén García",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Iker Muñoz replaces Rubén García."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Lucas Torró",
+        "assist": null,
+        "playerIn": "Lucas Torró",
+        "playerOut": "Moi Gómez",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Lucas Torró replaces Moi Gómez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Málaga",
+        "isHome": false,
+        "player": "Chupete",
+        "assist": null,
+        "playerIn": "Chupete",
+        "playerOut": "Pablo Martínez",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Malaga. Chupe replaces Pablo Martínez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Málaga",
+        "isHome": false,
+        "player": "Juan Cruz",
+        "assist": null,
+        "playerIn": "Juan Cruz",
+        "playerOut": "David Larrubia",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Malaga. Juan Cruz replaces David Larrubia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Raúl García",
+        "assist": null,
+        "playerIn": "Raúl García",
+        "playerOut": "Ante Budimir",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Raúl García replaces Ante Budimir."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Raúl García",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Raúl García (Osasuna) is shown the yellow card."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Alejandro Catena",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Second yellow card to Alejandro Catena (Osasuna) for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.574Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.574Z"
 }

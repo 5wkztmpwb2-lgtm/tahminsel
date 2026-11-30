@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.595Z",
+    "fetchedAt": "2026-11-30T05:50:55.917Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "341",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Grimsby Town",
+        "player": "Harvey Cartwright",
+        "playerId": "306773",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Grimsby Town",
+        "isHome": false,
+        "player": "Andy Cook",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Andy Cook (Grimsby Town) Goal at 21'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Swindon Town",
+        "isHome": true,
+        "player": "Mitchell Clark",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Mitchell Clark (Swindon Town) Yellow Card at 26'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Swindon Town",
+        "isHome": true,
+        "player": "Dan Butler",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Dan Butler (Swindon Town) Yellow Card at 41'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Grimsby Town",
+        "isHome": false,
+        "player": "Iwan Morgan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Iwan Morgan (Grimsby Town) Goal at 43'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swindon Town",
+        "isHome": true,
+        "player": "Ollie Palmer",
+        "assist": null,
+        "playerIn": "Ollie Palmer",
+        "playerOut": "Joseph Snowdon",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Ollie Palmer (Swindon Town) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swindon Town",
+        "isHome": true,
+        "player": "Louis Millard",
+        "assist": null,
+        "playerIn": "Louis Millard",
+        "playerOut": "Joel Mcgregor",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Louis Millard (Swindon Town) Substitution at 45'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Grimsby Town",
+        "isHome": false,
+        "player": "Iwan Morgan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Iwan Morgan (Grimsby Town) Penalty - Scored at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grimsby Town",
+        "isHome": false,
+        "player": "Josh Andrews",
+        "assist": null,
+        "playerIn": "Josh Andrews",
+        "playerOut": "Andy Cook",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Josh Andrews (Grimsby Town) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grimsby Town",
+        "isHome": false,
+        "player": "Charles Vernam",
+        "assist": null,
+        "playerIn": "Charles Vernam",
+        "playerOut": "Sonny Finch",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Charles Vernam (Grimsby Town) Substitution at 64'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Swindon Town",
+        "isHome": true,
+        "player": "Dan Butler",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Dan Butler (Swindon Town) Red Card at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grimsby Town",
+        "isHome": false,
+        "player": "Finley Cartwright",
+        "assist": null,
+        "playerIn": "Finley Cartwright",
+        "playerOut": "Jamie Walker",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Finley Cartwright (Grimsby Town) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swindon Town",
+        "isHome": true,
+        "player": "James Debayo",
+        "assist": null,
+        "playerIn": "James Debayo",
+        "playerOut": "Mitchell Clark",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "James Debayo (Swindon Town) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swindon Town",
+        "isHome": true,
+        "player": "Billy Kirkman",
+        "assist": null,
+        "playerIn": "Billy Kirkman",
+        "playerOut": "Matthew Virtue-Thick",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Billy Kirkman (Swindon Town) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grimsby Town",
+        "isHome": false,
+        "player": "Justin Amaluzor",
+        "assist": null,
+        "playerIn": "Justin Amaluzor",
+        "playerOut": "Iwan Morgan",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Justin Amaluzor (Grimsby Town) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grimsby Town",
+        "isHome": false,
+        "player": "Ryley Reynolds",
+        "assist": null,
+        "playerIn": "Ryley Reynolds",
+        "playerOut": "Mark Shelton",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Ryley Reynolds (Grimsby Town) Substitution at 77'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Grimsby Town",
+        "isHome": false,
+        "player": "Josh Andrews",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Josh Andrews (Grimsby Town) Goal at 82'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Swindon Town",
+        "isHome": true,
+        "player": "Aaron Drinan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Aaron Drinan (Swindon Town) Goal at 85'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.917Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.917Z"
 }

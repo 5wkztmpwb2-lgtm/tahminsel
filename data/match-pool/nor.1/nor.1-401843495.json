@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.877Z",
+    "fetchedAt": "2026-11-30T05:50:44.872Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3039",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Aalesund",
+        "player": "Sander Kartum",
+        "playerId": "312900",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 3
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Marcus Haagensen Reed",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Marcus Haagensen Reed (Aalesund) Goal at 20'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Samuel Leach Holm",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Samuel Leach Holm (Fredrikstad) Goal at 32'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Gabriel Wesseh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Gabriel Wesseh (Fredrikstad) Yellow Card at 47'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Marcus Haagensen Reed",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Marcus Haagensen Reed (Aalesund) Goal at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Paul Ngongo",
+        "assist": null,
+        "playerIn": "Paul Ngongo",
+        "playerOut": "Elias Myrlid",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Paul Ngongo (Aalesund) Substitution at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Isak Gabriel Skotheim",
+        "assist": null,
+        "playerIn": "Isak Gabriel Skotheim",
+        "playerOut": "Elias Hagen",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Isak Gabriel Skotheim (Aalesund) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Sander Kartum",
+        "assist": null,
+        "playerIn": "Sander Kartum",
+        "playerOut": "Endre Osenbroch",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Sander Kartum (Aalesund) Substitution at 57'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Marius Andresen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Marius Andresen (Aalesund) Yellow Card at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Mathias Krisetensen",
+        "assist": null,
+        "playerIn": "Mathias Krisetensen",
+        "playerOut": "Marcus Haagensen Reed",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Mathias Krisetensen (Aalesund) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Simen Rafn",
+        "assist": null,
+        "playerIn": "Simen Rafn",
+        "playerOut": "Liam West",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Simen Rafn (Fredrikstad) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Emil Engqvist",
+        "assist": null,
+        "playerIn": "Emil Engqvist",
+        "playerOut": "Uba Charles",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Emil Engqvist (Aalesund) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Johannes Hummelvoll-Nuñez",
+        "assist": null,
+        "playerIn": "Johannes Hummelvoll-Nuñez",
+        "playerOut": "Henrik Skogvold",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Johannes Hummelvoll-Nuñez (Fredrikstad) Substitution at 79'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Johannes Hummelvoll-Nuñez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Johannes Hummelvoll-Nuñez (Fredrikstad) Penalty - Scored at 83'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Gabriel Wesseh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Gabriel Wesseh (Fredrikstad) Goal at 90'+4'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Mathias Christensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Mathias Christensen (Aalesund) Penalty - Scored at 90'+9'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Samuel Leach Holm",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 101,
+        "clock": "90'+11'",
+        "period": 2,
+        "text": "Samuel Leach Holm (Fredrikstad) Goal at 90'+11'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aalesund",
+        "isHome": false,
+        "player": "Philip Aukland",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 101,
+        "clock": "90'+11'",
+        "period": 2,
+        "text": "Philip Aukland (Aalesund) Yellow Card at 90'+11'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.872Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.872Z"
 }

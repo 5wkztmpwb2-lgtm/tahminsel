@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.677Z",
+    "fetchedAt": "2026-11-30T05:50:51.307Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19972",
@@ -649,9 +651,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Brighton & Hove Albion",
+        "player": "Emilie Joramo",
+        "playerId": "349180",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Mayumi Pacheco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Own Goal by Maz Pacheco, Everton Women. Everton Women 0, Brighton and Hove Albion Women 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Jutta Rantala",
+        "assist": null,
+        "playerIn": "Jutta Rantala",
+        "playerOut": "Noémie Mouchon",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Everton Women. Jutta Rantala replaces Noémie Mouchon."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Olivia Garcia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Olivia Garcia (Brighton and Hove Albion Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Marit Auée",
+        "assist": null,
+        "playerIn": "Marit Auée",
+        "playerOut": "Maelys Mpomé",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Marit Auée replaces Maelys Mpome."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Hannah Cain",
+        "assist": null,
+        "playerIn": "Hannah Cain",
+        "playerOut": "Mayumi Pacheco",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Everton Women. Hannah Cain replaces Maz Pacheco."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Nadia Krezyman",
+        "assist": null,
+        "playerIn": "Nadia Krezyman",
+        "playerOut": "Olivia Garcia",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Nadia Krezyman replaces Olivia Garcia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Olaug Tvedten",
+        "assist": null,
+        "playerIn": "Olaug Tvedten",
+        "playerOut": "Emily Murphy",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Olaug Tvedten replaces Emily Murphy."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Aurora Galli",
+        "assist": null,
+        "playerIn": "Aurora Galli",
+        "playerOut": "Hannah Blundell",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Everton Women. Aurora Galli replaces Hannah Blundell."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Aurora Galli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Aurora Galli (Everton Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Emilie Joramo",
+        "assist": null,
+        "playerIn": "Emilie Joramo",
+        "playerOut": "Lia Wälti",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Emilie Joramo replaces Lia Wälti."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Sophie Peskett",
+        "assist": null,
+        "playerIn": "Sophie Peskett",
+        "playerOut": "Kiko Seike",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Sophie Peskett replaces Kiko Seike."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.938Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.307Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.307Z"
 }

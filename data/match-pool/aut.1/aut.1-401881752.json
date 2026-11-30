@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.728Z",
+    "fetchedAt": "2026-11-30T05:50:58.961Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3759",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "LASK Linz",
+        "player": "Andrés Andrade",
+        "playerId": "189775",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Christoph Lang",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Christoph Lang (LASK Linz) Goal at 3'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Miguel Freckleton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Miguel Freckleton (LASK Linz) Own Goal at 32'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Ante Bajic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Ante Bajic (SV Josko Ried) Goal at 37'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Alemão",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Alemão (LASK Linz) Goal at 39'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Moses Usor",
+        "assist": null,
+        "playerIn": "Moses Usor",
+        "playerOut": "Christoph Lang",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Moses Usor (LASK Linz) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Kasper Jørgensen",
+        "assist": null,
+        "playerIn": "Kasper Jørgensen",
+        "playerOut": "Florian Flecker",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Kasper Jørgensen (LASK Linz) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Samuel Johansen Chukwudi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Samuel Johansen Chukwudi (SV Josko Ried) Yellow Card at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Samuel Adeniran",
+        "assist": null,
+        "playerIn": "Samuel Adeniran",
+        "playerOut": "Sasa Kalajdzic",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Samuel Adeniran (LASK Linz) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Krystof Danek",
+        "assist": null,
+        "playerIn": "Krystof Danek",
+        "playerOut": "Sascha Horvath",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Krystof Danek (LASK Linz) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Lukas Malicsek",
+        "assist": null,
+        "playerIn": "Lukas Malicsek",
+        "playerOut": "Moegamat Yusuf Maart",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Lukas Malicsek (SV Josko Ried) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Joris Boguo",
+        "assist": null,
+        "playerIn": "Joris Boguo",
+        "playerOut": "Ante Bajic",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Joris Boguo (SV Josko Ried) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Evan Eghosa",
+        "assist": null,
+        "playerIn": "Evan Eghosa",
+        "playerOut": "Isaac Kiese Thelin",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Evan Eghosa (SV Josko Ried) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Oliver Sorg",
+        "assist": null,
+        "playerIn": "Oliver Sorg",
+        "playerOut": "Jaeden Rhodes",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Oliver Sorg (SV Josko Ried) Substitution at 88'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Moses Usor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Moses Usor (LASK Linz) Goal at 90'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": true,
+        "player": "Yussef Nasrawe",
+        "assist": null,
+        "playerIn": "Yussef Nasrawe",
+        "playerOut": "Martin Rasner",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Yussef Nasrawe (SV Josko Ried) Substitution at 90'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Daniel Elfadli",
+        "assist": null,
+        "playerIn": "Daniel Elfadli",
+        "playerOut": "Robert Ljubicic",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Daniel Elfadli (LASK Linz) Substitution at 90'+2'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Krystof Danek",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Krystof Danek (LASK Linz) Goal at 90'+5'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.961Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.961Z"
 }

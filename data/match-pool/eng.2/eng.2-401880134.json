@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.830Z",
+    "fetchedAt": "2026-11-30T05:50:46.323Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "374",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Watford",
+        "player": "Daniel Bachmann",
+        "playerId": "197731",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Watford",
+        "isHome": false,
+        "player": "Branimir Mlacic",
+        "assist": null,
+        "playerIn": "Branimir Mlacic",
+        "playerOut": "Soumaila Coulibaly",
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Substitution, Watford. Branimir Mlacic replaces Soumaïla Coulibaly because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Dion Sanderson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Dion Sanderson (Derby County) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Watford",
+        "isHome": false,
+        "player": "Kwadwo Baah",
+        "assist": null,
+        "playerIn": "Kwadwo Baah",
+        "playerOut": "Amin Nabizada",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Watford. Kwadwo Baah replaces Amin Nabizada."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Watford",
+        "isHome": false,
+        "player": "Othmane Maamma",
+        "assist": null,
+        "playerIn": "Othmane Maamma",
+        "playerOut": "Rocco Vata",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Watford. Othmane Maamma replaces Rocco Vata."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Watford",
+        "isHome": false,
+        "player": "Martín Payero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Martín Payero (Watford) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Patrick Agyemang",
+        "assist": null,
+        "playerIn": "Patrick Agyemang",
+        "playerOut": "Lars Jorgen Salvesen",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Derby County. Patrick Agyemang replaces Lars-Jørgen Salvesen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Alex Mowatt",
+        "assist": null,
+        "playerIn": "Alex Mowatt",
+        "playerOut": "Oscar Fraulo",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Derby County. Alex Mowatt replaces Oscar Fraulo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Watford",
+        "isHome": false,
+        "player": "Jack Grieves",
+        "assist": null,
+        "playerIn": "Jack Grieves",
+        "playerOut": "Martín Payero",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Watford. Jack Grieves replaces Martín Payero."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Watford",
+        "isHome": false,
+        "player": "Myron Boadu",
+        "assist": null,
+        "playerIn": "Myron Boadu",
+        "playerOut": "Luca Kjerrumgaard",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Watford. Myron Boadu replaces Luca Kjerrumgaard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Sammie Szmodics",
+        "assist": null,
+        "playerIn": "Sammie Szmodics",
+        "playerOut": "Bobby Clark",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Derby County. Sam Szmodics replaces Bobby Clark."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Watford",
+        "isHome": false,
+        "player": "Kwadwo Baah",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Kwadwo Baah (Watford) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Watford",
+        "isHome": false,
+        "player": "Hector Kyprianou",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Hector Kyprianou (Watford) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Carlton Morris",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Carlton Morris (Derby County) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Mohammed Fuseini",
+        "assist": null,
+        "playerIn": "Mohammed Fuseini",
+        "playerOut": "Ryan Hedges",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Derby County. Mohammed Fuseini replaces Ryan Hedges."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Watford",
+        "isHome": false,
+        "player": "Jack Grieves",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Jack Grieves (Watford) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.926Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.323Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.323Z"
 }

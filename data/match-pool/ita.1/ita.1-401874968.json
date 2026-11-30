@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.716Z",
+    "fetchedAt": "2026-11-30T05:51:04.125Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "113",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Genoa",
+        "player": "Mario Mitaj",
+        "playerId": "306935",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Milutin Osmajic",
+        "assist": "Junior Messias",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Goal! Lecce 0, Genoa 1. Milutin Osmajic (Genoa) right footed shot from the centre of the box to the centre of the goal. Assisted by Junior Messias."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Junior Messias",
+        "assist": "Stephan El Shaarawy",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Goal! Lecce 0, Genoa 2. Junior Messias (Genoa) left footed shot from the left side of the box to the bottom left corner. Assisted by Stephan El Shaarawy."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Lecce",
+        "isHome": true,
+        "player": "Youssef Maleh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Goal! Lecce 1, Genoa 2. Youssef Maleh (Lecce) from a free kick with a left footed shot to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": true,
+        "player": "Mohamed Kaba",
+        "assist": null,
+        "playerIn": "Mohamed Kaba",
+        "playerOut": "Olaf Gorter",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Lecce. Mohamed Kaba replaces Olaf Gorter."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lecce",
+        "isHome": true,
+        "player": "Mohamed Kaba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Mohamed Kaba (Lecce) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": true,
+        "player": "Amar Ahmed",
+        "assist": null,
+        "playerIn": "Amar Ahmed",
+        "playerOut": "Joel Monteiro",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Lecce. Amar Fatah replaces Joël Monteiro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Kingsley Ehizibue",
+        "assist": null,
+        "playerIn": "Kingsley Ehizibue",
+        "playerOut": "Samuel Wiafe",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Genoa. Kingsley Ehizibue replaces Samuel Wiafe."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Vitinha",
+        "assist": null,
+        "playerIn": "Vitinha",
+        "playerOut": "Stephan El Shaarawy",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Genoa. Vítinha replaces Stephan El Shaarawy."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Hamed Traoré",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Hamed Traoré (Genoa) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lecce",
+        "isHome": true,
+        "player": "Jamil Siebert",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Jamil Siebert (Lecce) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": true,
+        "player": "Omri Gandelman",
+        "assist": null,
+        "playerIn": "Omri Gandelman",
+        "playerOut": "Youssef Maleh",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Lecce. Omri Gandelman replaces Youssef Maleh."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": true,
+        "player": "Ali Dembélé",
+        "assist": null,
+        "playerIn": "Ali Dembélé",
+        "playerOut": "Nikola Stulic",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Lecce. Ali Dembélé replaces Nikola Stulic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": true,
+        "player": "Francisco Esteban Sánchez",
+        "assist": null,
+        "playerIn": "Francisco Esteban Sánchez",
+        "playerOut": "Konan N’Dri",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Lecce. Paco Esteban replaces Konan N’Dri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Djibril Sow",
+        "assist": null,
+        "playerIn": "Djibril Sow",
+        "playerOut": "Hamed Traoré",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Genoa. Djibril Sow replaces Hamed Traoré."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Lorenzo Colombo",
+        "assist": null,
+        "playerIn": "Lorenzo Colombo",
+        "playerOut": "Milutin Osmajic",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Genoa. Lorenzo Colombo replaces Milutin Osmajic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Ethan Meichtry",
+        "assist": null,
+        "playerIn": "Ethan Meichtry",
+        "playerOut": "Junior Messias",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Genoa. Ethan Meichtry replaces Junior Messias."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.125Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.125Z"
 }

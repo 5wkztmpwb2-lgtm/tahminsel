@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.364Z",
+    "fetchedAt": "2026-11-30T05:50:54.812Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6273",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Bahia",
+        "player": "Mateo Sanabria",
+        "playerId": "335673",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bahia",
+        "isHome": false,
+        "player": "Kanu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Kanu (Bahia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": true,
+        "player": "Martin Braithwaite",
+        "assist": null,
+        "playerIn": "Martin Braithwaite",
+        "playerOut": "Carlos Vinícius",
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Substitution, Grêmio. Martin Braithwaite replaces Carlos Vinícius because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Grêmio",
+        "isHome": true,
+        "player": "João Pedro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "João Pedro (Grêmio) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bahia",
+        "isHome": false,
+        "player": "Éverton Ribeiro",
+        "assist": null,
+        "playerIn": "Éverton Ribeiro",
+        "playerOut": "Nicolás Acevedo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Bahia. Éverton Ribeiro replaces Nicolás Acevedo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": true,
+        "player": "Filip Krovinovic",
+        "assist": null,
+        "playerIn": "Filip Krovinovic",
+        "playerOut": "Cristian Pavón",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Grêmio. Filip Krovinovic replaces Cristian Pavón."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": true,
+        "player": "José Enamorado",
+        "assist": null,
+        "playerIn": "José Enamorado",
+        "playerOut": "Fabián Balbuena",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Grêmio. José Enamorado replaces Fabián Balbuena."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bahia",
+        "isHome": false,
+        "player": "Alejo Veliz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Alejo Veliz (Bahia) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bahia",
+        "isHome": false,
+        "player": "Ademir",
+        "assist": null,
+        "playerIn": "Ademir",
+        "playerOut": "Rodrigo Nestor",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Bahia. Ademir replaces Rodrigo Nestor."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bahia",
+        "isHome": false,
+        "player": "Michel Araújo",
+        "assist": null,
+        "playerIn": "Michel Araújo",
+        "playerOut": "Jean Lucas",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Bahia. Michel Araújo replaces Jean Lucas."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Grêmio",
+        "isHome": true,
+        "player": "José Enamorado",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "José Enamorado (Grêmio) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": true,
+        "player": "Jovane Cabral",
+        "assist": null,
+        "playerIn": "Jovane Cabral",
+        "playerOut": "Francis Amuzu",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Grêmio. Jovane Cabral replaces Francis Amuzu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": true,
+        "player": "Danilo Barbosa",
+        "assist": null,
+        "playerIn": "Danilo Barbosa",
+        "playerOut": "Erick Noriega",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Grêmio. Danilo Barbosa replaces Erick Noriega."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bahia",
+        "isHome": false,
+        "player": "Caio Alexandre",
+        "assist": null,
+        "playerIn": "Caio Alexandre",
+        "playerOut": "Erick Pulga",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Bahia. Caio Alexandre replaces Erick Pulga."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bahia",
+        "isHome": false,
+        "player": "Román Gómez",
+        "assist": null,
+        "playerIn": "Román Gómez",
+        "playerOut": "Marcos Victor",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Bahia. Román Gómez replaces Marcos Victor."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.946Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.812Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.812Z"
 }

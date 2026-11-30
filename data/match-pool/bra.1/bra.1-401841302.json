@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.792Z",
+    "fetchedAt": "2026-11-30T05:51:00.434Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3457",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Fluminense",
+        "player": "Otávio",
+        "playerId": "201547",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fluminense",
+        "isHome": false,
+        "player": "Jefferson Savarino",
+        "assist": "Agustín Canobbio",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Vitória 0, Fluminense 1. Jefferson Savarino (Fluminense) left footed shot from very close range to the centre of the goal. Assisted by Agustín Canobbio with a cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fluminense",
+        "isHome": false,
+        "player": "Agustín Canobbio",
+        "assist": "Nonato",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Goal! Vitória 0, Fluminense 2. Agustín Canobbio (Fluminense) right footed shot from the centre of the box to the centre of the goal. Assisted by Nonato with a through ball following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Matheusinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Mateus Silva (Vitória) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Lucas",
+        "assist": null,
+        "playerIn": "Lucas",
+        "playerOut": "Caique",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Vitória. Lucas Silva replaces Caíque Gonçalves."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Renato Kayzer",
+        "assist": null,
+        "playerIn": "Renato Kayzer",
+        "playerOut": "Matheus",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Vitória. Renato Kayzer replaces Matheuzinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": false,
+        "player": "Rodrigo Castillo",
+        "assist": null,
+        "playerIn": "Rodrigo Castillo",
+        "playerOut": "Hulk",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Rodrigo Castillo replaces Hulk."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": false,
+        "player": "Ganso",
+        "assist": null,
+        "playerIn": "Ganso",
+        "playerOut": "Luciano Acosta",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Ganso replaces Lucho Acosta."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Alex Bruno Da Costa Lima",
+        "assist": null,
+        "playerIn": "Alex Bruno Da Costa Lima",
+        "playerOut": "Renê",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Vitória. Alex Bruno replaces Renê."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Zé Vitor",
+        "assist": null,
+        "playerIn": "Zé Vitor",
+        "playerOut": "Emmanuel Martínez",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Vitória. Zé Vitor replaces Emmanuel Martínez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": false,
+        "player": "Samuel Xavier",
+        "assist": null,
+        "playerIn": "Samuel Xavier",
+        "playerOut": "Guga",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Samuel Xavier replaces Guga."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": false,
+        "player": "Kevin Serna",
+        "assist": null,
+        "playerIn": "Kevin Serna",
+        "playerOut": "Jefferson Savarino",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Kevin Serna replaces Jefferson Savarino."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Rúben Ismael",
+        "assist": null,
+        "playerIn": "Rúben Ismael",
+        "playerOut": "Matheusinho",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Vitória. Rúben Ismael replaces Mateus Silva."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": false,
+        "player": "Yeferson Soteldo",
+        "assist": null,
+        "playerIn": "Yeferson Soteldo",
+        "playerOut": "Agustín Canobbio",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Yeferson Soteldo replaces Agustín Canobbio."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vitória",
+        "isHome": true,
+        "player": "Lucas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Lucas Silva (Vitória) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fluminense",
+        "isHome": false,
+        "player": "Rodrigo Castillo",
+        "assist": "Nonato",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Goal! Vitória 0, Fluminense 3. Rodrigo Castillo (Fluminense) right footed shot from the centre of the box to the bottom right corner. Assisted by Nonato."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.434Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.434Z"
 }

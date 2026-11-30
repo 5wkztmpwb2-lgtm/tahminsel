@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.362Z",
+    "fetchedAt": "2026-11-30T05:50:59.885Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "124",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "SV Elversberg",
+        "player": "Florian Le Joncour",
+        "playerId": "215035",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 1
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Felix Nmecha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Felix Nmecha (Borussia Dortmund) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Maximilian Beier",
+        "assist": null,
+        "playerIn": "Maximilian Beier",
+        "playerOut": "Carney Chukwuemeka",
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Substitution, Borussia Dortmund. Maximilian Beier replaces Carney Chukwuemeka because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Elversberg",
+        "isHome": false,
+        "player": "Florian Le Joncour",
+        "assist": null,
+        "playerIn": "Florian Le Joncour",
+        "playerOut": "Lukas Finn Pinckert",
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Substitution, Elversberg. Florian Le Joncour replaces Lukas Pinckert because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Felix Nmecha",
+        "assist": "Fábio Silva",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Goal! Borussia Dortmund 1, Elversberg 0. Felix Nmecha (Borussia Dortmund) right footed shot from outside the box to the bottom left corner. Assisted by Fábio Silva."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Fábio Silva",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Fábio Silva (Borussia Dortmund) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Elversberg",
+        "isHome": false,
+        "player": "Lasse Günther",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Lasse Günther (Elversberg) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Julian Ryerson",
+        "assist": null,
+        "playerIn": "Julian Ryerson",
+        "playerOut": "Konstantinos Karetsas",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Borussia Dortmund. Julian Ryerson replaces Konstantinos Karetsas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Elversberg",
+        "isHome": false,
+        "player": "Cole Campbell",
+        "assist": null,
+        "playerIn": "Cole Campbell",
+        "playerOut": "Francis-Ikechukwu Onyeka",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Elversberg. Cole Campbell replaces Francis Onyeka."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Ramy Bensebaini",
+        "assist": null,
+        "playerIn": "Ramy Bensebaini",
+        "playerOut": "Kouakou Gadou",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Borussia Dortmund. Ramy Bensebaini replaces Joane Gadou."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Felix Nmecha",
+        "assist": "Maximilian Beier",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Goal! Borussia Dortmund 2, Elversberg 0. Felix Nmecha (Borussia Dortmund) right footed shot from outside the box to the bottom right corner. Assisted by Maximilian Beier."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Waldemar Anton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Waldemar Anton (Borussia Dortmund) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Elversberg",
+        "isHome": false,
+        "player": "Nicholas Mickelson",
+        "assist": null,
+        "playerIn": "Nicholas Mickelson",
+        "playerOut": "Luca Sirch",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Elversberg. Nicholas Mickelson replaces Luca Sirch."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Elversberg",
+        "isHome": false,
+        "player": "Noel Futkeu",
+        "assist": null,
+        "playerIn": "Noel Futkeu",
+        "playerOut": "Maurice Krattenmacher",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Elversberg. Noel Futkeu replaces Maurice Krattenmacher."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Elversberg",
+        "isHome": false,
+        "player": "Raif Adam",
+        "assist": null,
+        "playerIn": "Raif Adam",
+        "playerOut": "Lasse Günther",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Elversberg. Raif Adam replaces Lasse Günther."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "SV Elversberg",
+        "isHome": false,
+        "player": "Noel Futkeu",
+        "assist": "Florian Le Joncour",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! Borussia Dortmund 2, Elversberg 1. Noel Futkeu (Elversberg) right footed shot from the centre of the box to the bottom left corner. Assisted by Florian Le Joncour following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Ethan Nwaneri",
+        "assist": null,
+        "playerIn": "Ethan Nwaneri",
+        "playerOut": "Fábio Silva",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Borussia Dortmund. Ethan Nwaneri replaces Fábio Silva."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Borussia Dortmund",
+        "isHome": true,
+        "player": "Marcel Sabitzer",
+        "assist": null,
+        "playerIn": "Marcel Sabitzer",
+        "playerOut": "Jobe Bellingham",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Borussia Dortmund. Marcel Sabitzer replaces Jobe Bellingham."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.885Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.885Z"
 }

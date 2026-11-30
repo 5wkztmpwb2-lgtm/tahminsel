@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:42.883Z",
+    "fetchedAt": "2026-11-30T05:50:53.267Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "315",
@@ -539,9 +541,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Walsall",
+        "player": "Courtney Clarke",
+        "playerId": "357834",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Walsall",
+        "isHome": false,
+        "player": "Tai Sodje",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Tai Sodje (Walsall) Yellow Card at 38'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Walsall",
+        "isHome": false,
+        "player": "Isaac Moore",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Isaac Moore (Walsall) Yellow Card at 40'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "York City",
+        "isHome": true,
+        "player": "Hiram Boateng",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Hiram Boateng (York City) Yellow Card at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "York City",
+        "isHome": true,
+        "player": "Joey Grey",
+        "assist": null,
+        "playerIn": "Joey Grey",
+        "playerOut": "Joe Felix",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Joey Grey (York City) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "York City",
+        "isHome": true,
+        "player": "Josh Stones",
+        "assist": null,
+        "playerIn": "Josh Stones",
+        "playerOut": "Alex Hunt",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Josh Stones (York City) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Walsall",
+        "isHome": false,
+        "player": "Courtney Clarke",
+        "assist": null,
+        "playerIn": "Courtney Clarke",
+        "playerOut": "Lewis Simper",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Courtney Clarke (Walsall) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Walsall",
+        "isHome": false,
+        "player": "Andrew Dallas",
+        "assist": null,
+        "playerIn": "Andrew Dallas",
+        "playerOut": "Tai Sodje",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Andrew Dallas (Walsall) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "York City",
+        "isHome": true,
+        "player": "Alex Newby",
+        "assist": null,
+        "playerIn": "Alex Newby",
+        "playerOut": "Hiram Boateng",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Alex Newby (York City) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Walsall",
+        "isHome": false,
+        "player": "Harrison Burke",
+        "assist": null,
+        "playerIn": "Harrison Burke",
+        "playerOut": "Roman Quintyne",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Harrison Burke (Walsall) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "York City",
+        "isHome": true,
+        "player": "Jovan Malcolm",
+        "assist": null,
+        "playerIn": "Jovan Malcolm",
+        "playerOut": "Harry Boyes",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Jovan Malcolm (York City) Substitution at 89'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Walsall",
+        "isHome": false,
+        "player": "Mason Hancock",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Mason Hancock (Walsall) Yellow Card at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.943Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.267Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.267Z"
 }

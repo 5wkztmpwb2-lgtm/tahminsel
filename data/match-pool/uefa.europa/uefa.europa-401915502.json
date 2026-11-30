@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.708Z",
+    "fetchedAt": "2026-11-30T05:50:48.031Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "111",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Omonia Nicosia",
+        "player": "Panagiotis Christoforou",
+        "playerId": "3095852",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Florin Tanase",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Florin Tanase (Omonia Nicosia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Lubomir Satka",
+        "assist": "Muamer Tankovic",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Juventus 0, Omonia Nicosia 1. Lubomír Satka (Omonia Nicosia) header from the right side of the six yard box to the bottom right corner. Assisted by Muamer Tankovic with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Jhon Lucumí",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Jhon Lucumí (Juventus) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Andrea Cambiaso",
+        "assist": "Francisco Conceição",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Goal! Juventus 1, Omonia Nicosia 1. Andrea Cambiaso (Juventus) left footed shot from outside the box to the top left corner. Assisted by Francisco Conceição."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Jeff Ekhator",
+        "assist": "Francisco Conceição",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Goal! Juventus 2, Omonia Nicosia 1. Jeff Ekhator (Juventus) right footed shot from the right side of the box to the centre of the goal. Assisted by Francisco Conceição."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Zeki Çelik",
+        "assist": null,
+        "playerIn": "Zeki Çelik",
+        "playerOut": "Juan Cabal",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Juventus. Zeki Çelik replaces Juan Cabal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Loïs Diony",
+        "assist": null,
+        "playerIn": "Loïs Diony",
+        "playerOut": "Andronikos Kakoulis",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Loïs Diony replaces Andronikos Kakoullis."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Ewandro",
+        "assist": null,
+        "playerIn": "Ewandro",
+        "playerOut": "Florin Tanase",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Ewandro replaces Florin Tanase."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Luuk Brouwers",
+        "assist": null,
+        "playerIn": "Luuk Brouwers",
+        "playerOut": "Panagiotis Andreou",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Luuk Brouwers replaces Panagiotis Andreou."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Jure Balkovec",
+        "assist": null,
+        "playerIn": "Jure Balkovec",
+        "playerOut": "Loïc Négo",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Jure Balkovec replaces Loïc Négo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Teun Koopmeiners",
+        "assist": null,
+        "playerIn": "Teun Koopmeiners",
+        "playerOut": "Douglas Luiz",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Juventus. Teun Koopmeiners replaces Douglas Luiz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Nick Woltemade",
+        "assist": null,
+        "playerIn": "Nick Woltemade",
+        "playerOut": "Jeff Ekhator",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Juventus. Nick Woltemade replaces Jeff Ekhator."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Weston McKennie",
+        "assist": null,
+        "playerIn": "Weston McKennie",
+        "playerOut": "Jhon Lucumí",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Weston McKennie (Juventus) Substitution at 66'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Francisco Conceição",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Goal! Juventus 3, Omonia Nicosia 1. Francisco Conceição (Juventus) left footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Angelos Neophytou",
+        "assist": null,
+        "playerIn": "Angelos Neophytou",
+        "playerOut": "Muamer Tankovic",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Omonia Nicosia. Angelos Neophytou replaces Muamer Tankovic."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Jérémie Boga",
+        "assist": "Andrea Cambiaso",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! Juventus 4, Omonia Nicosia 1. Jérémie Boga (Juventus) right footed shot from outside the box to the top right corner. Assisted by Andrea Cambiaso."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Omonia Nicosia",
+        "isHome": false,
+        "player": "Jure Balkovec",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Jure Balkovec (Omonia Nicosia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": true,
+        "player": "Randal Kolo Muani",
+        "assist": null,
+        "playerIn": "Randal Kolo Muani",
+        "playerOut": "Francisco Conceição",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Juventus. Randal Kolo Muani replaces Francisco Conceição."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.929Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.031Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.031Z"
 }

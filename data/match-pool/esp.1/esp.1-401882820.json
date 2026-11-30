@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:27.629Z",
+    "fetchedAt": "2026-11-30T05:51:07.578Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "1538",
@@ -649,9 +651,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Atlético Madrid",
+        "player": "Robin Le Normand",
+        "playerId": "214888",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Atlético Madrid",
+        "isHome": false,
+        "player": "Alejandro Grimaldo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Goal! Levante 0, Atletico Madrid 1. Alejandro Grimaldo (Atletico Madrid) left footed shot from the left side of the box to the top left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Atlético Madrid",
+        "isHome": false,
+        "player": "Giuliano Simeone",
+        "assist": "Álex Baena",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Levante 0, Atletico Madrid 2. Giuliano Simeone (Atletico Madrid) left footed shot from the centre of the box to the centre of the goal. Assisted by Álex Baena with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Madrid",
+        "isHome": false,
+        "player": "Jonathan David",
+        "assist": null,
+        "playerIn": "Jonathan David",
+        "playerOut": "Lee Kang-In",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Atletico Madrid. Jonathan David replaces Lee Kang-In."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Madrid",
+        "isHome": false,
+        "player": "Alexander Sørloth",
+        "assist": null,
+        "playerIn": "Alexander Sørloth",
+        "playerOut": "Julián Álvarez",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Atletico Madrid. Alexander Sørloth replaces Julián Alvarez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Adrián de la Fuente",
+        "assist": null,
+        "playerIn": "Adrián de la Fuente",
+        "playerOut": "Jeremy Toljan",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Levante. Adrián de la Fuente replaces Jeremy Toljan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Petar Ratkov",
+        "assist": null,
+        "playerIn": "Petar Ratkov",
+        "playerOut": "Dani Requena",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Levante. Petar Ratkov replaces Dani Requena."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Víctor García",
+        "assist": null,
+        "playerIn": "Víctor García",
+        "playerOut": "Etta Eyong",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Levante. Víctor García replaces Karl Etta Eyong."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Orio Rey",
+        "assist": null,
+        "playerIn": "Orio Rey",
+        "playerOut": "Thiago Fernandez",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Levante. Oriol Rey replaces Thiago Fernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Madrid",
+        "isHome": false,
+        "player": "Robin Le Normand",
+        "assist": null,
+        "playerIn": "Robin Le Normand",
+        "playerOut": "Pablo Barrios",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Atletico Madrid. Robin Le Normand replaces Pablo Barrios."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Madrid",
+        "isHome": false,
+        "player": "Ademola Lookman",
+        "assist": null,
+        "playerIn": "Ademola Lookman",
+        "playerOut": "Álex Baena",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Atletico Madrid. Ademola Lookman replaces Álex Baena."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": true,
+        "player": "Marc Santos Gavilán",
+        "assist": null,
+        "playerIn": "Marc Santos Gavilán",
+        "playerOut": "Nacho Pérez",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Levante. Marc Santos replaces Nacho Pérez."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.578Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.578Z"
 }

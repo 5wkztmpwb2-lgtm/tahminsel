@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.933Z",
+    "fetchedAt": "2026-11-30T05:50:49.797Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "432",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Aston Villa",
+        "player": "Ibrahim Mbaye",
+        "playerId": "388522",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Nicolas Jackson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Nicolas Jackson (Aston Villa) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "John McGinn",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "John McGinn (Aston Villa) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Galatasaray",
+        "isHome": true,
+        "player": "Alexey Batrakov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Aleksey Batrakov (Galatasaray) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "João Gomes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "João Gomes (Aston Villa) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Galatasaray",
+        "isHome": true,
+        "player": "Yunus Akgün",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Yunus Akgün (Galatasaray) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Galatasaray",
+        "isHome": true,
+        "player": "Deniz Gül",
+        "assist": null,
+        "playerIn": "Deniz Gül",
+        "playerOut": "Eren Elmali",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Galatasaray. Deniz Gül replaces Eren Elmalı."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Ibrahim Mbaye",
+        "assist": null,
+        "playerIn": "Ibrahim Mbaye",
+        "playerOut": "Alysson",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Ibrahim Mbaye replaces Alysson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Leon Goretzka",
+        "assist": null,
+        "playerIn": "Leon Goretzka",
+        "playerOut": "João Gomes",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Leon Goretzka replaces João Gomes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "George Hemmings",
+        "assist": null,
+        "playerIn": "George Hemmings",
+        "playerOut": "Johan Manzambi",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. George Hemmings replaces Johan Manzambi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Ross Barkley",
+        "assist": null,
+        "playerIn": "Ross Barkley",
+        "playerOut": "John McGinn",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Ross Barkley replaces John McGinn."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Galatasaray",
+        "isHome": true,
+        "player": "Lesley Ugochukwu",
+        "assist": null,
+        "playerIn": "Lesley Ugochukwu",
+        "playerOut": "Mario Lemina",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Galatasaray. Lesley Ugochukwu replaces Mario Lemina because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Galatasaray",
+        "isHome": true,
+        "player": "Gabriel Sara",
+        "assist": null,
+        "playerIn": "Gabriel Sara",
+        "playerOut": "Alexey Batrakov",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Galatasaray. Gabriel Sara replaces Aleksey Batrakov."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Galatasaray",
+        "isHome": true,
+        "player": "Deniz Gül",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Goal! Galatasaray 1, Aston Villa 0. Deniz Gül (Galatasaray) header from very close range to the centre of the goal following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Emiliano Buendía",
+        "assist": null,
+        "playerIn": "Emiliano Buendía",
+        "playerOut": "Boubacar Kamara",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Emiliano Buendía replaces Boubacar Kamara."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Ross Barkley",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Ross Barkley (Aston Villa) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Galatasaray",
+        "isHome": true,
+        "player": "Ilkay Gündogan",
+        "assist": null,
+        "playerIn": "Ilkay Gündogan",
+        "playerOut": "Lucas Torreira",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Galatasaray. Ilkay Gündogan replaces Lucas Torreira because of an injury."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.935Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.797Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.797Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.530Z",
+    "fetchedAt": "2026-11-30T05:51:02.687Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "102",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Paris Saint-Germain",
+        "player": "Warren Zaïre-Emery",
+        "playerId": "345581",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "João Neves",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Goal! Villarreal 0, Paris Saint Germain 1. João Neves (Paris Saint Germain) right footed shot from very close range to the top right corner following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "Désiré Doué",
+        "assist": "Maghnes Akliouche",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Goal! Villarreal 0, Paris Saint Germain 2. Désiré Doué (Paris Saint Germain) right footed shot from the centre of the box to the bottom left corner. Assisted by Maghnes Akliouche."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "Senny Mayulu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Goal! Villarreal 0, Paris Saint Germain 3. Senny Mayulu (Paris Saint Germain) left footed shot from the centre of the box to the top left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "Fabián Ruiz",
+        "assist": "Maghnes Akliouche",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Goal! Villarreal 0, Paris Saint Germain 4. Fabián Ruiz (Paris Saint Germain) left footed shot from the centre of the box to the bottom left corner. Assisted by Maghnes Akliouche."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Villarreal",
+        "isHome": true,
+        "player": "Santi Comesaña",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Santi Comesaña (Villarreal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": true,
+        "player": "Sergi Cardona",
+        "assist": null,
+        "playerIn": "Sergi Cardona",
+        "playerOut": "Nicolas Pépé",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Sergi Cardona replaces Nicolas Pepe."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Villarreal",
+        "isHome": true,
+        "player": "Santiago Mouriño",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Santiago Mouriño (Villarreal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "Fabián Ruiz",
+        "assist": "Vitinha",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Goal! Villarreal 0, Paris Saint Germain 5. Fabián Ruiz (Paris Saint Germain) left footed shot from the centre of the box to the bottom right corner. Assisted by Vitinha following a set piece situation."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "Mika Godts",
+        "assist": null,
+        "playerIn": "Mika Godts",
+        "playerOut": "Senny Mayulu",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Mika Godts replaces Senny Mayulu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "Ferran Torres",
+        "assist": null,
+        "playerIn": "Ferran Torres",
+        "playerOut": "Maghnes Akliouche",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Ferran Torres replaces Maghnes Akliouche."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": true,
+        "player": "Tani Oluwaseyi",
+        "assist": null,
+        "playerIn": "Tani Oluwaseyi",
+        "playerOut": "Carlos Romero",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Tani Oluwaseyi replaces Carlos Romero."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": true,
+        "player": "Georges Mikautadze",
+        "assist": null,
+        "playerIn": "Georges Mikautadze",
+        "playerOut": "Ayoze Pérez",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Georges Mikautadze replaces Ayoze Pérez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": true,
+        "player": "Alberto Moleiro",
+        "assist": null,
+        "playerIn": "Alberto Moleiro",
+        "playerOut": "Santi Comesaña",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Alberto Moleiro replaces Santi Comesaña."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Villarreal",
+        "isHome": true,
+        "player": "Sergi Cardona",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Sergi Cardona (Villarreal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "David Boly",
+        "assist": null,
+        "playerIn": "David Boly",
+        "playerOut": "Achraf Hakimi",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. David Boly replaces Achraf Hakimi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "Quentin Ndjantou",
+        "assist": null,
+        "playerIn": "Quentin Ndjantou",
+        "playerOut": "Désiré Doué",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Quentin Ndjantou replaces Désiré Doué."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "Lucas Beraldo",
+        "assist": null,
+        "playerIn": "Lucas Beraldo",
+        "playerOut": "Vitinha",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Beraldo replaces Vitinha."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "Quentin Ndjantou",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Quentin Ndjantou (Paris Saint Germain) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Villarreal",
+        "isHome": true,
+        "player": "Alberto Moleiro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Alberto Moleiro (Villarreal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Paris Saint-Germain",
+        "isHome": false,
+        "player": "David Boly",
+        "assist": "João Neves",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Goal! Villarreal 0, Paris Saint Germain 6. David Boly (Paris Saint Germain) right footed shot from the right side of the box to the centre of the goal. Assisted by João Neves."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": true,
+        "player": "Pau Navarro",
+        "assist": null,
+        "playerIn": "Pau Navarro",
+        "playerOut": "Alex Freeman",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Pau Navarro replaces Alex Freeman."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.687Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.687Z"
 }

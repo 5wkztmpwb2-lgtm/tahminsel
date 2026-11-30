@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:19.113Z",
+    "fetchedAt": "2026-11-30T05:50:47.026Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20043",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Asteras Tripoli",
+        "player": "Julián Chicco",
+        "playerId": "228395",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Volos NFC",
+        "isHome": true,
+        "player": "Hamza Mendyl",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Hamza Mendyl (Volos NFC) Yellow Card at 19'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Asteras Tripoli",
+        "isHome": false,
+        "player": "Federico Macheda",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Federico Macheda (Asteras Tripoli) Yellow Card at 26'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Volos NFC",
+        "isHome": true,
+        "player": "Quentin Lecoeuche",
+        "assist": null,
+        "playerIn": "Quentin Lecoeuche",
+        "playerOut": "Hamza Mendyl",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Quentin Lecoeuche (Volos NFC) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Volos NFC",
+        "isHome": true,
+        "player": "Matías González",
+        "assist": null,
+        "playerIn": "Matías González",
+        "playerOut": "Dzenis Burnic",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Matías González (Volos NFC) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Volos NFC",
+        "isHome": true,
+        "player": "Jan Hurtado",
+        "assist": null,
+        "playerIn": "Jan Hurtado",
+        "playerOut": "Francesc Regis",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Jan Hurtado (Volos NFC) Substitution at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Volos NFC",
+        "isHome": true,
+        "player": "Georgios Mygas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Georgios Mygas (Volos NFC) Yellow Card at 65'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Volos NFC",
+        "isHome": true,
+        "player": "Vasileios Grosdis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Vasileios Grosdis (Volos NFC) Yellow Card at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Asteras Tripoli",
+        "isHome": false,
+        "player": "Chrysanthos Gezos",
+        "assist": null,
+        "playerIn": "Chrysanthos Gezos",
+        "playerOut": "Giannis Bouzoukis",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Chrysanthos Gezos (Asteras Tripoli) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Asteras Tripoli",
+        "isHome": false,
+        "player": "Antonis Papakanellos",
+        "assist": null,
+        "playerIn": "Antonis Papakanellos",
+        "playerOut": "Benjamin Mgunga-Kimpioka",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Antonis Papakanellos (Asteras Tripoli) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Asteras Tripoli",
+        "isHome": false,
+        "player": "Ricardinho",
+        "assist": null,
+        "playerIn": "Ricardinho",
+        "playerOut": "Federico Macheda",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Ricardinho (Asteras Tripoli) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Volos NFC",
+        "isHome": true,
+        "player": "Hatim Essaoubi",
+        "assist": null,
+        "playerIn": "Hatim Essaoubi",
+        "playerOut": "Derek Agyakwa",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Hatim Essaoubi (Volos NFC) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Asteras Tripoli",
+        "isHome": false,
+        "player": "Adrián Riera",
+        "assist": null,
+        "playerIn": "Adrián Riera",
+        "playerOut": "Bruno Pérez",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Adrián Riera (Asteras Tripoli) Substitution at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Asteras Tripoli",
+        "isHome": false,
+        "player": "Chrysanthos Gezos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Chrysanthos Gezos (Asteras Tripoli) Yellow Card at 89'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Asteras Tripoli",
+        "isHome": false,
+        "player": "Nikos Papadopoulos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Nikos Papadopoulos (Asteras Tripoli) Yellow Card at 90'+2'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Asteras Tripoli",
+        "isHome": false,
+        "player": "Eder Gonzalez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Eder Gonzalez (Asteras Tripoli) Yellow Card at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.761Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.026Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.026Z"
 }

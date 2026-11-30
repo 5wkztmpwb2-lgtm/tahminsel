@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.250Z",
+    "fetchedAt": "2026-11-30T05:50:55.565Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19976",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Liverpool",
+        "player": "Alice Bergström",
+        "playerId": "381832",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Beata Olsson",
+        "assist": "Vivien Endemann",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Goal! Brighton and Hove Albion Women 0, Liverpool Women 1. Beata Olsson (Liverpool Women) right footed shot from the centre of the box to the high centre of the goal. Assisted by Vivien Endemann with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Olaug Tvedten",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Olaug Tvedten (Brighton and Hove Albion Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Cornelia Kapocs",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! Brighton and Hove Albion Women 0, Liverpool Women 2. Cornelia Kapocs (Liverpool Women) right footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Kiko Seike",
+        "assist": null,
+        "playerIn": "Kiko Seike",
+        "playerOut": "Emilie Joramo",
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Kiko Seike replaces Emilie Joramo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Natalia Ramos",
+        "assist": null,
+        "playerIn": "Natalia Ramos",
+        "playerOut": "Mao Itamura",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Liverpool Women. Natalia Ramos replaces Mao Itamura."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Nadia Krezyman",
+        "assist": null,
+        "playerIn": "Nadia Krezyman",
+        "playerOut": "Olaug Tvedten",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Nadia Krezyman replaces Olaug Tvedten."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Lia Wälti",
+        "assist": null,
+        "playerIn": "Lia Wälti",
+        "playerOut": "Gabby George",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Lia Wälti replaces Gabby George."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Beata Olsson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Goal! Brighton and Hove Albion Women 0, Liverpool Women 3. Beata Olsson (Liverpool Women) left footed shot from the right side of the six yard box to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Lily Woodham",
+        "assist": null,
+        "playerIn": "Lily Woodham",
+        "playerOut": "Mari Ward",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Liverpool Women. Lily Woodham replaces Mari Ward."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Marit Auée",
+        "assist": null,
+        "playerIn": "Marit Auée",
+        "playerOut": "Olivia Garcia",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Marit Auée replaces Olivia Garcia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Emily Murphy",
+        "assist": null,
+        "playerIn": "Emily Murphy",
+        "playerOut": "Maelys Mpomé",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion Women. Emily Murphy replaces Maelys Mpome."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Sara Agrez",
+        "assist": null,
+        "playerIn": "Sara Agrez",
+        "playerOut": "Grace Fisk",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Liverpool Women. Sara Agrez replaces Grace Fisk."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Alice Bergström",
+        "assist": null,
+        "playerIn": "Alice Bergström",
+        "playerOut": "Vivien Endemann",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Liverpool Women. Alice Bergström replaces Vivien Endemann."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.947Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.565Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.565Z"
 }

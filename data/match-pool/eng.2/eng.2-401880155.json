@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.972Z",
+    "fetchedAt": "2026-11-30T05:50:53.868Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "381",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Cardiff City",
+        "player": "Troy Perrett",
+        "playerId": "398014",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Norwich City",
+        "isHome": true,
+        "player": "Kenny McLean",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Kenny McLean (Norwich City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Cardiff City",
+        "isHome": false,
+        "player": "Yousef Salech",
+        "assist": "Alex Robertson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! Norwich City 0, Cardiff City 1. Yousef Salech (Cardiff City) left footed shot from the right side of the six yard box to the bottom left corner. Assisted by Alex Robertson with a cross following a set piece situation."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": true,
+        "player": "Sam Field",
+        "assist": null,
+        "playerIn": "Sam Field",
+        "playerOut": "Kenny McLean",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Sam Field replaces Kenny McLean."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Norwich City",
+        "isHome": true,
+        "player": "Paris Maghoma",
+        "assist": "Anthony Musaba",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Norwich City 1, Cardiff City 1. Paris Maghoma (Norwich City) right footed shot from the left side of the box to the bottom right corner. Assisted by Anthony Musaba."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Norwich City",
+        "isHome": true,
+        "player": "Mathias Kvistgaarden",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Goal! Norwich City 2, Cardiff City 1. Mathias Kvistgaarden (Norwich City) right footed shot from the centre of the box to the centre of the goal following a set piece situation."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": true,
+        "player": "Jovon Makama",
+        "assist": null,
+        "playerIn": "Jovon Makama",
+        "playerOut": "Paris Maghoma",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Jovon Makama replaces Paris Maghoma."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": true,
+        "player": "Lucien Mahovo",
+        "assist": null,
+        "playerIn": "Lucien Mahovo",
+        "playerOut": "Anthony Musaba",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Lucien Mahovo replaces Anthony Musaba."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": true,
+        "player": "Oscar Schwartau",
+        "assist": null,
+        "playerIn": "Oscar Schwartau",
+        "playerOut": "Andre Brooks",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Oscar Schwartau replaces Andre Brooks."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": true,
+        "player": "José Córdoba",
+        "assist": null,
+        "playerIn": "José Córdoba",
+        "playerOut": "Harry Darling",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Norwich City. José Córdoba replaces Harry Darling."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cardiff City",
+        "isHome": false,
+        "player": "Joel Colwill",
+        "assist": null,
+        "playerIn": "Joel Colwill",
+        "playerOut": "Chris Willock",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Cardiff City. Joel Colwill replaces Chris Willock."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cardiff City",
+        "isHome": false,
+        "player": "Cian Ashford",
+        "assist": null,
+        "playerIn": "Cian Ashford",
+        "playerOut": "Ollie Tanner",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Cardiff City. Cian Ashford replaces Ollie Tanner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cardiff City",
+        "isHome": false,
+        "player": "David Turnbull",
+        "assist": null,
+        "playerIn": "David Turnbull",
+        "playerOut": "Alex Robertson",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Cardiff City. David Turnbull replaces Alex Robertson."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cardiff City",
+        "isHome": false,
+        "player": "Krystian Bielik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Krystian Bielik (Cardiff City) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.868Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.868Z"
 }

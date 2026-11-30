@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.168Z",
+    "fetchedAt": "2026-11-30T05:50:46.120Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "15784",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Rio Ave",
+        "player": "João Tomé",
+        "playerId": "361902",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Barbero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Barbero (Arouca) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rio Ave",
+        "isHome": false,
+        "player": "Julien Lomboto",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Julien Lomboto (Rio Ave) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rio Ave",
+        "isHome": false,
+        "player": "Nelson Abbey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Nelson Abbey (Rio Ave) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rio Ave",
+        "isHome": false,
+        "player": "Tamble",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Tamble Monteiro (Rio Ave) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Alfonso Trezza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Alfonso Trezza (Arouca) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": false,
+        "player": "Gustavo Mancha",
+        "assist": null,
+        "playerIn": "Gustavo Mancha",
+        "playerOut": "Julien Lomboto",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. Gustavo Mancha replaces Julien Lomboto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": false,
+        "player": "Pedro Amaral",
+        "assist": null,
+        "playerIn": "Pedro Amaral",
+        "playerOut": "Nelson Abbey",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. Pedro Amaral replaces Nelson Abbey."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Lee Hyun-Ju",
+        "assist": null,
+        "playerIn": "Lee Hyun-Ju",
+        "playerOut": "Pablo Gozálbez",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Arouca. Lee Hyun-Ju replaces Pablo Gozálbez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Dylan Nandín",
+        "assist": null,
+        "playerIn": "Dylan Nandín",
+        "playerOut": "Barbero",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Arouca. Dylan Nandín replaces Barbero."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": false,
+        "player": "Jalen Blesa",
+        "assist": null,
+        "playerIn": "Jalen Blesa",
+        "playerOut": "Tamble",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. Jalen Blesa replaces Tamble Monteiro because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": false,
+        "player": "Dario Spikic",
+        "assist": null,
+        "playerIn": "Dario Spikic",
+        "playerOut": "Diogo Bezerra",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. Dario Spikic replaces Diogo Bezerra."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Gabrijel Rukavina",
+        "assist": null,
+        "playerIn": "Gabrijel Rukavina",
+        "playerOut": "Näis Djouahra",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Arouca. Gabriel Rukavina replaces Naïs Djouahra."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Brian Mansilla",
+        "assist": null,
+        "playerIn": "Brian Mansilla",
+        "playerOut": "Alfonso Trezza",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Arouca. Brian Mansilla replaces Alfonso Trezza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": false,
+        "player": "João Tomé",
+        "assist": null,
+        "playerIn": "João Tomé",
+        "playerOut": "Francisco Petrasso",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. João Tomé replaces Francisco Petrasso."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Lee Hyun-Ju",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Lee Hyun-Ju (Arouca) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rio Ave",
+        "isHome": false,
+        "player": "Georgios Liavas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Georgios Liavas (Rio Ave) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.120Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.120Z"
 }

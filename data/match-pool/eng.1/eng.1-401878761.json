@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.098Z",
+    "fetchedAt": "2026-11-30T05:51:06.274Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "367",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Crystal Palace",
+        "player": "Anan Khalaili",
+        "playerId": "332648",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Jean-Philippe Mateta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Jean-Philippe Mateta (Crystal Palace) is shown the red card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tottenham Hotspur",
+        "isHome": true,
+        "player": "Archie Gray",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Archie Gray (Tottenham Hotspur) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Tottenham Hotspur",
+        "isHome": true,
+        "player": "Archie Gray",
+        "assist": "Mohammed Kudus",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Tottenham Hotspur 1, Crystal Palace 0. Archie Gray (Tottenham Hotspur) header from the left side of the six yard box to the bottom right corner. Assisted by Mohammed Kudus with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": true,
+        "player": "Pedro Porro",
+        "assist": null,
+        "playerIn": "Pedro Porro",
+        "playerOut": "Archie Gray",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur. Pedro Porro replaces Archie Gray."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Óscar Mingueza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Óscar Mingueza (Crystal Palace) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Eddie Nketiah",
+        "assist": null,
+        "playerIn": "Eddie Nketiah",
+        "playerOut": "Yéremy Pino",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace. Eddie Nketiah replaces Yéremy Pino."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Anan Khalaili",
+        "assist": null,
+        "playerIn": "Anan Khalaili",
+        "playerOut": "Óscar Mingueza",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace. Anan Khalaili replaces Óscar Mingueza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": true,
+        "player": "Conor Gallagher",
+        "assist": null,
+        "playerIn": "Conor Gallagher",
+        "playerOut": "Dominic Solanke",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur. Conor Gallagher replaces Dominic Solanke."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Tottenham Hotspur",
+        "isHome": true,
+        "player": "Jan Paul van Hecke",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! Tottenham Hotspur 2, Crystal Palace 0. Jan Paul van Hecke (Tottenham Hotspur) header from very close range to the centre of the goal following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": true,
+        "player": "Destiny Udogie",
+        "assist": null,
+        "playerIn": "Destiny Udogie",
+        "playerOut": "Andy Robertson",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur. Destiny Udogie replaces Andy Robertson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": true,
+        "player": "Dejan Kulusevski",
+        "assist": null,
+        "playerIn": "Dejan Kulusevski",
+        "playerOut": "Omar Marmoush",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur. Dejan Kulusevski replaces Omar Marmoush."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Darío Osorio",
+        "assist": null,
+        "playerIn": "Darío Osorio",
+        "playerOut": "Dwight McNeil",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace. Darío Osorio replaces Dwight McNeil."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": true,
+        "player": "Luca Williams-Barnett",
+        "assist": null,
+        "playerIn": "Luca Williams-Barnett",
+        "playerOut": "Mathys Tel",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur. Luca Williams-Barnett replaces Mathys Tel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Will Hughes",
+        "assist": null,
+        "playerIn": "Will Hughes",
+        "playerOut": "Daichi Kamada",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace. Will Hughes replaces Daichi Kamada."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Jefferson Lerma",
+        "assist": null,
+        "playerIn": "Jefferson Lerma",
+        "playerOut": "Adam Wharton",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace. Jefferson Lerma replaces Adam Wharton."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.966Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.274Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.274Z"
 }

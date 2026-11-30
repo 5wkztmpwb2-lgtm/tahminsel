@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.059Z",
+    "fetchedAt": "2026-11-30T05:50:58.188Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2975",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Newell's Old Boys",
+        "player": "Jerónimo Mattar",
+        "playerId": "407376",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 1
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Facundo Suárez",
+        "assist": "Jhon Córdoba",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Goal! Instituto 1, Newell's Old Boys 0. Facundo Suárez (Instituto) left footed shot from very close range to the bottom left corner. Assisted by Jhon Córdoba with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Matías Gallardo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Matías Gallardo (Instituto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Jerónimo Mattar",
+        "assist": null,
+        "playerIn": "Jerónimo Mattar",
+        "playerOut": "Lucas Gómez",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Jerónimo Gómez Mattar replaces Lucas Gómez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Juan Mendez",
+        "assist": null,
+        "playerIn": "Juan Mendez",
+        "playerOut": "Matías Gallardo",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Instituto. Juan Ignacio Méndez replaces Matías Gallardo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Matias Tissera",
+        "assist": null,
+        "playerIn": "Matias Tissera",
+        "playerOut": "Facundo Suárez",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Instituto. Matías Tissera replaces Facundo Suárez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Francisco Scarpeccio",
+        "assist": null,
+        "playerIn": "Francisco Scarpeccio",
+        "playerOut": "Juan Ramírez",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Francisco Scarpeccio replaces Ignacio Ramírez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Facundo Gauch",
+        "assist": null,
+        "playerIn": "Facundo Gauch",
+        "playerOut": "Alan Soñora",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Facundo Guch replaces Alan Soñora."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Walter Núñez",
+        "assist": "Jerónimo Mattar",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Goal! Instituto 1, Newell's Old Boys 1. Walter Núñez (Newell's Old Boys) right footed shot from the centre of the box to the bottom left corner. Assisted by Jerónimo Gómez Mattar."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Matias Fonseca",
+        "assist": null,
+        "playerIn": "Matias Fonseca",
+        "playerOut": "Jonás Acevedo",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Instituto. Matías Fonseca replaces Jonás Acevedo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Nicolás Guerra",
+        "assist": null,
+        "playerIn": "Nicolás Guerra",
+        "playerOut": "Jhon Córdoba",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Instituto. Nicolás Guerra replaces Jhon Córdoba because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Walter Mazzantti",
+        "assist": null,
+        "playerIn": "Walter Mazzantti",
+        "playerOut": "Walter Núñez",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Walter Mazzantti replaces Walter Núñez."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Walter Mazzantti",
+        "assist": "Francisco Scarpeccio",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Goal! Instituto 1, Newell's Old Boys 2. Walter Mazzantti (Newell's Old Boys) right footed shot from a difficult angle on the right to the top right corner. Assisted by Francisco Scarpeccio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Alejo Montero",
+        "assist": null,
+        "playerIn": "Alejo Montero",
+        "playerOut": "Santiago Solari",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Alejo Montero replaces Santiago Solari."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Matias Tissera",
+        "assist": "Diego Sosa",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Goal! Instituto 2, Newell's Old Boys 2. Matías Tissera (Instituto) right footed shot from very close range to the bottom right corner. Assisted by Diego Sosa with a cross."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.188Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.188Z"
 }

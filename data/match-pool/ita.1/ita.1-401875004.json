@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.842Z",
+    "fetchedAt": "2026-11-30T05:50:47.584Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17530",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Bologna",
+        "player": "Matteo Darmian",
+        "playerId": "91873",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Venezia",
+        "isHome": true,
+        "player": "Juan Jesus",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Juan Jesus (Venezia) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bologna",
+        "isHome": false,
+        "player": "Nadir Zortea",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Nadir Zortea (Bologna) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bologna",
+        "isHome": false,
+        "player": "Martin Vitík",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Martin Vitík (Bologna) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Venezia",
+        "isHome": true,
+        "player": "Antoine Hainaut",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Antoine Hainaut (Venezia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bologna",
+        "isHome": false,
+        "player": "Matteo Darmian",
+        "assist": null,
+        "playerIn": "Matteo Darmian",
+        "playerOut": "Martin Vitík",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Bologna. Matteo Darmian replaces Martin Vitík."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bologna",
+        "isHome": false,
+        "player": "Jens Odgaard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Jens Odgaard (Bologna) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bologna",
+        "isHome": false,
+        "player": "Nicolò Cambiaghi",
+        "assist": null,
+        "playerIn": "Nicolò Cambiaghi",
+        "playerOut": "Samuel Mbangula",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Bologna. Nicolò Cambiaghi replaces Samuel Mbangula."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bologna",
+        "isHome": false,
+        "player": "Riccardo Orsolini",
+        "assist": null,
+        "playerIn": "Riccardo Orsolini",
+        "playerOut": "Federico Bernardeschi",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Bologna. Riccardo Orsolini replaces Federico Bernardeschi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": true,
+        "player": "Thorir Johann Helgason",
+        "assist": null,
+        "playerIn": "Thorir Johann Helgason",
+        "playerOut": "Gianluca Busio",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Venezia. Thórir Helgason replaces Gianluca Busio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bologna",
+        "isHome": false,
+        "player": "Roberto Piccoli",
+        "assist": null,
+        "playerIn": "Roberto Piccoli",
+        "playerOut": "Jens Odgaard",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Bologna. Roberto Piccoli replaces Jens Odgaard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": true,
+        "player": "Albion Rrahmani",
+        "assist": null,
+        "playerIn": "Albion Rrahmani",
+        "playerOut": "John Yeboah",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Venezia. Albion Rrahmani replaces John Yeboah."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": true,
+        "player": "Lion Lauberbach",
+        "assist": null,
+        "playerIn": "Lion Lauberbach",
+        "playerOut": "Akor Adams",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Venezia. Lion Lauberbach replaces Akor Adams."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": true,
+        "player": "Armel Bella-Kotchap",
+        "assist": null,
+        "playerIn": "Armel Bella-Kotchap",
+        "playerOut": "Matías Moreno",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Venezia. Armel Bella-Kotchap replaces Matías Moreno."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": true,
+        "player": "Matteo Dagasso",
+        "assist": null,
+        "playerIn": "Matteo Dagasso",
+        "playerOut": "Enrique Perez",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Venezia. Matteo Dagasso replaces Kike Pérez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Venezia",
+        "isHome": true,
+        "player": "Albion Rrahmani",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Albion Rrahmani (Venezia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bologna",
+        "isHome": false,
+        "player": "Marco Libra",
+        "assist": null,
+        "playerIn": "Marco Libra",
+        "playerOut": "Tommaso Pobega",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Bologna. Marco Libra replaces Tommaso Pobega."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.928Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.584Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.584Z"
 }

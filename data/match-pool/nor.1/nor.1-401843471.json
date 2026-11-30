@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.838Z",
+    "fetchedAt": "2026-11-30T05:51:04.340Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "5002",
@@ -539,9 +541,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Kristiansund BK",
+        "player": "Anders Börset",
+        "playerId": "336995",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Marius Elvius",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Marius Elvius (Kristiansund BK) Goal at 3'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Zymer Bytyqi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Zymer Bytyqi (Kristiansund BK) Goal at 6'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Frederik Flex",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Frederik Flex (Kristiansund BK) Yellow Card at 12'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Gustav Christensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Gustav Christensen (Kristiansund BK) Goal at 31'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Victor Halvorsen",
+        "assist": null,
+        "playerIn": "Victor Halvorsen",
+        "playerOut": "Eirik Wichne",
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Victor Halvorsen (Sarpsborg FK) Substitution at 35'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Peter Reinhardsen",
+        "assist": null,
+        "playerIn": "Peter Reinhardsen",
+        "playerOut": "Noa Williams",
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Peter Reinhardsen (Sarpsborg FK) Substitution at 35'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Camil Mmaee",
+        "assist": null,
+        "playerIn": "Camil Mmaee",
+        "playerOut": "Sander Christiansen",
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Camil Mmaee (Sarpsborg FK) Substitution at 35'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Victor Halvorsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Victor Halvorsen (Sarpsborg FK) Goal at 49'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Sondre Sörli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Sondre Sörli (Sarpsborg FK) Penalty - Scored at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Adrian Rønning",
+        "assist": null,
+        "playerIn": "Adrian Rønning",
+        "playerOut": "Zymer Bytyqi",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Adrian Rønning (Kristiansund BK) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Tobias Hammer Svendsen",
+        "assist": null,
+        "playerIn": "Tobias Hammer Svendsen",
+        "playerOut": "Sander Svendsen",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Tobias Hammer Svendsen (Kristiansund BK) Substitution at 65'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Bjørn Inge Utvik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Bjørn Inge Utvik (Sarpsborg FK) Yellow Card at 67'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Syver Skeide",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Syver Skeide (Kristiansund BK) Yellow Card at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Haakon Haugen",
+        "assist": null,
+        "playerIn": "Haakon Haugen",
+        "playerOut": "Gustav Christensen",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Haakon Haugen (Kristiansund BK) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Júlíus Júlíusson",
+        "assist": null,
+        "playerIn": "Júlíus Júlíusson",
+        "playerOut": "Syver Skeide",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Júlíus Júlíusson (Kristiansund BK) Substitution at 77'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Bjørn Inge Utvik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Bjørn Inge Utvik (Sarpsborg FK) Red Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Andreas Nibe Hansen",
+        "assist": null,
+        "playerIn": "Andreas Nibe Hansen",
+        "playerOut": "Anders Hiim",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Andreas Nibe Hansen (Sarpsborg FK) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Ljung Maximilian",
+        "assist": null,
+        "playerIn": "Ljung Maximilian",
+        "playerOut": "Bop Guèye",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Ljung Maximilian (Sarpsborg FK) Substitution at 89'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sarpsborg FK",
+        "isHome": true,
+        "player": "Sondre Sörli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Sondre Sörli (Sarpsborg FK) Yellow Card at 90'+2'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Kristiansund BK",
+        "isHome": false,
+        "player": "Haakon Haugen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Haakon Haugen (Kristiansund BK) Goal at 90'+6'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.340Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.340Z"
 }

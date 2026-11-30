@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.871Z",
+    "fetchedAt": "2026-11-30T05:50:50.292Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "18986",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Cincinnati",
+        "player": "Evander",
+        "playerId": "86436",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 6
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "Patrick Yazbek",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Own Goal by Patrick Yazbek, Nashville SC. Nashville SC 0, FC Cincinnati 1."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "Miles Robinson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Miles Robinson (FC Cincinnati) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "José Andrés Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "José Martínez (FC Cincinnati) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Nashville SC",
+        "isHome": true,
+        "player": "Patrick Yazbek",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Patrick Yazbek (Nashville SC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nashville SC",
+        "isHome": true,
+        "player": "Bryan Acosta",
+        "assist": null,
+        "playerIn": "Bryan Acosta",
+        "playerOut": "Patrick Yazbek",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Nashville SC. Bryan Acosta replaces Patrick Yazbek."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nashville SC",
+        "isHome": true,
+        "player": "Jack Maher",
+        "assist": null,
+        "playerIn": "Jack Maher",
+        "playerOut": "Maxwell Woledzi",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Nashville SC. Jack Maher replaces Maxwell Woledzi because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "Tyrell Malacia",
+        "assist": null,
+        "playerIn": "Tyrell Malacia",
+        "playerOut": "Bryan Ramirez",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, FC Cincinnati. Tyrell Malacia replaces Bryan Ramírez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "Pavel Bucha",
+        "assist": null,
+        "playerIn": "Pavel Bucha",
+        "playerOut": "José Andrés Martínez",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, FC Cincinnati. Pavel Bucha replaces José Martínez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "Tom Barlow",
+        "assist": null,
+        "playerIn": "Tom Barlow",
+        "playerOut": "Evander",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, FC Cincinnati. Tom Barlow replaces Evander."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nashville SC",
+        "isHome": true,
+        "player": "Warren Madrigal",
+        "assist": null,
+        "playerIn": "Warren Madrigal",
+        "playerOut": "Matthew Corcoran",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Nashville SC. Warren Madrigal replaces Matthew Corcoran."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "Kenji Mboma Dem",
+        "assist": null,
+        "playerIn": "Kenji Mboma Dem",
+        "playerOut": "Samuel Gidi",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, FC Cincinnati. Kenji Mboma Dem replaces Samuel Gidi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "Tyrell Malacia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Tyrell Malacia (FC Cincinnati) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "David Doudera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "David Doudera (FC Cincinnati) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nashville SC",
+        "isHome": true,
+        "player": "Shakur Mohammed",
+        "assist": null,
+        "playerIn": "Shakur Mohammed",
+        "playerOut": "Cristian Espinoza",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Nashville SC. Shak Mohammed replaces Cristian Espinoza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nashville SC",
+        "isHome": true,
+        "player": "Alex Muyl",
+        "assist": null,
+        "playerIn": "Alex Muyl",
+        "playerOut": "Reed Baker-Whiting",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Nashville SC. Alex Muyl replaces Reed Baker-Whiting."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "Ayoub Jabbari",
+        "assist": null,
+        "playerIn": "Ayoub Jabbari",
+        "playerOut": "David Doudera",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, FC Cincinnati. Ayoub Jabbari replaces David Doudera."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Cincinnati",
+        "isHome": false,
+        "player": "Ayoub Jabbari",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Ayoub Jabbari (FC Cincinnati) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.936Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.292Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.292Z"
 }

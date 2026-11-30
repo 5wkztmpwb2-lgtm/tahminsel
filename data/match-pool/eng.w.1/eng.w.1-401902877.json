@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:14.994Z",
+    "fetchedAt": "2026-11-30T05:51:05.009Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19968",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Tottenham Hotspur",
+        "player": "Eveliina Summanen",
+        "playerId": "267666",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Matilda Vinberg",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Matilda Vinberg (Tottenham Hotspur Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Oceane Hurtre",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Océane Hurtré (Birmingham City Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Julie Blakstad",
+        "assist": "Cathinka Tandberg",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Goal! Birmingham City Women 0, Tottenham Hotspur Women 1. Julie Blakstad (Tottenham Hotspur Women) left footed shot from the centre of the box to the top left corner. Assisted by Cathinka Tandberg following a set piece situation."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Victoria Pelova",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Victoria Pelova (Tottenham Hotspur Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Lily Crosthwaite",
+        "assist": null,
+        "playerIn": "Lily Crosthwaite",
+        "playerOut": "Suzu Amano",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Birmingham City Women. Lily Crosthwaite replaces Suzu Amano."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Lisa Naalsund",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Lisa Naalsund (Birmingham City Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Olivia Holdt",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Goal! Birmingham City Women 0, Tottenham Hotspur Women 2. Olivia Holdt (Tottenham Hotspur Women) from a free kick with a right footed shot to the top right corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Signe Gaupset",
+        "assist": "Victoria Pelova",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Birmingham City Women 0, Tottenham Hotspur Women 3. Signe Gaupset (Tottenham Hotspur Women) right footed shot from the centre of the box to the bottom left corner. Assisted by Victoria Pelova."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Eveliina Summanen",
+        "assist": null,
+        "playerIn": "Eveliina Summanen",
+        "playerOut": "Signe Gaupset",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur Women. Eveliina Summanen replaces Signe Gaupset."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Kirsty Hanson",
+        "assist": null,
+        "playerIn": "Kirsty Hanson",
+        "playerOut": "Matilda Vinberg",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur Women. Kirsty Hanson replaces Matilda Vinberg."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Neve Herron",
+        "assist": "Oceane Hurtre",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Goal! Birmingham City Women 1, Tottenham Hotspur Women 3. Neve Herron (Birmingham City Women) right footed shot from the right side of the six yard box to the bottom right corner. Assisted by Océane Hurtré with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Wilma Leidhammar",
+        "assist": null,
+        "playerIn": "Wilma Leidhammar",
+        "playerOut": "Lee Geum-Min",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Birmingham City Women. Wilma Leidhammar replaces Lee Geum-Min."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Rebecca Holloway",
+        "assist": null,
+        "playerIn": "Rebecca Holloway",
+        "playerOut": "Shannon Cooke",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Birmingham City Women. Rebecca Holloway replaces Shannon Cooke."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Matilda Nildén",
+        "assist": null,
+        "playerIn": "Matilda Nildén",
+        "playerOut": "Eveliina Summanen",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur Women. Matilda Nildén replaces Eveliina Summanen because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Caitlin Dijkstra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Caitlin Dijkstra (Tottenham Hotspur Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Shekiera Martinez",
+        "assist": null,
+        "playerIn": "Shekiera Martinez",
+        "playerOut": "Cathinka Tandberg",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur Women. Shekiera Martinez replaces Cathinka Tandberg."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Ella Morris",
+        "assist": null,
+        "playerIn": "Ella Morris",
+        "playerOut": "Caitlin Dijkstra",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur Women. Ella Morris replaces Caitlin Dijkstra."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Victoria Pelova",
+        "assist": "Shekiera Martinez",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Goal! Birmingham City Women 1, Tottenham Hotspur Women 4. Victoria Pelova (Tottenham Hotspur Women) left footed shot from the centre of the box to the bottom right corner. Assisted by Shekiera Martinez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Chelsea Cornet",
+        "assist": null,
+        "playerIn": "Chelsea Cornet",
+        "playerOut": "Lisa Naalsund",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Birmingham City Women. Chelsea Cornet replaces Lisa Naalsund."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.009Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.009Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.185Z",
+    "fetchedAt": "2026-11-30T05:50:47.828Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21846",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "SC Rheindorf Altach",
+        "player": "Srdjan Hrstic",
+        "playerId": "360958",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Rodney Elongo-Yombo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Rodney Elongo-Yombo (SC Rheindorf Altach) Goal at 27'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Yann Litawumba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Yann Litawumba (SC Rheindorf Altach) Goal at 44'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Yanis Eisschill",
+        "assist": null,
+        "playerIn": "Yanis Eisschill",
+        "playerOut": "Rodney Elongo-Yombo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Yanis Eisschill (SC Rheindorf Altach) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Jacob Italiano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Jacob Italiano (Grazer AK) Goal at 51'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Anderson Dos Santos Gomes",
+        "assist": null,
+        "playerIn": "Anderson Dos Santos Gomes",
+        "playerOut": "Leon Klassen",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Anderson Dos Santos Gomes (Grazer AK) Substitution at 57'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Benjamin Böckle",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Benjamin Böckle (SC Rheindorf Altach) Yellow Card at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Ousmane Diawara",
+        "assist": null,
+        "playerIn": "Ousmane Diawara",
+        "playerOut": "Srdjan Hrstic",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Ousmane Diawara (SC Rheindorf Altach) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Donovan Pines",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Donovan Pines (Grazer AK) Yellow Card at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Johannes Naschberger",
+        "assist": null,
+        "playerIn": "Johannes Naschberger",
+        "playerOut": "Patrick Greil",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Johannes Naschberger (SC Rheindorf Altach) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Tim Trummer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Tim Trummer (Grazer AK) Yellow Card at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Souleyman Mandey",
+        "assist": null,
+        "playerIn": "Souleyman Mandey",
+        "playerOut": "Tim Trummer",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Souleyman Mandey (Grazer AK) Substitution at 75'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Ousmane Diawara",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Ousmane Diawara (SC Rheindorf Altach) Goal at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Ismaël Guerti",
+        "assist": null,
+        "playerIn": "Ismaël Guerti",
+        "playerOut": "Matthias Gragger",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Ismaël Guerti (Grazer AK) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Vesel Demaku",
+        "assist": null,
+        "playerIn": "Vesel Demaku",
+        "playerOut": "Yann Litawumba",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Vesel Demaku (SC Rheindorf Altach) Substitution at 89'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Grazer AK",
+        "isHome": true,
+        "player": "Alexander Hofleitner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Alexander Hofleitner (Grazer AK) Goal at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.928Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.828Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.828Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:19.401Z",
+    "fetchedAt": "2026-11-30T05:50:44.217Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "442",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Dynamo Makhachkala",
+        "player": "Miro",
+        "playerId": "366012",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 4
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Daler Kuzyaev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Daler Kuzyaev (Dynamo Makhachkala) Goal at 7'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Nikolay Komlichenko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Nikolay Komlichenko (Lokomotiv Moscow) Goal at 31'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Marat Apshatsev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Marat Apshatsev (Dynamo Makhachkala) Yellow Card at 45'+1'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Abdulpasha Dzhabrailov",
+        "assist": null,
+        "playerIn": "Abdulpasha Dzhabrailov",
+        "playerOut": "Marat Apshatsev",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Abdulpasha Dzhabrailov (Dynamo Makhachkala) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Miro",
+        "assist": null,
+        "playerIn": "Miro",
+        "playerOut": "Gamid Agalarov",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Miro (Dynamo Makhachkala) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Andrés Alarcón",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Andrés Alarcón (Dynamo Makhachkala) Yellow Card at 47'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Aleksandr Rudenko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Aleksandr Rudenko (Lokomotiv Moscow) Goal at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Egor Smelov",
+        "assist": null,
+        "playerIn": "Egor Smelov",
+        "playerOut": "Daler Kuzyaev",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Egor Smelov (Dynamo Makhachkala) Substitution at 63'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Maksim Nenakhov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Maksim Nenakhov (Lokomotiv Moscow) Yellow Card at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Daniil Lesovoy",
+        "assist": null,
+        "playerIn": "Daniil Lesovoy",
+        "playerOut": "Nikita Glushkov",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Daniil Lesovoy (Dynamo Makhachkala) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Makhmudjon Makhamadjonov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Makhmudjon Makhamadjonov (Dynamo Makhachkala) Yellow Card at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Nikolay Titkov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Nikolay Titkov (Lokomotiv Moscow) Yellow Card at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Gerzino Nyamsi",
+        "assist": null,
+        "playerIn": "Gerzino Nyamsi",
+        "playerOut": "Maksim Nenakhov",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Gerzino Nyamsi (Lokomotiv Moscow) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Razhab Magomedov",
+        "assist": null,
+        "playerIn": "Razhab Magomedov",
+        "playerOut": "Makhmudjon Makhamadjonov",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Razhab Magomedov (Dynamo Makhachkala) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Zelimkhan Bakaev",
+        "assist": null,
+        "playerIn": "Zelimkhan Bakaev",
+        "playerOut": "Sergei Pinyaev",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Zelimkhan Bakaev (Lokomotiv Moscow) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lokomotiv Moscow",
+        "isHome": true,
+        "player": "Mikhail Shchetinin",
+        "assist": null,
+        "playerIn": "Mikhail Shchetinin",
+        "playerOut": "Aleksandr Rudenko",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Mikhail Shchetinin (Lokomotiv Moscow) Substitution at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.761Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.217Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.217Z"
 }

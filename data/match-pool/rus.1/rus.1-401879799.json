@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:19.311Z",
+    "fetchedAt": "2026-11-30T05:50:44.546Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3850",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Dinamo Moscow",
+        "player": "Viktor Okishor",
+        "playerId": "383160",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dinamo Moscow",
+        "isHome": false,
+        "player": "Juan Jose Cáceres",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Juan Jose Cáceres (Dinamo Moscow) Yellow Card at 50'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Dinamo Moscow",
+        "isHome": false,
+        "player": "Juan Jose Cáceres",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Juan Jose Cáceres (Dinamo Moscow) Red Card at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Mihajlo Banjac",
+        "assist": null,
+        "playerIn": "Mihajlo Banjac",
+        "playerOut": "Kirill Stolbov",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Mihajlo Banjac (Krylia Sovetov) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Islam Chesnokov",
+        "assist": null,
+        "playerIn": "Islam Chesnokov",
+        "playerOut": "Denis Makarov",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Islam Chesnokov (Krylia Sovetov) Substitution at 62'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Islam Chesnokov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Islam Chesnokov (Krylia Sovetov) Yellow Card at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Moscow",
+        "isHome": false,
+        "player": "Leon Zaydenzal",
+        "assist": null,
+        "playerIn": "Leon Zaydenzal",
+        "playerOut": "Arthur Gomes",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Leon Zaydenzal (Dinamo Moscow) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Moscow",
+        "isHome": false,
+        "player": "Iaroslav Gladyshev",
+        "assist": null,
+        "playerIn": "Iaroslav Gladyshev",
+        "playerOut": "Maximiliano Gutiérrez",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Iaroslav Gladyshev (Dinamo Moscow) Substitution at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Maksim Vityugov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Maksim Vityugov (Krylia Sovetov) Yellow Card at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Moscow",
+        "isHome": false,
+        "player": "Viktor Okishor",
+        "assist": null,
+        "playerIn": "Viktor Okishor",
+        "playerOut": "Iaroslav Gladyshev",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Viktor Okishor (Dinamo Moscow) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Dani Fernández",
+        "assist": null,
+        "playerIn": "Dani Fernández",
+        "playerOut": "Nikita Saltykov",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Dani Fernández (Krylia Sovetov) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Vladislav Shitov",
+        "assist": null,
+        "playerIn": "Vladislav Shitov",
+        "playerOut": "Islam Chesnokov",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Vladislav Shitov (Krylia Sovetov) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dinamo Moscow",
+        "isHome": false,
+        "player": "Daniil Fomin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Daniil Fomin (Dinamo Moscow) Yellow Card at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krylia Sovetov",
+        "isHome": true,
+        "player": "Alois Oroz",
+        "assist": null,
+        "playerIn": "Alois Oroz",
+        "playerOut": "Maksim Vityugov",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Alois Oroz (Krylia Sovetov) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.761Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.546Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.546Z"
 }

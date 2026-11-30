@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.461Z",
+    "fetchedAt": "2026-11-30T05:50:51.136Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3997",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Genoa",
+        "player": "Sebastian Otoa",
+        "playerId": "350205",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Milutin Osmajic",
+        "assist": "Hamed Traoré",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Goal! Sassuolo 0, Genoa 1. Milutin Osmajic (Genoa) right footed shot from the centre of the box to the bottom right corner. Assisted by Hamed Traoré with a through ball."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Milutin Osmajic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Goal! Sassuolo 0, Genoa 2. Milutin Osmajic (Genoa) left footed shot from very close range to the bottom right corner following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Kieron Bowie",
+        "assist": null,
+        "playerIn": "Kieron Bowie",
+        "playerOut": "Sebastiano Esposito",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Sassuolo. Kieron Bowie replaces Sebastiano Esposito."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Sulemana",
+        "assist": null,
+        "playerIn": "Sulemana",
+        "playerOut": "Fali Candé",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Sassuolo. Ibrahim Sulemana replaces Fali Candé."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Kristian Thorstvedt",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Kristian Thorstvedt (Sassuolo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Vitinha",
+        "assist": null,
+        "playerIn": "Vitinha",
+        "playerOut": "Tommaso Baldanzi",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Genoa. Vítinha replaces Tommaso Baldanzi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Morten Frendrup",
+        "assist": null,
+        "playerIn": "Morten Frendrup",
+        "playerOut": "Alexsandro Amorim",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Genoa. Morten Frendrup replaces Alex Amorim."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Ethan Meichtry",
+        "assist": null,
+        "playerIn": "Ethan Meichtry",
+        "playerOut": "Junior Messias",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Genoa. Ethan Meichtry replaces Junior Messias."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Benjamín Domínguez",
+        "assist": null,
+        "playerIn": "Benjamín Domínguez",
+        "playerOut": "Nemanja Matic",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Sassuolo. Benja Domínguez replaces Nemanja Matic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Simone Cinquegrano",
+        "assist": null,
+        "playerIn": "Simone Cinquegrano",
+        "playerOut": "Ignace van der Brempt",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Sassuolo. Simone Cinquegrano replaces Ignace Van der Brempt."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Lorenzo Colombo",
+        "assist": null,
+        "playerIn": "Lorenzo Colombo",
+        "playerOut": "Milutin Osmajic",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Genoa. Lorenzo Colombo replaces Milutin Osmajic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genoa",
+        "isHome": false,
+        "player": "Samuel Wiafe",
+        "assist": null,
+        "playerIn": "Samuel Wiafe",
+        "playerOut": "Hamed Traoré",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Genoa. Samuel Wiafe replaces Hamed Traoré."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Josh Doig",
+        "assist": null,
+        "playerIn": "Josh Doig",
+        "playerOut": "Rafael Obrador",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Sassuolo. Josh Doig replaces Rafa Obrador."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.938Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.136Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.136Z"
 }

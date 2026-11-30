@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.698Z",
+    "fetchedAt": "2026-11-30T05:50:57.144Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "8221",
@@ -539,9 +541,211 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Mjällby AIF",
+        "player": "Áki Debes Samuelsen",
+        "playerId": "305836",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": false,
+        "player": "Áki Debes Samuelsen",
+        "assist": null,
+        "playerIn": "Áki Debes Samuelsen",
+        "playerOut": "Mads Enggård",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Áki Debes Samuelsen (Mjällby AIF) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": false,
+        "player": "Romeo Leandersson",
+        "assist": null,
+        "playerIn": "Romeo Leandersson",
+        "playerOut": "Viktor Gustafson",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Romeo Leandersson (Mjällby AIF) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": false,
+        "player": "Martin Agnarsson",
+        "assist": null,
+        "playerIn": "Martin Agnarsson",
+        "playerOut": "Ian Hoffman",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Martin Agnarsson (Mjällby AIF) Substitution at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mjällby AIF",
+        "isHome": false,
+        "player": "Romeo Leandersson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Romeo Leandersson (Mjällby AIF) Yellow Card at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": false,
+        "player": "Jacob Bergstrom",
+        "assist": null,
+        "playerIn": "Jacob Bergstrom",
+        "playerOut": "Ali Youssef",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Jacob Bergstrom (Mjällby AIF) Substitution at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IF Brommapojkarna",
+        "isHome": true,
+        "player": "Oliver Berg",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Oliver Berg (IF Brommapojkarna) Yellow Card at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": true,
+        "player": "Bidemi Amole",
+        "assist": null,
+        "playerIn": "Bidemi Amole",
+        "playerOut": "Anton Kurochkin",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Bidemi Amole (IF Brommapojkarna) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": false,
+        "player": "Teo Helge",
+        "assist": null,
+        "playerIn": "Teo Helge",
+        "playerOut": "Olle Lindberg",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Teo Helge (Mjällby AIF) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": true,
+        "player": "David Isso",
+        "assist": null,
+        "playerIn": "David Isso",
+        "playerOut": "Mads Hansen",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "David Isso (IF Brommapojkarna) Substitution at 88'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.144Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.144Z"
 }

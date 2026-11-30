@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.176Z",
+    "fetchedAt": "2026-11-30T05:51:05.669Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21",
@@ -649,9 +651,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "San Lorenzo",
+        "player": "Ezequiel Herrera",
+        "playerId": "338915",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 4
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Juan Policella",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Juan Cruz Policella (Vélez Sarsfield) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Juan Policella",
+        "assist": "Matías Pellegrini",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! Vélez Sarsfield 1, San Lorenzo 0. Juan Cruz Policella (Vélez Sarsfield) left footed shot from the right side of the six yard box to the high centre of the goal. Assisted by Matías Pellegrini with a cross following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Matías Pellegrini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Vélez Sarsfield 2, San Lorenzo 0. Matías Pellegrini (Vélez Sarsfield) left footed shot from a difficult angle on the left to the top left corner following a corner.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Rodrigo Auzmendi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Rodrigo Auzmendi (San Lorenzo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Matías Pellegrini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Matías Pellegrini (Vélez Sarsfield) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Alexis Cuello",
+        "assist": "Rodrigo Auzmendi",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Goal! Vélez Sarsfield 2, San Lorenzo 1. Alexis Cuello (San Lorenzo) right footed shot from the right side of the box to the bottom left corner. Assisted by Rodrigo Auzmendi with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Martin Rio",
+        "assist": null,
+        "playerIn": "Martin Rio",
+        "playerOut": "Oscar Arias",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, San Lorenzo. Martín Río replaces Nahuel Arias."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "José Devecchi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "José Devecchi (San Lorenzo) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Agustín Ladstatter",
+        "assist": null,
+        "playerIn": "Agustín Ladstatter",
+        "playerOut": "Facundo Gulli",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, San Lorenzo. Agustín Ladstatter replaces Facundo Gulli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Mathías De Ritis",
+        "assist": null,
+        "playerIn": "Mathías De Ritis",
+        "playerOut": "Teo Rodríguez",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, San Lorenzo. Mathías de Ritis replaces Teo Rodríguez Pagano."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Emiliano Amor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Emiliano Amor (San Lorenzo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Rodrigo Auzmendi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! Vélez Sarsfield 2, San Lorenzo 2. Rodrigo Auzmendi (San Lorenzo) right footed shot from very close range to the bottom left corner following a set piece situation."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Elias Gomez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Elías Gómez (Vélez Sarsfield) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Martin Rio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Martín Río (San Lorenzo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Diego Valdés",
+        "assist": null,
+        "playerIn": "Diego Valdés",
+        "playerOut": "Juan Policella",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Vélez Sarsfield. Diego Valdés replaces Juan Cruz Policella."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Mathías De Ritis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Mathías de Ritis (San Lorenzo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Álex Verón",
+        "assist": null,
+        "playerIn": "Álex Verón",
+        "playerOut": "Matías Pellegrini",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Vélez Sarsfield. Álex Verón replaces Matías Pellegrini."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Simon Escobar",
+        "assist": null,
+        "playerIn": "Simon Escobar",
+        "playerOut": "Manuel Lanzini",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Vélez Sarsfield. Simón Escobar replaces Manuel Lanzini."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Ezequiel Herrera",
+        "assist": null,
+        "playerIn": "Ezequiel Herrera",
+        "playerOut": "Facundo Farías",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, San Lorenzo. Ezequiel Herrera replaces Facundo Farías."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "San Lorenzo",
+        "isHome": false,
+        "player": "Danilo Arboleda",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Danilo Arboleda (San Lorenzo) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.669Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.669Z"
 }

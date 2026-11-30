@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.368Z",
+    "fetchedAt": "2026-11-30T05:50:56.779Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "360",
@@ -649,9 +651,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Aston Villa",
+        "player": "Modou Cissé",
+        "playerId": "392682",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Alysson",
+        "assist": "John McGinn",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 1,
+        "clock": "1'",
+        "period": 1,
+        "text": "Goal! Manchester United 0, Aston Villa 1. Alysson (Aston Villa) left footed shot from the right side of the box to the centre of the goal. Assisted by John McGinn."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Nicolas Jackson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Goal! Manchester United 0, Aston Villa 2. Nicolas Jackson (Aston Villa) right footed shot from very close range to the centre of the goal following a set piece situation."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Bruno Fernandes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Goal! Manchester United 1, Aston Villa 2. Bruno Fernandes (Manchester United) converts the penalty with a right footed shot to the centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Youri Tielemans",
+        "assist": "Noussair Mazraoui",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Goal! Manchester United 2, Aston Villa 2. Youri Tielemans (Manchester United) left footed shot from the centre of the box to the centre of the goal. Assisted by Noussair Mazraoui."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Ayden Heaven",
+        "assist": null,
+        "playerIn": "Ayden Heaven",
+        "playerOut": "Harry Maguire",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Ayden Heaven replaces Harry Maguire."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "John McGinn",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! Manchester United 2, Aston Villa 3. John McGinn (Aston Villa) converts the penalty with a left footed shot to the bottom left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Leon Goretzka",
+        "assist": "Nicolas Jackson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Manchester United 2, Aston Villa 4. Leon Goretzka (Aston Villa) left footed shot from very close range to the bottom right corner. Assisted by Nicolas Jackson following a set piece situation."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Ayden Heaven",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Ayden Heaven (Manchester United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Mason Mount",
+        "assist": null,
+        "playerIn": "Mason Mount",
+        "playerOut": "Youri Tielemans",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Mason Mount replaces Youri Tielemans."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Patrick Dorgu",
+        "assist": null,
+        "playerIn": "Patrick Dorgu",
+        "playerOut": "Diogo Dalot",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Patrick Dorgu replaces Diogo Dalot."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Shea Lacey",
+        "assist": null,
+        "playerIn": "Shea Lacey",
+        "playerOut": "Amad Diallo",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Shea Lacey replaces Amad Diallo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "George Hemmings",
+        "assist": null,
+        "playerIn": "George Hemmings",
+        "playerOut": "John McGinn",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. George Hemmings replaces John McGinn."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Ross Barkley",
+        "assist": null,
+        "playerIn": "Ross Barkley",
+        "playerOut": "Alysson",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Ross Barkley replaces Alysson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "João Gomes",
+        "assist": null,
+        "playerIn": "João Gomes",
+        "playerOut": "Johan Manzambi",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. João Gomes replaces Johan Manzambi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Ibrahim Mbaye",
+        "assist": null,
+        "playerIn": "Ibrahim Mbaye",
+        "playerOut": "Leon Goretzka",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Ibrahim Mbaye replaces Leon Goretzka."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Joshua Zirkzee",
+        "assist": null,
+        "playerIn": "Joshua Zirkzee",
+        "playerOut": "Bryan Mbeumo",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Joshua Zirkzee replaces Bryan Mbeumo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Brian Madjo",
+        "assist": null,
+        "playerIn": "Brian Madjo",
+        "playerOut": "Nicolas Jackson",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Brian Madjo replaces Nicolas Jackson."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Joshua Zirkzee",
+        "assist": "Patrick Dorgu",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Goal! Manchester United 3, Aston Villa 4. Joshua Zirkzee (Manchester United) left footed shot from the centre of the box to the centre of the goal. Assisted by Patrick Dorgu with a cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Patrick Dorgu",
+        "assist": "Bruno Fernandes",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Goal! Manchester United 4, Aston Villa 4. Patrick Dorgu (Manchester United) header from very close range to the centre of the goal. Assisted by Bruno Fernandes with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Zion Suzuki",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Zion Suzuki (Aston Villa) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.779Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.779Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.486Z",
+    "fetchedAt": "2026-11-30T05:50:57.880Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2556",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Malmö FF",
+        "player": "Viggo Jeppsson",
+        "playerId": "397200",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IFK Göteborg",
+        "isHome": true,
+        "player": "Tobias Heintz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Tobias Heintz (IFK Göteborg) Yellow Card at 32'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": false,
+        "player": "Jovan Milosavljevic",
+        "assist": null,
+        "playerIn": "Jovan Milosavljevic",
+        "playerOut": "Anton Höög",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Jovan Milosavljevic (Malmö FF) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Malmö FF",
+        "isHome": false,
+        "player": "Jovan Milosavljevic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "46'",
+        "period": 2,
+        "text": "Jovan Milosavljevic (Malmö FF) Yellow Card at 46'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Malmö FF",
+        "isHome": false,
+        "player": "Diego García",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Diego García (Malmö FF) Yellow Card at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": false,
+        "player": "Daniel Gudjohnsen",
+        "assist": null,
+        "playerIn": "Daniel Gudjohnsen",
+        "playerOut": "Diego García",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Daniel Gudjohnsen (Malmö FF) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": false,
+        "player": "Mayckel Lahdo",
+        "assist": null,
+        "playerIn": "Mayckel Lahdo",
+        "playerOut": "Otto Rosengren",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Mayckel Lahdo (Malmö FF) Substitution at 63'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IFK Göteborg",
+        "isHome": true,
+        "player": "Hjörtur Hermannsson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Hjörtur Hermannsson (IFK Göteborg) Yellow Card at 70'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IFK Göteborg",
+        "isHome": true,
+        "player": "Jonas Bager",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Jonas Bager (IFK Göteborg) Yellow Card at 75'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Malmö FF",
+        "isHome": false,
+        "player": "Daniel Gudjohnsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Daniel Gudjohnsen (Malmö FF) Yellow Card at 75'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Malmö FF",
+        "isHome": false,
+        "player": "Sead Haksabanovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Sead Haksabanovic (Malmö FF) Yellow Card at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": false,
+        "player": "Bleon Kurtulus",
+        "assist": null,
+        "playerIn": "Bleon Kurtulus",
+        "playerOut": "Stian Gregersen",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Bleon Kurtulus (Malmö FF) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IFK Göteborg",
+        "isHome": true,
+        "player": "Kolbeinn Thordarson",
+        "assist": null,
+        "playerIn": "Kolbeinn Thordarson",
+        "playerOut": "Nino Zugelj",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Kolbeinn Thordarson (IFK Göteborg) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": false,
+        "player": "Anders Christiansen",
+        "assist": null,
+        "playerIn": "Anders Christiansen",
+        "playerOut": "Theodor Lundbergh",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Anders Christiansen (Malmö FF) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IFK Göteborg",
+        "isHome": true,
+        "player": "Max Fenger",
+        "assist": null,
+        "playerIn": "Max Fenger",
+        "playerOut": "Alexander Simmelhack",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Max Fenger (IFK Göteborg) Substitution at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.954Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.880Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.880Z"
 }

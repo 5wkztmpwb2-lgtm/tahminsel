@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:42.385Z",
+    "fetchedAt": "2026-11-30T05:50:52.782Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "369",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Bristol City",
+        "player": "Lisav Eissat",
+        "playerId": "406479",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Middlesbrough",
+        "isHome": true,
+        "player": "Adilson Malanda",
+        "assist": "Sebastian Berhalter",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Goal! Middlesbrough 1, Bristol City 0. Adilson Malanda (Middlesbrough) header from the centre of the box to the high centre of the goal. Assisted by Sebastian Berhalter with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Middlesbrough",
+        "isHome": true,
+        "player": "Aidan Morris",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Aidan Morris (Middlesbrough) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Middlesbrough",
+        "isHome": true,
+        "player": "David Strelec",
+        "assist": "Amario Cozier-Duberry",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Goal! Middlesbrough 2, Bristol City 0. David Strelec (Middlesbrough) left footed shot from the centre of the box to the centre of the goal. Assisted by Amario Cozier-Duberry following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": true,
+        "player": "Myles Peart-Harris",
+        "assist": null,
+        "playerIn": "Myles Peart-Harris",
+        "playerOut": "Riley McGree",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Myles Peart-Harris replaces Riley McGree."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Scott Twine",
+        "assist": null,
+        "playerIn": "Scott Twine",
+        "playerOut": "Sam Greenwood",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Scott Twine replaces Sam Greenwood."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Gibson Yah",
+        "assist": null,
+        "playerIn": "Gibson Yah",
+        "playerOut": "Brian De Keersmaecker",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Gibson Yah replaces Brian De Keersmaecker."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Dominic Ballard",
+        "assist": null,
+        "playerIn": "Dominic Ballard",
+        "playerOut": "Lorent Tolaj",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Dom Ballard replaces Lorent Tolaj."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": true,
+        "player": "Sam Byram",
+        "assist": null,
+        "playerIn": "Sam Byram",
+        "playerOut": "Callum Brittain",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Sam Byram replaces Callum Brittain."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": true,
+        "player": "Will Lankshear",
+        "assist": null,
+        "playerIn": "Will Lankshear",
+        "playerOut": "David Strelec",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Will Lankshear replaces David Strelec."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": true,
+        "player": "Luke Ayling",
+        "assist": null,
+        "playerIn": "Luke Ayling",
+        "playerOut": "Sebastian Berhalter",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Luke Ayling replaces Sebastian Berhalter."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Middlesbrough",
+        "isHome": true,
+        "player": "Tommy Conway",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Tommy Conway (Middlesbrough) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Yu Hirakawa",
+        "assist": null,
+        "playerIn": "Yu Hirakawa",
+        "playerOut": "Rio Cardines",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Yu Hirakawa replaces Rio Cardines."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Tomi Horvat",
+        "assist": null,
+        "playerIn": "Tomi Horvat",
+        "playerOut": "Adam Randell",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Tomi Horvat replaces Adam Randell."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": true,
+        "player": "Leo Castledine",
+        "assist": null,
+        "playerIn": "Leo Castledine",
+        "playerOut": "Tommy Conway",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Leo Castledine replaces Tommy Conway."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.942Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.782Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.782Z"
 }

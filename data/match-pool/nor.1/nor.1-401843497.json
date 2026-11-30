@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.454Z",
+    "fetchedAt": "2026-11-30T05:50:45.959Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "438",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Molde",
+        "player": "Kristian Lonebu",
+        "playerId": "415427",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Emil Konradsen Ceïde",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Emil Konradsen Ceïde (Rosenborg) Goal at 11'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Oskar Spiten-Nysæter",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Oskar Spiten-Nysæter (Molde) Goal at 30'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Sander Kilen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Sander Kilen (Molde) Yellow Card at 32'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Daniel Daga",
+        "assist": null,
+        "playerIn": "Daniel Daga",
+        "playerOut": "Eirik Hestad",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Daniel Daga (Molde) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Jalal Abdulai",
+        "assist": null,
+        "playerIn": "Jalal Abdulai",
+        "playerOut": "Oskar Spiten-Nysæter",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Jalal Abdulai (Molde) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Mats Daehli",
+        "assist": null,
+        "playerIn": "Mats Daehli",
+        "playerOut": "Sondre Granaas",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Mats Daehli (Molde) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Birk Risa",
+        "assist": null,
+        "playerIn": "Birk Risa",
+        "playerOut": "Mathias Løvik",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Birk Risa (Molde) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Jonas Mortensen",
+        "assist": null,
+        "playerIn": "Jonas Mortensen",
+        "playerOut": "Aslak Witry",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Jonas Mortensen (Rosenborg) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Dávid Duris",
+        "assist": null,
+        "playerIn": "Dávid Duris",
+        "playerOut": "Noah Sahsah",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Dávid Duris (Rosenborg) Substitution at 68'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Amin Chiakha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Amin Chiakha (Rosenborg) Goal at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Jalal Abdulai",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Jalal Abdulai (Molde) Yellow Card at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Caleb Sery",
+        "assist": null,
+        "playerIn": "Caleb Sery",
+        "playerOut": "Emil Breivik",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Caleb Sery (Molde) Substitution at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Jonas Mortensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Jonas Mortensen (Rosenborg) Yellow Card at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Iver Fossum",
+        "assist": null,
+        "playerIn": "Iver Fossum",
+        "playerOut": "Mathias Kjølø",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Iver Fossum (Rosenborg) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Mark Mampasi",
+        "assist": null,
+        "playerIn": "Mark Mampasi",
+        "playerOut": "Mikkel Konradsen Ceïde",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Mark Mampasi (Rosenborg) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Jonas Svensson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Jonas Svensson (Rosenborg) Yellow Card at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Maciej Soboczynski",
+        "assist": null,
+        "playerIn": "Maciej Soboczynski",
+        "playerOut": "Amin Chiakha",
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Maciej Soboczynski (Rosenborg) Substitution at 90'+6'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.959Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.959Z"
 }

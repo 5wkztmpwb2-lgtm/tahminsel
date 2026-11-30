@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.538Z",
+    "fetchedAt": "2026-11-30T05:51:00.909Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3775",
@@ -539,9 +541,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Volendam",
+        "player": "Jaïr Haakmat",
+        "playerId": "324468",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Lovro Golic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Lovro Golic (Helmond Sport) Own Goal at 45'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Helmond Sport",
+        "isHome": true,
+        "player": "Kiton Boteti Ekoli",
+        "assist": null,
+        "playerIn": "Kiton Boteti Ekoli",
+        "playerOut": "Pol Llonch",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Kiton Boteti Ekoli (Helmond Sport) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Helmond Sport",
+        "isHome": true,
+        "player": "Xander Van Der Velde",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Xander Van Der Velde (Helmond Sport) Goal at 59'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Precious Ugwu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Precious Ugwu (FC Volendam) Goal at 63'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Helmond Sport",
+        "isHome": true,
+        "player": "Michel-Simon Ludwig",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Michel-Simon Ludwig (Helmond Sport) Goal at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Helmond Sport",
+        "isHome": true,
+        "player": "Tijn Landheer",
+        "assist": null,
+        "playerIn": "Tijn Landheer",
+        "playerOut": "Thomas Poll",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Tijn Landheer (Helmond Sport) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Helmond Sport",
+        "isHome": true,
+        "player": "Mauro Lenaerts",
+        "assist": null,
+        "playerIn": "Mauro Lenaerts",
+        "playerOut": "Helgi Ingason",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Mauro Lenaerts (Helmond Sport) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Mohammed Belfqih",
+        "assist": null,
+        "playerIn": "Mohammed Belfqih",
+        "playerOut": "Nordin Bukala",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Mohammed Belfqih (FC Volendam) Substitution at 78'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Henk Veerman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Henk Veerman (FC Volendam) Goal at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Kayden Wolff",
+        "assist": null,
+        "playerIn": "Kayden Wolff",
+        "playerOut": "Younes El Meftahi",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Kayden Wolff (FC Volendam) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Helmond Sport",
+        "isHome": true,
+        "player": "Nicolas Kurt Meissner Ruiz De Gopegui",
+        "assist": null,
+        "playerIn": "Nicolas Kurt Meissner Ruiz De Gopegui",
+        "playerOut": "Rayen Van Bree",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Nicolas Kurt Meissner Ruiz De Gopegui (Helmond Sport) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Luca Blondeau",
+        "assist": null,
+        "playerIn": "Luca Blondeau",
+        "playerOut": "Reuven Niemeijer",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Luca Blondeau (FC Volendam) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.959Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.909Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.909Z"
 }

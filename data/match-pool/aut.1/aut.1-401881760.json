@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.036Z",
+    "fetchedAt": "2026-11-30T05:51:06.165Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "4411",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "WSG Swarovski Tirol",
+        "player": "Husein Balic",
+        "playerId": "238302",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Matthäus Taferner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Matthäus Taferner (WSG Swarovski Tirol) Yellow Card at 6'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Nikolai Baden Frederiksen",
+        "assist": null,
+        "playerIn": "Nikolai Baden Frederiksen",
+        "playerOut": "Thomas Sabitzer",
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Nikolai Baden Frederiksen (WSG Swarovski Tirol) Substitution at 7'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Moritz Wels",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Moritz Wels (WSG Swarovski Tirol) Goal at 16'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Alessandro Schöpf",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Alessandro Schöpf (LASK Linz) Goal at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Drew Murray",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Drew Murray (WSG Swarovski Tirol) Yellow Card at 28'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "David Kubatta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "David Kubatta (WSG Swarovski Tirol) Yellow Card at 33'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Xavier Mbuyamba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Xavier Mbuyamba (LASK Linz) Yellow Card at 36'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Robert Ljubicic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Robert Ljubicic (LASK Linz) Goal at 48'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Alemão",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Alemão (LASK Linz) Yellow Card at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Moses Usor",
+        "assist": null,
+        "playerIn": "Moses Usor",
+        "playerOut": "Robert Ljubicic",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Moses Usor (LASK Linz) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Sascha Horvath",
+        "assist": null,
+        "playerIn": "Sascha Horvath",
+        "playerOut": "Samuel Adeniran",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Sascha Horvath (LASK Linz) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Husein Balic",
+        "assist": null,
+        "playerIn": "Husein Balic",
+        "playerOut": "Nikolai Baden Frederiksen",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Husein Balic (WSG Swarovski Tirol) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Nemanja Celic",
+        "assist": null,
+        "playerIn": "Nemanja Celic",
+        "playerOut": "Matthäus Taferner",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Nemanja Celic (WSG Swarovski Tirol) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Michael Olakigbe",
+        "assist": null,
+        "playerIn": "Michael Olakigbe",
+        "playerOut": "Thomas Goiginger",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Michael Olakigbe (WSG Swarovski Tirol) Substitution at 69'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Moritz Oswald",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Moritz Oswald (WSG Swarovski Tirol) Yellow Card at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Michael Olakigbe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Michael Olakigbe (WSG Swarovski Tirol) Yellow Card at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Miguel Freckleton",
+        "assist": null,
+        "playerIn": "Miguel Freckleton",
+        "playerOut": "Alemão",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Miguel Freckleton (LASK Linz) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Yvan Dibango",
+        "assist": null,
+        "playerIn": "Yvan Dibango",
+        "playerOut": "Daniel Elfadli",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Yvan Dibango (LASK Linz) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "WSG Swarovski Tirol",
+        "isHome": false,
+        "player": "Lukas Hinterseer",
+        "assist": null,
+        "playerIn": "Lukas Hinterseer",
+        "playerOut": "Moritz Wels",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Lukas Hinterseer (WSG Swarovski Tirol) Substitution at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.966Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.165Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.165Z"
 }

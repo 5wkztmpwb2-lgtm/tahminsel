@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.475Z",
+    "fetchedAt": "2026-11-30T05:50:58.124Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "977",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Qingdao West Coast",
+        "player": "He Longhai",
+        "playerId": "317583",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Qingdao West Coast",
+        "isHome": false,
+        "player": "Zhang Chengdong",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Zhang Chengdong (Qingdao West Coast) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Shanghai Shenhua FC",
+        "isHome": true,
+        "player": "João Carlos Teixeira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Shanghai Shenhua 1, Qingdao West Coast 0. João Teixeira (Shanghai Shenhua) converts the penalty with a right footed shot to the high centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Shanghai Shenhua FC",
+        "isHome": true,
+        "player": "Xie Pengfei",
+        "assist": "Wang Haijian",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Goal! Shanghai Shenhua 2, Qingdao West Coast 0. Xie Pengfei (Shanghai Shenhua) left footed shot from the left side of the box to the bottom right corner. Assisted by Wang Haijian with a through ball.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao West Coast",
+        "isHome": false,
+        "player": "Nan Song",
+        "assist": null,
+        "playerIn": "Nan Song",
+        "playerOut": "Zhang Xiuwei",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Qingdao West Coast. Nan Song replaces Zhang Xiuwei."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao West Coast",
+        "isHome": false,
+        "player": "Alexander Chujun Xie",
+        "assist": null,
+        "playerIn": "Alexander Chujun Xie",
+        "playerOut": "Abdul-Aziz Yakubu",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Qingdao West Coast. Xie Chujun replaces Aziz Yakubu."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Qingdao West Coast",
+        "isHome": false,
+        "player": "Alexander Chujun Xie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Xie Chujun (Qingdao West Coast) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shanghai Shenhua FC",
+        "isHome": true,
+        "player": "Shilong Wang",
+        "assist": null,
+        "playerIn": "Shilong Wang",
+        "playerOut": "Gao Tianyi",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Shanghai Shenhua. Wang Shilong replaces Gao Tianyi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao West Coast",
+        "isHome": false,
+        "player": "Zhanpeng Yang",
+        "assist": null,
+        "playerIn": "Zhanpeng Yang",
+        "playerOut": "Peng Xinli",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Qingdao West Coast. Yang Zhanpeng replaces Peng Xinli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao West Coast",
+        "isHome": false,
+        "player": "Elnizar Lohman",
+        "assist": null,
+        "playerIn": "Elnizar Lohman",
+        "playerOut": "Wang Peng",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Qingdao West Coast. Elnizar Lohman replaces Wang Peng."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shanghai Shenhua FC",
+        "isHome": true,
+        "player": "Wu Xi",
+        "assist": null,
+        "playerIn": "Wu Xi",
+        "playerOut": "Wang Haijian",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Shanghai Shenhua. Wu Xi replaces Wang Haijian."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shanghai Shenhua FC",
+        "isHome": true,
+        "player": "Han Jiawen",
+        "assist": null,
+        "playerIn": "Han Jiawen",
+        "playerOut": "Xu Haoyang",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Shanghai Shenhua. Han Jiawen replaces Xu Haoyang."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Shanghai Shenhua FC",
+        "isHome": true,
+        "player": "João Carlos Teixeira",
+        "assist": "Manafá",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Goal! Shanghai Shenhua 3, Qingdao West Coast 0. João Teixeira (Shanghai Shenhua) right footed shot from outside the box to the bottom left corner. Assisted by Wilson Manafá."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao West Coast",
+        "isHome": false,
+        "player": "He Longhai",
+        "assist": null,
+        "playerIn": "He Longhai",
+        "playerOut": "Dong Yu",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Qingdao West Coast. He Longhai replaces Dong Yu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shanghai Shenhua FC",
+        "isHome": true,
+        "player": "Yang Haoyu",
+        "assist": null,
+        "playerIn": "Yang Haoyu",
+        "playerOut": "João Carlos Teixeira",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Shanghai Shenhua. Yang Haoyu replaces João Teixeira."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Shanghai Shenhua FC",
+        "isHome": true,
+        "player": "Yang Zexiang",
+        "assist": "Han Jiawen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Goal! Shanghai Shenhua 4, Qingdao West Coast 0. Yang Zexiang (Shanghai Shenhua) right footed shot from outside the box to the top right corner. Assisted by Han Jiawen."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.124Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.124Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.629Z",
+    "fetchedAt": "2026-11-30T05:50:50.648Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "103",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Frosinone",
+        "player": "Seydou Fini",
+        "playerId": "347409",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Gabriele Calvani",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Own Goal by Gabriele Calvani, Frosinone. AC Milan 1, Frosinone 0."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Gonçalo Ramos",
+        "assist": "Adrien Rabiot",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Goal! AC Milan 2, Frosinone 0. Gonçalo Ramos (AC Milan) left footed shot from the centre of the box to the bottom left corner. Assisted by Adrien Rabiot following a fast break."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Patrizio Masini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! AC Milan 2, Frosinone 1. Patrizio Masini (Frosinone) left footed shot from the left side of the six yard box to the centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Giorgio Cittadini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Giorgio Cittadini (Frosinone) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Giacomo Calo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Giacomo Calò (Frosinone) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Ardon Jashari",
+        "assist": null,
+        "playerIn": "Ardon Jashari",
+        "playerOut": "Davide Bartesaghi",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, AC Milan. Ardon Jashari replaces Davide Bartesaghi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Wisdom Amey",
+        "assist": null,
+        "playerIn": "Wisdom Amey",
+        "playerOut": "Giorgio Cittadini",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Frosinone. Wisdom Amey replaces Giorgio Cittadini."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Ardon Jashari",
+        "assist": "Adrien Rabiot",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! AC Milan 3, Frosinone 1. Ardon Jashari (AC Milan) left footed shot from the left side of the box to the top left corner. Assisted by Adrien Rabiot."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Alphadjo Cissè",
+        "assist": null,
+        "playerIn": "Alphadjo Cissè",
+        "playerOut": "Gonçalo Ramos",
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Substitution, AC Milan. Alphadjo Cisse replaces Gonçalo Ramos."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Ilario Monterisi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Ilario Monterisi (Frosinone) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Alphadjo Cissè",
+        "assist": "Diego Moreira",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Goal! AC Milan 4, Frosinone 1. Alphadjo Cisse (AC Milan) right footed shot from the centre of the box to the bottom right corner. Assisted by Diego Moreira following a fast break.Goal awarded following VAR Review."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Daniel Birligea",
+        "assist": null,
+        "playerIn": "Daniel Birligea",
+        "playerOut": "Giorgi Kvernadze",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Frosinone. Daniel Bîrligea replaces Giorgi Kvernadze."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Aleksa Terzic",
+        "assist": null,
+        "playerIn": "Aleksa Terzic",
+        "playerOut": "Enzo Tchato",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Frosinone. Aleksa Terzic replaces Enzo Tchato."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Anthony Oyono",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Anthony Oyono (Frosinone) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Christian Pulisic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Goal! AC Milan 5, Frosinone 1. Christian Pulisic (AC Milan) right footed shot from the centre of the box to the bottom left corner following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Strahinja Pavlovic",
+        "assist": null,
+        "playerIn": "Strahinja Pavlovic",
+        "playerOut": "Sankhoun Diawara",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, AC Milan. Strahinja Pavlovic replaces Sankhoun Diawara."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Pervis Estupiñán",
+        "assist": null,
+        "playerIn": "Pervis Estupiñán",
+        "playerOut": "Yunus Musah",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, AC Milan. Pervis Estupiñán replaces Yunus Musah."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Alessio Zerbin",
+        "assist": null,
+        "playerIn": "Alessio Zerbin",
+        "playerOut": "Romano Schmid",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Frosinone. Alessio Zerbin replaces Romano Schmid."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Frosinone",
+        "isHome": false,
+        "player": "Anouar El Azzouzi",
+        "assist": null,
+        "playerIn": "Anouar El Azzouzi",
+        "playerOut": "Giacomo Calo",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Frosinone. Anouar El Azzouzi replaces Giacomo Calò."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Omari Hutchinson",
+        "assist": null,
+        "playerIn": "Omari Hutchinson",
+        "playerOut": "Christian Pulisic",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, AC Milan. Omari Hutchinson replaces Christian Pulisic."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AC Milan",
+        "isHome": true,
+        "player": "Alphadjo Cissè",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Alphadjo Cisse (AC Milan) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.648Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.648Z"
 }

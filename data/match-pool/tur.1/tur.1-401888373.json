@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:33.905Z",
+    "fetchedAt": "2026-11-30T05:51:07.920Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19267",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Çorum FK",
+        "player": "Alexandre Penetra",
+        "playerId": "306510",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Çorum FK",
+        "isHome": false,
+        "player": "Çaglar Söyüncü",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Çaglar Söyüncü (Çorum FK) Goal at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Erzurum BB",
+        "isHome": true,
+        "player": "Eren Tozlu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Eren Tozlu (Erzurum BB) Yellow Card at 28'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Çorum FK",
+        "isHome": false,
+        "player": "Gokhan Sazdagi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Gokhan Sazdagi (Çorum FK) Yellow Card at 34'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Erzurum BB",
+        "isHome": true,
+        "player": "Gyrano Kerk",
+        "assist": null,
+        "playerIn": "Gyrano Kerk",
+        "playerOut": "Elisha Owusu",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Gyrano Kerk (Erzurum BB) Substitution at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Erzurum BB",
+        "isHome": true,
+        "player": "Guram Giorbelidze",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Guram Giorbelidze (Erzurum BB) Yellow Card at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Erzurum BB",
+        "isHome": true,
+        "player": "Ibrahim Diabate",
+        "assist": null,
+        "playerIn": "Ibrahim Diabate",
+        "playerOut": "Miguel Cardoso",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Ibrahim Diabate (Erzurum BB) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Erzurum BB",
+        "isHome": true,
+        "player": "Mustafa Fettahoglu",
+        "assist": null,
+        "playerIn": "Mustafa Fettahoglu",
+        "playerOut": "Yakup Kırtay",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Mustafa Fettahoglu (Erzurum BB) Substitution at 68'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Çorum FK",
+        "isHome": false,
+        "player": "Jesús Ramírez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Jesús Ramírez (Çorum FK) Goal at 71'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Erzurum BB",
+        "isHome": true,
+        "player": "Ibrahim Diabate",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Ibrahim Diabate (Erzurum BB) Goal at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": false,
+        "player": "Alexandre Penetra",
+        "assist": null,
+        "playerIn": "Alexandre Penetra",
+        "playerOut": "Ermin Mahmic",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Alexandre Penetra (Çorum FK) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Erzurum BB",
+        "isHome": true,
+        "player": "Festy Ebosele",
+        "assist": null,
+        "playerIn": "Festy Ebosele",
+        "playerOut": "Orhan Ovacikli",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Festy Ebosele (Erzurum BB) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Erzurum BB",
+        "isHome": true,
+        "player": "Sefa Akgün",
+        "assist": null,
+        "playerIn": "Sefa Akgün",
+        "playerOut": "Martín Rodríguez",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Sefa Akgün (Erzurum BB) Substitution at 78'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Çorum FK",
+        "isHome": false,
+        "player": "Jesús Ramírez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Jesús Ramírez (Çorum FK) Penalty - Scored at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": false,
+        "player": "Youssoufa Moukoko",
+        "assist": null,
+        "playerIn": "Youssoufa Moukoko",
+        "playerOut": "Jesús Ramírez",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Youssoufa Moukoko (Çorum FK) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": false,
+        "player": "Ahmed Ildiz",
+        "assist": null,
+        "playerIn": "Ahmed Ildiz",
+        "playerOut": "Mohammed Diomande",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Ahmed Ildiz (Çorum FK) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": false,
+        "player": "Goktan Gurpuz",
+        "assist": null,
+        "playerIn": "Goktan Gurpuz",
+        "playerOut": "Alexandros Kyziridis",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Goktan Gurpuz (Çorum FK) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": false,
+        "player": "Markus Karlsbakk",
+        "assist": null,
+        "playerIn": "Markus Karlsbakk",
+        "playerOut": "Gokhan Sazdagi",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Markus Karlsbakk (Çorum FK) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.971Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.920Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.920Z"
 }

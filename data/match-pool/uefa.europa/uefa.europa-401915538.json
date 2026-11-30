@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.885Z",
+    "fetchedAt": "2026-11-30T05:51:01.716Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "441",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "RB Salzburg",
+        "player": "Soumaïla Diabaté",
+        "playerId": "357736",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Ludwig Augustinsson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Goal! Anderlecht 1, Salzburg 0. Ludwig Augustinsson (Anderlecht) from a free kick with a left footed shot to the top left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Mario Stroeykens",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Mario Stroeykens (Anderlecht) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Edmund Baidoo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Edmund Baidoo (Salzburg) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Haris Tabakovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Haris Tabakovic (Salzburg) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Jesper Lindstrom",
+        "assist": null,
+        "playerIn": "Jesper Lindstrom",
+        "playerOut": "Edmund Baidoo",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Salzburg. Jesper Lindstrøm replaces Edmund Baidoo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Oliver Antman",
+        "assist": null,
+        "playerIn": "Oliver Antman",
+        "playerOut": "Jayden Onia-Seke",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Anderlecht. Oliver Antman replaces Jayden Onia-Seke because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Damir Redzic",
+        "assist": null,
+        "playerIn": "Damir Redzic",
+        "playerOut": "Yorbe Vertessen",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Salzburg. Damir Redzic replaces Yorbe Vertessen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Soumaïla Diabaté",
+        "assist": null,
+        "playerIn": "Soumaïla Diabaté",
+        "playerOut": "Gaoussou Diakité",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Salzburg. Soumaïla Diabaté replaces Gaoussou Diakite."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Valentin Zabransky",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Valentin Zabransky (Salzburg) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Marten Winkler",
+        "assist": null,
+        "playerIn": "Marten Winkler",
+        "playerOut": "Danylo Sikan",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Anderlecht. Marten Winkler replaces Danylo Sikan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": false,
+        "player": "Karim Konaté",
+        "assist": null,
+        "playerIn": "Karim Konaté",
+        "playerOut": "Abubakr Barry",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Salzburg. Karim Konaté replaces Abubakr Barry."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Ali Maamar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Ali Maamar (Anderlecht) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Léo Pétrot",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Léo Pétrot (Anderlecht) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Marco Kana",
+        "assist": null,
+        "playerIn": "Marco Kana",
+        "playerOut": "Mario Stroeykens",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Anderlecht. Marco Kana replaces Mario Stroeykens."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Tawfik Bentayeb",
+        "assist": null,
+        "playerIn": "Tawfik Bentayeb",
+        "playerOut": "Mihajlo Cvetkovic",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Anderlecht. Tawfik Bentayeb replaces Mihajlo Cvetkovic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Kaïs Houdoussi Barry",
+        "assist": null,
+        "playerIn": "Kaïs Houdoussi Barry",
+        "playerOut": "Ali Maamar",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Anderlecht. Kaïs Barry replaces Ali Maamar."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Marten Winkler",
+        "assist": "Oliver Antman",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Goal! Anderlecht 2, Salzburg 0. Marten Winkler (Anderlecht) left footed shot from the centre of the box to the centre of the goal. Assisted by Oliver Antman following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Anderlecht",
+        "isHome": true,
+        "player": "Marten Winkler",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Marten Winkler (Anderlecht) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.716Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.716Z"
 }

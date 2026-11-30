@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.832Z",
+    "fetchedAt": "2026-11-30T05:50:50.939Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "8221",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Halmstads BK",
+        "player": "Rami Kaib",
+        "playerId": "240486",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Rocco Ascone",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Rocco Ascone (Halmstads BK) Goal at 3'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Hussein Carneil",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Hussein Carneil (Halmstads BK) Goal at 14'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IF Brommapojkarna",
+        "isHome": true,
+        "player": "Oskar Cotton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Oskar Cotton (IF Brommapojkarna) Yellow Card at 24'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": true,
+        "player": "Kamilcan Sever",
+        "assist": null,
+        "playerIn": "Kamilcan Sever",
+        "playerOut": "Oskar Cotton",
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Kamilcan Sever (IF Brommapojkarna) Substitution at 30'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Joel Allansson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Joel Allansson (Halmstads BK) Goal at 41'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": true,
+        "player": "Bidemi Amole",
+        "assist": null,
+        "playerIn": "Bidemi Amole",
+        "playerOut": "Anton Kurochkin",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Bidemi Amole (IF Brommapojkarna) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": true,
+        "player": "Lukas Björklund",
+        "assist": null,
+        "playerIn": "Lukas Björklund",
+        "playerOut": "Wilmer Odefalk",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Lukas Björklund (IF Brommapojkarna) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Tom Trybull",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Tom Trybull (Halmstads BK) Yellow Card at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Rami Kaib",
+        "assist": null,
+        "playerIn": "Rami Kaib",
+        "playerOut": "Erik Arvidsson",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Rami Kaib (Halmstads BK) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Malte Persson",
+        "assist": null,
+        "playerIn": "Malte Persson",
+        "playerOut": "Omar Faraj",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Malte Persson (Halmstads BK) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": true,
+        "player": "Rasmus Bergvall",
+        "assist": null,
+        "playerIn": "Rasmus Bergvall",
+        "playerOut": "Rasmus Örqvist",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Rasmus Bergvall (IF Brommapojkarna) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Niilo Mäenpää",
+        "assist": null,
+        "playerIn": "Niilo Mäenpää",
+        "playerOut": "Rocco Ascone",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Niilo Mäenpää (Halmstads BK) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Aleksander Damnjanovic",
+        "assist": null,
+        "playerIn": "Aleksander Damnjanovic",
+        "playerOut": "Tom Trybull",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Aleksander Damnjanovic (Halmstads BK) Substitution at 76'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Niilo Mäenpää",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Niilo Mäenpää (Halmstads BK) Yellow Card at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": true,
+        "player": "Mohamed Derbali",
+        "assist": null,
+        "playerIn": "Mohamed Derbali",
+        "playerOut": "Kamilcan Sever",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Mohamed Derbali (IF Brommapojkarna) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Halmstads BK",
+        "isHome": false,
+        "player": "Filip Schyberg",
+        "assist": null,
+        "playerIn": "Filip Schyberg",
+        "playerOut": "Pascal Gregor",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Filip Schyberg (Halmstads BK) Substitution at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.938Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.939Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.939Z"
 }

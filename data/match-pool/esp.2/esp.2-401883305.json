@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.204Z",
+    "fetchedAt": "2026-11-30T05:50:54.919Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2737",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "RC Celta Fortuna",
+        "player": "Caio Albado Barone",
+        "playerId": "357201",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Anxo Rodríguez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Anxo Rodríguez (RC Celta Fortuna) Own Goal at 10'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RC Celta Fortuna",
+        "isHome": false,
+        "player": "Angel Davila Outerelo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Angel Davila Outerelo (RC Celta Fortuna) Yellow Card at 28'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RC Celta Fortuna",
+        "isHome": false,
+        "player": "Vladimir Silva",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Vladimir Silva (RC Celta Fortuna) Yellow Card at 36'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RC Celta Fortuna",
+        "isHome": false,
+        "player": "Raúl Chirveches Sánchez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Raúl Chirveches Sánchez (RC Celta Fortuna) Yellow Card at 41'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RC Celta Fortuna",
+        "isHome": false,
+        "player": "David Sueiro Muiños",
+        "assist": null,
+        "playerIn": "David Sueiro Muiños",
+        "playerOut": "Stefan Bajcetic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "David Sueiro Muiños (RC Celta Fortuna) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Diego Mariño",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Diego Mariño (Albacete) Yellow Card at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Agustín Albarracín",
+        "assist": null,
+        "playerIn": "Agustín Albarracín",
+        "playerOut": "Mario Soberón",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Agustín Albarracín (Albacete) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Agus Medina",
+        "assist": null,
+        "playerIn": "Agus Medina",
+        "playerOut": "Roberto González",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Agus Medina (Albacete) Substitution at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Lorenzo Aguado",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Lorenzo Aguado (Albacete) Yellow Card at 62'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Carlos Neva",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Carlos Neva (Albacete) Yellow Card at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RC Celta Fortuna",
+        "isHome": false,
+        "player": "Angel Davila Outerelo",
+        "assist": null,
+        "playerIn": "Angel Davila Outerelo",
+        "playerOut": "Óscar Marcos",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Angel Davila Outerelo (RC Celta Fortuna) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Daniel Bernabeu",
+        "assist": null,
+        "playerIn": "Daniel Bernabeu",
+        "playerOut": "Víctor Valverde Da Silva",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Daniel Bernabeu (Albacete) Substitution at 71'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RC Celta Fortuna",
+        "isHome": false,
+        "player": "Andrés Antañón",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Andrés Antañón (RC Celta Fortuna) Yellow Card at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Albacete",
+        "isHome": true,
+        "player": "Fabio Garcia-Moreno",
+        "assist": null,
+        "playerIn": "Fabio Garcia-Moreno",
+        "playerOut": "Álex Rubio",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Fabio Garcia-Moreno (Albacete) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RC Celta Fortuna",
+        "isHome": false,
+        "player": "Pablo Meixús",
+        "assist": null,
+        "playerIn": "Pablo Meixús",
+        "playerOut": "Alvaro Marin",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Pablo Meixús (RC Celta Fortuna) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RC Celta Fortuna",
+        "isHome": false,
+        "player": "Noah Rodríguez Guallar",
+        "assist": null,
+        "playerIn": "Noah Rodríguez Guallar",
+        "playerOut": "Jan Oliveras",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Noah Rodríguez Guallar (RC Celta Fortuna) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RC Celta Fortuna",
+        "isHome": false,
+        "player": "Pablo Meixús",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Pablo Meixús (RC Celta Fortuna) Yellow Card at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.946Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.919Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.919Z"
 }

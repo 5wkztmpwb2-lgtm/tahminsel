@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:19.248Z",
+    "fetchedAt": "2026-11-30T05:50:45.272Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "18966",
@@ -649,9 +651,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "St. Louis CITY SC",
+        "player": "Damion Downs",
+        "playerId": "359707",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Son Heung-Min",
+        "assist": "Denis Bouanga",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Goal! Los Angeles Football Club 1, St. Louis City SC 0. Son Heung-Min (Los Angeles Football Club) left footed shot from the centre of the box to the top left corner. Assisted by Denis Bouanga following a fast break."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Denis Bouanga",
+        "assist": "Yevhen Cheberko",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Goal! Los Angeles Football Club 2, St. Louis City SC 0. Denis Bouanga (Los Angeles Football Club) right footed shot from the centre of the box to the bottom left corner. Assisted by Yevhen Cheberko with a through ball."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Son Heung-Min",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! Los Angeles Football Club 3, St. Louis City SC 0. Son Heung-Min (Los Angeles Football Club) left footed shot from the centre of the box to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Fallou Fall",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Fallou Fall (St. Louis City SC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Simon Becher",
+        "assist": null,
+        "playerIn": "Simon Becher",
+        "playerOut": "Fallou Fall",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, St. Louis City SC. Simon Becher replaces Fallou Fall."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Tomas Ostrak",
+        "assist": null,
+        "playerIn": "Tomas Ostrak",
+        "playerOut": "Jeong Sang-Bin",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, St. Louis City SC. Tomás Ostrák replaces Jeong Sang-Bin."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Timo Baumgartl",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Timo Baumgartl (St. Louis City SC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Sergio Vásquez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Sergio Vasquez (Los Angeles Football Club) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Christopher Durkin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Chris Durkin (St. Louis City SC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Timothy Tillman",
+        "assist": null,
+        "playerIn": "Timothy Tillman",
+        "playerOut": "Sergio Vásquez",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Los Angeles Football Club. Timothy Tillman replaces Sergio Vasquez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Armindo Sieb",
+        "assist": null,
+        "playerIn": "Armindo Sieb",
+        "playerOut": "Son Heung-Min",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Los Angeles Football Club. Armindo Sieb replaces Son Heung-Min."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Rafael Santos",
+        "assist": null,
+        "playerIn": "Rafael Santos",
+        "playerOut": "Conrad Wallem",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, St. Louis City SC. Rafael Santos replaces Conrad Wallem."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Damion Downs",
+        "assist": null,
+        "playerIn": "Damion Downs",
+        "playerOut": "Rafael Navarro",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, St. Louis City SC. Damion Downs replaces Rafael Navarro."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Damion Downs",
+        "assist": "Simon Becher",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Goal! Los Angeles Football Club 3, St. Louis City SC 1. Damion Downs (St. Louis City SC) right footed shot from very close range to the bottom left corner. Assisted by Simon Becher with a cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Leo Walta",
+        "assist": "Mathieu Choinière",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Goal! Los Angeles Football Club 4, St. Louis City SC 1. Leo Walta (Los Angeles Football Club) right footed shot from outside the box to the bottom left corner. Assisted by Mathieu Choinière."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Jude Terry",
+        "assist": null,
+        "playerIn": "Jude Terry",
+        "playerOut": "Igor Jesus",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Los Angeles Football Club. Jude Terry replaces Igor Jesus."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Ryan Hollingshead",
+        "assist": null,
+        "playerIn": "Ryan Hollingshead",
+        "playerOut": "Yevhen Cheberko",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Los Angeles Football Club. Ryan Hollingshead replaces Yevhen Cheberko."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LAFC",
+        "isHome": true,
+        "player": "Tommy Mihalic",
+        "assist": null,
+        "playerIn": "Tommy Mihalic",
+        "playerOut": "Leo Walta",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Los Angeles Football Club. Tommy Mihalic replaces Leo Walta."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Charles-Emile Brunet",
+        "assist": null,
+        "playerIn": "Charles-Emile Brunet",
+        "playerOut": "Daniel Edelman",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, St. Louis City SC. Charles-Emile Brunet replaces Daniel Edelman."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St. Louis CITY SC",
+        "isHome": false,
+        "player": "Charles-Emile Brunet",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Charles-Emile Brunet (St. Louis City SC) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.761Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.272Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.272Z"
 }

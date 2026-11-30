@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.204Z",
+    "fetchedAt": "2026-11-30T05:50:56.118Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20061",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Crystal Palace",
+        "player": "Hayley Nolan",
+        "playerId": "296781",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Bethany England",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Bethany England (Crystal Palace Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Maya Le Tissier",
+        "assist": "Jess Park",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Goal! Manchester United Women 1, Crystal Palace Women 0. Maya Le Tissier (Manchester United Women) right footed shot from outside the box to the bottom left corner. Assisted by Jess Park."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Celin Bizet Dønnum",
+        "assist": null,
+        "playerIn": "Celin Bizet Dønnum",
+        "playerOut": "Jayde Riviere",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Celin Bizet replaces Jayde Riviere."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Elisabeth Terland",
+        "assist": "Jess Park",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Goal! Manchester United Women 2, Crystal Palace Women 0. Elisabeth Terland (Manchester United Women) right footed shot from the centre of the box to the bottom right corner. Assisted by Jess Park."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Lexi Lloyd-Smith",
+        "assist": null,
+        "playerIn": "Lexi Lloyd-Smith",
+        "playerOut": "Bethany England",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace Women. Lexi Lloyd-Smith replaces Bethany England."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Lea Schüller",
+        "assist": null,
+        "playerIn": "Lea Schüller",
+        "playerOut": "Elisabeth Terland",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Lea Schüller replaces Elisabeth Terland."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Ella Toone",
+        "assist": null,
+        "playerIn": "Ella Toone",
+        "playerOut": "Julia Zigiotti Olme",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Ella Toone replaces Julia Zigiotti Olme."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Shannon O'Brien",
+        "assist": null,
+        "playerIn": "Shannon O'Brien",
+        "playerOut": "Annabel Blanchard",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace Women. Shannon O'Brien replaces Annabel Blanchard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Sierra Enge",
+        "assist": null,
+        "playerIn": "Sierra Enge",
+        "playerOut": "Hayley Ladd",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace Women. Sierra Enge replaces Hayley Ladd."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Andrea Medina",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Andrea Medina (Manchester United Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Monica Jusu Bah",
+        "assist": null,
+        "playerIn": "Monica Jusu Bah",
+        "playerOut": "Andrea Medina",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Monica Jusu Bah replaces Andrea Medina."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Molly-Mae Sharpe",
+        "assist": null,
+        "playerIn": "Molly-Mae Sharpe",
+        "playerOut": "Allyson Swaby",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace Women. Molly-Mae Sharpe replaces Allyson Swaby."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": false,
+        "player": "Shanade Hopcroft",
+        "assist": null,
+        "playerIn": "Shanade Hopcroft",
+        "playerOut": "Abbie Larkin",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace Women. Shanade Hopcroft replaces Abbie Larkin."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.118Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.118Z"
 }

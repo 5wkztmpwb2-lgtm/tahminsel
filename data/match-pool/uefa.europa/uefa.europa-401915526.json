@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.778Z",
+    "fetchedAt": "2026-11-30T05:51:01.696Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "384",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "TSG Hoffenheim",
+        "player": "Luca Philipp",
+        "playerId": "304795",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Ozan Kabak",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Ozan Kabak (Hoffenheim) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Alexander Prass",
+        "assist": "Tim Lemperle",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Goal! Crystal Palace 0, Hoffenheim 1. Alexander Prass (Hoffenheim) left footed shot from the centre of the box to the centre of the goal. Assisted by Tim Lemperle with a through ball following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Wouter Burger",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Wouter Burger (Hoffenheim) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Jaydee Canvot",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Jaydee Canvot (Crystal Palace) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Óscar Mingueza",
+        "assist": null,
+        "playerIn": "Óscar Mingueza",
+        "playerOut": "Anan Khalaili",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace. Óscar Mingueza replaces Anan Khalaili."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Eddie Nketiah",
+        "assist": null,
+        "playerIn": "Eddie Nketiah",
+        "playerOut": "Quinten Timber",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace. Eddie Nketiah replaces Quinten Timber."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Adam Wharton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Adam Wharton (Crystal Palace) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Honest Ahanor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Honest Ahanor (Crystal Palace) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Yéremy Pino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Yéremy Pino (Crystal Palace) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Eddie Nketiah",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Eddie Nketiah (Crystal Palace) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Andrej Kramaric",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Andrej Kramaric (Hoffenheim) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Adam Daghim",
+        "assist": null,
+        "playerIn": "Adam Daghim",
+        "playerOut": "Tim Lemperle",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Hoffenheim. Adam Daghim replaces Tim Lemperle."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Darío Osorio",
+        "assist": null,
+        "playerIn": "Darío Osorio",
+        "playerOut": "Jean-Philippe Mateta",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace. Darío Osorio replaces Jean-Philippe Mateta."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Dwight McNeil",
+        "assist": null,
+        "playerIn": "Dwight McNeil",
+        "playerOut": "Honest Ahanor",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace. Dwight McNeil replaces Honest Ahanor."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Bernardo",
+        "assist": null,
+        "playerIn": "Bernardo",
+        "playerOut": "Alexander Prass",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Hoffenheim. Bernardo replaces Alexander Prass."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Cajetan Lenz",
+        "assist": null,
+        "playerIn": "Cajetan Lenz",
+        "playerOut": "Fisnik Asllani",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Hoffenheim. Cajetan Lenz replaces Fisnik Asllani."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Adam Wharton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Second yellow card to Adam Wharton (Crystal Palace) for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Jykese Fields",
+        "assist": null,
+        "playerIn": "Jykese Fields",
+        "playerOut": "Wouter Burger",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Hoffenheim. Jykese Fields replaces Wouter Burger."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Daichi Kamada",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Goal! Crystal Palace 1, Hoffenheim 1. Daichi Kamada (Crystal Palace) right footed shot from the centre of the box to the centre of the goal."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.696Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.696Z"
 }

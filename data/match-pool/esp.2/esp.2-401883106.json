@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:47.418Z",
+    "fetchedAt": "2026-11-30T05:50:43.878Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6832",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Sporting Gijón",
+        "player": "Enol Prendes",
+        "playerId": "409509",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Almería",
+        "isHome": true,
+        "player": "Marcos Luna Marcos Ruiz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Marcos Luna Marcos Ruiz (Almería) Yellow Card at 21'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Almería",
+        "isHome": true,
+        "player": "Brian Cipenga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Brian Cipenga (Almería) Yellow Card at 28'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Àlex Corredera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Àlex Corredera (Sporting Gijón) Yellow Card at 30'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Almería",
+        "isHome": true,
+        "player": "Quim Junyent",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Quim Junyent (Almería) Goal at 30'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Andrés Ferrari",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Andrés Ferrari (Sporting Gijón) Yellow Card at 51'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Gaspar Campos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Gaspar Campos (Sporting Gijón) Yellow Card at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Hugo Guillamón",
+        "assist": null,
+        "playerIn": "Hugo Guillamón",
+        "playerOut": "Àlex Corredera",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Hugo Guillamón (Sporting Gijón) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Enol Prendes",
+        "assist": null,
+        "playerIn": "Enol Prendes",
+        "playerOut": "Nikita Iosifov",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Enol Prendes (Sporting Gijón) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Almería",
+        "isHome": true,
+        "player": "Chumi",
+        "assist": null,
+        "playerIn": "Chumi",
+        "playerOut": "Jorge Pulido",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Chumi (Almería) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Mata",
+        "assist": null,
+        "playerIn": "Mata",
+        "playerOut": "Ignacio Martín",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Mata (Sporting Gijón) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Alejo Sarco",
+        "assist": null,
+        "playerIn": "Alejo Sarco",
+        "playerOut": "Iker Martínez",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Alejo Sarco (Sporting Gijón) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Almería",
+        "isHome": true,
+        "player": "Daijiro Chirino",
+        "assist": null,
+        "playerIn": "Daijiro Chirino",
+        "playerOut": "Marcos Luna Marcos Ruiz",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Daijiro Chirino (Almería) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Almería",
+        "isHome": true,
+        "player": "Jon Morcillo",
+        "assist": null,
+        "playerIn": "Jon Morcillo",
+        "playerOut": "Brian Cipenga",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Jon Morcillo (Almería) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Diego Sanchez",
+        "assist": null,
+        "playerIn": "Diego Sanchez",
+        "playerOut": "Gaspar Campos",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Diego Sanchez (Sporting Gijón) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Almería",
+        "isHome": true,
+        "player": "Álex Muñoz",
+        "assist": null,
+        "playerIn": "Álex Muñoz",
+        "playerOut": "Leonardo Lelo",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Álex Muñoz (Almería) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Almería",
+        "isHome": true,
+        "player": "Guilherme Borges Guedes",
+        "assist": null,
+        "playerIn": "Guilherme Borges Guedes",
+        "playerOut": "Javi Muñoz",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Guilherme Borges Guedes (Almería) Substitution at 88'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.836Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.921Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:43.878Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:43.878Z"
 }

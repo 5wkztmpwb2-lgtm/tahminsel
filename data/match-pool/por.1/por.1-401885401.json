@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.554Z",
+    "fetchedAt": "2026-11-30T05:50:56.346Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21610",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Benfica",
+        "player": "Enzo Barrenechea",
+        "playerId": "292921",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Gianluca Prestianni",
+        "assist": "Claudio Echeverri",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Goal! Estrela 0, Benfica 1. Gianluca Prestianni (Benfica) right footed shot from outside the box to the top right corner. Assisted by Claudio Echeverri."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Estrela",
+        "isHome": true,
+        "player": "Lovro Zvonarek",
+        "assist": "Rafa Soares",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! Estrela 1, Benfica 1. Lovro Zvonarek (Estrela) right footed shot from the centre of the box to the bottom right corner. Assisted by Rafa Soares following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estrela",
+        "isHome": true,
+        "player": "Lovro Zvonarek",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Lovro Zvonarek (Estrela) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Alessandro Circati",
+        "assist": null,
+        "playerIn": "Alessandro Circati",
+        "playerOut": "Tomás Araújo",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Benfica. Alessandro Circati replaces Tomás Araújo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Dodi Lukébakio",
+        "assist": null,
+        "playerIn": "Dodi Lukébakio",
+        "playerOut": "Claudio Echeverri",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Benfica. Dodi Lukébakio replaces Claudio Echeverri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estrela",
+        "isHome": true,
+        "player": "Alisson Souza",
+        "assist": null,
+        "playerIn": "Alisson Souza",
+        "playerOut": "Ianis Stoica",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Estrela. Alisson Souza replaces Ianis Stoica."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estrela",
+        "isHome": true,
+        "player": "Joan Jordán",
+        "assist": null,
+        "playerIn": "Joan Jordán",
+        "playerOut": "Santiago Serra",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Estrela. Joan Jordán replaces Santiago Serra."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Bernardo Schappo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Own Goal by Bernardo Schappo, Estrela. Estrela 1, Benfica 2."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Estrela",
+        "isHome": true,
+        "player": "Leandro Antonetti",
+        "assist": "Joan Jordán",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Goal! Estrela 2, Benfica 2. Leandro Antonetti (Estrela) header from very close range to the bottom left corner. Assisted by Joan Jordán with a cross following a set piece situation."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Andreas Schjelderup",
+        "assist": null,
+        "playerIn": "Andreas Schjelderup",
+        "playerOut": "Rafa Silva",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Benfica. Andreas Schjelderup replaces Rafa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Jhon Durán",
+        "assist": null,
+        "playerIn": "Jhon Durán",
+        "playerOut": "Alexander Bah",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Benfica. Jhon Durán replaces Alexander Bah."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Daniel Banjaqui",
+        "assist": null,
+        "playerIn": "Daniel Banjaqui",
+        "playerOut": "Samuel Dahl",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Benfica. Daniel Banjaqui replaces Samuel Dahl."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estrela",
+        "isHome": true,
+        "player": "Tom Moustier",
+        "assist": null,
+        "playerIn": "Tom Moustier",
+        "playerOut": "Kevin Höög Jansson",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Estrela. Tom Moustier replaces Kevin Höög Jansson because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estrela",
+        "isHome": true,
+        "player": "Atanas Chernev",
+        "assist": null,
+        "playerIn": "Atanas Chernev",
+        "playerOut": "Bernardo Schappo",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Estrela. Atanas Chernev replaces Bernardo Schappo because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estrela",
+        "isHome": true,
+        "player": "Jefferson Encada",
+        "assist": null,
+        "playerIn": "Jefferson Encada",
+        "playerOut": "Leandro Antonetti",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Estrela. Jefferson Encada replaces Leandro Antonetti."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estrela",
+        "isHome": true,
+        "player": "Alisson Souza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Alisson Souza (Estrela) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Vangelis Pavlidis",
+        "assist": "Andreas Schjelderup",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Goal! Estrela 2, Benfica 3. Vangelis Pavlidis (Benfica) right footed shot from the centre of the box to the centre of the goal. Assisted by Andreas Schjelderup with a cross following a corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.346Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.346Z"
 }

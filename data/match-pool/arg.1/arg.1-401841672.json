@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.855Z",
+    "fetchedAt": "2026-11-30T05:50:58.607Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Huracán",
+        "player": "Jordy Caicedo",
+        "playerId": "217079",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 3
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 2
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Federico Vera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Federico Vera (Huracán) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Oscar Cortés",
+        "assist": "Facundo Kalinger",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Goal! Argentinos Juniors 0, Huracán 1. Óscar Cortés (Huracán) right footed shot from the centre of the box to the bottom right corner. Assisted by Facundo Kalinger."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Argentinos Juniors",
+        "isHome": true,
+        "player": "Tomás Molina",
+        "assist": null,
+        "playerIn": "Tomás Molina",
+        "playerOut": "Matías Giménez",
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Substitution, Argentinos Juniors. Tomás Molina replaces Matías Giménez because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Jordy Caicedo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Jordy Caicedo (Huracán) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Argentinos Juniors",
+        "isHome": true,
+        "player": "Franco Paredes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Franco Paredes (Argentinos Juniors) is shown the red card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Bruno Barticciotto",
+        "assist": "Facundo Kalinger",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Goal! Argentinos Juniors 0, Huracán 2. Bruno Barticciotto (Huracán) right footed shot from the centre of the box to the centre of the goal. Assisted by Facundo Kalinger following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Argentinos Juniors",
+        "isHome": true,
+        "player": "Kevin Coronel",
+        "assist": null,
+        "playerIn": "Kevin Coronel",
+        "playerOut": "Facundo Gutiérrez",
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Substitution, Argentinos Juniors. Kevin Coronel replaces Kevin Gutiérrez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Argentinos Juniors",
+        "isHome": true,
+        "player": "Diego Porcel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Diego Porcel (Argentinos Juniors) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Facundo Kalinger",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Facundo Kalinger (Huracán) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Argentinos Juniors",
+        "isHome": true,
+        "player": "Hernan Lopez",
+        "assist": null,
+        "playerIn": "Hernan Lopez",
+        "playerOut": "Diego Porcel",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Argentinos Juniors. Hernán López replaces Diego Porcel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Leonardo Gil",
+        "assist": null,
+        "playerIn": "Leonardo Gil",
+        "playerOut": "Facundo Kalinger",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Huracán. Leonardo Gil replaces Facundo Kalinger."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Ignacio Campo",
+        "assist": null,
+        "playerIn": "Ignacio Campo",
+        "playerOut": "Federico Vera",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Huracán. Ignacio Campo replaces Federico Vera because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Juan Bisanz",
+        "assist": null,
+        "playerIn": "Juan Bisanz",
+        "playerOut": "Bruno Barticciotto",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Huracán. Juan Bisanz replaces Bruno Barticciotto."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Ignacio Campo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Ignacio Campo (Huracán) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Argentinos Juniors",
+        "isHome": true,
+        "player": "Facundo Jainikoski",
+        "assist": null,
+        "playerIn": "Facundo Jainikoski",
+        "playerOut": "Sebastián Prieto",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Argentinos Juniors. Facundo Jainikoski replaces Sebastián Prieto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Rodrigo Fernández",
+        "assist": null,
+        "playerIn": "Rodrigo Fernández",
+        "playerOut": "Oscar Cortés",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Huracán. Rodrigo Fernández Cedrés replaces Óscar Cortés."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Ignacio Pussetto",
+        "assist": null,
+        "playerIn": "Ignacio Pussetto",
+        "playerOut": "Jordy Caicedo",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Huracán. Ignacio Pussetto replaces Jordy Caicedo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Argentinos Juniors",
+        "isHome": true,
+        "player": "Alan Alcaraz",
+        "assist": null,
+        "playerIn": "Alan Alcaraz",
+        "playerOut": "Gastón Verón",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Argentinos Juniors. Alan Alcaraz replaces Gastón Verón."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Huracán",
+        "isHome": false,
+        "player": "Facundo Waller",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Facundo Waller (Huracán) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.607Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.607Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.601Z",
+    "fetchedAt": "2026-11-30T05:50:59.123Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "134",
@@ -649,9 +651,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Werder Bremen",
+        "player": "Justin Njinmah",
+        "playerId": "340639",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfB Stuttgart",
+        "isHome": true,
+        "player": "Maximilian Mittelstädt",
+        "assist": "Grischa Prömel",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Goal! Stuttgart 1, Werder Bremen 0. Maximilian Mittelstädt (Stuttgart) left footed shot from the left side of the box to the top left corner. Assisted by Grischa Prömel."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Werder Bremen",
+        "isHome": false,
+        "player": "Niclas Füllkrug",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Niclas Füllkrug (Werder Bremen) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Werder Bremen",
+        "isHome": false,
+        "player": "Olivier Deman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Olivier Deman (Werder Bremen) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Werder Bremen",
+        "isHome": false,
+        "player": "Marco Grüll",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Marco Grüll (Werder Bremen) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": true,
+        "player": "Finn Jeltsch",
+        "assist": null,
+        "playerIn": "Finn Jeltsch",
+        "playerOut": "Luca Jaquez",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Finn Jeltsch replaces Luca Jaquez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": true,
+        "player": "Nikolas Nartey",
+        "assist": null,
+        "playerIn": "Nikolas Nartey",
+        "playerOut": "Bilal El Khannouss",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Nikolas Nartey replaces Bilal El Khannouss."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": true,
+        "player": "Tiago Tomás",
+        "assist": null,
+        "playerIn": "Tiago Tomás",
+        "playerOut": "Jamie Leweling",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Tiago Tomás replaces Jamie Leweling."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Werder Bremen",
+        "isHome": false,
+        "player": "Justin Njinmah",
+        "assist": null,
+        "playerIn": "Justin Njinmah",
+        "playerOut": "Marco Grüll",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Werder Bremen. Justin Njinmah replaces Marco Grüll."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Werder Bremen",
+        "isHome": false,
+        "player": "Chuki",
+        "assist": null,
+        "playerIn": "Chuki",
+        "playerOut": "Senne Lynen",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Werder Bremen. Chuki replaces Senne Lynen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": true,
+        "player": "Atakan Karazor",
+        "assist": null,
+        "playerIn": "Atakan Karazor",
+        "playerOut": "Yanik Spalt",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Atakan Karazor replaces Yanik Spalt."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": true,
+        "player": "Ermedin Demirovic",
+        "assist": null,
+        "playerIn": "Ermedin Demirovic",
+        "playerOut": "Chris Führich",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Ermedin Demirovic replaces Chris Führich."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Werder Bremen",
+        "isHome": false,
+        "player": "Cedric Itten",
+        "assist": null,
+        "playerIn": "Cedric Itten",
+        "playerOut": "Eren Dinkci",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Werder Bremen. Cedric Itten replaces Eren Dinkçi."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.123Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.123Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.181Z",
+    "fetchedAt": "2026-11-30T05:50:59.634Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "392",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Swansea City",
+        "player": "Andrew Fisher",
+        "playerId": "243355",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Marko Stamenic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Marko Stamenic (Swansea City) is shown the red card for violent conduct."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Jay Stansfield",
+        "assist": "Max Bird",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Goal! Birmingham City 1, Swansea City 0. Jay Stansfield (Birmingham City) right footed shot from the centre of the box to the bottom left corner. Assisted by Max Bird."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Ross Stewart",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Ross Stewart (Swansea City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Joshua Key",
+        "assist": null,
+        "playerIn": "Joshua Key",
+        "playerOut": "Eom Ji-Sung",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Swansea City. Joshua Key replaces Eom Ji-Sung."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Jay Fulton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Jay Fulton (Swansea City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Jay Stansfield",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Jay Stansfield (Birmingham City) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Ethan Laird",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Ethan Laird (Birmingham City) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Demarai Gray",
+        "assist": null,
+        "playerIn": "Demarai Gray",
+        "playerOut": "Liam Millar",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Demarai Gray replaces Liam Millar."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Carlos Vicente",
+        "assist": null,
+        "playerIn": "Carlos Vicente",
+        "playerOut": "Patrick Roberts",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Carlos Vicente replaces Patrick Roberts."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Elijah Just",
+        "assist": null,
+        "playerIn": "Elijah Just",
+        "playerOut": "Moussa Yeo",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Swansea City. Elijah Just replaces Moussa Yeo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Zan Vipotnik",
+        "assist": null,
+        "playerIn": "Zan Vipotnik",
+        "playerOut": "Ross Stewart",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Swansea City. Zan Vipotnik replaces Ross Stewart."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Christoph Klarer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Own Goal by Christoph Klarer, Birmingham City. Birmingham City 1, Swansea City 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Marvin Ducksch",
+        "assist": null,
+        "playerIn": "Marvin Ducksch",
+        "playerOut": "Max Bird",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Marvin Ducksch replaces Max Bird."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Paik Seung-Ho",
+        "assist": null,
+        "playerIn": "Paik Seung-Ho",
+        "playerOut": "Jhon Solis",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Paik Seung-Ho replaces Jhon Solís."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Luis Vázquez",
+        "assist": null,
+        "playerIn": "Luis Vázquez",
+        "playerOut": "Ethan Laird",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Luis Vázquez replaces Ethan Laird."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Melker Widell",
+        "assist": null,
+        "playerIn": "Melker Widell",
+        "playerOut": "Jay Fulton",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Swansea City. Melker Widell replaces Jay Fulton."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Swansea City",
+        "isHome": false,
+        "player": "Joseph Opoku",
+        "assist": null,
+        "playerIn": "Joseph Opoku",
+        "playerOut": "Gonçalo Franco",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Swansea City. Joseph Opoku replaces Gonçalo Franco because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Birmingham City",
+        "isHome": true,
+        "player": "Jay Stansfield",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Goal! Birmingham City 2, Swansea City 1. Jay Stansfield (Birmingham City) right footed shot from the centre of the box to the top right corner following a corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.634Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.634Z"
 }

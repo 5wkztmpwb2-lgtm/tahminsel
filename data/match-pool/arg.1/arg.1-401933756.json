@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.384Z",
+    "fetchedAt": "2026-11-30T05:50:49.942Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9",
@@ -649,9 +651,533 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Newell's Old Boys",
+        "player": "Alan Soñora",
+        "playerId": "288740",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Luca Regiardo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Luca Regiardo (Newell's Old Boys) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Ignacio Fernández",
+        "assist": "Lucas Janson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Goal! Gimnasia La Plata 1, Newell's Old Boys 0. Ignacio Fernández (Gimnasia La Plata) left footed shot from the centre of the box to the bottom left corner. Assisted by Lucas Janson following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Lucas Janson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Lucas Janson (Gimnasia La Plata) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Harlen Castillo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Harlen Castillo (Gimnasia La Plata) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Walter Mazzantti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Goal! Gimnasia La Plata 1, Newell's Old Boys 1. Walter Mazzantti (Newell's Old Boys) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Ignacio Fernández",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Ignacio Fernández (Gimnasia La Plata) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Martín Ortega",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Martín Ortega (Newell's Old Boys) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Germán Conti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Germán Conti (Gimnasia La Plata) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Jeremias Merlo",
+        "assist": null,
+        "playerIn": "Jeremias Merlo",
+        "playerOut": "Marcelo Torres",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Gimnasia La Plata. Jeremías Merlo replaces Marcelo Torres."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Jerónimo Mattar",
+        "assist": null,
+        "playerIn": "Jerónimo Mattar",
+        "playerOut": "Rodrigo Herrera",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Jerónimo Gómez Mattar replaces Rodrigo Herrera."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Ignacio Miramon",
+        "assist": "Jeremias Merlo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! Gimnasia La Plata 2, Newell's Old Boys 1. Ignacio Miramón (Gimnasia La Plata) right footed shot from the right side of the box to the top right corner. Assisted by Jeremías Merlo following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Facundo Di Biasi",
+        "assist": null,
+        "playerIn": "Facundo Di Biasi",
+        "playerOut": "Mateo Seoane",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Gimnasia La Plata. Facundo Di Biasi replaces Mateo Seoane."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Manuel Panaro",
+        "assist": null,
+        "playerIn": "Manuel Panaro",
+        "playerOut": "Lucas Janson",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Gimnasia La Plata. Manuel Panaro replaces Lucas Janson."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Walter Mazzantti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Goal! Gimnasia La Plata 2, Newell's Old Boys 2. Walter Mazzantti (Newell's Old Boys) converts the penalty with a right footed shot to the top left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Alan Soñora",
+        "assist": null,
+        "playerIn": "Alan Soñora",
+        "playerOut": "Facundo Gauch",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Alan Soñora replaces Facundo Guch."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Jeronimo Russo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Jeronimo Russo (Newell's Old Boys) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Lucas Carrizo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Lucas Carrizo (Newell's Old Boys) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Facundo Di Biasi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Facundo Di Biasi (Gimnasia La Plata) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Agustín Auzmendi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Agustín Auzmendi (Gimnasia La Plata) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Juan Ramírez",
+        "assist": null,
+        "playerIn": "Juan Ramírez",
+        "playerOut": "Matías Cóccaro",
+        "minute": 94,
+        "clock": "94'",
+        "period": 3,
+        "text": "Substitution, Newell's Old Boys. Ignacio Ramírez replaces Matías Cóccaro because of an injury."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Jeronimo Russo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "97'",
+        "period": 3,
+        "text": "Second yellow card to Jeronimo Russo (Newell's Old Boys) for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Franco Escobar",
+        "assist": null,
+        "playerIn": "Franco Escobar",
+        "playerOut": "Walter Mazzantti",
+        "minute": 98,
+        "clock": "98'",
+        "period": 3,
+        "text": "Substitution, Newell's Old Boys. Franco Escobar replaces Walter Mazzantti."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Franco Escobar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "99'",
+        "period": 3,
+        "text": "Own Goal by Franco Escobar, Newell's Old Boys. Gimnasia La Plata 3, Newell's Old Boys 2."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Matías Melluso",
+        "assist": null,
+        "playerIn": "Matías Melluso",
+        "playerOut": "Pedro Silva Torrejón",
+        "minute": 102,
+        "clock": "102'",
+        "period": 3,
+        "text": "Substitution, Gimnasia La Plata. Matías Melluso replaces Pedro Silva Torrejón."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Martín Ortega",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 103,
+        "clock": "103'",
+        "period": 3,
+        "text": "Second yellow card to Martín Ortega (Newell's Old Boys)."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Franco Escobar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 104,
+        "clock": "104'",
+        "period": 3,
+        "text": "Franco Escobar (Newell's Old Boys) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Juan Ramírez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 105,
+        "clock": "105'",
+        "period": 3,
+        "text": "Ignacio Ramírez (Newell's Old Boys) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Walter Núñez",
+        "assist": null,
+        "playerIn": "Walter Núñez",
+        "playerOut": "Luca Regiardo",
+        "minute": 105,
+        "clock": "105'",
+        "period": 4,
+        "text": "Substitution, Newell's Old Boys. Walter Núñez replaces Luca Regiardo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Agustin Colazo",
+        "assist": null,
+        "playerIn": "Agustin Colazo",
+        "playerOut": "Agustín Auzmendi",
+        "minute": 105,
+        "clock": "105'",
+        "period": 4,
+        "text": "Substitution, Gimnasia La Plata. Agustín Colazo replaces Agustín Auzmendi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Renzo Giampaoli",
+        "assist": null,
+        "playerIn": "Renzo Giampaoli",
+        "playerOut": "Alexis Steimbach",
+        "minute": 105,
+        "clock": "105'",
+        "period": 4,
+        "text": "Substitution, Gimnasia La Plata. Renzo Giampaoli replaces Alexis Steimbach."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": false,
+        "player": "Francisco Scarpeccio",
+        "assist": null,
+        "playerIn": "Francisco Scarpeccio",
+        "playerOut": "Bruno Cabrera",
+        "minute": 105,
+        "clock": "105'",
+        "period": 4,
+        "text": "Substitution, Newell's Old Boys. Francisco Scarpeccio replaces Bruno Cabrera."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Gimnasia La Plata",
+        "isHome": true,
+        "player": "Matías Melluso",
+        "assist": "Facundo Di Biasi",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 113,
+        "clock": "113'",
+        "period": 4,
+        "text": "Goal! Gimnasia La Plata 4, Newell's Old Boys 2. Matías Melluso (Gimnasia La Plata) right footed shot from the left side of the box to the bottom right corner. Assisted by Facundo Di Biasi."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.935Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.942Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.942Z"
 }

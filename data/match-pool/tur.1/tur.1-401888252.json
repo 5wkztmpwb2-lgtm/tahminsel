@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.486Z",
+    "fetchedAt": "2026-11-30T05:50:59.398Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "789",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Istanbul Basaksehir",
+        "player": "Onur Bulut",
+        "playerId": "173335",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 1
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Goztepe",
+        "isHome": true,
+        "player": "Juan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Juan (Goztepe) Goal at 18'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Istanbul Basaksehir",
+        "isHome": false,
+        "player": "Davie Selke",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Davie Selke (Istanbul Basaksehir) Goal at 22'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Istanbul Basaksehir",
+        "isHome": false,
+        "player": "Ousseynou Ba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Ousseynou Ba (Istanbul Basaksehir) Yellow Card at 40'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goztepe",
+        "isHome": true,
+        "player": "Alexis Antunes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Alexis Antunes (Goztepe) Yellow Card at 49'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goztepe",
+        "isHome": true,
+        "player": "André Henrique",
+        "assist": null,
+        "playerIn": "André Henrique",
+        "playerOut": "Janderson",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "André Henrique (Goztepe) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Istanbul Basaksehir",
+        "isHome": false,
+        "player": "Edin Visca",
+        "assist": null,
+        "playerIn": "Edin Visca",
+        "playerOut": "Ivan Brnic",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Edin Visca (Istanbul Basaksehir) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Istanbul Basaksehir",
+        "isHome": false,
+        "player": "Bertug Yildirim",
+        "assist": null,
+        "playerIn": "Bertug Yildirim",
+        "playerOut": "Davie Selke",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Bertug Yildirim (Istanbul Basaksehir) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Istanbul Basaksehir",
+        "isHome": false,
+        "player": "Onur Bulut",
+        "assist": null,
+        "playerIn": "Onur Bulut",
+        "playerOut": "Omer Sahiner",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Onur Bulut (Istanbul Basaksehir) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Istanbul Basaksehir",
+        "isHome": false,
+        "player": "Onur Ergün",
+        "assist": null,
+        "playerIn": "Onur Ergün",
+        "playerOut": "Jakub Kaluzinski",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Onur Ergün (Istanbul Basaksehir) Substitution at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Goztepe",
+        "isHome": true,
+        "player": "Malcom Bokele",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Malcom Bokele (Goztepe) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goztepe",
+        "isHome": true,
+        "player": "Faustino Anjorin",
+        "assist": null,
+        "playerIn": "Faustino Anjorin",
+        "playerOut": "Alexis Antunes",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Faustino Anjorin (Goztepe) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goztepe",
+        "isHome": true,
+        "player": "Sinclair Armstrong",
+        "assist": null,
+        "playerIn": "Sinclair Armstrong",
+        "playerOut": "Juan",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Sinclair Armstrong (Goztepe) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goztepe",
+        "isHome": true,
+        "player": "Alex Matos",
+        "assist": null,
+        "playerIn": "Alex Matos",
+        "playerOut": "Arda Okan Kurtulan",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Alex Matos (Goztepe) Substitution at 82'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Istanbul Basaksehir",
+        "isHome": false,
+        "player": "Edin Visca",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Edin Visca (Istanbul Basaksehir) Goal at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Istanbul Basaksehir",
+        "isHome": false,
+        "player": "Jerome Opoku",
+        "assist": null,
+        "playerIn": "Jerome Opoku",
+        "playerOut": "Eldor Shomurodov",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Jerome Opoku (Istanbul Basaksehir) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Goztepe",
+        "isHome": true,
+        "player": "Turaç Böke",
+        "assist": null,
+        "playerIn": "Turaç Böke",
+        "playerOut": "Santos",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Turaç Böke (Goztepe) Substitution at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Istanbul Basaksehir",
+        "isHome": false,
+        "player": "Deniz Dilmen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Deniz Dilmen (Istanbul Basaksehir) Yellow Card at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.398Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.398Z"
 }

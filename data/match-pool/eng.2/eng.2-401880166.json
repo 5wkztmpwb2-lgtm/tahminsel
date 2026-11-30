@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.962Z",
+    "fetchedAt": "2026-11-30T05:51:00.229Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "385",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Stoke City",
+        "player": "Luca Bombino",
+        "playerId": "381072",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 1
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Tyrese Shade",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Goal! Portsmouth 1, Stoke City 0. Tyrese Shade (Portsmouth) right footed shot from the left side of the box to the top right corner following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Ebrima Adams",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Ebou Adams (Portsmouth) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Junior Tchamadeu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Junior Tchamadeu (Stoke City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Regan Poole",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Regan Poole (Portsmouth) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Róbert Bozeník",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Róbert Bozeník (Stoke City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Luca Bombino",
+        "assist": null,
+        "playerIn": "Luca Bombino",
+        "playerOut": "Junior Tchamadeu",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Luca Bombino replaces Junior Tchamadeu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "George Hirst",
+        "assist": null,
+        "playerIn": "George Hirst",
+        "playerOut": "Róbert Bozeník",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Stoke City. George Hirst replaces Róbert Bozeník."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Jack McGlynn",
+        "assist": "Luca Bombino",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Goal! Portsmouth 1, Stoke City 1. Jack McGlynn (Stoke City) left footed shot from the centre of the box to the high centre of the goal. Assisted by Luca Bombino."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Thomas Waddingham",
+        "assist": null,
+        "playerIn": "Thomas Waddingham",
+        "playerOut": "Adrian Segecic",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Thomas Waddingham replaces Adrian Segecic."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Ethan Galbraith",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Ethan Galbraith (Stoke City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Zak Swanson",
+        "assist": null,
+        "playerIn": "Zak Swanson",
+        "playerOut": "Jayden Meghoma",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Zak Swanson replaces Jayden Meghoma."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Rocco Robert Shein",
+        "assist": null,
+        "playerIn": "Rocco Robert Shein",
+        "playerOut": "Marlon Pack",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Rocco Shein replaces Marlon Pack."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Ben Wilmot",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Goal! Portsmouth 1, Stoke City 2. Ben Wilmot (Stoke City) header from the centre of the box to the high centre of the goal following a set piece situation."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Josh Murphy",
+        "assist": null,
+        "playerIn": "Josh Murphy",
+        "playerOut": "Odin Bailey",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Josh Murphy replaces Odin Bailey."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Ryan Kavuma-Mcqueen",
+        "assist": null,
+        "playerIn": "Ryan Kavuma-Mcqueen",
+        "playerOut": "Abu Kamara",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Ryan Kavuma-McQueen replaces Abu Kamara."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": false,
+        "player": "Justin Devenny",
+        "assist": null,
+        "playerIn": "Justin Devenny",
+        "playerOut": "Million Manhoef",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Justin Devenny replaces Million Manhoef."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Portsmouth",
+        "isHome": true,
+        "player": "Terry Devlin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Terry Devlin (Portsmouth) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.229Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.229Z"
 }

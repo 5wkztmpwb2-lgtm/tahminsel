@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.170Z",
+    "fetchedAt": "2026-11-30T05:51:07.592Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "18066",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Montpellier",
+        "player": "Nordan Mukiele",
+        "playerId": "409660",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Julien Kouadio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Julien Kouadio (Annecy) Yellow Card at 11'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Laciné Megnan Pave",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Laciné Megnan Pave (Montpellier) Goal at 24'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Nicolas Pays",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Nicolas Pays (Montpellier) Goal at 44'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Florien Tardieu",
+        "assist": null,
+        "playerIn": "Florien Tardieu",
+        "playerOut": "Naoufel El Hannach",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Florien Tardieu (Montpellier) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Laciné Megnan Pave",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Laciné Megnan Pave (Montpellier) Yellow Card at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Paul Venot",
+        "assist": null,
+        "playerIn": "Paul Venot",
+        "playerOut": "Alexis Casadei",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Paul Venot (Annecy) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "David Oduro",
+        "assist": null,
+        "playerIn": "David Oduro",
+        "playerOut": "Julien Kouadio",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "David Oduro (Annecy) Substitution at 59'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Nicolas Pays",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Nicolas Pays (Montpellier) Goal at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Grégory Ayem",
+        "assist": null,
+        "playerIn": "Grégory Ayem",
+        "playerOut": "Daryll Benlahlou",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Grégory Ayem (Montpellier) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Nordan Mukiele",
+        "assist": null,
+        "playerIn": "Nordan Mukiele",
+        "playerOut": "Laciné Megnan Pave",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Nordan Mukiele (Montpellier) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Souleymane Fofana",
+        "assist": null,
+        "playerIn": "Souleymane Fofana",
+        "playerOut": "Dion Moise Sahi",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Souleymane Fofana (Annecy) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Zepiqueno Redmond",
+        "assist": null,
+        "playerIn": "Zepiqueno Redmond",
+        "playerOut": "Thibault Rambaud",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Zepiqueno Redmond (Annecy) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Yassine Benhattab",
+        "assist": null,
+        "playerIn": "Yassine Benhattab",
+        "playerOut": "Mamadou Camara",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Yassine Benhattab (Montpellier) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Pascal Mozie",
+        "assist": null,
+        "playerIn": "Pascal Mozie",
+        "playerOut": "Mohamed Koné",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Pascal Mozie (Annecy) Substitution at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Théo Chennahi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Théo Chennahi (Montpellier) Yellow Card at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Montpellier",
+        "isHome": false,
+        "player": "Everson",
+        "assist": null,
+        "playerIn": "Everson",
+        "playerOut": "Daylam Meddah",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Everson (Montpellier) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.592Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.592Z"
 }

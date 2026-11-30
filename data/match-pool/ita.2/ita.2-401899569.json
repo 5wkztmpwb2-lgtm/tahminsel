@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.610Z",
+    "fetchedAt": "2026-11-30T05:51:04.926Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3345",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Ascoli",
+        "player": "Don Bolsius",
+        "playerId": "245920",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ascoli",
+        "isHome": false,
+        "player": "Federico Gattoni",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Federico Gattoni (Ascoli) Yellow Card at 12'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ascoli",
+        "isHome": false,
+        "player": "Mohammed Amine Chakir",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Mohammed Amine Chakir (Ascoli) Yellow Card at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ascoli",
+        "isHome": false,
+        "player": "Abdoul Guiebre",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Abdoul Guiebre (Ascoli) Yellow Card at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Pietro Cianci",
+        "assist": null,
+        "playerIn": "Pietro Cianci",
+        "playerOut": "Alberto Cerri",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Pietro Cianci (Arezzo) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Emiliano Pattarello",
+        "assist": null,
+        "playerIn": "Emiliano Pattarello",
+        "playerOut": "Alessandro Arena",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Emiliano Pattarello (Arezzo) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": false,
+        "player": "Don Bolsius",
+        "assist": null,
+        "playerIn": "Don Bolsius",
+        "playerOut": "Simone D'Uffizi",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Don Bolsius (Ascoli) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": false,
+        "player": "Tommaso Milanese",
+        "assist": null,
+        "playerIn": "Tommaso Milanese",
+        "playerOut": "Giovanni Corradini",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Tommaso Milanese (Ascoli) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": false,
+        "player": "Andrea Oliveri",
+        "assist": null,
+        "playerIn": "Andrea Oliveri",
+        "playerOut": "Federico Gattoni",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Andrea Oliveri (Ascoli) Substitution at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Julián Illanes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Julián Illanes (Arezzo) Yellow Card at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": false,
+        "player": "Gabriele Gori",
+        "assist": null,
+        "playerIn": "Gabriele Gori",
+        "playerOut": "Gennaro Acampora",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Gabriele Gori (Ascoli) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ascoli",
+        "isHome": false,
+        "player": "Giacomo De Pieri",
+        "assist": null,
+        "playerIn": "Giacomo De Pieri",
+        "playerOut": "Andrea Silipo",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Giacomo De Pieri (Ascoli) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Mattia Sala",
+        "assist": null,
+        "playerIn": "Mattia Sala",
+        "playerOut": "Shaka Mawuli",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Mattia Sala (Arezzo) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arezzo",
+        "isHome": true,
+        "player": "Gian Marco Ferrari",
+        "assist": null,
+        "playerIn": "Gian Marco Ferrari",
+        "playerOut": "Mauro Coppolaro",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Gian Marco Ferrari (Arezzo) Substitution at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.926Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.926Z"
 }

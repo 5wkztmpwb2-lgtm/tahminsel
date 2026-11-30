@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.815Z",
+    "fetchedAt": "2026-11-30T05:51:00.421Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "235",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Atlético Tucumán",
+        "player": "Gianluca Ferrari",
+        "playerId": "277358",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Atlético Tucumán",
+        "isHome": false,
+        "player": "Juan Rodríguez",
+        "assist": "Lautaro Godoy",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Banfield 0, Atlético Tucumán 1. Juan Rodríguez (Atlético Tucumán) left footed shot from the centre of the box to the top right corner. Assisted by Lautaro Godoy with a cross following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Atlético Tucumán",
+        "isHome": false,
+        "player": "Juan Rodríguez",
+        "assist": "Lautaro Godoy",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Goal! Banfield 0, Atlético Tucumán 2. Juan Rodríguez (Atlético Tucumán) header from the centre of the box to the top right corner. Assisted by Lautaro Godoy with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético Tucumán",
+        "isHome": false,
+        "player": "Juan Infante",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Juan Infante (Atlético Tucumán) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Banfield",
+        "isHome": true,
+        "player": "Tomás Adoryan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Tomás Adoryán (Banfield) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Banfield",
+        "isHome": true,
+        "player": "Lautaro Villegas",
+        "assist": null,
+        "playerIn": "Lautaro Villegas",
+        "playerOut": "Brandon Oviedo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Banfield. Lautaro Villegas replaces Brandon Oviedo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Banfield",
+        "isHome": true,
+        "player": "Alexander Machado",
+        "assist": null,
+        "playerIn": "Alexander Machado",
+        "playerOut": "Juan Alfaro",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Banfield. Alexander Machado replaces Juan Luis Alfaro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Banfield",
+        "isHome": true,
+        "player": "Santiago López Garcia",
+        "assist": null,
+        "playerIn": "Santiago López Garcia",
+        "playerOut": "David Salazar",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Banfield. Santiago López García replaces David Zalazar."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Banfield",
+        "isHome": true,
+        "player": "Alexander Machado",
+        "assist": "Tomás Adoryan",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Banfield 1, Atlético Tucumán 2. Alexander Machado (Banfield) left footed shot from the left side of the box to the bottom right corner. Assisted by Tomás Adoryán."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Banfield",
+        "isHome": true,
+        "player": "Lisandro Piñero",
+        "assist": null,
+        "playerIn": "Lisandro Piñero",
+        "playerOut": "Federico Medina",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Banfield. Lisandro Piñero replaces Federico Medina."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Banfield",
+        "isHome": true,
+        "player": "Santiago Daniele",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Santiago Daniele (Banfield) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Banfield",
+        "isHome": true,
+        "player": "Nehuén Paz",
+        "assist": null,
+        "playerIn": "Nehuén Paz",
+        "playerOut": "Santiago Daniele",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Banfield. Nehuén Paz replaces Santiago Daniele."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Tucumán",
+        "isHome": false,
+        "player": "Gabriel Compagnucci",
+        "assist": null,
+        "playerIn": "Gabriel Compagnucci",
+        "playerOut": "Renzo Tesuri",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Atlético Tucumán. Gabriel Compagnucci replaces Renzo Tesuri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Tucumán",
+        "isHome": false,
+        "player": "Ezequiel Ham",
+        "assist": null,
+        "playerIn": "Ezequiel Ham",
+        "playerOut": "Facundo Pimienta",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Atlético Tucumán. Ezequiel Ham replaces Facundo Pimienta."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Banfield",
+        "isHome": true,
+        "player": "Lautaro Gómez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Goal! Banfield 2, Atlético Tucumán 2. Lautaro Gómez (Banfield) from a free kick with a left footed shot to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Tucumán",
+        "isHome": false,
+        "player": "Franco Albanell",
+        "assist": null,
+        "playerIn": "Franco Albanell",
+        "playerOut": "Lautaro Godoy",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Atlético Tucumán. Franco Nicola replaces Lautaro Godoy."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Tucumán",
+        "isHome": false,
+        "player": "Manuel Brondo",
+        "assist": null,
+        "playerIn": "Manuel Brondo",
+        "playerOut": "Ramiro Ruiz Rodriguez",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Atlético Tucumán. Manuel Brondo replaces Ramiro Ruiz Rodríguez."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.421Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.421Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.695Z",
+    "fetchedAt": "2026-11-30T05:51:02.181Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "11420",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Manchester City",
+        "player": "Rúben Dias",
+        "playerId": "234878",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Christoph Baumgartner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Christoph Baumgartner (RB Leipzig) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Ridle Baku",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Ridle Baku (RB Leipzig) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Castello Lukeba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Own Goal by Castello Lukeba, RB Leipzig. RB Leipzig 0, Manchester City 1."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Neil El Aynaoui",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Neil El Aynaoui (RB Leipzig) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Ridle Baku",
+        "assist": "Brajan Gruda",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Goal! RB Leipzig 1, Manchester City 1. Ridle Baku (RB Leipzig) right footed shot from a difficult angle on the right to the bottom left corner. Assisted by Brajan Gruda following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Christopher Nkunku",
+        "assist": null,
+        "playerIn": "Christopher Nkunku",
+        "playerOut": "Christoph Baumgartner",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, RB Leipzig. Christopher Nkunku replaces Christoph Baumgartner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Enzo Fernández",
+        "assist": "Iliman Ndiaye",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! RB Leipzig 1, Manchester City 2. Enzo Fernández (Manchester City) header from the centre of the box to the bottom left corner. Assisted by Iliman Ndiaye with a cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Antonio Nusa",
+        "assist": "Christopher Nkunku",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Goal! RB Leipzig 2, Manchester City 2. Antonio Nusa (RB Leipzig) left footed shot from the centre of the box to the bottom right corner. Assisted by Christopher Nkunku."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Jérémy Doku",
+        "assist": null,
+        "playerIn": "Jérémy Doku",
+        "playerOut": "Phil Foden",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Manchester City. Jérémy Doku replaces Phil Foden."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Tidiam Gomis",
+        "assist": null,
+        "playerIn": "Tidiam Gomis",
+        "playerOut": "Rômulo",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, RB Leipzig. Tidiam Gomis replaces Rômulo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Rocco Reitz",
+        "assist": null,
+        "playerIn": "Rocco Reitz",
+        "playerOut": "Antonio Nusa",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, RB Leipzig. Rocco Reitz replaces Antonio Nusa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Benjamin Henrichs",
+        "assist": null,
+        "playerIn": "Benjamin Henrichs",
+        "playerOut": "Ridle Baku",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, RB Leipzig. Benjamin Henrichs replaces Ridle Baku."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "Nicolas Seiwald",
+        "assist": null,
+        "playerIn": "Nicolas Seiwald",
+        "playerOut": "Neil El Aynaoui",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, RB Leipzig. Nicolas Seiwald replaces Neil El Aynaoui."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Leipzig",
+        "isHome": true,
+        "player": "David Raum",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "David Raum (RB Leipzig) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Erling Haaland",
+        "assist": "Elliot Anderson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Goal! RB Leipzig 2, Manchester City 3. Erling Haaland (Manchester City) left footed shot from very close range to the centre of the goal. Assisted by Elliot Anderson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Rúben Dias",
+        "assist": null,
+        "playerIn": "Rúben Dias",
+        "playerOut": "Matheus Nunes",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Manchester City. Rúben Dias replaces Matheus Nunes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Ayyoub Bouaddi",
+        "assist": null,
+        "playerIn": "Ayyoub Bouaddi",
+        "playerOut": "Elliot Anderson",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Manchester City. Ayyoub Bouaddi replaces Elliot Anderson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Mateo Kovacic",
+        "assist": null,
+        "playerIn": "Mateo Kovacic",
+        "playerOut": "Enzo Fernández",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Manchester City. Mateo Kovacic replaces Enzo Fernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Allan Elias",
+        "assist": null,
+        "playerIn": "Allan Elias",
+        "playerOut": "Iliman Ndiaye",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Manchester City. Allan replaces Iliman Ndiaye."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Jérémy Doku",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Jérémy Doku (Manchester City) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester City",
+        "isHome": false,
+        "player": "Abdukodir Khusanov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Abdukodir Khusanov (Manchester City) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.181Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.181Z"
 }

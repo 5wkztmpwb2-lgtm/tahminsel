@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.191Z",
+    "fetchedAt": "2026-11-30T05:50:46.174Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3696",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Santa Clara",
+        "player": "Pedro Ferreira",
+        "playerId": "306663",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Gilberto Batista",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Own Goal by Gilberto Batista, Moreirense. Moreirense 0, Santa Clara 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Pedro Ferreira",
+        "assist": null,
+        "playerIn": "Pedro Ferreira",
+        "playerOut": "João Gonçalves",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Pedro Ferreira replaces João Vasconcelos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Sorriso",
+        "assist": null,
+        "playerIn": "Sorriso",
+        "playerOut": "Vinícius Lopes",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Sorriso replaces Vinícius Lopes."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Brenner",
+        "assist": "Djé",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Goal! Moreirense 0, Santa Clara 2. Brenner (Santa Clara) right footed shot from the left side of the box to the centre of the goal. Assisted by Djé Tavares."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": true,
+        "player": "Alexandre Parsemain",
+        "assist": null,
+        "playerIn": "Alexandre Parsemain",
+        "playerOut": "Leonardo Vonic",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Alexandre Duville-Parsemain replaces Leonardo Vonic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": true,
+        "player": "Yan Maranhão",
+        "assist": null,
+        "playerIn": "Yan Maranhão",
+        "playerOut": "Tiago Andrade",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Maranhão replaces Tiago Andrade."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Gonçalo Paciência",
+        "assist": null,
+        "playerIn": "Gonçalo Paciência",
+        "playerOut": "Fernando",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Gonçalo Paciência replaces Fernando."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": true,
+        "player": "Songa Chipyoka",
+        "assist": null,
+        "playerIn": "Songa Chipyoka",
+        "playerOut": "Landerson",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Chipyoka Songa replaces Landerson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": true,
+        "player": "Rodri Alonso",
+        "assist": null,
+        "playerIn": "Rodri Alonso",
+        "playerOut": "Manuel Mendonça",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Rodri Alonso replaces Manuel Mendonça."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": true,
+        "player": "Afonso Vieira",
+        "assist": null,
+        "playerIn": "Afonso Vieira",
+        "playerOut": "Nile John",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Afonso Vieira replaces Nile John."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Welinton Torrão",
+        "assist": null,
+        "playerIn": "Welinton Torrão",
+        "playerOut": "Brenner",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Welinton Torrão replaces Brenner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Kamika",
+        "assist": null,
+        "playerIn": "Kamika",
+        "playerOut": "Guilherme Romão",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Kamika replaces Guilherme Romão."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Pedro Ferreira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Pedro Ferreira (Santa Clara) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Moreirense",
+        "isHome": true,
+        "player": "Yan Maranhão",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Maranhão (Moreirense) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Ythallo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Ythallo (Santa Clara) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Moreirense",
+        "isHome": true,
+        "player": "Gilberto Batista",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Gilberto Batista (Moreirense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Moreirense",
+        "isHome": true,
+        "player": "Guilherme Liberato",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Guilherme Liberato (Moreirense) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santa Clara",
+        "isHome": false,
+        "player": "Lucas Soares",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Lucas Soares (Santa Clara) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.174Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.174Z"
 }

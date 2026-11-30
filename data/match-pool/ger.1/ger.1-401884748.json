@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:27.817Z",
+    "fetchedAt": "2026-11-30T05:51:07.436Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "137",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "TSG Hoffenheim",
+        "player": "Luca Philipp",
+        "playerId": "304795",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Eren Dinkci",
+        "assist": null,
+        "playerIn": "Eren Dinkci",
+        "playerOut": "Mitchell Weiser",
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Substitution, Werder Bremen. Eren Dinkçi replaces Mitchell Weiser because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Niclas Füllkrug",
+        "assist": "Karl Hein",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Goal! Werder Bremen 1, Hoffenheim 0. Niclas Füllkrug (Werder Bremen) left footed shot from the centre of the box to the top left corner. Assisted by Karl Hein.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Tim Lemperle",
+        "assist": null,
+        "playerIn": "Tim Lemperle",
+        "playerOut": "Adam Hlozek",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Hoffenheim. Tim Lemperle replaces Adam Hlozek."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Marco Friedl",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Marco Friedl (Werder Bremen) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Mick Schmetgens",
+        "assist": null,
+        "playerIn": "Mick Schmetgens",
+        "playerOut": "Olivier Deman",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Werder Bremen. Mick Schmetgens replaces Olivier Deman."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Senne Lynen",
+        "assist": null,
+        "playerIn": "Senne Lynen",
+        "playerOut": "Chuki",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Werder Bremen. Senne Lynen replaces Chuki."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Eren Dinkci",
+        "assist": "Marco Grüll",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Goal! Werder Bremen 2, Hoffenheim 0. Eren Dinkçi (Werder Bremen) right footed shot from the centre of the box to the top right corner. Assisted by Marco Grüll."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Cajetan Lenz",
+        "assist": null,
+        "playerIn": "Cajetan Lenz",
+        "playerOut": "Leon Avdullahu",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Hoffenheim. Cajetan Lenz replaces Leon Avdullahu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Jykese Fields",
+        "assist": null,
+        "playerIn": "Jykese Fields",
+        "playerOut": "Fisnik Asllani",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Hoffenheim. Jykese Fields replaces Fisnik Asllani."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Muhammed Yasin Batuhan Zor",
+        "assist": null,
+        "playerIn": "Muhammed Yasin Batuhan Zor",
+        "playerOut": "Andrej Kramaric",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Hoffenheim. Yasin Zor replaces Andrej Kramaric."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSG Hoffenheim",
+        "isHome": false,
+        "player": "Valentin Lässig",
+        "assist": null,
+        "playerIn": "Valentin Lässig",
+        "playerOut": "Mats Rots",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Hoffenheim. Valentin Lässig replaces Mats Rots."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Oskar Wójcik",
+        "assist": null,
+        "playerIn": "Oskar Wójcik",
+        "playerOut": "Niclas Füllkrug",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Werder Bremen. Oskar Wójcik replaces Niclas Füllkrug."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Dariusz Stalmach",
+        "assist": null,
+        "playerIn": "Dariusz Stalmach",
+        "playerOut": "Ludovit Reis",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Werder Bremen. Dariusz Stalmach replaces Ludovit Reis."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Arthur",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Arthur (Werder Bremen) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Werder Bremen",
+        "isHome": true,
+        "player": "Youri Regeer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Youri Regeer (Werder Bremen) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.436Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.436Z"
 }

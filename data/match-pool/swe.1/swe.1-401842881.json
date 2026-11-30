@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.479Z",
+    "fetchedAt": "2026-11-30T05:50:59.286Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "131552",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Västerås SK",
+        "player": "Frederic Nsabiyumva",
+        "playerId": "247551",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": true,
+        "player": "Alex Rahm",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Alex Rahm (Örgryte IS) Yellow Card at 9'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": true,
+        "player": "Sebastian Lagerlund",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Sebastian Lagerlund (Örgryte IS) Yellow Card at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Västerås SK",
+        "isHome": false,
+        "player": "Herman Magnusson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Herman Magnusson (Västerås SK) Yellow Card at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": true,
+        "player": "Viktor Ekblom",
+        "assist": null,
+        "playerIn": "Viktor Ekblom",
+        "playerOut": "Liam Andersson",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Viktor Ekblom (Örgryte IS) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": true,
+        "player": "Adam Andersson",
+        "assist": null,
+        "playerIn": "Adam Andersson",
+        "playerOut": "Anton Andreasson",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Adam Andersson (Örgryte IS) Substitution at 62'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": true,
+        "player": "Anton Andreasson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Anton Andreasson (Örgryte IS) Yellow Card at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Västerås SK",
+        "isHome": false,
+        "player": "Ismet Lushaku",
+        "assist": null,
+        "playerIn": "Ismet Lushaku",
+        "playerOut": "Mattias Hellisdal",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Ismet Lushaku (Västerås SK) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": true,
+        "player": "Johan Hammar",
+        "assist": null,
+        "playerIn": "Johan Hammar",
+        "playerOut": "Mikael Dyrestam",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Johan Hammar (Örgryte IS) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": true,
+        "player": "Rasmus Alm",
+        "assist": null,
+        "playerIn": "Rasmus Alm",
+        "playerOut": "William Hofvander",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Rasmus Alm (Örgryte IS) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": true,
+        "player": "Michael Parker",
+        "assist": null,
+        "playerIn": "Michael Parker",
+        "playerOut": "Daniel Paulson",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Michael Parker (Örgryte IS) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Västerås SK",
+        "isHome": false,
+        "player": "Marcus Baggesen",
+        "assist": null,
+        "playerIn": "Marcus Baggesen",
+        "playerOut": "Jonathan Karlsson",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Marcus Baggesen (Västerås SK) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Västerås SK",
+        "isHome": false,
+        "player": "Bonaventure Lendambi",
+        "assist": null,
+        "playerIn": "Bonaventure Lendambi",
+        "playerOut": "Jens Magnusson",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Bonaventure Lendambi (Västerås SK) Substitution at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": true,
+        "player": "William Kenndal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "William Kenndal (Örgryte IS) Yellow Card at 84'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.286Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.286Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.596Z",
+    "fetchedAt": "2026-11-30T05:50:56.379Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3822",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Braga",
+        "player": "Vítor Carvalho",
+        "playerId": "250906",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rio Ave",
+        "isHome": true,
+        "player": "Diogo Nascimento",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Diogo Nascimento (Rio Ave) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": false,
+        "player": "Víctor Gómez",
+        "assist": null,
+        "playerIn": "Víctor Gómez",
+        "playerOut": "Bright Arrey-Mbi",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Víctor Gómez replaces Bright Arrey-Mbi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": false,
+        "player": "Mario Dorgeles",
+        "assist": null,
+        "playerIn": "Mario Dorgeles",
+        "playerOut": "Gabri Martínez",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Mario Dorgeles replaces Gabri Martínez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rio Ave",
+        "isHome": true,
+        "player": "Diogo Bezerra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Diogo Bezerra (Rio Ave) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Braga",
+        "isHome": false,
+        "player": "Ricardo Horta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Goal! Rio Ave 0, Sporting Braga 1. Ricardo Horta (Sporting Braga) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": true,
+        "player": "Francisco Petrasso",
+        "assist": null,
+        "playerIn": "Francisco Petrasso",
+        "playerOut": "Julien Lomboto",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. Francisco Petrasso replaces Julien Lomboto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": true,
+        "player": "Zé Carlos",
+        "assist": null,
+        "playerIn": "Zé Carlos",
+        "playerOut": "João Tomé",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. Zé Carlos replaces João Tomé."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": true,
+        "player": "Brandon Aguilera",
+        "assist": null,
+        "playerIn": "Brandon Aguilera",
+        "playerOut": "Sebastian Clemmensen",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. Brandon Aguilera replaces Sebastian Clemmensen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": true,
+        "player": "Ryan Guilherme",
+        "assist": null,
+        "playerIn": "Ryan Guilherme",
+        "playerOut": "Zé Carlos",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. Ryan Guilherme replaces Zé Carlos because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rio Ave",
+        "isHome": true,
+        "player": "Tamble",
+        "assist": null,
+        "playerIn": "Tamble",
+        "playerOut": "Miguel Patrício",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Rio Ave. Tamble Monteiro replaces Miguel Patrício because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Braga",
+        "isHome": false,
+        "player": "Fran Navarro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Fran Navarro (Sporting Braga) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": false,
+        "player": "Vítor Carvalho",
+        "assist": null,
+        "playerIn": "Vítor Carvalho",
+        "playerOut": "Gorby",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Vítor Carvalho replaces Jean-Baptiste Gorby."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": false,
+        "player": "Denis Huseinbasic",
+        "assist": null,
+        "playerIn": "Denis Huseinbasic",
+        "playerOut": "Ricardo Horta",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Denis Huseinbasic replaces Ricardo Horta."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Braga",
+        "isHome": false,
+        "player": "Jovan Milosevic",
+        "assist": null,
+        "playerIn": "Jovan Milosevic",
+        "playerOut": "Fran Navarro",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Substitution, Sporting Braga. Jovan Milosevic replaces Fran Navarro."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.379Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.379Z"
 }

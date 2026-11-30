@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.775Z",
+    "fetchedAt": "2026-11-30T05:51:04.074Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "22269",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "KAA Gent",
+        "player": "Aime Omgba",
+        "playerId": "356927",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Mathias Delorge-Knieper",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Mathias Delorge-Knieper (KAA Gent) Yellow Card at 38'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Tibe De Vlieger",
+        "assist": null,
+        "playerIn": "Tibe De Vlieger",
+        "playerOut": "Abdelkahar Kadri",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Tibe De Vlieger (KAA Gent) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "László Bénes",
+        "assist": null,
+        "playerIn": "László Bénes",
+        "playerOut": "Mathias Delorge-Knieper",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "László Bénes (KAA Gent) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Nicolas Rommens",
+        "assist": null,
+        "playerIn": "Nicolas Rommens",
+        "playerOut": "Tristan Gooijer",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Nicolas Rommens (Lommel SK) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Juho Talvitie",
+        "assist": null,
+        "playerIn": "Juho Talvitie",
+        "playerOut": "Stredair Appuah",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Juho Talvitie (Lommel SK) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Josué Yamir Vergara Ortega",
+        "assist": null,
+        "playerIn": "Josué Yamir Vergara Ortega",
+        "playerOut": "Max Dean",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Josué Yamir Vergara Ortega (KAA Gent) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Djordje Gordic",
+        "assist": null,
+        "playerIn": "Djordje Gordic",
+        "playerOut": "Tom Reyners",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Djordje Gordic (Lommel SK) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Isaiah Dada-Mascoll",
+        "assist": null,
+        "playerIn": "Isaiah Dada-Mascoll",
+        "playerOut": "Sverre Nypan",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Isaiah Dada-Mascoll (Lommel SK) Substitution at 76'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Juho Talvitie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Juho Talvitie (Lommel SK) Goal at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Tibe De Vlieger",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Tibe De Vlieger (KAA Gent) Yellow Card at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "El Hadji Seck",
+        "assist": null,
+        "playerIn": "El Hadji Seck",
+        "playerOut": "Leo Da Silva Lopes",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "El Hadji Seck (KAA Gent) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Aime Omgba",
+        "assist": null,
+        "playerIn": "Aime Omgba",
+        "playerOut": "Siebe van der Heyden",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Aime Omgba (KAA Gent) Substitution at 85'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Djordje Gordic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Djordje Gordic (Lommel SK) Goal at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KAA Gent",
+        "isHome": false,
+        "player": "Tiago Araújo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Tiago Araújo (KAA Gent) Yellow Card at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.074Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.074Z"
 }

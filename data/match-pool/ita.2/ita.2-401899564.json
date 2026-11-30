@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.903Z",
+    "fetchedAt": "2026-11-30T05:51:04.272Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "119",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Carrarese",
+        "player": "Mattia Finotto",
+        "playerId": "208525",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Hellas Verona",
+        "isHome": true,
+        "player": "Abdou Harroui",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Abdou Harroui (Hellas Verona) Goal at 10'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Hellas Verona",
+        "isHome": true,
+        "player": "Daniel Mosquera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Daniel Mosquera (Hellas Verona) Goal at 22'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Hellas Verona",
+        "isHome": true,
+        "player": "Amin Sarr",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Amin Sarr (Hellas Verona) Goal at 38'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": true,
+        "player": "Dailon Livramento",
+        "assist": null,
+        "playerIn": "Dailon Livramento",
+        "playerOut": "Kacper Sezonienko",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Dailon Livramento (Hellas Verona) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": false,
+        "player": "Tommaso Rubino",
+        "assist": null,
+        "playerIn": "Tommaso Rubino",
+        "playerOut": "Giacomo Marconi",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Tommaso Rubino (Carrarese) Substitution at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hellas Verona",
+        "isHome": true,
+        "player": "Dailon Livramento",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Dailon Livramento (Hellas Verona) Yellow Card at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": false,
+        "player": "Mattia Finotto",
+        "assist": null,
+        "playerIn": "Mattia Finotto",
+        "playerOut": "Fabio Abiuso",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Mattia Finotto (Carrarese) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": false,
+        "player": "Moustapha Cissé",
+        "assist": null,
+        "playerIn": "Moustapha Cissé",
+        "playerOut": "Luka Topalovic",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Moustapha Cissé (Carrarese) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": false,
+        "player": "Nicolò Cudrig",
+        "assist": null,
+        "playerIn": "Nicolò Cudrig",
+        "playerOut": "Matthias Braunöder",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Nicolò Cudrig (Carrarese) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": false,
+        "player": "Jacopo Martini",
+        "assist": null,
+        "playerIn": "Jacopo Martini",
+        "playerOut": "Nicholas Schiavi",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Jacopo Martini (Carrarese) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": true,
+        "player": "Caleb Ekuban",
+        "assist": null,
+        "playerIn": "Caleb Ekuban",
+        "playerOut": "Amin Sarr",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Caleb Ekuban (Hellas Verona) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": true,
+        "player": "Edoardo Iannoni",
+        "assist": null,
+        "playerIn": "Edoardo Iannoni",
+        "playerOut": "Abdou Harroui",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Edoardo Iannoni (Hellas Verona) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": true,
+        "player": "Fallou Cham",
+        "assist": null,
+        "playerIn": "Fallou Cham",
+        "playerOut": "Martin Frese",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Fallou Cham (Hellas Verona) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hellas Verona",
+        "isHome": true,
+        "player": "Samuele Mulattieri",
+        "assist": null,
+        "playerIn": "Samuele Mulattieri",
+        "playerOut": "Daniel Mosquera",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Samuele Mulattieri (Hellas Verona) Substitution at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.272Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.272Z"
 }

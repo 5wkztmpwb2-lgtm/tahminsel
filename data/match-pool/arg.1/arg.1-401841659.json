@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.076Z",
+    "fetchedAt": "2026-11-30T05:51:01.640Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9739",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "River Plate",
+        "player": "Ángel Correa",
+        "playerId": "195681",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 4
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aldosivi",
+        "isHome": true,
+        "player": "Blas Palavecino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Agustín Palavecino (Aldosivi) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aldosivi",
+        "isHome": true,
+        "player": "Lucas Castro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Lucas Castro (Aldosivi) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aldosivi",
+        "isHome": true,
+        "player": "Santiago Moyano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Santiago Moya (Aldosivi) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Santiago Espíndola",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Santiago Espíndola (River Plate) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Sebastián Driussi",
+        "assist": null,
+        "playerIn": "Sebastián Driussi",
+        "playerOut": "Tomás Galván",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, River Plate. Sebastián Driussi replaces Tomás Galván."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aldosivi",
+        "isHome": true,
+        "player": "Nicolás Gaitán",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Nicolás Gaitán (Aldosivi) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aldosivi",
+        "isHome": true,
+        "player": "Andrés Vombergar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Andrés Vombergar (Aldosivi) is shown the yellow card."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Lucas Beltrán",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Goal! Aldosivi 0, River Plate 1. Lucas Beltrán (River Plate) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aldosivi",
+        "isHome": true,
+        "player": "Bautista Dadín",
+        "assist": null,
+        "playerIn": "Bautista Dadín",
+        "playerOut": "Nicolás Gaitán",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Aldosivi. Bautista Dadín replaces Nicolás Gaitán."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Rafael Borré",
+        "assist": null,
+        "playerIn": "Rafael Borré",
+        "playerOut": "Lucas Beltrán",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, River Plate. Rafael Borré replaces Lucas Beltrán."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Lucas Silva",
+        "assist": null,
+        "playerIn": "Lucas Silva",
+        "playerOut": "Santiago Espíndola",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, River Plate. Lucas Silva replaces Santiago Espíndola."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Francisco Ortega",
+        "assist": null,
+        "playerIn": "Francisco Ortega",
+        "playerOut": "Marcos Acuña",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, River Plate. Francisco Ortega replaces Marcos Acuña."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aldosivi",
+        "isHome": true,
+        "player": "Federico Laurelli",
+        "assist": null,
+        "playerIn": "Federico Laurelli",
+        "playerOut": "Braian Cufré",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Aldosivi. Federico Laurelli replaces Braian Cufré."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aldosivi",
+        "isHome": true,
+        "player": "Felipe Anso",
+        "assist": null,
+        "playerIn": "Felipe Anso",
+        "playerOut": "Santiago Moyano",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Aldosivi. Felipe Anso replaces Santiago Moya."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aldosivi",
+        "isHome": true,
+        "player": "Elías López",
+        "assist": null,
+        "playerIn": "Elías López",
+        "playerOut": "Lucas Castro",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Aldosivi. Elías López replaces Lucas Castro."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Ángel Correa",
+        "assist": "Francisco Ortega",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Goal! Aldosivi 0, River Plate 2. Ángel Correa (River Plate) right footed shot from the centre of the box to the bottom left corner. Assisted by Francisco Ortega with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Mauro Arambarri",
+        "assist": null,
+        "playerIn": "Mauro Arambarri",
+        "playerOut": "Tobías Andrada",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Substitution, River Plate. Mauro Arambarri replaces Tobías Andrada."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.640Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.640Z"
 }

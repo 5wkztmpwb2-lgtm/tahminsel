@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.716Z",
+    "fetchedAt": "2026-11-30T05:50:58.813Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "131235",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Cercle Brugge KSV",
+        "player": "Krys Kouassi",
+        "playerId": "396639",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Cercle Brugge KSV",
+        "isHome": false,
+        "player": "Steve Ngoura",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Steve Ngoura (Cercle Brugge KSV) Goal at 6'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cercle Brugge KSV",
+        "isHome": false,
+        "player": "Luke Le Roux",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Luke Le Roux (Cercle Brugge KSV) Yellow Card at 24'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RAAL La Louvière",
+        "isHome": true,
+        "player": "Salomon Patrick Amougou Nkoa",
+        "assist": null,
+        "playerIn": "Salomon Patrick Amougou Nkoa",
+        "playerOut": "Siad Gourville",
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Salomon Patrick Amougou Nkoa (RAAL La Louvière) Substitution at 38'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cercle Brugge KSV",
+        "isHome": false,
+        "player": "Hannes Van Der Bruggen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Hannes Van Der Bruggen (Cercle Brugge KSV) Yellow Card at 39'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cercle Brugge KSV",
+        "isHome": false,
+        "player": "Krys Kouassi",
+        "assist": null,
+        "playerIn": "Krys Kouassi",
+        "playerOut": "Steve Ngoura",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Krys Kouassi (Cercle Brugge KSV) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RAAL La Louvière",
+        "isHome": true,
+        "player": "Shaquil Delos",
+        "assist": null,
+        "playerIn": "Shaquil Delos",
+        "playerOut": "Thierry Lutonda",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Shaquil Delos (RAAL La Louvière) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RAAL La Louvière",
+        "isHome": true,
+        "player": "Zsombor Gruber",
+        "assist": null,
+        "playerIn": "Zsombor Gruber",
+        "playerOut": "Anas Tajaouart",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Zsombor Gruber (RAAL La Louvière) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cercle Brugge KSV",
+        "isHome": false,
+        "player": "Lukas Mondele",
+        "assist": null,
+        "playerIn": "Lukas Mondele",
+        "playerOut": "Luke Le Roux",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Lukas Mondele (Cercle Brugge KSV) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RAAL La Louvière",
+        "isHome": true,
+        "player": "Mátyás Kovács",
+        "assist": null,
+        "playerIn": "Mátyás Kovács",
+        "playerOut": "Djibril Lamego",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Mátyás Kovács (RAAL La Louvière) Substitution at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RAAL La Louvière",
+        "isHome": true,
+        "player": "Salomon Patrick Amougou Nkoa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Salomon Patrick Amougou Nkoa (RAAL La Louvière) Yellow Card at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RAAL La Louvière",
+        "isHome": true,
+        "player": "Elias Filet",
+        "assist": null,
+        "playerIn": "Elias Filet",
+        "playerOut": "Marius Courcoul",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Elias Filet (RAAL La Louvière) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cercle Brugge KSV",
+        "isHome": false,
+        "player": "Lucas Michel",
+        "assist": null,
+        "playerIn": "Lucas Michel",
+        "playerOut": "Babatunde Akinsola",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Lucas Michel (Cercle Brugge KSV) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cercle Brugge KSV",
+        "isHome": false,
+        "player": "Emmanuel Kakou",
+        "assist": null,
+        "playerIn": "Emmanuel Kakou",
+        "playerOut": "Viggo Martens",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Emmanuel Kakou (Cercle Brugge KSV) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.813Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.813Z"
 }

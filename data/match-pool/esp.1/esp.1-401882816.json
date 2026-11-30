@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.559Z",
+    "fetchedAt": "2026-11-30T05:50:56.400Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "1068",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Barcelona",
+        "player": "Andreas Christensen",
+        "playerId": "186430",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Atlético Madrid",
+        "isHome": true,
+        "player": "Giuliano Simeone",
+        "assist": "Julián Álvarez",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Goal! Atletico Madrid 1, Barcelona 0. Giuliano Simeone (Atletico Madrid) right footed shot from very close range to the centre of the goal. Assisted by Julián Alvarez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético Madrid",
+        "isHome": true,
+        "player": "Álex Baena",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Álex Baena (Atletico Madrid) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Barcelona",
+        "isHome": false,
+        "player": "Fermín López",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Goal! Atletico Madrid 1, Barcelona 1. Fermín López (Barcelona) left footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": false,
+        "player": "Frenkie de Jong",
+        "assist": null,
+        "playerIn": "Frenkie de Jong",
+        "playerOut": "Brian Fariñas",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Frenkie de Jong replaces Brian Fariñas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": false,
+        "player": "Andreas Christensen",
+        "assist": null,
+        "playerIn": "Andreas Christensen",
+        "playerOut": "João Cancelo",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Andreas Christensen replaces João Cancelo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Madrid",
+        "isHome": true,
+        "player": "Alexander Sørloth",
+        "assist": null,
+        "playerIn": "Alexander Sørloth",
+        "playerOut": "Lee Kang-In",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Atletico Madrid. Alexander Sørloth replaces Lee Kang-In."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Barcelona",
+        "isHome": false,
+        "player": "Fermín López",
+        "assist": "Lamine Yamal",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Goal! Atletico Madrid 1, Barcelona 2. Fermín López (Barcelona) right footed shot from the centre of the box to the centre of the goal. Assisted by Lamine Yamal with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Madrid",
+        "isHome": true,
+        "player": "Morten Hjulmand",
+        "assist": null,
+        "playerIn": "Morten Hjulmand",
+        "playerOut": "Koke",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Atletico Madrid. Morten Hjulmand replaces Koke."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Madrid",
+        "isHome": true,
+        "player": "Johnny Cardoso",
+        "assist": null,
+        "playerIn": "Johnny Cardoso",
+        "playerOut": "Álex Baena",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Atletico Madrid. Johnny Cardoso replaces Álex Baena."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Barcelona",
+        "isHome": false,
+        "player": "Marc Bernal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Marc Bernal (Barcelona) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": false,
+        "player": "Eric García",
+        "assist": null,
+        "playerIn": "Eric García",
+        "playerOut": "Marc Bernal",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Eric García replaces Marc Bernal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": false,
+        "player": "Gavi",
+        "assist": null,
+        "playerIn": "Gavi",
+        "playerOut": "Fermín López",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Gavi replaces Fermín López."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético Madrid",
+        "isHome": true,
+        "player": "Jonathan David",
+        "assist": null,
+        "playerIn": "Jonathan David",
+        "playerOut": "Pablo Barrios",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Atletico Madrid. Jonathan David replaces Pablo Barrios."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": false,
+        "player": "Karim Adeyemi",
+        "assist": null,
+        "playerIn": "Karim Adeyemi",
+        "playerOut": "Anthony Gordon",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Karim Adeyemi replaces Anthony Gordon."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético Madrid",
+        "isHome": true,
+        "player": "Marcos Llorente",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Marcos Llorente (Atletico Madrid) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético Madrid",
+        "isHome": true,
+        "player": "Marc Pubill",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Marc Pubill (Atletico Madrid) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético Madrid",
+        "isHome": true,
+        "player": "Morten Hjulmand",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Morten Hjulmand (Atletico Madrid) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.400Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.400Z"
 }

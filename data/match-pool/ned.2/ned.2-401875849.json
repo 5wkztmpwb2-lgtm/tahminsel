@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.797Z",
+    "fetchedAt": "2026-11-30T05:50:55.446Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "149",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Volendam",
+        "player": "Dion Vlak",
+        "playerId": "306426",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Roda JC Kerkrade",
+        "isHome": true,
+        "player": "Anthony van der Hurk",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Anthony van der Hurk (Roda JC Kerkrade) Goal at 12'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Nick Doodeman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Nick Doodeman (FC Volendam) Goal at 31'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Roda JC Kerkrade",
+        "isHome": true,
+        "player": "Xander Van Den Berg",
+        "assist": null,
+        "playerIn": "Xander Van Den Berg",
+        "playerOut": "Guilherme Peixoto",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Xander Van Den Berg (Roda JC Kerkrade) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Roda JC Kerkrade",
+        "isHome": true,
+        "player": "Cain Seedorf",
+        "assist": null,
+        "playerIn": "Cain Seedorf",
+        "playerOut": "Joey Sleegers",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Cain Seedorf (Roda JC Kerkrade) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Roda JC Kerkrade",
+        "isHome": true,
+        "player": "Luuk Verheij",
+        "assist": null,
+        "playerIn": "Luuk Verheij",
+        "playerOut": "Jérôme Deom",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Luuk Verheij (Roda JC Kerkrade) Substitution at 68'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Roda JC Kerkrade",
+        "isHome": true,
+        "player": "Anthony van der Hurk",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Anthony van der Hurk (Roda JC Kerkrade) Goal at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Roda JC Kerkrade",
+        "isHome": true,
+        "player": "Bram Marsman",
+        "assist": null,
+        "playerIn": "Bram Marsman",
+        "playerOut": "Mitchell Paulissen",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Bram Marsman (Roda JC Kerkrade) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Frederik Ihler",
+        "assist": null,
+        "playerIn": "Frederik Ihler",
+        "playerOut": "Younes El Meftahi",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Frederik Ihler (FC Volendam) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Daan Bisschops",
+        "assist": null,
+        "playerIn": "Daan Bisschops",
+        "playerOut": "Mohammed Belfqih",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Daan Bisschops (FC Volendam) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Luca Blondeau",
+        "assist": null,
+        "playerIn": "Luca Blondeau",
+        "playerOut": "Mawouna Amevor",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Luca Blondeau (FC Volendam) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Volendam",
+        "isHome": false,
+        "player": "Serigne Deme",
+        "assist": null,
+        "playerIn": "Serigne Deme",
+        "playerOut": "Nick Doodeman",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Serigne Deme (FC Volendam) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Roda JC Kerkrade",
+        "isHome": true,
+        "player": "Fynn Schenten",
+        "assist": null,
+        "playerIn": "Fynn Schenten",
+        "playerOut": "Anthony van der Hurk",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Fynn Schenten (Roda JC Kerkrade) Substitution at 90'+2'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Roda JC Kerkrade",
+        "isHome": true,
+        "player": "Fynn Schenten",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Fynn Schenten (Roda JC Kerkrade) Goal at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.947Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.446Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.446Z"
 }

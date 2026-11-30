@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.641Z",
+    "fetchedAt": "2026-11-30T05:50:55.594Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20983",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Sporting Gijón",
+        "player": "Enol Prendes",
+        "playerId": "409509",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 3
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Àlex Corredera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Àlex Corredera (Sporting Gijón) Penalty - Scored at 7'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Miguel Conde",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Miguel Conde (Sporting Gijón) Yellow Card at 19'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Gaspar Campos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Gaspar Campos (Sporting Gijón) Yellow Card at 38'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Àlex Corredera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "46'",
+        "period": 2,
+        "text": "Àlex Corredera (Sporting Gijón) Yellow Card at 46'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Alex Lebarbier",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Alex Lebarbier (Real Sociedad II) Goal at 47'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Daniel Díaz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Daniel Díaz (Real Sociedad II) Goal at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Enol Prendes",
+        "assist": null,
+        "playerIn": "Enol Prendes",
+        "playerOut": "Gaspar Campos",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Enol Prendes (Sporting Gijón) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Andrés Ferrari",
+        "assist": null,
+        "playerIn": "Andrés Ferrari",
+        "playerOut": "Miguel Conde",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Andrés Ferrari (Sporting Gijón) Substitution at 57'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Aimar Duñabeitia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Aimar Duñabeitia (Sporting Gijón) Goal at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Gorka Carrera",
+        "assist": null,
+        "playerIn": "Gorka Carrera",
+        "playerOut": "Javier Soroeta",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Gorka Carrera (Real Sociedad II) Substitution at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Gorka Gorosabel",
+        "assist": null,
+        "playerIn": "Gorka Gorosabel",
+        "playerOut": "Jon Eceizabarrena",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Gorka Gorosabel (Real Sociedad II) Substitution at 58'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Daniel Díaz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Daniel Díaz (Real Sociedad II) Yellow Card at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Bruno Rubio",
+        "assist": null,
+        "playerIn": "Bruno Rubio",
+        "playerOut": "Nikita Iosifov",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Bruno Rubio (Sporting Gijón) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Andrews Adjabeng",
+        "assist": null,
+        "playerIn": "Andrews Adjabeng",
+        "playerOut": "Daniel Díaz",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Andrews Adjabeng (Real Sociedad II) Substitution at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Jon Balda",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Jon Balda (Real Sociedad II) Yellow Card at 77'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Àlex Corredera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Àlex Corredera (Sporting Gijón) Red Card at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Mamadou Loum",
+        "assist": null,
+        "playerIn": "Mamadou Loum",
+        "playerOut": "Bruno Rubio",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Mamadou Loum (Sporting Gijón) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Unax Agote",
+        "assist": null,
+        "playerIn": "Unax Agote",
+        "playerOut": "Alex Marchal",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Unax Agote (Real Sociedad II) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Arkaitz Mariezkurrena",
+        "assist": null,
+        "playerIn": "Arkaitz Mariezkurrena",
+        "playerOut": "Jon Balda",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Arkaitz Mariezkurrena (Real Sociedad II) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.947Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.594Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.594Z"
 }

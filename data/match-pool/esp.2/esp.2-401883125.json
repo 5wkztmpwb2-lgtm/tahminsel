@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.681Z",
+    "fetchedAt": "2026-11-30T05:51:04.616Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "5404",
@@ -539,9 +541,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Sporting Gijón",
+        "player": "Mata",
+        "playerId": "422029",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Kialy Kone",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Kialy Kone (Ceuta) Yellow Card at 17'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Enol Prendes",
+        "assist": null,
+        "playerIn": "Enol Prendes",
+        "playerOut": "Pablo García",
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Enol Prendes (Sporting Gijón) Substitution at 27'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Alejo Sarco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Alejo Sarco (Sporting Gijón) Goal at 29'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "José Antonio Abad",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "José Antonio Abad (Ceuta) Yellow Card at 33'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Jordi Escobar",
+        "assist": null,
+        "playerIn": "Jordi Escobar",
+        "playerOut": "Alejandro Meléndez",
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Jordi Escobar (Ceuta) Substitution at 42'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Edgar Sevikyan",
+        "assist": null,
+        "playerIn": "Edgar Sevikyan",
+        "playerOut": "Kialy Kone",
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Edgar Sevikyan (Ceuta) Substitution at 42'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Marino Illescas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Marino Illescas (Ceuta) Yellow Card at 45'+2'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Carlos Hernández",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Carlos Hernández (Ceuta) Yellow Card at 47'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Ignacio Martín",
+        "assist": null,
+        "playerIn": "Ignacio Martín",
+        "playerOut": "Hugo Guillamón",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Nacho Martínez (Sporting Gijón) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Mata",
+        "assist": null,
+        "playerIn": "Mata",
+        "playerOut": "Alejo Sarco",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Mata (Sporting Gijón) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Adrián Lapeña Ruíz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Adrián Lapeña Ruíz (Ceuta) Yellow Card at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Anuar",
+        "assist": null,
+        "playerIn": "Anuar",
+        "playerOut": "Yann Bodiger",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Anuar (Ceuta) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Alejandro Camacho",
+        "assist": null,
+        "playerIn": "Alejandro Camacho",
+        "playerOut": "Cedric Teguia",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Alejandro Camacho (Ceuta) Substitution at 64'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Guillermo Rosas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Guillermo Rosas (Sporting Gijón) Goal at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Gabriel Okoro",
+        "assist": null,
+        "playerIn": "Gabriel Okoro",
+        "playerOut": "José Antonio Abad",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Gabriel Okoro (Ceuta) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Mamadou Loum",
+        "assist": null,
+        "playerIn": "Mamadou Loum",
+        "playerOut": "Àlex Corredera",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Mamadou Loum (Sporting Gijón) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Miguel Conde",
+        "assist": null,
+        "playerIn": "Miguel Conde",
+        "playerOut": "Juan Otero",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Miguel Conde (Sporting Gijón) Substitution at 76'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Mamadou Loum",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Mamadou Loum (Sporting Gijón) Yellow Card at 79'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceuta",
+        "isHome": true,
+        "player": "Alejandro Camacho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Alejandro Camacho (Ceuta) Yellow Card at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sporting Gijón",
+        "isHome": false,
+        "player": "Miguel Conde",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Miguel Conde (Sporting Gijón) Yellow Card at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.616Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.616Z"
 }

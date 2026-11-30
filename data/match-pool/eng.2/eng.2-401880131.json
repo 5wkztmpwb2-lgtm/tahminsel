@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.484Z",
+    "fetchedAt": "2026-11-30T05:50:47.261Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "394",
@@ -649,9 +651,393 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Norwich City",
+        "player": "Oscar Schwartau",
+        "playerId": "345568",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Kenny McLean",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Kenny McLean (Norwich City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Alfie Devine",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Alfie Devine (Preston North End) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Liam Lindsay",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Liam Lindsay (Preston North End) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Kellen Fisher",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Kellen Fisher (Norwich City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Stanley Mills",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Stanley Mills (Preston North End) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Anthony Musaba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Anthony Musaba (Norwich City) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Jordan Storey",
+        "assist": null,
+        "playerIn": "Jordan Storey",
+        "playerOut": "Liam Lindsay",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Jordan Storey replaces Liam Lindsay because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Delano Burgzorg",
+        "assist": null,
+        "playerIn": "Delano Burgzorg",
+        "playerOut": "Callum Lang",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Delano Burgzorg replaces Callum Lang."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Cathal O'Sullivan",
+        "assist": null,
+        "playerIn": "Cathal O'Sullivan",
+        "playerOut": "Greg Docherty",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Cathal O'Sullivan replaces Greg Docherty."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Jacob Wright",
+        "assist": null,
+        "playerIn": "Jacob Wright",
+        "playerOut": "Kenny McLean",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Jacob Wright replaces Kenny McLean."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Benjamin Chrisene",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Ben Chrisene (Norwich City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Delano Burgzorg",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Goal! Preston North End 1, Norwich City 0. Delano Burgzorg (Preston North End) converts the penalty with a right footed shot to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Jovon Makama",
+        "assist": null,
+        "playerIn": "Jovon Makama",
+        "playerOut": "Mathias Kvistgaarden",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Jovon Makama replaces Mathias Kvistgaarden."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Oscar Schwartau",
+        "assist": null,
+        "playerIn": "Oscar Schwartau",
+        "playerOut": "Anthony Musaba",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Oscar Schwartau replaces Anthony Musaba."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Harrison Clarke",
+        "assist": null,
+        "playerIn": "Harrison Clarke",
+        "playerOut": "Alfie Devine",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Harry Clarke replaces Alfie Devine."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Anis Slimane",
+        "assist": null,
+        "playerIn": "Anis Slimane",
+        "playerOut": "Paris Maghoma",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Anis Ben Slimane replaces Paris Maghoma."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Ante Crnac",
+        "assist": null,
+        "playerIn": "Ante Crnac",
+        "playerOut": "Andre Brooks",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Ante Crnac replaces Andre Brooks."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Darlin Yongwa",
+        "assist": null,
+        "playerIn": "Darlin Yongwa",
+        "playerOut": "Benjamin Chrisene",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Darlin Yongwa replaces Ben Chrisene."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Sam Field",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Goal! Preston North End 1, Norwich City 1. Sam Field (Norwich City) left footed shot from outside the box to the bottom right corner following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Brad Potts",
+        "assist": null,
+        "playerIn": "Brad Potts",
+        "playerOut": "Stanley Mills",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Brad Potts replaces Stanley Mills."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": true,
+        "player": "Odeluga Offiah",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Odeluga Offiah (Preston North End) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Jovon Makama",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Jovon Makama (Norwich City) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.261Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.261Z"
 }

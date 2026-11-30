@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.732Z",
+    "fetchedAt": "2026-11-30T05:50:49.960Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "4007",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Fiorentina",
+        "player": "Beto",
+        "playerId": "289511",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 3
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fiorentina",
+        "isHome": false,
+        "player": "Luca Ranieri",
+        "assist": null,
+        "playerIn": "Luca Ranieri",
+        "playerOut": "Viery",
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Substitution, Fiorentina. Luca Ranieri replaces Viery because of an injury."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Monza",
+        "isHome": true,
+        "player": "Gustavo Varela",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Goal! Monza 1, Fiorentina 0. Gustavo Varela (Monza) converts the penalty with a right footed shot to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fiorentina",
+        "isHome": false,
+        "player": "Alieu Njie",
+        "assist": null,
+        "playerIn": "Alieu Njie",
+        "playerOut": "Pedro Gonçalves",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Fiorentina. Alieu Njie replaces Pote."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Monza",
+        "isHome": true,
+        "player": "Gustavo Varela",
+        "assist": "Matteo Pessina",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Goal! Monza 2, Fiorentina 0. Gustavo Varela (Monza) left footed shot from the centre of the box to the bottom right corner. Assisted by Matteo Pessina with a cross following a fast break."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Monza",
+        "isHome": true,
+        "player": "Jay Robinson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Goal! Monza 3, Fiorentina 0. Jay Robinson (Monza) right footed shot from the centre of the box to the top left corner following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fiorentina",
+        "isHome": false,
+        "player": "Víctor Valdepeñas",
+        "assist": null,
+        "playerIn": "Víctor Valdepeñas",
+        "playerOut": "Wilfried Gnonto",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Fiorentina. Valde replaces Wilfried Gnonto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fiorentina",
+        "isHome": false,
+        "player": "Beto",
+        "assist": null,
+        "playerIn": "Beto",
+        "playerOut": "Franco Mastantuono",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Fiorentina. Beto replaces Franco Mastantuono."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Monza",
+        "isHome": true,
+        "player": "Dany Mota",
+        "assist": null,
+        "playerIn": "Dany Mota",
+        "playerOut": "Jay Robinson",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Monza. Dany Mota replaces Jay Robinson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Monza",
+        "isHome": true,
+        "player": "Manga Foe Ondoa",
+        "assist": null,
+        "playerIn": "Manga Foe Ondoa",
+        "playerOut": "Ebenezer Akinsanmiro",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Monza. Manga Foe Ondoa replaces Ebenezer Akinsanmiro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Monza",
+        "isHome": true,
+        "player": "Jan Ziólkowski",
+        "assist": null,
+        "playerIn": "Jan Ziólkowski",
+        "playerOut": "Eddy Kouadio",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Monza. Jan Ziólkowski replaces Eddy Kouadio."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fiorentina",
+        "isHome": false,
+        "player": "Radu Dragusin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Radu Dragusin (Fiorentina) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Monza",
+        "isHome": true,
+        "player": "Idrissa Touré",
+        "assist": null,
+        "playerIn": "Idrissa Touré",
+        "playerOut": "Matteo Pessina",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Monza. Idrissa Touré replaces Matteo Pessina."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Monza",
+        "isHome": true,
+        "player": "Lorenzo Lucchesi",
+        "assist": null,
+        "playerIn": "Lorenzo Lucchesi",
+        "playerOut": "Samuele Birindelli",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Monza. Lorenzo Lucchesi replaces Samuele Birindelli."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.935Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.960Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.960Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.221Z",
+    "fetchedAt": "2026-11-30T05:50:56.115Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "324",
@@ -539,9 +541,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Cheltenham Town",
+        "player": "Freddie Willcox",
+        "playerId": "352814",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "James Wilson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "James Wilson (Cheltenham Town) Yellow Card at 40'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Kirsten Otchere",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Kirsten Otchere (Cheltenham Town) Yellow Card at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Lakyle Samuel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Lakyle Samuel (Exeter City) Goal at 51'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Taylor Perry",
+        "assist": null,
+        "playerIn": "Taylor Perry",
+        "playerOut": "Jake Doyle-Hayes",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Taylor Perry (Exeter City) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Jake Bickerstaff",
+        "assist": null,
+        "playerIn": "Jake Bickerstaff",
+        "playerOut": "Ryan Broom",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Jake Bickerstaff (Cheltenham Town) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "George Miller",
+        "assist": null,
+        "playerIn": "George Miller",
+        "playerOut": "Andreas Weimann",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "George Miller (Cheltenham Town) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Josh Gordon",
+        "assist": null,
+        "playerIn": "Josh Gordon",
+        "playerOut": "Sonny Cox",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Josh Gordon (Exeter City) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "George Nurse",
+        "assist": null,
+        "playerIn": "George Nurse",
+        "playerOut": "Kirsten Otchere",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "George Nurse (Cheltenham Town) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Liam Oakes",
+        "assist": null,
+        "playerIn": "Liam Oakes",
+        "playerOut": "Reece Cole",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Liam Oakes (Exeter City) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Exeter City",
+        "isHome": true,
+        "player": "Edward James",
+        "assist": null,
+        "playerIn": "Edward James",
+        "playerOut": "Anthony Scully",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Edward James (Exeter City) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Robbie Cundy",
+        "assist": null,
+        "playerIn": "Robbie Cundy",
+        "playerOut": "Jordan Shipley",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Robbie Cundy (Cheltenham Town) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.115Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.115Z"
 }

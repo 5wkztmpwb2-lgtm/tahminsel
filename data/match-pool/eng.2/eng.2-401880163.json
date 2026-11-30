@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.267Z",
+    "fetchedAt": "2026-11-30T05:50:59.693Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "395",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Middlesbrough",
+        "player": "Kyle Joseph",
+        "playerId": "306812",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Watford",
+        "isHome": true,
+        "player": "Omar-Haktab Traoré",
+        "assist": null,
+        "playerIn": "Omar-Haktab Traoré",
+        "playerOut": "Krépin Diatta",
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Substitution, Watford. Omar Haktab Traoré replaces Krépin Diatta because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Middlesbrough",
+        "isHome": false,
+        "player": "Callum Brittain",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Callum Brittain (Middlesbrough) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Middlesbrough",
+        "isHome": false,
+        "player": "Sam Byram",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Sam Byram (Middlesbrough) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": false,
+        "player": "Max Arfsten",
+        "assist": null,
+        "playerIn": "Max Arfsten",
+        "playerOut": "Amario Cozier-Duberry",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Max Arfsten replaces Amario Cozier-Duberry."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Middlesbrough",
+        "isHome": false,
+        "player": "Sebastian Berhalter",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Sebastian Berhalter (Middlesbrough) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": false,
+        "player": "Myles Peart-Harris",
+        "assist": null,
+        "playerIn": "Myles Peart-Harris",
+        "playerOut": "Sebastian Berhalter",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Myles Peart-Harris replaces Sebastian Berhalter."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": false,
+        "player": "Kyle Joseph",
+        "assist": null,
+        "playerIn": "Kyle Joseph",
+        "playerOut": "David Strelec",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Kyle Joseph replaces David Strelec."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Watford",
+        "isHome": true,
+        "player": "Omar-Haktab Traoré",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Omar Haktab Traoré (Watford) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Watford",
+        "isHome": true,
+        "player": "Marc Bola",
+        "assist": null,
+        "playerIn": "Marc Bola",
+        "playerOut": "Jordan Zemura",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Watford. Marc Bola replaces Jordan Zemura."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Watford",
+        "isHome": true,
+        "player": "Stephy Mavididi",
+        "assist": null,
+        "playerIn": "Stephy Mavididi",
+        "playerOut": "Amin Nabizada",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Watford. Stephy Mavididi replaces Amin Nabizada."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Watford",
+        "isHome": true,
+        "player": "Luca Kjerrumgaard",
+        "assist": null,
+        "playerIn": "Luca Kjerrumgaard",
+        "playerOut": "Mamadou Doumbia",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Watford. Luca Kjerrumgaard replaces Mamadou Doumbia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": false,
+        "player": "Tommy Conway",
+        "assist": null,
+        "playerIn": "Tommy Conway",
+        "playerOut": "Sam Byram",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Tommy Conway replaces Sam Byram."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Middlesbrough",
+        "isHome": false,
+        "player": "Leo Castledine",
+        "assist": null,
+        "playerIn": "Leo Castledine",
+        "playerOut": "Jeremy Sarmiento",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Middlesbrough. Leo Castledine replaces Jeremy Sarmiento."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.693Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.693Z"
 }

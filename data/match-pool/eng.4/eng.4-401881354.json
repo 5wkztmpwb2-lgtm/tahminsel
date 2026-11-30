@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.796Z",
+    "fetchedAt": "2026-11-30T05:50:49.608Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "348",
@@ -539,9 +541,211 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Northampton Town",
+        "player": "Ross Fitzsimons",
+        "playerId": "169489",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Port Vale",
+        "isHome": true,
+        "player": "George Byers",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "George Byers (Port Vale) Yellow Card at 20'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Northampton Town",
+        "isHome": false,
+        "player": "Jon Guthrie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Jon Guthrie (Northampton Town) Goal at 50'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Port Vale",
+        "isHome": true,
+        "player": "Max Watters",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Max Watters (Port Vale) Goal at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Port Vale",
+        "isHome": true,
+        "player": "Oliver Lynch",
+        "assist": null,
+        "playerIn": "Oliver Lynch",
+        "playerOut": "Keyrol Figueroa",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Oliver Lynch (Port Vale) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Northampton Town",
+        "isHome": false,
+        "player": "Conor McCarthy",
+        "assist": null,
+        "playerIn": "Conor McCarthy",
+        "playerOut": "Janoi Donacien",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Conor McCarthy (Northampton Town) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Northampton Town",
+        "isHome": false,
+        "player": "Elliott List",
+        "assist": null,
+        "playerIn": "Elliott List",
+        "playerOut": "Matthew Warhurst",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Elliott List (Northampton Town) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Northampton Town",
+        "isHome": false,
+        "player": "Tyrese Fornah",
+        "assist": null,
+        "playerIn": "Tyrese Fornah",
+        "playerOut": "Joseph O'Brien-Whitmarsh",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Tyrese Fornah (Northampton Town) Substitution at 71'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Northampton Town",
+        "isHome": false,
+        "player": "Jon Guthrie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Jon Guthrie (Northampton Town) Yellow Card at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Northampton Town",
+        "isHome": false,
+        "player": "Sam Hoskins",
+        "assist": null,
+        "playerIn": "Sam Hoskins",
+        "playerOut": "Owen Dale",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Sam Hoskins (Northampton Town) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.934Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.608Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.608Z"
 }

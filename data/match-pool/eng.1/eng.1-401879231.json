@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.622Z",
+    "fetchedAt": "2026-11-30T05:50:44.586Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "331",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Newcastle United",
+        "player": "Bazoumana Touré",
+        "playerId": "359108",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Newcastle United",
+        "isHome": false,
+        "player": "Harvey Barnes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Goal! Brighton and Hove Albion 0, Newcastle United 1. Harvey Barnes (Newcastle United) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": false,
+        "player": "Lewis Miley",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Lewis Miley (Newcastle United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Pascal Struijk",
+        "assist": null,
+        "playerIn": "Pascal Struijk",
+        "playerOut": "Luka Vuskovic",
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Substitution, Brighton and Hove Albion. Pascal Struijk replaces Luka Vuskovic because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Olivier Boscagli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Olivier Boscagli (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Mats Wieffer",
+        "assist": null,
+        "playerIn": "Mats Wieffer",
+        "playerOut": "Olivier Boscagli",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Mats Wieffer replaces Olivier Boscagli."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": false,
+        "player": "Anthony Elanga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Anthony Elanga (Newcastle United) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Pascal Struijk",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Pascal Struijk (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": false,
+        "player": "Jacob Ramsey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Jacob Ramsey (Newcastle United) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": false,
+        "player": "Yoane Wissa",
+        "assist": null,
+        "playerIn": "Yoane Wissa",
+        "playerOut": "William Osula",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Yoane Wissa replaces William Osula."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Yankuba Minteh",
+        "assist": null,
+        "playerIn": "Yankuba Minteh",
+        "playerOut": "Diego Gómez",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Yankuba Minteh replaces Diego Gómez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Charalambos Kostoulas",
+        "assist": null,
+        "playerIn": "Charalambos Kostoulas",
+        "playerOut": "Ferdi Kadioglu",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Charalampos Kostoulas replaces Ferdi Kadıoğlu."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": false,
+        "player": "Yoane Wissa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Yoane Wissa (Newcastle United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": false,
+        "player": "Jacob Murphy",
+        "assist": null,
+        "playerIn": "Jacob Murphy",
+        "playerOut": "Joe Willock",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Jacob Murphy replaces Joe Willock."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Ibrahim Osman",
+        "assist": null,
+        "playerIn": "Ibrahim Osman",
+        "playerOut": "Mats Wieffer",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Ibrahim Osman replaces Mats Wieffer because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": false,
+        "player": "Amar Dedic",
+        "assist": null,
+        "playerIn": "Amar Dedic",
+        "playerOut": "Tino Livramento",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Amar Dedic replaces Tino Livramento."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": false,
+        "player": "Aladji Bamba",
+        "assist": null,
+        "playerIn": "Aladji Bamba",
+        "playerOut": "Jacob Ramsey",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Aladji Bamba replaces Jacob Ramsey."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": true,
+        "player": "Charalambos Kostoulas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Charalampos Kostoulas (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.586Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.586Z"
 }

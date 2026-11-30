@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.997Z",
+    "fetchedAt": "2026-11-30T05:51:03.092Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "361",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Everton",
+        "player": "Mark Travers",
+        "playerId": "7441",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Dan Burn",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Dan Burn (Newcastle United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Thierno Barry",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Goal! Newcastle United 0, Everton 1. Thierno Barry (Everton) right footed shot from very close range to the centre of the goal following a set piece situation.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Tyrique George",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Tyrique George (Everton) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Yoane Wissa",
+        "assist": null,
+        "playerIn": "Yoane Wissa",
+        "playerOut": "Joe Willock",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Yoane Wissa replaces Joe Willock."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Sean Steur",
+        "assist": null,
+        "playerIn": "Sean Steur",
+        "playerOut": "Nico González",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Sean Steur replaces Nico González."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Jacob Ramsey",
+        "assist": null,
+        "playerIn": "Jacob Ramsey",
+        "playerOut": "Joelinton",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Jacob Ramsey replaces Joelinton."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Jacob Murphy",
+        "assist": null,
+        "playerIn": "Jacob Murphy",
+        "playerOut": "Anthony Elanga",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Jacob Murphy replaces Anthony Elanga."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Brennan Johnson",
+        "assist": null,
+        "playerIn": "Brennan Johnson",
+        "playerOut": "Thierno Barry",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Everton. Brennan Johnson replaces Thierno Barry."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Michael Keane",
+        "assist": null,
+        "playerIn": "Michael Keane",
+        "playerOut": "Jarrad Branthwaite",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Everton. Michael Keane replaces Jarrad Branthwaite."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Bazoumana Touré",
+        "assist": null,
+        "playerIn": "Bazoumana Touré",
+        "playerOut": "Amar Dedic",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Newcastle United. Bazoumana Touré replaces Amar Dedic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Hayden Hackney",
+        "assist": null,
+        "playerIn": "Hayden Hackney",
+        "playerOut": "Tyrique George",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Everton. Hayden Hackney replaces Tyrique George."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Jacob Ramsey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Jacob Ramsey (Newcastle United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Jacob Ramsey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 98,
+        "clock": "90'+8'",
+        "period": 2,
+        "text": "Second yellow card to Jacob Ramsey (Newcastle United) for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Brennan Johnson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Brennan Johnson (Everton) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newcastle United",
+        "isHome": true,
+        "player": "Fabian Schär",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Fabian Schär (Newcastle United) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.962Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.092Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.092Z"
 }

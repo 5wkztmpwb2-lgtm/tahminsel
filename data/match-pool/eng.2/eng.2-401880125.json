@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.796Z",
+    "fetchedAt": "2026-11-30T05:50:46.417Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "352",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Portsmouth",
+        "player": "Eoin Kenny",
+        "playerId": "363973",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Callum Doyle",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Goal! Wrexham 1, Portsmouth 0. Callum Doyle (Wrexham) from a free kick with a left footed shot to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Danny Imray",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Danny Imray (Wrexham) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": false,
+        "player": "Josh Murphy",
+        "assist": null,
+        "playerIn": "Josh Murphy",
+        "playerOut": "Zak Swanson",
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Substitution, Portsmouth. Josh Murphy replaces Zak Swanson because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Matty James",
+        "assist": null,
+        "playerIn": "Matty James",
+        "playerOut": "Ben Sheaf",
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Substitution, Wrexham. Matty James replaces Ben Sheaf because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Portsmouth",
+        "isHome": false,
+        "player": "Iyad Mohamed",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Iyad Mohamed (Portsmouth) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Ryan Longman",
+        "assist": null,
+        "playerIn": "Ryan Longman",
+        "playerOut": "Danny Imray",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Wrexham. Ryan Longman replaces Danny Imray."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": false,
+        "player": "Thomas Waddingham",
+        "assist": null,
+        "playerIn": "Thomas Waddingham",
+        "playerOut": "Abu Kamara",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Thomas Waddingham replaces Abu Kamara."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Kieffer Moore",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Kieffer Moore (Wrexham) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "George Dobson",
+        "assist": null,
+        "playerIn": "George Dobson",
+        "playerOut": "Oliver Rathbone",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Wrexham. George Dobson replaces Oliver Rathbone."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Bailey Cadamarteri",
+        "assist": null,
+        "playerIn": "Bailey Cadamarteri",
+        "playerOut": "Kieffer Moore",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Wrexham. Bailey Cadamarteri replaces Kieffer Moore."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wrexham",
+        "isHome": true,
+        "player": "Jacques Ekomie",
+        "assist": null,
+        "playerIn": "Jacques Ekomie",
+        "playerOut": "Benjamin Whiteman",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Wrexham. Jacques Ekomié replaces Benjamin Whiteman."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": false,
+        "player": "Adrian Segecic",
+        "assist": null,
+        "playerIn": "Adrian Segecic",
+        "playerOut": "Tyrese Shade",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Adrian Segecic replaces Tyrese Shade."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portsmouth",
+        "isHome": false,
+        "player": "Marlon Pack",
+        "assist": null,
+        "playerIn": "Marlon Pack",
+        "playerOut": "Iyad Mohamed",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Portsmouth. Marlon Pack replaces Iyad Mohamed."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.926Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.417Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.417Z"
 }

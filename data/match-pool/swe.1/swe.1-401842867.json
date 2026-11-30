@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.269Z",
+    "fetchedAt": "2026-11-30T05:51:03.363Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20301",
@@ -539,9 +541,225 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Kalmar FF",
+        "player": "Jakob Kindberg",
+        "playerId": "334043",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kalmar FF",
+        "isHome": false,
+        "player": "Kasper Paananen",
+        "assist": null,
+        "playerIn": "Kasper Paananen",
+        "playerOut": "Vilmer Tyren",
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Kasper Paananen (Kalmar FF) Substitution at 17'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mjällby AIF",
+        "isHome": true,
+        "player": "Jeppe Kjaer Jensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Jeppe Kjaer Jensen (Mjällby AIF) Yellow Card at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mjällby AIF",
+        "isHome": true,
+        "player": "Abdullah Iqbal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Abdullah Iqbal (Mjällby AIF) Yellow Card at 26'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": true,
+        "player": "Mads Enggård",
+        "assist": null,
+        "playerIn": "Mads Enggård",
+        "playerOut": "Tom Pettersson",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Mads Enggård (Mjällby AIF) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kalmar FF",
+        "isHome": false,
+        "player": "Noah Shamoun",
+        "assist": null,
+        "playerIn": "Noah Shamoun",
+        "playerOut": "Charles Sagoe Junior",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Noah Shamoun (Kalmar FF) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kalmar FF",
+        "isHome": false,
+        "player": "Alexander Almqvist",
+        "assist": null,
+        "playerIn": "Alexander Almqvist",
+        "playerOut": "Aboubacar Keita",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Alexander Almqvist (Kalmar FF) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": true,
+        "player": "Ali Youssef",
+        "assist": null,
+        "playerIn": "Ali Youssef",
+        "playerOut": "Áki Debes Samuelsen",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Ali Youssef (Mjällby AIF) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": true,
+        "player": "Ludvig Tidstrand",
+        "assist": null,
+        "playerIn": "Ludvig Tidstrand",
+        "playerOut": "Max Nielsen",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Ludvig Tidstrand (Mjällby AIF) Substitution at 77'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mjällby AIF",
+        "isHome": true,
+        "player": "Tony Miettinen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Tony Miettinen (Mjällby AIF) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mjällby AIF",
+        "isHome": true,
+        "player": "Olle Lindberg",
+        "assist": null,
+        "playerIn": "Olle Lindberg",
+        "playerOut": "Jeppe Kjaer Jensen",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Olle Lindberg (Mjällby AIF) Substitution at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.962Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.363Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.363Z"
 }

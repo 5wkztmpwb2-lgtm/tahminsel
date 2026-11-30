@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.140Z",
+    "fetchedAt": "2026-11-30T05:50:57.084Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3472",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Académico de Viseu",
+        "player": "Álvaro Zamora",
+        "playerId": "350718",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Académico de Viseu",
+        "isHome": false,
+        "player": "Cihan Kahraman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Cihan Kahraman (Académico de Viseu) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "C.D. Nacional",
+        "isHome": true,
+        "player": "Stavros Gavriel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Stavros Gavriel (CD Nacional) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": true,
+        "player": "Daniel Júnior",
+        "assist": null,
+        "playerIn": "Daniel Júnior",
+        "playerOut": "Stavros Gavriel",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Daniel Júnior replaces Stavros Gavriel."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Académico de Viseu",
+        "isHome": false,
+        "player": "João Guilherme",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "João Guilherme (Académico de Viseu) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Académico de Viseu",
+        "isHome": false,
+        "player": "Robinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Robinho (Académico de Viseu) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": true,
+        "player": "Matchoi Djoló",
+        "assist": null,
+        "playerIn": "Matchoi Djoló",
+        "playerOut": "Miguel Baeza",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Matchoi Djaló replaces Miguel Baeza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Académico de Viseu",
+        "isHome": false,
+        "player": "Alejandro Mestanza",
+        "assist": null,
+        "playerIn": "Alejandro Mestanza",
+        "playerOut": "Cihan Kahraman",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Académico de Viseu. Alejandro Mestanza replaces Cihan Kahraman."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Académico de Viseu",
+        "isHome": false,
+        "player": "Álvaro Zamora",
+        "assist": null,
+        "playerIn": "Álvaro Zamora",
+        "playerOut": "João Guilherme",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Académico de Viseu. Álvaro Zamora replaces João Guilherme."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Académico de Viseu",
+        "isHome": false,
+        "player": "Lorougnon Gohi",
+        "assist": null,
+        "playerIn": "Lorougnon Gohi",
+        "playerOut": "Nils Mortimer",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Académico de Viseu. Lorougnon Gohi replaces Nils Mortimer."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": true,
+        "player": "Deivison",
+        "assist": null,
+        "playerIn": "Deivison",
+        "playerOut": "Markus Jensen",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Deivison replaces Markus Jensen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": true,
+        "player": "Danel Dongmo",
+        "assist": null,
+        "playerIn": "Danel Dongmo",
+        "playerOut": "Chiheb Labidi",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Danel Dongmo replaces Chiheb Laabidi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Académico de Viseu",
+        "isHome": false,
+        "player": "Anthony Correia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Anthony Correia (Académico de Viseu) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": true,
+        "player": "Pablo Ruan",
+        "assist": null,
+        "playerIn": "Pablo Ruan",
+        "playerOut": "Song Min-Kyu",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Pablo Ruan replaces Song Min-Kyu."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "C.D. Nacional",
+        "isHome": true,
+        "player": "Zé Vitor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Zé Vítor (CD Nacional) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "C.D. Nacional",
+        "isHome": true,
+        "player": "Matchoi Djoló",
+        "assist": "Pablo Ruan",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Goal! CD Nacional 1, Académico de Viseu 0. Matchoi Djaló (CD Nacional) header from the centre of the box to the bottom left corner. Assisted by Pablo Ruan with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "C.D. Nacional",
+        "isHome": true,
+        "player": "Matheus Dias",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Matheus Dias (CD Nacional) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Académico de Viseu",
+        "isHome": false,
+        "player": "Mohamed Bouldini",
+        "assist": null,
+        "playerIn": "Mohamed Bouldini",
+        "playerOut": "Soufiane Messeguem",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Académico de Viseu. Mohamed Bouldini replaces Soufiane Messeguem."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.084Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.084Z"
 }

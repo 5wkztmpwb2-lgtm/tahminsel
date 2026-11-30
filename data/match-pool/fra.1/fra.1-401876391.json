@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.409Z",
+    "fetchedAt": "2026-11-30T05:50:45.524Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3236",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Strasbourg",
+        "player": "Samuel Amo-Ameyaw",
+        "playerId": "350501",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 1
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 2
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Conrad Harder",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Goal! Le Havre 0, Strasbourg 1. Conrad Harder (Strasbourg) right footed shot from very close range to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Ismael Doukoure",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Ismaël Doukouré (Strasbourg) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Tyrese Noubissie",
+        "assist": null,
+        "playerIn": "Tyrese Noubissie",
+        "playerOut": "Ismael Doukoure",
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Substitution, Strasbourg. Tyrese Noubissie replaces Ismaël Doukouré because of an injury."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Le Havre AC",
+        "isHome": true,
+        "player": "Mbwana Samatta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Mbwana Samatta (Le Havre) is shown the red card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Tyrese Noubissie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Tyrese Noubissie (Strasbourg) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Sebastian Nanasi",
+        "assist": "Gessime Yassine",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Le Havre 0, Strasbourg 2. Sebastian Nanasi (Strasbourg) right footed shot from the centre of the box to the bottom right corner. Assisted by Gessime Yassine with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Giovanni Reyna",
+        "assist": null,
+        "playerIn": "Giovanni Reyna",
+        "playerOut": "Sebastian Nanasi",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Strasbourg. Giovanni Reyna replaces Sebastian Nanasi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Jacobo Ortega Conde",
+        "assist": null,
+        "playerIn": "Jacobo Ortega Conde",
+        "playerOut": "Conrad Harder",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Strasbourg. Jacobo Ortega replaces Conrad Harder."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Havre AC",
+        "isHome": true,
+        "player": "Rayan Fofana",
+        "assist": null,
+        "playerIn": "Rayan Fofana",
+        "playerOut": "Josh Maja",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Le Havre. Rayan Fofana replaces Josh Maja."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Havre AC",
+        "isHome": true,
+        "player": "Sota Nakamura",
+        "assist": null,
+        "playerIn": "Sota Nakamura",
+        "playerOut": "Hakim Dongopandji",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Le Havre. Sota Nakamura replaces Hakim Dongopandji."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Havre AC",
+        "isHome": true,
+        "player": "Rassoul Ndiaye",
+        "assist": null,
+        "playerIn": "Rassoul Ndiaye",
+        "playerOut": "Amir Richardson",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Le Havre. Rassoul Ndiaye replaces Amir Richardson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Havre AC",
+        "isHome": true,
+        "player": "Mouhamed N'Diaye",
+        "assist": null,
+        "playerIn": "Mouhamed N'Diaye",
+        "playerOut": "Elias Jelert",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Le Havre. Lamine N'Diaye replaces Elias Jelert."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Samuel Amo-Ameyaw",
+        "assist": null,
+        "playerIn": "Samuel Amo-Ameyaw",
+        "playerOut": "Gessime Yassine",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Strasbourg. Sam Amo-Ameyaw replaces Gessime Yassine."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Diogo Sousa",
+        "assist": null,
+        "playerIn": "Diogo Sousa",
+        "playerOut": "Martial Godo",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Strasbourg. Diogo Sousa replaces Martial Godo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Havre AC",
+        "isHome": true,
+        "player": "Guy Zohouri",
+        "assist": null,
+        "playerIn": "Guy Zohouri",
+        "playerOut": "Junior Mwanga",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Le Havre. Guy Noël Zohouri replaces Junior Mwanga because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Strasbourg",
+        "isHome": false,
+        "player": "Samir El Mourabet",
+        "assist": "Samuel Amo-Ameyaw",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Goal! Le Havre 0, Strasbourg 3. Samir El Mourabet (Strasbourg) left footed shot from the centre of the box to the bottom left corner. Assisted by Sam Amo-Ameyaw."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Le Havre AC",
+        "isHome": true,
+        "player": "Sota Nakamura",
+        "assist": "Ayumu Seko",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Goal! Le Havre 1, Strasbourg 3. Sota Nakamura (Le Havre) left footed shot from the left side of the box to the bottom left corner. Assisted by Ayumu Seko."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.524Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.524Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.182Z",
+    "fetchedAt": "2026-11-30T05:50:56.215Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "11268",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Athletic",
+        "player": "Philipe Sampaio",
+        "playerId": "201164",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Hugo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Hugo Sanches (São Bernardo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "Philipe Sampaio",
+        "assist": null,
+        "playerIn": "Philipe Sampaio",
+        "playerOut": "Jhonatan",
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Substitution, Athletic Club MG. Philipe Sampaio replaces Jhonatan Silva because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Augusto",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Augusto (São Bernardo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Jemerson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Jemerson (São Bernardo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Echaporã",
+        "assist": null,
+        "playerIn": "Echaporã",
+        "playerOut": "Hugo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Echaporã replaces Hugo Sanches."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "Kauan",
+        "assist": "Yarlen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "46'",
+        "period": 2,
+        "text": "Goal! São Bernardo 0, Athletic Club MG 1. Kauan Rodrigues (Athletic Club MG) right footed shot from the centre of the box to the centre of the goal. Assisted by Yarlen."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Breno Ruan Melo Almeida",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Goal! São Bernardo 1, Athletic Club MG 1. Breno Melo (São Bernardo) right footed shot from the centre of the box to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "Gustavo Silva",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Gustavão (Athletic Club MG) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "João Miguel Da Costa Pereira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "João Miguel (Athletic Club MG) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "Luiz Fernando Souza Santos",
+        "assist": null,
+        "playerIn": "Luiz Fernando Souza Santos",
+        "playerOut": "Gustavo Silva",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Athletic Club MG. Luiz Fernando replaces Gustavão."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "Felipe Vieira",
+        "assist": null,
+        "playerIn": "Felipe Vieira",
+        "playerOut": "Dixon Vera",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Athletic Club MG. Felipe Vieira replaces Dixon Vera."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Galdino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Galdino (São Bernardo) is shown the red card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Eduardo",
+        "assist": null,
+        "playerIn": "Eduardo",
+        "playerOut": "Breno Ruan Melo Almeida",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Dudu Miraíma replaces Breno Melo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Felipe Garcia",
+        "assist": null,
+        "playerIn": "Felipe Garcia",
+        "playerOut": "Fabrício Daniel",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Felipe Garcia replaces Fabrício Daniel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "Jota",
+        "assist": null,
+        "playerIn": "Jota",
+        "playerOut": "Yago Santos",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Athletic Club MG. Jota replaces Yago Santos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "Eduardo Freire",
+        "assist": null,
+        "playerIn": "Eduardo Freire",
+        "playerOut": "Antonio Eduardo Furquim de Freitas Batista",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Athletic Club MG. Eduardo replaces Tony."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Felipe Garcia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Goal! São Bernardo 2, Athletic Club MG 1. Felipe Garcia (São Bernardo) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Foguinho",
+        "assist": null,
+        "playerIn": "Foguinho",
+        "playerOut": "Daniel Davi Simao Roque",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Foguinho replaces Daniel Davi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "Felipe Vieira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Felipe Vieira (Athletic Club MG) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Athletic",
+        "isHome": false,
+        "player": "Gabriel Verutti Brigida Rogerio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Goal! São Bernardo 2, Athletic Club MG 2. Gabriel Verutti (Athletic Club MG) header from very close range to the centre of the goal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Bernardo",
+        "isHome": true,
+        "player": "Pará",
+        "assist": null,
+        "playerIn": "Pará",
+        "playerOut": "João Pedro",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, São Bernardo. Pará replaces João Pedro."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.215Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.215Z"
 }

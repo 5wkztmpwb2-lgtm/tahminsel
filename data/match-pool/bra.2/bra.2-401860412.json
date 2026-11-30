@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.564Z",
+    "fetchedAt": "2026-11-30T05:51:03.050Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20851",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Ceará",
+        "player": "Kaiky Cabral Leão",
+        "playerId": "3143512",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Vinicius",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Zanocelo (Ceará) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Éder",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Éder (Ceará) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Saulo",
+        "assist": "Melk",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! Athletic Club MG 0, Ceará 1. Saulo Mineiro (Ceará) right footed shot from the centre of the box to the bottom left corner. Assisted by Melk following a fast break."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Athletic",
+        "isHome": true,
+        "player": "Assis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Goal! Athletic Club MG 1, Ceará 1. Assis (Athletic Club MG) left footed shot from the centre of the box to the centre of the goal following a set piece situation."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletic",
+        "isHome": true,
+        "player": "Enzo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Enzo (Athletic Club MG) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": true,
+        "player": "Zeca",
+        "assist": null,
+        "playerIn": "Zeca",
+        "playerOut": "Enzo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Athletic Club MG. Zeca replaces Enzo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": true,
+        "player": "Gian Cabezas",
+        "assist": null,
+        "playerIn": "Gian Cabezas",
+        "playerOut": "Jota",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Athletic Club MG. Gian Cabezas replaces Jota."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": true,
+        "player": "Douglas",
+        "assist": null,
+        "playerIn": "Douglas",
+        "playerOut": "Diogo Batista",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Athletic Club MG. Douglas Pelé replaces Diogo Batista."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Savio",
+        "assist": null,
+        "playerIn": "Savio",
+        "playerOut": "Gabriel",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Ceará. Sávio replaces Gabriel Rocha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Ryan Bonfim De Santana",
+        "assist": null,
+        "playerIn": "Ryan Bonfim De Santana",
+        "playerOut": "Lenny Lobato",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Ceará. Rian Santana replaces Lenny Lobato."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Athletic",
+        "isHome": true,
+        "player": "Jhan Torres",
+        "assist": "Kauan",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Goal! Athletic Club MG 2, Ceará 1. Jhan Torres (Athletic Club MG) header from the centre of the box to the bottom left corner. Assisted by Kauan Rodrigues with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": true,
+        "player": "Dixon Vera",
+        "assist": null,
+        "playerIn": "Dixon Vera",
+        "playerOut": "Assis",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Athletic Club MG. Dixon Vera replaces Assis."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Vinicius",
+        "assist": null,
+        "playerIn": "Vinicius",
+        "playerOut": "Richardson",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Ceará. Vina replaces Richardson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Matheus Andrade",
+        "assist": null,
+        "playerIn": "Matheus Andrade",
+        "playerOut": "Enzo",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Ceará. Matheus Araújo replaces Enzo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ceará",
+        "isHome": false,
+        "player": "Renzo López",
+        "assist": null,
+        "playerIn": "Renzo López",
+        "playerOut": "Saulo",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Ceará. Renzo López replaces Saulo Mineiro because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic",
+        "isHome": true,
+        "player": "Philipe Sampaio",
+        "assist": null,
+        "playerIn": "Philipe Sampaio",
+        "playerOut": "Jhan Torres",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Athletic Club MG. Philipe Sampaio replaces Jhan Torres."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.962Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.050Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.050Z"
 }

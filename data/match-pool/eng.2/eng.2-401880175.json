@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.937Z",
+    "fetchedAt": "2026-11-30T05:51:02.250Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "347",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "West Ham United",
+        "player": "Alphonse Areola",
+        "playerId": "148987",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Cardiff City",
+        "isHome": true,
+        "player": "Jack Moylan",
+        "assist": "Alex Robertson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Goal! Cardiff City 1, West Ham United 0. Jack Moylan (Cardiff City) right footed shot from outside the box to the top left corner. Assisted by Alex Robertson."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Max Kilman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Maximilian Kilman (West Ham United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Soungoutou Magassa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Soungoutou Magassa (West Ham United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Cardiff City",
+        "isHome": true,
+        "player": "Jack Moylan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Goal! Cardiff City 2, West Ham United 0. Jack Moylan (Cardiff City) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Cardiff City",
+        "isHome": true,
+        "player": "Jack Moylan",
+        "assist": "Joel Bagan",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Goal! Cardiff City 3, West Ham United 0. Jack Moylan (Cardiff City) header from the right side of the six yard box to the bottom left corner. Assisted by Joel Bagan with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Ezra Mayers",
+        "assist": null,
+        "playerIn": "Ezra Mayers",
+        "playerOut": "Morato",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Ezra Mayers replaces Morato."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Mohamadou Kanté",
+        "assist": null,
+        "playerIn": "Mohamadou Kanté",
+        "playerOut": "Soungoutou Magassa",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Mohamadou Kanté replaces Soungoutou Magassa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Joël Piroe",
+        "assist": null,
+        "playerIn": "Joël Piroe",
+        "playerOut": "Valentín Castellanos",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Joël Piroe replaces Valentín Castellanos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cardiff City",
+        "isHome": true,
+        "player": "Joel Colwill",
+        "assist": null,
+        "playerIn": "Joel Colwill",
+        "playerOut": "Rubin Colwill",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Cardiff City. Joel Colwill replaces Rubin Colwill."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cardiff City",
+        "isHome": true,
+        "player": "Cian Ashford",
+        "assist": null,
+        "playerIn": "Cian Ashford",
+        "playerOut": "Chris Willock",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Cardiff City. Cian Ashford replaces Chris Willock."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Divine Mukasa",
+        "assist": "Jarrod Bowen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Cardiff City 3, West Ham United 1. Divine Mukasa (West Ham United) left footed shot from outside the box to the bottom right corner. Assisted by Jarrod Bowen with a through ball following a fast break."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Arne Engels",
+        "assist": "Joël Piroe",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Goal! Cardiff City 3, West Ham United 2. Arne Engels (West Ham United) left footed shot from the centre of the box to the bottom left corner. Assisted by Joël Piroe with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Edvin Austbø",
+        "assist": null,
+        "playerIn": "Edvin Austbø",
+        "playerOut": "Manor Solomon",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Edvin Austbø replaces Manor Solomon."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cardiff City",
+        "isHome": true,
+        "player": "David Turnbull",
+        "assist": null,
+        "playerIn": "David Turnbull",
+        "playerOut": "Calum Scanlon",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Cardiff City. David Turnbull replaces Calum Scanlon."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cardiff City",
+        "isHome": true,
+        "player": "Ronan Kpakio",
+        "assist": null,
+        "playerIn": "Ronan Kpakio",
+        "playerOut": "Perry Ng",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Cardiff City. Ronan Kpakio replaces Perry Ng because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Max Kilman",
+        "assist": "Jarrod Bowen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Goal! Cardiff City 3, West Ham United 3. Maximilian Kilman (West Ham United) left footed shot from very close range to the top right corner. Assisted by Jarrod Bowen with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Joël Veltman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Joël Veltman (West Ham United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": false,
+        "player": "Tomás Soucek",
+        "assist": null,
+        "playerIn": "Tomás Soucek",
+        "playerOut": "Joël Veltman",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Tomás Soucek replaces Joël Veltman."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.250Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.250Z"
 }

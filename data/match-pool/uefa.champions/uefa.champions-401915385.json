@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.542Z",
+    "fetchedAt": "2026-11-30T05:51:02.588Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "4411",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Slovan Bratislava",
+        "player": "Daiki Matsuoka",
+        "playerId": "286533",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Kasper Jørgensen",
+        "assist": "Moses Usor",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Goal! LASK 1, Slovan Bratislava 0. Kasper Jørgensen (LASK) header from very close range to the top left corner. Assisted by Moses Usor with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Slovan Bratislava",
+        "isHome": false,
+        "player": "Cristian Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Cristian Martínez (Slovan Bratislava) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Slovan Bratislava",
+        "isHome": false,
+        "player": "Kevin Wimmer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Kevin Wimmer (Slovan Bratislava) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Slovan Bratislava",
+        "isHome": false,
+        "player": "Nino Marcelli",
+        "assist": null,
+        "playerIn": "Nino Marcelli",
+        "playerOut": "Suleiman Camara",
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Substitution, Slovan Bratislava. Nino Marcelli replaces Suleiman Camara because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Kasper Jørgensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Goal! LASK 2, Slovan Bratislava 0. Kasper Jørgensen (LASK) from a free kick with a right footed shot to the bottom right corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Robert Ljubicic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Goal! LASK 3, Slovan Bratislava 0. Robert Ljubicic (LASK) left footed shot from very close range to the bottom left corner following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Slovan Bratislava",
+        "isHome": false,
+        "player": "Sandro Cruz",
+        "assist": null,
+        "playerIn": "Sandro Cruz",
+        "playerOut": "Kevin Wimmer",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Slovan Bratislava. Sandro Cruz replaces Kevin Wimmer."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Samuel Adeniran",
+        "assist": "Sascha Horvath",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! LASK 4, Slovan Bratislava 0. Samuel Adeniran (LASK) left footed shot from the left side of the box to the high centre of the goal. Assisted by Sascha Horvath following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Daniel Elfadli",
+        "assist": null,
+        "playerIn": "Daniel Elfadli",
+        "playerOut": "Xavier Mbuyamba",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, LASK. Daniel Elfadli replaces Xavier Mbuyamba."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Krystof Danek",
+        "assist": null,
+        "playerIn": "Krystof Danek",
+        "playerOut": "Robert Ljubicic",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, LASK. Krystof Danek replaces Robert Ljubicic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Sasa Kalajdzic",
+        "assist": null,
+        "playerIn": "Sasa Kalajdzic",
+        "playerOut": "Samuel Adeniran",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, LASK. Sasa Kalajdzic replaces Samuel Adeniran."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Slovan Bratislava",
+        "isHome": false,
+        "player": "Leo Hofstädter",
+        "assist": null,
+        "playerIn": "Leo Hofstädter",
+        "playerOut": "Alexej Maros",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Slovan Bratislava. Leo Hofstädter replaces Alexej Maros."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Christoph Lang",
+        "assist": null,
+        "playerIn": "Christoph Lang",
+        "playerOut": "Moses Usor",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, LASK. Christoph Lang replaces Moses Usor because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Slovan Bratislava",
+        "isHome": false,
+        "player": "Tigran Barseghyan",
+        "assist": null,
+        "playerIn": "Tigran Barseghyan",
+        "playerOut": "Andraz Sporar",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Slovan Bratislava. Tigran Barseghyan replaces Andraz Sporar."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Slovan Bratislava",
+        "isHome": false,
+        "player": "Peter Pokorny",
+        "assist": null,
+        "playerIn": "Peter Pokorny",
+        "playerOut": "Cristian Martínez",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Slovan Bratislava. Peter Pokorny replaces Cristian Martínez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": true,
+        "player": "Alessandro Schöpf",
+        "assist": null,
+        "playerIn": "Alessandro Schöpf",
+        "playerOut": "Sascha Horvath",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, LASK. Alessandro Schöpf replaces Sascha Horvath."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.588Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.588Z"
 }

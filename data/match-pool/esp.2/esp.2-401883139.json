@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.116Z",
+    "fetchedAt": "2026-11-30T05:50:56.243Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "11487",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Real Sociedad II",
+        "player": "Jon Balda",
+        "playerId": "396608",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": true,
+        "player": "Arthur Bonaldo",
+        "assist": null,
+        "playerIn": "Arthur Bonaldo",
+        "playerOut": "Quadri Liameed",
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Arthur Bonaldo (CD Sabadell) Substitution at 12'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": false,
+        "player": "Luken Beitia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Luken Beitia (Real Sociedad II) Yellow Card at 39'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": false,
+        "player": "Javier Soroeta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "45'+5'",
+        "period": 1,
+        "text": "Javier Soroeta (Real Sociedad II) Yellow Card at 45'+5'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": true,
+        "player": "Javi López",
+        "assist": null,
+        "playerIn": "Javi López",
+        "playerOut": "Yanis Rahmani",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Javi López (CD Sabadell) Substitution at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": false,
+        "player": "Gorka Carrera",
+        "assist": null,
+        "playerIn": "Gorka Carrera",
+        "playerOut": "Javier Soroeta",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Gorka Carrera (Real Sociedad II) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": false,
+        "player": "Jon Balda",
+        "assist": null,
+        "playerIn": "Jon Balda",
+        "playerOut": "Unax Agote",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Jon Balda (Real Sociedad II) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": false,
+        "player": "Lander Astiazarán",
+        "assist": null,
+        "playerIn": "Lander Astiazarán",
+        "playerOut": "Alex Marchal",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Lander Astiazarán (Real Sociedad II) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": true,
+        "player": "Yussif Owusu",
+        "assist": null,
+        "playerIn": "Yussif Owusu",
+        "playerOut": "José Luis Català Vázquez",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Yussif Owusu (CD Sabadell) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": true,
+        "player": "Nikolai Óbolo",
+        "assist": null,
+        "playerIn": "Nikolai Óbolo",
+        "playerOut": "Gerard Fornés",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Nikolai Óbolo (CD Sabadell) Substitution at 68'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": false,
+        "player": "Alex Lebarbier",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Alex Lebarbier (Real Sociedad II) Yellow Card at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": false,
+        "player": "Arkaitz Mariezkurrena",
+        "assist": null,
+        "playerIn": "Arkaitz Mariezkurrena",
+        "playerOut": "Gorka Gorosabel",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Arkaitz Mariezkurrena (Real Sociedad II) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": true,
+        "player": "Juan Carlos Lázaro Cervera",
+        "assist": null,
+        "playerIn": "Juan Carlos Lázaro Cervera",
+        "playerOut": "Ton Ripoll",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Juan Carlos Lázaro Cervera (CD Sabadell) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": false,
+        "player": "Andrews Adjabeng",
+        "assist": null,
+        "playerIn": "Andrews Adjabeng",
+        "playerOut": "Daniel Díaz",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Andrews Adjabeng (Real Sociedad II) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "CD Sabadell",
+        "isHome": true,
+        "player": "Alain Ribeiro",
+        "assist": null,
+        "playerIn": "Alain Ribeiro",
+        "playerOut": "Gastón Valles",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Alain Ribeiro (CD Sabadell) Substitution at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CD Sabadell",
+        "isHome": true,
+        "player": "Edgar González",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Edgar González (CD Sabadell) Yellow Card at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "CD Sabadell",
+        "isHome": true,
+        "player": "Pere Pons",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Pere Pons (CD Sabadell) Yellow Card at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": false,
+        "player": "Joan Oleaga",
+        "assist": null,
+        "playerIn": "Joan Oleaga",
+        "playerOut": "Tomás Carbonell",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Joan Oleaga (Real Sociedad II) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.243Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.243Z"
 }

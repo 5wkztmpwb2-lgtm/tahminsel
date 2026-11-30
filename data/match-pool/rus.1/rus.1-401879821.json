@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:14.986Z",
+    "fetchedAt": "2026-11-30T05:51:05.441Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "22300",
@@ -539,9 +541,393 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Rostov",
+        "player": "Danil Golikov",
+        "playerId": "377590",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Alexey Mironov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Alexey Mironov (Rostov) Yellow Card at 5'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Dynamo Makhachkala",
+        "isHome": true,
+        "player": "Makhmudjon Makhamadjonov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Makhmudjon Makhamadjonov (Dynamo Makhachkala) Red Card at 14'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Alexey Mironov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Alexey Mironov (Rostov) Goal at 30'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dynamo Makhachkala",
+        "isHome": true,
+        "player": "Gamid Agalarov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Gamid Agalarov (Dynamo Makhachkala) Yellow Card at 35'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Konstantin Kuchaev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Konstantin Kuchaev (Rostov) Goal at 40'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Danila Prokhin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Danila Prokhin (Rostov) Yellow Card at 42'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": true,
+        "player": "Ilyas Akhmedov",
+        "assist": null,
+        "playerIn": "Ilyas Akhmedov",
+        "playerOut": "Daniil Lesovoy",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Ilyas Akhmedov (Dynamo Makhachkala) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Daniil Khlusevich",
+        "assist": null,
+        "playerIn": "Daniil Khlusevich",
+        "playerOut": "Viktor Melekhin",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Daniil Khlusevich (Rostov) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": true,
+        "player": "Miro",
+        "assist": null,
+        "playerIn": "Miro",
+        "playerOut": "Gamid Agalarov",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Miro (Dynamo Makhachkala) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Ivan Komarov",
+        "assist": null,
+        "playerIn": "Ivan Komarov",
+        "playerOut": "Alexey Mironov",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Ivan Komarov (Rostov) Substitution at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Timur Suleymanov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Timur Suleymanov (Rostov) Yellow Card at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dynamo Makhachkala",
+        "isHome": true,
+        "player": "Miro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Miro (Dynamo Makhachkala) Yellow Card at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dynamo Makhachkala",
+        "isHome": true,
+        "player": "Nikita Glushkov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Nikita Glushkov (Dynamo Makhachkala) Yellow Card at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Olakunle Olusegun",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Olakunle Olusegun (Rostov) Yellow Card at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dynamo Makhachkala",
+        "isHome": true,
+        "player": "Kirill Zinovich",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Kirill Zinovich (Dynamo Makhachkala) Yellow Card at 67'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Ronald",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Ronald (Rostov) Goal at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": true,
+        "player": "Aleksandr Sandrachuk",
+        "assist": null,
+        "playerIn": "Aleksandr Sandrachuk",
+        "playerOut": "Kirill Zinovich",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Aleksandr Sandrachuk (Dynamo Makhachkala) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": true,
+        "player": "Marat Apshatsev",
+        "assist": null,
+        "playerIn": "Marat Apshatsev",
+        "playerOut": "Houssem Eddine Mrezigue",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Marat Apshatsev (Dynamo Makhachkala) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Imran Aznaurov",
+        "assist": null,
+        "playerIn": "Imran Aznaurov",
+        "playerOut": "Konstantin Kuchaev",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Imran Aznaurov (Rostov) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Daniel Shantaliy",
+        "assist": null,
+        "playerIn": "Daniel Shantaliy",
+        "playerOut": "Olakunle Olusegun",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Daniel Shantaliy (Rostov) Substitution at 75'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "Ygor Noguiera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Ygor Noguiera (Rostov) Yellow Card at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rostov",
+        "isHome": false,
+        "player": "David Semenchuk",
+        "assist": null,
+        "playerIn": "David Semenchuk",
+        "playerOut": "Ygor Noguiera",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "David Semenchuk (Rostov) Substitution at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.441Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.441Z"
 }

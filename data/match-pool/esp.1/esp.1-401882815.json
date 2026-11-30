@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.412Z",
+    "fetchedAt": "2026-11-30T05:50:56.648Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "85",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Levante",
+        "player": "Petar Ratkov",
+        "playerId": "342136",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levante",
+        "isHome": false,
+        "player": "Dani Requena",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Dani Requena (Levante) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Hugo Álvarez",
+        "assist": null,
+        "playerIn": "Hugo Álvarez",
+        "playerOut": "Javi Rodríguez",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Hugo Álvarez replaces Javi Rodríguez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": false,
+        "player": "Adrián de la Fuente",
+        "assist": null,
+        "playerIn": "Adrián de la Fuente",
+        "playerOut": "Ifeanyi Ndukwe",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Levante. Adrián de la Fuente replaces Ifeanyi Ndukwe."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": false,
+        "player": "Iván Romero",
+        "assist": null,
+        "playerIn": "Iván Romero",
+        "playerOut": "Etta Eyong",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Levante. Iván Romero replaces Karl Etta Eyong."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": false,
+        "player": "Orio Rey",
+        "assist": null,
+        "playerIn": "Orio Rey",
+        "playerOut": "Hugo Sotelo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Levante. Oriol Rey replaces Hugo Sotelo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Javi Galán",
+        "assist": null,
+        "playerIn": "Javi Galán",
+        "playerOut": "Javi Rueda",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Javi Galán replaces Javi Rueda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": false,
+        "player": "Víctor García",
+        "assist": null,
+        "playerIn": "Víctor García",
+        "playerOut": "Thiago Fernandez",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Levante. Víctor García replaces Thiago Fernández."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levante",
+        "isHome": false,
+        "player": "Adrián de la Fuente",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Adrián de la Fuente (Levante) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Hugo Burcio",
+        "assist": null,
+        "playerIn": "Hugo Burcio",
+        "playerOut": "Andrés Antañón",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Hugo Burcio replaces Andrés Antañón."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Williot Swedberg",
+        "assist": null,
+        "playerIn": "Williot Swedberg",
+        "playerOut": "Couhaib Driouech",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Williot Swedberg replaces Couhaib Driouech."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Hugo González",
+        "assist": null,
+        "playerIn": "Hugo González",
+        "playerOut": "Iago Aspas",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Celta Vigo. Hugo González replaces Iago Aspas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levante",
+        "isHome": false,
+        "player": "Marc Santos Gavilán",
+        "assist": null,
+        "playerIn": "Marc Santos Gavilán",
+        "playerOut": "Nacho Pérez",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Levante. Marc Santos replaces Nacho Pérez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Celta Vigo",
+        "isHome": true,
+        "player": "Javi Galán",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Javi Galán (Celta Vigo) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.648Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.648Z"
 }

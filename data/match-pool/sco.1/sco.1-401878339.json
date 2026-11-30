@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.653Z",
+    "fetchedAt": "2026-11-30T05:50:57.312Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "262",
@@ -539,9 +541,421 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Falkirk",
+        "player": "Finn Yeats",
+        "playerId": "324745",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Finley Barbrook",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Finley Barbrook (Falkirk) Goal at 4'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Owen Eames",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Owen Eames (Falkirk) Goal at 17'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Jacob Murrell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Jacob Murrell (Falkirk) Goal at 33'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Liam Henderson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Liam Henderson (Falkirk) Goal at 45'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Heart of Midlothian",
+        "isHome": true,
+        "player": "Severin Sabri Guendouz",
+        "assist": null,
+        "playerIn": "Severin Sabri Guendouz",
+        "playerOut": "Yan Dhanda",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Severin Sabri Guendouz (Heart of Midlothian) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Heart of Midlothian",
+        "isHome": true,
+        "player": "Matthew Gillies",
+        "assist": null,
+        "playerIn": "Matthew Gillies",
+        "playerOut": "Laurent Mendy",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Matthew Gillies (Heart of Midlothian) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Jacob Murrell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Jacob Murrell (Falkirk) Goal at 47'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Heart of Midlothian",
+        "isHome": true,
+        "player": "Severin Sabri Guendouz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Severin Sabri Guendouz (Heart of Midlothian) Goal at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Ben Krauhaus",
+        "assist": null,
+        "playerIn": "Ben Krauhaus",
+        "playerOut": "Brad Spencer",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Ben Krauhaus (Falkirk) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Heart of Midlothian",
+        "isHome": true,
+        "player": "Leart Kabashi",
+        "assist": null,
+        "playerIn": "Leart Kabashi",
+        "playerOut": "Malachi Walcott",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Leart Kabashi (Heart of Midlothian) Substitution at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Finley Barbrook",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Finley Barbrook (Falkirk) Yellow Card at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Owen Eames",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Owen Eames (Falkirk) Yellow Card at 65'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Jacob Murrell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Jacob Murrell (Falkirk) Yellow Card at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "CJ Fodrey",
+        "assist": null,
+        "playerIn": "CJ Fodrey",
+        "playerOut": "Owen Eames",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "CJ Fodrey (Falkirk) Substitution at 70'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Heart of Midlothian",
+        "isHome": true,
+        "player": "Cláudio Braga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Cláudio Braga (Heart of Midlothian) Penalty - Scored at 75'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "CJ Fodrey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "CJ Fodrey (Falkirk) Yellow Card at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Deniss Melniks",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Deniss Melniks (Falkirk) Yellow Card at 79'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Heart of Midlothian",
+        "isHome": true,
+        "player": "Leart Kabashi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Leart Kabashi (Heart of Midlothian) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Ben Parkinson",
+        "assist": null,
+        "playerIn": "Ben Parkinson",
+        "playerOut": "Jacob Murrell",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Ben Parkinson (Falkirk) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Connor Mcleod",
+        "assist": null,
+        "playerIn": "Connor Mcleod",
+        "playerOut": "Ethan Ross",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Connor Mcleod (Falkirk) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Keelan Adams",
+        "assist": null,
+        "playerIn": "Keelan Adams",
+        "playerOut": "Scott Tanser",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Keelan Adams (Falkirk) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Heart of Midlothian",
+        "isHome": true,
+        "player": "James Wilson",
+        "assist": null,
+        "playerIn": "James Wilson",
+        "playerOut": "Cláudio Braga",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "James Wilson (Heart of Midlothian) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Heart of Midlothian",
+        "isHome": true,
+        "player": "Jerome Williams",
+        "assist": null,
+        "playerIn": "Jerome Williams",
+        "playerOut": "Pierre Landry Kabore",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Jerome Williams (Heart of Midlothian) Substitution at 84'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Ben Parkinson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Ben Parkinson (Falkirk) Yellow Card at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.951Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.312Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.312Z"
 }

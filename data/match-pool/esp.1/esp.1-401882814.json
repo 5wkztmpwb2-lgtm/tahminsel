@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.995Z",
+    "fetchedAt": "2026-11-30T05:50:57.742Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3751",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Real Betis",
+        "player": "Nelson Deossa",
+        "playerId": "322908",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": true,
+        "player": "Grady Diangana",
+        "assist": null,
+        "playerIn": "Grady Diangana",
+        "playerOut": "Ali Houary",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Elche. Grady Diangana replaces Ali Houary because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Elche",
+        "isHome": true,
+        "player": "Federico Redondo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Federico Redondo (Elche) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Elche",
+        "isHome": true,
+        "player": "Grady Diangana",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Grady Diangana (Elche) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Dani Ceballos",
+        "assist": null,
+        "playerIn": "Dani Ceballos",
+        "playerOut": "Pablo Fornals",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Real Betis. Dani Ceballos replaces Pablo Fornals."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Aitor Ruibal",
+        "assist": null,
+        "playerIn": "Aitor Ruibal",
+        "playerOut": "Antony",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Real Betis. Aitor Ruibal replaces Antony."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": true,
+        "player": "José Antonio Morente",
+        "assist": null,
+        "playerIn": "José Antonio Morente",
+        "playerOut": "Germán Valera",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Elche. Tete Morente replaces Germán Valera."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": true,
+        "player": "Abiel Osorio",
+        "assist": null,
+        "playerIn": "Abiel Osorio",
+        "playerOut": "Fer Niño",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Elche. Abiel Osorio replaces Fer Niño."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": true,
+        "player": "Facundo Buonanotte",
+        "assist": null,
+        "playerIn": "Facundo Buonanotte",
+        "playerOut": "Lucas Cepeda",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Elche. Facundo Buonanotte replaces Lucas Cepeda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Elche",
+        "isHome": true,
+        "player": "Pedro Bigas",
+        "assist": null,
+        "playerIn": "Pedro Bigas",
+        "playerOut": "Roy Revivo",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Elche. Pedro Bigas replaces Roy Revivo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Rodrigo Riquelme",
+        "assist": null,
+        "playerIn": "Rodrigo Riquelme",
+        "playerOut": "Abde Ezzalzouli",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Real Betis. Rodrigo Riquelme replaces Abde Ezzalzouli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "José Morante",
+        "assist": null,
+        "playerIn": "José Morante",
+        "playerOut": "Troy Parrott",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Real Betis. José Antonio Morante replaces Troy Parrott."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Rodrigo Riquelme",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! Elche 0, Real Betis 1. Rodrigo Riquelme (Real Betis) right footed shot from very close range to the high centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Elche",
+        "isHome": true,
+        "player": "Martim Neto",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Martim Neto (Elche) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Nelson Deossa",
+        "assist": null,
+        "playerIn": "Nelson Deossa",
+        "playerOut": "Isco",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Real Betis. Nelson Deossa replaces Isco."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Elche",
+        "isHome": true,
+        "player": "Javier Morcillo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Javi Morcillo (Elche) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Real Betis",
+        "isHome": false,
+        "player": "Marc Bartra",
+        "assist": "Dani Ceballos",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Goal! Elche 0, Real Betis 2. Marc Bartra (Real Betis) header from the centre of the box to the bottom left corner. Assisted by Dani Ceballos with a cross following a corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.954Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.742Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.742Z"
 }

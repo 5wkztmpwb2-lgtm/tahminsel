@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.186Z",
+    "fetchedAt": "2026-11-30T05:50:57.129Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "12215",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Gil Vicente",
+        "player": "André Picornell",
+        "playerId": "345832",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Lucas Soares",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Lucas Soares (Santa Clara) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gil Vicente",
+        "isHome": false,
+        "player": "Diogo Prioste",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Diogo Prioste (Gil Vicente) is shown the yellow card."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Antonio Espigares",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Own Goal by Antonio Espigares, Gil Vicente. Santa Clara 1, Gil Vicente 0."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Fernando",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Fernando (Santa Clara) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Gil Vicente",
+        "isHome": false,
+        "player": "Walace França",
+        "assist": "Murilo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Goal! Santa Clara 1, Gil Vicente 1. Walace França (Gil Vicente) header from the centre of the box to the bottom left corner. Assisted by Murilo with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Emanuel Moreira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Emanuel Moreira (Santa Clara) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Pedro Pacheco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Pedro Pacheco (Santa Clara) is shown the red card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Henrique Silva",
+        "assist": null,
+        "playerIn": "Henrique Silva",
+        "playerOut": "João Gonçalves",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Henrique Silva replaces João Vasconcelos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gil Vicente",
+        "isHome": false,
+        "player": "Zé Carlos",
+        "assist": null,
+        "playerIn": "Zé Carlos",
+        "playerOut": "Diogo Prioste",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Gil Vicente. Zé Carlos replaces Diogo Prioste."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Kamika",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Kamika (Santa Clara) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Gil Vicente",
+        "isHome": false,
+        "player": "Murilo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! Santa Clara 1, Gil Vicente 2. Murilo (Gil Vicente) from a free kick with a left footed shot to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Gonçalo Paciência",
+        "assist": null,
+        "playerIn": "Gonçalo Paciência",
+        "playerOut": "Fernando",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Gonçalo Paciência replaces Fernando."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Vitinho",
+        "assist": null,
+        "playerIn": "Vitinho",
+        "playerOut": "Djé",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Vitinho replaces Djé Tavares."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Sorriso",
+        "assist": null,
+        "playerIn": "Sorriso",
+        "playerOut": "Vinícius Lopes",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Sorriso replaces Vinícius Lopes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gil Vicente",
+        "isHome": false,
+        "player": "Mohamed Kaba",
+        "assist": null,
+        "playerIn": "Mohamed Kaba",
+        "playerOut": "Walace França",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Gil Vicente. Mohamed Kaba replaces Walace França."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gil Vicente",
+        "isHome": false,
+        "player": "Guilherme Gomes",
+        "assist": null,
+        "playerIn": "Guilherme Gomes",
+        "playerOut": "Andreas Lausen",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Gil Vicente. Guilherme Gomes replaces Andreas Lausen."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gil Vicente",
+        "isHome": false,
+        "player": "Mohamed Kaba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Mohamed Kaba (Gil Vicente) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santa Clara",
+        "isHome": true,
+        "player": "Leo Jacó",
+        "assist": null,
+        "playerIn": "Leo Jacó",
+        "playerOut": "Kamika",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Santa Clara. Léo Jacó replaces Kamika."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gil Vicente",
+        "isHome": false,
+        "player": "Agustín Moreira",
+        "assist": null,
+        "playerIn": "Agustín Moreira",
+        "playerOut": "Murilo",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Gil Vicente. Agustín Moreira replaces Murilo."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.129Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.129Z"
 }

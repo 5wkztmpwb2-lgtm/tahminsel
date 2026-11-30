@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.674Z",
+    "fetchedAt": "2026-11-30T05:50:45.366Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2975",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "River Plate",
+        "player": "Lucas Martínez Quarta",
+        "playerId": "219086",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Fernando Alarcón",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Fernando Alarcón (Instituto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Gonzalo Montiel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Goal! Instituto 0, River Plate 1. Gonzalo Montiel (River Plate) right footed shot from the centre of the box to the centre of the goal following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Lucas Beltrán",
+        "assist": null,
+        "playerIn": "Lucas Beltrán",
+        "playerOut": "Sebastián Driussi",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, River Plate. Lucas Beltrán replaces Sebastián Driussi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Thiago Almada",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Thiago Almada (River Plate) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Jeremías Lázaro",
+        "assist": null,
+        "playerIn": "Jeremías Lázaro",
+        "playerOut": "Jonás Acevedo",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Instituto. Jeremías Lázaro replaces Jonás Acevedo."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Leonel Mosevich",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Leonel Mosevich (Instituto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Nicolás Guerra",
+        "assist": null,
+        "playerIn": "Nicolás Guerra",
+        "playerOut": "Jhon Córdoba",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Instituto. Nicolás Guerra replaces Jhon Córdoba."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Lucas Sanseviero",
+        "assist": null,
+        "playerIn": "Lucas Sanseviero",
+        "playerOut": "Facundo Suárez",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Instituto. Lucas Sanseviero replaces Facundo Suárez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Marcos Acuña",
+        "assist": null,
+        "playerIn": "Marcos Acuña",
+        "playerOut": "Francisco Ortega",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, River Plate. Marcos Acuña replaces Francisco Ortega."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Juan Meli",
+        "assist": null,
+        "playerIn": "Juan Meli",
+        "playerOut": "Hernán De La Fuente",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Instituto. Andrés Meli replaces Hernán de la Fuente."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Instituto (Córdoba)",
+        "isHome": true,
+        "player": "Matias Tissera",
+        "assist": null,
+        "playerIn": "Matias Tissera",
+        "playerOut": "Jonathan Galván",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Instituto. Matías Tissera replaces Jonathan Galván."
+      },
+      {
+        "type": "goal",
+        "rawType": "penalty---saved",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Thiago Almada",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Penalty saved. Thiago Almada (River Plate) right footed shot saved in the centre of the goal by Marcos Ledesma (Instituto)."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Juan Meza",
+        "assist": null,
+        "playerIn": "Juan Meza",
+        "playerOut": "Tomás Galván",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, River Plate. Juan Cruz Meza replaces Tomás Galván."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Lucas Silva",
+        "assist": null,
+        "playerIn": "Lucas Silva",
+        "playerOut": "Tobías Andrada",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, River Plate. Lucas Silva replaces Tobías Andrada."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.366Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.366Z"
 }

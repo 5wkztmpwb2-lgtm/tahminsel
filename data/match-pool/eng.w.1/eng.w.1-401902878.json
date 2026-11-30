@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:14.971Z",
+    "fetchedAt": "2026-11-30T05:51:05.652Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19973",
@@ -649,9 +651,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Aston Villa",
+        "player": "Lucy Parker",
+        "playerId": "261804",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Chasity Grant",
+        "assist": "Lynn Wilms",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Arsenal Women 0, Aston Villa Women 1. Chasity Grant (Aston Villa Women) right footed shot from the right side of the box to the bottom left corner. Assisted by Lynn Wilms."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Lisa Baum",
+        "assist": null,
+        "playerIn": "Lisa Baum",
+        "playerOut": "Géraldine Reuteler",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Arsenal Women. Lisa Baum replaces Géraldine Reuteler."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Emily Fox",
+        "assist": null,
+        "playerIn": "Emily Fox",
+        "playerOut": "Taylor Hinds",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Arsenal Women. Emily Fox replaces Taylor Hinds."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Miri Taylor",
+        "assist": null,
+        "playerIn": "Miri Taylor",
+        "playerOut": "Justine Kielland",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Miri Taylor replaces Justine Kielland."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Kim Little",
+        "assist": null,
+        "playerIn": "Kim Little",
+        "playerOut": "Olivia Smith",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Arsenal Women. Kim Little replaces Olivia Smith."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Maya Hijikata",
+        "assist": null,
+        "playerIn": "Maya Hijikata",
+        "playerOut": "Amalie Vangsgaard",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Maya Hijikata replaces Amalie Vangsgaard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Lucy Parker",
+        "assist": null,
+        "playerIn": "Lucy Parker",
+        "playerOut": "Lynn Wilms",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Lucy Parker replaces Lynn Wilms."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Élisa De Almeida",
+        "assist": null,
+        "playerIn": "Élisa De Almeida",
+        "playerOut": "Steph Catley",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Arsenal Women. Élisa De Almeida replaces Steph Catley because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Lily Murphy",
+        "assist": null,
+        "playerIn": "Lily Murphy",
+        "playerOut": "Lucia Kendall",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Lily Murphy replaces Lucia Kendall."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Stina Blackstenius",
+        "assist": null,
+        "playerIn": "Stina Blackstenius",
+        "playerOut": "Kyra Cooney-Cross",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Arsenal Women. Stina Blackstenius replaces Kyra Cooney-Cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Arsenal",
+        "isHome": true,
+        "player": "Alessia Russo",
+        "assist": "Stina Blackstenius",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Goal! Arsenal Women 1, Aston Villa Women 1. Alessia Russo (Arsenal Women) header from very close range to the bottom left corner. Assisted by Stina Blackstenius with a cross."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.652Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.652Z"
 }

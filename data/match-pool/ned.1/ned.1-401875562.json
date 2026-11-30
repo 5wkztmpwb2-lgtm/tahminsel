@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.312Z",
+    "fetchedAt": "2026-11-30T05:51:05.827Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "139",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "AZ Alkmaar",
+        "player": "Mateo Chávez",
+        "playerId": "379193",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Tolu Arokodare",
+        "assist": "Abdellah Ouazane",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Goal! Ajax 1, AZ 0. Tolu Arokodare (Ajax) header from the centre of the box to the bottom right corner. Assisted by Abdellah Ouazane with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Weslley Patati",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Weslley Patati (AZ) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Abdellah Ouazane",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Abdellah Ouazane (Ajax) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Oscar Gloukh",
+        "assist": null,
+        "playerIn": "Oscar Gloukh",
+        "playerOut": "Julian Brandt",
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Substitution, Ajax. Oscar Gloukh replaces Julian Brandt because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Mees De Wit",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Mees de Wit (AZ) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Wesley Hoedt",
+        "assist": null,
+        "playerIn": "Wesley Hoedt",
+        "playerOut": "Wouter Goes",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, AZ. Wesley Hoedt replaces Wouter Goes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Marcos Leonardo",
+        "assist": null,
+        "playerIn": "Marcos Leonardo",
+        "playerOut": "Abdellah Ouazane",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Ajax. Marcos Leonardo replaces Abdellah Ouazane."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Yves Bissouma",
+        "assist": null,
+        "playerIn": "Yves Bissouma",
+        "playerOut": "Davy Klaassen",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Ajax. Yves Bissouma replaces Davy Klaassen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Calvin Stengs",
+        "assist": null,
+        "playerIn": "Calvin Stengs",
+        "playerOut": "Valdemar Byskov",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, AZ. Calvin Stengs replaces Valdemar Byskov."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Steven Berghuis",
+        "assist": null,
+        "playerIn": "Steven Berghuis",
+        "playerOut": "Tolu Arokodare",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Ajax. Steven Berghuis replaces Tolu Arokodare."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Daley Blind",
+        "assist": null,
+        "playerIn": "Daley Blind",
+        "playerOut": "Jorthy Mokio",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Ajax. Daley Blind replaces Jorthy Mokio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Mateo Chávez",
+        "assist": null,
+        "playerIn": "Mateo Chávez",
+        "playerOut": "Mees De Wit",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, AZ. Mateo Chávez replaces Mees de Wit."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Denso Kasius",
+        "assist": null,
+        "playerIn": "Denso Kasius",
+        "playerOut": "Elijah Dijkstra",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, AZ. Denso Kasius replaces Elijah Dijkstra."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AZ Alkmaar",
+        "isHome": false,
+        "player": "Bendegúz Kovács",
+        "assist": null,
+        "playerIn": "Bendegúz Kovács",
+        "playerOut": "Lewis Schouten",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, AZ. Bendegúz Kovács replaces Lewis Schouten."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.966Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.827Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.827Z"
 }

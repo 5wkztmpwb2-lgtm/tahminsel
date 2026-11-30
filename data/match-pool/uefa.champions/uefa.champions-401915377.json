@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.225Z",
+    "fetchedAt": "2026-11-30T05:50:48.799Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "166",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Bayern Munich",
+        "player": "Luis Díaz",
+        "playerId": "257390",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Bayern Munich",
+        "isHome": false,
+        "player": "Dayot Upamecano",
+        "assist": "Tom Bischof",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Lille 0, Bayern Munich 1. Dayot Upamecano (Bayern Munich) header from very close range to the centre of the goal. Assisted by Tom Bischof with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bayern Munich",
+        "isHome": false,
+        "player": "Konrad Laimer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Konrad Laimer (Bayern Munich) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lille",
+        "isHome": true,
+        "player": "Ayase Ueda",
+        "assist": "Nathan Ngoy",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Lille 1, Bayern Munich 1. Ayase Ueda (Lille) right footed shot from the left side of the box to the bottom right corner. Assisted by Nathan Ngoy with a through ball."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Lille",
+        "isHome": true,
+        "player": "Aleksandar Pavlovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Own Goal by Aleksandar Pavlovic, Bayern Munich. Lille 2, Bayern Munich 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": false,
+        "player": "Jamal Musiala",
+        "assist": null,
+        "playerIn": "Jamal Musiala",
+        "playerOut": "Tom Bischof",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Bayern Munich. Jamal Musiala replaces Tom Bischof."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": false,
+        "player": "Luis Díaz",
+        "assist": null,
+        "playerIn": "Luis Díaz",
+        "playerOut": "Josip Stanisic",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Bayern Munich. Luis Díaz replaces Josip Stanisic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": false,
+        "player": "Tim Binder",
+        "assist": null,
+        "playerIn": "Tim Binder",
+        "playerOut": "Hiroki Ito",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Bayern Munich. Tim Binder replaces Hiroki Ito."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": true,
+        "player": "Soriba Diaoune",
+        "assist": null,
+        "playerIn": "Soriba Diaoune",
+        "playerOut": "Ethan Mbappé",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Lille. Soriba Diaoune replaces Ethan Mbappé."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": true,
+        "player": "Basar Önal",
+        "assist": null,
+        "playerIn": "Basar Önal",
+        "playerOut": "Ayase Ueda",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Lille. Basar Önal replaces Ayase Ueda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": false,
+        "player": "Noah Codjo-Evora",
+        "assist": null,
+        "playerIn": "Noah Codjo-Evora",
+        "playerOut": "Lennart Karl",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Bayern Munich. Noah Codjo-Evora replaces Lennart Karl."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": true,
+        "player": "Olivier Giroud",
+        "assist": null,
+        "playerIn": "Olivier Giroud",
+        "playerOut": "Hákon Haraldsson",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Lille. Olivier Giroud replaces Hákon Haraldsson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": true,
+        "player": "Isaac Cossier",
+        "assist": null,
+        "playerIn": "Isaac Cossier",
+        "playerOut": "Benjamin André",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Lille. Isaac Cossier replaces Benjamin André."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": false,
+        "player": "Jonathan Tah",
+        "assist": null,
+        "playerIn": "Jonathan Tah",
+        "playerOut": "Kim Min-Jae",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Bayern Munich. Jonathan Tah replaces Kim Min-Jae."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": true,
+        "player": "Romain Perraud",
+        "assist": null,
+        "playerIn": "Romain Perraud",
+        "playerOut": "Calvin Verdonk",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Lille. Romain Perraud replaces Calvin Verdonk."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.933Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.799Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.799Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.954Z",
+    "fetchedAt": "2026-11-30T05:50:57.960Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20707",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Manchester United",
+        "player": "Monica Jusu Bah",
+        "playerId": "374909",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Andrea Medina",
+        "assist": null,
+        "playerIn": "Andrea Medina",
+        "playerOut": "Jayde Riviere",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Andrea Medina replaces Jayde Riviere."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Andrea Medina",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Andrea Medina (Manchester United Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Julia Zigiotti Olme",
+        "assist": null,
+        "playerIn": "Julia Zigiotti Olme",
+        "playerOut": "Ella Toone",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Julia Zigiotti Olme replaces Ella Toone."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Jill Baijings",
+        "assist": null,
+        "playerIn": "Jill Baijings",
+        "playerOut": "Justine Kielland",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Jill Baijings replaces Justine Kielland."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Miri Taylor",
+        "assist": null,
+        "playerIn": "Miri Taylor",
+        "playerOut": "Oriane Jean-François",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Miri Taylor replaces Oriane Jean-François."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Lucia Kendall",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Lucia Kendall (Aston Villa Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Julia Zigiotti Olme",
+        "assist": "Hanna Lundkvist",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Goal! Aston Villa Women 0, Manchester United Women 1. Julia Zigiotti Olme (Manchester United Women) header from the right side of the six yard box to the bottom right corner. Assisted by Hanna Lundkvist with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Lea Schüller",
+        "assist": null,
+        "playerIn": "Lea Schüller",
+        "playerOut": "Jess Park",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Lea Schüller replaces Jess Park."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Missy Bo Kearns",
+        "assist": null,
+        "playerIn": "Missy Bo Kearns",
+        "playerOut": "Lucia Kendall",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Missy Kearns replaces Lucia Kendall."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Georgia Mullett",
+        "assist": null,
+        "playerIn": "Georgia Mullett",
+        "playerOut": "Chasity Grant",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Georgia Mullett replaces Chasity Grant."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Rofiat Imuran",
+        "assist": null,
+        "playerIn": "Rofiat Imuran",
+        "playerOut": "Lucy Parker",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Rofiat Imuran replaces Lucy Parker."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Julia Zigiotti Olme",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Julia Zigiotti Olme (Manchester United Women) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Rebeca Bernal",
+        "assist": null,
+        "playerIn": "Rebeca Bernal",
+        "playerOut": "Simi Awujo",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Rebeca Bernal replaces Simi Awujo."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.954Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.960Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.960Z"
 }

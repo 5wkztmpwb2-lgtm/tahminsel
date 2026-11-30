@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.854Z",
+    "fetchedAt": "2026-11-30T05:51:02.426Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9318",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Mirassol",
+        "player": "José Aldo",
+        "playerId": "290092",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 4
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Kauan",
+        "assist": "Giovanni Augusto",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Goal! Chapecoense 1, Mirassol 0. Kauan Faria (Chapecoense) header from the centre of the box to the bottom right corner. Assisted by Giovanni Augusto with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Bruno Pacheco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Bruno Pacheco (Chapecoense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Camilo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Camilo (Chapecoense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Reinaldo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "45'+4'",
+        "period": 1,
+        "text": "Goal! Chapecoense 1, Mirassol 1. Reinaldo (Mirassol) converts the penalty with a left footed shot to the high centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Denilson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "45'+8'",
+        "period": 1,
+        "text": "Denilson (Mirassol) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Carlos Eduardo",
+        "assist": null,
+        "playerIn": "Carlos Eduardo",
+        "playerOut": "Carlos Eduardo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Carlos Eduardo replaces Eduardo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "José Aldo",
+        "assist": null,
+        "playerIn": "José Aldo",
+        "playerOut": "Denilson",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Mirassol. José Aldo replaces Denilson."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Anderson Paixão",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Own Goal by Anderson, Chapecoense. Chapecoense 1, Mirassol 2."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Kevin Ramírez",
+        "assist": null,
+        "playerIn": "Kevin Ramírez",
+        "playerOut": "Yannick Bolasie",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Kevin Ramírez replaces Yannick Bolasie."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "David",
+        "assist": null,
+        "playerIn": "David",
+        "playerOut": "Yago Felipe",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. David replaces Yago Felipe."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Franco Rossi",
+        "assist": null,
+        "playerIn": "Franco Rossi",
+        "playerOut": "Túlio Eduardo Silva De Oliveira",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Franco Rossi replaces Túlio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Miguel Carvalho",
+        "assist": null,
+        "playerIn": "Miguel Carvalho",
+        "playerOut": "Giovanni Augusto",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Miguel Carvalho replaces Giovanni Augusto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Chico",
+        "assist": null,
+        "playerIn": "Chico",
+        "playerOut": "Shaylon",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Chico replaces Shaylon."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Fernando",
+        "assist": null,
+        "playerIn": "Fernando",
+        "playerOut": "Alesson",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Fernandinho replaces Alesson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Dylan Borrero",
+        "assist": null,
+        "playerIn": "Dylan Borrero",
+        "playerOut": "Marcinho",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Dylan Borrero replaces Marcinho."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chapecoense",
+        "isHome": true,
+        "player": "Eduardo Doma",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Doma (Chapecoense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Willian Machado",
+        "assist": null,
+        "playerIn": "Willian Machado",
+        "playerOut": "Neto Moura",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Willian Machado replaces Neto Moura."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.426Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.426Z"
 }

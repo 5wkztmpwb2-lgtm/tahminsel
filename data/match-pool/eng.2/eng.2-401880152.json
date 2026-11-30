@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:42.413Z",
+    "fetchedAt": "2026-11-30T05:50:52.835Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "336",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Birmingham City",
+        "player": "Carlos Vicente",
+        "playerId": "172019",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stoke City",
+        "isHome": true,
+        "player": "Bosun Lawal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Bosun Lawal (Stoke City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stoke City",
+        "isHome": true,
+        "player": "George Hirst",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "George Hirst (Stoke City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stoke City",
+        "isHome": true,
+        "player": "Luca Bombino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Luca Bombino (Stoke City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Christoph Klarer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Christoph Klarer (Birmingham City) is shown the yellow card for handball."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Stoke City",
+        "isHome": true,
+        "player": "George Hirst",
+        "assist": "Djibril Soumaré",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! Stoke City 1, Birmingham City 0. George Hirst (Stoke City) right footed shot from the centre of the box to the bottom right corner. Assisted by Djibril Soumaré with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Jay Stansfield",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Jay Stansfield (Birmingham City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": true,
+        "player": "Svante Ingelsson",
+        "assist": null,
+        "playerIn": "Svante Ingelsson",
+        "playerOut": "Djibril Soumaré",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Svante Ingelsson replaces Djibril Soumaré because of an injury."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Stoke City",
+        "isHome": true,
+        "player": "Luca Bombino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Second yellow card to Luca Bombino (Stoke City) for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Demarai Gray",
+        "assist": null,
+        "playerIn": "Demarai Gray",
+        "playerOut": "Liam Millar",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Demarai Gray replaces Liam Millar."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Max Bird",
+        "assist": null,
+        "playerIn": "Max Bird",
+        "playerOut": "August Priske",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Max Bird replaces August Priske."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": true,
+        "player": "Eric Bocat",
+        "assist": null,
+        "playerIn": "Eric Bocat",
+        "playerOut": "Bae Jun-Ho",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Eric Bocat replaces Bae Jun-Ho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Carlos Vicente",
+        "assist": null,
+        "playerIn": "Carlos Vicente",
+        "playerOut": "Ethan Laird",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Carlos Vicente replaces Ethan Laird."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Marvin Ducksch",
+        "assist": null,
+        "playerIn": "Marvin Ducksch",
+        "playerOut": "Paik Seung-Ho",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Marvin Ducksch replaces Paik Seung-Ho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": true,
+        "player": "Sam Gallagher",
+        "assist": null,
+        "playerIn": "Sam Gallagher",
+        "playerOut": "George Hirst",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Sam Gallagher replaces George Hirst because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stoke City",
+        "isHome": true,
+        "player": "Junior Tchamadeu",
+        "assist": null,
+        "playerIn": "Junior Tchamadeu",
+        "playerOut": "Justin Devenny",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Stoke City. Junior Tchamadeu replaces Justin Devenny."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Luis Vázquez",
+        "assist": null,
+        "playerIn": "Luis Vázquez",
+        "playerOut": "Phil Neumann",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Birmingham City. Luis Vázquez replaces Phil Neumann."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.942Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.835Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.835Z"
 }

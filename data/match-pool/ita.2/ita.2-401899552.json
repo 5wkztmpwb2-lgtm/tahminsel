@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.095Z",
+    "fetchedAt": "2026-11-30T05:51:00.025Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3952",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Empoli",
+        "player": "Edoardo Biondini",
+        "playerId": "422954",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Padova",
+        "isHome": true,
+        "player": "Gabriele Artistico",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Gabriele Artistico (Padova) Goal at 14'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Empoli",
+        "isHome": false,
+        "player": "Joseph Ceesay",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Joseph Ceesay (Empoli) Goal at 30'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Padova",
+        "isHome": true,
+        "player": "Christian Pastina",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Christian Pastina (Padova) Goal at 36'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Padova",
+        "isHome": true,
+        "player": "Alessandro Capelli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Alessandro Capelli (Padova) Yellow Card at 41'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Empoli",
+        "isHome": false,
+        "player": "Steven Shpendi",
+        "assist": null,
+        "playerIn": "Steven Shpendi",
+        "playerOut": "Bohdan Popov",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Steven Shpendi (Empoli) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Empoli",
+        "isHome": false,
+        "player": "Filippo Distefano",
+        "assist": null,
+        "playerIn": "Filippo Distefano",
+        "playerOut": "Marco Curto",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Filippo Distefano (Empoli) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Empoli",
+        "isHome": false,
+        "player": "Duccio Degli Innocenti",
+        "assist": null,
+        "playerIn": "Duccio Degli Innocenti",
+        "playerOut": "Filippo Bandinelli",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Duccio Degli Innocenti (Empoli) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": true,
+        "player": "Pietro Fusi",
+        "assist": null,
+        "playerIn": "Pietro Fusi",
+        "playerOut": "Kevin Varas Marcillo",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Pietro Fusi (Padova) Substitution at 62'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Empoli",
+        "isHome": false,
+        "player": "Filippo Distefano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Filippo Distefano (Empoli) Goal at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Padova",
+        "isHome": true,
+        "player": "Alessandro Sorrentino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Alessandro Sorrentino (Padova) Yellow Card at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": true,
+        "player": "Nicolas Galazzi",
+        "assist": null,
+        "playerIn": "Nicolas Galazzi",
+        "playerOut": "Alessandro Capelli",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Nicolas Galazzi (Padova) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Empoli",
+        "isHome": false,
+        "player": "Matteo Egan",
+        "assist": null,
+        "playerIn": "Matteo Egan",
+        "playerOut": "Joseph Ceesay",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Matteo Egan (Empoli) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": true,
+        "player": "Alessandro Seghetti",
+        "assist": null,
+        "playerIn": "Alessandro Seghetti",
+        "playerOut": "Luca Moro",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Alessandro Seghetti (Padova) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": true,
+        "player": "Mattia Bortolussi",
+        "assist": null,
+        "playerIn": "Mattia Bortolussi",
+        "playerOut": "Gabriele Artistico",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Mattia Bortolussi (Padova) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Padova",
+        "isHome": true,
+        "player": "Carlo Faedo",
+        "assist": null,
+        "playerIn": "Carlo Faedo",
+        "playerOut": "Enrico Silletti",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Carlo Faedo (Padova) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Empoli",
+        "isHome": false,
+        "player": "Edoardo Biondini",
+        "assist": null,
+        "playerIn": "Edoardo Biondini",
+        "playerOut": "Edoardo Saporiti",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Edoardo Biondini (Empoli) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Empoli",
+        "isHome": false,
+        "player": "Gerard Yepes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Gerard Yepes (Empoli) Yellow Card at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.025Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.025Z"
 }

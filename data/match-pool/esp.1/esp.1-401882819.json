@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.592Z",
+    "fetchedAt": "2026-11-30T05:51:04.613Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "87",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Real Madrid",
+        "player": "Sergio Mestre",
+        "playerId": "350351",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Real Madrid",
+        "isHome": false,
+        "player": "Kylian Mbappé",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Goal! Racing de Santander 0, Real Madrid 1. Kylian Mbappé (Real Madrid) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Madrid",
+        "isHome": false,
+        "player": "Jude Bellingham",
+        "assist": "Arda Güler",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Goal! Racing de Santander 0, Real Madrid 2. Jude Bellingham (Real Madrid) right footed shot from the centre of the box to the centre of the goal. Assisted by Arda Güler with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Racing Santander",
+        "isHome": true,
+        "player": "Pedro Felipe ",
+        "assist": null,
+        "playerIn": "Pedro Felipe ",
+        "playerOut": "Alvaro Mantilla",
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Substitution, Racing de Santander. Pedro Felipe replaces Álvaro Mantilla because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Racing Santander",
+        "isHome": true,
+        "player": "Jeanuël Belocian",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Jeanuël Belocian (Racing de Santander) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Real Madrid",
+        "isHome": false,
+        "player": "Yan Diomande",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Goal! Racing de Santander 0, Real Madrid 3. Yan Diomande (Real Madrid) right footed shot from outside the box to the top left corner following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Racing Santander",
+        "isHome": true,
+        "player": "Iker Luque",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Iker Luque (Racing de Santander) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Racing Santander",
+        "isHome": true,
+        "player": "Íñigo Sainz",
+        "assist": null,
+        "playerIn": "Íñigo Sainz",
+        "playerOut": "Pablo Ramon",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Racing de Santander. Íñigo Sainz-Maza replaces Pablo Ramón."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Racing Santander",
+        "isHome": true,
+        "player": "Pablo García",
+        "assist": null,
+        "playerIn": "Pablo García",
+        "playerOut": "Yassir Zabiri",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Racing de Santander. Pablo García replaces Yassir Zabiri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Madrid",
+        "isHome": false,
+        "player": "Brahim Díaz",
+        "assist": null,
+        "playerIn": "Brahim Díaz",
+        "playerOut": "Arda Güler",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Real Madrid. Brahim Díaz replaces Arda Güler."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Madrid",
+        "isHome": false,
+        "player": "Eduardo Camavinga",
+        "assist": null,
+        "playerIn": "Eduardo Camavinga",
+        "playerOut": "Bernardo Silva",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Real Madrid. Eduardo Camavinga replaces Bernardo Silva."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Racing Santander",
+        "isHome": true,
+        "player": "Giorgi Guliashvili",
+        "assist": null,
+        "playerIn": "Giorgi Guliashvili",
+        "playerOut": "Iñigo Vicente",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Racing de Santander. Giorgi Guliashvili replaces Iñigo Vicente."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Racing Santander",
+        "isHome": true,
+        "player": "André Almeida",
+        "assist": null,
+        "playerIn": "André Almeida",
+        "playerOut": "Iván Martín",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Racing de Santander. André Almeida replaces Iván Martín."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Madrid",
+        "isHome": false,
+        "player": "Endrick",
+        "assist": null,
+        "playerIn": "Endrick",
+        "playerOut": "Yan Diomande",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Real Madrid. Endrick replaces Yan Diomande."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.613Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.613Z"
 }

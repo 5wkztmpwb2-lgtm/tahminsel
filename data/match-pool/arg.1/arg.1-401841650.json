@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.066Z",
+    "fetchedAt": "2026-11-30T05:51:03.757Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "14",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Unión (Santa Fe)",
+        "player": "Lucas Meuli",
+        "playerId": "339013",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Unión (Santa Fe)",
+        "isHome": false,
+        "player": "Julián Palacios",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Julián Palacios (Unión Santa Fe) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": true,
+        "player": "Santiago Solari",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Santiago Solari (Newell's Old Boys) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": true,
+        "player": "Alan Soñora",
+        "assist": null,
+        "playerIn": "Alan Soñora",
+        "playerOut": "Facundo Gauch",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Alan Soñora replaces Facundo Guch."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Unión (Santa Fe)",
+        "isHome": false,
+        "player": "Juan Ludueña",
+        "assist": "Marcelo Estigarribia",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Goal! Newell's Old Boys 0, Unión Santa Fe 1. Juan Pablo Ludueña (Unión Santa Fe) header from very close range to the centre of the goal. Assisted by Marcelo Estigarribia with a headed pass following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": true,
+        "player": "Juan Ramírez",
+        "assist": null,
+        "playerIn": "Juan Ramírez",
+        "playerOut": "Lucas Gómez",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Ignacio Ramírez replaces Lucas Gómez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Unión (Santa Fe)",
+        "isHome": false,
+        "player": "Braian Cuello",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Brahian Cuello (Unión Santa Fe) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Unión (Santa Fe)",
+        "isHome": false,
+        "player": "Juan Ludueña",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Juan Pablo Ludueña (Unión Santa Fe) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Unión (Santa Fe)",
+        "isHome": false,
+        "player": "Misael Aguirre",
+        "assist": null,
+        "playerIn": "Misael Aguirre",
+        "playerOut": "Julián Palacios",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Unión Santa Fe. Misael Aguirre replaces Julián Palacios."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Unión (Santa Fe)",
+        "isHome": false,
+        "player": "Bruno Pittón",
+        "assist": null,
+        "playerIn": "Bruno Pittón",
+        "playerOut": "Braian Cuello",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Unión Santa Fe. Bruno Pittón replaces Brahian Cuello."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Newell's Old Boys",
+        "isHome": true,
+        "player": "Ignacio Isla",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Own Goal by Ignacio Isla, Unión Santa Fe. Newell's Old Boys 1, Unión Santa Fe 1."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": true,
+        "player": "Juan Ramírez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Ignacio Ramírez (Newell's Old Boys) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Unión (Santa Fe)",
+        "isHome": false,
+        "player": "Misael Aguirre",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Misael Aguirre (Unión Santa Fe) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Unión (Santa Fe)",
+        "isHome": false,
+        "player": "Eric Ramírez",
+        "assist": null,
+        "playerIn": "Eric Ramírez",
+        "playerOut": "Lucas Santiago",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Unión Santa Fe. Eric Ramírez replaces Lucas Ayala."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": true,
+        "player": "Jeronimo Russo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Jeronimo Russo (Newell's Old Boys) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Unión (Santa Fe)",
+        "isHome": false,
+        "player": "Juan Pintado",
+        "assist": null,
+        "playerIn": "Juan Pintado",
+        "playerOut": "Tobías Rubio",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Unión Santa Fe. Juan Pintado replaces Tobías Rubio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Newell's Old Boys",
+        "isHome": true,
+        "player": "Jerónimo Mattar",
+        "assist": null,
+        "playerIn": "Jerónimo Mattar",
+        "playerOut": "Walter Mazzantti",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Newell's Old Boys. Jerónimo Gómez Mattar replaces Walter Mazzantti."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Newell's Old Boys",
+        "isHome": true,
+        "player": "Matías Cóccaro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Matías Cóccaro (Newell's Old Boys) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.757Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.757Z"
 }

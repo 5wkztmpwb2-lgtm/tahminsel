@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.136Z",
+    "fetchedAt": "2026-11-30T05:50:56.218Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17333",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Náutico",
+        "player": "Rosa",
+        "playerId": "418805",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Zanella",
+        "assist": null,
+        "playerIn": "Zanella",
+        "playerOut": "Mauricio Kozlinski",
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Substitution, Londrina. Zanella replaces Maurício Kozlinski because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Richarlyson Covre De Mello",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Richarlyson (Londrina) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Cachoeira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Guilherme Cachoeira (Londrina) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Chumbinho",
+        "assist": null,
+        "playerIn": "Chumbinho",
+        "playerOut": "Richarlyson Covre De Mello",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Londrina. Chumbinho replaces Richarlyson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Rafael Monteiro",
+        "assist": null,
+        "playerIn": "Rafael Monteiro",
+        "playerOut": "Artur",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Londrina. Rafael Monteiro replaces Artur."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Náutico",
+        "isHome": false,
+        "player": "Guilherme",
+        "assist": null,
+        "playerIn": "Guilherme",
+        "playerOut": "Matheus Antonio Uchôa Da Silva",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Náutico. Guilherme replaces Matheus Uchôa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Náutico",
+        "isHome": false,
+        "player": "Isaque Ferreira",
+        "assist": null,
+        "playerIn": "Isaque Ferreira",
+        "playerOut": "Luiz Claudio",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Náutico. Isaque Ferreira replaces Luiz Claudio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Kauã Jonathan",
+        "assist": null,
+        "playerIn": "Kauã Jonathan",
+        "playerOut": "Pablo Dyego",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Londrina. Kauã Jonathan replaces Pablo Dyego."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Cainã",
+        "assist": null,
+        "playerIn": "Cainã",
+        "playerOut": "Geovane Santana Meurer",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Londrina. Cainã replaces Geovane Meurer."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Náutico",
+        "isHome": false,
+        "player": "Halan",
+        "assist": "Victor Andrade",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Goal! Londrina 0, Náutico 1. Halan (Náutico) header from the centre of the box to the top right corner. Assisted by Victor Andrade."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Náutico",
+        "isHome": false,
+        "player": "Halan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Halan (Náutico) is shown the yellow card for excessive celebration."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Náutico",
+        "isHome": false,
+        "player": "Wendell Miranda Azevedo",
+        "assist": null,
+        "playerIn": "Wendell Miranda Azevedo",
+        "playerOut": "Everson Luis Santana Dos Santos",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Náutico. Wendell replaces Everson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Náutico",
+        "isHome": false,
+        "player": "Rosa",
+        "assist": null,
+        "playerIn": "Rosa",
+        "playerOut": "Halan",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Náutico. Rosa replaces Halan."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Cachoeira",
+        "assist": "Kauã Jonathan",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Goal! Londrina 1, Náutico 1. Guilherme Cachoeira (Londrina) right footed shot from the centre of the box to the centre of the goal. Assisted by Kauã Jonathan following a fast break."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "João Coni",
+        "assist": "Igor Bahia",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Goal! Londrina 2, Náutico 1. João Andrade (Londrina) left footed shot from a difficult angle on the right to the high centre of the goal. Assisted by Igor Bahia."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.218Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.218Z"
 }

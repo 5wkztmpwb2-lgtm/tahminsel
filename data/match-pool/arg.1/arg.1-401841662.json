@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.829Z",
+    "fetchedAt": "2026-11-30T05:51:00.557Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "18",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Platense",
+        "player": "Ignacio Vázquez",
+        "playerId": "3518",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Platense",
+        "isHome": false,
+        "player": "Víctor Cuesta",
+        "assist": "Juan Gauto",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! San Lorenzo 0, Platense 1. Víctor Cuesta (Platense) header from very close range to the bottom left corner. Assisted by Juan Gauto following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Platense",
+        "isHome": false,
+        "player": "Mateo Mendia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Mateo Mendía (Platense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "San Lorenzo",
+        "isHome": true,
+        "player": "Facundo Farías",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Facundo Farías (San Lorenzo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "San Lorenzo",
+        "isHome": true,
+        "player": "Gustavo Del Prete",
+        "assist": null,
+        "playerIn": "Gustavo Del Prete",
+        "playerOut": "Martin Rio",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, San Lorenzo. Gustavo del Prete replaces Martín Río."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Platense",
+        "isHome": false,
+        "player": "Nicolas Retamar",
+        "assist": "Juan Gauto",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Goal! San Lorenzo 0, Platense 2. Nicolás Retamar (Platense) header from very close range to the bottom right corner. Assisted by Juan Gauto with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "San Lorenzo",
+        "isHome": true,
+        "player": "Guzmán Corujo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Guzmán Corujo (San Lorenzo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "San Lorenzo",
+        "isHome": true,
+        "player": "Mathías De Ritis",
+        "assist": null,
+        "playerIn": "Mathías De Ritis",
+        "playerOut": "Teo Rodríguez",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, San Lorenzo. Mathías de Ritis replaces Teo Rodríguez Pagano."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "San Lorenzo",
+        "isHome": true,
+        "player": "Thiago Perugini",
+        "assist": null,
+        "playerIn": "Thiago Perugini",
+        "playerOut": "Facundo Gulli",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, San Lorenzo. Thiago Perugini replaces Facundo Gulli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "San Lorenzo",
+        "isHome": true,
+        "player": "Ignacio Zaballa",
+        "assist": null,
+        "playerIn": "Ignacio Zaballa",
+        "playerOut": "Facundo Farías",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, San Lorenzo. Ignacio Zaballa replaces Facundo Farías because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "San Lorenzo",
+        "isHome": true,
+        "player": "Nicolás Blanco",
+        "assist": null,
+        "playerIn": "Nicolás Blanco",
+        "playerOut": "Franco Lorenzón",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, San Lorenzo. Nicolás Blanco replaces Franco Lorenzón."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "San Lorenzo",
+        "isHome": true,
+        "player": "Guzmán Corujo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Second yellow card to Guzmán Corujo (San Lorenzo) for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Platense",
+        "isHome": false,
+        "player": "Guido Mainero",
+        "assist": null,
+        "playerIn": "Guido Mainero",
+        "playerOut": "Nicolas Retamar",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Platense. Guido Mainero replaces Nicolás Retamar."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Platense",
+        "isHome": false,
+        "player": "Bruno Sepúlveda",
+        "assist": null,
+        "playerIn": "Bruno Sepúlveda",
+        "playerOut": "Gonzalo Lencina",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Platense. Bruno Sepúlveda replaces Gonzalo Lencina."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Platense",
+        "isHome": false,
+        "player": "Gastón Togni",
+        "assist": null,
+        "playerIn": "Gastón Togni",
+        "playerOut": "Juan Gauto",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Platense. Gastón Togni replaces Juan Gauto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Platense",
+        "isHome": false,
+        "player": "Nico López",
+        "assist": null,
+        "playerIn": "Nico López",
+        "playerOut": "Franco Zapiola",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Platense. Nicolás López replaces Franco Zapiola."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Platense",
+        "isHome": false,
+        "player": "Santiago Dalmasso",
+        "assist": null,
+        "playerIn": "Santiago Dalmasso",
+        "playerOut": "Pablo Thomaz",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Platense. Santiago Dalmasso replaces Pablo Ferreira."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Platense",
+        "isHome": false,
+        "player": "Víctor Cuesta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Víctor Cuesta (Platense) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.557Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.557Z"
 }

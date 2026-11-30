@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.806Z",
+    "fetchedAt": "2026-11-30T05:50:58.720Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2250",
@@ -649,9 +651,225 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Moreirense",
+        "player": "Aranha",
+        "playerId": "382967",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": false,
+        "player": "Yan Maranhão",
+        "assist": null,
+        "playerIn": "Yan Maranhão",
+        "playerOut": "Leonardo Vonic",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Maranhão replaces Leonardo Vonic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": false,
+        "player": "Leandro Santos",
+        "assist": null,
+        "playerIn": "Leandro Santos",
+        "playerOut": "Songa Chipyoka",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Leandro Santos replaces Chipyoka Songa."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sporting CP",
+        "isHome": true,
+        "player": "Luis Suárez",
+        "assist": "Issa Doumbia",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Goal! Sporting Lisbon 1, Moreirense 0. Luis Suárez (Sporting Lisbon) left footed shot from the right side of the box to the bottom left corner. Assisted by Issa Doumbia following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting CP",
+        "isHome": true,
+        "player": "Rodrigo Zalazar",
+        "assist": null,
+        "playerIn": "Rodrigo Zalazar",
+        "playerOut": "Nestory Irankunda",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Sporting Lisbon. Rodrigo Zalazar replaces Nestory Irankunda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting CP",
+        "isHome": true,
+        "player": "Flávio Gonçalves",
+        "assist": null,
+        "playerIn": "Flávio Gonçalves",
+        "playerOut": "Issa Doumbia",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Sporting Lisbon. Flávio Gonçalves replaces Issa Doumbia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting CP",
+        "isHome": true,
+        "player": "Geny Catamo",
+        "assist": null,
+        "playerIn": "Geny Catamo",
+        "playerOut": "Luis Guilherme",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Sporting Lisbon. Geny Catamo replaces Luís Guilherme."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": false,
+        "player": "Rodri Alonso",
+        "assist": null,
+        "playerIn": "Rodri Alonso",
+        "playerOut": "Landerson",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Rodri Alonso replaces Landerson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sporting CP",
+        "isHome": true,
+        "player": "Fotis Ioannidis",
+        "assist": null,
+        "playerIn": "Fotis Ioannidis",
+        "playerOut": "Luis Suárez",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Sporting Lisbon. Fotis Ioannidis replaces Luis Suárez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": false,
+        "player": "Afonso Vieira",
+        "assist": null,
+        "playerIn": "Afonso Vieira",
+        "playerOut": "Guilherme Liberato",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Afonso Vieira replaces Guilherme Liberato."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Moreirense",
+        "isHome": false,
+        "player": "Mateja Stjepanovic",
+        "assist": null,
+        "playerIn": "Mateja Stjepanovic",
+        "playerOut": "Álvaro Martínez",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Moreirense. Mateja Stjepanovic replaces Álvaro Martínez."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.720Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.720Z"
 }

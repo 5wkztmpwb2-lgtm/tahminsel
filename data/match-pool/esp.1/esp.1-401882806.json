@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.691Z",
+    "fetchedAt": "2026-11-30T05:50:53.683Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "96",
@@ -649,9 +651,393 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Deportivo",
+        "player": "Diego Villares",
+        "playerId": "331742",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Ángel Pérez",
+        "assist": "Antonio Blanco",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Goal! Alaves 1, Deportivo de A Coruña 0. Ángel Pérez (Alaves) right footed shot from the right side of the six yard box to the top right corner. Assisted by Antonio Blanco with a through ball."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Ximo Navarro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Ximo Navarro (Deportivo de A Coruña) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Giacomo Quagliata",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Giacomo Quagliata (Deportivo de A Coruña) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Ángel Pérez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Ángel Pérez (Alaves) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Nahuel Tenaglia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Own Goal by Nahuel Tenaglia, Alaves. Alaves 1, Deportivo de A Coruña 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Adama Traoré",
+        "assist": null,
+        "playerIn": "Adama Traoré",
+        "playerOut": "Ximo Navarro",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. Adama Traoré replaces Ximo Navarro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "José María Giménez",
+        "assist": null,
+        "playerIn": "José María Giménez",
+        "playerOut": "Riki Rodríguez",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. José María Giménez replaces Riki Rodríguez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Miguel Loureiro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Miguel Loureiro (Deportivo de A Coruña) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Adama Traoré",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Adama Traoré (Deportivo de A Coruña) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Abde Rebbach",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Abde Rebbach (Alaves) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Lorenzo Amatucci",
+        "assist": null,
+        "playerIn": "Lorenzo Amatucci",
+        "playerOut": "Mario Soriano Carreno",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. Lorenzo Amatucci replaces Mario Soriano."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Lucas Boyé",
+        "assist": "Ángel Pérez",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Alaves 2, Deportivo de A Coruña 1. Lucas Boyé (Alaves) header from very close range to the centre of the goal. Assisted by Ángel Pérez with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Lucas Boyé",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Lucas Boyé (Alaves) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Jonathan Asp Jensen",
+        "assist": null,
+        "playerIn": "Jonathan Asp Jensen",
+        "playerOut": "Luismi Cruz",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. Jonathan Asp Jensen replaces Luismi Cruz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Bil Nsongo",
+        "assist": null,
+        "playerIn": "Bil Nsongo",
+        "playerOut": "Yeremay Hernández",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. Bil Nsongo replaces Yeremay Hernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Youssef Lekhedim",
+        "assist": null,
+        "playerIn": "Youssef Lekhedim",
+        "playerOut": "Abde Rebbach",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Alaves. Youssef Enriquez replaces Abde Rebbach."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Hugo Novoa",
+        "assist": null,
+        "playerIn": "Hugo Novoa",
+        "playerOut": "Ángel Pérez",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Alaves. Hugo Novoa replaces Ángel Pérez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Mariano Díaz",
+        "assist": null,
+        "playerIn": "Mariano Díaz",
+        "playerOut": "Toni Martínez",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Alaves. Mariano Díaz replaces Toni Martínez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Ander Guevara",
+        "assist": null,
+        "playerIn": "Ander Guevara",
+        "playerOut": "Pablo Ibáñez",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Alaves. Ander Guevara replaces Pablo Ibáñez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Xanet Oláiz",
+        "assist": null,
+        "playerIn": "Xanet Oláiz",
+        "playerOut": "Hugo Novoa",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Alaves. Xanet Oláiz replaces Hugo Novoa because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Ander Guevara",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Ander Guevara (Alaves) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Alavés",
+        "isHome": true,
+        "player": "Denis Suárez",
+        "assist": "Lucas Boyé",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Goal! Alaves 3, Deportivo de A Coruña 1. Denis Suárez (Alaves) right footed shot from the centre of the box to the bottom right corner. Assisted by Lucas Boyé."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.943Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.683Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.683Z"
 }

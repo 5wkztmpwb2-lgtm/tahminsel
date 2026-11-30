@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.464Z",
+    "fetchedAt": "2026-11-30T05:51:03.113Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "84",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Cádiz",
+        "player": "Javi Ontiveros",
+        "playerId": "230894",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Antonio Sánchez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Antonio Sánchez (Mallorca) Yellow Card at 5'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Sergi Darder",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Sergi Darder (Mallorca) Yellow Card at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cádiz",
+        "isHome": false,
+        "player": "Bojan Kovacevic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Bojan Kovacevic (Cádiz) Yellow Card at 43'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Cádiz",
+        "isHome": false,
+        "player": "Antonio Cordero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Antonio Cordero (Cádiz) Goal at 50'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cádiz",
+        "isHome": false,
+        "player": "Antonio Cordero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Antonio Cordero (Cádiz) Yellow Card at 55'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Pablo Torre",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Pablo Torre (Mallorca) Goal at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cádiz",
+        "isHome": false,
+        "player": "Urko Izeta",
+        "assist": null,
+        "playerIn": "Urko Izeta",
+        "playerOut": "García Pascual",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Urko Izeta (Cádiz) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Toni Lato",
+        "assist": null,
+        "playerIn": "Toni Lato",
+        "playerOut": "Alberto Moreno",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Toni Lato (Mallorca) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Adam Buksa",
+        "assist": null,
+        "playerIn": "Adam Buksa",
+        "playerOut": "Zito Luvumbo",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Adam Buksa (Mallorca) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cádiz",
+        "isHome": false,
+        "player": "Cristian Gutiérrez",
+        "assist": null,
+        "playerIn": "Cristian Gutiérrez",
+        "playerOut": "Antonio Cordero",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Cristian Gutiérrez (Cádiz) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Miguel Calatayud",
+        "assist": null,
+        "playerIn": "Miguel Calatayud",
+        "playerOut": "Pablo Torre",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Miguel Calatayud (Mallorca) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Guille Fernández",
+        "assist": null,
+        "playerIn": "Guille Fernández",
+        "playerOut": "Antonio Sánchez",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Guille Fernández (Mallorca) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cádiz",
+        "isHome": false,
+        "player": "Beñat De Jesús",
+        "assist": null,
+        "playerIn": "Beñat De Jesús",
+        "playerOut": "Javier Castro",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Beñat De Jesús (Cádiz) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cádiz",
+        "isHome": false,
+        "player": "Javi Ontiveros",
+        "assist": null,
+        "playerIn": "Javi Ontiveros",
+        "playerOut": "Borja Vázquez",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Javi Ontiveros (Cádiz) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cádiz",
+        "isHome": false,
+        "player": "Aimen Moueffek",
+        "assist": null,
+        "playerIn": "Aimen Moueffek",
+        "playerOut": "Damián Rodríguez",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Aimen Moueffek (Cádiz) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Josep Cerdà",
+        "assist": null,
+        "playerIn": "Josep Cerdà",
+        "playerOut": "Adrián Liso",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Josep Cerdà (Mallorca) Substitution at 89'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Fuentes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Fuentes (Mallorca) Goal at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.962Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.113Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.113Z"
 }

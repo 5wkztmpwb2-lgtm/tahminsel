@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.215Z",
+    "fetchedAt": "2026-11-30T05:51:03.423Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "95",
@@ -539,9 +541,407 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Leganés",
+        "player": "Andrés Campos",
+        "playerId": "406399",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Miguel Rubio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Miguel Rubio (Real Valladolid) Goal at 6'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Álex Millán",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Álex Millán (Leganés) Goal at 21'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Miguel Rubio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Miguel Rubio (Real Valladolid) Goal at 24'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Adrián Arnun",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Adrián Arnun (Real Valladolid) Goal at 30'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Carlos Clerc",
+        "assist": null,
+        "playerIn": "Carlos Clerc",
+        "playerOut": "Iván Garriel",
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Carlos Clerc (Real Valladolid) Substitution at 36'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Ruben Pulido Peñas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Ruben Pulido Peñas (Leganés) Yellow Card at 45'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Serge Patrick Njoh",
+        "assist": null,
+        "playerIn": "Serge Patrick Njoh",
+        "playerOut": "Dani Rodríguez",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Serge Patrick Njoh (Leganés) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Francisco Montero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Francisco Montero (Leganés) Yellow Card at 52'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Tai Abed",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Tai Abed (Real Valladolid) Goal at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Zico Buurmeester",
+        "assist": null,
+        "playerIn": "Zico Buurmeester",
+        "playerOut": "Amadou Diawara",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Zico Buurmeester (Leganés) Substitution at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Álvaro Morata",
+        "assist": null,
+        "playerIn": "Álvaro Morata",
+        "playerOut": "Álex Millán",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Álvaro Morata (Leganés) Substitution at 55'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Rubén Peña",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Rubén Peña (Leganés) Yellow Card at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Álvaro Morata",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Álvaro Morata (Leganés) Yellow Card at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Daniel Pérez",
+        "assist": null,
+        "playerIn": "Daniel Pérez",
+        "playerOut": "Thiago Ojeda",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Daniel Pérez (Real Valladolid) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Luis Rodriguez",
+        "assist": null,
+        "playerIn": "Luis Rodriguez",
+        "playerOut": "Víctor Fernández",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Luis Rodriguez (Real Valladolid) Substitution at 68'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Álvaro Morata",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Álvaro Morata (Leganés) Goal at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Unax Del Cura",
+        "assist": null,
+        "playerIn": "Unax Del Cura",
+        "playerOut": "Ismaël Gharbi",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Unax Del Cura (Leganés) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Ramón Martínez",
+        "assist": null,
+        "playerIn": "Ramón Martínez",
+        "playerOut": "Miguel Rubio",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Ramón Martínez (Real Valladolid) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Victor Barberà",
+        "assist": null,
+        "playerIn": "Victor Barberà",
+        "playerOut": "Adrián Arnun",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Victor Barberà (Real Valladolid) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Naim García",
+        "assist": null,
+        "playerIn": "Naim García",
+        "playerOut": "Rubén Peña",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Naim García (Leganés) Substitution at 84'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Yassine Kechta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Yassine Kechta (Leganés) Yellow Card at 90'+1'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Valladolid",
+        "isHome": true,
+        "player": "Daniel Pérez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Daniel Pérez (Real Valladolid) Yellow Card at 90'+1'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Leganés",
+        "isHome": false,
+        "player": "Álvaro Morata",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Álvaro Morata (Leganés) Goal at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.962Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.423Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.423Z"
 }

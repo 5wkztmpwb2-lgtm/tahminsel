@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.003Z",
+    "fetchedAt": "2026-11-30T05:51:03.888Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17333",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "América Mineiro",
+        "player": "Julio César Leme Do Nascimento",
+        "playerId": "3098113",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Jorge Roa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Jorge Jiménez (América Mineiro) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Artur",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Own Goal by Artur, Londrina. Londrina 0, América Mineiro 1."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Tarik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Tárik (Londrina) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Willian",
+        "assist": "Guilherme Parede",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Goal! Londrina 0, América Mineiro 2. Willian (América Mineiro) right footed shot from the centre of the box to the bottom right corner. Assisted by Guilherme Parede with a through ball following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "William Pottker",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "William Pottker (Londrina) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Luan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Luan Ribeiro (Londrina) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Matías Segovia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Goal! Londrina 0, América Mineiro 3. Matías Segovia (América Mineiro) converts the penalty with a left footed shot to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Cachoeira",
+        "assist": null,
+        "playerIn": "Cachoeira",
+        "playerOut": "Vitinho Mota",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Londrina. Guilherme Cachoeira replaces Vitinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Igor Bahia",
+        "assist": null,
+        "playerIn": "Igor Bahia",
+        "playerOut": "Tarik",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Londrina. Igor Bahia replaces Tárik."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Luidy",
+        "assist": null,
+        "playerIn": "Luidy",
+        "playerOut": "Paulo Victor",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, América Mineiro. Luidy replaces Paulo Victor."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Herbert Mateus Almeida De Oliveira",
+        "assist": "Igor Bahia",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Goal! Londrina 1, América Mineiro 3. Herbert (Londrina) right footed shot from very close range to the centre of the goal. Assisted by Igor Bahia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Kevyn",
+        "assist": null,
+        "playerIn": "Kevyn",
+        "playerOut": "Artur",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Londrina. Kevyn replaces Artur."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "João Coni",
+        "assist": null,
+        "playerIn": "João Coni",
+        "playerOut": "Herbert Mateus Almeida De Oliveira",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Londrina. João Andrade replaces Herbert."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Marcelo Maçola",
+        "assist": null,
+        "playerIn": "Marcelo Maçola",
+        "playerOut": "Willian",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, América Mineiro. Marcelo Maçola replaces Willian."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Eduardo Luiz Person",
+        "assist": null,
+        "playerIn": "Eduardo Luiz Person",
+        "playerOut": "Matías Segovia",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, América Mineiro. Eduardo Person replaces Matías Segovia."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Rafael Barcelos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Rafa Barcelos (América Mineiro) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Londrina",
+        "isHome": true,
+        "player": "Pablo Dyego",
+        "assist": null,
+        "playerIn": "Pablo Dyego",
+        "playerOut": "William Pottker",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Londrina. Pablo Dyego replaces William Pottker."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Felipe Amaral",
+        "assist": null,
+        "playerIn": "Felipe Amaral",
+        "playerOut": "Guilherme Parede",
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Substitution, América Mineiro. Felipe Amaral replaces Guilherme Parede."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "América Mineiro",
+        "isHome": false,
+        "player": "Pedro Geovane Paranhos Santos",
+        "assist": null,
+        "playerIn": "Pedro Geovane Paranhos Santos",
+        "playerOut": "Tobías Ostchega",
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Substitution, América Mineiro. Geovane replaces Tobías Ostchega."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.888Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.888Z"
 }

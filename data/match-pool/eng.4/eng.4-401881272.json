@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.654Z",
+    "fetchedAt": "2026-11-30T05:50:55.462Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3891",
@@ -539,9 +541,197 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Tranmere Rovers",
+        "player": "Charlie Veevers",
+        "playerId": "398711",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fleetwood Town",
+        "isHome": true,
+        "player": "Finley Potter",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Finley Potter (Fleetwood Town) Yellow Card at 42'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tranmere Rovers",
+        "isHome": false,
+        "player": "George Nevett",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "George Nevett (Tranmere Rovers) Yellow Card at 45'+1'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fleetwood Town",
+        "isHome": true,
+        "player": "Andrew Cannon",
+        "assist": null,
+        "playerIn": "Andrew Cannon",
+        "playerOut": "Crispin Mclean",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Andrew Cannon (Fleetwood Town) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fleetwood Town",
+        "isHome": true,
+        "player": "Ched Evans",
+        "assist": null,
+        "playerIn": "Ched Evans",
+        "playerOut": "Ronan Coughlan",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Ched Evans (Fleetwood Town) Substitution at 74'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Fleetwood Town",
+        "isHome": true,
+        "player": "Shaun Rooney",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Shaun Rooney (Fleetwood Town) Goal at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fleetwood Town",
+        "isHome": true,
+        "player": "Adam Murphy",
+        "assist": null,
+        "playerIn": "Adam Murphy",
+        "playerOut": "Mark Helm",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Adam Murphy (Fleetwood Town) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tranmere Rovers",
+        "isHome": false,
+        "player": "Charlie Veevers",
+        "assist": null,
+        "playerIn": "Charlie Veevers",
+        "playerOut": "Charlie Whitaker",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Charlie Veevers (Tranmere Rovers) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fleetwood Town",
+        "isHome": true,
+        "player": "Will Davies",
+        "assist": null,
+        "playerIn": "Will Davies",
+        "playerOut": "Aaron Loupalo-Bi",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Will Davies (Fleetwood Town) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.947Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.462Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.462Z"
 }

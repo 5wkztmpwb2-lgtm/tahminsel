@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.404Z",
+    "fetchedAt": "2026-11-30T05:50:45.558Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "160",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Lorient",
+        "player": "Tosin Aiyegun",
+        "playerId": "258100",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Senny Mayulu",
+        "assist": "Dro Fernández",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Goal! Paris Saint Germain 1, Lorient 0. Senny Mayulu (Paris Saint Germain) left footed shot from the right side of the box to the top left corner. Assisted by Dro Fernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lorient",
+        "isHome": false,
+        "player": "Gabin Bernardeau",
+        "assist": null,
+        "playerIn": "Gabin Bernardeau",
+        "playerOut": "Souleymane Faye",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Lorient. Gabin Bernardeau replaces Souleymane Faye."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lorient",
+        "isHome": false,
+        "player": "Ibrahima Baldé",
+        "assist": null,
+        "playerIn": "Ibrahima Baldé",
+        "playerOut": "Mamadou Koné",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Lorient. Ibrahima Baldé replaces Mamadou Koné."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Ousmane Dembélé",
+        "assist": "Mika Godts",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Goal! Paris Saint Germain 2, Lorient 0. Ousmane Dembélé (Paris Saint Germain) left footed shot from outside the box to the bottom left corner. Assisted by Mika Godts."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Maghnes Akliouche",
+        "assist": null,
+        "playerIn": "Maghnes Akliouche",
+        "playerOut": "Dro Fernández",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Maghnes Akliouche replaces Dro Fernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lorient",
+        "isHome": false,
+        "player": "Srdjan Kuzmic",
+        "assist": null,
+        "playerIn": "Srdjan Kuzmic",
+        "playerOut": "Nathaniel Adjei",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Lorient. Srdjan Kuzmic replaces Nathaniel Adjei."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lorient",
+        "isHome": false,
+        "player": "Théo Le Bris",
+        "assist": null,
+        "playerIn": "Théo Le Bris",
+        "playerOut": "Arsène Kouassi",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Lorient. Théo Le Bris replaces Arsène Kouassi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Lucas Digne",
+        "assist": null,
+        "playerIn": "Lucas Digne",
+        "playerOut": "Lucas Hernández",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Lucas Digne replaces Lucas Hernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Ferran Torres",
+        "assist": null,
+        "playerIn": "Ferran Torres",
+        "playerOut": "Ousmane Dembélé",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Ferran Torres replaces Ousmane Dembélé."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Lucas Beraldo",
+        "assist": null,
+        "playerIn": "Lucas Beraldo",
+        "playerOut": "Senny Mayulu",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Beraldo replaces Senny Mayulu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lorient",
+        "isHome": false,
+        "player": "Noah Mbamba",
+        "assist": null,
+        "playerIn": "Noah Mbamba",
+        "playerOut": "Jean-Victor Makengo",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Lorient. Noah Mbamba replaces Jean-Victor Makengo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Quentin Ndjantou",
+        "assist": null,
+        "playerIn": "Quentin Ndjantou",
+        "playerOut": "Vitinha",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Quentin Ndjantou replaces Vitinha."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Quentin Ndjantou",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Quentin Ndjantou (Paris Saint Germain) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.558Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.558Z"
 }

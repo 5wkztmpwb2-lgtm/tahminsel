@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.155Z",
+    "fetchedAt": "2026-11-30T05:50:47.865Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6418",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "1. FC Nürnberg",
+        "player": "Andrea Ceresoli",
+        "playerId": "378196",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Alexios Kalogeropoulos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Alexios Kalogeropoulos (1. FC Nürnberg) Yellow Card at 6'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Patrick Mainka",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Patrick Mainka (1. FC Heidenheim 1846) Goal at 13'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Julian Niehues",
+        "assist": null,
+        "playerIn": "Julian Niehues",
+        "playerOut": "Marko Zrilic",
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Julian Niehues (1. FC Heidenheim 1846) Substitution at 37'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Marcel Costly",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Marcel Costly (1. FC Heidenheim 1846) Own Goal at 39'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Budu Zivzivadze",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Budu Zivzivadze (1. FC Heidenheim 1846) Yellow Card at 44'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Oualid Mhamdi",
+        "assist": null,
+        "playerIn": "Oualid Mhamdi",
+        "playerOut": "Marnon Busch",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Oualid Mhamdi (1. FC Heidenheim 1846) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Alessandro Vogt",
+        "assist": null,
+        "playerIn": "Alessandro Vogt",
+        "playerOut": "Christian Conteh",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Alessandro Vogt (1. FC Heidenheim 1846) Substitution at 61'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Budu Zivzivadze",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Budu Zivzivadze (1. FC Heidenheim 1846) Goal at 61'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Jan Schöppner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Jan Schöppner (1. FC Heidenheim 1846) Goal at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Rayan Ghrieb",
+        "assist": null,
+        "playerIn": "Rayan Ghrieb",
+        "playerOut": "Javier Fernández",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Rayan Ghrieb (1. FC Nürnberg) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Sigurd Haugen",
+        "assist": null,
+        "playerIn": "Sigurd Haugen",
+        "playerOut": "William Bøving",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Sigurd Haugen (1. FC Nürnberg) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Sirlord Conteh",
+        "assist": null,
+        "playerIn": "Sirlord Conteh",
+        "playerOut": "Paul Hennrich",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Sirlord Conteh (1. FC Heidenheim 1846) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Leart Paqarada",
+        "assist": null,
+        "playerIn": "Leart Paqarada",
+        "playerOut": "Marcel Costly",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Leart Paqarada (1. FC Heidenheim 1846) Substitution at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "1. FC Heidenheim 1846",
+        "isHome": true,
+        "player": "Oualid Mhamdi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Oualid Mhamdi (1. FC Heidenheim 1846) Yellow Card at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Can Moustfa",
+        "assist": null,
+        "playerIn": "Can Moustfa",
+        "playerOut": "Rafael Lubach",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Can Moustfa (1. FC Nürnberg) Substitution at 78'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.928Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.865Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.865Z"
 }

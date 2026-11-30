@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.839Z",
+    "fetchedAt": "2026-11-30T05:50:52.666Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "362",
@@ -649,9 +651,211 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Sunderland",
+        "player": "Malick Fofana",
+        "playerId": "340645",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sunderland",
+        "isHome": false,
+        "player": "Trai Hume",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Trai Hume (Sunderland) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Leon Goretzka",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Leon Goretzka (Aston Villa) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "John McGinn",
+        "assist": null,
+        "playerIn": "John McGinn",
+        "playerOut": "Johan Manzambi",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. John McGinn replaces Johan Manzambi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Ibrahim Mbaye",
+        "assist": null,
+        "playerIn": "Ibrahim Mbaye",
+        "playerOut": "Emiliano Buendía",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Ibrahim Mbaye replaces Emiliano Buendía."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Ian Maatsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Ian Maatsen (Aston Villa) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Ross Barkley",
+        "assist": null,
+        "playerIn": "Ross Barkley",
+        "playerOut": "Leon Goretzka",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Ross Barkley replaces Leon Goretzka."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Brian Madjo",
+        "assist": null,
+        "playerIn": "Brian Madjo",
+        "playerOut": "Nicolas Jackson",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Brian Madjo replaces Nicolas Jackson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sunderland",
+        "isHome": false,
+        "player": "Nilson Angulo",
+        "assist": null,
+        "playerIn": "Nilson Angulo",
+        "playerOut": "Wilson Isidor",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Sunderland. Nilson Angulo replaces Wilson Isidor."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sunderland",
+        "isHome": false,
+        "player": "Nilson Angulo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Nilson Angulo (Sunderland) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.941Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.666Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.666Z"
 }

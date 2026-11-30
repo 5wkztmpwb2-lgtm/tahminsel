@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.315Z",
+    "fetchedAt": "2026-11-30T05:51:03.675Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "12",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Gimnasia (Mendoza)",
+        "player": "Ismael Cortez",
+        "playerId": "337979",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lanús",
+        "isHome": true,
+        "player": "Gonzalo Pérez",
+        "assist": null,
+        "playerIn": "Gonzalo Pérez",
+        "playerOut": "José Canale",
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Substitution, Lanús. Gonzalo Pérez replaces José Canale because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Nahuel Barboza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Nahuel Barboza (Gimnasia Mendoza) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Lanús",
+        "isHome": true,
+        "player": "Gonzalo Lobos",
+        "assist": "Felipe Peña",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "45'+4'",
+        "period": 1,
+        "text": "Goal! Lanús 1, Gimnasia Mendoza 0. Gonzalo Lobos (Lanús) right footed shot from very close range to the top left corner. Assisted by Felipe Peña Biafore following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Luciano Cingolani",
+        "assist": null,
+        "playerIn": "Luciano Cingolani",
+        "playerOut": "Agustín Módica",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Gimnasia Mendoza. Luciano Cingolani replaces Agustín Módica."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lanús",
+        "isHome": true,
+        "player": "Lucas Besozzi",
+        "assist": null,
+        "playerIn": "Lucas Besozzi",
+        "playerOut": "Matías Sepúlveda",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Lanús. Lucas Besozzi replaces Matías Sepúlveda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lanús",
+        "isHome": true,
+        "player": "Raúl Loaiza",
+        "assist": null,
+        "playerIn": "Raúl Loaiza",
+        "playerOut": "Agustín Cardozo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Lanús. Raúl Loaiza replaces Agustín Cardozo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Brian Andrada",
+        "assist": null,
+        "playerIn": "Brian Andrada",
+        "playerOut": "Nahuel Barboza",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Gimnasia Mendoza. Brian Andrada replaces Nahuel Barboza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lanús",
+        "isHome": true,
+        "player": "Ramiro Carrera",
+        "assist": null,
+        "playerIn": "Ramiro Carrera",
+        "playerOut": "Gonzalo Lobos",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Lanús. Ramiro Carrera replaces Gonzalo Lobos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Matias Vargas",
+        "assist": null,
+        "playerIn": "Matias Vargas",
+        "playerOut": "Esteban Fernández",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Matias Vargas (Gimnasia (Mendoza)) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Ulises Sánchez",
+        "assist": null,
+        "playerIn": "Ulises Sánchez",
+        "playerOut": "Fermín Antonini",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Gimnasia Mendoza. Ulises Sánchez replaces Fermín Antonini."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Raúl Loaiza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Own Goal by Raúl Loaiza, Lanús. Lanús 1, Gimnasia Mendoza 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lanús",
+        "isHome": true,
+        "player": "Marcelino Moreno",
+        "assist": null,
+        "playerIn": "Marcelino Moreno",
+        "playerOut": "Eduardo Salvio",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Lanús. Marcelino Moreno replaces Eduardo Salvio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Martín Úbeda",
+        "assist": null,
+        "playerIn": "Martín Úbeda",
+        "playerOut": "Facundo Lencioni",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Gimnasia Mendoza. Martín Úbeda replaces Facundo Lencioni."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.675Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.675Z"
 }

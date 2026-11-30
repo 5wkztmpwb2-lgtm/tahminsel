@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.701Z",
+    "fetchedAt": "2026-11-30T05:51:07.161Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "302",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Gillingham",
+        "player": "Tom Eaves",
+        "playerId": "142487",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Gillingham",
+        "isHome": false,
+        "player": "Harry Waldock",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Harry Waldock (Gillingham) Goal at 3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gillingham",
+        "isHome": false,
+        "player": "Ethan Coleman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Ethan Coleman (Gillingham) Yellow Card at 22'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "William Boyle",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "William Boyle (Shrewsbury Town) Yellow Card at 52'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gillingham",
+        "isHome": false,
+        "player": "Logan Dobbs",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Logan Dobbs (Gillingham) Yellow Card at 57'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "George Lloyd",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "George Lloyd (Shrewsbury Town) Penalty - Scored at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Michael Golding",
+        "assist": null,
+        "playerIn": "Michael Golding",
+        "playerOut": "George Lloyd",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Michael Golding (Shrewsbury Town) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gillingham",
+        "isHome": false,
+        "player": "Tom Eaves",
+        "assist": null,
+        "playerIn": "Tom Eaves",
+        "playerOut": "Lamin Sillah",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Tom Eaves (Gillingham) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gillingham",
+        "isHome": false,
+        "player": "Armani Little",
+        "assist": null,
+        "playerIn": "Armani Little",
+        "playerOut": "Ronan Hale",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Armani Little (Gillingham) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gillingham",
+        "isHome": false,
+        "player": "Bradley Dack",
+        "assist": null,
+        "playerIn": "Bradley Dack",
+        "playerOut": "Ethan Coleman",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Bradley Dack (Gillingham) Substitution at 73'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Gillingham",
+        "isHome": false,
+        "player": "Andy Smith",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Andy Smith (Gillingham) Goal at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gillingham",
+        "isHome": false,
+        "player": "Garath McCleary",
+        "assist": null,
+        "playerIn": "Garath McCleary",
+        "playerOut": "Nick Freeman",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Garath McCleary (Gillingham) Substitution at 81'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Luca Hoole",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Luca Hoole (Shrewsbury Town) Yellow Card at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Joseph Gbode",
+        "assist": null,
+        "playerIn": "Joseph Gbode",
+        "playerOut": "Josh Davison",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Joseph Gbode (Shrewsbury Town) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Arkell Jude-Boyd",
+        "assist": null,
+        "playerIn": "Arkell Jude-Boyd",
+        "playerOut": "Luca Hoole",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Arkell Jude-Boyd (Shrewsbury Town) Substitution at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gillingham",
+        "isHome": false,
+        "player": "Armani Little",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Armani Little (Gillingham) Yellow Card at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Lino Sousa",
+        "assist": null,
+        "playerIn": "Lino Sousa",
+        "playerOut": "Kevin Berkoe",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Lino Sousa (Shrewsbury Town) Substitution at 90'+1'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Jeval Thompson-Mckenzie",
+        "assist": null,
+        "playerIn": "Jeval Thompson-Mckenzie",
+        "playerOut": "Joshua Ruffels",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Jeval Thompson-Mckenzie (Shrewsbury Town) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.161Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.161Z"
 }

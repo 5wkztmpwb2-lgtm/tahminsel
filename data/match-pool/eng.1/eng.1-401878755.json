@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.593Z",
+    "fetchedAt": "2026-11-30T05:50:50.675Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "364",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Manchester United",
+        "player": "Mason Mount",
+        "playerId": "231167",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Leny Yoro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Leny Yoro (Manchester United) is shown the red card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Dominik Szoboszlai",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Goal! Liverpool 1, Manchester United 0. Dominik Szoboszlai (Liverpool) from a free kick with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Florian Wirtz",
+        "assist": "Rio Ngumoha",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Goal! Liverpool 2, Manchester United 0. Florian Wirtz (Liverpool) left footed shot from very close range to the high centre of the goal. Assisted by Rio Ngumoha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Harry Maguire",
+        "assist": null,
+        "playerIn": "Harry Maguire",
+        "playerOut": "Bryan Mbeumo",
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Substitution, Manchester United. Harry Maguire replaces Bryan Mbeumo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Joshua Zirkzee",
+        "assist": null,
+        "playerIn": "Joshua Zirkzee",
+        "playerOut": "Matheus Cunha",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Joshua Zirkzee replaces Matheus Cunha."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Bradley Barcola",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Bradley Barcola (Liverpool) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Mason Mount",
+        "assist": null,
+        "playerIn": "Mason Mount",
+        "playerOut": "Youri Tielemans",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Mason Mount replaces Youri Tielemans."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Noussair Mazraoui",
+        "assist": null,
+        "playerIn": "Noussair Mazraoui",
+        "playerOut": "Patrick Dorgu",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Noussair Mazraoui replaces Patrick Dorgu."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Rio Ngumoha",
+        "assist": "Bradley Barcola",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Goal! Liverpool 3, Manchester United 0. Rio Ngumoha (Liverpool) right footed shot from the centre of the box to the centre of the goal. Assisted by Bradley Barcola following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Trey Nyoni",
+        "assist": null,
+        "playerIn": "Trey Nyoni",
+        "playerOut": "Alexis Mac Allister",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Liverpool. Trey Nyoni replaces Alexis Mac Allister."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Víctor Muñoz",
+        "assist": null,
+        "playerIn": "Víctor Muñoz",
+        "playerOut": "Bradley Barcola",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Liverpool. Víctor Muñoz replaces Bradley Barcola."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Jeremie Frimpong",
+        "assist": null,
+        "playerIn": "Jeremie Frimpong",
+        "playerOut": "Rio Ngumoha",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Liverpool. Jeremie Frimpong replaces Rio Ngumoha."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Víctor Muñoz",
+        "assist": "Florian Wirtz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Goal! Liverpool 4, Manchester United 0. Víctor Muñoz (Liverpool) right footed shot from the centre of the box to the top right corner. Assisted by Florian Wirtz with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Joe Gomez",
+        "assist": null,
+        "playerIn": "Joe Gomez",
+        "playerOut": "Ronald Araujo",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Liverpool. Joe Gomez replaces Ronald Araujo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Lewis Koumas",
+        "assist": null,
+        "playerIn": "Lewis Koumas",
+        "playerOut": "Alexander Isak",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Liverpool. Lewis Koumas replaces Alexander Isak."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Andrey Santos",
+        "assist": null,
+        "playerIn": "Andrey Santos",
+        "playerOut": "Kobbie Mainoo",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Andrey Santos replaces Kobbie Mainoo."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.675Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.675Z"
 }

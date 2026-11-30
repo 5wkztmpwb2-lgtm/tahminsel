@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.381Z",
+    "fetchedAt": "2026-11-30T05:50:45.554Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2502",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Troyes",
+        "player": "Enisio Carneiro",
+        "playerId": "3139430",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Youssouf Ndayishimiye",
+        "assist": "Jonathan Clauss",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Goal! Nice 1, Troyes 0. Youssouf Ndayishimiye (Nice) header from the centre of the box to the centre of the goal. Assisted by Jonathan Clauss with a cross following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Mouhamed Diop",
+        "assist": "Kandet Diawara",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Goal! Nice 1, Troyes 1. Mouhamed Diop (Troyes) right footed shot from the centre of the box to the bottom right corner. Assisted by Kandet Diawara."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Elye Wahi",
+        "assist": "Mohamed Amoura",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Goal! Nice 2, Troyes 1. Elye Wahi (Nice) right footed shot from the centre of the box to the bottom left corner. Assisted by Mohammed Amoura following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Sofiane Diop",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Sofiane Diop (Nice) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Gauthier Hein",
+        "assist": null,
+        "playerIn": "Gauthier Hein",
+        "playerOut": "Mohamed Amoura",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Nice. Gauthier Hein replaces Mohammed Amoura."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Elye Wahi",
+        "assist": "Niels Nkounkou",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Goal! Nice 3, Troyes 1. Elye Wahi (Nice) header from very close range to the top right corner. Assisted by Niels Nkounkou with a cross.Goal confirmed following VAR Review."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Renaud Ripart",
+        "assist": null,
+        "playerIn": "Renaud Ripart",
+        "playerOut": "Jeremy Le Douaron",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Troyes. Renaud Ripart replaces Jérémy Le Douaron."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Hugo Picard",
+        "assist": null,
+        "playerIn": "Hugo Picard",
+        "playerOut": "Merwan Ifnaoui",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Troyes. Hugo Picard replaces Merwan Ifnaoui."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Elye Wahi",
+        "assist": "Niels Nkounkou",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Goal! Nice 4, Troyes 1. Elye Wahi (Nice) header from very close range to the bottom right corner. Assisted by Niels Nkounkou with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Morgan Sanson",
+        "assist": null,
+        "playerIn": "Morgan Sanson",
+        "playerOut": "Sofiane Diop",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Nice. Morgan Sanson replaces Sofiane Diop."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Djibril Coulibaly",
+        "assist": null,
+        "playerIn": "Djibril Coulibaly",
+        "playerOut": "Axel Witsel",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Nice. Djibril Coulibaly replaces Axel Witsel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Ali Abdi",
+        "assist": null,
+        "playerIn": "Ali Abdi",
+        "playerOut": "Niels Nkounkou",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Nice. Ali Abdi replaces Niels Nkounkou."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Iron Gomis",
+        "assist": null,
+        "playerIn": "Iron Gomis",
+        "playerOut": "Mouhamed Diop",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Troyes. Iron Gomis replaces Mouhamed Diop."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Idrissa Soukouna",
+        "assist": null,
+        "playerIn": "Idrissa Soukouna",
+        "playerOut": "Kandet Diawara",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Troyes. Idrissa Soukouna replaces Kandet Diawara."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Nice",
+        "isHome": true,
+        "player": "Nathan N'Goumou",
+        "assist": null,
+        "playerIn": "Nathan N'Goumou",
+        "playerOut": "Elye Wahi",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Nice. Nathan Ngoumou replaces Elye Wahi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Alexandre Philiponeau",
+        "assist": null,
+        "playerIn": "Alexandre Philiponeau",
+        "playerOut": "Dermane Karim",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Troyes. Alexandre Phliponeau replaces Dermane Karim."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.554Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.554Z"
 }

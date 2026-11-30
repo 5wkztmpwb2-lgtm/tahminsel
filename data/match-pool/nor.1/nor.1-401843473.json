@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.734Z",
+    "fetchedAt": "2026-11-30T05:51:07.224Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3039",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Rosenborg",
+        "player": "Mark Mampasi",
+        "playerId": "308983",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Aslak Witry",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Aslak Witry (Rosenborg) Yellow Card at 30'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Amin Chiakha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Amin Chiakha (Rosenborg) Goal at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Benjamin Thoresen Faraas",
+        "assist": null,
+        "playerIn": "Benjamin Thoresen Faraas",
+        "playerOut": "Bryan Fiabema",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Benjamin Thoresen Faraas (Fredrikstad) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Gabriel Wesseh",
+        "assist": null,
+        "playerIn": "Gabriel Wesseh",
+        "playerOut": "Liam West",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Gabriel Wesseh (Fredrikstad) Substitution at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Mathias Kjølø",
+        "assist": null,
+        "playerIn": "Mathias Kjølø",
+        "playerOut": "Aslak Witry",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Mathias Kjølø (Rosenborg) Substitution at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Jesper Reitan-Sunde",
+        "assist": null,
+        "playerIn": "Jesper Reitan-Sunde",
+        "playerOut": "Noah Sahsah",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Jesper Reitan-Sunde (Rosenborg) Substitution at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Max Nilsson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Max Nilsson (Fredrikstad) Yellow Card at 58'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Mads Bomholt",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Mads Bomholt (Rosenborg) Yellow Card at 58'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Amin Chiakha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Amin Chiakha (Rosenborg) Yellow Card at 59'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Mads Bomholt",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Mads Bomholt (Rosenborg) Goal at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Johannes Hummelvoll-Nuñez",
+        "assist": null,
+        "playerIn": "Johannes Hummelvoll-Nuñez",
+        "playerOut": "Solomon Owusu",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Johannes Hummelvoll-Nuñez (Fredrikstad) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Jonas Mortensen",
+        "assist": null,
+        "playerIn": "Jonas Mortensen",
+        "playerOut": "Tobias Solheim",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Jonas Mortensen (Rosenborg) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Jakub Jezierski",
+        "assist": null,
+        "playerIn": "Jakub Jezierski",
+        "playerOut": "Samuel Leach Holm",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Jakub Jezierski (Fredrikstad) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": true,
+        "player": "Simen Rafn",
+        "assist": null,
+        "playerIn": "Simen Rafn",
+        "playerOut": "Daniel Eid",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Simen Rafn (Fredrikstad) Substitution at 83'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Amin Chiakha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Amin Chiakha (Rosenborg) Penalty - Scored at 90'+3'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Maciej Soboczynski",
+        "assist": null,
+        "playerIn": "Maciej Soboczynski",
+        "playerOut": "Amin Chiakha",
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Maciej Soboczynski (Rosenborg) Substitution at 90'+3'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Dávid Duris",
+        "assist": null,
+        "playerIn": "Dávid Duris",
+        "playerOut": "Emil Konradsen Ceïde",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Dávid Duris (Rosenborg) Substitution at 90'+4'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.224Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.224Z"
 }

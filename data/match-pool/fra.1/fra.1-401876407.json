@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.748Z",
+    "fetchedAt": "2026-11-30T05:50:58.669Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "160",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Troyes",
+        "player": "Paolo Gozzi Iweru",
+        "playerId": "287576",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Illia Zabarnyi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Illia Zabarnyi (Paris Saint Germain) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Illia Zabarnyi",
+        "assist": "Senny Mayulu",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Goal! Paris Saint Germain 1, Troyes 0. Illia Zabarnyi (Paris Saint Germain) header from the centre of the box to the bottom left corner. Assisted by Senny Mayulu with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Hugo Picard",
+        "assist": null,
+        "playerIn": "Hugo Picard",
+        "playerOut": "Kandet Diawara",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Troyes. Hugo Picard replaces Kandet Diawara."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Jeremy Le Douaron",
+        "assist": null,
+        "playerIn": "Jeremy Le Douaron",
+        "playerOut": "Renaud Ripart",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Troyes. Jérémy Le Douaron replaces Renaud Ripart."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "João Neves",
+        "assist": null,
+        "playerIn": "João Neves",
+        "playerOut": "Mika Godts",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. João Neves replaces Mika Godts."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Quentin Ndjantou",
+        "assist": null,
+        "playerIn": "Quentin Ndjantou",
+        "playerOut": "Ferran Torres",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Quentin Ndjantou replaces Ferran Torres."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Idrissa Soukouna",
+        "assist": null,
+        "playerIn": "Idrissa Soukouna",
+        "playerOut": "Merwan Ifnaoui",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Troyes. Idrissa Soukouna replaces Merwan Ifnaoui."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Yvann Titi",
+        "assist": null,
+        "playerIn": "Yvann Titi",
+        "playerOut": "Ismael Boura",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Troyes. Yvann Titi replaces Ismaël Boura."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Jeremy Le Douaron",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Jérémy Le Douaron (Troyes) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Timothé Nkada",
+        "assist": null,
+        "playerIn": "Timothé Nkada",
+        "playerOut": "Mouhamed Diop",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Troyes. Timothé Nkada replaces Mouhamed Diop."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Dro Fernández",
+        "assist": null,
+        "playerIn": "Dro Fernández",
+        "playerOut": "Senny Mayulu",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Dro Fernández replaces Senny Mayulu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris Saint-Germain",
+        "isHome": true,
+        "player": "Lucas Beraldo",
+        "assist": null,
+        "playerIn": "Lucas Beraldo",
+        "playerOut": "Fabián Ruiz",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Paris Saint Germain. Beraldo replaces Fabián Ruiz."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Troyes",
+        "isHome": false,
+        "player": "Antoine Mille",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Antoine Mille (Troyes) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.669Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.669Z"
 }

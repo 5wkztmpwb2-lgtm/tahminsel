@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.350Z",
+    "fetchedAt": "2026-11-30T05:51:05.516Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2565",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "ADO Den Haag",
+        "player": "Cameron Peupion",
+        "playerId": "297069",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 3
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Dylan Mbayo",
+        "assist": "Younes Namli",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Goal! PEC Zwolle 1, ADO Den Haag 0. Dylan Mbayo (PEC Zwolle) left footed shot from the centre of the box to the bottom left corner. Assisted by Younes Namli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Othniël Raterink",
+        "assist": null,
+        "playerIn": "Othniël Raterink",
+        "playerOut": "Jonas Jensen-Abbew",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, ADO Den Haag. Othniël Raterink replaces Jonas Jensen-Abbew."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Cameron Peupion",
+        "assist": null,
+        "playerIn": "Cameron Peupion",
+        "playerOut": "Jalen Hawkins",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, ADO Den Haag. Cameron Peupion replaces Jalen Hawkins."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Yannick Eduardo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Yannick Eduardo (ADO Den Haag) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Pascal Mulder",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Pascal Mulder (ADO Den Haag) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Thijs Oosting",
+        "assist": null,
+        "playerIn": "Thijs Oosting",
+        "playerOut": "Younes Namli",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Thijs Oosting replaces Younes Namli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Jesse Bal",
+        "assist": null,
+        "playerIn": "Jesse Bal",
+        "playerOut": "Matej Sin",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, ADO Den Haag. Jesse Bal replaces Matej Sín."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Daryl van Mieghem",
+        "assist": null,
+        "playerIn": "Daryl van Mieghem",
+        "playerOut": "Nigel Thomas",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, ADO Den Haag. Daryl van Mieghem replaces Nigel Thomas."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Olivier Aertssen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Olivier Aertssen (PEC Zwolle) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Matteo Waem",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Matteo Waem (ADO Den Haag) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Ibrahim Cissoko",
+        "assist": null,
+        "playerIn": "Ibrahim Cissoko",
+        "playerOut": "Dylan Mbayo",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Ibrahim Cissoko replaces Dylan Mbayo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Jan Bürger",
+        "assist": null,
+        "playerIn": "Jan Bürger",
+        "playerOut": "Olivier Aertssen",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Jan Bürger replaces Olivier Aertssen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Bárány Donát",
+        "assist": null,
+        "playerIn": "Bárány Donát",
+        "playerOut": "Yannick Eduardo",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, ADO Den Haag. Donát Bárány replaces Yannick Eduardo."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Gilles Van Der Wal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Gilles van der Wal (PEC Zwolle) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Ibrahim Cissoko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Ibrahim Cissoko (PEC Zwolle) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": true,
+        "player": "Tijs Velthuis",
+        "assist": null,
+        "playerIn": "Tijs Velthuis",
+        "playerOut": "Tobias Sommer",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Tijs Velthuis replaces Tobias Sommer."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.516Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.516Z"
 }

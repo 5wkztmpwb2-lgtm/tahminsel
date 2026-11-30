@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.448Z",
+    "fetchedAt": "2026-11-30T05:51:02.609Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2980",
@@ -649,9 +651,183 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Lille",
+        "player": "Loun Srdanovic",
+        "playerId": "387346",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bodo/Glimt",
+        "isHome": true,
+        "player": "Ola Brynhildsen",
+        "assist": null,
+        "playerIn": "Ola Brynhildsen",
+        "playerOut": "Andreas Helmersen",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Bodø/Glimt. Ola Brynhildsen replaces Andreas Helmersen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Olivier Giroud",
+        "assist": null,
+        "playerIn": "Olivier Giroud",
+        "playerOut": "Maurits Kjaergaard",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Lille. Olivier Giroud replaces Maurits Kjærgaard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bodo/Glimt",
+        "isHome": true,
+        "player": "Ulrik Saltnes",
+        "assist": null,
+        "playerIn": "Ulrik Saltnes",
+        "playerOut": "Sondre Auklend",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Bodø/Glimt. Ulrik Saltnes replaces Sondre Auklend."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Osame Sahraoui",
+        "assist": null,
+        "playerIn": "Osame Sahraoui",
+        "playerOut": "Soriba Diaoune",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Lille. Osame Sahraoui replaces Soriba Diaoune."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Nathan Ngoy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Nathan Ngoy (Lille) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Gaetan Perrin",
+        "assist": null,
+        "playerIn": "Gaetan Perrin",
+        "playerOut": "Dilane Bakwa",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Lille. Gaëtan Perrin replaces Dilane Bakwa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bodo/Glimt",
+        "isHome": true,
+        "player": "Jostein Gundersen",
+        "assist": null,
+        "playerIn": "Jostein Gundersen",
+        "playerOut": "Haitam Aleesami",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Bodø/Glimt. Jostein Gundersen replaces Haitam Aleesami because of an injury."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.609Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.609Z"
 }

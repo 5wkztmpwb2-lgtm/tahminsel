@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:42.435Z",
+    "fetchedAt": "2026-11-30T05:50:52.870Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "371",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Preston North End",
+        "player": "Greg Docherty",
+        "playerId": "184165",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Preston North End",
+        "isHome": false,
+        "player": "Liam Lindsay",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Goal! West Ham United 0, Preston North End 1. Liam Lindsay (Preston North End) left footed shot from very close range to the top right corner following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": false,
+        "player": "Callum Lang",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Callum Lang (Preston North End) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": false,
+        "player": "Stanley Mills",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Stanley Mills (Preston North End) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Preston North End",
+        "isHome": false,
+        "player": "Thierry Small",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Thierry Small (Preston North End) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": false,
+        "player": "Greg Docherty",
+        "assist": null,
+        "playerIn": "Greg Docherty",
+        "playerOut": "Andy Moran",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Greg Docherty replaces Andrew Moran."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Manor Solomon",
+        "assist": null,
+        "playerIn": "Manor Solomon",
+        "playerOut": "Edvin Austbø",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Manor Solomon replaces Edvin Austbø."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Valentín Castellanos",
+        "assist": null,
+        "playerIn": "Valentín Castellanos",
+        "playerOut": "Divine Mukasa",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Valentín Castellanos replaces Divine Mukasa."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Konstantinos Mavropanos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Goal! West Ham United 1, Preston North End 1. Konstantinos Mavropanos (West Ham United) header from the right side of the six yard box to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": false,
+        "player": "Ed Nolan",
+        "assist": null,
+        "playerIn": "Ed Nolan",
+        "playerOut": "Stanley Mills",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Ed Nolan replaces Stanley Mills."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": false,
+        "player": "Brad Potts",
+        "assist": null,
+        "playerIn": "Brad Potts",
+        "playerOut": "Andrija Vukcevic",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Brad Potts replaces Andrija Vukcevic because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Preston North End",
+        "isHome": false,
+        "player": "Delano Burgzorg",
+        "assist": null,
+        "playerIn": "Delano Burgzorg",
+        "playerOut": "Alfie Devine",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Preston North End. Delano Burgzorg replaces Alfie Devine."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Ezra Mayers",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Ezra Mayers (West Ham United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Tomás Soucek",
+        "assist": null,
+        "playerIn": "Tomás Soucek",
+        "playerOut": "Ezra Mayers",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Tomás Soucek replaces Ezra Mayers."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Oliver Scarles",
+        "assist": null,
+        "playerIn": "Oliver Scarles",
+        "playerOut": "Joël Veltman",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Ollie Scarles replaces Joël Veltman."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Joël Piroe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Joël Piroe (West Ham United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Soungoutou Magassa",
+        "assist": null,
+        "playerIn": "Soungoutou Magassa",
+        "playerOut": "Edson Álvarez",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Soungoutou Magassa replaces Edson Álvarez."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.942Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.870Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.870Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.594Z",
+    "fetchedAt": "2026-11-30T05:50:51.710Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "596",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Krasnodar",
+        "player": "Aleksandr Koryakin",
+        "playerId": "364419",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Jhon Córdoba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Jhon Córdoba (Krasnodar) Goal at 11'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dinamo Moscow",
+        "isHome": true,
+        "player": "Daniil Fomin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Daniil Fomin (Dinamo Moscow) Yellow Card at 22'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dinamo Moscow",
+        "isHome": true,
+        "player": "Iaroslav Gladyshev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Iaroslav Gladyshev (Dinamo Moscow) Goal at 27'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Kevin Pina",
+        "assist": null,
+        "playerIn": "Kevin Pina",
+        "playerOut": "Douglas",
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Kevin Pina (Krasnodar) Substitution at 34'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Dinamo Moscow",
+        "isHome": true,
+        "player": "Maksim Osipenko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Maksim Osipenko (Dinamo Moscow) Red Card at 44'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dinamo Moscow",
+        "isHome": true,
+        "player": "Rubens",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Rubens (Dinamo Moscow) Yellow Card at 44'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Moscow",
+        "isHome": true,
+        "player": "Roberto Fernández",
+        "assist": null,
+        "playerIn": "Roberto Fernández",
+        "playerOut": "Daniil Fomin",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Roberto Fernández (Dinamo Moscow) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dinamo Moscow",
+        "isHome": true,
+        "player": "David Loiola",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "David Loiola (Dinamo Moscow) Yellow Card at 49'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Magomed Ozdoev",
+        "assist": null,
+        "playerIn": "Magomed Ozdoev",
+        "playerOut": "Dmitry Vorobyev",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Magomed Ozdoev (Krasnodar) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Daniil Utkin",
+        "assist": null,
+        "playerIn": "Daniil Utkin",
+        "playerOut": "Aleksandr Chernikov",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Daniil Utkin (Krasnodar) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Moscow",
+        "isHome": true,
+        "player": "Ivan Sergeev",
+        "assist": null,
+        "playerIn": "Ivan Sergeev",
+        "playerOut": "Konstantin Tyukavin",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Ivan Sergeev (Dinamo Moscow) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Moscow",
+        "isHome": true,
+        "player": "Josué Casimir",
+        "assist": null,
+        "playerIn": "Josué Casimir",
+        "playerOut": "Iaroslav Gladyshev",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Josué Casimir (Dinamo Moscow) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Valentin Paltsev",
+        "assist": null,
+        "playerIn": "Valentin Paltsev",
+        "playerOut": "Jubal",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Valentin Paltsev (Krasnodar) Substitution at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Valentin Paltsev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Valentin Paltsev (Krasnodar) Yellow Card at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Moscow",
+        "isHome": true,
+        "player": "Dmitri Skopintsev",
+        "assist": null,
+        "playerIn": "Dmitri Skopintsev",
+        "playerOut": "Maximiliano Gutiérrez",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Dmitri Skopintsev (Dinamo Moscow) Substitution at 83'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.710Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.710Z"
 }

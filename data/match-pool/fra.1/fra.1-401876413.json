@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.174Z",
+    "fetchedAt": "2026-11-30T05:51:05.970Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "170",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Le Mans",
+        "player": "Louis Mafouta",
+        "playerId": "268720",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 3
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 5
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Michel Diaz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Junior Diaz (Troyes) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Mouhamed Diop",
+        "assist": "Timothé Nkada",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Goal! Troyes 1, Le Mans 0. Mouhamed Diop (Troyes) right footed shot from the centre of the box to the bottom right corner. Assisted by Timothé Nkada."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Mans",
+        "isHome": false,
+        "player": "Brahimi Bilal",
+        "assist": null,
+        "playerIn": "Brahimi Bilal",
+        "playerOut": "Habib Diallo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Le Mans. Billal Brahimi replaces Habib Diallo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Kandet Diawara",
+        "assist": null,
+        "playerIn": "Kandet Diawara",
+        "playerOut": "Timothé Nkada",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Troyes. Kandet Diawara replaces Timothé Nkada."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Mans",
+        "isHome": false,
+        "player": "Dame Guèye",
+        "assist": null,
+        "playerIn": "Dame Guèye",
+        "playerOut": "Antoine Rabillard",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Le Mans. Dame Gueye replaces Antoine Rabillard."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Le Mans",
+        "isHome": false,
+        "player": "Raúl Torrente",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Raúl Torrente (Le Mans) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Paolo Gozzi Iweru",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Paolo Gozzi (Troyes) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Mans",
+        "isHome": false,
+        "player": "Jean Vercruysse",
+        "assist": null,
+        "playerIn": "Jean Vercruysse",
+        "playerOut": "Alexandre Lauray",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Le Mans. Jean Vercruysse replaces Alexandre Lauray."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Ismael Boura",
+        "assist": null,
+        "playerIn": "Ismael Boura",
+        "playerOut": "Paolo Gozzi Iweru",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Troyes. Ismaël Boura replaces Paolo Gozzi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Le Mans",
+        "isHome": false,
+        "player": "Nicolas Kocik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Nicolas Kocik (Le Mans) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Ismael Boura",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Ismaël Boura (Troyes) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Ismael Boura",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Goal! Troyes 2, Le Mans 0. Ismaël Boura (Troyes) left footed shot from very close range to the high centre of the goal following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Le Mans",
+        "isHome": false,
+        "player": "Noa Boissé",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Noa Boissé (Le Mans) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Mans",
+        "isHome": false,
+        "player": "Yasser Larouci",
+        "assist": null,
+        "playerIn": "Yasser Larouci",
+        "playerOut": "Lucas Calodat",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Le Mans. Yasser Larouci replaces Lucas Calodat."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Le Mans",
+        "isHome": false,
+        "player": "William Harhouz",
+        "assist": null,
+        "playerIn": "William Harhouz",
+        "playerOut": "Louis Mafouta",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Le Mans. William Harhouz replaces Louis Mafouta."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Jeremy Le Douaron",
+        "assist": null,
+        "playerIn": "Jeremy Le Douaron",
+        "playerOut": "Renaud Ripart",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Troyes. Jérémy Le Douaron replaces Renaud Ripart."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Iron Gomis",
+        "assist": null,
+        "playerIn": "Iron Gomis",
+        "playerOut": "Mouhamed Diop",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Troyes. Iron Gomis replaces Mouhamed Diop."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Troyes",
+        "isHome": true,
+        "player": "Hugo Picard",
+        "assist": null,
+        "playerIn": "Hugo Picard",
+        "playerOut": "Merwan Ifnaoui",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Troyes. Hugo Picard replaces Merwan Ifnaoui because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Le Mans",
+        "isHome": false,
+        "player": "Samuel Yohou",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Samuel Yohou (Le Mans) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.966Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.970Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.970Z"
 }

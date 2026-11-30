@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.213Z",
+    "fetchedAt": "2026-11-30T05:50:57.249Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3611",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "KV Kortrijk",
+        "player": "Gilles Ruyssen",
+        "playerId": "214667",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KAA Gent",
+        "isHome": true,
+        "player": "Siebe van der Heyden",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Siebe van der Heyden (KAA Gent) Yellow Card at 13'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "KAA Gent",
+        "isHome": true,
+        "player": "Abdelkahar Kadri",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Abdelkahar Kadri (KAA Gent) Goal at 32'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": false,
+        "player": "Brecht Dejaegere",
+        "assist": null,
+        "playerIn": "Brecht Dejaegere",
+        "playerOut": "Anthony Philips",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Brecht Dejaegere (KV Kortrijk) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": true,
+        "player": "Max Dean",
+        "assist": null,
+        "playerIn": "Max Dean",
+        "playerOut": "Abdelkahar Kadri",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Max Dean (KAA Gent) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": false,
+        "player": "Ken Masui",
+        "assist": null,
+        "playerIn": "Ken Masui",
+        "playerOut": "Shandre Campbell",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Ken Masui (KV Kortrijk) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": true,
+        "player": "Gilles De Meyer",
+        "assist": null,
+        "playerIn": "Gilles De Meyer",
+        "playerOut": "Hyllarion Goore",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Gilles De Meyer (KAA Gent) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": true,
+        "player": "Abdul Ayinde",
+        "assist": null,
+        "playerIn": "Abdul Ayinde",
+        "playerOut": "Tiago Araújo",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Abdul Ayinde (KAA Gent) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": false,
+        "player": "Sixtus Ogbuehi",
+        "assist": null,
+        "playerIn": "Sixtus Ogbuehi",
+        "playerOut": "Boris Lambert",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Sixtus Ogbuehi (KV Kortrijk) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": false,
+        "player": "Jellert Van Landschoot",
+        "assist": null,
+        "playerIn": "Jellert Van Landschoot",
+        "playerOut": "Goduine Koyalipou",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Jellert Van Landschoot (KV Kortrijk) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": true,
+        "player": "Leo Da Silva Lopes",
+        "assist": null,
+        "playerIn": "Leo Da Silva Lopes",
+        "playerOut": "Momodou Sonko",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Leo Da Silva Lopes (KAA Gent) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KAA Gent",
+        "isHome": true,
+        "player": "Ibrahima Cisse",
+        "assist": null,
+        "playerIn": "Ibrahima Cisse",
+        "playerOut": "Josué Yamir Vergara Ortega",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Ibrahima Cisse (KAA Gent) Substitution at 79'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KV Kortrijk",
+        "isHome": false,
+        "player": "Brecht Dejaegere",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Brecht Dejaegere (KV Kortrijk) Yellow Card at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KV Kortrijk",
+        "isHome": false,
+        "player": "Axel Drouhin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Axel Drouhin (KV Kortrijk) Yellow Card at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": false,
+        "player": "Rok Storman",
+        "assist": null,
+        "playerIn": "Rok Storman",
+        "playerOut": "Harrison Murray-Campbell",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Rok Storman (KV Kortrijk) Substitution at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.249Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.249Z"
 }

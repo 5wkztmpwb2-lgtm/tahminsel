@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.761Z",
+    "fetchedAt": "2026-11-30T05:50:51.299Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "13294",
@@ -539,9 +541,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "SV Josko Ried",
+        "player": "Yussef Nasrawe",
+        "playerId": "418397",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Josko Ried",
+        "isHome": false,
+        "player": "Isaac Kiese Thelin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Isaac Kiese Thelin (SV Josko Ried) Yellow Card at 14'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Wolfsberger",
+        "isHome": true,
+        "player": "Simon Piesinger",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Simon Piesinger (Wolfsberger) Goal at 51'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wolfsberger",
+        "isHome": true,
+        "player": "Matteo Kitz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Matteo Kitz (Wolfsberger) Yellow Card at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": false,
+        "player": "Yussef Nasrawe",
+        "assist": null,
+        "playerIn": "Yussef Nasrawe",
+        "playerOut": "Martin Rasner",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Yussef Nasrawe (SV Josko Ried) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": false,
+        "player": "Niama Sissoko",
+        "assist": null,
+        "playerIn": "Niama Sissoko",
+        "playerOut": "Jaeden Rhodes",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Niama Sissoko (SV Josko Ried) Substitution at 64'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SV Josko Ried",
+        "isHome": false,
+        "player": "Isaac Kiese Thelin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Isaac Kiese Thelin (SV Josko Ried) Goal at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolfsberger",
+        "isHome": true,
+        "player": "Sankara Karamoko",
+        "assist": null,
+        "playerIn": "Sankara Karamoko",
+        "playerOut": "Giacomo Vrioni",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Sankara Karamoko (Wolfsberger) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolfsberger",
+        "isHome": true,
+        "player": "Thorsten Schriebl",
+        "assist": null,
+        "playerIn": "Thorsten Schriebl",
+        "playerOut": "Donis Avdijaj",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Thorsten Schriebl (Wolfsberger) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": false,
+        "player": "Evan Eghosa",
+        "assist": null,
+        "playerIn": "Evan Eghosa",
+        "playerOut": "Isaac Kiese Thelin",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Evan Eghosa (SV Josko Ried) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Josko Ried",
+        "isHome": false,
+        "player": "Lukas Malicsek",
+        "assist": null,
+        "playerIn": "Lukas Malicsek",
+        "playerOut": "Moegamat Yusuf Maart",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Lukas Malicsek (SV Josko Ried) Substitution at 90'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SV Josko Ried",
+        "isHome": false,
+        "player": "Samuel Johansen Chukwudi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Samuel Johansen Chukwudi (SV Josko Ried) Goal at 90'+4'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Josko Ried",
+        "isHome": false,
+        "player": "Ante Bajic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Ante Bajic (SV Josko Ried) Yellow Card at 90'+7'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.938Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.299Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.299Z"
 }

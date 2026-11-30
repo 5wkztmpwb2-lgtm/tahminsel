@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.521Z",
+    "fetchedAt": "2026-11-30T05:51:05.081Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3735",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Utrecht",
+        "player": "Davy van den Berg",
+        "playerId": "291665",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Tyrone Owusu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Goal! Telstar 1, Utrecht 0. Tyrone Owusu (Telstar) right footed shot from the right side of the six yard box to the bottom right corner following a fast break."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Abdelnour Soualhia",
+        "assist": "Ar'jany Martha",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Telstar 2, Utrecht 0. Abdelnour Soualhia (Telstar) header from very close range to the bottom left corner. Assisted by Ar'Jany Martha with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Utrecht",
+        "isHome": false,
+        "player": "Per Kloosterboer",
+        "assist": null,
+        "playerIn": "Per Kloosterboer",
+        "playerOut": "Arthur Zagre",
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Substitution, Utrecht. Per Kloosterboer replaces Arthur Zagré."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Utrecht",
+        "isHome": false,
+        "player": "Ángel Alarcón",
+        "assist": null,
+        "playerIn": "Ángel Alarcón",
+        "playerOut": "Siebe Horemans",
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Substitution, Utrecht. Ángel Alarcón replaces Siebe Horemans."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "FC Utrecht",
+        "isHome": false,
+        "player": "Ángel Alarcón",
+        "assist": "Marius Broholm",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Goal! Telstar 2, Utrecht 1. Ángel Alarcón (Utrecht) header from the centre of the box to the top left corner. Assisted by Marius Broholm with a cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Nökkvi Thórisson",
+        "assist": "Tyrone Owusu",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Goal! Telstar 3, Utrecht 1. Nökkvi Thórisson (Telstar) left footed shot from the left side of the box to the centre of the goal. Assisted by Tyrone Owusu with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Utrecht",
+        "isHome": false,
+        "player": "Artem Stepanov",
+        "assist": null,
+        "playerIn": "Artem Stepanov",
+        "playerOut": "Oualid Agougil",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Utrecht. Artem Stepanov replaces Oualid Agougil."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Utrecht",
+        "isHome": false,
+        "player": "Yoann Cathline",
+        "assist": "Joris van Overeem",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "46'",
+        "period": 2,
+        "text": "Goal! Telstar 3, Utrecht 2. Yoann Cathline (Utrecht) right footed shot from the left side of the box to the bottom right corner. Assisted by Joris van Overeem."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Ar'jany Martha",
+        "assist": "Nökkvi Thórisson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Goal! Telstar 4, Utrecht 2. Ar'Jany Martha (Telstar) right footed shot from the centre of the box to the bottom right corner. Assisted by Nökkvi Thórisson following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Rojendro Oudsten",
+        "assist": null,
+        "playerIn": "Rojendro Oudsten",
+        "playerOut": "Gabi Caschili",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Telstar. Rojendro Oudsten replaces Gabi Caschili."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Jeff Hardeveld",
+        "assist": null,
+        "playerIn": "Jeff Hardeveld",
+        "playerOut": "Marvin Peersman",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Telstar. Jeff Hardeveld replaces Marvin Peersman."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Noach Shenkman",
+        "assist": null,
+        "playerIn": "Noach Shenkman",
+        "playerOut": "Emirhan Demircan",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Telstar. Noach Shenkman replaces Emirhan Demircan."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Utrecht",
+        "isHome": false,
+        "player": "Dani de Wit",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Dani de Wit (Utrecht) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Utrecht",
+        "isHome": false,
+        "player": "Per Kloosterboer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Per Kloosterboer (Utrecht) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Utrecht",
+        "isHome": false,
+        "player": "Adrian Blake",
+        "assist": null,
+        "playerIn": "Adrian Blake",
+        "playerOut": "Marius Broholm",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Utrecht. Adrian Blake replaces Marius Broholm."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Fofin Turay",
+        "assist": null,
+        "playerIn": "Fofin Turay",
+        "playerOut": "Ar'jany Martha",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Telstar. Fofin Turay replaces Ar'Jany Martha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Fabiano Rust",
+        "assist": null,
+        "playerIn": "Fabiano Rust",
+        "playerOut": "Nökkvi Thórisson",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Telstar. Fabiano Rust replaces Nökkvi Thórisson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Utrecht",
+        "isHome": false,
+        "player": "Sem van Duijn",
+        "assist": null,
+        "playerIn": "Sem van Duijn",
+        "playerOut": "Nikolas Panagiotou",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Utrecht. Sem van Duijn replaces Nikolas Panagiotou."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.081Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.081Z"
 }

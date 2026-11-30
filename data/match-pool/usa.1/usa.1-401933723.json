@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:19.212Z",
+    "fetchedAt": "2026-11-30T05:50:45.395Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "10739",
@@ -649,9 +651,197 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "New England Revolution",
+        "player": "Luca Langoni",
+        "playerId": "338883",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "New England Revolution",
+        "isHome": false,
+        "player": "Jack Harrison",
+        "assist": null,
+        "playerIn": "Jack Harrison",
+        "playerOut": "Dániel Gazdag",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, New England Revolution. Jack Harrison replaces Dániel Gazdag."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Jesús Bueno",
+        "assist": null,
+        "playerIn": "Jesús Bueno",
+        "playerOut": "Jovan Lukic",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Philadelphia Union. Jesús Bueno replaces Jovan Lukic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Quinn Sullivan",
+        "assist": null,
+        "playerIn": "Quinn Sullivan",
+        "playerOut": "Indiana Vassilev",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Philadelphia Union. Quinn Sullivan replaces Indiana Vassilev."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "New England Revolution",
+        "isHome": false,
+        "player": "Alhassan Yusuf",
+        "assist": null,
+        "playerIn": "Alhassan Yusuf",
+        "playerOut": "Dor Turgeman",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, New England Revolution. Alhassan Yusuf replaces Dor Turgeman."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Milan Iloski",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Goal! Philadelphia Union 1, New England Revolution 0. Milan Iloski (Philadelphia Union) converts the penalty with a right footed shot to the centre of the goal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Ben Bender",
+        "assist": null,
+        "playerIn": "Ben Bender",
+        "playerOut": "Frankie Westfield",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Philadelphia Union. Ben Bender replaces Frankie Westfield."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "New England Revolution",
+        "isHome": false,
+        "player": "Luca Langoni",
+        "assist": null,
+        "playerIn": "Luca Langoni",
+        "playerOut": "Matt Polster",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, New England Revolution. Luca Langoni replaces Matt Polster."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "New England Revolution",
+        "isHome": false,
+        "player": "Matt Turner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Matt Turner (New England Revolution) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.761Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.395Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.395Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.774Z",
+    "fetchedAt": "2026-11-30T05:50:58.238Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20906",
@@ -649,9 +651,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Portland Timbers",
+        "player": "Joao Ortiz",
+        "playerId": "156564",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Portland Timbers",
+        "isHome": false,
+        "player": "Ariel Lassiter",
+        "assist": "Vincent Janssen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Goal! Austin FC 0, Portland Timbers 1. Ariel Lassiter (Portland Timbers) left footed shot from the right side of the box to the bottom left corner. Assisted by Vincent Janssen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": false,
+        "player": "Cole Bassett",
+        "assist": null,
+        "playerIn": "Cole Bassett",
+        "playerOut": "Eric Izoita",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Cole Bassett replaces Eric Izoita."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Austin FC",
+        "isHome": true,
+        "player": "Micah Burton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Micah Burton (Austin FC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Austin FC",
+        "isHome": true,
+        "player": "Przemyslaw Placheta",
+        "assist": null,
+        "playerIn": "Przemyslaw Placheta",
+        "playerOut": "Oleksandr Svatok",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Austin FC. Przemyslaw Placheta replaces Oleksandr Svatok."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Portland Timbers",
+        "isHome": false,
+        "player": "Kristoffer Velde",
+        "assist": "Ian Smith",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Goal! Austin FC 0, Portland Timbers 2. Kristoffer Velde (Portland Timbers) right footed shot from outside the box to the top right corner. Assisted by Ian Smith."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Austin FC",
+        "isHome": true,
+        "player": "Myrto Uzuni",
+        "assist": null,
+        "playerIn": "Myrto Uzuni",
+        "playerOut": "Micah Burton",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Austin FC. Myrto Uzuni replaces Micah Burton."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Austin FC",
+        "isHome": true,
+        "player": "Brendan Hines-Ike",
+        "assist": null,
+        "playerIn": "Brendan Hines-Ike",
+        "playerOut": "Mikkel Desler",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Austin FC. Brendan Hines-Ike replaces Mikkel Desler."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": false,
+        "player": "Jimer Fory",
+        "assist": null,
+        "playerIn": "Jimer Fory",
+        "playerOut": "Ian Smith",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Jimer Fory replaces Ian Smith."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": false,
+        "player": "Alexander Aravena",
+        "assist": null,
+        "playerIn": "Alexander Aravena",
+        "playerOut": "Vincent Janssen",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Alexander Aravena replaces Vincent Janssen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": false,
+        "player": "Omir Fernández",
+        "assist": null,
+        "playerIn": "Omir Fernández",
+        "playerOut": "Ariel Lassiter",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Omir Fernandez replaces Ariel Lassiter."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Austin FC",
+        "isHome": true,
+        "player": "Besard Sabovic",
+        "assist": null,
+        "playerIn": "Besard Sabovic",
+        "playerOut": "Jorge Alastuey",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Austin FC. Besard Sabovic replaces Jorge Alastuey."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": false,
+        "player": "Diego Chará",
+        "assist": null,
+        "playerIn": "Diego Chará",
+        "playerOut": "Kristoffer Velde",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Diego Chará replaces Kristoffer Velde."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.238Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.238Z"
 }

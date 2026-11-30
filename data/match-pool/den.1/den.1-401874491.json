@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.427Z",
+    "fetchedAt": "2026-11-30T05:51:05.333Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3153",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "AC Horsens",
+        "player": "Seniko Doua",
+        "playerId": "357468",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Mads Søndergaard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Mads Søndergaard (Viborg FF) Yellow Card at 24'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AC Horsens",
+        "isHome": false,
+        "player": "Kingsley Bimpong",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Kingsley Bimpong (AC Horsens) Yellow Card at 41'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Ruben Alte",
+        "assist": null,
+        "playerIn": "Ruben Alte",
+        "playerOut": "Mads Søndergaard",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Ruben Alte (Viborg FF) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Horsens",
+        "isHome": false,
+        "player": "John Batigi",
+        "assist": null,
+        "playerIn": "John Batigi",
+        "playerOut": "Yamirou Ouorou",
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "John Batigi (AC Horsens) Substitution at 53'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Ruben Alte",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Ruben Alte (Viborg FF) Yellow Card at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Lasso Coulibaly",
+        "assist": null,
+        "playerIn": "Lasso Coulibaly",
+        "playerOut": "Charly Horneman",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Lasso Coulibaly (Viborg FF) Substitution at 67'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Dorian Hanza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Dorian Hanza (Viborg FF) Goal at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Horsens",
+        "isHome": false,
+        "player": "Jimi Tauriainen",
+        "assist": null,
+        "playerIn": "Jimi Tauriainen",
+        "playerOut": "Kingsley Bimpong",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Jimi Tauriainen (AC Horsens) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Horsens",
+        "isHome": false,
+        "player": "Adrian Justinussen",
+        "assist": null,
+        "playerIn": "Adrian Justinussen",
+        "playerOut": "Abdul Salam Moro",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Adrian Justinussen (AC Horsens) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Horsens",
+        "isHome": false,
+        "player": "Seniko Doua",
+        "assist": null,
+        "playerIn": "Seniko Doua",
+        "playerOut": "Victor Palsson",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Seniko Doua (AC Horsens) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Philip Keller",
+        "assist": null,
+        "playerIn": "Philip Keller",
+        "playerOut": "Sami Jalal",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Philip Keller (Viborg FF) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": true,
+        "player": "Valgeir Lunddal Fridriksson",
+        "assist": null,
+        "playerIn": "Valgeir Lunddal Fridriksson",
+        "playerOut": "Hjalte Bidstrup",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Valgeir Lunddal Fridriksson (Viborg FF) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AC Horsens",
+        "isHome": false,
+        "player": "Fallou Sene",
+        "assist": null,
+        "playerIn": "Fallou Sene",
+        "playerOut": "Ivan Milicevic",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Fallou Sene (AC Horsens) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.333Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.333Z"
 }

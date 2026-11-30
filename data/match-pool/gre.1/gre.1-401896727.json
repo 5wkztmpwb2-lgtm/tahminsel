@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.685Z",
+    "fetchedAt": "2026-11-30T05:50:51.165Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "5276",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Atromitos",
+        "player": "Eleutherios Lyratzis",
+        "playerId": "270292",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Hördur Magnússon",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Hördur Magnússon (Atromitos) Yellow Card at 9'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Moses Cobnan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Moses Cobnan (Levadiakos) Goal at 15'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Dimitris Tsakmakis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Dimitris Tsakmakis (Atromitos) Yellow Card at 45'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Lefteris Choutesiotis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Lefteris Choutesiotis (Atromitos) Yellow Card at 45'+3'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Juan Perea",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Juan Perea (Atromitos) Goal at 52'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Panagiotis Simelidis",
+        "assist": null,
+        "playerIn": "Panagiotis Simelidis",
+        "playerOut": "Giorgos Nikas",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Panagiotis Simelidis (Levadiakos) Substitution at 55'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Adrian Sut",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Adrian Sut (Levadiakos) Yellow Card at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Sotiris Tsiloulis",
+        "assist": null,
+        "playerIn": "Sotiris Tsiloulis",
+        "playerOut": "Christopher Nuñez",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Sotiris Tsiloulis (Atromitos) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Theocharis Tsiggaras",
+        "assist": null,
+        "playerIn": "Theocharis Tsiggaras",
+        "playerOut": "Dani García",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Theocharis Tsiggaras (Atromitos) Substitution at 62'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Panagiotis Simelidis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Panagiotis Simelidis (Levadiakos) Yellow Card at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Dimitrios Emmanouilidis",
+        "assist": null,
+        "playerIn": "Dimitrios Emmanouilidis",
+        "playerOut": "Octavian Popescu",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Dimitrios Emmanouilidis (Levadiakos) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Mohamed Ndiaye",
+        "assist": null,
+        "playerIn": "Mohamed Ndiaye",
+        "playerOut": "Adrian Sut",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Mohamed Ndiaye (Levadiakos) Substitution at 71'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Thanasis Karamanis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Thanasis Karamanis (Atromitos) Yellow Card at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Ioannis Kosti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Ioannis Kosti (Levadiakos) Yellow Card at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Giorgos Tzovaras",
+        "assist": null,
+        "playerIn": "Giorgos Tzovaras",
+        "playerOut": "Serginho",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Giorgos Tzovaras (Atromitos) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atromitos",
+        "isHome": false,
+        "player": "Gerasimos Mitoglou",
+        "assist": null,
+        "playerIn": "Gerasimos Mitoglou",
+        "playerOut": "Juan Perea",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Gerasimos Mitoglou (Atromitos) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Aliou Badji",
+        "assist": null,
+        "playerIn": "Aliou Badji",
+        "playerOut": "Ioannis Kosti",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Aliou Badji (Levadiakos) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Georgios Vrakas",
+        "assist": null,
+        "playerIn": "Georgios Vrakas",
+        "playerOut": "Moses Cobnan",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Georgios Vrakas (Levadiakos) Substitution at 88'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Levadiakos",
+        "isHome": true,
+        "player": "Panagiotis Simelidis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Panagiotis Simelidis (Levadiakos) Red Card at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.938Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.165Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.165Z"
 }

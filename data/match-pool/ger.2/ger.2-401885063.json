@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.930Z",
+    "fetchedAt": "2026-11-30T05:51:00.281Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "269",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "SV Darmstadt 98",
+        "player": "Christopher Lannert",
+        "playerId": "310464",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "1. FC Nürnberg",
+        "isHome": true,
+        "player": "Tim Janisch",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Tim Janisch (1. FC Nürnberg) Yellow Card at 17'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Darmstadt 98",
+        "isHome": false,
+        "player": "Lance Duijvestijn",
+        "assist": null,
+        "playerIn": "Lance Duijvestijn",
+        "playerOut": "Lee Ho-Jae",
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Lance Duijvestijn (SV Darmstadt 98) Substitution at 48'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "1. FC Nürnberg",
+        "isHome": true,
+        "player": "Piet Scobel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Piet Scobel (1. FC Nürnberg) Goal at 50'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Darmstadt 98",
+        "isHome": false,
+        "player": "Yannik Lührs",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Yannik Lührs (SV Darmstadt 98) Yellow Card at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": true,
+        "player": "Giannis Masouras",
+        "assist": null,
+        "playerIn": "Giannis Masouras",
+        "playerOut": "Tim Janisch",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Giannis Masouras (1. FC Nürnberg) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": true,
+        "player": "Rayan Ghrieb",
+        "assist": null,
+        "playerIn": "Rayan Ghrieb",
+        "playerOut": "Rafael Lubach",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Rayan Ghrieb (1. FC Nürnberg) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": true,
+        "player": "Sigurd Haugen",
+        "assist": null,
+        "playerIn": "Sigurd Haugen",
+        "playerOut": "Piet Scobel",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Sigurd Haugen (1. FC Nürnberg) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Darmstadt 98",
+        "isHome": false,
+        "player": "Ibrahim El Kadiri",
+        "assist": null,
+        "playerIn": "Ibrahim El Kadiri",
+        "playerOut": "Marco Richter",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Ibrahim El Kadiri (SV Darmstadt 98) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Darmstadt 98",
+        "isHome": false,
+        "player": "Christopher Lannert",
+        "assist": null,
+        "playerIn": "Christopher Lannert",
+        "playerOut": "William Mikelbrencis",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Christopher Lannert (SV Darmstadt 98) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SV Darmstadt 98",
+        "isHome": false,
+        "player": "Lars Kehl",
+        "assist": null,
+        "playerIn": "Lars Kehl",
+        "playerOut": "Hiroki Akiyama",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Lars Kehl (SV Darmstadt 98) Substitution at 86'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "1. FC Nürnberg",
+        "isHome": true,
+        "player": "William Bøving",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "William Bøving (1. FC Nürnberg) Goal at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": true,
+        "player": "Andrea Ceresoli",
+        "assist": null,
+        "playerIn": "Andrea Ceresoli",
+        "playerOut": "William Bøving",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Andrea Ceresoli (1. FC Nürnberg) Substitution at 90'+1'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": true,
+        "player": "Marc Kornwachs Barjuan",
+        "assist": null,
+        "playerIn": "Marc Kornwachs Barjuan",
+        "playerOut": "Julian Justvan",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Marc Kornwachs Barjuan (1. FC Nürnberg) Substitution at 90'+2'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SV Darmstadt 98",
+        "isHome": false,
+        "player": "Milan Smit",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Milan Smit (SV Darmstadt 98) Yellow Card at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.281Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.281Z"
 }

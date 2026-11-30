@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.958Z",
+    "fetchedAt": "2026-11-30T05:50:58.702Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Estudiantes de Río Cuarto",
+        "player": "Matias Pagliaricci",
+        "playerId": "400798",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estudiantes de Río Cuarto",
+        "isHome": false,
+        "player": "Agustin Quiroga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Agustín Quiroga (Estudiantes Río Cuarto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Julián Fernández",
+        "assist": "Gastón Ávila",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Goal! Rosario Central 1, Estudiantes Río Cuarto 0. Julián Fernández (Rosario Central) right footed shot from the right side of the six yard box to the bottom left corner. Assisted by Gastón Ávila following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estudiantes de Río Cuarto",
+        "isHome": false,
+        "player": "Ibrahim Hesar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Ibrahim Hesar (Estudiantes Río Cuarto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de Río Cuarto",
+        "isHome": false,
+        "player": "Bautista Pieroni",
+        "assist": null,
+        "playerIn": "Bautista Pieroni",
+        "playerOut": "Juan Camilo Chala Castillo",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Estudiantes Río Cuarto. Bautista Pieroni replaces Juan Chala."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de Río Cuarto",
+        "isHome": false,
+        "player": "Joaquín Román Rivero",
+        "assist": null,
+        "playerIn": "Joaquín Román Rivero",
+        "playerOut": "Ibrahim Hesar",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Estudiantes Río Cuarto. Joaquín Rivero replaces Ibrahim Hesar."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de Río Cuarto",
+        "isHome": false,
+        "player": "Alexis Maximiliano Devia",
+        "assist": null,
+        "playerIn": "Alexis Maximiliano Devia",
+        "playerOut": "Benjamin Moyano",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Estudiantes Río Cuarto. Alexis Devia replaces Facundo Gallardo."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Gastón Ávila",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Gastón Ávila (Rosario Central) is shown the red card for violent conduct."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Sebastian Zaracho",
+        "assist": null,
+        "playerIn": "Sebastian Zaracho",
+        "playerOut": "Julián Fernández",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Rosario Central. Sebastián Zaracho replaces Julián Fernández."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estudiantes de Río Cuarto",
+        "isHome": false,
+        "player": "Sergio Ojeda",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Sergio Ojeda (Estudiantes Río Cuarto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Estudiantes de Río Cuarto",
+        "isHome": false,
+        "player": "Fernando Rodríguez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Fernando Rodríguez (Estudiantes Río Cuarto) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de Río Cuarto",
+        "isHome": false,
+        "player": "Lucas Baños",
+        "assist": null,
+        "playerIn": "Lucas Baños",
+        "playerOut": "Gonzalo Gonzalez",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Estudiantes Río Cuarto. Lucas Baños replaces Gonzalo González."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de Río Cuarto",
+        "isHome": false,
+        "player": "Tomas Escobar Carranza",
+        "assist": null,
+        "playerIn": "Tomas Escobar Carranza",
+        "playerOut": "Tomás González",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Estudiantes Río Cuarto. Tomas Escobar Carranza replaces Tomás González."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Emanuel Coronel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Goal! Rosario Central 2, Estudiantes Río Cuarto 0. Emanuel Coronel (Rosario Central) left footed shot from outside the box to the top left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Marco Ruben",
+        "assist": null,
+        "playerIn": "Marco Ruben",
+        "playerOut": "Enzo Copetti",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Rosario Central. Marco Ruben replaces Enzo Copetti."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Franco Cervi",
+        "assist": null,
+        "playerIn": "Franco Cervi",
+        "playerOut": "Jáminton Campaz",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Rosario Central. Franco Cervi replaces Jaminton Campaz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Facundo Mallo",
+        "assist": null,
+        "playerIn": "Facundo Mallo",
+        "playerOut": "Ignacio Ovando",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Rosario Central. Facundo Mallo replaces Ignacio Ovando."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.702Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.702Z"
 }

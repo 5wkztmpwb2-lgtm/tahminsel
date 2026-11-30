@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.094Z",
+    "fetchedAt": "2026-11-30T05:50:58.103Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21910",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Shenzhen Xinpengcheng",
+        "player": "Wang Yuheng",
+        "playerId": "419093",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Qingdao Hainiu",
+        "isHome": true,
+        "player": "Senwen Luo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Luo Senwen (Qingdao Hainiu) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Qingdao Hainiu",
+        "isHome": true,
+        "player": "Yaw Yeboah",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Goal! Qingdao Hainiu 1, Shenzhen Peng City 0. Yaw Yeboah (Qingdao Hainiu) converts the penalty with a left footed shot to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shenzhen Xinpengcheng",
+        "isHome": false,
+        "player": "Gabriel Xavier",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Gabriel Xavier (Shenzhen Peng City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Qingdao Hainiu",
+        "isHome": true,
+        "player": "Carlos Strandberg",
+        "assist": "Senwen Luo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! Qingdao Hainiu 2, Shenzhen Peng City 0. Carlos Strandberg (Qingdao Hainiu) left footed shot from the left side of the box to the bottom right corner. Assisted by Luo Senwen following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shenzhen Xinpengcheng",
+        "isHome": false,
+        "player": "Yan Yiming",
+        "assist": null,
+        "playerIn": "Yan Yiming",
+        "playerOut": "Shen Huanming",
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Yan Yiming (Shenzhen Xinpengcheng) Substitution at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shenzhen Xinpengcheng",
+        "isHome": false,
+        "player": "Xia Dalong",
+        "assist": null,
+        "playerIn": "Xia Dalong",
+        "playerOut": "Albion Ademi",
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Substitution, Shenzhen Peng City. Xia Dalong replaces Albion Ademi because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shenzhen Xinpengcheng",
+        "isHome": false,
+        "player": "Deabeas Owusu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Deabeas Owusu-Sekyere (Shenzhen Peng City) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao Hainiu",
+        "isHome": true,
+        "player": "Liu Xinyu",
+        "assist": null,
+        "playerIn": "Liu Xinyu",
+        "playerOut": "Song Wenjie",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Qingdao Hainiu. Liu Xinyu replaces Song Wenjie."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao Hainiu",
+        "isHome": true,
+        "player": "Ruicong Gong",
+        "assist": null,
+        "playerIn": "Ruicong Gong",
+        "playerOut": "Senwen Luo",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Qingdao Hainiu. Gong Ruicong replaces Luo Senwen."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Shenzhen Xinpengcheng",
+        "isHome": false,
+        "player": "Wesley",
+        "assist": "Deabeas Owusu",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! Qingdao Hainiu 2, Shenzhen Peng City 1. Wesley (Shenzhen Peng City) right footed shot from the left side of the six yard box to the bottom right corner. Assisted by Deabeas Owusu-Sekyere with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao Hainiu",
+        "isHome": true,
+        "player": "Liu Junshuai",
+        "assist": null,
+        "playerIn": "Liu Junshuai",
+        "playerOut": "Carlos Strandberg",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Qingdao Hainiu. Liu Junshuai replaces Carlos Strandberg."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao Hainiu",
+        "isHome": true,
+        "player": "Liu Guobao",
+        "assist": null,
+        "playerIn": "Liu Guobao",
+        "playerOut": "Jin Yonghao",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Qingdao Hainiu. Liu Guobao replaces Jin Yonghao."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao Hainiu",
+        "isHome": true,
+        "player": "Che Shiwei",
+        "assist": null,
+        "playerIn": "Che Shiwei",
+        "playerOut": "Chuangyi Lin",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Qingdao Hainiu. Che Shiwei replaces Lin Chuangyi."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Shenzhen Xinpengcheng",
+        "isHome": false,
+        "player": "Tim Chow",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! Qingdao Hainiu 2, Shenzhen Peng City 2. Tim Chow (Shenzhen Peng City) left footed shot from the centre of the box to the top left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Qingdao Hainiu",
+        "isHome": true,
+        "player": "Wei Zixian",
+        "assist": null,
+        "playerIn": "Wei Zixian",
+        "playerOut": "Wang Qiao",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Qingdao Hainiu. Wei Zixian replaces Wang Qiao."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shenzhen Xinpengcheng",
+        "isHome": false,
+        "player": "Li Ning",
+        "assist": null,
+        "playerIn": "Li Ning",
+        "playerOut": "Wai-Tsun Dai",
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Substitution, Shenzhen Peng City. Li Ning replaces Dai Weijun because of an injury."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.954Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.103Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.103Z"
 }

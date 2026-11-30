@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.449Z",
+    "fetchedAt": "2026-11-30T05:50:45.450Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "86",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Alavés",
+        "player": "Ander Guevara",
+        "playerId": "260256",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Toni Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! Real Madrid 0, Alaves 1. Toni Martínez (Alaves) left footed shot from the centre of the box to the bottom left corner following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Madrid",
+        "isHome": true,
+        "player": "Bernardo Silva",
+        "assist": null,
+        "playerIn": "Bernardo Silva",
+        "playerOut": "Aurélien Tchouaméni",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Real Madrid. Bernardo Silva replaces Aurélien Tchouaméni."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Madrid",
+        "isHome": true,
+        "player": "Yan Diomande",
+        "assist": null,
+        "playerIn": "Yan Diomande",
+        "playerOut": "Brahim Díaz",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Real Madrid. Yan Diomande replaces Brahim Díaz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Ander Guevara",
+        "assist": null,
+        "playerIn": "Ander Guevara",
+        "playerOut": "Denis Suárez",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Alaves. Ander Guevara replaces Denis Suárez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Madrid",
+        "isHome": true,
+        "player": "Carlos Espí",
+        "assist": null,
+        "playerIn": "Carlos Espí",
+        "playerOut": "Arda Güler",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Real Madrid. Carlos Espí replaces Arda Güler."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Ángel Pérez",
+        "assist": "Mariano Díaz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Goal! Real Madrid 0, Alaves 2. Ángel Pérez (Alaves) right footed shot from very close range to the bottom left corner. Assisted by Mariano Díaz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Nicolás Valentini",
+        "assist": null,
+        "playerIn": "Nicolás Valentini",
+        "playerOut": "Pablo Ibáñez",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Alaves. Nicolás Valentini replaces Pablo Ibáñez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Selu Diallo",
+        "assist": null,
+        "playerIn": "Selu Diallo",
+        "playerOut": "Abde Rebbach",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Alaves. Selu Diallo replaces Abde Rebbach."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Madrid",
+        "isHome": true,
+        "player": "Kylian Mbappé",
+        "assist": "Jude Bellingham",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Goal! Real Madrid 1, Alaves 2. Kylian Mbappé (Real Madrid) left footed shot from the centre of the box to the high centre of the goal. Assisted by Jude Bellingham following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Antonio Sivera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Antonio Sivera (Alaves) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Madrid",
+        "isHome": true,
+        "player": "Ibrahima Konaté",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Ibrahima Konaté (Real Madrid) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Madrid",
+        "isHome": true,
+        "player": "Jude Bellingham",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Jude Bellingham (Real Madrid) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Selu Diallo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Selu Diallo (Alaves) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Youssef Lekhedim",
+        "assist": null,
+        "playerIn": "Youssef Lekhedim",
+        "playerOut": "Ángel Pérez",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Alaves. Youssef Enriquez replaces Ángel Pérez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Aitor Mañas",
+        "assist": null,
+        "playerIn": "Aitor Mañas",
+        "playerOut": "Mariano Díaz",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Alaves. Aitor Mañas replaces Mariano Díaz."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alavés",
+        "isHome": false,
+        "player": "Jonny",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Jonny Otto (Alaves) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Real Madrid",
+        "isHome": true,
+        "player": "Jude Bellingham",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Second yellow card to Jude Bellingham (Real Madrid)."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Madrid",
+        "isHome": true,
+        "player": "Bernardo Silva",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Bernardo Silva (Real Madrid) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.450Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.450Z"
 }

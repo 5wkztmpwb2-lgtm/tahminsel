@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.240Z",
+    "fetchedAt": "2026-11-30T05:50:54.882Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "4936",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Chapecoense",
+        "player": "Gleidson",
+        "playerId": "400910",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Jajá",
+        "assist": "Patrick",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Goal! Remo 1, Chapecoense 0. Jája Silva (Remo) right footed shot from the centre of the box to the centre of the goal. Assisted by Patrick with a through ball."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Patrick",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Goal! Remo 2, Chapecoense 0. Patrick (Remo) converts the penalty with a left footed shot to the top left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": false,
+        "player": "Everton",
+        "assist": null,
+        "playerIn": "Everton",
+        "playerOut": "Dylan Borrero",
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Substitution, Chapecoense. Everton replaces Dylan Borrero because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chapecoense",
+        "isHome": false,
+        "player": "Giovanni Augusto",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Giovanni Augusto (Chapecoense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Leonel Picco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Leonel Picco (Remo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chapecoense",
+        "isHome": false,
+        "player": "David",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "David (Chapecoense) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Edson Fernando",
+        "assist": null,
+        "playerIn": "Edson Fernando",
+        "playerOut": "Leonel Picco",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Remo. Edson Fernando replaces Leonel Picco."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Antonio Galeano",
+        "assist": null,
+        "playerIn": "Antonio Galeano",
+        "playerOut": "David Francisco",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Remo. Antonio Galeano replaces David Braga."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Marlon Lopes",
+        "assist": null,
+        "playerIn": "Marlon Lopes",
+        "playerOut": "Mayk",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Remo. Marlon replaces Mayk."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Antonio Galeano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Antonio Galeano (Remo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": false,
+        "player": "Miguel Carvalho",
+        "assist": null,
+        "playerIn": "Miguel Carvalho",
+        "playerOut": "David",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Miguel Carvalho replaces David."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": false,
+        "player": "Rubens Tadeu Hartmann Ricoldi",
+        "assist": null,
+        "playerIn": "Rubens Tadeu Hartmann Ricoldi",
+        "playerOut": "Bruno",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Rubens replaces Bruno Tubarão."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Vitor Bueno",
+        "assist": null,
+        "playerIn": "Vitor Bueno",
+        "playerOut": "Patrick",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Remo. Vitor Bueno replaces Patrick."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Gabriel Taliari",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Gabriel Taliari (Remo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": false,
+        "player": "Mancha",
+        "assist": null,
+        "playerIn": "Mancha",
+        "playerOut": "Fernando",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Mancha replaces Fernando."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chapecoense",
+        "isHome": false,
+        "player": "Robert Santos",
+        "assist": null,
+        "playerIn": "Robert Santos",
+        "playerOut": "Max",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Chapecoense. Robert replaces Max."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Remo",
+        "isHome": true,
+        "player": "Yago Pikachu",
+        "assist": null,
+        "playerIn": "Yago Pikachu",
+        "playerOut": "Gabriel Taliari",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Remo. Yago Pikachu replaces Gabriel Taliari."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chapecoense",
+        "isHome": false,
+        "player": "Eduardo Doma",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Doma (Chapecoense) is shown the yellow card for handball."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.946Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.882Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.882Z"
 }

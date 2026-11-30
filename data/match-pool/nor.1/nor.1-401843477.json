@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.826Z",
+    "fetchedAt": "2026-11-30T05:50:56.960Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3279",
@@ -539,9 +541,421 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Molde",
+        "player": "Emil Breivik",
+        "playerId": "280801",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Evangelos Patoulidis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 1,
+        "clock": "1'",
+        "period": 1,
+        "text": "Evangelos Patoulidis (Sandefjord) Goal at 1'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Vetle Egeli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Vetle Egeli (Sandefjord) Goal at 9'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Caleb Sery",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Caleb Sery (Molde) Goal at 19'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Evangelos Patoulidis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Evangelos Patoulidis (Sandefjord) Goal at 25'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Kristian Lonebu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Kristian Lonebu (Molde) Goal at 28'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Kristian Lonebu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Kristian Lonebu (Molde) Goal at 35'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Daniel Daga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Daniel Daga (Molde) Yellow Card at 45'+1'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Gustav Højbjerg",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Gustav Højbjerg (Sandefjord) Own Goal at 45'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Jakob Dunsby",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Jakob Dunsby (Sandefjord) Yellow Card at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Halldor Stenevik",
+        "assist": null,
+        "playerIn": "Halldor Stenevik",
+        "playerOut": "Martin Linnes",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Halldor Stenevik (Molde) Substitution at 67'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Evangelos Patoulidis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Evangelos Patoulidis (Sandefjord) Goal at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Bendik Berntsen",
+        "assist": null,
+        "playerIn": "Bendik Berntsen",
+        "playerOut": "Jakob Dunsby",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Bendik Berntsen (Sandefjord) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Jakob Nielsen",
+        "assist": null,
+        "playerIn": "Jakob Nielsen",
+        "playerOut": "Sander Mork",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Jakob Nielsen (Sandefjord) Substitution at 76'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Halldor Stenevik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Halldor Stenevik (Molde) Yellow Card at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Mats Daehli",
+        "assist": null,
+        "playerIn": "Mats Daehli",
+        "playerOut": "Daniel Daga",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Mats Daehli (Molde) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Oskar Spiten-Nysæter",
+        "assist": null,
+        "playerIn": "Oskar Spiten-Nysæter",
+        "playerOut": "Sander Kilen",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Oskar Spiten-Nysæter (Molde) Substitution at 77'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Bendik Berntsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Bendik Berntsen (Sandefjord) Goal at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Jalal Abdulai",
+        "assist": null,
+        "playerIn": "Jalal Abdulai",
+        "playerOut": "Kristian Lonebu",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Jalal Abdulai (Molde) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Trent Kone-Doherty",
+        "assist": null,
+        "playerIn": "Trent Kone-Doherty",
+        "playerOut": "Caleb Sery",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Trent Kone-Doherty (Molde) Substitution at 88'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Molde",
+        "isHome": false,
+        "player": "Sondre Granaas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Sondre Granaas (Molde) Goal at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Foster Apetorgbor",
+        "assist": null,
+        "playerIn": "Foster Apetorgbor",
+        "playerOut": "Evangelos Patoulidis",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Foster Apetorgbor (Sandefjord) Substitution at 90'+4'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Sebastian Mathisen",
+        "assist": null,
+        "playerIn": "Sebastian Mathisen",
+        "playerOut": "Oscar Kapskarmo",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Sebastian Mathisen (Sandefjord) Substitution at 90'+4'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Fredrik Pedersen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Fredrik Pedersen (Sandefjord) Yellow Card at 90'+9'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sandefjord",
+        "isHome": true,
+        "player": "Martin Hellan",
+        "assist": null,
+        "playerIn": "Martin Hellan",
+        "playerOut": "Fredrik Pedersen",
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Martin Hellan (Sandefjord) Substitution at 90'+9'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.960Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.960Z"
 }

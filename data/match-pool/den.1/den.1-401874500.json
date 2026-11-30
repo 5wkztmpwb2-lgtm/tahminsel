@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.802Z",
+    "fetchedAt": "2026-11-30T05:50:44.971Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "7860",
@@ -539,9 +541,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Viborg FF",
+        "player": "Giulio",
+        "playerId": "418254",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lyngby Boldklub",
+        "isHome": true,
+        "player": "Jens Jakob Thomasen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Jens Jakob Thomasen (Lyngby Boldklub) Goal at 2'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Dorian Hanza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Dorian Hanza (Viborg FF) Goal at 3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyngby Boldklub",
+        "isHome": true,
+        "player": "Isak Thorvaldsson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Isak Thorvaldsson (Lyngby Boldklub) Yellow Card at 5'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Lukas Kirkegaard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Lukas Kirkegaard (Viborg FF) Yellow Card at 18'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Jeppe Gronning",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Jeppe Gronning (Viborg FF) Yellow Card at 41'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyngby Boldklub",
+        "isHome": true,
+        "player": "Oliver Højer",
+        "assist": null,
+        "playerIn": "Oliver Højer",
+        "playerOut": "Lauge Sandgrav",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Oliver Højer (Lyngby Boldklub) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Hjalte Bidstrup",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Hjalte Bidstrup (Viborg FF) Goal at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Philip Keller",
+        "assist": null,
+        "playerIn": "Philip Keller",
+        "playerOut": "Jeppe Gronning",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Philip Keller (Viborg FF) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Sami Jalal",
+        "assist": null,
+        "playerIn": "Sami Jalal",
+        "playerOut": "Lasso Coulibaly",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Sami Jalal (Viborg FF) Substitution at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Hjalte Bidstrup",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Hjalte Bidstrup (Viborg FF) Yellow Card at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyngby Boldklub",
+        "isHome": true,
+        "player": "Frederik Gytkjaer",
+        "assist": null,
+        "playerIn": "Frederik Gytkjaer",
+        "playerOut": "Gustav Fraulo",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Frederik Gytkjaer (Lyngby Boldklub) Substitution at 66'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyngby Boldklub",
+        "isHome": true,
+        "player": "Mikkel Fischer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Mikkel Fischer (Lyngby Boldklub) Yellow Card at 68'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Lukas Kirkegaard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Lukas Kirkegaard (Viborg FF) Goal at 69'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Charly Horneman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Charly Horneman (Viborg FF) Goal at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Adam Kleis-Kristoffersen",
+        "assist": null,
+        "playerIn": "Adam Kleis-Kristoffersen",
+        "playerOut": "Dorian Hanza",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Adam Kleis-Kristoffersen (Viborg FF) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Giulio",
+        "assist": null,
+        "playerIn": "Giulio",
+        "playerOut": "Charly Horneman",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Giulio (Viborg FF) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyngby Boldklub",
+        "isHome": true,
+        "player": "Daníel Kristjánsson",
+        "assist": null,
+        "playerIn": "Daníel Kristjánsson",
+        "playerOut": "Renzo Tytens",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Daníel Kristjánsson (Lyngby Boldklub) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyngby Boldklub",
+        "isHome": true,
+        "player": "Sanders Ngabo",
+        "assist": null,
+        "playerIn": "Sanders Ngabo",
+        "playerOut": "Zidan Sertdemir",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Sanders Ngabo (Lyngby Boldklub) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyngby Boldklub",
+        "isHome": true,
+        "player": "Cornelius Allen",
+        "assist": null,
+        "playerIn": "Cornelius Allen",
+        "playerOut": "Oskar Buur",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Cornelius Allen (Lyngby Boldklub) Substitution at 83'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lyngby Boldklub",
+        "isHome": true,
+        "player": "Davíd Aronsson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Davíd Aronsson (Lyngby Boldklub) Goal at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viborg FF",
+        "isHome": false,
+        "player": "Ruben Alte",
+        "assist": null,
+        "playerIn": "Ruben Alte",
+        "playerOut": "Hjalte Bidstrup",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Ruben Alte (Viborg FF) Substitution at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.971Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.971Z"
 }

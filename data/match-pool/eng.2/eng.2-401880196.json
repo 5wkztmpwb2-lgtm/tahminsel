@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.303Z",
+    "fetchedAt": "2026-11-30T05:51:06.699Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "358",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Bristol City",
+        "player": "Tomi Horvat",
+        "playerId": "289798",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Joe Williams",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Joe Williams (Bristol City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Dominic Ballard",
+        "assist": "Jason Knight",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Goal! Bolton Wanderers 0, Bristol City 1. Dom Ballard (Bristol City) right footed shot from very close range to the centre of the goal. Assisted by Jason Knight with a cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Bolton Wanderers",
+        "isHome": true,
+        "player": "Josh Sheehan",
+        "assist": "Thierry Gale",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Goal! Bolton Wanderers 1, Bristol City 1. Josh Sheehan (Bolton Wanderers) right footed shot from outside the box to the bottom right corner. Assisted by Thierry Gale."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bolton Wanderers",
+        "isHome": true,
+        "player": "Josh Sheehan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Josh Sheehan (Bolton Wanderers) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Yu Hirakawa",
+        "assist": null,
+        "playerIn": "Yu Hirakawa",
+        "playerOut": "Brian De Keersmaecker",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Yu Hirakawa replaces Brian De Keersmaecker."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Jed Wallace",
+        "assist": null,
+        "playerIn": "Jed Wallace",
+        "playerOut": "Rio Cardines",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Jed Wallace replaces Rio Cardines."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Bolton Wanderers",
+        "isHome": true,
+        "player": "Sam Dalby",
+        "assist": "Atsuki Ito",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Goal! Bolton Wanderers 2, Bristol City 1. Sam Dalby (Bolton Wanderers) right footed shot from the centre of the box to the centre of the goal. Assisted by Atsuki Ito following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bolton Wanderers",
+        "isHome": true,
+        "player": "Ruben Rodrigues",
+        "assist": null,
+        "playerIn": "Ruben Rodrigues",
+        "playerOut": "Atsuki Ito",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Bolton Wanderers. Rúben Rodrigues replaces Atsuki Ito."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bolton Wanderers",
+        "isHome": true,
+        "player": "Kyliane Dong",
+        "assist": null,
+        "playerIn": "Kyliane Dong",
+        "playerOut": "Thierry Gale",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Bolton Wanderers. Kyliane Dong replaces Thierry Gale."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Scott Twine",
+        "assist": null,
+        "playerIn": "Scott Twine",
+        "playerOut": "Dominic Ballard",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Scott Twine replaces Dom Ballard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bolton Wanderers",
+        "isHome": true,
+        "player": "Lewis Brunt",
+        "assist": null,
+        "playerIn": "Lewis Brunt",
+        "playerOut": "Christian Forino Joseph",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Bolton Wanderers. Lewis Brunt replaces Chris Forino because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Sam Bell",
+        "assist": null,
+        "playerIn": "Sam Bell",
+        "playerOut": "Lorent Tolaj",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Sam Bell replaces Lorent Tolaj."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Adam Randell",
+        "assist": null,
+        "playerIn": "Adam Randell",
+        "playerOut": "Joe Williams",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Bristol City. Adam Randell replaces Joe Williams."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Sam Bell",
+        "assist": "Cameron Pring",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Goal! Bolton Wanderers 2, Bristol City 2. Sam Bell (Bristol City) right footed shot from very close range to the centre of the goal. Assisted by Cameron Pring with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bolton Wanderers",
+        "isHome": true,
+        "player": "Akin Famewo",
+        "assist": null,
+        "playerIn": "Akin Famewo",
+        "playerOut": "Ben Davies",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Bolton Wanderers. Akin Famewo replaces Ben Davies."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bolton Wanderers",
+        "isHome": true,
+        "player": "Max Lott",
+        "assist": null,
+        "playerIn": "Max Lott",
+        "playerOut": "Samuel Iling-Junior",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Bolton Wanderers. Max Lott replaces Samuel Iling-Junior."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Bristol City",
+        "isHome": false,
+        "player": "Scott Twine",
+        "assist": "Jed Wallace",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Goal! Bolton Wanderers 2, Bristol City 3. Scott Twine (Bristol City) right footed shot from the centre of the box to the bottom right corner. Assisted by Jed Wallace following a fast break."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.967Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.699Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.699Z"
 }

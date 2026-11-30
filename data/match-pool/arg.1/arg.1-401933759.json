@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.157Z",
+    "fetchedAt": "2026-11-30T05:50:50.502Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Gimnasia (Mendoza)",
+        "player": "Tomás Ortiz",
+        "playerId": "283787",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Jáminton Campaz",
+        "assist": "Juan Giménez",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Goal! Rosario Central 1, Gimnasia Mendoza 0. Jaminton Campaz (Rosario Central) right footed shot from the left side of the box to the centre of the goal. Assisted by Juan Giménez."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Enzo Copetti",
+        "assist": "Jáminton Campaz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Goal! Rosario Central 2, Gimnasia Mendoza 0. Enzo Copetti (Rosario Central) right footed shot from outside the box to the bottom right corner. Assisted by Jaminton Campaz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Ulises Sánchez",
+        "assist": null,
+        "playerIn": "Ulises Sánchez",
+        "playerOut": "Nahuel Barboza",
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Substitution, Gimnasia Mendoza. Ulises Sánchez replaces Nahuel Barboza because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Fermín Antonini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Fermín Antonini (Gimnasia Mendoza) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Lautaro Carrera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Own Goal by Lautaro Carrera, Gimnasia Mendoza. Rosario Central 3, Gimnasia Mendoza 0."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Sebastian Zaracho",
+        "assist": null,
+        "playerIn": "Sebastian Zaracho",
+        "playerOut": "Juan Giménez",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Rosario Central. Sebastián Zaracho replaces Juan Giménez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Alan Rodríguez",
+        "assist": null,
+        "playerIn": "Alan Rodríguez",
+        "playerOut": "Franco Cervi",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Rosario Central. Alan Rodríguez replaces Franco Cervi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Marco Ruben",
+        "assist": null,
+        "playerIn": "Marco Ruben",
+        "playerOut": "Enzo Copetti",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Rosario Central. Marco Ruben replaces Enzo Copetti."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Ángel Di María",
+        "assist": null,
+        "playerIn": "Ángel Di María",
+        "playerOut": "Julián Fernández",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Rosario Central. Ángel Di María replaces Julián Fernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Brian Andrada",
+        "assist": null,
+        "playerIn": "Brian Andrada",
+        "playerOut": "Ignacio Charparin",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Gimnasia Mendoza. Brian Andrada replaces Ignacio Sabatini."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Martín Úbeda",
+        "assist": null,
+        "playerIn": "Martín Úbeda",
+        "playerOut": "Fermín Antonini",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Gimnasia Mendoza. Martín Úbeda replaces Fermín Antonini."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Matias Vargas",
+        "assist": null,
+        "playerIn": "Matias Vargas",
+        "playerOut": "Agustín Módica",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Gimnasia Mendoza. Matías Vargas replaces Agustín Módica."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosario Central",
+        "isHome": true,
+        "player": "Tomas Badaloni",
+        "assist": null,
+        "playerIn": "Tomas Badaloni",
+        "playerOut": "Vicente Pizarro",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Rosario Central. Tomás Badaloni replaces Vicente Pizarro."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Gimnasia (Mendoza)",
+        "isHome": false,
+        "player": "Facundo Lencioni",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Goal! Rosario Central 3, Gimnasia Mendoza 1. Facundo Lencioni (Gimnasia Mendoza) left footed shot from the centre of the box to the bottom right corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.502Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.502Z"
 }

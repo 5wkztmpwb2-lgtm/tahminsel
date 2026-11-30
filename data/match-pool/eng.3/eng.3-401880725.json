@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.502Z",
+    "fetchedAt": "2026-11-30T05:50:47.294Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "390",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Notts County",
+        "player": "Harry Griffiths",
+        "playerId": "349548",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Notts County",
+        "isHome": false,
+        "player": "Luka Smyth",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Luka Smyth (Notts County) Yellow Card at 40'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Notts County",
+        "isHome": false,
+        "player": "Daniel Kanu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Daniel Kanu (Notts County) Red Card at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Notts County",
+        "isHome": false,
+        "player": "Lee Ndlovu",
+        "assist": null,
+        "playerIn": "Lee Ndlovu",
+        "playerOut": "Luka Smyth",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Lee Ndlovu (Notts County) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Notts County",
+        "isHome": false,
+        "player": "Dean Campbell",
+        "assist": null,
+        "playerIn": "Dean Campbell",
+        "playerOut": "Rory Finneran",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Dean Campbell (Notts County) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Notts County",
+        "isHome": false,
+        "player": "Jack Evans",
+        "assist": null,
+        "playerIn": "Jack Evans",
+        "playerOut": "Conor Grant",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Jack Evans (Notts County) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Milton Keynes Dons",
+        "isHome": true,
+        "player": "Gethin Jones",
+        "assist": null,
+        "playerIn": "Gethin Jones",
+        "playerOut": "Samuel Silvera",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Gethin Jones (Milton Keynes Dons) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Milton Keynes Dons",
+        "isHome": true,
+        "player": "Ben Wiles",
+        "assist": null,
+        "playerIn": "Ben Wiles",
+        "playerOut": "Jack Sanders",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Ben Wiles (Milton Keynes Dons) Substitution at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Milton Keynes Dons",
+        "isHome": true,
+        "player": "Aaron Collins",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Aaron Collins (Milton Keynes Dons) Yellow Card at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Milton Keynes Dons",
+        "isHome": true,
+        "player": "Ibrahim Fullah",
+        "assist": null,
+        "playerIn": "Ibrahim Fullah",
+        "playerOut": "Daniel Crowley",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Ibrahim Fullah (Milton Keynes Dons) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Notts County",
+        "isHome": false,
+        "player": "Max Sanders",
+        "assist": null,
+        "playerIn": "Max Sanders",
+        "playerOut": "Scott Robertson",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Max Sanders (Notts County) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Milton Keynes Dons",
+        "isHome": true,
+        "player": "Cohen Bramall",
+        "assist": null,
+        "playerIn": "Cohen Bramall",
+        "playerOut": "Elijah Campbell",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Cohen Bramall (Milton Keynes Dons) Substitution at 89'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Milton Keynes Dons",
+        "isHome": true,
+        "player": "Cohen Bramall",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Cohen Bramall (Milton Keynes Dons) Yellow Card at 90'+5'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Notts County",
+        "isHome": false,
+        "player": "James Gibbons",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "James Gibbons (Notts County) Yellow Card at 90'+5'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.294Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.294Z"
 }

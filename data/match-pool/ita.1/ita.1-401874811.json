@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.357Z",
+    "fetchedAt": "2026-11-30T05:50:59.991Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "239",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Lecce",
+        "player": "Marco Bleve",
+        "playerId": "192570",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lecce",
+        "isHome": false,
+        "player": "Youssef Maleh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Youssef Maleh (Lecce) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Torino",
+        "isHome": true,
+        "player": "Ché Adams",
+        "assist": null,
+        "playerIn": "Ché Adams",
+        "playerOut": "Sandro Kulenovic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Torino. Ché Adams replaces Sandro Kulenovic."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Torino",
+        "isHome": true,
+        "player": "Kialonda Gaspar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Own Goal by Kialonda Gaspar, Lecce. Torino 1, Lecce 0."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Torino",
+        "isHome": true,
+        "player": "Gvidas Gineitis",
+        "assist": null,
+        "playerIn": "Gvidas Gineitis",
+        "playerOut": "Kian Fitz-Jim",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Torino. Gvidas Gineitis replaces Kian Fitz-Jim."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": false,
+        "player": "Willem Geubbels",
+        "assist": null,
+        "playerIn": "Willem Geubbels",
+        "playerOut": "Nikola Stulic",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Lecce. Willem Geubbels replaces Nikola Stulic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": false,
+        "player": "Konan N’Dri",
+        "assist": null,
+        "playerIn": "Konan N’Dri",
+        "playerOut": "Ali Dembélé",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Lecce. Konan N’Dri replaces Ali Dembélé."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": false,
+        "player": "Lassana Coulibaly",
+        "assist": null,
+        "playerIn": "Lassana Coulibaly",
+        "playerOut": "Mohamed Kaba",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Lecce. Lassana Coulibaly replaces Mohamed Kaba."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Lecce",
+        "isHome": false,
+        "player": "Daniel Bragança",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Own Goal by Daniel Bragança, Torino. Torino 1, Lecce 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Torino",
+        "isHome": true,
+        "player": "Zakaria Aboukhlal",
+        "assist": null,
+        "playerIn": "Zakaria Aboukhlal",
+        "playerOut": "Alessio Cacciamani",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Torino. Zakaria Aboukhlal replaces Alessio Cacciamani."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Torino",
+        "isHome": true,
+        "player": "Cesare Casadei",
+        "assist": null,
+        "playerIn": "Cesare Casadei",
+        "playerOut": "Daniel Bragança",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Torino. Cesare Casadei replaces Daniel Bragança."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Torino",
+        "isHome": true,
+        "player": "Emirhan Ilkhan",
+        "assist": null,
+        "playerIn": "Emirhan Ilkhan",
+        "playerOut": "Nikola Vlasic",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Torino. Emirhan Ilkhan replaces Nikola Vlasic."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lecce",
+        "isHome": false,
+        "player": "Amar Ahmed",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Amar Fatah (Lecce) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": false,
+        "player": "Sadik Fofana",
+        "assist": null,
+        "playerIn": "Sadik Fofana",
+        "playerOut": "Amar Ahmed",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Lecce. Sadik Fofana replaces Amar Fatah."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lecce",
+        "isHome": false,
+        "player": "Jamil Siebert",
+        "assist": null,
+        "playerIn": "Jamil Siebert",
+        "playerOut": "Youssef Maleh",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Lecce. Jamil Siebert replaces Youssef Maleh."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.991Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.991Z"
 }

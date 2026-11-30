@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.665Z",
+    "fetchedAt": "2026-11-30T05:51:02.132Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "175",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Como",
+        "player": "Robert Sánchez",
+        "playerId": "108662",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Como",
+        "isHome": false,
+        "player": "Tasos Douvikas",
+        "assist": "Máximo Perrone",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Goal! Lens 0, Como 1. Tasos Douvikas (Como) right footed shot from very close range to the bottom right corner. Assisted by Máximo Perrone following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Como",
+        "isHome": false,
+        "player": "Tasos Douvikas",
+        "assist": "Álex Valle",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Goal! Lens 0, Como 2. Tasos Douvikas (Como) right footed shot from very close range to the bottom right corner. Assisted by Álex Valle."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lens",
+        "isHome": true,
+        "player": "Samson Baidoo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Samson Baidoo (Lens) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Como",
+        "isHome": false,
+        "player": "Nico Paz",
+        "assist": "Tasos Douvikas",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Goal! Lens 0, Como 3. Nico Paz (Como) left footed shot from the right side of the box to the high centre of the goal. Assisted by Tasos Douvikas following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lens",
+        "isHome": true,
+        "player": "Saud Abdulhamid",
+        "assist": null,
+        "playerIn": "Saud Abdulhamid",
+        "playerOut": "Michal Skoras",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Lens. Saud Abdulhamid replaces Michal Skóras."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lens",
+        "isHome": true,
+        "player": "Mezian Soares",
+        "assist": null,
+        "playerIn": "Mezian Soares",
+        "playerOut": "Franjo Ivanovic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Lens. Mezian Mesloub replaces Franjo Ivanovic."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Como",
+        "isHome": false,
+        "player": "Lucas Da Cunha",
+        "assist": "Nico Paz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Goal! Lens 0, Como 4. Lucas da Cunha (Como) left footed shot from the right side of the box to the bottom left corner. Assisted by Nico Paz with a through ball."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Como",
+        "isHome": false,
+        "player": "Marc-Oliver Kempf",
+        "assist": "Luis Milla",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Lens 0, Como 5. Marc Oliver Kempf (Como) header from the centre of the box to the bottom right corner. Assisted by Luis Milla with a cross following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Como",
+        "isHome": false,
+        "player": "Tasos Douvikas",
+        "assist": "Nico Paz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Goal! Lens 0, Como 6. Tasos Douvikas (Como) right footed shot from the right side of the box to the bottom right corner. Assisted by Nico Paz with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": false,
+        "player": "Samuele Ricci",
+        "assist": null,
+        "playerIn": "Samuele Ricci",
+        "playerOut": "Luis Milla",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Como. Samuele Ricci replaces Luis Milla."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": false,
+        "player": "Martin Baturina",
+        "assist": null,
+        "playerIn": "Martin Baturina",
+        "playerOut": "Nico Paz",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Como. Martin Baturina replaces Nico Paz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": false,
+        "player": "Mattia Liberali",
+        "assist": null,
+        "playerIn": "Mattia Liberali",
+        "playerOut": "Lucas Da Cunha",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Como. Mattia Liberali replaces Lucas da Cunha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": false,
+        "player": "Matteo Papaccioli",
+        "assist": null,
+        "playerIn": "Matteo Papaccioli",
+        "playerOut": "Tasos Douvikas",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Como. Matteo Papaccioli replaces Tasos Douvikas."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Como",
+        "isHome": false,
+        "player": "Mattia Liberali",
+        "assist": "Jacobo Ramón",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! Lens 0, Como 7. Mattia Liberali (Como) left footed shot from the right side of the box to the bottom right corner. Assisted by Jacobo Ramón."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Lens",
+        "isHome": true,
+        "player": "Ruben Aguilar",
+        "assist": "Florian Thauvin",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Goal! Lens 1, Como 7. Ruben Aguilar (Lens) right footed shot from the centre of the box to the bottom left corner. Assisted by Florian Thauvin with a cross following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Como",
+        "isHome": false,
+        "player": "Martin Baturina",
+        "assist": "Mattia Liberali",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Goal! Lens 1, Como 8. Martin Baturina (Como) right footed shot from the centre of the box to the bottom left corner. Assisted by Mattia Liberali."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lens",
+        "isHome": true,
+        "player": "Junior Kadile",
+        "assist": null,
+        "playerIn": "Junior Kadile",
+        "playerOut": "Florian Thauvin",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Lens. Junior Kadile replaces Florian Thauvin."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lens",
+        "isHome": true,
+        "player": "Andrija Bulatovic",
+        "assist": null,
+        "playerIn": "Andrija Bulatovic",
+        "playerOut": "Amadou Haidara",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Lens. Andrija Bulatovic replaces Amadou Haidara."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": false,
+        "player": "Ivan Smolcic",
+        "assist": null,
+        "playerIn": "Ivan Smolcic",
+        "playerOut": "Marc-Oliver Kempf",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Como. Ivan Smolcic replaces Marc Oliver Kempf."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lens",
+        "isHome": true,
+        "player": "Michaël Cuisance",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Michaël Cuisance (Lens) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Como",
+        "isHome": false,
+        "player": "Matteo Papaccioli",
+        "assist": "Mattia Liberali",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Goal! Lens 1, Como 9. Matteo Papaccioli (Como) left footed shot from the centre of the box to the centre of the goal. Assisted by Mattia Liberali with a through ball.Goal awarded following VAR Review."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.132Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.132Z"
 }

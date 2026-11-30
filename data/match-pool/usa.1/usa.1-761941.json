@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.779Z",
+    "fetchedAt": "2026-11-30T05:50:58.592Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "10739",
@@ -649,9 +651,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Toronto FC",
+        "player": "Derrick Etienne Jr.",
+        "playerId": "231098",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Cavan Sullivan",
+        "assist": "Indiana Vassilev",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Goal! Philadelphia Union 1, Toronto FC 0. Cavan Sullivan (Philadelphia Union) left footed shot from very close range to the bottom right corner. Assisted by Indiana Vassilev."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Quinn Sullivan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Goal! Philadelphia Union 2, Toronto FC 0. Quinn Sullivan (Philadelphia Union) converts the penalty with a right footed shot to the top left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Jovan Lukic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Jovan Lukic (Philadelphia Union) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Toronto FC",
+        "isHome": false,
+        "player": "Josh Sargent",
+        "assist": "Djordje Mihailovic",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "45'+7'",
+        "period": 1,
+        "text": "Goal! Philadelphia Union 2, Toronto FC 1. Josh Sargent (Toronto FC) header from very close range to the bottom left corner. Assisted by Djordje Mihailovic with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Andrew Rick",
+        "assist": null,
+        "playerIn": "Andrew Rick",
+        "playerOut": "Andre Blake",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Philadelphia Union. Andrew Rick replaces Andre Blake."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Cavan Sullivan",
+        "assist": "Quinn Sullivan",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Philadelphia Union 3, Toronto FC 1. Cavan Sullivan (Philadelphia Union) left footed shot from the centre of the box to the bottom left corner. Assisted by Quinn Sullivan following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Toronto FC",
+        "isHome": false,
+        "player": "Dániel Sallói",
+        "assist": null,
+        "playerIn": "Dániel Sallói",
+        "playerOut": "Alejandro Piedrahita",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Toronto FC. Dániel Sallói replaces Alejandro Piedrahita."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Toronto FC",
+        "isHome": false,
+        "player": "Theo Corbeanu",
+        "assist": null,
+        "playerIn": "Theo Corbeanu",
+        "playerOut": "Lewis Morgan",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Toronto FC. Theo Corbeanu replaces Lewis Morgan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Toronto FC",
+        "isHome": false,
+        "player": "Matheus Pereira",
+        "assist": null,
+        "playerIn": "Matheus Pereira",
+        "playerOut": "Zane Monlouis",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Toronto FC. Matheus Pereira replaces Zane Monlouis because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Toronto FC",
+        "isHome": false,
+        "player": "Jonathan Osorio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Jonathan Osorio (Toronto FC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Bruno Damiani",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! Philadelphia Union 4, Toronto FC 1. Bruno Damiani (Philadelphia Union) converts the penalty with a left footed shot to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Toronto FC",
+        "isHome": false,
+        "player": "Niklas Dorsch",
+        "assist": null,
+        "playerIn": "Niklas Dorsch",
+        "playerOut": "Markus Cimermancic",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Toronto FC. Niklas Dorsch replaces Markus Cimermancic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Ben Bender",
+        "assist": null,
+        "playerIn": "Ben Bender",
+        "playerOut": "Jovan Lukic",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Philadelphia Union. Ben Bender replaces Jovan Lukic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Toronto FC",
+        "isHome": false,
+        "player": "Emilio Aristizábal",
+        "assist": null,
+        "playerIn": "Emilio Aristizábal",
+        "playerOut": "Josh Sargent",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Toronto FC. Emilio Aristizábal replaces Josh Sargent because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Ezekiel Alladoh",
+        "assist": null,
+        "playerIn": "Ezekiel Alladoh",
+        "playerOut": "Bruno Damiani",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Philadelphia Union. Ezekiel Alladoh replaces Bruno Damiani."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Ben Bender",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Ben Bender (Philadelphia Union) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Malik Jakupovic",
+        "assist": null,
+        "playerIn": "Malik Jakupovic",
+        "playerOut": "Cavan Sullivan",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Philadelphia Union. Malik Jakupovic replaces Cavan Sullivan because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Toronto FC",
+        "isHome": false,
+        "player": "Emilio Aristizábal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Emilio Aristizábal (Toronto FC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Toronto FC",
+        "isHome": false,
+        "player": "Derrick Etienne Jr.",
+        "assist": null,
+        "playerIn": "Derrick Etienne Jr.",
+        "playerOut": "Jonathan Osorio",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Substitution, Toronto FC. Derrick Etienne replaces Jonathan Osorio because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Philadelphia Union",
+        "isHome": true,
+        "player": "Alejandro Bedoya",
+        "assist": null,
+        "playerIn": "Alejandro Bedoya",
+        "playerOut": "Quinn Sullivan",
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Substitution, Philadelphia Union. Alejandro Bedoya replaces Quinn Sullivan."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.592Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.592Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.572Z",
+    "fetchedAt": "2026-11-30T05:50:44.928Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "94",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Osasuna",
+        "player": "Romain Del Castillo",
+        "playerId": "230896",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Valencia",
+        "isHome": true,
+        "player": "Guido Rodríguez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Guido Rodríguez (Valencia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Osasuna",
+        "isHome": false,
+        "player": "Moi Gómez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Moi Gómez (Osasuna) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Valencia",
+        "isHome": true,
+        "player": "Luis Rioja",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Luis Rioja (Valencia) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": false,
+        "player": "Rubén García",
+        "assist": null,
+        "playerIn": "Rubén García",
+        "playerOut": "Jonathan Dubasin",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Rubén García replaces Jonathan Dubasin."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Valencia",
+        "isHome": true,
+        "player": "Arnaut Danjuma",
+        "assist": null,
+        "playerIn": "Arnaut Danjuma",
+        "playerOut": "Luis Rioja",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Valencia. Arnaut Danjuma replaces Luis Rioja."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Osasuna",
+        "isHome": false,
+        "player": "Aimar Oroz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Aimar Oroz (Osasuna) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Osasuna",
+        "isHome": false,
+        "player": "Rubén García",
+        "assist": "Raúl Moro",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Goal! Valencia 0, Osasuna 1. Rubén García (Osasuna) left footed shot from the centre of the box to the top left corner. Assisted by Raúl Moro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Valencia",
+        "isHome": true,
+        "player": "David Otorbi",
+        "assist": null,
+        "playerIn": "David Otorbi",
+        "playerOut": "Dani Raba",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Valencia. David Otorbi replaces Dani Raba."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Valencia",
+        "isHome": true,
+        "player": "Hugo Duro",
+        "assist": null,
+        "playerIn": "Hugo Duro",
+        "playerOut": "Guido Rodríguez",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Valencia. Hugo Duro replaces Guido Rodríguez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": false,
+        "player": "Lucas Torró",
+        "assist": null,
+        "playerIn": "Lucas Torró",
+        "playerOut": "Aimar Oroz",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Lucas Torró replaces Aimar Oroz."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Valencia",
+        "isHome": true,
+        "player": "Hugo Duro",
+        "assist": "David Otorbi",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Goal! Valencia 1, Osasuna 1. Hugo Duro (Valencia) header from the centre of the box to the top right corner. Assisted by David Otorbi with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Valencia",
+        "isHome": true,
+        "player": "César Tárrega",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "César Tárrega (Valencia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Valencia",
+        "isHome": true,
+        "player": "Aimar Blázquez",
+        "assist": null,
+        "playerIn": "Aimar Blázquez",
+        "playerOut": "Umar Sadiq",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Valencia. Aimar Blázquez replaces Umar Sadiq."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": false,
+        "player": "Asier Osambela",
+        "assist": null,
+        "playerIn": "Asier Osambela",
+        "playerOut": "Jon Moncayola",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Asier Osambela replaces Jon Moncayola."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": false,
+        "player": "Iker Muñoz",
+        "assist": null,
+        "playerIn": "Iker Muñoz",
+        "playerOut": "Moi Gómez",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Iker Muñoz replaces Moi Gómez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": false,
+        "player": "Raúl García",
+        "assist": null,
+        "playerIn": "Raúl García",
+        "playerOut": "Ante Budimir",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Raúl García replaces Ante Budimir."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.928Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.928Z"
 }

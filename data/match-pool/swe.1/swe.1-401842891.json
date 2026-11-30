@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:47.050Z",
+    "fetchedAt": "2026-11-30T05:50:44.828Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2720",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "IF Brommapojkarna",
+        "player": "Evans Botchway",
+        "playerId": "384436",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Malmö FF",
+        "isHome": true,
+        "player": "Mayckel Lahdo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Mayckel Lahdo (Malmö FF) Yellow Card at 7'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Malmö FF",
+        "isHome": true,
+        "player": "Jens Stryger Larsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Jens Stryger Larsen (Malmö FF) Red Card at 42'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": true,
+        "player": "Carl Amadeus Sundgren",
+        "assist": null,
+        "playerIn": "Carl Amadeus Sundgren",
+        "playerOut": "Sead Haksabanovic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Carl Amadeus Sundgren (Malmö FF) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Malmö FF",
+        "isHome": true,
+        "player": "Diego García",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Diego García (Malmö FF) Goal at 51'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Mads Hansen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Mads Hansen (IF Brommapojkarna) Goal at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": true,
+        "player": "Daniel Gudjohnsen",
+        "assist": null,
+        "playerIn": "Daniel Gudjohnsen",
+        "playerOut": "Diego García",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Daniel Gudjohnsen (Malmö FF) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": true,
+        "player": "Anton Höög",
+        "assist": null,
+        "playerIn": "Anton Höög",
+        "playerOut": "Theodor Lundbergh",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Anton Höög (Malmö FF) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": true,
+        "player": "Isaac Assibu",
+        "assist": null,
+        "playerIn": "Isaac Assibu",
+        "playerOut": "Mayckel Lahdo",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Isaac Assibu (Malmö FF) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Evans Botchway",
+        "assist": null,
+        "playerIn": "Evans Botchway",
+        "playerOut": "Mohamed Derbali",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Evans Botchway (IF Brommapojkarna) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Alasan Atlee Manneh",
+        "assist": null,
+        "playerIn": "Alasan Atlee Manneh",
+        "playerOut": "Rasmus Örqvist",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Alasan Atlee Manneh (IF Brommapojkarna) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Serge-Junior Martinsson Ngouali",
+        "assist": null,
+        "playerIn": "Serge-Junior Martinsson Ngouali",
+        "playerOut": "Simon Strand",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Serge-Junior Martinsson Ngouali (IF Brommapojkarna) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Malmö FF",
+        "isHome": true,
+        "player": "Anders Christiansen",
+        "assist": null,
+        "playerIn": "Anders Christiansen",
+        "playerOut": "Jovan Milosavljevic",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Anders Christiansen (Malmö FF) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IF Brommapojkarna",
+        "isHome": false,
+        "player": "Kamilcan Sever",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Kamilcan Sever (IF Brommapojkarna) Yellow Card at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.828Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.828Z"
 }

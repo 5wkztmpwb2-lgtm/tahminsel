@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.011Z",
+    "fetchedAt": "2026-11-30T05:50:57.580Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21037",
@@ -649,9 +651,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Charlton Athletic",
+        "player": "Lorena Azzaro",
+        "playerId": "365579",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Lexi Lloyd-Smith",
+        "assist": "Teyah Goldie",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Goal! Crystal Palace Women 1, Charlton Athletic Women 0. Lexi Lloyd-Smith (Crystal Palace Women) left footed shot from a difficult angle and long range on the left to the top left corner. Assisted by Teyah Goldie."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Charlton Athletic",
+        "isHome": false,
+        "player": "Keira Flannery",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Keira Flannery (Charlton Athletic Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Abbie Larkin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Abbie Larkin (Crystal Palace Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlton Athletic",
+        "isHome": false,
+        "player": "Cassandra Korhonen",
+        "assist": null,
+        "playerIn": "Cassandra Korhonen",
+        "playerOut": "Katie Lockwood",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Charlton Athletic Women. Cassandra Korhonen replaces Katie Lockwood."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Bethany England",
+        "assist": null,
+        "playerIn": "Bethany England",
+        "playerOut": "Shannon O'Brien",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace Women. Bethany England replaces Shannon O'Brien."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Charlton Athletic",
+        "isHome": false,
+        "player": "Elisha N'Dow",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! Crystal Palace Women 1, Charlton Athletic Women 1. Elisha N'Dow (Charlton Athletic Women) header from the centre of the box to the bottom right corner following a set piece situation."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Charlton Athletic",
+        "isHome": false,
+        "player": "Leah Davidson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Goal! Crystal Palace Women 1, Charlton Athletic Women 2. Leah Davidson (Charlton Athletic Women) right footed shot from very close range to the high centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Aimee Everett",
+        "assist": "Lexi Lloyd-Smith",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! Crystal Palace Women 2, Charlton Athletic Women 2. Aimee Everett (Crystal Palace Women) header from very close range to the bottom left corner. Assisted by Lexi Lloyd-Smith following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Shanade Hopcroft",
+        "assist": null,
+        "playerIn": "Shanade Hopcroft",
+        "playerOut": "Annabel Blanchard",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Crystal Palace Women. Shanade Hopcroft replaces Annabel Blanchard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlton Athletic",
+        "isHome": false,
+        "player": "Ashleigh Neville",
+        "assist": null,
+        "playerIn": "Ashleigh Neville",
+        "playerOut": "Gillian Kenney",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Charlton Athletic Women. Ashleigh Neville replaces Gillian Kenney."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Crystal Palace",
+        "isHome": true,
+        "player": "Bethany England",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Goal! Crystal Palace Women 3, Charlton Athletic Women 2. Bethany England (Crystal Palace Women) right footed shot from very close range to the bottom right corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.951Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.580Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.580Z"
 }

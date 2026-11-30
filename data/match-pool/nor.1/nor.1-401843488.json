@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.005Z",
+    "fetchedAt": "2026-11-30T05:50:50.535Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "22165",
@@ -539,9 +541,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "SK Brann",
+        "player": "Simen Vidtun Nilsen",
+        "playerId": "301564",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Bilal Njie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Bilal Njie (KFUM Oslo) Goal at 9'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Brann",
+        "isHome": false,
+        "player": "Ulrick Mathisen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Ulrick Mathisen (SK Brann) Goal at 29'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Bilal Njie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Bilal Njie (KFUM Oslo) Yellow Card at 35'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SK Brann",
+        "isHome": false,
+        "player": "Niklas Jensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Niklas Jensen (SK Brann) Yellow Card at 37'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Jonas Hjorth",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Jonas Hjorth (KFUM Oslo) Yellow Card at 38'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "SK Brann",
+        "isHome": false,
+        "player": "Kristall Máni Ingason",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Kristall Máni Ingason (SK Brann) Penalty - Scored at 42'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "David Hickson",
+        "assist": null,
+        "playerIn": "David Hickson",
+        "playerOut": "Jonas Hjorth",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "David Hickson (KFUM Oslo) Substitution at 45'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "SK Brann",
+        "isHome": false,
+        "player": "Brage Skaret",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Brage Skaret (KFUM Oslo) Own Goal at 52'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Magnus Retsius Grødem",
+        "assist": null,
+        "playerIn": "Magnus Retsius Grødem",
+        "playerOut": "Rasmus Vinge",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Magnus Retsius Grødem (KFUM Oslo) Substitution at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Ola Visted",
+        "assist": null,
+        "playerIn": "Ola Visted",
+        "playerOut": "Robin Rasch",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Ola Visted (KFUM Oslo) Substitution at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Sander Hansen Sjokvist",
+        "assist": null,
+        "playerIn": "Sander Hansen Sjokvist",
+        "playerOut": "Brage Skaret",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Sander Hansen Sjokvist (KFUM Oslo) Substitution at 62'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Bjørn Martin Kristensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Bjørn Martin Kristensen (KFUM Oslo) Yellow Card at 68'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SK Brann",
+        "isHome": false,
+        "player": "Jonas Torsvik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Jonas Torsvik (SK Brann) Yellow Card at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Brann",
+        "isHome": false,
+        "player": "Saevar Atli Magnússon",
+        "assist": null,
+        "playerIn": "Saevar Atli Magnússon",
+        "playerOut": "Julian Laegreid",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Saevar Atli Magnússon (SK Brann) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Brann",
+        "isHome": false,
+        "player": "Vetle Dragsnes",
+        "assist": null,
+        "playerIn": "Vetle Dragsnes",
+        "playerOut": "Jonas Torsvik",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Vetle Dragsnes (SK Brann) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Julian Gonstad",
+        "assist": null,
+        "playerIn": "Julian Gonstad",
+        "playerOut": "Bjørn Martin Kristensen",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Julian Gonstad (KFUM Oslo) Substitution at 78'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Håkon Hoseth",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Håkon Hoseth (KFUM Oslo) Goal at 83'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "SK Brann",
+        "isHome": false,
+        "player": "Noah Holm",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Noah Holm (SK Brann) Goal at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SK Brann",
+        "isHome": false,
+        "player": "Brage Berg Haugen",
+        "assist": null,
+        "playerIn": "Brage Berg Haugen",
+        "playerOut": "Fredrik Knudsen",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Brage Berg Haugen (SK Brann) Substitution at 89'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Magnus Retsius Grødem",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Magnus Retsius Grødem (KFUM Oslo) Goal at 90'+2'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KFUM Oslo",
+        "isHome": true,
+        "player": "Håkon Hoseth",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Håkon Hoseth (KFUM Oslo) Yellow Card at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.535Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.535Z"
 }

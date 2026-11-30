@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:42:03.286Z",
+    "fetchedAt": "2026-11-30T05:50:49.603Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "13884",
@@ -539,9 +541,211 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Halifax Town",
+        "player": "Cruz Allen",
+        "playerId": "374134",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "FC Halifax Town",
+        "isHome": false,
+        "player": "Tommy Mcdermott",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Tommy Mcdermott (FC Halifax Town) Goal at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Fylde",
+        "isHome": true,
+        "player": "Jack Morris",
+        "assist": null,
+        "playerIn": "Jack Morris",
+        "playerOut": "Greg Olley",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Jack Morris (AFC Fylde) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Fylde",
+        "isHome": true,
+        "player": "Theo Upton",
+        "assist": null,
+        "playerIn": "Theo Upton",
+        "playerOut": "Tom Whelan",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Theo Upton (AFC Fylde) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Halifax Town",
+        "isHome": false,
+        "player": "Chris Sze",
+        "assist": null,
+        "playerIn": "Chris Sze",
+        "playerOut": "Ben Tollitt",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Chris Sze (FC Halifax Town) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Halifax Town",
+        "isHome": false,
+        "player": "Tayt-Lemar Trusty",
+        "assist": null,
+        "playerIn": "Tayt-Lemar Trusty",
+        "playerOut": "Tommy Mcdermott",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Tayt-Lemar Trusty (FC Halifax Town) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Fylde",
+        "isHome": true,
+        "player": "Cedric Main",
+        "assist": null,
+        "playerIn": "Cedric Main",
+        "playerOut": "Dylan Allen-Hadley",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Cedric Main (AFC Fylde) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Halifax Town",
+        "isHome": false,
+        "player": "Cruz Allen",
+        "assist": null,
+        "playerIn": "Cruz Allen",
+        "playerOut": "Zak Gilsenan",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Cruz Allen (FC Halifax Town) Substitution at 77'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "FC Halifax Town",
+        "isHome": false,
+        "player": "Cody Johnson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Cody Johnson (FC Halifax Town) Goal at 90'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Halifax Town",
+        "isHome": false,
+        "player": "Amari Morgan-Smith",
+        "assist": null,
+        "playerIn": "Amari Morgan-Smith",
+        "playerOut": "Conor Carty",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Amari Morgan-Smith (FC Halifax Town) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:42:02.071Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.934Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.603Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.603Z"
 }

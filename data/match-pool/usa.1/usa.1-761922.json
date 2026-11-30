@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:14.784Z",
+    "fetchedAt": "2026-11-30T05:51:06.437Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21300",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Orlando City SC",
+        "player": "Nolan Miller",
+        "playerId": "349254",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Henry Kessler",
+        "assist": "Ashley Westwood",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Goal! Charlotte FC 1, Orlando City SC 0. Henry Kessler (Charlotte FC) header from very close range to the bottom left corner. Assisted by Ashley Westwood with a cross following a set piece situation."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Orlando City SC",
+        "isHome": false,
+        "player": "Iago Teodoro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Iago Teodoro (Orlando City SC) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Orlando City SC",
+        "isHome": false,
+        "player": "Eduard Atuesta",
+        "assist": null,
+        "playerIn": "Eduard Atuesta",
+        "playerOut": "Luis Otávio",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Orlando City SC. Eduard Atuesta replaces Luis Otávio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Orlando City SC",
+        "isHome": false,
+        "player": "Adrián Marín",
+        "assist": null,
+        "playerIn": "Adrián Marín",
+        "playerOut": "Vinícius Nogueira",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Orlando City SC. Adrián Marín replaces Vinícius Nogueira."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Allan Saint-Maximin",
+        "assist": "Harry Toffolo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Goal! Charlotte FC 2, Orlando City SC 0. Allan Saint-Maximin (Charlotte FC) right footed shot from outside the box to the bottom left corner. Assisted by Harry Toffolo."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Ashley Westwood",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Ashley Westwood (Charlotte FC) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Orlando City SC",
+        "isHome": false,
+        "player": "Justin Ellis",
+        "assist": null,
+        "playerIn": "Justin Ellis",
+        "playerOut": "Zakaria Taifi",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Orlando City SC. Justin Ellis replaces Zakaria Taifi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Orlando City SC",
+        "isHome": false,
+        "player": "Harvey Sarajian",
+        "assist": null,
+        "playerIn": "Harvey Sarajian",
+        "playerOut": "Marco Pasalic",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Orlando City SC. Harvey Sarajian replaces Marco Pasalic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Luca de la Torre",
+        "assist": null,
+        "playerIn": "Luca de la Torre",
+        "playerOut": "Ashley Westwood",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Charlotte FC. Luca de la Torre replaces Ashley Westwood."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Orlando City SC",
+        "isHome": false,
+        "player": "Daryl Dike",
+        "assist": null,
+        "playerIn": "Daryl Dike",
+        "playerOut": "Braian Ojeda",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Orlando City SC. Daryl Dike replaces Braian Ojeda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Rodolfo Aloko",
+        "assist": null,
+        "playerIn": "Rodolfo Aloko",
+        "playerOut": "Liel Abada",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Charlotte FC. Rodolfo Aloko replaces Liel Abada because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Tyger Smalls",
+        "assist": null,
+        "playerIn": "Tyger Smalls",
+        "playerOut": "Idan Toklomati",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Charlotte FC. Tyger Smalls replaces Idan Toklomati because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Abdoulaye Doucouré",
+        "assist": null,
+        "playerIn": "Abdoulaye Doucouré",
+        "playerOut": "Djibril Diani",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Charlotte FC. Abdoulaye Doucouré replaces Djibril Diani."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Orlando City SC",
+        "isHome": false,
+        "player": "Iván Angulo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Iván Angulo (Orlando City SC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Abdoulaye Doucouré",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Goal! Charlotte FC 3, Orlando City SC 0. Abdoulaye Doucouré (Charlotte FC) left footed shot from the centre of the box to the bottom left corner following a set piece situation."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Allan Saint-Maximin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Allan Saint-Maximin (Charlotte FC) is shown the red card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Tyger Smalls",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Tyger Smalls (Charlotte FC) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Charlotte FC",
+        "isHome": true,
+        "player": "Rodolfo Aloko",
+        "assist": "Tyger Smalls",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Goal! Charlotte FC 4, Orlando City SC 0. Rodolfo Aloko (Charlotte FC) right footed shot from the centre of the box to the high centre of the goal. Assisted by Tyger Smalls with a cross."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.967Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.437Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.437Z"
 }

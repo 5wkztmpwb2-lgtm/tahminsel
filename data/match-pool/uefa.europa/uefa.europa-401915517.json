@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.360Z",
+    "fetchedAt": "2026-11-30T05:50:48.380Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "597",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Bayer Leverkusen",
+        "player": "Edmond Tapsoba",
+        "playerId": "257287",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Bayer Leverkusen",
+        "isHome": false,
+        "player": "Malik Tillman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Goal! Dinamo Zagreb 0, Bayer 04 Leverkusen 1. Malik Tillman (Bayer 04 Leverkusen) left footed shot from very close range to the bottom left corner following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Bayer Leverkusen",
+        "isHome": false,
+        "player": "Jarell Quansah",
+        "assist": "Moussa Diaby",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Goal! Dinamo Zagreb 0, Bayer 04 Leverkusen 2. Jarell Quansah (Bayer 04 Leverkusen) left footed shot from the centre of the box to the bottom right corner. Assisted by Moussa Diaby."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Zagreb",
+        "isHome": true,
+        "player": "Arbër Hoxha",
+        "assist": null,
+        "playerIn": "Arbër Hoxha",
+        "playerOut": "Mateo Lisica",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Dinamo Zagreb. Arbër Hoxha replaces Mateo Lisica."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dinamo Zagreb",
+        "isHome": true,
+        "player": "Lukas Kacavenda",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Lukas Kacavenda (Dinamo Zagreb) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dinamo Zagreb",
+        "isHome": true,
+        "player": "Luka Stojkovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Luka Stojkovic (Dinamo Zagreb) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayer Leverkusen",
+        "isHome": false,
+        "player": "Nathan Tella",
+        "assist": null,
+        "playerIn": "Nathan Tella",
+        "playerOut": "Ibrahim Maza",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Bayer 04 Leverkusen. Nathan Tella replaces Ibrahim Maza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayer Leverkusen",
+        "isHome": false,
+        "player": "Christian Kofane",
+        "assist": null,
+        "playerIn": "Christian Kofane",
+        "playerOut": "Patrik Schick",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Bayer 04 Leverkusen. Christian Kofane replaces Patrik Schick."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Zagreb",
+        "isHome": true,
+        "player": "Kirill Kravtsov",
+        "assist": null,
+        "playerIn": "Kirill Kravtsov",
+        "playerOut": "Lukas Kacavenda",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Dinamo Zagreb. Kirill Kravtsov replaces Lukas Kacavenda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Zagreb",
+        "isHome": true,
+        "player": "Luka Ivanusec",
+        "assist": null,
+        "playerIn": "Luka Ivanusec",
+        "playerOut": "Josip Misic",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Dinamo Zagreb. Luka Ivanusec replaces Josip Misic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Zagreb",
+        "isHome": true,
+        "player": "Daniel Rodríguez",
+        "assist": null,
+        "playerIn": "Daniel Rodríguez",
+        "playerOut": "Mislav Orsic",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Dinamo Zagreb. Dani Rodríguez replaces Mislav Orsic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayer Leverkusen",
+        "isHome": false,
+        "player": "Edmond Tapsoba",
+        "assist": null,
+        "playerIn": "Edmond Tapsoba",
+        "playerOut": "Miguel Gutiérrez",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Bayer 04 Leverkusen. Edmond Tapsoba replaces Miguel Gutiérrez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayer Leverkusen",
+        "isHome": false,
+        "player": "Jonas Hofmann",
+        "assist": null,
+        "playerIn": "Jonas Hofmann",
+        "playerOut": "Moussa Diaby",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Bayer 04 Leverkusen. Jonas Hofmann replaces Moussa Diaby."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayer Leverkusen",
+        "isHome": false,
+        "player": "Guela Doué",
+        "assist": null,
+        "playerIn": "Guela Doué",
+        "playerOut": "Jarell Quansah",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Bayer 04 Leverkusen. Guéla Doué replaces Jarell Quansah."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dinamo Zagreb",
+        "isHome": true,
+        "player": "Kirill Kravtsov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Kirill Kravtsov (Dinamo Zagreb) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bayer Leverkusen",
+        "isHome": false,
+        "player": "Loïc Badé",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Loïc Badé (Bayer 04 Leverkusen) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dinamo Zagreb",
+        "isHome": true,
+        "player": "Noa Mikic",
+        "assist": null,
+        "playerIn": "Noa Mikic",
+        "playerOut": "Moris Valincic",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Dinamo Zagreb. Noa Mikic replaces Moris Valincic."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.930Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.380Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.380Z"
 }

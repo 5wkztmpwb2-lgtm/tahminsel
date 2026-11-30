@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.421Z",
+    "fetchedAt": "2026-11-30T05:50:53.909Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19971",
@@ -649,9 +651,183 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Chelsea",
+        "player": "Giulia Dragoni",
+        "playerId": "361599",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Lola Brown",
+        "assist": null,
+        "playerIn": "Lola Brown",
+        "playerOut": "Sandy Baltimore",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Lola Brown replaces Sandy Baltimore."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Alice Bergström",
+        "assist": null,
+        "playerIn": "Alice Bergström",
+        "playerOut": "Vivien Endemann",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Liverpool Women. Alice Bergström replaces Vivien Endemann."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Nathalie Björn",
+        "assist": null,
+        "playerIn": "Nathalie Björn",
+        "playerOut": "Ellie Carpenter",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Nathalie Björn replaces Ellie Carpenter."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Aggie Beever-Jones",
+        "assist": null,
+        "playerIn": "Aggie Beever-Jones",
+        "playerOut": "Alyssa Thompson",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Aggie Beever-Jones replaces Alyssa Thompson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Erin Cuthbert",
+        "assist": null,
+        "playerIn": "Erin Cuthbert",
+        "playerOut": "Sjoeke Nüsken",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Erin Cuthbert replaces Sjoeke Nüsken."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": false,
+        "player": "Giulia Dragoni",
+        "assist": null,
+        "playerIn": "Giulia Dragoni",
+        "playerOut": "Wieke Kaptein",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Chelsea Women. Giulia Dragoni replaces Wieke Kaptein."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": true,
+        "player": "Alejandra Bernabe",
+        "assist": null,
+        "playerIn": "Alejandra Bernabe",
+        "playerOut": "Mari Ward",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Liverpool Women. Alejandra Bernabé replaces Mari Ward because of an injury."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.909Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.909Z"
 }

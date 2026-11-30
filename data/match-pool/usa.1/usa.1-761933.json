@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.312Z",
+    "fetchedAt": "2026-11-30T05:51:03.573Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9723",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Houston Dynamo FC",
+        "player": "Nicholas Markanich",
+        "playerId": "333738",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "Ian Smith",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Ian Smith (Portland Timbers) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "David Da Costa",
+        "assist": "Vincent Janssen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Portland Timbers 1, Houston Dynamo FC 0. David da Costa (Portland Timbers) left footed shot from the left side of the box to the top left corner. Assisted by Vincent Janssen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Houston Dynamo FC",
+        "isHome": false,
+        "player": "Duane Holmes",
+        "assist": null,
+        "playerIn": "Duane Holmes",
+        "playerOut": "Franco Negri",
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Substitution, Houston Dynamo FC. Duane Holmes replaces Franco Negri because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Houston Dynamo FC",
+        "isHome": false,
+        "player": "Diadie Samassekou",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Diadié Samassékou (Houston Dynamo FC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Houston Dynamo FC",
+        "isHome": false,
+        "player": "Agustín Resch",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Agustin Resch (Houston Dynamo FC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "Cole Bassett",
+        "assist": null,
+        "playerIn": "Cole Bassett",
+        "playerOut": "Eric Izoita",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Cole Bassett replaces Eric Izoita."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "Kristoffer Velde",
+        "assist": "Vincent Janssen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Goal! Portland Timbers 2, Houston Dynamo FC 0. Kristoffer Velde (Portland Timbers) right footed shot from the centre of the box to the bottom right corner. Assisted by Vincent Janssen following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Houston Dynamo FC",
+        "isHome": false,
+        "player": "Duncan McGuire",
+        "assist": null,
+        "playerIn": "Duncan McGuire",
+        "playerOut": "Lyle Foster",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Houston Dynamo FC. Duncan McGuire replaces Lyle Foster."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Houston Dynamo FC",
+        "isHome": false,
+        "player": "Felipe Andrade",
+        "assist": null,
+        "playerIn": "Felipe Andrade",
+        "playerOut": "Ibrahim Aliyu",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Houston Dynamo FC. Felipe Andrade replaces Ibrahim Aliyu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Houston Dynamo FC",
+        "isHome": false,
+        "player": "Matthew Arana",
+        "assist": null,
+        "playerIn": "Matthew Arana",
+        "playerOut": "Artur",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Houston Dynamo FC. Matthew Arana replaces Artur."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Houston Dynamo FC",
+        "isHome": false,
+        "player": "Agustín Bouzat",
+        "assist": "Duncan McGuire",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Goal! Portland Timbers 2, Houston Dynamo FC 1. Agustín Bouzat (Houston Dynamo FC) left footed shot from outside the box to the bottom right corner. Assisted by Duncan McGuire."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "Vincent Janssen",
+        "assist": "David Da Costa",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Goal! Portland Timbers 3, Houston Dynamo FC 1. Vincent Janssen (Portland Timbers) header from very close range to the bottom left corner. Assisted by David da Costa with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "Alexander Aravena",
+        "assist": null,
+        "playerIn": "Alexander Aravena",
+        "playerOut": "Vincent Janssen",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Alexander Aravena replaces Vincent Janssen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "Omir Fernández",
+        "assist": null,
+        "playerIn": "Omir Fernández",
+        "playerOut": "Ariel Lassiter",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Omir Fernandez replaces Ariel Lassiter."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Houston Dynamo FC",
+        "isHome": false,
+        "player": "Nicholas Markanich",
+        "assist": null,
+        "playerIn": "Nicholas Markanich",
+        "playerOut": "Duane Holmes",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Houston Dynamo FC. Nick Markanich replaces Duane Holmes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "Joao Ortiz",
+        "assist": null,
+        "playerIn": "Joao Ortiz",
+        "playerOut": "José Caicedo",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Joao Ortiz replaces José Caicedo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "Diego Chará",
+        "assist": null,
+        "playerIn": "Diego Chará",
+        "playerOut": "David Da Costa",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Portland Timbers. Diego Chará replaces David da Costa."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Portland Timbers",
+        "isHome": true,
+        "player": "Diego Chará",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Diego Chará (Portland Timbers) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:03.573Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:03.573Z"
 }

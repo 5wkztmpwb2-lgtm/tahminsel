@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.013Z",
+    "fetchedAt": "2026-11-30T05:50:48.738Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "7632",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Corinthians",
+        "player": "Charles",
+        "playerId": "240557",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético-MG",
+        "isHome": true,
+        "player": "Ruan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Ruan Tressoldi (Atlético Mineiro) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético-MG",
+        "isHome": true,
+        "player": "Alexsander",
+        "assist": null,
+        "playerIn": "Alexsander",
+        "playerOut": "Kevin Castaño",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Atlético Mineiro. Alexsander replaces Kevin Castaño."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": false,
+        "player": "André",
+        "assist": null,
+        "playerIn": "André",
+        "playerOut": "Raniele",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Corinthians. André replaces Raniele."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético-MG",
+        "isHome": true,
+        "player": "Victor Hugo",
+        "assist": null,
+        "playerIn": "Victor Hugo",
+        "playerOut": "Mamady Cissé",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Atlético Mineiro. Victor Hugo replaces Mamady Cissé."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": false,
+        "player": "Rodrigo Garro",
+        "assist": null,
+        "playerIn": "Rodrigo Garro",
+        "playerOut": "Vitinho",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Corinthians. Rodrigo Garro replaces Vitinho."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Atlético-MG",
+        "isHome": true,
+        "player": "Thiago Borbas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Thiago Borbas (Atlético Mineiro) is shown the red card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Corinthians",
+        "isHome": false,
+        "player": "Kaio",
+        "assist": "Fabrizio Angileri",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Goal! Atlético Mineiro 0, Corinthians 1. Kaio César (Corinthians) header from the centre of the box to the bottom right corner. Assisted by Fabrizio Angileri with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético-MG",
+        "isHome": true,
+        "player": "Alexsander",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Alexsander (Atlético Mineiro) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atlético-MG",
+        "isHome": true,
+        "player": "Igor Gomes",
+        "assist": null,
+        "playerIn": "Igor Gomes",
+        "playerOut": "Léo Duarte",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Atlético Mineiro. Igor Gomes replaces Léo Duarte."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atlético-MG",
+        "isHome": true,
+        "player": "Tomás Pérez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Tomás Pérez (Atlético Mineiro) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": false,
+        "player": "Jesse Lingard",
+        "assist": null,
+        "playerIn": "Jesse Lingard",
+        "playerOut": "Memphis Depay",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Corinthians. Jesse Lingard replaces Memphis Depay."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": false,
+        "player": "Pedro Milans",
+        "assist": null,
+        "playerIn": "Pedro Milans",
+        "playerOut": "Kaio",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Corinthians. Pedro Milans replaces Kaio César."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Corinthians",
+        "isHome": false,
+        "player": "Pedro Milans",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Pedro Milans (Corinthians) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Atlético-MG",
+        "isHome": true,
+        "player": "Tomás Cuello",
+        "assist": "Alexsander",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Goal! Atlético Mineiro 1, Corinthians 1. Tomás Cuello (Atlético Mineiro) right footed shot from the left side of the box to the centre of the goal. Assisted by Alexsander."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.930Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.738Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.738Z"
 }

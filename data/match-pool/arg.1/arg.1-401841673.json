@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.825Z",
+    "fetchedAt": "2026-11-30T05:51:00.488Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "7767",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Sarmiento (Junín)",
+        "player": "Jonathan Herrera",
+        "playerId": "155955",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sarmiento (Junín)",
+        "isHome": false,
+        "player": "Thiago Santamaría",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Thiago Santamaría (Sarmiento) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Sarmiento (Junín)",
+        "isHome": false,
+        "player": "Gastón González",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Gastón González (Sarmiento) is shown the red card for violent conduct."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Sarmiento (Junín)",
+        "isHome": false,
+        "player": "Lucas Suarez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Lucas Suárez (Sarmiento) is shown the red card for violent conduct."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarmiento (Junín)",
+        "isHome": false,
+        "player": "Ulises Giménez",
+        "assist": null,
+        "playerIn": "Ulises Giménez",
+        "playerOut": "Elián Giménez",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Sarmiento. Ulises Giménez replaces Elián Giménez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tigre",
+        "isHome": true,
+        "player": "Mauro Méndez",
+        "assist": null,
+        "playerIn": "Mauro Méndez",
+        "playerOut": "Tiago Serrago",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Tigre. Mauro Méndez replaces Tiago Serrago."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tigre",
+        "isHome": true,
+        "player": "Alan Barrionuevo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Alan Barrionuevo (Tigre) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Tigre",
+        "isHome": true,
+        "player": "Santiago López",
+        "assist": "Jabes Saralegui",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Goal! Tigre 1, Sarmiento 0. Santiago López (Tigre) right footed shot from the centre of the box to the centre of the goal. Assisted by Jabes Saralegui with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tigre",
+        "isHome": true,
+        "player": "Ignacio Russo",
+        "assist": null,
+        "playerIn": "Ignacio Russo",
+        "playerOut": "Gonzalo Martínez",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Tigre. Ignacio Russo replaces Gonzalo Martínez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarmiento (Junín)",
+        "isHome": false,
+        "player": "Jonathan Herrera",
+        "assist": null,
+        "playerIn": "Jonathan Herrera",
+        "playerOut": "Julián Mavilla",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Sarmiento. Jonathan Herrera replaces Julián Mavilla."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarmiento (Junín)",
+        "isHome": false,
+        "player": "Julian Contrera",
+        "assist": null,
+        "playerIn": "Julian Contrera",
+        "playerOut": "Junior Marabel",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Sarmiento. Julián Contrera replaces Junior Marabel."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tigre",
+        "isHome": true,
+        "player": "Mauro Méndez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Mauro Méndez (Tigre) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sarmiento (Junín)",
+        "isHome": false,
+        "player": "Nicolás Pasquini",
+        "assist": null,
+        "playerIn": "Nicolás Pasquini",
+        "playerOut": "Gabriel Díaz",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Sarmiento. Nicolás Pasquini replaces Gabriel Díaz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tigre",
+        "isHome": true,
+        "player": "Manuel Fernández",
+        "assist": null,
+        "playerIn": "Manuel Fernández",
+        "playerOut": "Jabes Saralegui",
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Substitution, Tigre. Manuel Fernández replaces Jabes Saralegui."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tigre",
+        "isHome": true,
+        "player": "Luciano Minniti",
+        "assist": null,
+        "playerIn": "Luciano Minniti",
+        "playerOut": "Santiago López",
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Substitution, Tigre. Luciano Minniti replaces Santiago López."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.958Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.488Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.488Z"
 }

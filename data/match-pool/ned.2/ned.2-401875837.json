@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.028Z",
+    "fetchedAt": "2026-11-30T05:50:52.694Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3732",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "RKC Waalwijk",
+        "player": "Sven Van Der Plas",
+        "playerId": "376843",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RKC Waalwijk",
+        "isHome": false,
+        "player": "Loek Postma",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Loek Postma (RKC Waalwijk) Yellow Card at 19'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Siegert Baartmans",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Siegert Baartmans (FC Eindhoven) Goal at 34'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "RKC Waalwijk",
+        "isHome": false,
+        "player": "Tim Van De Loo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Tim Van De Loo (RKC Waalwijk) Goal at 41'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Luc Netten",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Luc Netten (FC Eindhoven) Yellow Card at 43'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RKC Waalwijk",
+        "isHome": false,
+        "player": "Thijs van Leeuwen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Thijs van Leeuwen (RKC Waalwijk) Yellow Card at 44'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Antonio Bazdaric",
+        "assist": null,
+        "playerIn": "Antonio Bazdaric",
+        "playerOut": "Xander Blomme",
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Antonio Bazdaric (FC Eindhoven) Substitution at 53'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RKC Waalwijk",
+        "isHome": false,
+        "player": "Virgil Misidjan",
+        "assist": null,
+        "playerIn": "Virgil Misidjan",
+        "playerOut": "Yorem Van Der Veen",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Virgil Misidjan (RKC Waalwijk) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Hugo Deenen",
+        "assist": null,
+        "playerIn": "Hugo Deenen",
+        "playerOut": "Vicente Besuijen",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Hugo Deenen (FC Eindhoven) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Mika De Jonge",
+        "assist": null,
+        "playerIn": "Mika De Jonge",
+        "playerOut": "Guus Beaumont",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Mika De Jonge (FC Eindhoven) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RKC Waalwijk",
+        "isHome": false,
+        "player": "Azzedine Dkidak",
+        "assist": null,
+        "playerIn": "Azzedine Dkidak",
+        "playerOut": "Tim Van De Loo",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Azzedine Dkidak (RKC Waalwijk) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RKC Waalwijk",
+        "isHome": false,
+        "player": "Juan Castillo",
+        "assist": null,
+        "playerIn": "Juan Castillo",
+        "playerOut": "Roy Kuijpers",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Juan Castillo (RKC Waalwijk) Substitution at 66'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Mika De Jonge",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Mika De Jonge (FC Eindhoven) Goal at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Amir Bryson",
+        "assist": null,
+        "playerIn": "Amir Bryson",
+        "playerOut": "Siegert Baartmans",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Amir Bryson (FC Eindhoven) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Gideon Constancia",
+        "assist": null,
+        "playerIn": "Gideon Constancia",
+        "playerOut": "Luc Netten",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Gideon Constancia (FC Eindhoven) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RKC Waalwijk",
+        "isHome": false,
+        "player": "Sven Van Der Plas",
+        "assist": null,
+        "playerIn": "Sven Van Der Plas",
+        "playerOut": "Faissal Al Mazyani",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Sven Van Der Plas (RKC Waalwijk) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RKC Waalwijk",
+        "isHome": false,
+        "player": "Finn Stokkers",
+        "assist": null,
+        "playerIn": "Finn Stokkers",
+        "playerOut": "Jordy de Wijs",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Finn Stokkers (RKC Waalwijk) Substitution at 75'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Gideon Constancia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Gideon Constancia (FC Eindhoven) Yellow Card at 82'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "RKC Waalwijk",
+        "isHome": false,
+        "player": "Finn Stokkers",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Finn Stokkers (RKC Waalwijk) Goal at 86'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Eindhoven",
+        "isHome": true,
+        "player": "Antonio Bazdaric",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Antonio Bazdaric (FC Eindhoven) Goal at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.942Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.694Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.694Z"
 }

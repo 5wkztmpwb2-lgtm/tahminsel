@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.679Z",
+    "fetchedAt": "2026-11-30T05:50:45.223Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "132334",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Kocaelispor",
+        "player": "Emir Ortakaya",
+        "playerId": "310848",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Kocaelispor",
+        "isHome": false,
+        "player": "Daniel Agyei",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Daniel Agyei (Kocaelispor) Penalty - Scored at 16'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kocaelispor",
+        "isHome": false,
+        "player": "Gonçalo Santos Sousa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Gonçalo Santos Sousa (Kocaelispor) Yellow Card at 25'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kocaelispor",
+        "isHome": false,
+        "player": "Metehan Altunbas",
+        "assist": null,
+        "playerIn": "Metehan Altunbas",
+        "playerOut": "Daniel Agyei",
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Metehan Altunbas (Kocaelispor) Substitution at 35'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": true,
+        "player": "Fredy",
+        "assist": null,
+        "playerIn": "Fredy",
+        "playerOut": "Cengiz Ünder",
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Fredy (Çorum FK) Substitution at 37'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Çorum FK",
+        "isHome": true,
+        "player": "Mohammed Diomande",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Mohammed Diomande (Çorum FK) Yellow Card at 45'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": true,
+        "player": "Youssoufa Moukoko",
+        "assist": null,
+        "playerIn": "Youssoufa Moukoko",
+        "playerOut": "Andrei Borza",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Youssoufa Moukoko (Çorum FK) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": true,
+        "player": "Goktan Gurpuz",
+        "assist": null,
+        "playerIn": "Goktan Gurpuz",
+        "playerOut": "Ermin Mahmic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Goktan Gurpuz (Çorum FK) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Çorum FK",
+        "isHome": true,
+        "player": "Çaglar Söyüncü",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Çaglar Söyüncü (Çorum FK) Yellow Card at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kocaelispor",
+        "isHome": false,
+        "player": "Emir Ortakaya",
+        "assist": null,
+        "playerIn": "Emir Ortakaya",
+        "playerOut": "Makana Baku",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Emir Ortakaya (Kocaelispor) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": true,
+        "player": "Arda Hilmi Şengül",
+        "assist": null,
+        "playerIn": "Arda Hilmi Şengül",
+        "playerOut": "Serdar Saatci",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Arda Hilmi Şengül (Çorum FK) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kocaelispor",
+        "isHome": false,
+        "player": "Muharrem Cinan",
+        "assist": null,
+        "playerIn": "Muharrem Cinan",
+        "playerOut": "Rigoberto Rivas",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Muharrem Cinan (Kocaelispor) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kocaelispor",
+        "isHome": false,
+        "player": "Tobias Gulliksen",
+        "assist": null,
+        "playerIn": "Tobias Gulliksen",
+        "playerOut": "Tayfur Bingöl",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Tobias Gulliksen (Kocaelispor) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Çorum FK",
+        "isHome": true,
+        "player": "Mame Thiam",
+        "assist": null,
+        "playerIn": "Mame Thiam",
+        "playerOut": "Mohammed Diomande",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Mame Thiam (Çorum FK) Substitution at 86'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kocaelispor",
+        "isHome": false,
+        "player": "Muharrem Cinan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Muharrem Cinan (Kocaelispor) Yellow Card at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kocaelispor",
+        "isHome": false,
+        "player": "Mahamadou Susoho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Mahamadou Susoho (Kocaelispor) Yellow Card at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.924Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.223Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.223Z"
 }

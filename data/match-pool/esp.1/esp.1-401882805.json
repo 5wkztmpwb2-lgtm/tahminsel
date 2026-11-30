@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.654Z",
+    "fetchedAt": "2026-11-30T05:50:54.176Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "93",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Espanyol",
+        "player": "Tyrhys Dolan",
+        "playerId": "306520",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 1
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": false,
+        "player": "Tyrhys Dolan",
+        "assist": null,
+        "playerIn": "Tyrhys Dolan",
+        "playerOut": "Pere Milla",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Tyrhys Dolan replaces Pere Milla."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletic Club",
+        "isHome": true,
+        "player": "Iñaki Williams",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Iñaki Williams (Athletic Club) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": true,
+        "player": "Iñigo Ruiz de Galarreta",
+        "assist": null,
+        "playerIn": "Iñigo Ruiz de Galarreta",
+        "playerOut": "Peio Canales",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Iñigo Ruiz de Galarreta replaces Peio Canales."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": false,
+        "player": "Javi Hernandez",
+        "assist": null,
+        "playerIn": "Javi Hernandez",
+        "playerOut": "Rafael Bauza",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Javi Hernández replaces Rafel Bauzà."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": false,
+        "player": "Gabriel Moscardo",
+        "assist": null,
+        "playerIn": "Gabriel Moscardo",
+        "playerOut": "Roger Hinojo",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Gabriel Moscardo replaces Roger Hinojo."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Espanyol",
+        "isHome": false,
+        "player": "Roberto Fernández",
+        "assist": "Tyrhys Dolan",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Goal! Athletic Club 0, Espanyol 1. Roberto Fernández (Espanyol) right footed shot from the left side of the box to the centre of the goal. Assisted by Tyrhys Dolan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": true,
+        "player": "Beñat Gerenabarrena",
+        "assist": null,
+        "playerIn": "Beñat Gerenabarrena",
+        "playerOut": "Beñat Prados",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Beñat Gerenabarrena replaces Beñat Prados."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": true,
+        "player": "Robert Navarro",
+        "assist": null,
+        "playerIn": "Robert Navarro",
+        "playerOut": "Hugo Rincón",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Robert Navarro replaces Hugo Rincón."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletic Club",
+        "isHome": true,
+        "player": "Iñigo Ruiz de Galarreta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Iñigo Ruiz de Galarreta (Athletic Club) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletic Club",
+        "isHome": true,
+        "player": "Yeray",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Yeray Álvarez (Athletic Club) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": true,
+        "player": "Alejandro Rego",
+        "assist": null,
+        "playerIn": "Alejandro Rego",
+        "playerOut": "Aymeric Laporte",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Alejandro Rego replaces Aymeric Laporte."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": true,
+        "player": "Jesús Vizcay Hurtado",
+        "assist": null,
+        "playerIn": "Jesús Vizcay Hurtado",
+        "playerOut": "Oihan Sancet",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Txus Vizcay replaces Oihan Sancet."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": false,
+        "player": "Unai Núñez",
+        "assist": null,
+        "playerIn": "Unai Núñez",
+        "playerOut": "Alejandro Santiago",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Unai Núñez replaces Alejandro Santiago."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": false,
+        "player": "Javier Puado",
+        "assist": null,
+        "playerIn": "Javier Puado",
+        "playerOut": "Quilindschy Hartman",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Javi Puado replaces Quilindschy Hartman."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Espanyol",
+        "isHome": false,
+        "player": "Clemens Riedel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Clemens Riedel (Espanyol) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.176Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.176Z"
 }

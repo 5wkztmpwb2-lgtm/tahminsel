@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.734Z",
+    "fetchedAt": "2026-11-30T05:50:48.022Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "167",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Lillestrom",
+        "player": "Linus Alperud",
+        "playerId": "416559",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lillestrom",
+        "isHome": false,
+        "player": "Vá",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Vá (Lillestrøm) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Keito Nakamura",
+        "assist": null,
+        "playerIn": "Keito Nakamura",
+        "playerOut": "Julien Duranville",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Lyon. Keito Nakamura replaces Julien Duranville."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lillestrom",
+        "isHome": false,
+        "player": "Gustav Nyheim",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Gustav Nyheim (Lillestrøm) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Steeve Kango",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Steeve Kango (Lyon) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Tanner Tessmann",
+        "assist": null,
+        "playerIn": "Tanner Tessmann",
+        "playerOut": "Corentin Tolisso",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Lyon. Tanner Tessmann replaces Corentin Tolisso."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Ernest Nuamah",
+        "assist": null,
+        "playerIn": "Ernest Nuamah",
+        "playerOut": "Rémi Himbert",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Lyon. Ernest Nuamah replaces Rémi Himbert."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Zachary Athekame",
+        "assist": null,
+        "playerIn": "Zachary Athekame",
+        "playerOut": "Steeve Kango",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Lyon. Zachary Athekame replaces Steeve Kango."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lillestrom",
+        "isHome": false,
+        "player": "Gustav Nordh",
+        "assist": null,
+        "playerIn": "Gustav Nordh",
+        "playerOut": "Camil Jebara",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Lillestrøm. Gustav Nordh replaces Camil Jebara."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lillestrom",
+        "isHome": false,
+        "player": "Ylldren Ibrahimaj",
+        "assist": null,
+        "playerIn": "Ylldren Ibrahimaj",
+        "playerOut": "Henrik Melland",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Lillestrøm. Ylldren Ibrahimaj replaces Henrik Melland."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lillestrom",
+        "isHome": false,
+        "player": "Sturla Ottesen",
+        "assist": null,
+        "playerIn": "Sturla Ottesen",
+        "playerOut": "Stian Kristiansen",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Lillestrøm. Sturla Ottesen replaces Stian Kristiansen because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Loïs Openda",
+        "assist": null,
+        "playerIn": "Loïs Openda",
+        "playerOut": "Khalis Merah",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Lyon. Loïs Openda replaces Khalis Merah."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyon",
+        "isHome": true,
+        "player": "Zachary Athekame",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Zachary Athekame (Lyon) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lillestrom",
+        "isHome": false,
+        "player": "Linus Alperud",
+        "assist": null,
+        "playerIn": "Linus Alperud",
+        "playerOut": "Eric Kitolano",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Lillestrøm. Linus Alperud replaces Eric Kitolano."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.929Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.022Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.022Z"
 }

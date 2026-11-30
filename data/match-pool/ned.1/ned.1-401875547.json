@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.385Z",
+    "fetchedAt": "2026-11-30T05:50:51.235Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "139",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "ADO Den Haag",
+        "player": "Daryl van Mieghem",
+        "playerId": "164263",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Davy Klaassen",
+        "assist": "Oscar Gloukh",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Goal! Ajax 1, ADO Den Haag 0. Davy Klaassen (Ajax) right footed shot from the centre of the box to the bottom left corner. Assisted by Oscar Gloukh."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Jorthy Mokio",
+        "assist": "Davy Klaassen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Ajax 2, ADO Den Haag 0. Jorthy Mokio (Ajax) left footed shot from the centre of the box to the bottom right corner. Assisted by Davy Klaassen."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Matteo Waem",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Matteo Waem (ADO Den Haag) is shown the red card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Lasse Wilhelm",
+        "assist": null,
+        "playerIn": "Lasse Wilhelm",
+        "playerOut": "Yannick Eduardo",
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Substitution, ADO Den Haag. Lasse Wilhelm replaces Yannick Eduardo."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Davy Klaassen",
+        "assist": "Lucas Rosa",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Goal! Ajax 3, ADO Den Haag 0. Davy Klaassen (Ajax) right footed shot from the centre of the box to the bottom left corner. Assisted by Lucas Rosa with a cross following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Sékou Sylla",
+        "assist": null,
+        "playerIn": "Sékou Sylla",
+        "playerOut": "Matej Sin",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, ADO Den Haag. Sékou Sylla replaces Matej Sín."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Jonas Jensen-Abbew",
+        "assist": null,
+        "playerIn": "Jonas Jensen-Abbew",
+        "playerOut": "Mylian Jimenez",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, ADO Den Haag. Jonas Jensen-Abbew replaces Mylian Jiménez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Anton Gaaei",
+        "assist": null,
+        "playerIn": "Anton Gaaei",
+        "playerOut": "Lucas Rosa",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Ajax. Anton Gaaei replaces Lucas Rosa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Oliver Edvardsen",
+        "assist": null,
+        "playerIn": "Oliver Edvardsen",
+        "playerOut": "Oscar Gloukh",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Ajax. Oliver Edvardsen replaces Oscar Gloukh."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Marcos Leonardo",
+        "assist": null,
+        "playerIn": "Marcos Leonardo",
+        "playerOut": "Tolu Arokodare",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Ajax. Marcos Leonardo replaces Tolu Arokodare."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Steven Berghuis",
+        "assist": null,
+        "playerIn": "Steven Berghuis",
+        "playerOut": "Rayane Bounida",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Ajax. Steven Berghuis replaces Rayane Bounida."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Julian Brandt",
+        "assist": null,
+        "playerIn": "Julian Brandt",
+        "playerOut": "Davy Klaassen",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Ajax. Julian Brandt replaces Davy Klaassen."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Ajax Amsterdam",
+        "isHome": true,
+        "player": "Anton Gaaei",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Anton Gaaei (Ajax) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Daryl van Mieghem",
+        "assist": null,
+        "playerIn": "Daryl van Mieghem",
+        "playerOut": "Othniël Raterink",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, ADO Den Haag. Daryl van Mieghem replaces Othniël Raterink."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "ADO Den Haag",
+        "isHome": false,
+        "player": "Jesse Bal",
+        "assist": null,
+        "playerIn": "Jesse Bal",
+        "playerOut": "Nigel Thomas",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, ADO Den Haag. Jesse Bal replaces Nigel Thomas."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.938Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.235Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.235Z"
 }

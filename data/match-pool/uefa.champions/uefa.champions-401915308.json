@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.536Z",
+    "fetchedAt": "2026-11-30T05:51:02.622Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "360",
@@ -649,9 +651,407 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "AS Roma",
+        "player": "Nahuel Molina",
+        "playerId": "164826",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Matìas Soulè",
+        "assist": "Rodrigo Mora",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Goal! Manchester United 0, Roma 1. Matías Soulé (Roma) left footed shot from the centre of the box to the bottom right corner. Assisted by Rodrigo Mora."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Donyell Malen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Goal! Manchester United 0, Roma 2. Donyell Malen (Roma) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Matìas Soulè",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Matías Soulé (Roma) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Bruno Fernandes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Bruno Fernandes (Manchester United) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Emanuele Lulli",
+        "assist": null,
+        "playerIn": "Emanuele Lulli",
+        "playerOut": "Devyne Rensch",
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Substitution, Roma. Emanuele Lulli replaces Devyne Rensch because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Emanuele Lulli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Emanuele Lulli (Roma) is shown the yellow card for handball."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Donyell Malen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Donyell Malen (Roma) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Niccolò Pisilli",
+        "assist": null,
+        "playerIn": "Niccolò Pisilli",
+        "playerOut": "Rodrigo Mora",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Roma. Niccolò Pisilli replaces Rodrigo Mora."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Youri Tielemans",
+        "assist": null,
+        "playerIn": "Youri Tielemans",
+        "playerOut": "Carlos Baleba",
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Youri Tielemans replaces Carlos Baleba because of an injury."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Bruno Fernandes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Manchester United 1, Roma 2. Bruno Fernandes (Manchester United) converts the penalty with a right footed shot to the high centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Ayden Heaven",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Ayden Heaven (Manchester United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Lisandro Martínez",
+        "assist": null,
+        "playerIn": "Lisandro Martínez",
+        "playerOut": "Ayden Heaven",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Lisandro Martínez replaces Ayden Heaven."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Shea Lacey",
+        "assist": null,
+        "playerIn": "Shea Lacey",
+        "playerOut": "Amad Diallo",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Shea Lacey replaces Amad Diallo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Daniele Ghilardi",
+        "assist": null,
+        "playerIn": "Daniele Ghilardi",
+        "playerOut": "Gianluca Mancini",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Roma. Daniele Ghilardi replaces Gianluca Mancini."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Evan Ndicka",
+        "assist": null,
+        "playerIn": "Evan Ndicka",
+        "playerOut": "Mario Hermoso",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Roma. Evan Ndicka replaces Mario Hermoso."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Roma",
+        "isHome": false,
+        "player": "Santiago Castro",
+        "assist": null,
+        "playerIn": "Santiago Castro",
+        "playerOut": "Donyell Malen",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Roma. Santiago Castro replaces Donyell Malen."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Harry Maguire",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Harry Maguire (Manchester United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Matheus Cunha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Goal! Manchester United 2, Roma 2. Matheus Cunha (Manchester United) right footed shot from very close range to the bottom right corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Matheus Cunha",
+        "assist": "Shea Lacey",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Goal! Manchester United 3, Roma 2. Matheus Cunha (Manchester United) right footed shot from the right side of the box to the bottom right corner. Assisted by Shea Lacey."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Matheus Cunha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Matheus Cunha (Manchester United) is shown the yellow card for excessive celebration."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Matthijs de Ligt",
+        "assist": null,
+        "playerIn": "Matthijs de Ligt",
+        "playerOut": "Harry Maguire",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Matthijs de Ligt replaces Harry Maguire because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Mason Mount",
+        "assist": null,
+        "playerIn": "Mason Mount",
+        "playerOut": "Bruno Fernandes",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Mason Mount replaces Bruno Fernandes."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Manchester United",
+        "isHome": true,
+        "player": "Matheus Cunha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Second yellow card to Matheus Cunha (Manchester United) for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.622Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.622Z"
 }

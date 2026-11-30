@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.304Z",
+    "fetchedAt": "2026-11-30T05:51:05.430Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "270",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "1. FC Nürnberg",
+        "player": "Giannis Masouras",
+        "playerId": "243189",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 2
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 3
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Eric Smith",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Eric Smith (St. Pauli) Own Goal at 7'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Eric Porstner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Eric Porstner (1. FC Nürnberg) Yellow Card at 55'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "St. Pauli",
+        "isHome": true,
+        "player": "Abdoulie Ceesay",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Abdoulie Ceesay (St. Pauli) Goal at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St. Pauli",
+        "isHome": true,
+        "player": "Samuel Klein",
+        "assist": null,
+        "playerIn": "Samuel Klein",
+        "playerOut": "Mathias Rasmussen",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Samuel Klein (St. Pauli) Substitution at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Sigurd Haugen",
+        "assist": null,
+        "playerIn": "Sigurd Haugen",
+        "playerOut": "Piet Scobel",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Sigurd Haugen (1. FC Nürnberg) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "William Bøving",
+        "assist": null,
+        "playerIn": "William Bøving",
+        "playerOut": "Rayan Ghrieb",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "William Bøving (1. FC Nürnberg) Substitution at 65'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Alexios Kalogeropoulos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Alexios Kalogeropoulos (1. FC Nürnberg) Yellow Card at 68'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Sigurd Haugen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Sigurd Haugen (1. FC Nürnberg) Yellow Card at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St. Pauli",
+        "isHome": true,
+        "player": "Martijn Kaars",
+        "assist": null,
+        "playerIn": "Martijn Kaars",
+        "playerOut": "Branimir Hrgota",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Martijn Kaars (St. Pauli) Substitution at 71'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Sigurd Haugen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Sigurd Haugen (1. FC Nürnberg) Goal at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Giannis Masouras",
+        "assist": null,
+        "playerIn": "Giannis Masouras",
+        "playerOut": "Julian Justvan",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Giannis Masouras (1. FC Nürnberg) Substitution at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St. Pauli",
+        "isHome": true,
+        "player": "Joel Chima Fujita",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Joel Chima Fujita (St. Pauli) Yellow Card at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Rafael Lubach",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Rafael Lubach (1. FC Nürnberg) Yellow Card at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "St. Pauli",
+        "isHome": true,
+        "player": "Youssoupha Niang",
+        "assist": null,
+        "playerIn": "Youssoupha Niang",
+        "playerOut": "Lars Ritzka",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Youssoupha Niang (St. Pauli) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Marc Kornwachs Barjuan",
+        "assist": null,
+        "playerIn": "Marc Kornwachs Barjuan",
+        "playerOut": "Rafael Lubach",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Marc Kornwachs Barjuan (1. FC Nürnberg) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Styopa Mkrtchyan",
+        "assist": null,
+        "playerIn": "Styopa Mkrtchyan",
+        "playerOut": "Tim Janisch",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Styopa Mkrtchyan (1. FC Nürnberg) Substitution at 84'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "1. FC Nürnberg",
+        "isHome": false,
+        "player": "Marc Kornwachs Barjuan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Marc Kornwachs Barjuan (1. FC Nürnberg) Goal at 90'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "St. Pauli",
+        "isHome": true,
+        "player": "Dávid Németh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Dávid Németh (St. Pauli) Yellow Card at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.430Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.430Z"
 }

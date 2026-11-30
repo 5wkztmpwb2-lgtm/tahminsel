@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.516Z",
+    "fetchedAt": "2026-11-30T05:50:59.414Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "143",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Telstar",
+        "player": "Noach Shenkman",
+        "playerId": "411548",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Fortuna Sittard",
+        "isHome": true,
+        "player": "Mohamed Ihattaren",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Fortuna Sittard 1, Telstar 0. Mohamed Ihattaren (Fortuna Sittard) converts the penalty with a left footed shot to the high centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fortuna Sittard",
+        "isHome": true,
+        "player": "Iván Márquez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Iván Márquez (Fortuna Sittard) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Marvin Peersman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Marvin Peersman (Telstar) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Tyrone Owusu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Tyrone Owusu (Telstar) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Fortuna Sittard",
+        "isHome": true,
+        "player": "Sem Valk",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Own Goal by Sem Valk, Telstar. Fortuna Sittard 2, Telstar 0."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Abdelnour Soualhia",
+        "assist": "Patrick Brouwer",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Goal! Fortuna Sittard 2, Telstar 1. Abdelnour Soualhia (Telstar) header from the centre of the box to the top right corner. Assisted by Patrick Brouwer following a set piece situation."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Patrick Brouwer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Goal! Fortuna Sittard 2, Telstar 2. Patrick Brouwer (Telstar) right footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Emirhan Demircan",
+        "assist": null,
+        "playerIn": "Emirhan Demircan",
+        "playerOut": "Patrick Brouwer",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Telstar. Emirhan Demircan replaces Patrick Brouwer."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Rojendro Oudsten",
+        "assist": null,
+        "playerIn": "Rojendro Oudsten",
+        "playerOut": "Gabi Caschili",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Telstar. Rojendro Oudsten replaces Gabi Caschili."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortuna Sittard",
+        "isHome": true,
+        "player": "Sven Simons",
+        "assist": null,
+        "playerIn": "Sven Simons",
+        "playerOut": "Iván Márquez",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Fortuna Sittard. Sven Simons replaces Iván Márquez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Isaiah Ahmed",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Isaiah Ahmed (Telstar) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fortuna Sittard",
+        "isHome": true,
+        "player": "Sven Simons",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Sven Simons (Fortuna Sittard) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortuna Sittard",
+        "isHome": true,
+        "player": "Yassin Oukili",
+        "assist": null,
+        "playerIn": "Yassin Oukili",
+        "playerOut": "Kristoffer Peterson",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Fortuna Sittard. Yassin Oukili replaces Kristoffer Peterson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Jelani Seedorf",
+        "assist": null,
+        "playerIn": "Jelani Seedorf",
+        "playerOut": "Nökkvi Thórisson",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Telstar. Jelani Seedorf replaces Nökkvi Thórisson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Harrie Kuster",
+        "assist": null,
+        "playerIn": "Harrie Kuster",
+        "playerOut": "Tyrone Owusu",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Telstar. Harrie Kuster replaces Tyrone Owusu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": false,
+        "player": "Noach Shenkman",
+        "assist": null,
+        "playerIn": "Noach Shenkman",
+        "playerOut": "Isaiah Ahmed",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Telstar. Noach Shenkman replaces Isaiah Ahmed."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortuna Sittard",
+        "isHome": true,
+        "player": "Nick De Groot",
+        "assist": null,
+        "playerIn": "Nick De Groot",
+        "playerOut": "Jasper Dahlhaus",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Substitution, Fortuna Sittard. Nick de Groot replaces Jasper Dahlhaus."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fortuna Sittard",
+        "isHome": true,
+        "player": "Siebe Wylin",
+        "assist": null,
+        "playerIn": "Siebe Wylin",
+        "playerOut": "Shiloh ’t Zand",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Substitution, Fortuna Sittard. Siebe Wylin replaces Shiloh 't Zand."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.414Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.414Z"
 }

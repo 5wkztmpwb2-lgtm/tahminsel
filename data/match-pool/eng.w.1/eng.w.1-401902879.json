@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:14.698Z",
+    "fetchedAt": "2026-11-30T05:51:07.636Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19972",
@@ -649,9 +651,183 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Manchester United",
+        "player": "Monica Jusu Bah",
+        "playerId": "374909",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Rosa van Gool",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Rosa van Gool (Everton Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Simi Awujo",
+        "assist": null,
+        "playerIn": "Simi Awujo",
+        "playerOut": "Ella Toone",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Simi Awujo replaces Ella Toone."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Simi Awujo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Simi Awujo (Manchester United Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Jayde Riviere",
+        "assist": null,
+        "playerIn": "Jayde Riviere",
+        "playerOut": "Jess Park",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Jayde Riviere replaces Jess Park."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Lea Schüller",
+        "assist": null,
+        "playerIn": "Lea Schüller",
+        "playerOut": "Julia Zigiotti Olme",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Manchester United Women. Lea Schüller replaces Julia Zigiotti Olme."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": true,
+        "player": "Noémie Mouchon",
+        "assist": null,
+        "playerIn": "Noémie Mouchon",
+        "playerOut": "Yuka Momiki",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Everton Women. Noémie Mouchon replaces Yuka Momiki."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Andrea Medina",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Andrea Medina (Manchester United Women) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.969Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.636Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.636Z"
 }

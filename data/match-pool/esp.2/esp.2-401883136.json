@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.216Z",
+    "fetchedAt": "2026-11-30T05:50:56.160Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17534",
@@ -539,9 +541,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Burgos",
+        "player": "Victor Mollejo",
+        "playerId": "261183",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Pablo Galdames",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Pablo Galdames (Burgos) Yellow Card at 14'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Dani Rodríguez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Dani Rodríguez (Leganés) Penalty - Scored at 17'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Miguel Atienza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Miguel Atienza (Leganés) Yellow Card at 20'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Oier Luengo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Oier Luengo (Burgos) Own Goal at 27'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Álex Millán",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Álex Millán (Leganés) Goal at 30'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Dani Rodríguez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Dani Rodríguez (Leganés) Yellow Card at 32'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Sergio González",
+        "assist": null,
+        "playerIn": "Sergio González",
+        "playerOut": "Oier Luengo",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Sergio González (Burgos) Substitution at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Santiago Lencina",
+        "assist": null,
+        "playerIn": "Santiago Lencina",
+        "playerOut": "Pablo Galdames",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Santiago Lencina (Burgos) Substitution at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Unai Vencedor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Unai Vencedor (Burgos) Yellow Card at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Yassine Kechta",
+        "assist": null,
+        "playerIn": "Yassine Kechta",
+        "playerOut": "Unax Del Cura",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Yassine Kechta (Leganés) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Curro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Curro (Burgos) Yellow Card at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Serge Patrick Njoh",
+        "assist": null,
+        "playerIn": "Serge Patrick Njoh",
+        "playerOut": "Álex Millán",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Serge Patrick Njoh (Leganés) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Naim García",
+        "assist": null,
+        "playerIn": "Naim García",
+        "playerOut": "Álex Sancris",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Naim García (Leganés) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Fermín García",
+        "assist": null,
+        "playerIn": "Fermín García",
+        "playerOut": "Curro",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Fermín García (Burgos) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Victor Mollejo",
+        "assist": null,
+        "playerIn": "Victor Mollejo",
+        "playerOut": "Alex Fores",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Victor Mollejo (Burgos) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Irian Ribas",
+        "assist": null,
+        "playerIn": "Irian Ribas",
+        "playerOut": "Javi Llabrés",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Irian Ribas (Burgos) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Zico Buurmeester",
+        "assist": null,
+        "playerIn": "Zico Buurmeester",
+        "playerOut": "Dani Rodríguez",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Zico Buurmeester (Leganés) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Jorge Martínez Jiménez",
+        "assist": null,
+        "playerIn": "Jorge Martínez Jiménez",
+        "playerOut": "Álvaro Tejero",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Jorge Martínez Jiménez (Leganés) Substitution at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Gregorio Sierra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Gregorio Sierra (Burgos) Yellow Card at 79'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leganés",
+        "isHome": true,
+        "player": "Álvaro Morata",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Álvaro Morata (Leganés) Yellow Card at 82'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Burgos",
+        "isHome": false,
+        "player": "Irian Ribas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Irian Ribas (Burgos) Goal at 90'+4'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.160Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.160Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.425Z",
+    "fetchedAt": "2026-11-30T05:50:49.878Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6086",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "São Paulo",
+        "player": "Isac",
+        "playerId": "371525",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Newton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Newton (São Paulo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Pedro Lima",
+        "assist": "Luciano",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Goal! Botafogo 0, São Paulo 1. Pedro Lima (São Paulo) left footed shot from the centre of the box to the bottom right corner. Assisted by Luciano with a through ball."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Luis Osorio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Luis Osorio (São Paulo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Rafael",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Rafael (São Paulo) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": true,
+        "player": "Danilo Santos",
+        "assist": null,
+        "playerIn": "Danilo Santos",
+        "playerOut": "Gabriel Justino",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Danilo Santos replaces Gabriel Justino."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": true,
+        "player": "Álvaro Montoro",
+        "assist": null,
+        "playerIn": "Álvaro Montoro",
+        "playerOut": "Hakim Ziyech",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Álvaro Montoro replaces Hakim Ziyech."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": true,
+        "player": "Kauan Toledo",
+        "assist": null,
+        "playerIn": "Kauan Toledo",
+        "playerOut": "Matheus Martins",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Kauan Toledo replaces Matheus Martins."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Danielzinho",
+        "assist": null,
+        "playerIn": "Danielzinho",
+        "playerOut": "Djhordney Ferreira",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, São Paulo. Danielzinho replaces Djhordney because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": true,
+        "player": "Edenilson",
+        "assist": null,
+        "playerIn": "Edenilson",
+        "playerOut": "Allan",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Edenílson replaces Allan."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Pedro Lima",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Pedro Lima (São Paulo) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Wendell",
+        "assist": null,
+        "playerIn": "Wendell",
+        "playerOut": "Iago",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, São Paulo. Wendell replaces Iago Borduchi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Botafogo",
+        "isHome": true,
+        "player": "Arthur Cabral",
+        "assist": null,
+        "playerIn": "Arthur Cabral",
+        "playerOut": "Cristian Medina",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Botafogo. Arthur Cabral replaces Cristian Medina."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Botafogo",
+        "isHome": true,
+        "player": "Nahuel Ferraresi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Nahuel Ferraresi (Botafogo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Botafogo",
+        "isHome": true,
+        "player": "Tiquinho Soares",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! Botafogo 1, São Paulo 1. Tiquinho Soares (Botafogo) right footed shot from the centre of the box to the centre of the goal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Bezerra",
+        "assist": null,
+        "playerIn": "Bezerra",
+        "playerOut": "Damián Bobadilla",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, São Paulo. Pedro Bezerra replaces Damián Bobadilla."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Lucca Marques",
+        "assist": null,
+        "playerIn": "Lucca Marques",
+        "playerOut": "Luciano",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, São Paulo. Lucca Marques replaces Luciano."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Botafogo",
+        "isHome": true,
+        "player": "Fernando Marçal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Marçal (Botafogo) is shown the red card for violent conduct."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "São Paulo",
+        "isHome": false,
+        "player": "Wendell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Wendell (São Paulo) is shown the red card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.935Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.878Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.878Z"
 }

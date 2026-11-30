@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.835Z",
+    "fetchedAt": "2026-11-30T05:50:50.765Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3278",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Rosenborg",
+        "player": "Amin Chiakha",
+        "playerId": "387488",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 3
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 3
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 7
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": true,
+        "player": "Philip Aukland",
+        "assist": null,
+        "playerIn": "Philip Aukland",
+        "playerOut": "Cheikh Diop",
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Philip Aukland (Aalesund) Substitution at 4'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Aalesund",
+        "isHome": true,
+        "player": "Marcus Haagensen Reed",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Marcus Haagensen Reed (Aalesund) Goal at 16'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Noah Sahsah",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Noah Sahsah (Rosenborg) Goal at 24'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Amin Chiakha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Amin Chiakha (Rosenborg) Goal at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": true,
+        "player": "Isak Gabriel Skotheim",
+        "assist": null,
+        "playerIn": "Isak Gabriel Skotheim",
+        "playerOut": "Marcus Haagensen Reed",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Isak Gabriel Skotheim (Aalesund) Substitution at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Mathias Kjølø",
+        "assist": null,
+        "playerIn": "Mathias Kjølø",
+        "playerOut": "Jonas Svensson",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Mathias Kjølø (Rosenborg) Substitution at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aalesund",
+        "isHome": true,
+        "player": "Mathias Christensen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Mathias Christensen (Aalesund) Yellow Card at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Tomas Nemcik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Tomas Nemcik (Rosenborg) Yellow Card at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Jonas Mortensen",
+        "assist": null,
+        "playerIn": "Jonas Mortensen",
+        "playerOut": "Tobias Solheim",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Jonas Mortensen (Rosenborg) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Jesper Reitan-Sunde",
+        "assist": null,
+        "playerIn": "Jesper Reitan-Sunde",
+        "playerOut": "Noah Sahsah",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Jesper Reitan-Sunde (Rosenborg) Substitution at 75'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Mathias Kjølø",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Mathias Kjølø (Rosenborg) Yellow Card at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": true,
+        "player": "Paul Ngongo",
+        "assist": null,
+        "playerIn": "Paul Ngongo",
+        "playerOut": "Elias Myrlid",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Paul Ngongo (Aalesund) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": true,
+        "player": "Jakob Nyland Orsahl",
+        "assist": null,
+        "playerIn": "Jakob Nyland Orsahl",
+        "playerOut": "Kristoffer Nessø",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Jakob Nyland Orsahl (Aalesund) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aalesund",
+        "isHome": true,
+        "player": "Mathias Krisetensen",
+        "assist": null,
+        "playerIn": "Mathias Krisetensen",
+        "playerOut": "Endre Osenbroch",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Mathias Krisetensen (Aalesund) Substitution at 86'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Mikkel Konradsen Ceïde",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Mikkel Konradsen Ceïde (Rosenborg) Yellow Card at 90'+1'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Dávid Duris",
+        "assist": null,
+        "playerIn": "Dávid Duris",
+        "playerOut": "Emil Konradsen Ceïde",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Dávid Duris (Rosenborg) Substitution at 90'+2'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Aalesund",
+        "isHome": true,
+        "player": "Marius Andresen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Marius Andresen (Aalesund) Goal at 90'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aalesund",
+        "isHome": true,
+        "player": "Philip Aukland",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Philip Aukland (Aalesund) Yellow Card at 90'+7'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.765Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.765Z"
 }

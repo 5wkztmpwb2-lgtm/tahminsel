@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.288Z",
+    "fetchedAt": "2026-11-30T05:51:01.557Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2922",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Brighton & Hove Albion",
+        "player": "Luka Vuskovic",
+        "playerId": "364962",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Costinha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Costinha (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Luka Vuskovic",
+        "assist": null,
+        "playerIn": "Luka Vuskovic",
+        "playerOut": "Lewis Dunk",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Luka Vuskovic replaces Lewis Dunk."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Jaouen Hadjam",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Jaouen Hadjam (Brighton and Hove Albion) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Malick Yalcouyé",
+        "assist": "Costinha",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Goal! Getafe 0, Brighton and Hove Albion 1. Malick Yalcouyé (Brighton and Hove Albion) header from the centre of the box to the top right corner. Assisted by Costinha with a headed pass."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Diego Gómez",
+        "assist": null,
+        "playerIn": "Diego Gómez",
+        "playerOut": "Pascal Gross",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Diego Gómez replaces Pascal Groß."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Maxim De Cuyper",
+        "assist": null,
+        "playerIn": "Maxim De Cuyper",
+        "playerOut": "Jaouen Hadjam",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Maxim De Cuyper replaces Jaouen Hadjam."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Getafe",
+        "isHome": true,
+        "player": "Enes Ünal",
+        "assist": null,
+        "playerIn": "Enes Ünal",
+        "playerOut": "Ramón Terrats",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Getafe. Enes Ünal replaces Ramón Terrats."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Getafe",
+        "isHome": true,
+        "player": "Francho Serrano",
+        "assist": null,
+        "playerIn": "Francho Serrano",
+        "playerOut": "Kiko Femenía",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Getafe. Francho Serrano replaces Kiko Femenía."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Getafe",
+        "isHome": true,
+        "player": "Mario Martín",
+        "assist": null,
+        "playerIn": "Mario Martín",
+        "playerOut": "Orel Mangala",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Getafe. Mario Martín replaces Orel Mangala."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Ibrahim Osman",
+        "assist": null,
+        "playerIn": "Ibrahim Osman",
+        "playerOut": "Olivier Boscagli",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Ibrahim Osman replaces Olivier Boscagli."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Michael Svoboda",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Michael Svoboda (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Georginio Rutter",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Georginio Rutter (Brighton and Hove Albion) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Getafe",
+        "isHome": true,
+        "player": "Borja Mayoral",
+        "assist": null,
+        "playerIn": "Borja Mayoral",
+        "playerOut": "Martín Satriano",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Getafe. Borja Mayoral replaces Martín Satriano."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Getafe",
+        "isHome": true,
+        "player": "Johan Mojica",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Johan Mojica (Getafe) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brighton & Hove Albion",
+        "isHome": false,
+        "player": "Matt O'Riley",
+        "assist": null,
+        "playerIn": "Matt O'Riley",
+        "playerOut": "Georginio Rutter",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Brighton and Hove Albion. Matt O'Riley replaces Georginio Rutter."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.557Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.557Z"
 }

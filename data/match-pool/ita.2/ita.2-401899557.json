@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.906Z",
+    "fetchedAt": "2026-11-30T05:50:56.906Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3988",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Sampdoria",
+        "player": "Francesco Conti",
+        "playerId": "150713",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sampdoria",
+        "isHome": false,
+        "player": "Gennaro Tutino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Gennaro Tutino (Sampdoria) Yellow Card at 19'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sampdoria",
+        "isHome": false,
+        "player": "Gennaro Tutino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Gennaro Tutino (Sampdoria) Goal at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Carrarese",
+        "isHome": true,
+        "player": "Tommaso Rubino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Tommaso Rubino (Carrarese) Yellow Card at 36'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sampdoria",
+        "isHome": false,
+        "player": "Lorenzo Mezzotero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Lorenzo Mezzotero (Sampdoria) Yellow Card at 41'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": true,
+        "player": "Giacomo Marconi",
+        "assist": null,
+        "playerIn": "Giacomo Marconi",
+        "playerOut": "Jacopo Martini",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Giacomo Marconi (Carrarese) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sampdoria",
+        "isHome": false,
+        "player": "Tjas Begic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Tjas Begic (Sampdoria) Yellow Card at 52'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sampdoria",
+        "isHome": false,
+        "player": "Francesco Conti",
+        "assist": null,
+        "playerIn": "Francesco Conti",
+        "playerOut": "Oliver Abildgaard",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Francesco Conti (Sampdoria) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": true,
+        "player": "Colin Dagba",
+        "assist": null,
+        "playerIn": "Colin Dagba",
+        "playerOut": "Fabio Ruggeri",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Colin Dagba (Carrarese) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": true,
+        "player": "Niccolò Belloni",
+        "assist": null,
+        "playerIn": "Niccolò Belloni",
+        "playerOut": "Nicholas Schiavi",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Niccolò Belloni (Carrarese) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": true,
+        "player": "Luka Topalovic",
+        "assist": null,
+        "playerIn": "Luka Topalovic",
+        "playerOut": "Tommaso Rubino",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Luka Topalovic (Carrarese) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sampdoria",
+        "isHome": false,
+        "player": "Bjorn Meijer",
+        "assist": null,
+        "playerIn": "Bjorn Meijer",
+        "playerOut": "Lorenzo Mezzotero",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Bjorn Meijer (Sampdoria) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sampdoria",
+        "isHome": false,
+        "player": "Yann Karamoh",
+        "assist": null,
+        "playerIn": "Yann Karamoh",
+        "playerOut": "Gennaro Tutino",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Yann Karamoh (Sampdoria) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Carrarese",
+        "isHome": true,
+        "player": "Moustapha Cissé",
+        "assist": null,
+        "playerIn": "Moustapha Cissé",
+        "playerOut": "Jonas Rouhi",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Moustapha Cissé (Carrarese) Substitution at 84'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sampdoria",
+        "isHome": false,
+        "player": "Yann Karamoh",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Yann Karamoh (Sampdoria) Yellow Card at 85'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.906Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.906Z"
 }

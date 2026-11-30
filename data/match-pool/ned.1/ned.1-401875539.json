@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.277Z",
+    "fetchedAt": "2026-11-30T05:50:51.874Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3735",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "PEC Zwolle",
+        "player": "Tobias Sommer",
+        "playerId": "313342",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Simon Graves",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Own Goal by Simon Graves, PEC Zwolle. Telstar 1, PEC Zwolle 0."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PEC Zwolle",
+        "isHome": false,
+        "player": "Dylan Mbayo",
+        "assist": "Simon Graves",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! Telstar 1, PEC Zwolle 1. Dylan Mbayo (PEC Zwolle) left footed shot from the right side of the box to the bottom left corner. Assisted by Simon Graves."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "PEC Zwolle",
+        "isHome": false,
+        "player": "Ibrahim Cissoko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Ibrahim Cissoko (PEC Zwolle) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PEC Zwolle",
+        "isHome": false,
+        "player": "Dylan Mbayo",
+        "assist": "Sydney van Hooijdonk",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Goal! Telstar 1, PEC Zwolle 2. Dylan Mbayo (PEC Zwolle) left footed shot from the centre of the box to the bottom right corner. Assisted by Sydney van Hooijdonk."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PEC Zwolle",
+        "isHome": false,
+        "player": "Ibrahim Cissoko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Goal! Telstar 1, PEC Zwolle 3. Ibrahim Cissoko (PEC Zwolle) left footed shot from the centre of the box to the high centre of the goal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Gerald Alders",
+        "assist": null,
+        "playerIn": "Gerald Alders",
+        "playerOut": "Gabi Caschili",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Telstar. Gerald Alders replaces Gabi Caschili."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Nökkvi Thórisson",
+        "assist": null,
+        "playerIn": "Nökkvi Thórisson",
+        "playerOut": "Emirhan Demircan",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Telstar. Nökkvi Thórisson replaces Emirhan Demircan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Jeff Hardeveld",
+        "assist": null,
+        "playerIn": "Jeff Hardeveld",
+        "playerOut": "Marvin Peersman",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Telstar. Jeff Hardeveld replaces Marvin Peersman."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": false,
+        "player": "Tijs Velthuis",
+        "assist": null,
+        "playerIn": "Tijs Velthuis",
+        "playerOut": "Ibrahim Cissoko",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Tijs Velthuis replaces Ibrahim Cissoko."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": false,
+        "player": "Olivier Aertssen",
+        "assist": null,
+        "playerIn": "Olivier Aertssen",
+        "playerOut": "Dylan Mbayo",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Olivier Aertssen replaces Dylan Mbayo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": false,
+        "player": "Thijs Oosting",
+        "assist": null,
+        "playerIn": "Thijs Oosting",
+        "playerOut": "Jan Bürger",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Thijs Oosting replaces Jan Bürger."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PEC Zwolle",
+        "isHome": false,
+        "player": "Gabriel Reiziger",
+        "assist": null,
+        "playerIn": "Gabriel Reiziger",
+        "playerOut": "Younes Namli",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, PEC Zwolle. Gabriel Reiziger replaces Younes Namli."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Telstar",
+        "isHome": true,
+        "player": "Rui Mendes",
+        "assist": null,
+        "playerIn": "Rui Mendes",
+        "playerOut": "Isaiah Ahmed",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Telstar. Rui Mendes replaces Isaiah Ahmed."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.940Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.874Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.874Z"
 }

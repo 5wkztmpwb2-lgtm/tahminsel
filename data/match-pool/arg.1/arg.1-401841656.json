@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.188Z",
+    "fetchedAt": "2026-11-30T05:51:05.884Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17702",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Talleres (Córdoba)",
+        "player": "Santiago Fernández",
+        "playerId": "358648",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Valentín Fascendini",
+        "assist": "Alejandro Galarza",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Deportivo Riestra 0, Talleres de Córdoba 1. Valentín Fascendini (Talleres de Córdoba) left footed shot from outside the box to the bottom right corner. Assisted by Matías Galarza."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo Riestra",
+        "isHome": true,
+        "player": "Milton Céliz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Milton Céliz (Deportivo Riestra) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo Riestra",
+        "isHome": true,
+        "player": "Juan Cruz Randazzo",
+        "assist": null,
+        "playerIn": "Juan Cruz Randazzo",
+        "playerOut": "Carlos Quintana",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Substitution, Deportivo Riestra. Juan Randazzo replaces Carlos Quintana."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo Riestra",
+        "isHome": true,
+        "player": "Gabriel Obredor",
+        "assist": null,
+        "playerIn": "Gabriel Obredor",
+        "playerOut": "Pedro Ramirez",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Substitution, Deportivo Riestra. Gabriel Obredor replaces Pedro Ramírez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Mateo Caceres",
+        "assist": null,
+        "playerIn": "Mateo Caceres",
+        "playerOut": "Rick",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Talleres de Córdoba. Mateo Cáceres replaces Rick."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Federico Fattori",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Federico Fattori (Talleres de Córdoba) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo Riestra",
+        "isHome": true,
+        "player": "Miguel Graneros",
+        "assist": null,
+        "playerIn": "Miguel Graneros",
+        "playerOut": "Alexander Díaz",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Deportivo Riestra. Agustín Graneros replaces Alexander Díaz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo Riestra",
+        "isHome": true,
+        "player": "Nicolás Benegas",
+        "assist": null,
+        "playerIn": "Nicolás Benegas",
+        "playerOut": "Alexander Díaz",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Deportivo Riestra. Nicolás Benegas replaces Braian Sánchez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Juan Sforza",
+        "assist": null,
+        "playerIn": "Juan Sforza",
+        "playerOut": "Federico Fattori",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Talleres de Córdoba. Juan Sforza replaces Federico Fattori."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Diego Valoyes",
+        "assist": null,
+        "playerIn": "Diego Valoyes",
+        "playerOut": "Valentin Depietri",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Talleres de Córdoba. Diego Valoyes replaces Valentín Depietri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Santiago Fernández",
+        "assist": null,
+        "playerIn": "Santiago Fernández",
+        "playerOut": "Valentín Fascendini",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Talleres de Córdoba. Santiago Fernández replaces Valentín Fascendini because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Mateo Caceres",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Goal! Deportivo Riestra 0, Talleres de Córdoba 2. Mateo Cáceres (Talleres de Córdoba) right footed shot from outside the box to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo Riestra",
+        "isHome": true,
+        "player": "Nicólas Watson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Nicólas Watson (Deportivo Riestra) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo Riestra",
+        "isHome": true,
+        "player": "Thiago Lauro",
+        "assist": null,
+        "playerIn": "Thiago Lauro",
+        "playerOut": "Nicólas Watson",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Deportivo Riestra. Thiago Lauro replaces Nicólas Watson."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Agustín Álvarez Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Goal! Deportivo Riestra 0, Talleres de Córdoba 3. Agustín Álvarez (Talleres de Córdoba) right footed shot from outside the box to the top right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Valentín Dávila",
+        "assist": null,
+        "playerIn": "Valentín Dávila",
+        "playerOut": "Agustín Álvarez Martínez",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Talleres de Córdoba. Valentín Dávila replaces Agustín Álvarez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo Riestra",
+        "isHome": true,
+        "player": "Miguel Graneros",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Agustín Graneros (Deportivo Riestra) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Talleres (Córdoba)",
+        "isHome": false,
+        "player": "Juan Sforza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Juan Sforza (Talleres de Córdoba) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.966Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.884Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.884Z"
 }

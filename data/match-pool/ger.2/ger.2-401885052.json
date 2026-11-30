@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.536Z",
+    "fetchedAt": "2026-11-30T05:50:51.573Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "130",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Dynamo Dresden",
+        "player": "Till Neininger",
+        "playerId": "389628",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Kaiserslautern",
+        "isHome": true,
+        "player": "Mario Sauer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Mario Sauer (Kaiserslautern) Goal at 6'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dynamo Dresden",
+        "isHome": false,
+        "player": "Ben Bobzien",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Ben Bobzien (Dynamo Dresden) Goal at 14'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dynamo Dresden",
+        "isHome": false,
+        "player": "Patrice Covic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Patrice Covic (Dynamo Dresden) Goal at 16'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kaiserslautern",
+        "isHome": true,
+        "player": "Paul Joly",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Paul Joly (Kaiserslautern) Yellow Card at 30'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Dresden",
+        "isHome": false,
+        "player": "Ahmet Muhamedbegovic",
+        "assist": null,
+        "playerIn": "Ahmet Muhamedbegovic",
+        "playerOut": "Nicolai Rapp",
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Ahmet Muhamedbegovic (Dynamo Dresden) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kaiserslautern",
+        "isHome": true,
+        "player": "Milos Lukovic",
+        "assist": null,
+        "playerIn": "Milos Lukovic",
+        "playerOut": "Naatan Skyttä",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Milos Lukovic (Kaiserslautern) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kaiserslautern",
+        "isHome": true,
+        "player": "Ivan Prtajin",
+        "assist": null,
+        "playerIn": "Ivan Prtajin",
+        "playerOut": "Maxwell Gyamfi",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Ivan Prtajin (Kaiserslautern) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Dresden",
+        "isHome": false,
+        "player": "Kennedy Okpala",
+        "assist": null,
+        "playerIn": "Kennedy Okpala",
+        "playerOut": "Ben Bobzien",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Kennedy Okpala (Dynamo Dresden) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Dresden",
+        "isHome": false,
+        "player": "Christoph Daferner",
+        "assist": null,
+        "playerIn": "Christoph Daferner",
+        "playerOut": "Vincent Vermeij",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Christoph Daferner (Dynamo Dresden) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Dresden",
+        "isHome": false,
+        "player": "Lukas Boeder",
+        "assist": null,
+        "playerIn": "Lukas Boeder",
+        "playerOut": "Tobias Raschl",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Lukas Boeder (Dynamo Dresden) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Dresden",
+        "isHome": false,
+        "player": "Kaan Inanoglu",
+        "assist": null,
+        "playerIn": "Kaan Inanoglu",
+        "playerOut": "Niklas Hauptmann",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Kaan Inanoglu (Dynamo Dresden) Substitution at 82'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Kaiserslautern",
+        "isHome": true,
+        "player": "Paul Joly",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Paul Joly (Kaiserslautern) Goal at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kaiserslautern",
+        "isHome": true,
+        "player": "Simon Asta",
+        "assist": null,
+        "playerIn": "Simon Asta",
+        "playerOut": "Paul Joly",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Simon Asta (Kaiserslautern) Substitution at 88'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.573Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.573Z"
 }

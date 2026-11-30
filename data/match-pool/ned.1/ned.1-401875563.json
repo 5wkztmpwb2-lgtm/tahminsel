@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.132Z",
+    "fetchedAt": "2026-11-30T05:51:06.232Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "146",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "NEC Nijmegen",
+        "player": "Tjaronn Chery",
+        "playerId": "116893",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 4
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "NEC Nijmegen",
+        "isHome": false,
+        "player": "Clement Bischoff",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Clement Bischoff (NEC) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Heerenveen",
+        "isHome": true,
+        "player": "Oliver Braude",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Oliver Braude (Heerenveen) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "NEC Nijmegen",
+        "isHome": false,
+        "player": "Bryan Linssen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Bryan Linssen (NEC) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Heerenveen",
+        "isHome": true,
+        "player": "Vasilios Zagaritis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Vasilios Zagaritis (Heerenveen) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Heerenveen",
+        "isHome": true,
+        "player": "Marcus Linday",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Marcus Linday (Heerenveen) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Heerenveen",
+        "isHome": true,
+        "player": "Ringo Meerveld",
+        "assist": null,
+        "playerIn": "Ringo Meerveld",
+        "playerOut": "Maxence Rivera",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Heerenveen. Ringo Meerveld replaces Maxence Rivera."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Heerenveen",
+        "isHome": true,
+        "player": "Dylan Vente",
+        "assist": "Levi Smans",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Goal! Heerenveen 1, NEC 0. Dylan Vente (Heerenveen) header from very close range to the centre of the goal. Assisted by Levi Smans."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": false,
+        "player": "Ayodele Thomas",
+        "assist": null,
+        "playerIn": "Ayodele Thomas",
+        "playerOut": "Clement Bischoff",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, NEC. Ayodele Thomas replaces Clement Bischoff."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": false,
+        "player": "Kaj Sierhuis",
+        "assist": null,
+        "playerIn": "Kaj Sierhuis",
+        "playerOut": "Perr Schuurs",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, NEC. Kaj Sierhuis replaces Perr Schuurs."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Heerenveen",
+        "isHome": true,
+        "player": "Dirk Proper",
+        "assist": null,
+        "playerIn": "Dirk Proper",
+        "playerOut": "Nolhan Courtens",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Heerenveen. Dirk Proper replaces Nolhan Courtens."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Heerenveen",
+        "isHome": true,
+        "player": "Luca Oyen",
+        "assist": null,
+        "playerIn": "Luca Oyen",
+        "playerOut": "Levi Smans",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Heerenveen. Luca Oyen replaces Levi Smans."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": false,
+        "player": "Gabi Brás",
+        "assist": null,
+        "playerIn": "Gabi Brás",
+        "playerOut": "Tobias Storm",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, NEC. Gabriel Brás replaces Tobias Storm."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "NEC Nijmegen",
+        "isHome": false,
+        "player": "Ayodele Thomas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Ayodele Thomas (NEC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": false,
+        "player": "Adam Tahaui",
+        "assist": null,
+        "playerIn": "Adam Tahaui",
+        "playerOut": "Kevin Kers",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, NEC. Adam Tahaui replaces Kevin Kers."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NEC Nijmegen",
+        "isHome": false,
+        "player": "Willum Thór Willumsson",
+        "assist": null,
+        "playerIn": "Willum Thór Willumsson",
+        "playerOut": "Jamiro Monteiro",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, NEC. Willum Willumsson replaces Jamiro Monteiro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Heerenveen",
+        "isHome": true,
+        "player": "Marko Farji",
+        "assist": null,
+        "playerIn": "Marko Farji",
+        "playerOut": "Jacob Trenskow",
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Substitution, Heerenveen. Marko Farji replaces Jacob Trenskow."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.966Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.232Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.232Z"
 }

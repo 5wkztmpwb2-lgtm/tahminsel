@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:27.639Z",
+    "fetchedAt": "2026-11-30T05:51:07.666Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "363",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Manchester United",
+        "player": "Joshua Zirkzee",
+        "playerId": "276327",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Morgan Rogers",
+        "assist": "Romeo Lavia",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Goal! Chelsea 1, Manchester United 0. Morgan Rogers (Chelsea) left footed shot from the centre of the box to the centre of the goal. Assisted by Roméo Lavia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Kobbie Mainoo",
+        "assist": null,
+        "playerIn": "Kobbie Mainoo",
+        "playerOut": "Carlos Baleba",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Kobbie Mainoo replaces Carlos Baleba."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Lisandro Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Lisandro Martínez (Manchester United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Lisandro Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Second yellow card to Lisandro Martínez (Manchester United) for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Cole Palmer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Goal! Chelsea 2, Manchester United 0. Cole Palmer (Chelsea) converts the penalty with a left footed shot to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Harry Maguire",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Harry Maguire (Manchester United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Mason Mount",
+        "assist": null,
+        "playerIn": "Mason Mount",
+        "playerOut": "Matheus Cunha",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Mason Mount replaces Matheus Cunha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Ayden Heaven",
+        "assist": null,
+        "playerIn": "Ayden Heaven",
+        "playerOut": "Andrey Santos",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Ayden Heaven replaces Andrey Santos."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Kobbie Mainoo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Kobbie Mainoo (Manchester United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Pep Chavarría",
+        "assist": null,
+        "playerIn": "Pep Chavarría",
+        "playerOut": "Marco Palestra",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Chelsea. Pep Chavarría replaces Marco Palestra."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Joshua Zirkzee",
+        "assist": null,
+        "playerIn": "Joshua Zirkzee",
+        "playerOut": "Amad Diallo",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Manchester United. Joshua Zirkzee replaces Amad Diallo because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Bryan Mbeumo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Bryan Mbeumo (Manchester United) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester United",
+        "isHome": false,
+        "player": "Joshua Zirkzee",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Joshua Zirkzee (Manchester United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Danny Welbeck",
+        "assist": null,
+        "playerIn": "Danny Welbeck",
+        "playerOut": "Moisés Caicedo",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Chelsea. Danny Welbeck replaces Moisés Caicedo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Valentín Barco",
+        "assist": null,
+        "playerIn": "Valentín Barco",
+        "playerOut": "Pedro Neto",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Chelsea. Valentín Barco replaces Pedro Neto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Malo Gusto",
+        "assist": null,
+        "playerIn": "Malo Gusto",
+        "playerOut": "Estêvão",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Chelsea. Malo Gusto replaces Estêvão."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Mike Penders",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Mike Penders (Chelsea) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Chelsea",
+        "isHome": true,
+        "player": "Geovany Quenda",
+        "assist": null,
+        "playerIn": "Geovany Quenda",
+        "playerOut": "Cole Palmer",
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Substitution, Chelsea. Geovany Quenda replaces Cole Palmer."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.971Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.666Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.666Z"
 }

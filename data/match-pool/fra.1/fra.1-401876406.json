@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.065Z",
+    "fetchedAt": "2026-11-30T05:50:57.559Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "169",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Lille",
+        "player": "Gaetan Perrin",
+        "playerId": "231778",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Soriba Diaoune",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Goal! Rennes 0, Lille 1. Soriba Diaoune (Lille) left footed shot from outside the box to the bottom left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Boulaye Dia",
+        "assist": "Abdelhamid Aït Boudlal",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Goal! Rennes 1, Lille 1. Boulaye Dia (Rennes) right footed shot from very close range to the top right corner. Assisted by Abdelhamid Aït Boudlal following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Calvin Verdonk",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Calvin Verdonk (Lille) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Romain Perraud",
+        "assist": null,
+        "playerIn": "Romain Perraud",
+        "playerOut": "Calvin Verdonk",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Lille. Romain Perraud replaces Calvin Verdonk."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Maurits Kjaergaard",
+        "assist": null,
+        "playerIn": "Maurits Kjaergaard",
+        "playerOut": "Nabil Bentaleb",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Lille. Maurits Kjærgaard replaces Nabil Bentaleb."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Mousa Al-Tamari",
+        "assist": null,
+        "playerIn": "Mousa Al-Tamari",
+        "playerOut": "Eliezer Mayenda",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Rennes. Mousa Al Tamari replaces Eliezer Mayenda."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Nathan Ngoy",
+        "assist": "Soriba Diaoune",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Goal! Rennes 1, Lille 2. Nathan Ngoy (Lille) left footed shot from outside the box to the bottom left corner. Assisted by Soriba Diaoune."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Maurits Kjaergaard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Maurits Kjærgaard (Lille) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Dilane Bakwa",
+        "assist": null,
+        "playerIn": "Dilane Bakwa",
+        "playerOut": "Ethan Mbappé",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Lille. Dilane Bakwa replaces Ethan Mbappé."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Issa Soumaré",
+        "assist": null,
+        "playerIn": "Issa Soumaré",
+        "playerOut": "Boulaye Dia",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Rennes. Issa Soumaré replaces Boulaye Dia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Djaoui Cissé",
+        "assist": null,
+        "playerIn": "Djaoui Cissé",
+        "playerOut": "Mahdi Camara",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Rennes. Djaoui Cissé replaces Mahdi Camara."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Ludovic Blas",
+        "assist": null,
+        "playerIn": "Ludovic Blas",
+        "playerOut": "Adrien Thomasson",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Rennes. Ludovic Blas replaces Adrien Thomasson."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Nathan Ngoy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Nathan Ngoy (Lille) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stade Rennais",
+        "isHome": true,
+        "player": "Sebastian Szymanski",
+        "assist": null,
+        "playerIn": "Sebastian Szymanski",
+        "playerOut": "Gonçalo Oliveira",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Rennes. Sebastian Szymanski replaces Gonçalo Oliveira."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Isaac Cossier",
+        "assist": null,
+        "playerIn": "Isaac Cossier",
+        "playerOut": "Ngal'ayel Mukau",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Lille. Isaac Cossier replaces Ngal'ayel Mukau."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lille",
+        "isHome": false,
+        "player": "Olivier Giroud",
+        "assist": null,
+        "playerIn": "Olivier Giroud",
+        "playerOut": "Hákon Haraldsson",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Lille. Olivier Giroud replaces Hákon Haraldsson."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.951Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.559Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.559Z"
 }

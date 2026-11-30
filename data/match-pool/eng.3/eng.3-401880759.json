@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.106Z",
+    "fetchedAt": "2026-11-30T05:51:07.778Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "307",
@@ -539,9 +541,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Reading",
+        "player": "Jack Stephens",
+        "playerId": "152475",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Plymouth Argyle",
+        "isHome": true,
+        "player": "Will Evans",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Will Evans (Plymouth Argyle) Yellow Card at 25'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Reading",
+        "isHome": false,
+        "player": "Daniel Kyerewaa",
+        "assist": null,
+        "playerIn": "Daniel Kyerewaa",
+        "playerOut": "Randell Williams",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Daniel Kyerewaa (Reading) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Reading",
+        "isHome": false,
+        "player": "Jack Marriott",
+        "assist": null,
+        "playerIn": "Jack Marriott",
+        "playerOut": "Jamie Reid",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Jack Marriott (Reading) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Plymouth Argyle",
+        "isHome": true,
+        "player": "Oliver Irow",
+        "assist": null,
+        "playerIn": "Oliver Irow",
+        "playerOut": "Xavier Amaechi",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Oliver Irow (Plymouth Argyle) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Plymouth Argyle",
+        "isHome": true,
+        "player": "Malachi Boateng",
+        "assist": null,
+        "playerIn": "Malachi Boateng",
+        "playerOut": "Tyreeq Bakinson",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Malachi Boateng (Plymouth Argyle) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Plymouth Argyle",
+        "isHome": true,
+        "player": "Mathias Ross",
+        "assist": null,
+        "playerIn": "Mathias Ross",
+        "playerOut": "Julio Pleguezuelo",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Mathias Ross (Plymouth Argyle) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Reading",
+        "isHome": false,
+        "player": "Jacob Brown",
+        "assist": null,
+        "playerIn": "Jacob Brown",
+        "playerOut": "Joshua Stokes",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Jacob Brown (Reading) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Reading",
+        "isHome": false,
+        "player": "Hayden Roberts",
+        "assist": null,
+        "playerIn": "Hayden Roberts",
+        "playerOut": "Josh Knight",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Hayden Roberts (Reading) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Reading",
+        "isHome": false,
+        "player": "Jeriel Dorsett",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Jeriel Dorsett (Reading) Yellow Card at 90'+1'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Reading",
+        "isHome": false,
+        "player": "Kyreece Lisbie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Kyreece Lisbie (Reading) Yellow Card at 90'+1'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Reading",
+        "isHome": false,
+        "player": "Andy Rinomhota",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Andy Rinomhota (Reading) Yellow Card at 90'+4'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.971Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.778Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.778Z"
 }

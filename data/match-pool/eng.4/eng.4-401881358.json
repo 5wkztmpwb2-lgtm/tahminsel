@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.749Z",
+    "fetchedAt": "2026-11-30T05:50:49.501Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2594",
@@ -539,9 +541,211 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Barnet",
+        "player": "Myles Kenlock",
+        "playerId": "224085",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Kai Jennings",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Kai Jennings (Crawley Town) Yellow Card at 43'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Stephen Duke-McKenna",
+        "assist": null,
+        "playerIn": "Stephen Duke-McKenna",
+        "playerOut": "Dylan Morgan",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Stephen Duke-McKenna (Crawley Town) Substitution at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Charlie Barker",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Charlie Barker (Crawley Town) Yellow Card at 61'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Kellan Gordon",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Kellan Gordon (Crawley Town) Yellow Card at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Ade Adeyemo",
+        "assist": null,
+        "playerIn": "Ade Adeyemo",
+        "playerOut": "Kellan Gordon",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Ade Adeyemo (Crawley Town) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Crawley Town",
+        "isHome": true,
+        "player": "Osman Kamara",
+        "assist": null,
+        "playerIn": "Osman Kamara",
+        "playerOut": "Danilo Orsi-Dadomo",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Osman Kamara (Crawley Town) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barnet",
+        "isHome": false,
+        "player": "Damola Ajayi",
+        "assist": null,
+        "playerIn": "Damola Ajayi",
+        "playerOut": "Charlie Lakin",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Damola Ajayi (Barnet) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barnet",
+        "isHome": false,
+        "player": "Bright Siaw",
+        "assist": null,
+        "playerIn": "Bright Siaw",
+        "playerOut": "Kane Smith",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Bright Siaw (Barnet) Substitution at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Barnet",
+        "isHome": false,
+        "player": "Bright Siaw",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Bright Siaw (Barnet) Yellow Card at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.934Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.501Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.501Z"
 }

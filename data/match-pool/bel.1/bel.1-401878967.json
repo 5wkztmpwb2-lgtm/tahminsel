@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.067Z",
+    "fetchedAt": "2026-11-30T05:51:02.264Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "5786",
@@ -539,9 +541,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "KV Mechelen",
+        "player": "Massimo Decoene",
+        "playerId": "346146",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Matthew Anderson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Matthew Anderson (KV Kortrijk) Yellow Card at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KV Mechelen",
+        "isHome": false,
+        "player": "Mike Eerdhuijzen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Mike Eerdhuijzen (KV Mechelen) Yellow Card at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Axel Drouhin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Axel Drouhin (KV Kortrijk) Yellow Card at 30'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Thierry Ambrose",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Thierry Ambrose (KV Kortrijk) Goal at 53'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KV Mechelen",
+        "isHome": false,
+        "player": "Thérence Koudou",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Thérence Koudou (KV Mechelen) Yellow Card at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Mechelen",
+        "isHome": false,
+        "player": "Cedric Jan Van Meirvenne",
+        "assist": null,
+        "playerIn": "Cedric Jan Van Meirvenne",
+        "playerOut": "Benito Raman",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Cedric Jan Van Meirvenne (KV Mechelen) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Mechelen",
+        "isHome": false,
+        "player": "Dennis Praet",
+        "assist": null,
+        "playerIn": "Dennis Praet",
+        "playerOut": "Marco Decherf",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Dennis Praet (KV Mechelen) Substitution at 59'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "James Willy Ndjeungoue",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "James Willy Ndjeungoue (KV Kortrijk) Red Card at 66'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "KV Mechelen",
+        "isHome": false,
+        "player": "Myron van Brederode",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Myron van Brederode (KV Mechelen) Goal at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Boris Lambert",
+        "assist": null,
+        "playerIn": "Boris Lambert",
+        "playerOut": "Shandre Campbell",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Boris Lambert (KV Kortrijk) Substitution at 69'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Mohamed Fofana",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Mohamed Fofana (KV Kortrijk) Yellow Card at 71'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "KV Mechelen",
+        "isHome": false,
+        "player": "Mohamed Fofana",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Mohamed Fofana (KV Kortrijk) Own Goal at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Jellert Van Landschoot",
+        "assist": null,
+        "playerIn": "Jellert Van Landschoot",
+        "playerOut": "Thierry Ambrose",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Jellert Van Landschoot (KV Kortrijk) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Sixtus Ogbuehi",
+        "assist": null,
+        "playerIn": "Sixtus Ogbuehi",
+        "playerOut": "Goduine Koyalipou",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Sixtus Ogbuehi (KV Kortrijk) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Rok Storman",
+        "assist": null,
+        "playerIn": "Rok Storman",
+        "playerOut": "Brecht Dejaegere",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Rok Storman (KV Kortrijk) Substitution at 79'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Rok Storman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Rok Storman (KV Kortrijk) Yellow Card at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Mechelen",
+        "isHome": false,
+        "player": "Halil Özdemir",
+        "assist": null,
+        "playerIn": "Halil Özdemir",
+        "playerOut": "Malcolm Bendele Lohunanu-Mbasi",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Halil Özdemir (KV Mechelen) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Mechelen",
+        "isHome": false,
+        "player": "Luc Marijnissen",
+        "assist": null,
+        "playerIn": "Luc Marijnissen",
+        "playerOut": "Mike Eerdhuijzen",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Luc Marijnissen (KV Mechelen) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "KV Kortrijk",
+        "isHome": true,
+        "player": "Nayel Mehssatou Sepúlveda",
+        "assist": null,
+        "playerIn": "Nayel Mehssatou Sepúlveda",
+        "playerOut": "Harrison Murray-Campbell",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Nayel Mehssatou Sepúlveda (KV Kortrijk) Substitution at 86'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "KV Mechelen",
+        "isHome": false,
+        "player": "Boris Lambert",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Boris Lambert (KV Kortrijk) Own Goal at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.264Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.264Z"
 }

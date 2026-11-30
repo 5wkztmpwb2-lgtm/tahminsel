@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.166Z",
+    "fetchedAt": "2026-11-30T05:51:07.613Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20983",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Girona",
+        "player": "Portu",
+        "playerId": "152166",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Girona",
+        "isHome": false,
+        "player": "David López",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "David López (Girona) Red Card at 15'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Girona",
+        "isHome": false,
+        "player": "Abdul Mumin",
+        "assist": null,
+        "playerIn": "Abdul Mumin",
+        "playerOut": "Unai Hernandez",
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Abdul Mumin (Girona) Substitution at 21'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Iñaki Rupérez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Iñaki Rupérez (Real Sociedad II) Yellow Card at 32'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Alex Lebarbier",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Alex Lebarbier (Real Sociedad II) Yellow Card at 36'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Girona",
+        "isHome": false,
+        "player": "Oleksandr Pishchur",
+        "assist": null,
+        "playerIn": "Oleksandr Pishchur",
+        "playerOut": "Vladyslav Vanat",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Oleksandr Pishchur (Girona) Substitution at 57'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Javier Soroeta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Javier Soroeta (Real Sociedad II) Yellow Card at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Gorka Carrera",
+        "assist": null,
+        "playerIn": "Gorka Carrera",
+        "playerOut": "Arkaitz Mariezkurrena",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Gorka Carrera (Real Sociedad II) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Jon Eceizabarrena",
+        "assist": null,
+        "playerIn": "Jon Eceizabarrena",
+        "playerOut": "Javier Soroeta",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Jon Eceizabarrena (Real Sociedad II) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Ibai Aguirre",
+        "assist": null,
+        "playerIn": "Ibai Aguirre",
+        "playerOut": "Alex Marchal",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Ibai Aguirre (Real Sociedad II) Substitution at 62'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Ibai Aguirre",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Ibai Aguirre (Real Sociedad II) Yellow Card at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Girona",
+        "isHome": false,
+        "player": "Lancinet Kourouma",
+        "assist": null,
+        "playerIn": "Lancinet Kourouma",
+        "playerOut": "Izan González",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Lancinet Kourouma (Girona) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Girona",
+        "isHome": false,
+        "player": "Alejandro Francés",
+        "assist": null,
+        "playerIn": "Alejandro Francés",
+        "playerOut": "Mateu Morey",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Alejandro Francés (Girona) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Girona",
+        "isHome": false,
+        "player": "Portu",
+        "assist": null,
+        "playerIn": "Portu",
+        "playerOut": "Yáser Asprilla",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Portu (Girona) Substitution at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Girona",
+        "isHome": false,
+        "player": "Abdul Mumin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Abdul Mumin (Girona) Yellow Card at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Unax Larrañaga",
+        "assist": null,
+        "playerIn": "Unax Larrañaga",
+        "playerOut": "Kazunari Kita",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Unax Larrañaga (Real Sociedad II) Substitution at 85'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Lander Astiazarán",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Lander Astiazarán (Real Sociedad II) Goal at 86'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Daniel Díaz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Daniel Díaz (Real Sociedad II) Yellow Card at 88'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad II",
+        "isHome": true,
+        "player": "Gorka Carrera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Gorka Carrera (Real Sociedad II) Yellow Card at 90'+5'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.613Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.613Z"
 }

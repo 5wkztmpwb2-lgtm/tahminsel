@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.875Z",
+    "fetchedAt": "2026-11-30T05:51:01.770Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "89",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Lyon",
+        "player": "Justin Bengui Joao",
+        "playerId": "362971",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Real Sociedad",
+        "isHome": true,
+        "player": "Orri Óskarsson",
+        "assist": "Ander Barrenetxea",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Goal! Real Sociedad 1, Lyon 0. Orri Óskarsson (Real Sociedad) header from very close range to the centre of the goal. Assisted by Ander Barrenetxea with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyon",
+        "isHome": false,
+        "player": "Kail Boudache",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Kaïl Boudache (Lyon) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad",
+        "isHome": true,
+        "player": "Jon Martín",
+        "assist": null,
+        "playerIn": "Jon Martín",
+        "playerOut": "Mamadou Sarr",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Real Sociedad. Jon Martín replaces Mamadou Sarr."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Lyon",
+        "isHome": false,
+        "player": "Corentin Tolisso",
+        "assist": "Tanner Tessmann",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Goal! Real Sociedad 1, Lyon 1. Corentin Tolisso (Lyon) left footed shot from the centre of the box to the centre of the goal. Assisted by Tanner Tessmann with a through ball."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad",
+        "isHome": true,
+        "player": "Gonçalo Guedes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Gonçalo Guedes (Real Sociedad) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad",
+        "isHome": true,
+        "player": "Job Ochieng",
+        "assist": null,
+        "playerIn": "Job Ochieng",
+        "playerOut": "Gonçalo Guedes",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Real Sociedad. Job Ochieng replaces Gonçalo Guedes."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": false,
+        "player": "Julien Duranville",
+        "assist": null,
+        "playerIn": "Julien Duranville",
+        "playerOut": "Keito Nakamura",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Lyon. Julien Duranville replaces Keito Nakamura."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": false,
+        "player": "Noah Nartey",
+        "assist": null,
+        "playerIn": "Noah Nartey",
+        "playerOut": "Mads Bidstrup",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Lyon. Noah Nartey replaces Mads Bidstrup."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad",
+        "isHome": true,
+        "player": "Ander Barrenetxea",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Ander Barrenetxea (Real Sociedad) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad",
+        "isHome": true,
+        "player": "Luka Sucic",
+        "assist": null,
+        "playerIn": "Luka Sucic",
+        "playerOut": "Orri Óskarsson",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Real Sociedad. Luka Sucic replaces Orri Óskarsson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Real Sociedad",
+        "isHome": true,
+        "player": "Pablo Marín",
+        "assist": null,
+        "playerIn": "Pablo Marín",
+        "playerOut": "Ander Barrenetxea",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Real Sociedad. Pablo Marín replaces Ander Barrenetxea."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyon",
+        "isHome": false,
+        "player": "Julien Duranville",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Julien Duranville (Lyon) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyon",
+        "isHome": false,
+        "player": "Dominik Greif",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Dominik Greif (Lyon) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Real Sociedad",
+        "isHome": true,
+        "player": "Yangel Herrera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Yangel Herrera (Real Sociedad) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": false,
+        "player": "Nicolás Tagliafico",
+        "assist": null,
+        "playerIn": "Nicolás Tagliafico",
+        "playerOut": "Kail Boudache",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Lyon. Nicolás Tagliafico replaces Kaïl Boudache."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lyon",
+        "isHome": false,
+        "player": "Alejandro Rodríguez",
+        "assist": null,
+        "playerIn": "Alejandro Rodríguez",
+        "playerOut": "Khalis Merah",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Lyon. Alejandro Gomes Rodríguez replaces Khalis Merah."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lyon",
+        "isHome": false,
+        "player": "Abner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Abner Vinícius (Lyon) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.770Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.770Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.522Z",
+    "fetchedAt": "2026-11-30T05:51:06.972Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "400",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "AFC Wimbledon",
+        "player": "Callum Maycock",
+        "playerId": "241311",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AFC Wimbledon",
+        "isHome": false,
+        "player": "Jayden Stockley",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Jayden Stockley (AFC Wimbledon) Goal at 47'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stockport County",
+        "isHome": true,
+        "player": "Jason Adigun",
+        "assist": null,
+        "playerIn": "Jason Adigun",
+        "playerOut": "Oliver Norwood",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Jason Adigun (Stockport County) Substitution at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stockport County",
+        "isHome": true,
+        "player": "Mikael Mandron",
+        "assist": null,
+        "playerIn": "Mikael Mandron",
+        "playerOut": "Joshua Dacres-Cogley",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Mikael Mandron (Stockport County) Substitution at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Stockport County",
+        "isHome": true,
+        "player": "Eoghan O'Connell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Eoghan O'Connell (Stockport County) Yellow Card at 60'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Stockport County",
+        "isHome": true,
+        "player": "Jack Diamond",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Jack Diamond (Stockport County) Goal at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stockport County",
+        "isHome": true,
+        "player": "Harry Wood",
+        "assist": null,
+        "playerIn": "Harry Wood",
+        "playerOut": "Benoný Andrésson",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Harry Wood (Stockport County) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Wimbledon",
+        "isHome": false,
+        "player": "Isaac Ogundere",
+        "assist": null,
+        "playerIn": "Isaac Ogundere",
+        "playerOut": "Harry Cornick",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Isaac Ogundere (AFC Wimbledon) Substitution at 70'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Stockport County",
+        "isHome": true,
+        "player": "Ethan Ennis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Ethan Ennis (Stockport County) Goal at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AFC Wimbledon",
+        "isHome": false,
+        "player": "Jayden Stockley",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Jayden Stockley (AFC Wimbledon) Yellow Card at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Wimbledon",
+        "isHome": false,
+        "player": "Callum Maycock",
+        "assist": null,
+        "playerIn": "Callum Maycock",
+        "playerOut": "James Tilley",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Callum Maycock (AFC Wimbledon) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Wimbledon",
+        "isHome": false,
+        "player": "Zack Nelson",
+        "assist": null,
+        "playerIn": "Zack Nelson",
+        "playerOut": "Myles Hippolyte",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Zack Nelson (AFC Wimbledon) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Wimbledon",
+        "isHome": false,
+        "player": "Steven Sessegnon",
+        "assist": null,
+        "playerIn": "Steven Sessegnon",
+        "playerOut": "Andy Yiadom",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Steven Sessegnon (AFC Wimbledon) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stockport County",
+        "isHome": true,
+        "player": "Ryan Glover",
+        "assist": null,
+        "playerIn": "Ryan Glover",
+        "playerOut": "Ethan Ennis",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Ryan Glover (Stockport County) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Stockport County",
+        "isHome": true,
+        "player": "Ben Osborn",
+        "assist": null,
+        "playerIn": "Ben Osborn",
+        "playerOut": "Jack Diamond",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Ben Osborn (Stockport County) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AFC Wimbledon",
+        "isHome": false,
+        "player": "Harry Hedges",
+        "assist": null,
+        "playerIn": "Harry Hedges",
+        "playerOut": "Alistair Smith",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Harry Hedges (AFC Wimbledon) Substitution at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.972Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.972Z"
 }

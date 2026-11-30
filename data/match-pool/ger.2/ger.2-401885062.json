@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.389Z",
+    "fetchedAt": "2026-11-30T05:50:57.886Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "121",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Karlsruher SC",
+        "player": "Danyal Zor",
+        "playerId": "411442",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfL Bochum",
+        "isHome": true,
+        "player": "Christian Rasmussen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Christian Rasmussen (VfL Bochum) Goal at 6'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Karlsruher SC",
+        "isHome": false,
+        "player": "Kevin Wiethaup",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Kevin Wiethaup (Karlsruher SC) Goal at 8'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Karlsruher SC",
+        "isHome": false,
+        "player": "Santeri Vaananen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Santeri Vaananen (Karlsruher SC) Yellow Card at 30'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Karlsruher SC",
+        "isHome": false,
+        "player": "Tim Civeja",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Tim Civeja (Karlsruher SC) Goal at 50'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfL Bochum",
+        "isHome": true,
+        "player": "Philipp Hofmann",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Philipp Hofmann (VfL Bochum) Goal at 53'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Bochum",
+        "isHome": true,
+        "player": "Koji Miyoshi",
+        "assist": null,
+        "playerIn": "Koji Miyoshi",
+        "playerOut": "Jarne Steuckers",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Koji Miyoshi (VfL Bochum) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Karlsruher SC",
+        "isHome": false,
+        "player": "Viktor Bergh",
+        "assist": null,
+        "playerIn": "Viktor Bergh",
+        "playerOut": "Deniz Ofli",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Viktor Bergh (Karlsruher SC) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Karlsruher SC",
+        "isHome": false,
+        "player": "Noel Eichinger",
+        "assist": null,
+        "playerIn": "Noel Eichinger",
+        "playerOut": "Tim Civeja",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Noel Eichinger (Karlsruher SC) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Bochum",
+        "isHome": true,
+        "player": "Gerrit Holtmann",
+        "assist": null,
+        "playerIn": "Gerrit Holtmann",
+        "playerOut": "Berkan Taz",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Gerrit Holtmann (VfL Bochum) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Bochum",
+        "isHome": true,
+        "player": "Charlie Patino",
+        "assist": null,
+        "playerIn": "Charlie Patino",
+        "playerOut": "Tom Meyer",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Charlie Patino (VfL Bochum) Substitution at 75'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfL Bochum",
+        "isHome": true,
+        "player": "Sean Klaiber",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Sean Klaiber (VfL Bochum) Yellow Card at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Karlsruher SC",
+        "isHome": false,
+        "player": "Danyal Zor",
+        "assist": null,
+        "playerIn": "Danyal Zor",
+        "playerOut": "Kevin Wiethaup",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Danyal Zor (Karlsruher SC) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Karlsruher SC",
+        "isHome": false,
+        "player": "Louey Farhat",
+        "assist": null,
+        "playerIn": "Louey Farhat",
+        "playerOut": "Shio Fukuda",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Louey Farhat (Karlsruher SC) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Bochum",
+        "isHome": true,
+        "player": "Mansour Ouro-Tagba",
+        "assist": null,
+        "playerIn": "Mansour Ouro-Tagba",
+        "playerOut": "Mats Pannewig",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Mansour Ouro-Tagba (VfL Bochum) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Karlsruher SC",
+        "isHome": false,
+        "player": "Helintón",
+        "assist": null,
+        "playerIn": "Helintón",
+        "playerOut": "Sandro Tremoulet",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Helintón (Karlsruher SC) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfL Bochum",
+        "isHome": true,
+        "player": "Lasse Isbruch",
+        "assist": null,
+        "playerIn": "Lasse Isbruch",
+        "playerOut": "Christian Rasmussen",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Lasse Isbruch (VfL Bochum) Substitution at 89'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "VfL Bochum",
+        "isHome": true,
+        "player": "Philipp Hofmann",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Philipp Hofmann (VfL Bochum) Goal at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.954Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.886Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.886Z"
 }

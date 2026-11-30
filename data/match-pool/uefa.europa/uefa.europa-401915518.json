@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.467Z",
+    "fetchedAt": "2026-11-30T05:50:48.476Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "11706",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Benfica",
+        "player": "Samuel Soares",
+        "playerId": "307631",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Patrik Hrosovský",
+        "assist": "Lukás Cerv",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Goal! Viktoria Plzen 1, Benfica 0. Patrik Hrosovsky (Viktoria Plzen) right footed shot from the right side of the box to the bottom left corner. Assisted by Lukás Cerv."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Prince Adu",
+        "assist": "Christophe Kabongo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Goal! Viktoria Plzen 2, Benfica 0. Prince Adu (Viktoria Plzen) right footed shot from the centre of the box to the bottom right corner. Assisted by Christophe Kabongo."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Christophe Kabongo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Goal! Viktoria Plzen 3, Benfica 0. Christophe Kabongo (Viktoria Plzen) right footed shot from the centre of the box to the top right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Georgiy Sudakov",
+        "assist": null,
+        "playerIn": "Georgiy Sudakov",
+        "playerOut": "Enzo Barrenechea",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Benfica. Heorhiy Sudakov replaces Enzo Barrenechea."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Christophe Kabongo",
+        "assist": "Patrik Hrosovský",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "46'",
+        "period": 2,
+        "text": "Goal! Viktoria Plzen 4, Benfica 0. Christophe Kabongo (Viktoria Plzen) right footed shot from the centre of the box to the centre of the goal. Assisted by Patrik Hrosovsky following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "João Palhinha",
+        "assist": null,
+        "playerIn": "João Palhinha",
+        "playerOut": "Manu Silva",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Benfica. João Palhinha replaces Manu Silva."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Andreas Schjelderup",
+        "assist": null,
+        "playerIn": "Andreas Schjelderup",
+        "playerOut": "Rafa Silva",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Benfica. Andreas Schjelderup replaces Rafa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Claudio Echeverri",
+        "assist": null,
+        "playerIn": "Claudio Echeverri",
+        "playerOut": "Dodi Lukébakio",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Benfica. Claudio Echeverri replaces Dodi Lukébakio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Denis Visinský",
+        "assist": null,
+        "playerIn": "Denis Visinský",
+        "playerOut": "Amar Memic",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Viktoria Plzen. Denis Visinsky replaces Amar Memic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Stefan Pirgic",
+        "assist": null,
+        "playerIn": "Stefan Pirgic",
+        "playerOut": "Lukás Cerv",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Viktoria Plzen. Stefan Pirgic replaces Lukás Cerv."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Tomás Ladra",
+        "assist": null,
+        "playerIn": "Tomás Ladra",
+        "playerOut": "Christophe Kabongo",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Viktoria Plzen. Tomás Ladra replaces Christophe Kabongo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Matej Vydra",
+        "assist": null,
+        "playerIn": "Matej Vydra",
+        "playerOut": "Prince Adu",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Viktoria Plzen. Matej Vydra replaces Prince Adu."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Adam Gabriel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Adam Gabriel (Viktoria Plzen) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Andreas Schjelderup",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Andreas Schjelderup (Benfica) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Viktoria Plzen",
+        "isHome": true,
+        "player": "Alexandr Sojka",
+        "assist": null,
+        "playerIn": "Alexandr Sojka",
+        "playerOut": "Patrik Hrosovský",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Viktoria Plzen. Alexandr Sojka replaces Patrik Hrosovsky."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Benfica",
+        "isHome": false,
+        "player": "Jhon Durán",
+        "assist": null,
+        "playerIn": "Jhon Durán",
+        "playerOut": "Vangelis Pavlidis",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Benfica. Jhon Durán replaces Vangelis Pavlidis."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.930Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.476Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.476Z"
 }

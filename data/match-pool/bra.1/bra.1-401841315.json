@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.194Z",
+    "fetchedAt": "2026-11-30T05:50:54.879Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3456",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Santos",
+        "player": "Igor",
+        "playerId": "235894",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Coritiba",
+        "isHome": true,
+        "player": "Thiago Santos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Thiago Santos (Coritiba) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Coritiba",
+        "isHome": true,
+        "player": "Nicolás Fonseca",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Nicolás Fonseca (Coritiba) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Coritiba",
+        "isHome": true,
+        "player": "Sebastián Gómez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Sebastián Gómez (Coritiba) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Rodinei",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Rodinei (Santos) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Coritiba",
+        "isHome": true,
+        "player": "Brian Ocampo",
+        "assist": null,
+        "playerIn": "Brian Ocampo",
+        "playerOut": "Nicolás Fonseca",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Coritiba. Brian Ocampo replaces Nicolás Fonseca."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Coritiba",
+        "isHome": true,
+        "player": "Richard",
+        "assist": null,
+        "playerIn": "Richard",
+        "playerOut": "Thiago Santos",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Coritiba. Richard replaces Thiago Santos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Rony",
+        "assist": null,
+        "playerIn": "Rony",
+        "playerOut": "Philippe Coutinho",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Santos. Rony replaces Philippe Coutinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Coritiba",
+        "isHome": true,
+        "player": "Paulo Roberto",
+        "assist": null,
+        "playerIn": "Paulo Roberto",
+        "playerOut": "Pedro Rocha",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Coritiba. Paulo Roberto replaces Pedro Rocha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Coritiba",
+        "isHome": true,
+        "player": "Vini Paulista",
+        "assist": null,
+        "playerIn": "Vini Paulista",
+        "playerOut": "Sebastián Gómez",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Coritiba. Vini Paulista replaces Sebastián Gómez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Gustavo Henrique",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Gustavo Henrique (Santos) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Christian Oliva",
+        "assist": null,
+        "playerIn": "Christian Oliva",
+        "playerOut": "Arthur",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Santos. Christian Oliva replaces Arthur."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Benjamín Rollheiser",
+        "assist": null,
+        "playerIn": "Benjamín Rollheiser",
+        "playerOut": "Everton",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Santos. Benjamín Rollheiser replaces Everton."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Gabriel Barbosa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Goal! Coritiba 0, Santos 1. Gabriel Barbosa (Santos) left footed shot from very close range to the centre of the goal following a fast break.Goal awarded following VAR Review."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Santos",
+        "isHome": false,
+        "player": "Thaciano",
+        "assist": null,
+        "playerIn": "Thaciano",
+        "playerOut": "Gabriel Barbosa",
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Substitution, Santos. Thaciano replaces Gabriel Barbosa."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Coritiba",
+        "isHome": true,
+        "player": "Jacy Maranhão",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Jacy (Coritiba) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Coritiba",
+        "isHome": true,
+        "player": "Brian Ocampo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Brian Ocampo (Coritiba) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.946Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.879Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.879Z"
 }

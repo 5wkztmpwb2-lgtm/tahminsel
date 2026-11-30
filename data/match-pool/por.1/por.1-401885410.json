@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.646Z",
+    "fetchedAt": "2026-11-30T05:51:04.549Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "15784",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "C.D. Nacional",
+        "player": "Daniel Júnior",
+        "playerId": "335241",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Pablo Gozálbez",
+        "assist": null,
+        "playerIn": "Pablo Gozálbez",
+        "playerOut": "Taichi Fukui",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Arouca. Pablo Gozálbez replaces Taichi Fukui."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Tiago Esgaio",
+        "assist": "Näis Djouahra",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Goal! Arouca 1, CD Nacional 0. Tiago Esgaio (Arouca) header from the centre of the box to the high centre of the goal. Assisted by Naïs Djouahra with a cross following a set piece situation."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": false,
+        "player": "Matchoi Djoló",
+        "assist": null,
+        "playerIn": "Matchoi Djoló",
+        "playerOut": "Stavros Gavriel",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Matchoi Djaló replaces Stavros Gavriel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": false,
+        "player": "Danel Dongmo",
+        "assist": null,
+        "playerIn": "Danel Dongmo",
+        "playerOut": "Chiheb Labidi",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Danel Dongmo replaces Chiheb Laabidi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": false,
+        "player": "Pablo Ruan",
+        "assist": null,
+        "playerIn": "Pablo Ruan",
+        "playerOut": "Njoya Kader",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Pablo Ruan replaces Abdel Njoya."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Dylan Nandín",
+        "assist": null,
+        "playerIn": "Dylan Nandín",
+        "playerOut": "Barbero",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Arouca. Dylan Nandín replaces Barbero."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "C.D. Nacional",
+        "isHome": false,
+        "player": "Matchoi Djoló",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Matchoi Djaló (CD Nacional) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Lee Hyun-Ju",
+        "assist": null,
+        "playerIn": "Lee Hyun-Ju",
+        "playerOut": "Mateo Flores",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Arouca. Lee Hyun-Ju replaces Mateo Flores."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Brian Mansilla",
+        "assist": null,
+        "playerIn": "Brian Mansilla",
+        "playerOut": "Alfonso Trezza",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Arouca. Brian Mansilla replaces Alfonso Trezza."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Orest Lebedenko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Orest Lebedenko (Arouca) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "C.D. Nacional",
+        "isHome": false,
+        "player": "Danel Dongmo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Danel Dongmo (CD Nacional) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": false,
+        "player": "Daniel Júnior",
+        "assist": null,
+        "playerIn": "Daniel Júnior",
+        "playerOut": "Miguel Baeza",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Daniel Júnior replaces Miguel Baeza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "C.D. Nacional",
+        "isHome": false,
+        "player": "Allen Obando",
+        "assist": null,
+        "playerIn": "Allen Obando",
+        "playerOut": "Song Min-Kyu",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, CD Nacional. Allen Obando replaces Song Min-Kyu."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Arouca",
+        "isHome": true,
+        "player": "Pablo Gozálbez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Pablo Gozálbez (Arouca) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.549Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.549Z"
 }

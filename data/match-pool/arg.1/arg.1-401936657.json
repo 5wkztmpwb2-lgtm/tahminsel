@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-30T02:42:58.709Z",
+    "fetchedAt": "2026-11-30T05:50:43.751Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "5",
@@ -649,10 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Gimnasia La Plata",
+        "player": "Augusto Max",
+        "playerId": "136511",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia La Plata",
+        "isHome": false,
+        "player": "Ignacio Fernández",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Ignacio Fernández (Gimnasia La Plata) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": false,
+        "player": "Lucas Janson",
+        "assist": null,
+        "playerIn": "Lucas Janson",
+        "playerOut": "Marcelo Torres",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Gimnasia La Plata. Lucas Janson replaces Marcelo Torres."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Enner Valencia",
+        "assist": null,
+        "playerIn": "Enner Valencia",
+        "playerOut": "Miguel Merentiel",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Enner Valencia replaces Miguel Merentiel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Carlos Palacios",
+        "assist": null,
+        "playerIn": "Carlos Palacios",
+        "playerOut": "Lautaro Blanco",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Carlos Palacios replaces Lautaro Blanco."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leonel Flores",
+        "assist": null,
+        "playerIn": "Leonel Flores",
+        "playerOut": "Tomás Aranda",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Leonel Flores replaces Tomás Aranda."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Gimnasia La Plata",
+        "isHome": false,
+        "player": "Enzo Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Enzo Martínez (Gimnasia La Plata) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leonel Flores",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Leonel Flores (Boca Juniors) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leandro Paredes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Leandro Paredes (Boca Juniors) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": false,
+        "player": "Augusto Max",
+        "assist": null,
+        "playerIn": "Augusto Max",
+        "playerOut": "Mateo Seoane",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Gimnasia La Plata. Augusto Max replaces Mateo Seoane."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Adam Bareiro",
+        "assist": null,
+        "playerIn": "Adam Bareiro",
+        "playerOut": "Tomás Belmonte",
+        "minute": 90,
+        "clock": "90'",
+        "period": 3,
+        "text": "Substitution, Boca Juniors. Adam Bareiro replaces Tomás Belmonte."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Malcom Braida",
+        "assist": null,
+        "playerIn": "Malcom Braida",
+        "playerOut": "Sebastián Villa",
+        "minute": 90,
+        "clock": "90'",
+        "period": 3,
+        "text": "Substitution, Boca Juniors. Malcom Braida replaces Sebastián Villa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": false,
+        "player": "Facundo Di Biasi",
+        "assist": null,
+        "playerIn": "Facundo Di Biasi",
+        "playerOut": "Ignacio Miramon",
+        "minute": 94,
+        "clock": "94'",
+        "period": 3,
+        "text": "Substitution, Gimnasia La Plata. Facundo Di Biasi replaces Ignacio Miramón."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Enner Valencia",
+        "assist": "Leonel Flores",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "97'",
+        "period": 3,
+        "text": "Goal! Boca Juniors 1, Gimnasia La Plata 0. Enner Valencia (Boca Juniors) header from very close range to the top left corner. Assisted by Leonel Flores with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": false,
+        "player": "Franco Torres",
+        "assist": null,
+        "playerIn": "Franco Torres",
+        "playerOut": "Agustín Auzmendi",
+        "minute": 102,
+        "clock": "102'",
+        "period": 3,
+        "text": "Substitution, Gimnasia La Plata. Franco Torres replaces Agustín Auzmendi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": false,
+        "player": "Agustin Colazo",
+        "assist": null,
+        "playerIn": "Agustin Colazo",
+        "playerOut": "Pedro Silva Torrejón",
+        "minute": 102,
+        "clock": "102'",
+        "period": 3,
+        "text": "Substitution, Gimnasia La Plata. Agustín Colazo replaces Pedro Silva Torrejón."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Gimnasia La Plata",
+        "isHome": false,
+        "player": "Matías Melluso",
+        "assist": null,
+        "playerIn": "Matías Melluso",
+        "playerOut": "Enzo Martínez",
+        "minute": 102,
+        "clock": "102'",
+        "period": 3,
+        "text": "Substitution, Gimnasia La Plata. Matías Melluso replaces Enzo Martínez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Ayrton Costa",
+        "assist": null,
+        "playerIn": "Ayrton Costa",
+        "playerOut": "Facundo Herrera",
+        "minute": 105,
+        "clock": "105'",
+        "period": 4,
+        "text": "Substitution, Boca Juniors. Ayrton Costa replaces Facundo Herrera."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-30T02:42:58.598Z",
-  "lastUpdatedAt": "2026-11-30T02:42:58.709Z",
-  "lastStatisticsAttemptAt": "2026-11-30T02:42:58.709Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.921Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:43.751Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:43.751Z"
 }

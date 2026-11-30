@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.106Z",
+    "fetchedAt": "2026-11-30T05:50:46.742Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "302",
@@ -539,9 +541,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Cheltenham Town",
+        "player": "Freddie Willcox",
+        "playerId": "352814",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Robbie Cundy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Robbie Cundy (Cheltenham Town) Yellow Card at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Jonathan Tomkinson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Jonathan Tomkinson (Cheltenham Town) Yellow Card at 32'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Jonathan Tomkinson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Jonathan Tomkinson (Cheltenham Town) Goal at 40'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Kirsten Otchere",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Kirsten Otchere (Cheltenham Town) Goal at 49'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Michael Golding",
+        "assist": null,
+        "playerIn": "Michael Golding",
+        "playerOut": "Josh Davison",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Michael Golding (Shrewsbury Town) Substitution at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Arkell Jude-Boyd",
+        "assist": null,
+        "playerIn": "Arkell Jude-Boyd",
+        "playerOut": "Luca Hoole",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Arkell Jude-Boyd (Shrewsbury Town) Substitution at 54'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Kevin Berkoe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Kevin Berkoe (Shrewsbury Town) Yellow Card at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Ryan Broom",
+        "assist": null,
+        "playerIn": "Ryan Broom",
+        "playerOut": "Jonathan Tomkinson",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Ryan Broom (Cheltenham Town) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Jack Price",
+        "assist": null,
+        "playerIn": "Jack Price",
+        "playerOut": "Joshua Ruffels",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Jack Price (Shrewsbury Town) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Isaac Fletcher",
+        "assist": null,
+        "playerIn": "Isaac Fletcher",
+        "playerOut": "George Lloyd",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Isaac Fletcher (Shrewsbury Town) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Freddie Willcox",
+        "assist": null,
+        "playerIn": "Freddie Willcox",
+        "playerOut": "Kirsten Otchere",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Freddie Willcox (Cheltenham Town) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Jake Bickerstaff",
+        "assist": null,
+        "playerIn": "Jake Bickerstaff",
+        "playerOut": "George Miller",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Jake Bickerstaff (Cheltenham Town) Substitution at 74'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "Andreas Weimann",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Andreas Weimann (Cheltenham Town) Goal at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cheltenham Town",
+        "isHome": false,
+        "player": "George Nurse",
+        "assist": null,
+        "playerIn": "George Nurse",
+        "playerOut": "Jake Evans",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "George Nurse (Cheltenham Town) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Lino Sousa",
+        "assist": null,
+        "playerIn": "Lino Sousa",
+        "playerOut": "Kevin Berkoe",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Lino Sousa (Shrewsbury Town) Substitution at 85'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Kian McMahon-Brown",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Kian McMahon-Brown (Shrewsbury Town) Goal at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.926Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.742Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.742Z"
 }

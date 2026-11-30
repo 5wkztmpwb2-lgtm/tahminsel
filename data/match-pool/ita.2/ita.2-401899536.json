@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.448Z",
+    "fetchedAt": "2026-11-30T05:50:49.735Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3975",
@@ -539,9 +541,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Catanzaro",
+        "player": "Alejo Garnica",
+        "playerId": "3118183",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Emanuele Pecorino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Emanuele Pecorino (Catanzaro) Yellow Card at 26'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Juve Stabia",
+        "isHome": true,
+        "player": "Thomas Battistella",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Thomas Battistella (Juve Stabia) Yellow Card at 27'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Matias Antonini Lui",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Matias Antonini Lui (Catanzaro) Goal at 28'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Ruggero Frosinini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Ruggero Frosinini (Catanzaro) Yellow Card at 41'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Juve Stabia",
+        "isHome": true,
+        "player": "Marco Bellich",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "45'+3'",
+        "period": 1,
+        "text": "Marco Bellich (Juve Stabia) Yellow Card at 45'+3'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Emanuele Pecorino",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "45'+5'",
+        "period": 1,
+        "text": "Emanuele Pecorino (Catanzaro) Goal at 45'+5'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Marco Ruggero",
+        "assist": null,
+        "playerIn": "Marco Ruggero",
+        "playerOut": "Ruggero Frosinini",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Marco Ruggero (Catanzaro) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Marco Ruggero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Marco Ruggero (Catanzaro) Goal at 49'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juve Stabia",
+        "isHome": true,
+        "player": "Leonardo Candellone",
+        "assist": null,
+        "playerIn": "Leonardo Candellone",
+        "playerOut": "Davide Buglio",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Leonardo Candellone (Juve Stabia) Substitution at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juve Stabia",
+        "isHome": true,
+        "player": "Federico Artioli",
+        "assist": null,
+        "playerIn": "Federico Artioli",
+        "playerOut": "Thomas Battistella",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Federico Artioli (Juve Stabia) Substitution at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juve Stabia",
+        "isHome": true,
+        "player": "Saná Fernandes",
+        "assist": null,
+        "playerIn": "Saná Fernandes",
+        "playerOut": "Giuseppe Sibilli",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Saná Fernandes (Juve Stabia) Substitution at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "N'Dri Koffi",
+        "assist": null,
+        "playerIn": "N'Dri Koffi",
+        "playerOut": "Emanuele Pecorino",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "N'Dri Koffi (Catanzaro) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juve Stabia",
+        "isHome": true,
+        "player": "Manuel Ricciardi",
+        "assist": null,
+        "playerIn": "Manuel Ricciardi",
+        "playerOut": "Daniel Perin",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Manuel Ricciardi (Juve Stabia) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Pietro Iemmello",
+        "assist": null,
+        "playerIn": "Pietro Iemmello",
+        "playerOut": "Franck Tchaouna",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Pietro Iemmello (Catanzaro) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Gabriele Alesi",
+        "assist": null,
+        "playerIn": "Gabriele Alesi",
+        "playerOut": "Samuel Giovane",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Gabriele Alesi (Catanzaro) Substitution at 72'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Juve Stabia",
+        "isHome": true,
+        "player": "Fabio Maistro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Fabio Maistro (Juve Stabia) Goal at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Gabriele Alesi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Gabriele Alesi (Catanzaro) Yellow Card at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Nicola Mosti",
+        "assist": null,
+        "playerIn": "Nicola Mosti",
+        "playerOut": "Franky Tchaouna",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Nicola Mosti (Catanzaro) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juve Stabia",
+        "isHome": true,
+        "player": "Luigi Caccavo",
+        "assist": null,
+        "playerIn": "Luigi Caccavo",
+        "playerOut": "Christian Pierobon",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Luigi Caccavo (Juve Stabia) Substitution at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Catanzaro",
+        "isHome": false,
+        "player": "Antonio Candela",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Antonio Candela (Catanzaro) Yellow Card at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.935Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.735Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.735Z"
 }

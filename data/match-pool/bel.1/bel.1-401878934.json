@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.666Z",
+    "fetchedAt": "2026-11-30T05:50:50.540Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "22269",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Standard Liege",
+        "player": "Bernard Nguene",
+        "playerId": "397592",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Standard Liege",
+        "isHome": false,
+        "player": "Dennis Dargahi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Dennis Dargahi (Standard Liege) Goal at 5'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Shawn Adewoye",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Shawn Adewoye (Lommel SK) Yellow Card at 49'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Standard Liege",
+        "isHome": false,
+        "player": "Adnane Abid",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Adnane Abid (Standard Liege) Goal at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Isaiah Dada-Mascoll",
+        "assist": null,
+        "playerIn": "Isaiah Dada-Mascoll",
+        "playerOut": "Lucas Schoofs",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Isaiah Dada-Mascoll (Lommel SK) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Dries Wouters",
+        "assist": null,
+        "playerIn": "Dries Wouters",
+        "playerOut": "Tristan Gooijer",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Dries Wouters (Lommel SK) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Alexander Reumers",
+        "assist": null,
+        "playerIn": "Alexander Reumers",
+        "playerOut": "Tom Reyners",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Alexander Reumers (Lommel SK) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Standard Liege",
+        "isHome": false,
+        "player": "Bruny Nsimba",
+        "assist": null,
+        "playerIn": "Bruny Nsimba",
+        "playerOut": "Dennis Dargahi",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Bruny Nsimba (Standard Liege) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Niek Corthouts",
+        "assist": null,
+        "playerIn": "Niek Corthouts",
+        "playerOut": "Stredair Appuah",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Niek Corthouts (Lommel SK) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Standard Liege",
+        "isHome": false,
+        "player": "Marco Ilaimaharitra",
+        "assist": null,
+        "playerIn": "Marco Ilaimaharitra",
+        "playerOut": "Rayan Touzghar",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Marco Ilaimaharitra (Standard Liege) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Jesper Tolinsson",
+        "assist": null,
+        "playerIn": "Jesper Tolinsson",
+        "playerOut": "Timothy Eyoma",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Jesper Tolinsson (Lommel SK) Substitution at 89'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Standard Liege",
+        "isHome": false,
+        "player": "Ibrahim Karamoko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Ibrahim Karamoko (Standard Liege) Red Card at 90'+2'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Lommel SK",
+        "isHome": true,
+        "player": "Don-Angelo Konadu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Don-Angelo Konadu (Lommel SK) Penalty - Scored at 90'+3'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Standard Liege",
+        "isHome": false,
+        "player": "Daan Dierckx",
+        "assist": null,
+        "playerIn": "Daan Dierckx",
+        "playerOut": "Alexis Trouillet",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Daan Dierckx (Standard Liege) Substitution at 90'+4'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Standard Liege",
+        "isHome": false,
+        "player": "Tobias Mohr",
+        "assist": null,
+        "playerIn": "Tobias Mohr",
+        "playerOut": "Adnane Abid",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Tobias Mohr (Standard Liege) Substitution at 90'+4'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.937Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.540Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.540Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.412Z",
+    "fetchedAt": "2026-11-30T05:51:01.620Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "8089",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Egnatia",
+        "player": "Daniel Claude Junior Adjessa",
+        "playerId": "3099337",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 7
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 2
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "Alexandru Cicaldau",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Goal! Universitatea Craiova 1, Egnatia Rrogozhinë 0. Alexandru Cicâldau (Universitatea Craiova) right footed shot from very close range to the top left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "Nicusor Bancu",
+        "assist": "Carlos Mora",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Goal! Universitatea Craiova 2, Egnatia Rrogozhinë 0. Nicusor Bancu (Universitatea Craiova) left footed shot from outside the box to the top left corner. Assisted by Carlos Mora."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "Nikola Stevanovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Nikola Stevanovic (Universitatea Craiova) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Egnatia",
+        "isHome": false,
+        "player": "Zamiq Aliyev",
+        "assist": null,
+        "playerIn": "Zamiq Aliyev",
+        "playerOut": "Numan Ajetovikj",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Egnatia Rrogozhinë. Zamiq Aliyev replaces Numan Ajetovikj."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Egnatia",
+        "isHome": false,
+        "player": "Geralb Smajli",
+        "assist": null,
+        "playerIn": "Geralb Smajli",
+        "playerOut": "Guillem Jaime",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Egnatia Rrogozhinë. Geralb Smajli replaces Guillem Jaime."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Egnatia",
+        "isHome": false,
+        "player": "Ledio Beqja",
+        "assist": null,
+        "playerIn": "Ledio Beqja",
+        "playerOut": "Karim Loukili",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Egnatia Rrogozhinë. Ledio Beqja replaces Karim Loukili."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "Simon Elisor",
+        "assist": null,
+        "playerIn": "Simon Elisor",
+        "playerOut": "Assad Al-Hamlawi",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Universitatea Craiova. Simon Elisor replaces Assad Al Hamlawi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "Teles",
+        "assist": null,
+        "playerIn": "Teles",
+        "playerOut": "Stefan Baiaram",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Universitatea Craiova. Samuel Teles replaces Stefan Baiaram."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Egnatia",
+        "isHome": false,
+        "player": "Jurguens Montenegro",
+        "assist": null,
+        "playerIn": "Jurguens Montenegro",
+        "playerOut": "Daniel Claude Junior Adjessa",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Egnatia Rrogozhinë. Jurguens Montenegro replaces Daniel Adjessa."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "Alexandru Cicaldau",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Alexandru Cicâldau (Universitatea Craiova) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "David Matei",
+        "assist": null,
+        "playerIn": "David Matei",
+        "playerOut": "Alexandru Cicaldau",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Universitatea Craiova. David Matei replaces Alexandru Cicâldau."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Egnatia",
+        "isHome": false,
+        "player": "Enea Bitri",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Eneo Bitri (Egnatia Rrogozhinë) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "Simon Elisor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Simon Elisor (Universitatea Craiova) is shown the yellow card."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Egnatia",
+        "isHome": false,
+        "player": "Enea Bitri",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Second yellow card to Eneo Bitri (Egnatia Rrogozhinë) for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "Adrian Rus",
+        "assist": null,
+        "playerIn": "Adrian Rus",
+        "playerOut": "Nikola Stevanovic",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Universitatea Craiova. Adrian Rus replaces Nikola Stevanovic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Egnatia",
+        "isHome": false,
+        "player": "Ibrahim Diabaté",
+        "assist": null,
+        "playerIn": "Ibrahim Diabaté",
+        "playerOut": "Alessandro Albanese",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Egnatia Rrogozhinë. Ibrahim Diabaté replaces Alessandro Albanese."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Universitatea Craiova",
+        "isHome": true,
+        "player": "David Matei",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "David Matei (Universitatea Craiova) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.620Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.620Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:44.122Z",
+    "fetchedAt": "2026-11-30T05:50:50.330Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3445",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Mirassol",
+        "player": "Daniel Borges",
+        "playerId": "156502",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Wallison Luiz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Wallisson (Mirassol) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Shaylon",
+        "assist": null,
+        "playerIn": "Shaylon",
+        "playerOut": "Wallison Luiz",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Shaylon replaces Wallisson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Gustavo Mosquito",
+        "assist": null,
+        "playerIn": "Gustavo Mosquito",
+        "playerOut": "Denilson",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Gustavo Silva replaces Denilson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Gustavo Cazonatti",
+        "assist": null,
+        "playerIn": "Gustavo Cazonatti",
+        "playerOut": "Alesson",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Gustavo Cazonatti replaces Alesson because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": true,
+        "player": "Rodrigo Castillo",
+        "assist": null,
+        "playerIn": "Rodrigo Castillo",
+        "playerOut": "Hulk",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Rodrigo Castillo replaces Hulk."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": true,
+        "player": "Martinelli",
+        "assist": null,
+        "playerIn": "Martinelli",
+        "playerOut": "Hércules",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Martinelli replaces Hércules."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": true,
+        "player": "Ganso",
+        "assist": null,
+        "playerIn": "Ganso",
+        "playerOut": "Luciano Acosta",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Ganso replaces Lucho Acosta."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Carlos Eduardo",
+        "assist": null,
+        "playerIn": "Carlos Eduardo",
+        "playerOut": "Carlos Eduardo",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Carlos Eduardo replaces Eduardo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Zé Roberto",
+        "assist": null,
+        "playerIn": "Zé Roberto",
+        "playerOut": "Bruno Santos",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Mirassol. Zé Roberto replaces Bruno Santos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": true,
+        "player": "Riquelme",
+        "assist": null,
+        "playerIn": "Riquelme",
+        "playerOut": "Agustín Canobbio",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Riquelme replaces Agustín Canobbio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fluminense",
+        "isHome": true,
+        "player": "Kevin Serna",
+        "assist": null,
+        "playerIn": "Kevin Serna",
+        "playerOut": "Jefferson Savarino",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Fluminense. Kevin Serna replaces Jefferson Savarino."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Fluminense",
+        "isHome": true,
+        "player": "Riquelme",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Goal! Fluminense 1, Mirassol 0. Riquelme (Fluminense) right footed shot from very close range to the high centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fluminense",
+        "isHome": true,
+        "player": "Riquelme",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Riquelme (Fluminense) is shown the yellow card for excessive celebration."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mirassol",
+        "isHome": false,
+        "player": "Gustavo Cazonatti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Gustavo Cazonatti (Mirassol) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.936Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.330Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.330Z"
 }

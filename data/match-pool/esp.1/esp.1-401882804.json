@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.369Z",
+    "fetchedAt": "2026-11-30T05:50:51.385Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "83",
@@ -649,9 +651,407 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Villarreal",
+        "player": "Ayoze Pérez",
+        "playerId": "192133",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Tajon Buchanan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Goal! Barcelona 0, Villarreal 1. Tajon Buchanan (Villarreal) right footed shot from outside the box to the bottom right corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Tani Oluwaseyi",
+        "assist": "Alberto Moleiro",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Goal! Barcelona 0, Villarreal 2. Tani Oluwaseyi (Villarreal) left footed shot from the left side of the box to the high centre of the goal. Assisted by Alberto Moleiro following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Pape Gueye",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Pape Gueye (Villarreal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Alberto Moleiro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Alberto Moleiro (Villarreal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Pau Navarro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Pau Navarro (Villarreal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Alex Freeman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Alex Freeman (Villarreal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Gerard Martín",
+        "assist": "Pedri",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Goal! Barcelona 1, Villarreal 2. Gerard Martín (Barcelona) header from the centre of the box to the top right corner. Assisted by Pedri with a cross following a corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Fermín López",
+        "assist": "Lamine Yamal",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Goal! Barcelona 2, Villarreal 2. Fermín López (Barcelona) left footed shot from the centre of the box to the bottom left corner. Assisted by Lamine Yamal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Carlos Romero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Carlos Romero (Villarreal) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Carlos Macià",
+        "assist": null,
+        "playerIn": "Carlos Macià",
+        "playerOut": "Alberto Moleiro",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Carlos Maciá replaces Alberto Moleiro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Sergi Cardona",
+        "assist": null,
+        "playerIn": "Sergi Cardona",
+        "playerOut": "Carlos Romero",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Sergi Cardona replaces Carlos Romero."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Pau Navarro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Own Goal by Pau Navarro, Villarreal. Barcelona 3, Villarreal 2."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Anthony Gordon",
+        "assist": null,
+        "playerIn": "Anthony Gordon",
+        "playerOut": "Karim Adeyemi",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Anthony Gordon replaces Karim Adeyemi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Dani Olmo",
+        "assist": null,
+        "playerIn": "Dani Olmo",
+        "playerOut": "Fermín López",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Dani Olmo replaces Fermín López."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Fermín López",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Fermín López (Barcelona) is shown the red card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Raphinha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Raphinha (Barcelona) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Nicolas Pépé",
+        "assist": null,
+        "playerIn": "Nicolas Pépé",
+        "playerOut": "Santi Comesaña",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Nicolas Pepe replaces Santi Comesaña."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Ayoze Pérez",
+        "assist": null,
+        "playerIn": "Ayoze Pérez",
+        "playerOut": "Tajon Buchanan",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Ayoze Pérez replaces Tajon Buchanan."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Marc Bernal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Marc Bernal (Barcelona) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Jules Koundé",
+        "assist": null,
+        "playerIn": "Jules Koundé",
+        "playerOut": "Eric García",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Jules Koundé replaces Eric García."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Santiago Mouriño",
+        "assist": null,
+        "playerIn": "Santiago Mouriño",
+        "playerOut": "Georges Mikautadze",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Villarreal. Santiago Mouriño replaces Georges Mikautadze."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Gavi",
+        "assist": null,
+        "playerIn": "Gavi",
+        "playerOut": "Marc Bernal",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Gavi replaces Marc Bernal because of an injury."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Villarreal",
+        "isHome": false,
+        "player": "Pau Navarro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Second yellow card to Pau Navarro (Villarreal) for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.385Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.385Z"
 }

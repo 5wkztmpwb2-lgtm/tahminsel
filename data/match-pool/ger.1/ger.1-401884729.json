@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.073Z",
+    "fetchedAt": "2026-11-30T05:50:52.363Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "133",
@@ -649,9 +651,225 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "VfB Stuttgart",
+        "player": "Lorenz Assignon",
+        "playerId": "308461",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Bilal El Khannouss",
+        "assist": null,
+        "playerIn": "Bilal El Khannouss",
+        "playerOut": "Jamie Leweling",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Bilal El Khannouss replaces Jamie Leweling."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Dzenan Pejcinovic",
+        "assist": null,
+        "playerIn": "Dzenan Pejcinovic",
+        "playerOut": "Ermedin Demirovic",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Dzenan Pejcinovic replaces Ermedin Demirovic."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Maximilian Mittelstädt",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Maximilian Mittelstädt (Stuttgart) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Schalke 04",
+        "isHome": true,
+        "player": "Moussa Sylla",
+        "assist": null,
+        "playerIn": "Moussa Sylla",
+        "playerOut": "Hwang Hee-Chan",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Schalke 04. Moussa Sylla replaces Hwang Hee-Chan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Nikolas Nartey",
+        "assist": null,
+        "playerIn": "Nikolas Nartey",
+        "playerOut": "Yanik Spalt",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Nikolas Nartey replaces Yanik Spalt."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Tiago Tomás",
+        "assist": null,
+        "playerIn": "Tiago Tomás",
+        "playerOut": "Deniz Undav",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Tiago Tomás replaces Deniz Undav."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "VfB Stuttgart",
+        "isHome": false,
+        "player": "Josha Vagnoman",
+        "assist": null,
+        "playerIn": "Josha Vagnoman",
+        "playerOut": "Finn Jeltsch",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Stuttgart. Josha Vagnoman replaces Finn Jeltsch."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Schalke 04",
+        "isHome": true,
+        "player": "Mert Can Ayhan",
+        "assist": null,
+        "playerIn": "Mert Can Ayhan",
+        "playerOut": "Junior Adamu",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Schalke 04. Mertcan Ayhan replaces Junior Adamu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Schalke 04",
+        "isHome": true,
+        "player": "Satoshi Tanaka",
+        "assist": null,
+        "playerIn": "Satoshi Tanaka",
+        "playerOut": "Adil Aouchiche",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Schalke 04. Satoshi Tanaka replaces Adil Aouchiche."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Schalke 04",
+        "isHome": true,
+        "player": "Edin Dzeko",
+        "assist": null,
+        "playerIn": "Edin Dzeko",
+        "playerOut": "Kenan Karaman",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Schalke 04. Edin Dzeko replaces Kenan Karaman."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.941Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.363Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.363Z"
 }

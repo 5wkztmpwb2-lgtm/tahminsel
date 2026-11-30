@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.468Z",
+    "fetchedAt": "2026-11-30T05:50:47.237Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "314",
@@ -649,9 +651,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Wolverhampton Wanderers",
+        "player": "Hugo Bueno",
+        "playerId": "189777",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lincoln City",
+        "isHome": true,
+        "player": "Ivan Varfolomeev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Ivan Varfolomeev (Lincoln City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lincoln City",
+        "isHome": true,
+        "player": "Yunus Konak",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Yunus Konak (Lincoln City) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Yerson Mosquera",
+        "assist": null,
+        "playerIn": "Yerson Mosquera",
+        "playerOut": "Nasser Djiga",
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Substitution, Wolverhampton Wanderers. Yerson Mosquera replaces Nasser Djiga because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Jordan James",
+        "assist": null,
+        "playerIn": "Jordan James",
+        "playerOut": "Rodrigo Gomes",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Wolverhampton Wanderers. Jordan James replaces Rodrigo Gomes."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Jordan James",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Jordan James (Wolverhampton Wanderers) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln City",
+        "isHome": true,
+        "player": "Dom Jefferies",
+        "assist": null,
+        "playerIn": "Dom Jefferies",
+        "playerOut": "Chiedozie Ogbene",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Lincoln City. Dom Jefferies replaces Chiedozie Ogbene."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln City",
+        "isHome": true,
+        "player": "Tom Bayliss",
+        "assist": null,
+        "playerIn": "Tom Bayliss",
+        "playerOut": "Ivan Varfolomeev",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Lincoln City. Tom Bayliss replaces Ivan Varfolomeev."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Toti Gomes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Toti Gomes (Wolverhampton Wanderers) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Tommy Doyle",
+        "assist": null,
+        "playerIn": "Tommy Doyle",
+        "playerOut": "Marshall Munetsi",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Wolverhampton Wanderers. Tommy Doyle replaces Marshall Munetsi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Rafiki Said",
+        "assist": null,
+        "playerIn": "Rafiki Said",
+        "playerOut": "Fernando López",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Wolverhampton Wanderers. Rafiki Saïd replaces Fer López."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lincoln City",
+        "isHome": true,
+        "player": "Freddie Draper",
+        "assist": null,
+        "playerIn": "Freddie Draper",
+        "playerOut": "Mikkel Ladefoged",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Lincoln City. Freddie Draper replaces Mikkel Ladefoged."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wolverhampton Wanderers",
+        "isHome": false,
+        "player": "Sean Neave",
+        "assist": null,
+        "playerIn": "Sean Neave",
+        "playerOut": "André",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Wolverhampton Wanderers. Sean Neave replaces André."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.237Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.237Z"
 }

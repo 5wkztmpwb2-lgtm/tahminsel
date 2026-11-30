@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.890Z",
+    "fetchedAt": "2026-11-30T05:50:43.883Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2572",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Juventus",
+        "player": "Lloyd Kelly",
+        "playerId": "243787",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Juventus",
+        "isHome": false,
+        "player": "Randal Kolo Muani",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Randal Kolo Muani (Juventus) is shown the red card for violent conduct."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Como",
+        "isHome": true,
+        "player": "Álex Valle",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Álex Valle (Como) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Como",
+        "isHome": true,
+        "player": "Lucas Da Cunha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Lucas da Cunha (Como) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Samuele Ricci",
+        "assist": null,
+        "playerIn": "Samuele Ricci",
+        "playerOut": "Luis Milla",
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Substitution, Como. Samuele Ricci replaces Luis Milla because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Kaiki",
+        "assist": null,
+        "playerIn": "Kaiki",
+        "playerOut": "Álex Valle",
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Substitution, Como. Kaiki replaces Álex Valle because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Como",
+        "isHome": true,
+        "player": "Nico Paz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Goal! Como 1, Juventus 0. Nico Paz (Como) from a free kick with a left footed shot to the bottom right corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Como",
+        "isHome": true,
+        "player": "Tasos Douvikas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Goal! Como 2, Juventus 0. Tasos Douvikas (Como) right footed shot from the centre of the box to the centre of the goal following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Mattia Liberali",
+        "assist": null,
+        "playerIn": "Mattia Liberali",
+        "playerOut": "Lucas Da Cunha",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Como. Mattia Liberali replaces Lucas da Cunha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Marc-Oliver Kempf",
+        "assist": null,
+        "playerIn": "Marc-Oliver Kempf",
+        "playerOut": "Trevoh Chalobah",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Como. Marc Oliver Kempf replaces Trevoh Chalobah."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": false,
+        "player": "Kerim Alajbegovic",
+        "assist": null,
+        "playerIn": "Kerim Alajbegovic",
+        "playerOut": "Andrea Cambiaso",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Juventus. Kerim Alajbegovic replaces Andrea Cambiaso."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": false,
+        "player": "Francisco Conceição",
+        "assist": null,
+        "playerIn": "Francisco Conceição",
+        "playerOut": "Pape Matar Sarr",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Juventus. Francisco Conceição replaces Pape Matar Sarr."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": false,
+        "player": "Jeff Ekhator",
+        "assist": null,
+        "playerIn": "Jeff Ekhator",
+        "playerOut": "Nick Woltemade",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Juventus. Jeff Ekhator replaces Nick Woltemade."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Como",
+        "isHome": true,
+        "player": "Tasos Douvikas",
+        "assist": "Nico Paz",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Goal! Como 3, Juventus 0. Tasos Douvikas (Como) left footed shot from the centre of the box to the bottom right corner. Assisted by Nico Paz with a headed pass."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": false,
+        "player": "Juan Cabal",
+        "assist": null,
+        "playerIn": "Juan Cabal",
+        "playerOut": "Pierre Kalulu",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Juventus. Juan Cabal replaces Pierre Kalulu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Matteo Papaccioli",
+        "assist": null,
+        "playerIn": "Matteo Papaccioli",
+        "playerOut": "Tasos Douvikas",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Como. Matteo Papaccioli replaces Tasos Douvikas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventus",
+        "isHome": false,
+        "player": "Federico Gatti",
+        "assist": null,
+        "playerIn": "Federico Gatti",
+        "playerOut": "Zeki Çelik",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Juventus. Federico Gatti replaces Zeki Çelik."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.921Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:43.883Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:43.883Z"
 }

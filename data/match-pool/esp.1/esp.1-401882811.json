@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.578Z",
+    "fetchedAt": "2026-11-30T05:50:59.118Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "97",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Athletic Club",
+        "player": "Oihan Sancet",
+        "playerId": "291616",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Jon Moncayola",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Jon Moncayola (Osasuna) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Ante Budimir",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Ante Budimir (Osasuna) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": false,
+        "player": "Oihan Sancet",
+        "assist": null,
+        "playerIn": "Oihan Sancet",
+        "playerOut": "Robert Navarro",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Oihan Sancet replaces Robert Navarro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": false,
+        "player": "Iñigo Ruiz de Galarreta",
+        "assist": null,
+        "playerIn": "Iñigo Ruiz de Galarreta",
+        "playerOut": "Beñat Gerenabarrena",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Iñigo Ruiz de Galarreta replaces Beñat Gerenabarrena."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Asier Osambela",
+        "assist": null,
+        "playerIn": "Asier Osambela",
+        "playerOut": "Jon Moncayola",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Asier Osambela replaces Jon Moncayola."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Jonathan Dubasin",
+        "assist": null,
+        "playerIn": "Jonathan Dubasin",
+        "playerOut": "Raúl Moro",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Jonathan Dubasin replaces Raúl Moro."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Iker Muñoz",
+        "assist": null,
+        "playerIn": "Iker Muñoz",
+        "playerOut": "Moi Gómez",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Iker Muñoz replaces Moi Gómez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Raúl García",
+        "assist": null,
+        "playerIn": "Raúl García",
+        "playerOut": "Ante Budimir",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Raúl García replaces Ante Budimir."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Enrique Barja",
+        "assist": null,
+        "playerIn": "Enrique Barja",
+        "playerOut": "Rubén García",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Osasuna. Kike Barja replaces Rubén García."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Athletic Club",
+        "isHome": false,
+        "player": "Nico Williams",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Goal! Osasuna 0, Athletic Club 1. Nico Williams (Athletic Club) right footed shot from very close range to the bottom left corner following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": false,
+        "player": "Beñat Prados",
+        "assist": null,
+        "playerIn": "Beñat Prados",
+        "playerOut": "Peio Canales",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Beñat Prados replaces Peio Canales."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": false,
+        "player": "Johaneko Louis Jean",
+        "assist": null,
+        "playerIn": "Johaneko Louis Jean",
+        "playerOut": "Nico Williams",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Johaneko Louis-Jean replaces Nico Williams because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Athletic Club",
+        "isHome": false,
+        "player": "Yeray",
+        "assist": null,
+        "playerIn": "Yeray",
+        "playerOut": "Álex Berenguer",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Athletic Club. Yeray Álvarez replaces Alex Berenguer."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Alejandro Catena",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Goal! Osasuna 1, Athletic Club 1. Alejandro Catena (Osasuna) right footed shot from the centre of the box to the high centre of the goal following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Athletic Club",
+        "isHome": false,
+        "player": "Oihan Sancet",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Oihan Sancet (Athletic Club) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Osasuna",
+        "isHome": true,
+        "player": "Iker Muñoz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Iker Muñoz (Osasuna) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.118Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.118Z"
 }

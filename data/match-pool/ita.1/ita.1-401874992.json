@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.783Z",
+    "fetchedAt": "2026-11-30T05:50:44.599Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3997",
@@ -649,9 +651,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Napoli",
+        "player": "Nikita Contini",
+        "playerId": "198082",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Jay Idzes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Jay Idzes (Sassuolo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Nemanja Matic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Nemanja Matic (Sassuolo) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Napoli",
+        "isHome": false,
+        "player": "David Neres",
+        "assist": null,
+        "playerIn": "David Neres",
+        "playerOut": "Matteo Politano",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Napoli. David Neres replaces Matteo Politano."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Napoli",
+        "isHome": false,
+        "player": "Costantino Favasuli",
+        "assist": null,
+        "playerIn": "Costantino Favasuli",
+        "playerOut": "Mathías Olivera",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Napoli. Costantino Favasuli replaces Mathías Olivera."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Sebastiano Esposito",
+        "assist": null,
+        "playerIn": "Sebastiano Esposito",
+        "playerOut": "Kieron Bowie",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Sassuolo. Sebastiano Esposito replaces Kieron Bowie."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Rafael Obrador",
+        "assist": null,
+        "playerIn": "Rafael Obrador",
+        "playerOut": "Josh Doig",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Sassuolo. Rafa Obrador replaces Josh Doig."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Darryl Bakola",
+        "assist": null,
+        "playerIn": "Darryl Bakola",
+        "playerOut": "Sulemana",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Sassuolo. Darryl Bakola replaces Ibrahim Sulemana."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Napoli",
+        "isHome": false,
+        "player": "Giovane",
+        "assist": null,
+        "playerIn": "Giovane",
+        "playerOut": "Frank Anguissa",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Napoli. Giovane replaces Frank Anguissa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sassuolo",
+        "isHome": true,
+        "player": "Benjamín Domínguez",
+        "assist": null,
+        "playerIn": "Benjamín Domínguez",
+        "playerOut": "Armand Laurienté",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Sassuolo. Benja Domínguez replaces Armand Laurienté because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Napoli",
+        "isHome": false,
+        "player": "David Neres",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "David Neres (Napoli) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Napoli",
+        "isHome": false,
+        "player": "Lorenzo Lucca",
+        "assist": null,
+        "playerIn": "Lorenzo Lucca",
+        "playerOut": "Rasmus Højlund",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Napoli. Lorenzo Lucca replaces Rasmus Højlund."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.599Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.599Z"
 }

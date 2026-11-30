@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.638Z",
+    "fetchedAt": "2026-11-30T05:50:51.642Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19257",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Tottenham Hotspur",
+        "player": "Jessica Naz",
+        "playerId": "294268",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Julie Blakstad",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Julie Blakstad (Tottenham Hotspur Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Khadija Shaw",
+        "assist": "Jade Rose",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Goal! Manchester City Women 1, Tottenham Hotspur Women 0. Khadija Shaw (Manchester City Women) right footed shot from the centre of the box to the bottom left corner. Assisted by Jade Rose."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Caitlin Dijkstra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Caitlin Dijkstra (Tottenham Hotspur Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Cathinka Tandberg",
+        "assist": "Kirsty Hanson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Goal! Manchester City Women 1, Tottenham Hotspur Women 1. Cathinka Tandberg (Tottenham Hotspur Women) right footed shot from the centre of the box to the top right corner. Assisted by Kirsty Hanson with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Mary Fowler",
+        "assist": null,
+        "playerIn": "Mary Fowler",
+        "playerOut": "Vivianne Miedema",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Manchester City Women. Mary Fowler replaces Vivianne Miedema."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Drew Spence",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Drew Spence (Tottenham Hotspur Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Sam Coffey",
+        "assist": null,
+        "playerIn": "Sam Coffey",
+        "playerOut": "Laura Blindkilde Brown",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Manchester City Women. Sam Coffey replaces Laura Blindkilde Brown."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Kerstin Casparij",
+        "assist": null,
+        "playerIn": "Kerstin Casparij",
+        "playerOut": "Iman Beney",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Manchester City Women. Kerstin Casparij replaces Iman Beney."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Jessica Naz",
+        "assist": null,
+        "playerIn": "Jessica Naz",
+        "playerOut": "Kirsty Hanson",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur Women. Jessica Naz replaces Kirsty Hanson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Eveliina Summanen",
+        "assist": null,
+        "playerIn": "Eveliina Summanen",
+        "playerOut": "Victoria Pelova",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur Women. Eveliina Summanen replaces Victoria Pelova."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Matilda Vinberg",
+        "assist": "Drew Spence",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Goal! Manchester City Women 1, Tottenham Hotspur Women 2. Matilda Vinberg (Tottenham Hotspur Women) left footed shot from the centre of the box to the high centre of the goal. Assisted by Drew Spence."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Beth Mead",
+        "assist": null,
+        "playerIn": "Beth Mead",
+        "playerOut": "Aoba Fujino",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Manchester City Women. Beth Mead replaces Aoba Fujino."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Jessica Naz",
+        "assist": "Matilda Vinberg",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Goal! Manchester City Women 1, Tottenham Hotspur Women 3. Jessica Naz (Tottenham Hotspur Women) right footed shot from the centre of the box to the centre of the goal. Assisted by Matilda Vinberg."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Shekiera Martinez",
+        "assist": null,
+        "playerIn": "Shekiera Martinez",
+        "playerOut": "Cathinka Tandberg",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Tottenham Hotspur Women. Shekiera Martinez replaces Cathinka Tandberg."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Tottenham Hotspur",
+        "isHome": false,
+        "player": "Eveliina Summanen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Eveliina Summanen (Tottenham Hotspur Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Manchester City",
+        "isHome": true,
+        "player": "Sam Coffey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Sam Coffey (Manchester City Women) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.642Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.642Z"
 }

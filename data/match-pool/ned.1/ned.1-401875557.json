@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.649Z",
+    "fetchedAt": "2026-11-30T05:51:04.442Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "145",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Sparta Rotterdam",
+        "player": "Filip Bednarek",
+        "playerId": "167731",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Groningen",
+        "isHome": true,
+        "player": "Jacob Ondrejka",
+        "assist": "Brynjólfur Willumsson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 1,
+        "clock": "1'",
+        "period": 1,
+        "text": "Goal! Groningen 1, Sparta Rotterdam 0. Jacob Ondrejka (Groningen) left footed shot from the left side of the box to the top right corner. Assisted by Brynjólfur Willumsson."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Groningen",
+        "isHome": true,
+        "player": "Tika De Jonge",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Tika de Jonge (Groningen) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Cedric Hatenboer",
+        "assist": "Marvin Young",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! Groningen 1, Sparta Rotterdam 1. Cedric Hatenboer (Sparta Rotterdam) right footed shot from the centre of the box to the bottom right corner. Assisted by Marvin Young with a through ball."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Milan Zonneveld",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Groningen 1, Sparta Rotterdam 2. Milan Zonneveld (Sparta Rotterdam) right footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Groningen",
+        "isHome": true,
+        "player": "Thom Van Bergen",
+        "assist": "Hans Hateboer",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Goal! Groningen 2, Sparta Rotterdam 2. Thom van Bergen (Groningen) right footed shot from the centre of the box to the high centre of the goal. Assisted by Hans Hateboer with a through ball."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Bruno Martins Indi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Bruno Martins Indi (Sparta Rotterdam) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Teo Quintero",
+        "assist": null,
+        "playerIn": "Teo Quintero",
+        "playerOut": "Nick Verschuren",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Sparta Rotterdam. Teo Quintero replaces Nick Verschuren."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Robin Van Cruijsen",
+        "assist": null,
+        "playerIn": "Robin Van Cruijsen",
+        "playerOut": "Jens Toornstra",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Sparta Rotterdam. Robin van Cruijsen replaces Jens Toornstra because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Lushendry Martes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Lushendry Martes (Sparta Rotterdam) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Andrej Kostic",
+        "assist": null,
+        "playerIn": "Andrej Kostic",
+        "playerOut": "Milan Zonneveld",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Sparta Rotterdam. Andrej Kostic replaces Milan Zonneveld."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Shunsuke Mito",
+        "assist": null,
+        "playerIn": "Shunsuke Mito",
+        "playerOut": "Isaac Babadi",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Sparta Rotterdam. Shunsuke Mito replaces Isaac Babadi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Cedric Hatenboer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Cedric Hatenboer (Sparta Rotterdam) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Groningen",
+        "isHome": true,
+        "player": "Tygo Land",
+        "assist": null,
+        "playerIn": "Tygo Land",
+        "playerOut": "Thom Van Bergen",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Groningen. Tygo Land replaces Thom van Bergen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Groningen",
+        "isHome": true,
+        "player": "Jismerai Dillema",
+        "assist": null,
+        "playerIn": "Jismerai Dillema",
+        "playerOut": "Brynjólfur Willumsson",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Groningen. Jismerai Dillema replaces Brynjólfur Willumsson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Groningen",
+        "isHome": true,
+        "player": "Nils Eggens",
+        "assist": null,
+        "playerIn": "Nils Eggens",
+        "playerOut": "Jacob Ondrejka",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Groningen. Nils Eggens replaces Jacob Ondrejka."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Groningen",
+        "isHome": true,
+        "player": "Wouter Prins",
+        "assist": null,
+        "playerIn": "Wouter Prins",
+        "playerOut": "Jorg Schreuders",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Groningen. Wouter Prins replaces Jorg Schreuders."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Andrej Kostic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Goal! Groningen 2, Sparta Rotterdam 3. Andrej Kostic (Sparta Rotterdam) right footed shot from outside the box to the centre of the goal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Groningen",
+        "isHome": true,
+        "player": "Oskar Zawada",
+        "assist": null,
+        "playerIn": "Oskar Zawada",
+        "playerOut": "Marco Rente",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Groningen. Oskar Zawada replaces Marco Rente."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sparta Rotterdam",
+        "isHome": false,
+        "player": "Giannino Vianello",
+        "assist": null,
+        "playerIn": "Giannino Vianello",
+        "playerOut": "Mitchell van Bergen",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Sparta Rotterdam. Giannino Vianello replaces Mitchell van Bergen."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.442Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.442Z"
 }

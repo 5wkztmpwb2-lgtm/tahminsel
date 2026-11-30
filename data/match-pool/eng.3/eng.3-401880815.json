@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.779Z",
+    "fetchedAt": "2026-11-30T05:51:02.824Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "350",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Mansfield Town",
+        "player": "Michael Smith",
+        "playerId": "180496",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 3
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 2
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wigan Athletic",
+        "isHome": true,
+        "player": "Christian Saydee",
+        "assist": null,
+        "playerIn": "Christian Saydee",
+        "playerOut": "Scott Hogan",
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Christian Saydee (Wigan Athletic) Substitution at 39'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mansfield Town",
+        "isHome": false,
+        "player": "Elliott Hewitt",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Elliott Hewitt (Mansfield Town) Yellow Card at 44'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mansfield Town",
+        "isHome": false,
+        "player": "George Maris",
+        "assist": null,
+        "playerIn": "George Maris",
+        "playerOut": "Jonathan Russell",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "George Maris (Mansfield Town) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mansfield Town",
+        "isHome": false,
+        "player": "Frazer Blake-Tracy",
+        "assist": null,
+        "playerIn": "Frazer Blake-Tracy",
+        "playerOut": "Nathan Moriah-Welsh",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Frazer Blake-Tracy (Mansfield Town) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mansfield Town",
+        "isHome": false,
+        "player": "Ryan Sweeney",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Ryan Sweeney (Mansfield Town) Yellow Card at 49'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wigan Athletic",
+        "isHome": true,
+        "player": "Jon Mellish",
+        "assist": null,
+        "playerIn": "Jon Mellish",
+        "playerOut": "Max Power",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Jon Mellish (Wigan Athletic) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wigan Athletic",
+        "isHome": true,
+        "player": "Fraser Murray",
+        "assist": null,
+        "playerIn": "Fraser Murray",
+        "playerOut": "K'Marni Miller",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Fraser Murray (Wigan Athletic) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mansfield Town",
+        "isHome": false,
+        "player": "Regan Hendry",
+        "assist": null,
+        "playerIn": "Regan Hendry",
+        "playerOut": "Elliott Hewitt",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Regan Hendry (Mansfield Town) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mansfield Town",
+        "isHome": false,
+        "player": "Luke Bolton",
+        "assist": null,
+        "playerIn": "Luke Bolton",
+        "playerOut": "Kyle Knoyle",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Luke Bolton (Mansfield Town) Substitution at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mansfield Town",
+        "isHome": false,
+        "player": "Luke Bolton",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Luke Bolton (Mansfield Town) Yellow Card at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wigan Athletic",
+        "isHome": true,
+        "player": "Akeel Higgins",
+        "assist": null,
+        "playerIn": "Akeel Higgins",
+        "playerOut": "Reggie Walsh",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Akeel Higgins (Wigan Athletic) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Wigan Athletic",
+        "isHome": true,
+        "player": "Ryan Trevitt",
+        "assist": null,
+        "playerIn": "Ryan Trevitt",
+        "playerOut": "Connor Barrett",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Ryan Trevitt (Wigan Athletic) Substitution at 84'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mansfield Town",
+        "isHome": false,
+        "player": "Frazer Blake-Tracy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Frazer Blake-Tracy (Mansfield Town) Yellow Card at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.824Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.824Z"
 }

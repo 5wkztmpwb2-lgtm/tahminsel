@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.831Z",
+    "fetchedAt": "2026-11-30T05:50:57.943Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "114",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Lazio",
+        "player": "Nicolò Rovella",
+        "playerId": "285969",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lazio",
+        "isHome": false,
+        "player": "Davide Frattesi",
+        "assist": "Tijjani Noslin",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Goal! Napoli 0, Lazio 1. Davide Frattesi (Lazio) left footed shot from the centre of the box to the bottom left corner. Assisted by Tijjani Noslin following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lazio",
+        "isHome": false,
+        "player": "Diogo Leite",
+        "assist": null,
+        "playerIn": "Diogo Leite",
+        "playerOut": "Josip Sutalo",
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Substitution, Lazio. Diogo Leite replaces Josip Sutalo because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Napoli",
+        "isHome": true,
+        "player": "Noa Lang",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Noa Lang (Napoli) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lazio",
+        "isHome": false,
+        "player": "Alfonso Pedraza",
+        "assist": null,
+        "playerIn": "Alfonso Pedraza",
+        "playerOut": "Nuno Tavares",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Lazio. Alfonso Pedraza replaces Nuno Tavares."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Napoli",
+        "isHome": true,
+        "player": "Alfonso Pedraza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Own Goal by Alfonso Pedraza, Lazio. Napoli 1, Lazio 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lazio",
+        "isHome": false,
+        "player": "Fisayo Dele-Bashiru",
+        "assist": null,
+        "playerIn": "Fisayo Dele-Bashiru",
+        "playerOut": "Andrea Pinamonti",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Lazio. Fisayo Dele-Bashiru replaces Andrea Pinamonti."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lazio",
+        "isHome": false,
+        "player": "Manuel Lazzari",
+        "assist": null,
+        "playerIn": "Manuel Lazzari",
+        "playerOut": "Romano Floriani",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Lazio. Manuel Lazzari replaces Romano Floriani Mussolini."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Napoli",
+        "isHome": true,
+        "player": "Billy Gilmour",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Billy Gilmour (Napoli) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Napoli",
+        "isHome": true,
+        "player": "Antonio Vergara",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Antonio Vergara (Napoli) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Napoli",
+        "isHome": true,
+        "player": "Frank Anguissa",
+        "assist": null,
+        "playerIn": "Frank Anguissa",
+        "playerOut": "Billy Gilmour",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Napoli. Frank Anguissa replaces Billy Gilmour."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Napoli",
+        "isHome": true,
+        "player": "Lorenzo Lucca",
+        "assist": null,
+        "playerIn": "Lorenzo Lucca",
+        "playerOut": "Rasmus Højlund",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Napoli. Lorenzo Lucca replaces Rasmus Højlund."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Napoli",
+        "isHome": true,
+        "player": "Matteo Politano",
+        "assist": null,
+        "playerIn": "Matteo Politano",
+        "playerOut": "Antonio Vergara",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Napoli. Matteo Politano replaces Antonio Vergara."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lazio",
+        "isHome": false,
+        "player": "Alfonso Pedraza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Alfonso Pedraza (Lazio) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lazio",
+        "isHome": false,
+        "player": "Matteo Cancellieri",
+        "assist": null,
+        "playerIn": "Matteo Cancellieri",
+        "playerOut": "Davide Frattesi",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Lazio. Matteo Cancellieri replaces Davide Frattesi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Napoli",
+        "isHome": true,
+        "player": "Giovane",
+        "assist": null,
+        "playerIn": "Giovane",
+        "playerOut": "Kevin De Bruyne",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Napoli. Giovane replaces Kevin De Bruyne."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.954Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.943Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.943Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.725Z",
+    "fetchedAt": "2026-11-30T05:50:57.173Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "9078",
@@ -539,9 +541,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Trabzonspor",
+        "player": "Erol Çolak",
+        "playerId": "403336",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Trabzonspor",
+        "isHome": false,
+        "player": "Wagner Pina",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Wagner Pina (Trabzonspor) Goal at 17'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Trabzonspor",
+        "isHome": false,
+        "player": "Mohamed Salah",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Mohamed Salah (Trabzonspor) Goal at 34'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alanyaspor",
+        "isHome": true,
+        "player": "Omar Ben Ali",
+        "assist": null,
+        "playerIn": "Omar Ben Ali",
+        "playerOut": "Arda Usluoglu",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Omar Ben Ali (Alanyaspor) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Trabzonspor",
+        "isHome": false,
+        "player": "Melih Kabasakal",
+        "assist": null,
+        "playerIn": "Melih Kabasakal",
+        "playerOut": "Ozan Tufan",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Melih Kabasakal (Trabzonspor) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alanyaspor",
+        "isHome": true,
+        "player": "Enes Keskin",
+        "assist": null,
+        "playerIn": "Enes Keskin",
+        "playerOut": "Baran Gezek",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Enes Keskin (Alanyaspor) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alanyaspor",
+        "isHome": true,
+        "player": "Ibrahim Kaya",
+        "assist": null,
+        "playerIn": "Ibrahim Kaya",
+        "playerOut": "Hwang Ui-Jo",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Ibrahim Kaya (Alanyaspor) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Trabzonspor",
+        "isHome": false,
+        "player": "Mustafa Eskihellac",
+        "assist": null,
+        "playerIn": "Mustafa Eskihellac",
+        "playerOut": "Ernest Muçi",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Mustafa Eskihellac (Trabzonspor) Substitution at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alanyaspor",
+        "isHome": true,
+        "player": "Fidan Aliti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Fidan Aliti (Alanyaspor) Yellow Card at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Trabzonspor",
+        "isHome": false,
+        "player": "Metehan Mimaroglu",
+        "assist": null,
+        "playerIn": "Metehan Mimaroglu",
+        "playerOut": "Mohamed Salah",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Metehan Mimaroglu (Trabzonspor) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Trabzonspor",
+        "isHome": false,
+        "player": "Ali Habesoglu",
+        "assist": null,
+        "playerIn": "Ali Habesoglu",
+        "playerOut": "Paul Onuachu",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Ali Habesoglu (Trabzonspor) Substitution at 89'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Trabzonspor",
+        "isHome": false,
+        "player": "Chibuike Nwaiwu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Chibuike Nwaiwu (Trabzonspor) Yellow Card at 90'+4'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.173Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.173Z"
 }

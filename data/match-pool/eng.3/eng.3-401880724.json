@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.498Z",
+    "fetchedAt": "2026-11-30T05:50:47.266Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "342",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Cambridge United",
+        "player": "Pelly Ruddock Mpanzu",
+        "playerId": "169338",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Josh Feeney",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Josh Feeney (Peterborough United) Yellow Card at 22'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Dominic Ball",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Dominic Ball (Cambridge United) Yellow Card at 23'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Harry Leonard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Harry Leonard (Peterborough United) Goal at 33'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Cathal Heffernan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Cathal Heffernan (Cambridge United) Goal at 45'+1'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Pelly Ruddock Mpanzu",
+        "assist": null,
+        "playerIn": "Pelly Ruddock Mpanzu",
+        "playerOut": "Shane McLoughlin",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Pelly Ruddock Mpanzu (Cambridge United) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Raees Bangura-Williams",
+        "assist": null,
+        "playerIn": "Raees Bangura-Williams",
+        "playerOut": "Isaac Heath",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Raees Bangura-Williams (Cambridge United) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Harrison Jones",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Harrison Jones (Peterborough United) Yellow Card at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Brandon Khela",
+        "assist": null,
+        "playerIn": "Brandon Khela",
+        "playerOut": "Ethan Williams",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Brandon Khela (Peterborough United) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Shayne Lavery",
+        "assist": null,
+        "playerIn": "Shayne Lavery",
+        "playerOut": "Callum Stead",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Shayne Lavery (Cambridge United) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Declan Frith",
+        "assist": null,
+        "playerIn": "Declan Frith",
+        "playerOut": "Owura Edwards",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Declan Frith (Peterborough United) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Zak Bradshaw",
+        "assist": null,
+        "playerIn": "Zak Bradshaw",
+        "playerOut": "Callum Perry",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Zak Bradshaw (Cambridge United) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "James Dornelly",
+        "assist": null,
+        "playerIn": "James Dornelly",
+        "playerOut": "Carl Johnston",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "James Dornelly (Peterborough United) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Peterborough United",
+        "isHome": true,
+        "player": "Liam Kelly",
+        "assist": null,
+        "playerIn": "Liam Kelly",
+        "playerOut": "Harrison Jones",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Liam Kelly (Peterborough United) Substitution at 86'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Ben Knight",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Ben Knight (Cambridge United) Goal at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Owen Moxon",
+        "assist": null,
+        "playerIn": "Owen Moxon",
+        "playerOut": "Gassan Ahadme",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Owen Moxon (Cambridge United) Substitution at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.266Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.266Z"
 }

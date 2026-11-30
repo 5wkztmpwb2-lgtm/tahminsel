@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:47.304Z",
+    "fetchedAt": "2026-11-30T05:50:44.176Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "607",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "AGF",
+        "player": "Mikkel Anderson",
+        "playerId": "250697",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Silkeborg IF",
+        "isHome": true,
+        "player": "Mikkel Øxenberg",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Mikkel Øxenberg (Silkeborg IF) Yellow Card at 22'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Silkeborg IF",
+        "isHome": true,
+        "player": "Alexander Madsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Alexander Madsen (Silkeborg IF) Yellow Card at 27'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "AGF",
+        "isHome": false,
+        "player": "Kristian Malt Arnstad",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Kristian Malt Arnstad (AGF) Penalty - Scored at 29'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Silkeborg IF",
+        "isHome": true,
+        "player": "William Kirk",
+        "assist": null,
+        "playerIn": "William Kirk",
+        "playerOut": "Mikkel Øxenberg",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "William Kirk (Silkeborg IF) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Silkeborg IF",
+        "isHome": true,
+        "player": "William Kirk",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "William Kirk (Silkeborg IF) Yellow Card at 47'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AGF",
+        "isHome": false,
+        "player": "Stefen Tchamche",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Stefen Tchamche (AGF) Goal at 54'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AGF",
+        "isHome": false,
+        "player": "Frederik Emmery",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Frederik Emmery (AGF) Yellow Card at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Silkeborg IF",
+        "isHome": true,
+        "player": "Kristian Bloch Bøgild",
+        "assist": null,
+        "playerIn": "Kristian Bloch Bøgild",
+        "playerOut": "Kristian Kirkegaard",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Kristian Bloch Bøgild (Silkeborg IF) Substitution at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AGF",
+        "isHome": false,
+        "player": "James Bogere",
+        "assist": null,
+        "playerIn": "James Bogere",
+        "playerOut": "Stefen Tchamche",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "James Bogere (AGF) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AGF",
+        "isHome": false,
+        "player": "Rasmus Carstensen",
+        "assist": null,
+        "playerIn": "Rasmus Carstensen",
+        "playerOut": "Frederik Emmery",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Rasmus Carstensen (AGF) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Silkeborg IF",
+        "isHome": true,
+        "player": "Mael Durand De Gevigney",
+        "assist": null,
+        "playerIn": "Mael Durand De Gevigney",
+        "playerOut": "Pedro Ganchas",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Mael Durand De Gevigney (Silkeborg IF) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Silkeborg IF",
+        "isHome": true,
+        "player": "Julius Nielsen",
+        "assist": null,
+        "playerIn": "Julius Nielsen",
+        "playerOut": "Mads Larsen",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Julius Nielsen (Silkeborg IF) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AGF",
+        "isHome": false,
+        "player": "Sebastian Jorgensen",
+        "assist": null,
+        "playerIn": "Sebastian Jorgensen",
+        "playerOut": "Markus Solbakken",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Sebastian Jorgensen (AGF) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AGF",
+        "isHome": false,
+        "player": "Tobias Bech",
+        "assist": null,
+        "playerIn": "Tobias Bech",
+        "playerOut": "Callum McCowatt",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Tobias Bech (AGF) Substitution at 75'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AGF",
+        "isHome": false,
+        "player": "Daniel Grétarsson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Daniel Grétarsson (AGF) Goal at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AGF",
+        "isHome": false,
+        "player": "Jens Jonsson",
+        "assist": null,
+        "playerIn": "Jens Jonsson",
+        "playerOut": "Magnus Knudsen",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Jens Jonsson (AGF) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Silkeborg IF",
+        "isHome": true,
+        "player": "Rami Al Hajj",
+        "assist": null,
+        "playerIn": "Rami Al Hajj",
+        "playerOut": "Lucas Thorst Riisgaard",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Rami Al Hajj (Silkeborg IF) Substitution at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AGF",
+        "isHome": false,
+        "player": "Kristian Malt Arnstad",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Kristian Malt Arnstad (AGF) Yellow Card at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.836Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.176Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.176Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.702Z",
+    "fetchedAt": "2026-11-30T05:50:55.527Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "84",
@@ -539,9 +541,393 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Córdoba",
+        "player": "Theo Zidane",
+        "playerId": "297164",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Adnane Ghailan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Adnane Ghailan (Córdoba) Goal at 3'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Toni Lato",
+        "assist": null,
+        "playerIn": "Toni Lato",
+        "playerOut": "Alberto Moreno",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Toni Lato (Mallorca) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Salim El Jebari",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Salim El Jebari (Córdoba) Goal at 52'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Dani Tasende",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Dani Tasende (Córdoba) Yellow Card at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Miguel Calatayud",
+        "assist": null,
+        "playerIn": "Miguel Calatayud",
+        "playerOut": "Antonio Sánchez",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Miguel Calatayud (Mallorca) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Adam Buksa",
+        "assist": null,
+        "playerIn": "Adam Buksa",
+        "playerOut": "Arnau Puigmal",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Adam Buksa (Mallorca) Substitution at 60'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Sergi Darder",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Sergi Darder (Mallorca) Goal at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Víctor Sánchez",
+        "assist": null,
+        "playerIn": "Víctor Sánchez",
+        "playerOut": "Salim El Jebari",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Victor Sánchez (Córdoba) Substitution at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Eder García",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Eder García (Córdoba) Yellow Card at 67'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Toni Lato",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Toni Lato (Mallorca) Yellow Card at 70'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Diego Bri",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Diego Bri (Córdoba) Yellow Card at 74'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Adnane Ghailan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Adnane Ghailan (Córdoba) Goal at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Enol Rodríguez",
+        "assist": null,
+        "playerIn": "Enol Rodríguez",
+        "playerOut": "Percan",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Enol Rodríguez (Córdoba) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Damián",
+        "assist": null,
+        "playerIn": "Damián",
+        "playerOut": "Diego Bri",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Damián (Córdoba) Substitution at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Damián",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Damián (Córdoba) Yellow Card at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Egoitz Muñoz",
+        "assist": null,
+        "playerIn": "Egoitz Muñoz",
+        "playerOut": "Daniel Budesca",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Egoitz Muñoz (Córdoba) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Álex Martín",
+        "assist": null,
+        "playerIn": "Álex Martín",
+        "playerOut": "Dani Tasende",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Álex Martín (Córdoba) Substitution at 82'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Adam Buksa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Adam Buksa (Mallorca) Goal at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Córdoba",
+        "isHome": false,
+        "player": "Álex Martín",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Álex Martín (Córdoba) Yellow Card at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Luis Orejuela",
+        "assist": null,
+        "playerIn": "Luis Orejuela",
+        "playerOut": "Pablo Torre",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Luis Orejuela (Mallorca) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Abdón Prats",
+        "assist": null,
+        "playerIn": "Abdón Prats",
+        "playerOut": "Fuentes",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Abdón Prats (Mallorca) Substitution at 89'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Mallorca",
+        "isHome": true,
+        "player": "Sergi Darder",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Sergi Darder (Mallorca) Goal at 90'+4'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.947Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.527Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.527Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:19.417Z",
+    "fetchedAt": "2026-11-30T05:50:43.984Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "887",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "PAOK",
+        "player": "Dimitrios Monastirlis",
+        "playerId": "364735",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Luka Jovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Luka Jovic (AEK Athens) Goal at 24'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Lovro Majer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Lovro Majer (AEK Athens) Yellow Card at 45'+1'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "PAOK",
+        "isHome": false,
+        "player": "Ognjen Ugresic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Ognjen Ugresic (PAOK) Yellow Card at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PAOK",
+        "isHome": false,
+        "player": "Tom Louchet",
+        "assist": null,
+        "playerIn": "Tom Louchet",
+        "playerOut": "Ognjen Ugresic",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Tom Louchet (PAOK) Substitution at 58'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Kaan Kairinen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Kaan Kairinen (AEK Athens) Yellow Card at 59'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "PAOK",
+        "isHome": false,
+        "player": "Christos Zafeiris",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Christos Zafeiris (PAOK) Yellow Card at 60'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Aboubakary Koita",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Aboubakary Koita (AEK Athens) Goal at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Zini",
+        "assist": null,
+        "playerIn": "Zini",
+        "playerOut": "Barnabás Varga",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Zini (AEK Athens) Substitution at 67'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Zini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Zini (AEK Athens) Yellow Card at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PAOK",
+        "isHome": false,
+        "player": "Kiril Despodov",
+        "assist": null,
+        "playerIn": "Kiril Despodov",
+        "playerOut": "Baptiste Santamaria",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Kiril Despodov (PAOK) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PAOK",
+        "isHome": false,
+        "player": "Anestis Mythou",
+        "assist": null,
+        "playerIn": "Anestis Mythou",
+        "playerOut": "Simon Banza",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Anestis Mythou (PAOK) Substitution at 69'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PAOK",
+        "isHome": false,
+        "player": "Andrija Zivkovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Andrija Zivkovic (PAOK) Goal at 73'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "PAOK",
+        "isHome": false,
+        "player": "Cherif Ndiaye",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Cherif Ndiaye (PAOK) Goal at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "PAOK",
+        "isHome": false,
+        "player": "Baba Rahman",
+        "assist": null,
+        "playerIn": "Baba Rahman",
+        "playerOut": "Dimitris Giannoulis",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Baba Rahman (PAOK) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Mijat Gacinovic",
+        "assist": null,
+        "playerIn": "Mijat Gacinovic",
+        "playerOut": "Lovro Majer",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Mijat Gacinovic (AEK Athens) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Petros Mantalos",
+        "assist": null,
+        "playerIn": "Petros Mantalos",
+        "playerOut": "Kaan Kairinen",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Petros Mantalos (AEK Athens) Substitution at 84'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Petros Mantalos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Petros Mantalos (AEK Athens) Yellow Card at 90'+2'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AEK Athens",
+        "isHome": true,
+        "player": "Zini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Zini (AEK Athens) Goal at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.761Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:43.984Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:43.984Z"
 }

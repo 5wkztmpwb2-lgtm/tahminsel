@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.958Z",
+    "fetchedAt": "2026-11-30T05:50:44.705Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2339",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "BK Häcken",
+        "player": "Harun Ibrahim",
+        "playerId": "359795",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Djurgården",
+        "isHome": true,
+        "player": "Daniel Stensson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Daniel Stensson (Djurgården) Yellow Card at 8'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Djurgården",
+        "isHome": true,
+        "player": "Charlie Rosenquist",
+        "assist": null,
+        "playerIn": "Charlie Rosenquist",
+        "playerOut": "Sander Finjord Ringberg",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Charlie Rosenquist (Djurgården) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Djurgården",
+        "isHome": true,
+        "player": "Matias Siltanen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Matias Siltanen (Djurgården) Goal at 50'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "BK Häcken",
+        "isHome": false,
+        "player": "Abdoulaye Doumbia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Abdoulaye Doumbia (BK Häcken) Yellow Card at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Djurgården",
+        "isHome": true,
+        "player": "Peter Langhoff",
+        "assist": null,
+        "playerIn": "Peter Langhoff",
+        "playerOut": "Daniel Stensson",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Peter Langhoff (Djurgården) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "BK Häcken",
+        "isHome": false,
+        "player": "Wilson Lindberg Uhrström",
+        "assist": null,
+        "playerIn": "Wilson Lindberg Uhrström",
+        "playerOut": "David Seger",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Wilson Lindberg Uhrström (BK Häcken) Substitution at 64'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "BK Häcken",
+        "isHome": false,
+        "player": "Adrian Svanbäck",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Adrian Svanbäck (BK Häcken) Yellow Card at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "BK Häcken",
+        "isHome": false,
+        "player": "Olle Samuelsson",
+        "assist": null,
+        "playerIn": "Olle Samuelsson",
+        "playerOut": "Adam Lundkvist",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Olle Samuelsson (BK Häcken) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Djurgården",
+        "isHome": true,
+        "player": "Abdul Abdulmalik",
+        "assist": null,
+        "playerIn": "Abdul Abdulmalik",
+        "playerOut": "Jeppe Okkels",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Abdul Abdulmalik (Djurgården) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "BK Häcken",
+        "isHome": false,
+        "player": "Leo Väisänen",
+        "assist": null,
+        "playerIn": "Leo Väisänen",
+        "playerOut": "Gustav Lindgren",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Leo Väisänen (BK Häcken) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "BK Häcken",
+        "isHome": false,
+        "player": "Bamir Sadiku",
+        "assist": null,
+        "playerIn": "Bamir Sadiku",
+        "playerOut": "Julius Lindberg",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Bamir Sadiku (BK Häcken) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Djurgården",
+        "isHome": true,
+        "player": "Mikael Marqués",
+        "assist": null,
+        "playerIn": "Mikael Marqués",
+        "playerOut": "Bo Hegland",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Mikael Marqués (Djurgården) Substitution at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Djurgården",
+        "isHome": true,
+        "player": "Charlie Rosenquist",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Charlie Rosenquist (Djurgården) Yellow Card at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.923Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.705Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.705Z"
 }

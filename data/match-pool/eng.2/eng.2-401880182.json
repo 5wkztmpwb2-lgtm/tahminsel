@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.646Z",
+    "fetchedAt": "2026-11-30T05:51:02.736Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "374",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Norwich City",
+        "player": "Oscar Schwartau",
+        "playerId": "345568",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Anthony Musaba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Goal! Derby County 0, Norwich City 1. Anthony Musaba (Norwich City) right footed shot from very close range to the high centre of the goal."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Paris Maghoma",
+        "assist": "Jack Stacey",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Goal! Derby County 0, Norwich City 2. Paris Maghoma (Norwich City) left footed shot from outside the box to the bottom left corner. Assisted by Jack Stacey."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Ryan Nyambe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Ryan Nyambe (Derby County) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Darlin Yongwa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Goal! Derby County 0, Norwich City 3. Darlin Yongwa (Norwich City) left footed shot from the centre of the box to the top right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Lewis Travis",
+        "assist": null,
+        "playerIn": "Lewis Travis",
+        "playerOut": "Alex Mowatt",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Derby County. Lewis Travis replaces Alex Mowatt."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Jack Robinson",
+        "assist": null,
+        "playerIn": "Jack Robinson",
+        "playerOut": "Isaac Gordon",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Derby County. Jack Robinson replaces Isaac Gordon."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Mohammed Fuseini",
+        "assist": null,
+        "playerIn": "Mohammed Fuseini",
+        "playerOut": "Oscar Fraulo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Derby County. Mohammed Fuseini replaces Oscar Fraulo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Lucien Mahovo",
+        "assist": null,
+        "playerIn": "Lucien Mahovo",
+        "playerOut": "Andre Brooks",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Lucien Mahovo replaces Andre Brooks."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Jovon Makama",
+        "assist": null,
+        "playerIn": "Jovon Makama",
+        "playerOut": "Paris Maghoma",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Jovon Makama replaces Paris Maghoma."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Filip Bilbija",
+        "assist": null,
+        "playerIn": "Filip Bilbija",
+        "playerOut": "Sammie Szmodics",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Derby County. Filip Bilbija replaces Sam Szmodics because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Jovon Makama",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Goal! Derby County 0, Norwich City 4. Jovon Makama (Norwich City) right footed shot from outside the box to the high centre of the goal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Oscar Schwartau",
+        "assist": null,
+        "playerIn": "Oscar Schwartau",
+        "playerOut": "Anthony Musaba",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Oscar Schwartau replaces Anthony Musaba."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Ante Crnac",
+        "assist": null,
+        "playerIn": "Ante Crnac",
+        "playerOut": "Mathias Kvistgaarden",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Ante Crnac replaces Mathias Kvistgaarden."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Derby County",
+        "isHome": true,
+        "player": "Rhian Brewster",
+        "assist": null,
+        "playerIn": "Rhian Brewster",
+        "playerOut": "Henrik Meister",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Derby County. Rhian Brewster replaces Henrik Meister."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Norwich City",
+        "isHome": false,
+        "player": "Kellen Fisher",
+        "assist": null,
+        "playerIn": "Kellen Fisher",
+        "playerOut": "Jack Stacey",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Norwich City. Kellen Fisher replaces Jack Stacey."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.736Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.736Z"
 }

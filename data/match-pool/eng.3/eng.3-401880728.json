@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.032Z",
+    "fetchedAt": "2026-11-30T05:50:47.967Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "279",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Huddersfield Town",
+        "player": "Bojan Radulović",
+        "playerId": "280813",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Cameron Humphreys",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 5,
+        "clock": "5'",
+        "period": 1,
+        "text": "Cameron Humphreys (Huddersfield Town) Goal at 5'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Bali Mumba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Bali Mumba (Huddersfield Town) Yellow Card at 11'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Joseph Taylor",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Joseph Taylor (Huddersfield Town) Goal at 21'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Bali Mumba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Bali Mumba (Huddersfield Town) Red Card at 33'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Doncaster Rovers",
+        "isHome": true,
+        "player": "Isaac Hutchinson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Isaac Hutchinson (Doncaster Rovers) Penalty - Scored at 34'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Doncaster Rovers",
+        "isHome": true,
+        "player": "Hakeeb Adelakun",
+        "assist": null,
+        "playerIn": "Hakeeb Adelakun",
+        "playerOut": "George Broadbent",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Hakeeb Adelakun (Doncaster Rovers) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Marcus Myers-Harness",
+        "assist": null,
+        "playerIn": "Marcus Myers-Harness",
+        "playerOut": "Ashley Fletcher",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Marcus Myers-Harness (Huddersfield Town) Substitution at 55'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Ilias Bronkhorst",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Ilias Bronkhorst (Huddersfield Town) Goal at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Doncaster Rovers",
+        "isHome": true,
+        "player": "Tommi O'Reilly",
+        "assist": null,
+        "playerIn": "Tommi O'Reilly",
+        "playerOut": "Isaac Hutchinson",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Tommi O'Reilly (Doncaster Rovers) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Doncaster Rovers",
+        "isHome": true,
+        "player": "Brandon Hanlan",
+        "assist": null,
+        "playerIn": "Brandon Hanlan",
+        "playerOut": "James Collins",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Brandon Hanlan (Doncaster Rovers) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Ryan Ledson",
+        "assist": null,
+        "playerIn": "Ryan Ledson",
+        "playerOut": "Archie Collins",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Ryan Ledson (Huddersfield Town) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Doncaster Rovers",
+        "isHome": true,
+        "player": "Leon Ayinde",
+        "assist": null,
+        "playerIn": "Leon Ayinde",
+        "playerOut": "Sean Grehan",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Leon Ayinde (Doncaster Rovers) Substitution at 70'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Doncaster Rovers",
+        "isHome": true,
+        "player": "Robbie Gotts",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Robbie Gotts (Doncaster Rovers) Yellow Card at 71'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Ryan Ledson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Ryan Ledson (Huddersfield Town) Yellow Card at 71'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Marcus Myers-Harness",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Marcus Myers-Harness (Huddersfield Town) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Bojan Radulović",
+        "assist": null,
+        "playerIn": "Bojan Radulović",
+        "playerOut": "Joseph Taylor",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Bojan Radulović (Huddersfield Town) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Huddersfield Town",
+        "isHome": false,
+        "player": "Ibane Bowat",
+        "assist": null,
+        "playerIn": "Ibane Bowat",
+        "playerOut": "Sanches Fernandes",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Ibane Bowat (Huddersfield Town) Substitution at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Doncaster Rovers",
+        "isHome": true,
+        "player": "James Husband",
+        "assist": null,
+        "playerIn": "James Husband",
+        "playerOut": "Jordan Thomas",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "James Husband (Doncaster Rovers) Substitution at 84'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Doncaster Rovers",
+        "isHome": true,
+        "player": "Owen Bailey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Owen Bailey (Doncaster Rovers) Goal at 90'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.929Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.967Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.967Z"
 }

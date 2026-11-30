@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.633Z",
+    "fetchedAt": "2026-11-30T05:50:48.639Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "22281",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Midtjylland",
+        "player": "Stanley Iheanacho",
+        "playerId": "370490",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Pafos",
+        "isHome": true,
+        "player": "Ivan Sunjic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Ivan Sunjic (Pafos) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Pafos",
+        "isHome": true,
+        "player": "David Goldar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "David Goldar (Pafos) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Midtjylland",
+        "isHome": false,
+        "player": "Mileta Rajovic",
+        "assist": "Abdou Ndiaye",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Goal! Pafos 0, Midtjylland 1. Mileta Rajovic (Midtjylland) right footed shot from the centre of the box to the bottom left corner. Assisted by Abdou Aziz Ndiaye."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Pafos",
+        "isHome": true,
+        "player": "Alexandre Brito",
+        "assist": null,
+        "playerIn": "Alexandre Brito",
+        "playerOut": "Pêpê",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Pafos. Alexandre Brito replaces Pêpê Rodrigues."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Pafos",
+        "isHome": true,
+        "player": "Murad Mammadov",
+        "assist": null,
+        "playerIn": "Murad Mammadov",
+        "playerOut": "Ivan Sunjic",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Pafos. Murad Mammadov replaces Ivan Sunjic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Midtjylland",
+        "isHome": false,
+        "player": "Ousmane Diao",
+        "assist": null,
+        "playerIn": "Ousmane Diao",
+        "playerOut": "Abdou Ndiaye",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Midtjylland. Ousmane Diao replaces Abdou Aziz Ndiaye."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Midtjylland",
+        "isHome": false,
+        "player": "Mikkel Uhre",
+        "assist": null,
+        "playerIn": "Mikkel Uhre",
+        "playerOut": "Friday Etim",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Midtjylland. Mikael Uhre replaces Friday Etim."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Midtjylland",
+        "isHome": false,
+        "player": "Martin Erlic",
+        "assist": null,
+        "playerIn": "Martin Erlic",
+        "playerOut": "Hong Hyun-Seok",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Midtjylland. Martin Erlic replaces Hong Hyun-Seok."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Midtjylland",
+        "isHome": false,
+        "player": "Mikel Gogorza",
+        "assist": null,
+        "playerIn": "Mikel Gogorza",
+        "playerOut": "Mileta Rajovic",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Midtjylland. Mikel Gogorza replaces Mileta Rajovic."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Midtjylland",
+        "isHome": false,
+        "player": "Pedro Bravo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Pedro Bravo (Midtjylland) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Midtjylland",
+        "isHome": false,
+        "player": "Mikkel Uhre",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Mikael Uhre (Midtjylland) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Pafos",
+        "isHome": true,
+        "player": "Gabriel Teixeira",
+        "assist": null,
+        "playerIn": "Gabriel Teixeira",
+        "playerOut": "João Correia",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Pafos. Biel replaces João Correia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Pafos",
+        "isHome": true,
+        "player": "Domingos Quina",
+        "assist": null,
+        "playerIn": "Domingos Quina",
+        "playerOut": "David Goldar",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Pafos. Domingos Quina replaces David Goldar."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Midtjylland",
+        "isHome": false,
+        "player": "Mikel Gogorza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Goal! Pafos 0, Midtjylland 2. Mikel Gogorza (Midtjylland) right footed shot from very close range to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Pafos",
+        "isHome": true,
+        "player": "Guga",
+        "assist": null,
+        "playerIn": "Guga",
+        "playerOut": "Vlad Dragomir",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Pafos. Guga replaces Vlad Dragomir."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Midtjylland",
+        "isHome": false,
+        "player": "Stanley Iheanacho",
+        "assist": null,
+        "playerIn": "Stanley Iheanacho",
+        "playerOut": "Julius Emefile",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Midtjylland. Stanley Iheanacho replaces Julius Emefile."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Pafos",
+        "isHome": true,
+        "player": "Alexandre Brito",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Alexandre Brito (Pafos) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.930Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.639Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.639Z"
 }

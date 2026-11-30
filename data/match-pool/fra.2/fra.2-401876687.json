@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.574Z",
+    "fetchedAt": "2026-11-30T05:50:54.411Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3267",
@@ -539,9 +541,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Dijon FCO",
+        "player": "Yanis Barka",
+        "playerId": "257130",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 2
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 1
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "AS Nancy Lorraine",
+        "isHome": true,
+        "player": "Walid Bouabdelli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Walid Bouabdelli (AS Nancy Lorraine) Yellow Card at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dijon FCO",
+        "isHome": false,
+        "player": "Jordan Marié",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "47'",
+        "period": 2,
+        "text": "Jordan Marié (Dijon FCO) Yellow Card at 47'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "AS Nancy Lorraine",
+        "isHome": true,
+        "player": "Nicholas Saint-Ruf",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Nicholas Saint-Ruf (AS Nancy Lorraine) Goal at 48'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Nancy Lorraine",
+        "isHome": true,
+        "player": "El Hadary Raheriniaina",
+        "assist": null,
+        "playerIn": "El Hadary Raheriniaina",
+        "playerOut": "Pape Meissa Ba",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "El Hadary Raheriniaina (AS Nancy Lorraine) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": false,
+        "player": "Samy Chouchane",
+        "assist": null,
+        "playerIn": "Samy Chouchane",
+        "playerOut": "Paul Bellon",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Samy Chouchane (Dijon FCO) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": false,
+        "player": "Boubacar Diallo",
+        "assist": null,
+        "playerIn": "Boubacar Diallo",
+        "playerOut": "Moussa Faty",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Boubacar Diallo (Dijon FCO) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Nancy Lorraine",
+        "isHome": true,
+        "player": "Nordine Kandil",
+        "assist": null,
+        "playerIn": "Nordine Kandil",
+        "playerOut": "Kouroufia Kebe",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Nordine Kandil (AS Nancy Lorraine) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": false,
+        "player": "Alexis Ntamack",
+        "assist": null,
+        "playerIn": "Alexis Ntamack",
+        "playerOut": "Yanis Barka",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Alexis Ntamack (Dijon FCO) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": false,
+        "player": "Ange Lago",
+        "assist": null,
+        "playerIn": "Ange Lago",
+        "playerOut": "Júlio Tavares",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Ange Lago (Dijon FCO) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Nancy Lorraine",
+        "isHome": true,
+        "player": "Mamadou Fofana",
+        "assist": null,
+        "playerIn": "Mamadou Fofana",
+        "playerOut": "Jérémy Gelin",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Mamadou Fofana (AS Nancy Lorraine) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "AS Nancy Lorraine",
+        "isHome": true,
+        "player": "Heliodino Tavares",
+        "assist": null,
+        "playerIn": "Heliodino Tavares",
+        "playerOut": "Zakaria Fdaouch",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Heliodino Tavares (AS Nancy Lorraine) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dijon FCO",
+        "isHome": false,
+        "player": "Tyris Dong",
+        "assist": null,
+        "playerIn": "Tyris Dong",
+        "playerOut": "Adel Lembezat",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Tyris Dong (Dijon FCO) Substitution at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Dijon FCO",
+        "isHome": false,
+        "player": "Brandon Nsimba Ndezi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Brandon Nsimba Ndezi (Dijon FCO) Yellow Card at 88'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.945Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.411Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.411Z"
 }

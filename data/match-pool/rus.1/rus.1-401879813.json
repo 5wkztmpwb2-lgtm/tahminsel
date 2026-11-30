@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.143Z",
+    "fetchedAt": "2026-11-30T05:50:56.617Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21949",
@@ -539,9 +541,197 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Dynamo Makhachkala",
+        "player": "Daniil Lesovoy",
+        "playerId": "251832",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Kirill Zinovich",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Kirill Zinovich (Dynamo Makhachkala) Goal at 4'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": true,
+        "player": "Egor Golenkov",
+        "assist": null,
+        "playerIn": "Egor Golenkov",
+        "playerOut": "Maksim Petrov",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Egor Golenkov (FC Baltika Kaliningrad) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Dynamo Makhachkala",
+        "isHome": false,
+        "player": "Abdulpasha Dzhabrailov",
+        "assist": null,
+        "playerIn": "Abdulpasha Dzhabrailov",
+        "playerOut": "Marat Apshatsev",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Abdulpasha Dzhabrailov (Dynamo Makhachkala) Substitution at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": true,
+        "player": "Fahd Moufi",
+        "assist": null,
+        "playerIn": "Fahd Moufi",
+        "playerOut": "Mingiyan Beveev",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Fahd Moufi (FC Baltika Kaliningrad) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": true,
+        "player": "Ilya Kirsch",
+        "assist": null,
+        "playerIn": "Ilya Kirsch",
+        "playerOut": "Eduardo Anderson",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Ilya Kirsch (FC Baltika Kaliningrad) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": true,
+        "player": "Ilya Porokhov",
+        "assist": null,
+        "playerIn": "Ilya Porokhov",
+        "playerOut": "Brayan Gil",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Ilya Porokhov (FC Baltika Kaliningrad) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": true,
+        "player": "Vladislav Pospelov",
+        "assist": null,
+        "playerIn": "Vladislav Pospelov",
+        "playerOut": "Eldar Civic",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Vladislav Pospelov (FC Baltika Kaliningrad) Substitution at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Baltika Kaliningrad",
+        "isHome": true,
+        "player": "Konstantin Shiltsov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Konstantin Shiltsov (FC Baltika Kaliningrad) Yellow Card at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.949Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:56.617Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:56.617Z"
 }

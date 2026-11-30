@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:30.623Z",
+    "fetchedAt": "2026-11-30T05:50:54.260Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "132",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "FC Cologne",
+        "player": "Ron-Robert Zieler",
+        "playerId": "121007",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Cologne",
+        "isHome": false,
+        "player": "Mikey Moore",
+        "assist": "Said El Mala",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Goal! Bayern Munich 0, FC Cologne 1. Mikey Moore (FC Cologne) right footed shot from the left side of the six yard box to the bottom left corner. Assisted by Saïd El Mala following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": true,
+        "player": "Tom Bischof",
+        "assist": null,
+        "playerIn": "Tom Bischof",
+        "playerOut": "Harry Kane",
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Substitution, Bayern Munich. Tom Bischof replaces Harry Kane because of an injury."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Bayern Munich",
+        "isHome": true,
+        "player": "Nathaniel Brown",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Goal! Bayern Munich 1, FC Cologne 1. Nathaniel Brown (Bayern Munich) left footed shot from outside the box to the bottom right corner. Assisted by Tom Bischof."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": true,
+        "player": "Tim Binder",
+        "assist": null,
+        "playerIn": "Tim Binder",
+        "playerOut": "Michael Olise",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Bayern Munich. Tim Binder replaces Michael Olise because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Cologne",
+        "isHome": false,
+        "player": "Paul Okon-Engstler",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Paul Okon-Engstler (FC Cologne) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Bayern Munich",
+        "isHome": true,
+        "player": "Dayot Upamecano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Dayot Upamecano (Bayern Munich) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Cologne",
+        "isHome": false,
+        "player": "Said El Mala",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Saïd El Mala (FC Cologne) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": true,
+        "player": "Jamal Musiala",
+        "assist": null,
+        "playerIn": "Jamal Musiala",
+        "playerOut": "Konrad Laimer",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Bayern Munich. Jamal Musiala replaces Konrad Laimer."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": true,
+        "player": "Kim Min-Jae",
+        "assist": null,
+        "playerIn": "Kim Min-Jae",
+        "playerOut": "Dayot Upamecano",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Bayern Munich. Kim Min-Jae replaces Dayot Upamecano."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cologne",
+        "isHome": false,
+        "player": "Jan Thielmann",
+        "assist": null,
+        "playerIn": "Jan Thielmann",
+        "playerOut": "Linton Maina",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, FC Cologne. Jan Thielmann replaces Linton Maina."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cologne",
+        "isHome": false,
+        "player": "Ísak Jóhannesson",
+        "assist": null,
+        "playerIn": "Ísak Jóhannesson",
+        "playerOut": "Paul Okon-Engstler",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, FC Cologne. Ísak Jóhannesson replaces Paul Okon-Engstler."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cologne",
+        "isHome": false,
+        "player": "Reigan Heskey",
+        "assist": null,
+        "playerIn": "Reigan Heskey",
+        "playerOut": "Said El Mala",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, FC Cologne. Reigan Heskey replaces Saïd El Mala."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cologne",
+        "isHome": false,
+        "player": "Alessio Castro-Montes",
+        "assist": null,
+        "playerIn": "Alessio Castro-Montes",
+        "playerOut": "Sebastian Sebulonsen",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, FC Cologne. Alessio Castro-Montes replaces Sebastian Sebulonsen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bayern Munich",
+        "isHome": true,
+        "player": "Noah Codjo-Evora",
+        "assist": null,
+        "playerIn": "Noah Codjo-Evora",
+        "playerOut": "Aleksandar Pavlovic",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Bayern Munich. Noah Codjo-Evora replaces Aleksandar Pavlovic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Cologne",
+        "isHome": false,
+        "player": "Marius Bulter",
+        "assist": null,
+        "playerIn": "Marius Bulter",
+        "playerOut": "Mikey Moore",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, FC Cologne. Marius Bülter replaces Mikey Moore."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.260Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.260Z"
 }

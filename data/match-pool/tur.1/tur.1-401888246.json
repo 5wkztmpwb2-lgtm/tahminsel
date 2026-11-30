@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.709Z",
+    "fetchedAt": "2026-11-30T05:50:51.529Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "7648",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Besiktas",
+        "player": "Fabio Miretti",
+        "playerId": "323975",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Dusan Vlahovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Dusan Vlahovic (Besiktas) Goal at 10'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Dusan Vlahovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Dusan Vlahovic (Besiktas) Goal at 34'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Konyaspor",
+        "isHome": true,
+        "player": "Jean-Luc Dompé",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Jean-Luc Dompé (Konyaspor) Goal at 42'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Konyaspor",
+        "isHome": true,
+        "player": "Deniz Turuc",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Deniz Turuc (Konyaspor) Yellow Card at 48'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Konyaspor",
+        "isHome": true,
+        "player": "Enis Destan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Enis Destan (Konyaspor) Goal at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Konyaspor",
+        "isHome": true,
+        "player": "Yhoan Andzouana",
+        "assist": null,
+        "playerIn": "Yhoan Andzouana",
+        "playerOut": "Ahmet Oguz",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Yhoan Andzouana (Konyaspor) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Fabio Miretti",
+        "assist": null,
+        "playerIn": "Fabio Miretti",
+        "playerOut": "Junior Olaitan",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Fabio Miretti (Besiktas) Substitution at 66'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Leandro Trossard",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Leandro Trossard (Besiktas) Goal at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Václav Cerný",
+        "assist": null,
+        "playerIn": "Václav Cerný",
+        "playerOut": "Wilfred Ndidi",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Václav Cerný (Besiktas) Substitution at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Salih Özcan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Salih Özcan (Besiktas) Yellow Card at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Konyaspor",
+        "isHome": true,
+        "player": "Mostafa Mohamed",
+        "assist": null,
+        "playerIn": "Mostafa Mohamed",
+        "playerOut": "Enis Destan",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Mostafa Mohamed (Konyaspor) Substitution at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Konyaspor",
+        "isHome": true,
+        "player": "Enis Bardhi",
+        "assist": null,
+        "playerIn": "Enis Bardhi",
+        "playerOut": "Melih Ibrahimoglu",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Enis Bardhi (Konyaspor) Substitution at 81'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Fabio Miretti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Fabio Miretti (Besiktas) Yellow Card at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Amir Murillo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Amir Murillo (Besiktas) Yellow Card at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Yasin Ozcan",
+        "assist": null,
+        "playerIn": "Yasin Ozcan",
+        "playerOut": "Emmanuel Agbadou",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Yasin Ozcan (Besiktas) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Oh Hyeon-Gyu",
+        "assist": null,
+        "playerIn": "Oh Hyeon-Gyu",
+        "playerOut": "Dusan Vlahovic",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Oh Hyeon-Gyu (Besiktas) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Umit Akdag",
+        "assist": null,
+        "playerIn": "Umit Akdag",
+        "playerOut": "Ernest Poku",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Umit Akdag (Besiktas) Substitution at 89'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Konyaspor",
+        "isHome": true,
+        "player": "Diogo Gonçalves",
+        "assist": null,
+        "playerIn": "Diogo Gonçalves",
+        "playerOut": "Rajmund Tóth",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Diogo Gonçalves (Konyaspor) Substitution at 90'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Besiktas",
+        "isHome": false,
+        "player": "Václav Cerný",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Václav Cerný (Besiktas) Goal at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.939Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.529Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.529Z"
 }

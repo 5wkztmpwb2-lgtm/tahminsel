@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.925Z",
+    "fetchedAt": "2026-11-30T05:51:04.087Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "5",
@@ -649,9 +651,393 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "River Plate",
+        "player": "Ángel Correa",
+        "playerId": "195681",
+        "started": true,
+        "minutes": 90,
+        "position": "Center Right Forward",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 5
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Lucas Martínez Quarta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 10,
+        "clock": "10'",
+        "period": 1,
+        "text": "Lucas Martínez Quarta (River Plate) is shown the red card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Lautaruo Rivero",
+        "assist": null,
+        "playerIn": "Lautaruo Rivero",
+        "playerOut": "Lucas Beltrán",
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Substitution, River Plate. Lautaro Rivero replaces Lucas Beltrán."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Lautaro Di Lollo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Lautaro Di Lollo (Boca Juniors) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Lautaro Di Lollo",
+        "assist": "Sebastián Villa",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Goal! Boca Juniors 1, River Plate 0. Lautaro Di Lollo (Boca Juniors) header from the centre of the box to the bottom right corner. Assisted by Sebastián Villa with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Facundo Herrera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Facundo Herrera (Boca Juniors) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Marcos Acuña",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "45'+4'",
+        "period": 1,
+        "text": "Marcos Acuña (River Plate) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leandro Paredes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "45'+5'",
+        "period": 1,
+        "text": "Leandro Paredes (Boca Juniors) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Ayrton Costa",
+        "assist": null,
+        "playerIn": "Ayrton Costa",
+        "playerOut": "Facundo Herrera",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Ayrton Costa replaces Facundo Herrera."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Lautaro Pereyra",
+        "assist": null,
+        "playerIn": "Lautaro Pereyra",
+        "playerOut": "Lucas Silva",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, River Plate. Lautaro Pereyra replaces Lucas Silva."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Lautaro Blanco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Lautaro Blanco (Boca Juniors) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Alan Velasco",
+        "assist": null,
+        "playerIn": "Alan Velasco",
+        "playerOut": "Leonel Flores",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Alan Velasco replaces Leonel Flores."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Alan Velasco",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Alan Velasco (Boca Juniors) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Sebastián Driussi",
+        "assist": null,
+        "playerIn": "Sebastián Driussi",
+        "playerOut": "Thiago Almada",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, River Plate. Sebastián Driussi replaces Thiago Almada."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Juan Meza",
+        "assist": null,
+        "playerIn": "Juan Meza",
+        "playerOut": "Tobías Andrada",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, River Plate. Juan Cruz Meza replaces Tobías Andrada."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Enner Valencia",
+        "assist": null,
+        "playerIn": "Enner Valencia",
+        "playerOut": "Miguel Merentiel",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Enner Valencia replaces Miguel Merentiel."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Enner Valencia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Enner Valencia (Boca Juniors) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Gonzalo Montiel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Gonzalo Montiel (River Plate) is shown the red card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Rafael Borré",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Rafael Borré (River Plate) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "River Plate",
+        "isHome": false,
+        "player": "Giovanni González",
+        "assist": null,
+        "playerIn": "Giovanni González",
+        "playerOut": "Tomás Galván",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, River Plate. Giovanni González replaces Tomás Galván."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Carlos Palacios",
+        "assist": null,
+        "playerIn": "Carlos Palacios",
+        "playerOut": "Sebastián Villa",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Carlos Palacios replaces Sebastián Villa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Tomás Belmonte",
+        "assist": null,
+        "playerIn": "Tomás Belmonte",
+        "playerOut": "Leandro Paredes",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Tomás Belmonte replaces Leandro Paredes."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Ayrton Costa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Ayrton Costa (Boca Juniors) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.963Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.087Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.087Z"
 }

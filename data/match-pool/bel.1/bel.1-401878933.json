@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.453Z",
+    "fetchedAt": "2026-11-30T05:50:45.604Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3616",
@@ -539,9 +541,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Waasland-Beveren",
+        "player": "Lennart Mertens",
+        "playerId": "3098694",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Royal Charleroi SC",
+        "isHome": true,
+        "player": "Aurelien Scheidler",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 19,
+        "clock": "19'",
+        "period": 1,
+        "text": "Aurelien Scheidler (Royal Charleroi SC) Yellow Card at 19'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Waasland-Beveren",
+        "isHome": false,
+        "player": "Stephane Paul Keller",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Stephane Paul Keller (Waasland-Beveren) Yellow Card at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Royal Charleroi SC",
+        "isHome": true,
+        "player": "Mardochee Nzita",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Mardochee Nzita (Royal Charleroi SC) Yellow Card at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Waasland-Beveren",
+        "isHome": false,
+        "player": "Dominic Thompson",
+        "assist": null,
+        "playerIn": "Dominic Thompson",
+        "playerOut": "Kurt Abrahams",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Dominic Thompson (Waasland-Beveren) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Waasland-Beveren",
+        "isHome": false,
+        "player": "Victor Olatunji",
+        "assist": null,
+        "playerIn": "Victor Olatunji",
+        "playerOut": "Elohim Kaboré",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Victor Olatunji (Waasland-Beveren) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Royal Charleroi SC",
+        "isHome": true,
+        "player": "Isaac Cissé",
+        "assist": null,
+        "playerIn": "Isaac Cissé",
+        "playerOut": "Mory Kera",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Isaac Cissé (Royal Charleroi SC) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Waasland-Beveren",
+        "isHome": false,
+        "player": "Jannik Robatsch",
+        "assist": null,
+        "playerIn": "Jannik Robatsch",
+        "playerOut": "Christian Brüls",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Jannik Robatsch (Waasland-Beveren) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Royal Charleroi SC",
+        "isHome": true,
+        "player": "Triston Rowe",
+        "assist": null,
+        "playerIn": "Triston Rowe",
+        "playerOut": "Kevin Guiton",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Triston Rowe (Royal Charleroi SC) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Royal Charleroi SC",
+        "isHome": true,
+        "player": "Adama Bojang",
+        "assist": null,
+        "playerIn": "Adama Bojang",
+        "playerOut": "Aurelien Scheidler",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Adama Bojang (Royal Charleroi SC) Substitution at 77'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Waasland-Beveren",
+        "isHome": false,
+        "player": "Christophe Janssens",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Christophe Janssens (Waasland-Beveren) Yellow Card at 81'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Royal Charleroi SC",
+        "isHome": true,
+        "player": "Antoine Colassin",
+        "assist": null,
+        "playerIn": "Antoine Colassin",
+        "playerOut": "Amine Boukamir",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Antoine Colassin (Royal Charleroi SC) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Waasland-Beveren",
+        "isHome": false,
+        "player": "Ferre Slegers",
+        "assist": null,
+        "playerIn": "Ferre Slegers",
+        "playerOut": "Jearl Margaritha",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Ferre Slegers (Waasland-Beveren) Substitution at 85'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Waasland-Beveren",
+        "isHome": false,
+        "player": "Dominic Thompson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Dominic Thompson (Waasland-Beveren) Yellow Card at 89'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Royal Charleroi SC",
+        "isHome": true,
+        "player": "Cheick Keita",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Cheick Keita (Royal Charleroi SC) Yellow Card at 89'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.604Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.604Z"
 }

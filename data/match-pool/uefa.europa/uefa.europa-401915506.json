@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:18.309Z",
+    "fetchedAt": "2026-11-30T05:50:48.407Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "1895",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Hapoel Be'er",
+        "player": "Eliel Peretz",
+        "playerId": "237712",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Salih Özcan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Salih Özcan (Besiktas) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hapoel Be'er",
+        "isHome": false,
+        "player": "Yonas Malede",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Jonas Malede (Hapoel Be'er Sheva) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Yasin Ozcan",
+        "assist": null,
+        "playerIn": "Yasin Ozcan",
+        "playerOut": "Emir Han Topcu",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Besiktas. Yasin Özcan replaces Emirhan Topçu because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Dusan Vlahovic",
+        "assist": null,
+        "playerIn": "Dusan Vlahovic",
+        "playerOut": "Oh Hyeon-Gyu",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Besiktas. Dusan Vlahovic replaces Oh Hyeon-Gyu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Junior Olaitan",
+        "assist": null,
+        "playerIn": "Junior Olaitan",
+        "playerOut": "Wilfred Ndidi",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Besiktas. Junior Olaïtan replaces Wilfred Ndidi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Leandro Trossard",
+        "assist": null,
+        "playerIn": "Leandro Trossard",
+        "playerOut": "Ilhan Fakili",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Besiktas. Leandro Trossard replaces Ilhan Fakılı."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hapoel Be'er",
+        "isHome": false,
+        "player": "João Victor",
+        "assist": null,
+        "playerIn": "João Victor",
+        "playerOut": "Yonas Malede",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Substitution, Hapoel Be'er Sheva. João Victor replaces Jonas Malede."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hapoel Be'er",
+        "isHome": false,
+        "player": "Adrián Ugarriza",
+        "assist": null,
+        "playerIn": "Adrián Ugarriza",
+        "playerOut": "Mohamad Abu Rumi",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Hapoel Be'er Sheva. Adrián Ugarriza replaces Muhammad Abu Rumi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hapoel Be'er",
+        "isHome": false,
+        "player": "Forson Amankwah",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Amankwah Forson (Hapoel Be'er Sheva) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Junior Olaitan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Goal! Besiktas 1, Hapoel Be'er Sheva 0. Junior Olaïtan (Besiktas) right footed shot from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Junior Olaitan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Junior Olaïtan (Besiktas) is shown the yellow card for excessive celebration."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hapoel Be'er",
+        "isHome": false,
+        "player": "Javon East",
+        "assist": null,
+        "playerIn": "Javon East",
+        "playerOut": "Igor Zlatanovic",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Hapoel Be'er Sheva. Javon East replaces Igor Zlatanovic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hapoel Be'er",
+        "isHome": false,
+        "player": "Eliel Peretz",
+        "assist": null,
+        "playerIn": "Eliel Peretz",
+        "playerOut": "Zahi Ahmed",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Hapoel Be'er Sheva. Eliel Peretz replaces Zahi Ahmed."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hapoel Be'er",
+        "isHome": false,
+        "player": "Idan Nachmias",
+        "assist": null,
+        "playerIn": "Idan Nachmias",
+        "playerOut": "Guy Mizrahi",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Hapoel Be'er Sheva. Idan Nachmias replaces Guy Mizrahi."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Kassoum Ouattara",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Kassoum Ouattara (Besiktas) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Ernest Poku",
+        "assist": null,
+        "playerIn": "Ernest Poku",
+        "playerOut": "Václav Cerný",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Besiktas. Ernest Poku replaces Václav Cerny."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Orkun Kökçü",
+        "assist": "Dusan Vlahovic",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Goal! Besiktas 2, Hapoel Be'er Sheva 0. Orkun Kökçü (Besiktas) right footed shot from the centre of the box to the bottom left corner. Assisted by Dusan Vlahovic following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Orkun Kökçü",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Orkun Kökçü (Besiktas) is shown the yellow card for excessive celebration."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Hapoel Be'er",
+        "isHome": false,
+        "player": "Javon East",
+        "assist": "João Victor",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Goal! Besiktas 2, Hapoel Be'er Sheva 1. Javon East (Hapoel Be'er Sheva) right footed shot from the centre of the box to the centre of the goal. Assisted by João Victor."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hapoel Be'er",
+        "isHome": false,
+        "player": "Eliel Peretz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Eliel Peretz (Hapoel Be'er Sheva) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Besiktas",
+        "isHome": true,
+        "player": "Yasin Ozcan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Yasin Özcan (Besiktas) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.760Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.930Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.407Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.407Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.214Z",
+    "fetchedAt": "2026-11-30T05:50:46.054Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "7868",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Lens",
+        "player": "Pierre Ganiou",
+        "playerId": "350577",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Angers",
+        "isHome": true,
+        "player": "Amine El Ouazzani",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Goal! Angers 1, Lens 0. Amine El Ouazzani (Angers) header from the centre of the box to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Amadou Haidara",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Amadou Haidara (Lens) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Abdallah Sima",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Goal! Angers 1, Lens 1. Abdallah Sima (Lens) right footed shot from the left side of the box to the bottom left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Angers",
+        "isHome": true,
+        "player": "Amine El Ouazzani",
+        "assist": "Branco van den Boomen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! Angers 2, Lens 1. Amine El Ouazzani (Angers) right footed shot from the centre of the box to the bottom right corner. Assisted by Branco van den Boomen with a cross following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Angers",
+        "isHome": true,
+        "player": "Haris Belkebla",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Haris Belkebla (Angers) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Florian Sotoca",
+        "assist": null,
+        "playerIn": "Florian Sotoca",
+        "playerOut": "Michaël Cuisance",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Lens. Florian Sotoca replaces Michaël Cuisance."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Yassine Titraoui",
+        "assist": null,
+        "playerIn": "Yassine Titraoui",
+        "playerOut": "Mezian Soares",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Lens. Yacine Titraoui replaces Mezian Mesloub because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Abdallah Sima",
+        "assist": "Saud Abdulhamid",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Goal! Angers 2, Lens 2. Abdallah Sima (Lens) right footed shot from the centre of the box to the bottom left corner. Assisted by Saud Abdulhamid."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Abdallah Sima",
+        "assist": "Matthieu Udol",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Goal! Angers 2, Lens 3. Abdallah Sima (Lens) right footed shot from the centre of the box to the centre of the goal. Assisted by Matthieu Udol."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Angers",
+        "isHome": true,
+        "player": "Amine Sbaï",
+        "assist": null,
+        "playerIn": "Amine Sbaï",
+        "playerOut": "Emmanuel Biumla",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Angers. Amine Sbaï replaces Emmanuel Biumla."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Pierre Ganiou",
+        "assist": null,
+        "playerIn": "Pierre Ganiou",
+        "playerOut": "Jean-Clair Todibo",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Lens. Ismaëlo Ganiou replaces Jean-Clair Todibo."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Abdallah Sima",
+        "assist": "Florian Thauvin",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Goal! Angers 2, Lens 4. Abdallah Sima (Lens) right footed shot from the centre of the box to the bottom right corner. Assisted by Florian Thauvin with a through ball."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Abdallah Sima",
+        "assist": "Florian Sotoca",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Goal! Angers 2, Lens 5. Abdallah Sima (Lens) header from the centre of the box to the top right corner. Assisted by Florian Sotoca with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Angers",
+        "isHome": true,
+        "player": "Harouna Djibirin",
+        "assist": null,
+        "playerIn": "Harouna Djibirin",
+        "playerOut": "Branco van den Boomen",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Angers. Harouna Djibirin replaces Branco van den Boomen."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Angers",
+        "isHome": true,
+        "player": "Louis Mouton",
+        "assist": null,
+        "playerIn": "Louis Mouton",
+        "playerOut": "Amine El Ouazzani",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Angers. Louis Mouton replaces Amine El Ouazzani."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Angers",
+        "isHome": true,
+        "player": "Carlens Arcus",
+        "assist": null,
+        "playerIn": "Carlens Arcus",
+        "playerOut": "Joseph Kalulu Kyatengwa",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Angers. Carlens Arcus replaces Joseph Kalulu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Franjo Ivanovic",
+        "assist": null,
+        "playerIn": "Franjo Ivanovic",
+        "playerOut": "Abdallah Sima",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Lens. Franjo Ivanovic replaces Abdallah Sima."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Lens",
+        "isHome": false,
+        "player": "Andrija Bulatovic",
+        "assist": null,
+        "playerIn": "Andrija Bulatovic",
+        "playerOut": "Amadou Haidara",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Lens. Andrija Bulatovic replaces Amadou Haidara."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Angers",
+        "isHome": true,
+        "player": "Jim Allevinah",
+        "assist": null,
+        "playerIn": "Jim Allevinah",
+        "playerOut": "Prosper Peter",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, Angers. Jim Allevinah replaces Prosper Peter."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.054Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.054Z"
 }

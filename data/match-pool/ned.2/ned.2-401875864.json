@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:37.493Z",
+    "fetchedAt": "2026-11-30T05:51:00.899Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "4426",
@@ -539,9 +541,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "NAC Breda",
+        "player": "Fredrik Oldrup Jensen",
+        "playerId": "221227",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NAC Breda",
+        "isHome": false,
+        "player": "Brahim Ghalidi",
+        "assist": null,
+        "playerIn": "Brahim Ghalidi",
+        "playerOut": "Maximilien Balard",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Brahim Ghalidi (NAC Breda) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Dordrecht",
+        "isHome": true,
+        "player": "Adil Lechkar",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Adil Lechkar (FC Dordrecht) Yellow Card at 53'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "NAC Breda",
+        "isHome": false,
+        "player": "Leo Greiml",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Leo Greiml (NAC Breda) Yellow Card at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Dordrecht",
+        "isHome": true,
+        "player": "Joey De Bie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Joey De Bie (FC Dordrecht) Yellow Card at 56'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Dordrecht",
+        "isHome": true,
+        "player": "Stan Hendrikx",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Stan Hendrikx (FC Dordrecht) Yellow Card at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NAC Breda",
+        "isHome": false,
+        "player": "Paul Gladon",
+        "assist": null,
+        "playerIn": "Paul Gladon",
+        "playerOut": "Moussa Soumano",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Paul Gladon (NAC Breda) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Dordrecht",
+        "isHome": true,
+        "player": "Siginho Gerardo",
+        "assist": null,
+        "playerIn": "Siginho Gerardo",
+        "playerOut": "Joey De Bie",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Siginho Gerardo (FC Dordrecht) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Dordrecht",
+        "isHome": true,
+        "player": "Martin Vetkal",
+        "assist": null,
+        "playerIn": "Martin Vetkal",
+        "playerOut": "Robin Van Asten",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Martin Vetkal (FC Dordrecht) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "NAC Breda",
+        "isHome": false,
+        "player": "Pepijn Reulen",
+        "assist": null,
+        "playerIn": "Pepijn Reulen",
+        "playerOut": "Boyd Lucassen",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Pepijn Reulen (NAC Breda) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Dordrecht",
+        "isHome": true,
+        "player": "Senne Vugts",
+        "assist": null,
+        "playerIn": "Senne Vugts",
+        "playerOut": "Ayoub Ouarghi",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Senne Vugts (FC Dordrecht) Substitution at 82'"
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "FC Dordrecht",
+        "isHome": true,
+        "player": "Lucas Woudenberg",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Lucas Woudenberg (FC Dordrecht) Red Card at 90'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Dordrecht",
+        "isHome": true,
+        "player": "Bjorn Hardley",
+        "assist": null,
+        "playerIn": "Bjorn Hardley",
+        "playerOut": "Siginho Gerardo",
+        "minute": 94,
+        "clock": "90'+4'",
+        "period": 2,
+        "text": "Bjorn Hardley (FC Dordrecht) Substitution at 90'+4'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.959Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:00.899Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:00.899Z"
 }

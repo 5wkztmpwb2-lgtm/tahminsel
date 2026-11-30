@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.870Z",
+    "fetchedAt": "2026-11-30T05:50:54.138Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21",
@@ -649,9 +651,393 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Belgrano (Córdoba)",
+        "player": "Francisco Gonzalez Metilli",
+        "playerId": "234997",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Ramiro Hernandes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Goal! Vélez Sarsfield 0, Belgrano 1. Ramiro Hernandes (Belgrano) right footed shot from the left side of the six yard box to the centre of the goal."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Franco Vázquez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Franco Vázquez (Belgrano) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Elias Gomez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Elías Gómez (Vélez Sarsfield) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Ramiro Hernandes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Ramiro Hernandes (Belgrano) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Ronaldo Martínez",
+        "assist": "Diego Valdés",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Goal! Vélez Sarsfield 1, Belgrano 1. Ronaldo Martínez (Vélez Sarsfield) right footed shot from outside the box to the top right corner. Assisted by Diego Valdés."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Rodrigo Aliendro",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Rodrigo Aliendro (Vélez Sarsfield) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Luca Feler",
+        "assist": null,
+        "playerIn": "Luca Feler",
+        "playerOut": "Claudio Baeza",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Vélez Sarsfield. Luca Feler replaces Claudio Baeza."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Nicolás Fernández",
+        "assist": null,
+        "playerIn": "Nicolás Fernández",
+        "playerOut": "Lucas Passerini",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Belgrano. Nicolás Fernández replaces Lucas Passerini because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Adrián Sánchez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Adrián Sánchez (Belgrano) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Juan Velazquez",
+        "assist": null,
+        "playerIn": "Juan Velazquez",
+        "playerOut": "Ramiro Hernandes",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Belgrano. Juan Velázquez replaces Ramiro Hernandes."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Luca Feler",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Luca Feler (Vélez Sarsfield) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Jano Gordon",
+        "assist": null,
+        "playerIn": "Jano Gordon",
+        "playerOut": "Joaquín García",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Vélez Sarsfield. Jano Gordon replaces Joaquín García because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Santiago Longo",
+        "assist": null,
+        "playerIn": "Santiago Longo",
+        "playerOut": "Franco Vázquez",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Belgrano. Santiago Longo replaces Franco Vázquez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Francisco Gonzalez Metilli",
+        "assist": null,
+        "playerIn": "Francisco Gonzalez Metilli",
+        "playerOut": "Emiliano Rigoni",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Belgrano. Francisco González Metilli replaces Emiliano Rigoni."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Alcides Benítez",
+        "assist": null,
+        "playerIn": "Alcides Benítez",
+        "playerOut": "Agustín Falcón",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Belgrano. Alcides Benítez replaces Agustín Falcón because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Álex Verón",
+        "assist": null,
+        "playerIn": "Álex Verón",
+        "playerOut": "Diego Valdés",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Vélez Sarsfield. Álex Verón replaces Diego Valdés."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Thiago Aguirre",
+        "assist": null,
+        "playerIn": "Thiago Aguirre",
+        "playerOut": "Álex Verón",
+        "minute": 99,
+        "clock": "99'",
+        "period": 3,
+        "text": "Substitution, Vélez Sarsfield. Thiago Aguirre replaces Álex Verón because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Belgrano (Córdoba)",
+        "isHome": false,
+        "player": "Nicolás Fernández",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 100,
+        "clock": "100'",
+        "period": 3,
+        "text": "Goal! Vélez Sarsfield 1, Belgrano 2. Nicolás Fernández (Belgrano) right footed shot from outside the box to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Dilan Godoy",
+        "assist": null,
+        "playerIn": "Dilan Godoy",
+        "playerOut": "Matías Pellegrini",
+        "minute": 105,
+        "clock": "105'",
+        "period": 4,
+        "text": "Substitution, Vélez Sarsfield. Dilan Godoy replaces Matías Pellegrini."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Matías Arias",
+        "assist": null,
+        "playerIn": "Matías Arias",
+        "playerOut": "Manuel Lanzini",
+        "minute": 105,
+        "clock": "105'",
+        "period": 4,
+        "text": "Substitution, Vélez Sarsfield. Matías Arias replaces Manuel Lanzini."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Dilan Godoy",
+        "assist": "Ronaldo Martínez",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 110,
+        "clock": "110'",
+        "period": 4,
+        "text": "Goal! Vélez Sarsfield 2, Belgrano 2. Dilan Godoy (Vélez Sarsfield) right footed shot from the right side of the box to the high centre of the goal. Assisted by Ronaldo Martínez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Vélez Sarsfield",
+        "isHome": true,
+        "player": "Leo Cristaldo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 116,
+        "clock": "116'",
+        "period": 4,
+        "text": "Leo Cristaldo (Vélez Sarsfield) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.138Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.138Z"
 }

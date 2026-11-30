@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.873Z",
+    "fetchedAt": "2026-11-30T05:50:47.587Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6997",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Paris FC",
+        "player": "Jonathan Ikoné",
+        "playerId": "225559",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Paris FC",
+        "isHome": false,
+        "player": "Pierre Lees-Melou",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Pierre Lees-Melou (Paris FC) is shown the yellow card for handball."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Brest",
+        "isHome": true,
+        "player": "Luc Zogbe",
+        "assist": "Kamory Doumbia",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Goal! Brest 1, Paris FC 0. Luck Zogbé (Brest) right footed shot from the centre of the box to the bottom right corner. Assisted by Kamory Doumbia."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brest",
+        "isHome": true,
+        "player": "Lucas Tousart",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Lucas Tousart (Brest) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Paris FC",
+        "isHome": false,
+        "player": "Luca Koleosho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Luca Koleosho (Paris FC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris FC",
+        "isHome": false,
+        "player": "Ilan Kebbal",
+        "assist": null,
+        "playerIn": "Ilan Kebbal",
+        "playerOut": "Moses Simon",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Paris FC. Ilan Kebbal replaces Moses Simon."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris FC",
+        "isHome": false,
+        "player": "Rudy Matondo",
+        "assist": null,
+        "playerIn": "Rudy Matondo",
+        "playerOut": "Adama Camara",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Paris FC. Rudy Matondo replaces Adama Camara."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Paris FC",
+        "isHome": false,
+        "player": "Ilan Kebbal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Ilan Kebbal (Paris FC) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brest",
+        "isHome": true,
+        "player": "Giovani Versini",
+        "assist": null,
+        "playerIn": "Giovani Versini",
+        "playerOut": "Noah Edjouma",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Brest. Giovani Versini replaces Noah Edjouma."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris FC",
+        "isHome": false,
+        "player": "Zabi Gueu",
+        "assist": null,
+        "playerIn": "Zabi Gueu",
+        "playerOut": "Pierre Lees-Melou",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Paris FC. Patrick Zabi replaces Pierre Lees-Melou."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brest",
+        "isHome": true,
+        "player": "Mama Baldé",
+        "assist": null,
+        "playerIn": "Mama Baldé",
+        "playerOut": "Pathé Mboup",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Brest. Mama Baldé replaces Pathé Mboup."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brest",
+        "isHome": true,
+        "player": "Mamady Diambou",
+        "assist": null,
+        "playerIn": "Mamady Diambou",
+        "playerOut": "Kamory Doumbia",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Brest. Mamady Diambou replaces Kamory Doumbia."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Brest",
+        "isHome": true,
+        "player": "Egil Selvik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Egil Selvik (Brest) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris FC",
+        "isHome": false,
+        "player": "Otavio",
+        "assist": null,
+        "playerIn": "Otavio",
+        "playerOut": "Hamari Traoré",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Paris FC. Otávio replaces Hamari Traoré."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Paris FC",
+        "isHome": false,
+        "player": "Jonathan Ikoné",
+        "assist": null,
+        "playerIn": "Jonathan Ikoné",
+        "playerOut": "Luca Koleosho",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Paris FC. Jonathan Ikoné replaces Luca Koleosho."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.928Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.587Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.587Z"
 }

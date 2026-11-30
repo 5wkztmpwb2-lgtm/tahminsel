@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:32.307Z",
+    "fetchedAt": "2026-11-30T05:50:45.759Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21607",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Alverca",
+        "player": "Vivaldo Semedo",
+        "playerId": "349681",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Académico de Viseu",
+        "isHome": true,
+        "player": "Niklaos Michelis",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Nikos Michelis (Académico de Viseu) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Académico de Viseu",
+        "isHome": true,
+        "player": "Anthony Correia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Anthony Correia (Académico de Viseu) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alverca",
+        "isHome": false,
+        "player": "Yahya Bojang",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Yaya Bojang (Alverca) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Alverca",
+        "isHome": false,
+        "player": "Dawda Camara",
+        "assist": "Chiquinho",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Goal! Académico de Viseu 0, Alverca 1. Dawda Camara (Alverca) right footed shot from very close range to the bottom right corner. Assisted by Chiquinho."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Alverca",
+        "isHome": false,
+        "player": "Chiquinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Chiquinho (Alverca) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Alverca",
+        "isHome": false,
+        "player": "Ian Luccas",
+        "assist": "Chiquinho",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Goal! Académico de Viseu 0, Alverca 2. Ian Luccas (Alverca) header from very close range to the high centre of the goal. Assisted by Chiquinho with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Académico de Viseu",
+        "isHome": true,
+        "player": "Lorougnon Gohi",
+        "assist": null,
+        "playerIn": "Lorougnon Gohi",
+        "playerOut": "Nils Mortimer",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Académico de Viseu. Lorougnon Gohi replaces Nils Mortimer."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alverca",
+        "isHome": false,
+        "player": "Matheus França",
+        "assist": null,
+        "playerIn": "Matheus França",
+        "playerOut": "Chiquinho",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Alverca. Matheus França replaces Chiquinho."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Académico de Viseu",
+        "isHome": true,
+        "player": "Alejandro Mestanza",
+        "assist": null,
+        "playerIn": "Alejandro Mestanza",
+        "playerOut": "Soufiane Messeguem",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Académico de Viseu. Alejandro Mestanza replaces Soufiane Messeguem."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Académico de Viseu",
+        "isHome": true,
+        "player": "Hugo Gambor",
+        "assist": null,
+        "playerIn": "Hugo Gambor",
+        "playerOut": "Anthony Correia",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Académico de Viseu. Hugo Gambor replaces Anthony Correia."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alverca",
+        "isHome": false,
+        "player": "Chissumba",
+        "assist": null,
+        "playerIn": "Chissumba",
+        "playerOut": "Isaac James",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Alverca. Francisco Chissumba replaces Isaac James."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alverca",
+        "isHome": false,
+        "player": "Samy Jr. Merheg",
+        "assist": null,
+        "playerIn": "Samy Jr. Merheg",
+        "playerOut": "Dawda Camara",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Alverca. Samy Merheg replaces Dawda Camara."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alverca",
+        "isHome": false,
+        "player": "Vasco Moreira",
+        "assist": null,
+        "playerIn": "Vasco Moreira",
+        "playerOut": "Ian Luccas",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Alverca. Vasco Moreira replaces Ian Luccas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Alverca",
+        "isHome": false,
+        "player": "André Vidigal",
+        "assist": null,
+        "playerIn": "André Vidigal",
+        "playerOut": "Lucas Figueiredo",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Alverca. André Vidigal replaces Figueiredo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Académico de Viseu",
+        "isHome": true,
+        "player": "Álvaro Zamora",
+        "assist": null,
+        "playerIn": "Álvaro Zamora",
+        "playerOut": "Luís Silva",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Académico de Viseu. Álvaro Zamora replaces Luís Silva."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Académico de Viseu",
+        "isHome": true,
+        "player": "Paulinho",
+        "assist": null,
+        "playerIn": "Paulinho",
+        "playerOut": "Gu Costa",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Substitution, Académico de Viseu. Paulinho replaces Gustavo Costa."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Académico de Viseu",
+        "isHome": true,
+        "player": "Paulinho",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Goal! Académico de Viseu 1, Alverca 2. Paulinho (Académico de Viseu) right footed shot from the centre of the box to the bottom left corner."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.925Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:45.759Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:45.759Z"
 }

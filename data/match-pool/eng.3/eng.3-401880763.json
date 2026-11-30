@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.095Z",
+    "fetchedAt": "2026-11-30T05:51:07.757Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "309",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Cambridge United",
+        "player": "Isaac Heath",
+        "playerId": "351122",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Leyton Orient",
+        "isHome": true,
+        "player": "Rarmani Edmonds-Green",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Rarmani Edmonds-Green (Leyton Orient) Goal at 32'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Pelly Ruddock Mpanzu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Pelly Ruddock Mpanzu (Cambridge United) Yellow Card at 44'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Zak Bradshaw",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Zak Bradshaw (Cambridge United) Yellow Card at 45'+2'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Shayne Lavery",
+        "assist": null,
+        "playerIn": "Shayne Lavery",
+        "playerOut": "Callum Perry",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Shayne Lavery (Cambridge United) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Leyton Orient",
+        "isHome": true,
+        "player": "Jaze Kabia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Jaze Kabia (Leyton Orient) Goal at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leyton Orient",
+        "isHome": true,
+        "player": "Joseph Olowu",
+        "assist": null,
+        "playerIn": "Joseph Olowu",
+        "playerOut": "Rarmani Edmonds-Green",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Joseph Olowu (Leyton Orient) Substitution at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Owen Moxon",
+        "assist": null,
+        "playerIn": "Owen Moxon",
+        "playerOut": "George Hoddle",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Owen Moxon (Cambridge United) Substitution at 56'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Leyton Orient",
+        "isHome": true,
+        "player": "Aaron Connolly",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Aaron Connolly (Leyton Orient) Goal at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Isaac Heath",
+        "assist": null,
+        "playerIn": "Isaac Heath",
+        "playerOut": "Louis Appere",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Isaac Heath (Cambridge United) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Raees Bangura-Williams",
+        "assist": null,
+        "playerIn": "Raees Bangura-Williams",
+        "playerOut": "Ben Knight",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Raees Bangura-Williams (Cambridge United) Substitution at 66'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Kelland Watts",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Kelland Watts (Cambridge United) Yellow Card at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leyton Orient",
+        "isHome": true,
+        "player": "Dane Scarlett",
+        "assist": null,
+        "playerIn": "Dane Scarlett",
+        "playerOut": "Jaze Kabia",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Dane Scarlett (Leyton Orient) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leyton Orient",
+        "isHome": true,
+        "player": "Isaac Hayden",
+        "assist": null,
+        "playerIn": "Isaac Hayden",
+        "playerOut": "Armando Dobra",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Isaac Hayden (Leyton Orient) Substitution at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Leyton Orient",
+        "isHome": true,
+        "player": "Idris El Mizouni",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Idris El Mizouni (Leyton Orient) Yellow Card at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leyton Orient",
+        "isHome": true,
+        "player": "Charlie Wellens",
+        "assist": null,
+        "playerIn": "Charlie Wellens",
+        "playerOut": "Somtochukwu Boniface",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Charlie Wellens (Leyton Orient) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Leyton Orient",
+        "isHome": true,
+        "player": "Tony Springett",
+        "assist": null,
+        "playerIn": "Tony Springett",
+        "playerOut": "Aaron Connolly",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Tony Springett (Leyton Orient) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cambridge United",
+        "isHome": false,
+        "player": "Sam Curtis",
+        "assist": null,
+        "playerIn": "Sam Curtis",
+        "playerOut": "Liam Bennett",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Sam Curtis (Cambridge United) Substitution at 84'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.971Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.757Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.757Z"
 }

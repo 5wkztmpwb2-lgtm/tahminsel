@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.707Z",
+    "fetchedAt": "2026-11-30T05:50:50.363Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "105",
@@ -649,9 +651,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Internazionale",
+        "player": "Luis Henrique",
+        "playerId": "286369",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Pio Esposito",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Goal! Atalanta 0, Inter Milan 1. Francesco Pio Esposito (Inter Milan) right footed shot from the centre of the box to the bottom left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Pio Esposito",
+        "assist": "Federico Dimarco",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Goal! Atalanta 0, Inter Milan 2. Francesco Pio Esposito (Inter Milan) header from very close range to the bottom left corner. Assisted by Federico Dimarco with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Petar Sucic",
+        "assist": null,
+        "playerIn": "Petar Sucic",
+        "playerOut": "Hakan Çalhanoglu",
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Substitution, Inter Milan. Petar Sucic replaces Hakan Çalhanoğlu because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Eljif Elmas",
+        "assist": "Nicola Zalewski",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Goal! Atalanta 1, Inter Milan 2. Eljif Elmas (Atalanta) right footed shot from the centre of the box to the top left corner. Assisted by Nicola Zalewski with a cross."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Pio Esposito",
+        "assist": "Marcus Thuram",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Goal! Atalanta 1, Inter Milan 3. Francesco Pio Esposito (Inter Milan) right footed shot from the centre of the box to the bottom left corner. Assisted by Marcus Thuram with a through ball following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Giorgio Scalvini",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Giorgio Scalvini (Atalanta) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Manuel Akanji",
+        "assist": null,
+        "playerIn": "Manuel Akanji",
+        "playerOut": "Federico Dimarco",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Inter Milan. Manuel Akanji replaces Federico Dimarco."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Curtis Jones",
+        "assist": null,
+        "playerIn": "Curtis Jones",
+        "playerOut": "Nicolò Barella",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Inter Milan. Curtis Jones replaces Nicolò Barella."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Jon Rowe",
+        "assist": null,
+        "playerIn": "Jon Rowe",
+        "playerOut": "Eljif Elmas",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Jonathan Rowe replaces Eljif Elmas."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Mario Pasalic",
+        "assist": null,
+        "playerIn": "Mario Pasalic",
+        "playerOut": "Éderson",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Mario Pasalic replaces Éderson."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Charles De Ketelaere",
+        "assist": "Nicola Zalewski",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Goal! Atalanta 2, Inter Milan 3. Charles De Ketelaere (Atalanta) header from very close range to the high centre of the goal. Assisted by Nicola Zalewski with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Giacomo Raspadori",
+        "assist": null,
+        "playerIn": "Giacomo Raspadori",
+        "playerOut": "Nicola Zalewski",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Giacomo Raspadori replaces Nicola Zalewski."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Davide Zappacosta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Davide Zappacosta (Atalanta) is shown the yellow card for handball."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Petar Sucic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Goal! Atalanta 2, Inter Milan 4. Petar Sucic (Inter Milan) converts the penalty with a right footed shot to the bottom left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Lautaro Martínez",
+        "assist": null,
+        "playerIn": "Lautaro Martínez",
+        "playerOut": "Pio Esposito",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Inter Milan. Lautaro Martínez replaces Francesco Pio Esposito."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Aleksandar Stankovic",
+        "assist": null,
+        "playerIn": "Aleksandar Stankovic",
+        "playerOut": "Henrikh Mkhitaryan",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Inter Milan. Aleksandar Stankovic replaces Henrikh Mkhitaryan."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Charles De Ketelaere",
+        "assist": "Jon Rowe",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Goal! Atalanta 3, Inter Milan 4. Charles De Ketelaere (Atalanta) left footed shot from the centre of the box to the high centre of the goal. Assisted by Jonathan Rowe."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Gianluca Scamacca",
+        "assist": null,
+        "playerIn": "Gianluca Scamacca",
+        "playerOut": "Nikola Krstovic",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Gianluca Scamacca replaces Nikola Krstovic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Lorenzo Bernasconi",
+        "assist": null,
+        "playerIn": "Lorenzo Bernasconi",
+        "playerOut": "Raoul Bellanova",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Lorenzo Bernasconi replaces Raoul Bellanova."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Franck Kessié",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Goal! Atalanta 4, Inter Milan 4. Franck Kessie (Atalanta) converts the penalty with a right footed shot to the bottom right corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Internazionale",
+        "isHome": false,
+        "player": "Carlos Augusto",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Carlos Augusto (Inter Milan) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.936Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:50.363Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:50.363Z"
 }

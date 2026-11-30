@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.123Z",
+    "fetchedAt": "2026-11-30T05:50:52.235Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "142",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Excelsior",
+        "player": "Guilliano Cairo",
+        "playerId": "388590",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Feyenoord Rotterdam",
+        "isHome": true,
+        "player": "Givairo Read",
+        "assist": "Jerayno Schaken",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 2,
+        "clock": "2'",
+        "period": 1,
+        "text": "Goal! Feyenoord 1, Excelsior 0. Givairo Read (Feyenoord) right footed shot from a difficult angle on the right to the bottom right corner. Assisted by Jerayno Schaken."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Excelsior",
+        "isHome": false,
+        "player": "Mario Dominguez",
+        "assist": "Ágúst Þorsteinsson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Goal! Feyenoord 1, Excelsior 1. Mario Domínguez (Excelsior) right footed shot from the centre of the box to the bottom left corner. Assisted by Ágúst Thorsteinsson with a through ball."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Excelsior",
+        "isHome": false,
+        "player": "Irakli Yegoian",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Goal! Feyenoord 1, Excelsior 2. Irakli Yegoian (Excelsior) converts the penalty with a right footed shot to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Feyenoord Rotterdam",
+        "isHome": true,
+        "player": "Sem Steijn",
+        "assist": null,
+        "playerIn": "Sem Steijn",
+        "playerOut": "Charles Vanhoutte",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Feyenoord. Sem Steijn replaces Charles Vanhoutte."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Feyenoord Rotterdam",
+        "isHome": true,
+        "player": "Javi López",
+        "assist": null,
+        "playerIn": "Javi López",
+        "playerOut": "Tsuyoshi Watanabe",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Feyenoord. Javi López replaces Tsuyoshi Watanabe."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Excelsior",
+        "isHome": false,
+        "player": "Casper Widell",
+        "assist": "Aymen Sliti",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Goal! Feyenoord 1, Excelsior 3. Casper Widell (Excelsior) header from very close range to the high centre of the goal. Assisted by Aymen Sliti with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Excelsior",
+        "isHome": false,
+        "player": "David Garden",
+        "assist": null,
+        "playerIn": "David Garden",
+        "playerOut": "Mario Dominguez",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Excelsior. David Garden replaces Mario Domínguez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Feyenoord Rotterdam",
+        "isHome": true,
+        "player": "Shaqueel Van Persie",
+        "assist": null,
+        "playerIn": "Shaqueel Van Persie",
+        "playerOut": "Jerayno Schaken",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Feyenoord. Shaqueel van Persie replaces Jerayno Schaken."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Feyenoord Rotterdam",
+        "isHome": true,
+        "player": "Gonçalo Borges",
+        "assist": null,
+        "playerIn": "Gonçalo Borges",
+        "playerOut": "Reiss Nelson",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, Feyenoord. Gonçalo Borges replaces Reiss Nelson."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Feyenoord Rotterdam",
+        "isHome": true,
+        "player": "Jan Plug",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Own Goal by Jan Plug, Excelsior. Feyenoord 2, Excelsior 3."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Excelsior",
+        "isHome": false,
+        "player": "Eric Da Silva Moreira",
+        "assist": null,
+        "playerIn": "Eric Da Silva Moreira",
+        "playerOut": "Ágúst Þorsteinsson",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Excelsior. Eric da Silva Moreira replaces Ágúst Thorsteinsson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Excelsior",
+        "isHome": false,
+        "player": "Alireza Jahanbakhsh",
+        "assist": null,
+        "playerIn": "Alireza Jahanbakhsh",
+        "playerOut": "Aymen Sliti",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Excelsior. Alireza Jahanbakhsh replaces Aymen Sliti."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Excelsior",
+        "isHome": false,
+        "player": "Ilano Silva Timas",
+        "assist": null,
+        "playerIn": "Ilano Silva Timas",
+        "playerOut": "Noah Naujoks",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Excelsior. Ilano Silva Timas replaces Noah Naujoks."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Excelsior",
+        "isHome": false,
+        "player": "Kasey Bos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Kasey Bos (Excelsior) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Feyenoord Rotterdam",
+        "isHome": true,
+        "player": "Tobias van den Elshout",
+        "assist": null,
+        "playerIn": "Tobias van den Elshout",
+        "playerOut": "Thijs Kraaijeveld",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Feyenoord. Tobias van den Elshout replaces Thijs Kraaijeveld."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Excelsior",
+        "isHome": false,
+        "player": "Eric Da Silva Moreira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Eric da Silva Moreira (Excelsior) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.940Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.235Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.235Z"
 }

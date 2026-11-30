@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.402Z",
+    "fetchedAt": "2026-11-30T05:51:06.826Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "371",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "West Bromwich Albion",
+        "player": "Matthew Crowther",
+        "playerId": "3128726",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Max Kilman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Maximilian Kilman (West Ham United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Bromwich Albion",
+        "isHome": false,
+        "player": "Felix Horn Myhre",
+        "assist": "Jimmy Morgan",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Goal! West Ham United 0, West Bromwich Albion 1. Felix Myhre (West Bromwich Albion) left footed shot from very close range to the centre of the goal. Assisted by Jimmy-Jay Morgan."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Jarrod Bowen",
+        "assist": "Mohamadou Kanté",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Goal! West Ham United 1, West Bromwich Albion 1. Jarrod Bowen (West Ham United) right footed shot from the right side of the box to the bottom right corner. Assisted by Mohamadou Kanté."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Bromwich Albion",
+        "isHome": false,
+        "player": "Jimmy Morgan",
+        "assist": "Felix Horn Myhre",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Goal! West Ham United 1, West Bromwich Albion 2. Jimmy-Jay Morgan (West Bromwich Albion) right footed shot from the centre of the box to the bottom right corner. Assisted by Felix Myhre."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Joël Piroe",
+        "assist": null,
+        "playerIn": "Joël Piroe",
+        "playerOut": "Pablo",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Joël Piroe replaces Pablo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Manor Solomon",
+        "assist": null,
+        "playerIn": "Manor Solomon",
+        "playerOut": "Divine Mukasa",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Manor Solomon replaces Divine Mukasa."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Kyle Walker-Peters",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Kyle Walker-Peters (West Ham United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Tomás Soucek",
+        "assist": null,
+        "playerIn": "Tomás Soucek",
+        "playerOut": "Mohamadou Kanté",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Tomás Soucek replaces Mohamadou Kanté."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Joël Veltman",
+        "assist": null,
+        "playerIn": "Joël Veltman",
+        "playerOut": "Kyle Walker-Peters",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Joël Veltman replaces Kyle Walker-Peters because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Valentín Castellanos",
+        "assist": null,
+        "playerIn": "Valentín Castellanos",
+        "playerOut": "Airidas Golambeckis",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, West Ham United. Valentín Castellanos replaces Airidas Golambeckis."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "West Bromwich Albion",
+        "isHome": false,
+        "player": "Callum Styles",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Goal! West Ham United 1, West Bromwich Albion 3. Callum Styles (West Bromwich Albion) left footed shot from the left side of the box to the bottom left corner following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": false,
+        "player": "Kareem Tunde",
+        "assist": null,
+        "playerIn": "Kareem Tunde",
+        "playerOut": "Rabby Nzingoula",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Kareem Tunde replaces Rabby Nzingoula."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": false,
+        "player": "Aune Heggebo",
+        "assist": null,
+        "playerIn": "Aune Heggebo",
+        "playerOut": "Jimmy Morgan",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Aune Heggebø replaces Jimmy-Jay Morgan because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": false,
+        "player": "Tammer Bany",
+        "assist": null,
+        "playerIn": "Tammer Bany",
+        "playerOut": "Felix Horn Myhre",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Tammer Bany replaces Felix Myhre."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Arne Engels",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Arne Engels (West Ham United) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Bromwich Albion",
+        "isHome": false,
+        "player": "Jayson Molumby",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Jayson Molumby (West Bromwich Albion) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.967Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.826Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.826Z"
 }

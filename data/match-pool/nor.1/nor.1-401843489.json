@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.234Z",
+    "fetchedAt": "2026-11-30T05:50:53.293Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21380",
@@ -539,9 +541,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Fredrikstad",
+        "player": "Simen Rafn",
+        "playerId": "153894",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hamarkameratene",
+        "isHome": true,
+        "player": "João Barros",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "João Barros (Hamarkameratene) Yellow Card at 31'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Fredrikstad",
+        "isHome": false,
+        "player": "Fredrik Holmé",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Fredrik Holmé (Fredrikstad) Yellow Card at 37'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hamarkameratene",
+        "isHome": true,
+        "player": "Ethan Amundsen-Day",
+        "assist": null,
+        "playerIn": "Ethan Amundsen-Day",
+        "playerOut": "João Barros",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Ethan Amundsen-Day (Hamarkameratene) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": false,
+        "player": "Benjamin Thoresen Faraas",
+        "assist": null,
+        "playerIn": "Benjamin Thoresen Faraas",
+        "playerOut": "Henrik Skogvold",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Benjamin Thoresen Faraas (Fredrikstad) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": false,
+        "player": "Liam West",
+        "assist": null,
+        "playerIn": "Liam West",
+        "playerOut": "Johannes Hummelvoll-Nuñez",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Liam West (Fredrikstad) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hamarkameratene",
+        "isHome": true,
+        "player": "Blerton Isufi",
+        "assist": null,
+        "playerIn": "Blerton Isufi",
+        "playerOut": "David Benjamin",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Blerton Isufi (Hamarkameratene) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": false,
+        "player": "Ulrik Fredriksen",
+        "assist": null,
+        "playerIn": "Ulrik Fredriksen",
+        "playerOut": "Solomon Owusu",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Ulrik Fredriksen (Fredrikstad) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Fredrikstad",
+        "isHome": false,
+        "player": "Jakub Jezierski",
+        "assist": null,
+        "playerIn": "Jakub Jezierski",
+        "playerOut": "Samuel Leach Holm",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Jakub Jezierski (Fredrikstad) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hamarkameratene",
+        "isHome": true,
+        "player": "Duarte Moreira",
+        "assist": null,
+        "playerIn": "Duarte Moreira",
+        "playerOut": "Henrik Udahl",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Duarte Moreira (Hamarkameratene) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Hamarkameratene",
+        "isHome": true,
+        "player": "Loris Mettler",
+        "assist": null,
+        "playerIn": "Loris Mettler",
+        "playerOut": "Fredrik Sjølstad",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Loris Mettler (Hamarkameratene) Substitution at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Hamarkameratene",
+        "isHome": true,
+        "player": "Luc Mares",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Luc Mares (Hamarkameratene) Yellow Card at 90'+2'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.943Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.293Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.293Z"
 }

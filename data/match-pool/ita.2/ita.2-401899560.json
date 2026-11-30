@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:34.267Z",
+    "fetchedAt": "2026-11-30T05:51:07.542Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "11139",
@@ -539,9 +541,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Cesena",
+        "player": "Alessandro Debenedetti",
+        "playerId": "386271",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Sudtirol",
+        "isHome": true,
+        "player": "Fabio Rispoli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Fabio Rispoli (Sudtirol) Goal at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Sudtirol",
+        "isHome": true,
+        "player": "Simone Tronchin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Simone Tronchin (Sudtirol) Yellow Card at 37'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sudtirol",
+        "isHome": true,
+        "player": "Simone Davi",
+        "assist": null,
+        "playerIn": "Simone Davi",
+        "playerOut": "Federico Davi",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Simone Davi (Sudtirol) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Massimiliano Mangraviti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Massimiliano Mangraviti (Cesena) Yellow Card at 49'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Dimitri Bisoli",
+        "assist": null,
+        "playerIn": "Dimitri Bisoli",
+        "playerOut": "Matteo Guidi",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Dimitri Bisoli (Cesena) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Maat Caprini",
+        "assist": null,
+        "playerIn": "Maat Caprini",
+        "playerOut": "Antonio Fiori",
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Maat Caprini (Cesena) Substitution at 59'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sudtirol",
+        "isHome": true,
+        "player": "Kevin Zeroli",
+        "assist": null,
+        "playerIn": "Kevin Zeroli",
+        "playerOut": "Rares Burnete",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Kevin Zeroli (Sudtirol) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sudtirol",
+        "isHome": true,
+        "player": "Aljosa Vasic",
+        "assist": null,
+        "playerIn": "Aljosa Vasic",
+        "playerOut": "Vasco Lopes",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Aljosa Vasic (Sudtirol) Substitution at 63'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Cristian Shpendi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Cristian Shpendi (Cesena) Goal at 65'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Gianluca Frabotta",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Gianluca Frabotta (Cesena) Yellow Card at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sudtirol",
+        "isHome": true,
+        "player": "Davide Veroli",
+        "assist": null,
+        "playerIn": "Davide Veroli",
+        "playerOut": "Giacomo Stabile",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Davide Veroli (Sudtirol) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Jacopo Gelli",
+        "assist": null,
+        "playerIn": "Jacopo Gelli",
+        "playerOut": "Massimiliano Mangraviti",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Jacopo Gelli (Cesena) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Luca D'Andrea",
+        "assist": null,
+        "playerIn": "Luca D'Andrea",
+        "playerOut": "Xavello Djave Lyam Druiventak",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Luca D'Andrea (Cesena) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Sudtirol",
+        "isHome": true,
+        "player": "Okoro Obinna",
+        "assist": null,
+        "playerIn": "Okoro Obinna",
+        "playerOut": "Kenny Mixtur",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Okoro Obinna (Sudtirol) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Matteo Francesconi",
+        "assist": null,
+        "playerIn": "Matteo Francesconi",
+        "playerOut": "Emil Bohinen",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Matteo Francesconi (Cesena) Substitution at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Mihajlo Ilic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Mihajlo Ilic (Cesena) Yellow Card at 86'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cesena",
+        "isHome": false,
+        "player": "Matteo Francesconi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Matteo Francesconi (Cesena) Yellow Card at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.832Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.534Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.968Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:07.542Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:07.542Z"
 }

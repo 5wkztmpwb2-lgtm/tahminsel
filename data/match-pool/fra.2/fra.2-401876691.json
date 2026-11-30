@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.526Z",
+    "fetchedAt": "2026-11-30T05:50:54.305Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "18066",
@@ -539,9 +541,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Clermont Foot",
+        "player": "Julien Astic",
+        "playerId": "363128",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Antoine Larose",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 4,
+        "clock": "4'",
+        "period": 1,
+        "text": "Antoine Larose (Annecy) Goal at 4'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "Yoann Salmier",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Yoann Salmier (Clermont Foot) Yellow Card at 20'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Thibault Rambaud",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Thibault Rambaud (Annecy) Penalty - Scored at 21'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Thibault Rambaud",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Thibault Rambaud (Annecy) Yellow Card at 21'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "Théo Guivarch",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 21,
+        "clock": "21'",
+        "period": 1,
+        "text": "Théo Guivarch (Clermont Foot) Yellow Card at 21'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Zepiqueno Redmond",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Zepiqueno Redmond (Annecy) Goal at 54'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "El Hadj Koné",
+        "assist": null,
+        "playerIn": "El Hadj Koné",
+        "playerOut": "Vital N'Simba",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "El Hadj Koné (Clermont Foot) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "Allan Ackra",
+        "assist": null,
+        "playerIn": "Allan Ackra",
+        "playerOut": "Junior Sambia",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Allan Ackra (Clermont Foot) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "Luís Semedo",
+        "assist": null,
+        "playerIn": "Luís Semedo",
+        "playerOut": "Enzo Cantero",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Luís Semedo (Clermont Foot) Substitution at 60'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "Allan Ackra",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Allan Ackra (Clermont Foot) Yellow Card at 64'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Clément Billemaz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Clément Billemaz (Annecy) Goal at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "Jean Grillot",
+        "assist": null,
+        "playerIn": "Jean Grillot",
+        "playerOut": "Yoann Salmier",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Jean Grillot (Clermont Foot) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Mohamed Koné",
+        "assist": null,
+        "playerIn": "Mohamed Koné",
+        "playerOut": "Zepiqueno Redmond",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Mohamed Koné (Annecy) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Dion Moise Sahi",
+        "assist": null,
+        "playerIn": "Dion Moise Sahi",
+        "playerOut": "Thibault Rambaud",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Dion Moise Sahi (Annecy) Substitution at 68'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "Maidine Douane",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Maidine Douane (Clermont Foot) Goal at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Pascal Mozie",
+        "assist": null,
+        "playerIn": "Pascal Mozie",
+        "playerOut": "Antoine Larose",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Pascal Mozie (Annecy) Substitution at 76'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "Luís Semedo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Luís Semedo (Clermont Foot) Goal at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Adam Yahi",
+        "assist": null,
+        "playerIn": "Adam Yahi",
+        "playerOut": "Paul Venot",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Adam Yahi (Annecy) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Annecy",
+        "isHome": true,
+        "player": "Alan Mondesir",
+        "assist": null,
+        "playerIn": "Alan Mondesir",
+        "playerOut": "Clément Billemaz",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Alan Mondesir (Annecy) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Clermont Foot",
+        "isHome": false,
+        "player": "Mohamed-Amine Bouchenna",
+        "assist": null,
+        "playerIn": "Mohamed-Amine Bouchenna",
+        "playerOut": "Maidine Douane",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Mohamed-Amine Bouchenna (Clermont Foot) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.305Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.305Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:41.655Z",
+    "fetchedAt": "2026-11-30T05:50:54.428Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "144",
@@ -539,9 +541,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "MVV Maastricht",
+        "player": "Tristan Bomble",
+        "playerId": "5324089",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "De Graafschap",
+        "isHome": true,
+        "player": "Bjorn Van Zijl",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Bjorn Van Zijl (De Graafschap) Yellow Card at 13'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "De Graafschap",
+        "isHome": true,
+        "player": "Julian Kania",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Julian Kania (De Graafschap) Goal at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "De Graafschap",
+        "isHome": true,
+        "player": "Toivo Mero",
+        "assist": null,
+        "playerIn": "Toivo Mero",
+        "playerOut": "Bjorn Van Zijl",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Toivo Mero (De Graafschap) Substitution at 58'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "De Graafschap",
+        "isHome": true,
+        "player": "Donny Warmerdam",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Donny Warmerdam (De Graafschap) Goal at 61'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "MVV Maastricht",
+        "isHome": false,
+        "player": "Mika Luijendijk",
+        "assist": null,
+        "playerIn": "Mika Luijendijk",
+        "playerOut": "Olivier Dumont",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Mika Luijendijk (MVV Maastricht) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "De Graafschap",
+        "isHome": true,
+        "player": "Kyano Kwint",
+        "assist": null,
+        "playerIn": "Kyano Kwint",
+        "playerOut": "Julian Kania",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Kyano Kwint (De Graafschap) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "De Graafschap",
+        "isHome": true,
+        "player": "Kaya Symons",
+        "assist": null,
+        "playerIn": "Kaya Symons",
+        "playerOut": "Clint Leemans",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Kaya Symons (De Graafschap) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "MVV Maastricht",
+        "isHome": false,
+        "player": "Mats Kuipers",
+        "assist": null,
+        "playerIn": "Mats Kuipers",
+        "playerOut": "Noa El Hamdaoui",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Mats Kuipers (MVV Maastricht) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "MVV Maastricht",
+        "isHome": false,
+        "player": "Robert Klaasen",
+        "assist": null,
+        "playerIn": "Robert Klaasen",
+        "playerOut": "Thijme Verheijen",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Robert Klaasen (MVV Maastricht) Substitution at 78'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "De Graafschap",
+        "isHome": true,
+        "player": "Toivo Mero",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Toivo Mero (De Graafschap) Goal at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "De Graafschap",
+        "isHome": true,
+        "player": "Nart Ahmeti",
+        "assist": null,
+        "playerIn": "Nart Ahmeti",
+        "playerOut": "Nolan Martens",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Nart Ahmeti (De Graafschap) Substitution at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "De Graafschap",
+        "isHome": true,
+        "player": "Jorn Triep",
+        "assist": null,
+        "playerIn": "Jorn Triep",
+        "playerOut": "Donny Warmerdam",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Jorn Triep (De Graafschap) Substitution at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.945Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:54.428Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:54.428Z"
 }

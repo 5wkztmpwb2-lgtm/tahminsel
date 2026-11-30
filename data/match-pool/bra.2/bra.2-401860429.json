@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.925Z",
+    "fetchedAt": "2026-11-30T05:50:58.407Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "17313",
@@ -649,9 +651,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Juventude",
+        "player": "Titi",
+        "playerId": "95849",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Lorenzo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Lorenzo (Cuiabá) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Jean Dias",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "45'+5'",
+        "period": 1,
+        "text": "Jean Dias (Cuiabá) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Gabriel",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "45'+7'",
+        "period": 1,
+        "text": "Goal! Cuiabá 0, Juventude 1. Gabriel Pires (Juventude) from a free kick with a left footed shot to the top left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Eliel",
+        "assist": null,
+        "playerIn": "Eliel",
+        "playerOut": "Vinicius Peixoto Trindade Da Silva",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Cuiabá. Eliel replaces Vinicius Peixoto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Busatto",
+        "assist": null,
+        "playerIn": "Busatto",
+        "playerOut": "João Carlos",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Cuiabá. Busatto replaces João Carlos."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Fábio Lima",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Own Goal by Fábio Lima, Juventude. Cuiabá 1, Juventude 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Juan Christian",
+        "assist": null,
+        "playerIn": "Juan Christian",
+        "playerOut": "Fábio Lima",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Juventude. Juan Christian replaces Fábio Lima."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Luis Mandaca",
+        "assist": null,
+        "playerIn": "Luis Mandaca",
+        "playerOut": "Marcos Paulo",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Juventude. Mandaca replaces Marcos Paulo MP."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Juan Christian",
+        "assist": "Luis Mandaca",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Goal! Cuiabá 1, Juventude 2. Juan Christian (Juventude) right footed shot from the centre of the box to the bottom right corner. Assisted by Mandaca with a through ball."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Mansano",
+        "assist": null,
+        "playerIn": "Mansano",
+        "playerOut": "Jean Dias",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Cuiabá. Mansano replaces Jean Dias."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Eric",
+        "assist": null,
+        "playerIn": "Eric",
+        "playerOut": "Raul",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Cuiabá. Eric Melo replaces Raul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Joao Basso",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "João Basso (Cuiabá) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Raí",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Raí (Juventude) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Alan Kardec",
+        "assist": null,
+        "playerIn": "Alan Kardec",
+        "playerOut": "Safira",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Juventude. Alan Kardec replaces Alisson Safira."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Luan Martins Gonçalves",
+        "assist": null,
+        "playerIn": "Luan Martins Gonçalves",
+        "playerOut": "Raí",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Juventude. Luan Gonçalves replaces Raí."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Wesley Dias",
+        "assist": null,
+        "playerIn": "Wesley Dias",
+        "playerOut": "Joao Basso",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Cuiabá. Wesley Dias replaces João Basso."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Titi",
+        "assist": null,
+        "playerIn": "Titi",
+        "playerOut": "Diogo Barbosa",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Juventude. Titi replaces Diogo Barbosa because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Alan Kardec",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Alan Kardec (Juventude) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Cuiabá",
+        "isHome": true,
+        "player": "Vitor Mendes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Vitor Mendes (Cuiabá) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Juventude",
+        "isHome": false,
+        "player": "Jandrei",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 100,
+        "clock": "90'+10'",
+        "period": 2,
+        "text": "Jandrei (Juventude) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.955Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:58.407Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:58.407Z"
 }

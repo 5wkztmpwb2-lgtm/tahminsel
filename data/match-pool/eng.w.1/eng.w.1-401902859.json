@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:17.274Z",
+    "fetchedAt": "2026-11-30T05:50:55.013Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "20707",
@@ -649,9 +651,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Birmingham City",
+        "player": "Martha Harris",
+        "playerId": "294250",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Wilma Leidhammar",
+        "assist": null,
+        "playerIn": "Wilma Leidhammar",
+        "playerOut": "Marie Levasseur",
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Substitution, Birmingham City Women. Wilma Leidhammar replaces Marie Levasseur because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Lily Murphy",
+        "assist": null,
+        "playerIn": "Lily Murphy",
+        "playerOut": "Jill Baijings",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Lily Murphy replaces Jill Baijings."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Suzu Amano",
+        "assist": null,
+        "playerIn": "Suzu Amano",
+        "playerOut": "Chelsea Cornet",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, Birmingham City Women. Suzu Amano replaces Chelsea Cornet."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Lisa Naalsund",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Lisa Naalsund (Birmingham City Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Mathilde Harviken",
+        "assist": "Lynn Wilms",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Goal! Aston Villa Women 1, Birmingham City Women 0. Mathilde Harviken (Aston Villa Women) header from very close range to the centre of the goal. Assisted by Lynn Wilms following a set piece situation."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Anna Patten",
+        "assist": null,
+        "playerIn": "Anna Patten",
+        "playerOut": "Chasity Grant",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Anna Patten replaces Chasity Grant."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Rachel Maltby",
+        "assist": null,
+        "playerIn": "Rachel Maltby",
+        "playerOut": "Lynn Wilms",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Rachel Maltby replaces Lynn Wilms."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Birmingham City",
+        "isHome": false,
+        "player": "Rebecca Holloway",
+        "assist": null,
+        "playerIn": "Rebecca Holloway",
+        "playerOut": "Lee Geum-Min",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Birmingham City Women. Rebecca Holloway replaces Lee Geum-Min."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Océane Deslandes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Océane Deslandes (Aston Villa Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Océane Deslandes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Second yellow card to Océane Deslandes (Aston Villa Women) for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": true,
+        "player": "Miri Taylor",
+        "assist": null,
+        "playerIn": "Miri Taylor",
+        "playerOut": "Justine Kielland",
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Substitution, Aston Villa Women. Miri Taylor replaces Justine Kielland."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.759Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.946Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.013Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.013Z"
 }

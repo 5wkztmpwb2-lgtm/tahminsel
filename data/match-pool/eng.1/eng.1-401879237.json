@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.768Z",
+    "fetchedAt": "2026-11-30T05:50:49.876Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "337",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Everton",
+        "player": "Michael Keane",
+        "playerId": "4946",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Brentford",
+        "isHome": true,
+        "player": "Keane Lewis-Potter",
+        "assist": "Jaidon Anthony",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Goal! Brentford 1, Everton 0. Keane Lewis-Potter (Brentford) right footed shot from the centre of the box to the centre of the goal. Assisted by Jaidon Anthony."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Vitaliy Mykolenko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Vitalii Mykolenko (Everton) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Brentford",
+        "isHome": true,
+        "player": "Keane Lewis-Potter",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 25,
+        "clock": "25'",
+        "period": 1,
+        "text": "Goal! Brentford 2, Everton 0. Keane Lewis-Potter (Brentford) left footed shot from the centre of the box to the bottom left corner following a set piece situation."
+      },
+      {
+        "type": "red_card",
+        "rawType": "red-card",
+        "team": "Everton",
+        "isHome": false,
+        "player": "James Tarkowski",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "James Tarkowski (Everton) is shown the red card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Jack Grealish",
+        "assist": null,
+        "playerIn": "Jack Grealish",
+        "playerOut": "Tyrique George",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Everton. Jack Grealish replaces Tyrique George."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brentford",
+        "isHome": true,
+        "player": "Kevin Schade",
+        "assist": null,
+        "playerIn": "Kevin Schade",
+        "playerOut": "Dango Ouattara",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Substitution, Brentford. Kevin Schade replaces Dango Ouattara."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Brentford",
+        "isHome": true,
+        "player": "Vitaly Janelt",
+        "assist": "Jaidon Anthony",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Goal! Brentford 3, Everton 0. Vitaly Janelt (Brentford) left footed shot from outside the box to the top right corner. Assisted by Jaidon Anthony."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Hayden Hackney",
+        "assist": null,
+        "playerIn": "Hayden Hackney",
+        "playerOut": "Kiernan Dewsbury-Hall",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Everton. Hayden Hackney replaces Kiernan Dewsbury-Hall."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Brennan Johnson",
+        "assist": null,
+        "playerIn": "Brennan Johnson",
+        "playerOut": "Thierno Barry",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Everton. Brennan Johnson replaces Thierno Barry."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Michael Keane",
+        "assist": null,
+        "playerIn": "Michael Keane",
+        "playerOut": "Merlin Röhl",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Substitution, Everton. Michael Keane replaces Merlin Röhl."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brentford",
+        "isHome": true,
+        "player": "El Hadji Malick Diouf",
+        "assist": null,
+        "playerIn": "El Hadji Malick Diouf",
+        "playerOut": "Keane Lewis-Potter",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Brentford. El Hadji Malick Diouf replaces Keane Lewis-Potter."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brentford",
+        "isHome": true,
+        "player": "Mathias Jensen",
+        "assist": null,
+        "playerIn": "Mathias Jensen",
+        "playerOut": "Yehor Yarmoliuk",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Brentford. Mathias Jensen replaces Yehor Yarmoliuk."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brentford",
+        "isHome": true,
+        "player": "Fábio Carvalho",
+        "assist": null,
+        "playerIn": "Fábio Carvalho",
+        "playerOut": "Jaidon Anthony",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Brentford. Fábio Carvalho replaces Jaidon Anthony."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Brentford",
+        "isHome": true,
+        "player": "Mamadou Sangare",
+        "assist": null,
+        "playerIn": "Mamadou Sangare",
+        "playerOut": "Vitaly Janelt",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Brentford. Mamadou Sangaré replaces Vitaly Janelt."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Everton",
+        "isHome": false,
+        "player": "Christian Nørgaard",
+        "assist": null,
+        "playerIn": "Christian Nørgaard",
+        "playerOut": "James Garner",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Everton. Christian Nørgaard replaces James Garner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Brentford",
+        "isHome": true,
+        "player": "Fábio Carvalho",
+        "assist": "Mathias Jensen",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Goal! Brentford 4, Everton 0. Fábio Carvalho (Brentford) right footed shot from very close range to the centre of the goal. Assisted by Mathias Jensen with a cross following a corner.Goal confirmed following VAR Review."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.935Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:49.876Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:49.876Z"
 }

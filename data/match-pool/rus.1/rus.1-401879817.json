@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:14.758Z",
+    "fetchedAt": "2026-11-30T05:51:06.459Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "21927",
@@ -539,9 +541,365 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Krasnodar",
+        "player": "Sergei Petrov",
+        "playerId": "136454",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Soltmurad Bakaev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Soltmurad Bakaev (Rodina Moscow) Yellow Card at 16'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Leon Musaev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 23,
+        "clock": "23'",
+        "period": 1,
+        "text": "Leon Musaev (Rodina Moscow) Yellow Card at 23'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Christian",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Christian (Krasnodar) Yellow Card at 29'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Aleksandr Chernikov",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 40,
+        "clock": "40'",
+        "period": 1,
+        "text": "Aleksandr Chernikov (Krasnodar) Yellow Card at 40'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Dmitry Vorobyev",
+        "assist": null,
+        "playerIn": "Dmitry Vorobyev",
+        "playerOut": "Daniil Utkin",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Dmitry Vorobyev (Krasnodar) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Efim Burkin",
+        "assist": null,
+        "playerIn": "Efim Burkin",
+        "playerOut": "Aleksandr Chernikov",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Efim Burkin (Krasnodar) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Artem Maksimenko",
+        "assist": null,
+        "playerIn": "Artem Maksimenko",
+        "playerOut": "Magomedkhabib Abdusalamov",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Artem Maksimenko (Rodina Moscow) Substitution at 58'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Deiver Machado",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Deiver Machado (Rodina Moscow) Yellow Card at 60'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Christian",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Christian (Krasnodar) Goal at 64'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "German Onugkha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "German Onugkha (Rodina Moscow) Goal at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Sergei Petrov",
+        "assist": null,
+        "playerIn": "Sergei Petrov",
+        "playerOut": "Valentin Paltsev",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Sergei Petrov (Krasnodar) Substitution at 70'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Lucas Olaza",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Lucas Olaza (Krasnodar) Yellow Card at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Kirill Ushatov",
+        "assist": null,
+        "playerIn": "Kirill Ushatov",
+        "playerOut": "Yordy Reyna",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Kirill Ushatov (Rodina Moscow) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Ivan Timoshenko",
+        "assist": null,
+        "playerIn": "Ivan Timoshenko",
+        "playerOut": "German Onugkha",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Ivan Timoshenko (Rodina Moscow) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Juan Manuel Boselli",
+        "assist": null,
+        "playerIn": "Juan Manuel Boselli",
+        "playerOut": "Batxi",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Juan Manuel Boselli (Krasnodar) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Krasnodar",
+        "isHome": false,
+        "player": "Douglas",
+        "assist": null,
+        "playerIn": "Douglas",
+        "playerOut": "Kevin Pina",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Douglas (Krasnodar) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Iker Pozo",
+        "assist": null,
+        "playerIn": "Iker Pozo",
+        "playerOut": "Andrey Egorychev",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Iker Pozo (Rodina Moscow) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Brian Mansilla",
+        "assist": null,
+        "playerIn": "Brian Mansilla",
+        "playerOut": "Soltmurad Bakaev",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Brian Mansilla (Rodina Moscow) Substitution at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Artem Maksimenko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Artem Maksimenko (Rodina Moscow) Yellow Card at 84'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Rodina Moscow",
+        "isHome": true,
+        "player": "Douglas",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Douglas (Krasnodar) Own Goal at 86'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.967Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:06.459Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:06.459Z"
 }

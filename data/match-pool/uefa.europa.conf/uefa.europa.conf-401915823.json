@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:16.247Z",
+    "fetchedAt": "2026-11-30T05:51:01.554Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "7672",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Kauno Zalgiris",
+        "player": "Tomas Svedkauskas",
+        "playerId": "175221",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Lugano",
+        "isHome": true,
+        "player": "Yanis Cimignani",
+        "assist": "Daniel Correia",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Goal! Lugano 1, Kauno Zalgiris 0. Yanis Cimignani (Lugano) left footed shot from very close range to the top right corner. Assisted by Daniel Dos Santos."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kauno Zalgiris",
+        "isHome": false,
+        "player": "Anthony Kalik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Anthony Kalik (Kauno Zalgiris) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "FC Lugano",
+        "isHome": true,
+        "player": "Ezgjan Alioski",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 24,
+        "clock": "24'",
+        "period": 1,
+        "text": "Goal! Lugano 2, Kauno Zalgiris 0. Ezgjan Alioski (Lugano) left footed shot from the left side of the box to the top left corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "FC Lugano",
+        "isHome": true,
+        "player": "Daniel Correia",
+        "assist": "Behruzjon Karimov",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Goal! Lugano 3, Kauno Zalgiris 0. Daniel Dos Santos (Lugano) right footed shot from the centre of the box to the top right corner. Assisted by Bekhruz Karimov."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kauno Zalgiris",
+        "isHome": false,
+        "player": "Yukiyoshi Karashima",
+        "assist": null,
+        "playerIn": "Yukiyoshi Karashima",
+        "playerOut": "Amine Benchaib",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Kauno Zalgiris. Yukiyoshi Karashima replaces Amine Benchaib."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kauno Zalgiris",
+        "isHome": false,
+        "player": "Motiejus Burba",
+        "assist": null,
+        "playerIn": "Motiejus Burba",
+        "playerOut": "Leon Krekovic",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Kauno Zalgiris. Motiejus Burba replaces Leon Krekovic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Lugano",
+        "isHome": true,
+        "player": "Damian Kelvin",
+        "assist": null,
+        "playerIn": "Damian Kelvin",
+        "playerOut": "Lukas Mai",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Lugano. Damian Kelvin replaces Lukas Mai."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Lugano",
+        "isHome": true,
+        "player": "Elias Pihlström",
+        "assist": null,
+        "playerIn": "Elias Pihlström",
+        "playerOut": "Daniel Correia",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Lugano. Elias Pihlström replaces Daniel Dos Santos."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kauno Zalgiris",
+        "isHome": false,
+        "player": "Anton Tolordava",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Anton Tolordava (Kauno Zalgiris) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Lugano",
+        "isHome": true,
+        "player": "Damian Kelvin",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Damian Kelvin (Lugano) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kauno Zalgiris",
+        "isHome": false,
+        "player": "Lirim Kastrati",
+        "assist": null,
+        "playerIn": "Lirim Kastrati",
+        "playerOut": "Anthony Kalik",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Kauno Zalgiris. Lirim Kastrati replaces Anthony Kalik."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kauno Zalgiris",
+        "isHome": false,
+        "player": "Ivan Fiolic",
+        "assist": null,
+        "playerIn": "Ivan Fiolic",
+        "playerOut": "Gabriel Debeljuh",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Kauno Zalgiris. Ivan Fiolic replaces Gabriel Debeljuh."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Lugano",
+        "isHome": true,
+        "player": "Anto Grgic",
+        "assist": null,
+        "playerIn": "Anto Grgic",
+        "playerOut": "Uran Bislimi",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Lugano. Anto Grgic replaces Uran Bislimi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Lugano",
+        "isHome": true,
+        "player": "Kevin Behrens",
+        "assist": null,
+        "playerIn": "Kevin Behrens",
+        "playerOut": "Albian Ajeti",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Lugano. Kevin Behrens replaces Albian Ajeti."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Lugano",
+        "isHome": true,
+        "player": "Beckham Castro",
+        "assist": null,
+        "playerIn": "Beckham Castro",
+        "playerOut": "Yanis Cimignani",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Lugano. Beckham Castro replaces Yanis Cimignani."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kauno Zalgiris",
+        "isHome": false,
+        "player": "Gratas Sirgedas",
+        "assist": null,
+        "playerIn": "Gratas Sirgedas",
+        "playerOut": "Joris Moutachy",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Substitution, Kauno Zalgiris. Gratas Sirgedas replaces Joris Moutachy."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.554Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.554Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.719Z",
+    "fetchedAt": "2026-11-30T05:51:04.513Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "7834",
@@ -539,9 +541,211 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "IFK Göteborg",
+        "player": "Kolbeinn Thordarson",
+        "playerId": "289882",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "BK Häcken",
+        "isHome": true,
+        "player": "Jonas Bager",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Jonas Bager (IFK Göteborg) Own Goal at 16'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IFK Göteborg",
+        "isHome": false,
+        "player": "David Kruse",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "David Kruse (IFK Göteborg) Yellow Card at 31'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IFK Göteborg",
+        "isHome": false,
+        "player": "Kolbeinn Thordarson",
+        "assist": null,
+        "playerIn": "Kolbeinn Thordarson",
+        "playerOut": "Sam Larsson",
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Kolbeinn Thordarson (IFK Göteborg) Substitution at 34'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "BK Häcken",
+        "isHome": true,
+        "player": "Mads Agger",
+        "assist": null,
+        "playerIn": "Mads Agger",
+        "playerOut": "Wilson Lindberg Uhrström",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Mads Agger (BK Häcken) Substitution at 64'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IFK Göteborg",
+        "isHome": false,
+        "player": "Kevin Ackermann",
+        "assist": null,
+        "playerIn": "Kevin Ackermann",
+        "playerOut": "David Kruse",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Kevin Ackermann (IFK Göteborg) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IFK Göteborg",
+        "isHome": false,
+        "player": "Max Fenger",
+        "assist": null,
+        "playerIn": "Max Fenger",
+        "playerOut": "Kolbeinn Thordarson",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Max Fenger (IFK Göteborg) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "BK Häcken",
+        "isHome": true,
+        "player": "Simen Hestnes",
+        "assist": null,
+        "playerIn": "Simen Hestnes",
+        "playerOut": "Julius Lindberg",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Simen Hestnes (BK Häcken) Substitution at 82'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "BK Häcken",
+        "isHome": true,
+        "player": "Simen Hestnes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Simen Hestnes (BK Häcken) Yellow Card at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "BK Häcken",
+        "isHome": true,
+        "player": "Olle Samuelsson",
+        "assist": null,
+        "playerIn": "Olle Samuelsson",
+        "playerOut": "David Seger",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Olle Samuelsson (BK Häcken) Substitution at 87'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.513Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.513Z"
 }

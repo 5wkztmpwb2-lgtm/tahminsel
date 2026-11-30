@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.052Z",
+    "fetchedAt": "2026-11-30T05:51:05.091Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19975",
@@ -649,9 +651,267 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Liverpool",
+        "player": "Marie Hobinger",
+        "playerId": "314199",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Viviane Asseyi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Goal! West Ham United Women 1, Liverpool Women 0. Viviane Asseyi (West Ham United Women) converts the penalty with a right footed shot to the bottom right corner."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Leila Wandeler",
+        "assist": "Seraina Piubel",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 15,
+        "clock": "15'",
+        "period": 1,
+        "text": "Goal! West Ham United Women 2, Liverpool Women 0. Leila Wandeler (West Ham United Women) right footed shot from the centre of the box to the centre of the goal. Assisted by Seraina Piubel."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Laia Codina",
+        "assist": "Seraina Piubel",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Goal! West Ham United Women 3, Liverpool Women 0. Laia Codina (West Ham United Women) right footed shot from outside the box to the centre of the goal. Assisted by Seraina Piubel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Vivien Endemann",
+        "assist": null,
+        "playerIn": "Vivien Endemann",
+        "playerOut": "Natalia Ramos",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Liverpool Women. Vivien Endemann replaces Natalia Ramos."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Riko Ueki",
+        "assist": null,
+        "playerIn": "Riko Ueki",
+        "playerOut": "Kelly Gago",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, West Ham United Women. Riko Ueki replaces Kelly Gago."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---free-kick",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Viviane Asseyi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Goal! West Ham United Women 4, Liverpool Women 0. Viviane Asseyi (West Ham United Women) from a free kick with a right footed shot to the top right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Mao Itamura",
+        "assist": null,
+        "playerIn": "Mao Itamura",
+        "playerOut": "Alice Bergström",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Liverpool Women. Mao Itamura replaces Alice Bergström."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Cornelia Kapocs",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Cornelia Kapocs (Liverpool Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Vivien Endemann",
+        "assist": "Mao Itamura",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Goal! West Ham United Women 4, Liverpool Women 1. Vivien Endemann (Liverpool Women) left footed shot from the right side of the box to the bottom right corner. Assisted by Mao Itamura."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Oona Siren",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Oona Siren (West Ham United Women) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Ffion Morgan",
+        "assist": null,
+        "playerIn": "Ffion Morgan",
+        "playerOut": "Leila Wandeler",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, West Ham United Women. Ffion Morgan replaces Leila Wandeler."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Ham United",
+        "isHome": true,
+        "player": "Ebony Salmon",
+        "assist": null,
+        "playerIn": "Ebony Salmon",
+        "playerOut": "Seraina Piubel",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, West Ham United Women. Ebony Salmon replaces Seraina Piubel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Liverpool",
+        "isHome": false,
+        "player": "Mari Ward",
+        "assist": null,
+        "playerIn": "Mari Ward",
+        "playerOut": "Alejandra Bernabe",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Substitution, Liverpool Women. Mari Ward replaces Alejandra Bernabé."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.757Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.091Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.091Z"
 }

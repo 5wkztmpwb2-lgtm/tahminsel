@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:40.614Z",
+    "fetchedAt": "2026-11-30T05:50:55.914Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "302",
@@ -539,9 +541,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Oldham Athletic",
+        "player": "Keenan Appiah-Forson",
+        "playerId": "294387",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Keenan Appiah-Forson",
+        "assist": null,
+        "playerIn": "Keenan Appiah-Forson",
+        "playerOut": "Gus Scott-Morriss",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Keenan Appiah-Forson (Oldham Athletic) Substitution at 63'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Kevin Berkoe",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Kevin Berkoe (Shrewsbury Town) Goal at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Noah Chilvers",
+        "assist": null,
+        "playerIn": "Noah Chilvers",
+        "playerOut": "Oliver Norburn",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Noah Chilvers (Oldham Athletic) Substitution at 76'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Favour Fawunmi",
+        "assist": null,
+        "playerIn": "Favour Fawunmi",
+        "playerOut": "Thomas Hill",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Favour Fawunmi (Oldham Athletic) Substitution at 76'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "goal",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Josh Davison",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Josh Davison (Shrewsbury Town) Goal at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Elliott Nevitt",
+        "assist": null,
+        "playerIn": "Elliott Nevitt",
+        "playerOut": "Calum Kavanagh",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Elliott Nevitt (Oldham Athletic) Substitution at 81'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Donervon Daniels",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Donervon Daniels (Oldham Athletic) Yellow Card at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Will Gray",
+        "assist": null,
+        "playerIn": "Will Gray",
+        "playerOut": "Michael Golding",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Will Gray (Shrewsbury Town) Substitution at 87'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Favour Fawunmi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Favour Fawunmi (Oldham Athletic) Goal at 90'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Shrewsbury Town",
+        "isHome": true,
+        "player": "Will Brook",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Will Brook (Shrewsbury Town) Yellow Card at 90'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Keenan Appiah-Forson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Keenan Appiah-Forson (Oldham Athletic) Yellow Card at 90'+3'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.948Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:55.914Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:55.914Z"
 }

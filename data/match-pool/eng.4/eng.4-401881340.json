@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.777Z",
+    "fetchedAt": "2026-11-30T05:51:02.851Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "353",
@@ -539,9 +541,183 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Oldham Athletic",
+        "player": "Oliver Hammond",
+        "playerId": "324655",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Elliott Nevitt",
+        "assist": null,
+        "playerIn": "Elliott Nevitt",
+        "playerOut": "Noah Chilvers",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Elliott Nevitt (Oldham Athletic) Substitution at 58'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Northampton Town",
+        "isHome": true,
+        "player": "Owen Dale",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Owen Dale (Northampton Town) Yellow Card at 64'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Oliver Norburn",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Oliver Norburn (Oldham Athletic) Goal at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Northampton Town",
+        "isHome": true,
+        "player": "Elliott List",
+        "assist": null,
+        "playerIn": "Elliott List",
+        "playerOut": "Joe Wormleighton",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Elliott List (Northampton Town) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Oldham Athletic",
+        "isHome": false,
+        "player": "Oliver Hammond",
+        "assist": null,
+        "playerIn": "Oliver Hammond",
+        "playerOut": "Calum Kavanagh",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Oliver Hammond (Oldham Athletic) Substitution at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Northampton Town",
+        "isHome": true,
+        "player": "Harvey Saunders",
+        "assist": null,
+        "playerIn": "Harvey Saunders",
+        "playerOut": "Connor Lemonheigh-Evans",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Harvey Saunders (Northampton Town) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Northampton Town",
+        "isHome": true,
+        "player": "Logan Briggs",
+        "assist": null,
+        "playerIn": "Logan Briggs",
+        "playerOut": "Josh Powell",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Logan Briggs (Northampton Town) Substitution at 88'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.851Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.851Z"
 }

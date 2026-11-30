@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:46.259Z",
+    "fetchedAt": "2026-11-30T05:50:46.827Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "257",
@@ -539,9 +541,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Falkirk",
+        "player": "CJ Fodrey",
+        "playerId": "318486",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 2
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Deniss Melniks",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Deniss Melniks (Falkirk) Yellow Card at 20'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Finley Barbrook",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 32,
+        "clock": "32'",
+        "period": 1,
+        "text": "Finley Barbrook (Falkirk) Yellow Card at 32'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rangers",
+        "isHome": true,
+        "player": "Tuur Rommens",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Tuur Rommens (Rangers) Yellow Card at 37'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Jacob Murrell",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Jacob Murrell (Falkirk) Penalty - Scored at 37'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Joe Gardner",
+        "assist": null,
+        "playerIn": "Joe Gardner",
+        "playerOut": "Craig Sibbald",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Joe Gardner (Falkirk) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Joe Gardner",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Joe Gardner (Falkirk) Yellow Card at 48'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": true,
+        "player": "Daniel Neil",
+        "assist": null,
+        "playerIn": "Daniel Neil",
+        "playerOut": "Tochi Phil Chukwuani",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Daniel Neil (Rangers) Substitution at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": true,
+        "player": "James Penrice",
+        "assist": null,
+        "playerIn": "James Penrice",
+        "playerOut": "Tuur Rommens",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "James Penrice (Rangers) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": true,
+        "player": "Badredine Bouanani",
+        "assist": null,
+        "playerIn": "Badredine Bouanani",
+        "playerOut": "Findlay Curtis",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Badredine Bouanani (Rangers) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Keelan Adams",
+        "assist": null,
+        "playerIn": "Keelan Adams",
+        "playerOut": "Scott Tanser",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Keelan Adams (Falkirk) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Ben Parkinson",
+        "assist": null,
+        "playerIn": "Ben Parkinson",
+        "playerOut": "Jacob Murrell",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Ben Parkinson (Falkirk) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "CJ Fodrey",
+        "assist": null,
+        "playerIn": "CJ Fodrey",
+        "playerOut": "Owen Eames",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "CJ Fodrey (Falkirk) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": true,
+        "player": "Kevin Kelsy",
+        "assist": null,
+        "playerIn": "Kevin Kelsy",
+        "playerOut": "Kim Min-Su",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Kevin Kelsy (Rangers) Substitution at 73'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Jack Mcmillan",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Jack Mcmillan (Falkirk) Yellow Card at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "CJ Fodrey",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "CJ Fodrey (Falkirk) Yellow Card at 78'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Falkirk",
+        "isHome": false,
+        "player": "Connor Allan",
+        "assist": null,
+        "playerIn": "Connor Allan",
+        "playerOut": "Liam Henderson",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Connor Allan (Falkirk) Substitution at 83'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rangers",
+        "isHome": true,
+        "player": "Kevin Kelsy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Kevin Kelsy (Rangers) Goal at 85'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rangers",
+        "isHome": true,
+        "player": "Bojan Miovski",
+        "assist": null,
+        "playerIn": "Bojan Miovski",
+        "playerOut": "Dujon Sterling",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Bojan Miovski (Rangers) Substitution at 85'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Rangers",
+        "isHome": true,
+        "player": "Ryan Naderi",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 99,
+        "clock": "90'+9'",
+        "period": 2,
+        "text": "Ryan Naderi (Rangers) Penalty - Scored at 90'+9'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.926Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:46.827Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:46.827Z"
 }

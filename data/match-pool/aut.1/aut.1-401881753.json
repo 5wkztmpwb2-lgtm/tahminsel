@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.575Z",
+    "fetchedAt": "2026-11-30T05:50:57.666Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "6907",
@@ -539,9 +541,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "SC Rheindorf Altach",
+        "player": "Rassa Rahmani",
+        "playerId": "396538",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "TSV Hartberg",
+        "isHome": true,
+        "player": "Konstantin Schopp",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 3,
+        "clock": "3'",
+        "period": 1,
+        "text": "Konstantin Schopp (TSV Hartberg) Goal at 3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Filip Milojevic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 16,
+        "clock": "16'",
+        "period": 1,
+        "text": "Filip Milojevic (SC Rheindorf Altach) Yellow Card at 16'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "TSV Hartberg",
+        "isHome": true,
+        "player": "Marco Hoffman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 35,
+        "clock": "35'",
+        "period": 1,
+        "text": "Marco Hoffman (TSV Hartberg) Goal at 35'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Niklas Niehoff",
+        "assist": null,
+        "playerIn": "Niklas Niehoff",
+        "playerOut": "Benjamin Böckle",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Niklas Niehoff (SC Rheindorf Altach) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Shingo Nakano",
+        "assist": null,
+        "playerIn": "Shingo Nakano",
+        "playerOut": "Rodney Elongo-Yombo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Shingo Nakano (SC Rheindorf Altach) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": true,
+        "player": "Andrija Radulovic",
+        "assist": null,
+        "playerIn": "Andrija Radulovic",
+        "playerOut": "Oliver Lukic",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Andrija Radulovic (TSV Hartberg) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": true,
+        "player": "Tobias Kainz",
+        "assist": null,
+        "playerIn": "Tobias Kainz",
+        "playerOut": "Nikolaus Feldhofer",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Tobias Kainz (TSV Hartberg) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Nico Helbock",
+        "assist": null,
+        "playerIn": "Nico Helbock",
+        "playerOut": "Ousmane Diawara",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Nico Helbock (SC Rheindorf Altach) Substitution at 69'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Erkin Yalcin",
+        "assist": null,
+        "playerIn": "Erkin Yalcin",
+        "playerOut": "Johannes Naschberger",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Erkin Yalcin (SC Rheindorf Altach) Substitution at 69'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "TSV Hartberg",
+        "isHome": true,
+        "player": "Marco Hoffman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Marco Hoffman (TSV Hartberg) Goal at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": true,
+        "player": "Luca Pazourek",
+        "assist": null,
+        "playerIn": "Luca Pazourek",
+        "playerOut": "Magnus Dalpiaz",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Luca Pazourek (TSV Hartberg) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": true,
+        "player": "Jed Drew",
+        "assist": null,
+        "playerIn": "Jed Drew",
+        "playerOut": "Angelo Gattermayer",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Jed Drew (TSV Hartberg) Substitution at 80'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Mike-Steven Bähre",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Mike-Steven Bähre (SC Rheindorf Altach) Yellow Card at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "SC Rheindorf Altach",
+        "isHome": false,
+        "player": "Adrian Vonbrül",
+        "assist": null,
+        "playerIn": "Adrian Vonbrül",
+        "playerOut": "Yann Litawumba",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Adrian Vonbrül (SC Rheindorf Altach) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "TSV Hartberg",
+        "isHome": true,
+        "player": "Agustín Urrutia",
+        "assist": null,
+        "playerIn": "Agustín Urrutia",
+        "playerOut": "Marco Hoffman",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Agustín Urrutia (TSV Hartberg) Substitution at 84'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.951Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.666Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.666Z"
 }

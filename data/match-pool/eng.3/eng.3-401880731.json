@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:42.078Z",
+    "fetchedAt": "2026-11-30T05:50:53.927Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "338",
@@ -539,9 +541,225 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Bromley",
+        "player": "Victor Adeboyejo",
+        "playerId": "213187",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 1
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bromley",
+        "isHome": false,
+        "player": "Kamarl Grant",
+        "assist": null,
+        "playerIn": "Kamarl Grant",
+        "playerOut": "Reece Joel Oxford",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Kamarl Grant (Bromley) Substitution at 55'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bromley",
+        "isHome": false,
+        "player": "Jj Mckiernan",
+        "assist": null,
+        "playerIn": "Jj Mckiernan",
+        "playerOut": "Jodi Jones",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Jj Mckiernan (Bromley) Substitution at 56'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bromley",
+        "isHome": false,
+        "player": "Victor Adeboyejo",
+        "assist": null,
+        "playerIn": "Victor Adeboyejo",
+        "playerOut": "Michael Cheek",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Victor Adeboyejo (Bromley) Substitution at 56'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Bromley",
+        "isHome": false,
+        "player": "Victor Adeboyejo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Victor Adeboyejo (Bromley) Goal at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Reading",
+        "isHome": true,
+        "player": "Charlie Savage",
+        "assist": null,
+        "playerIn": "Charlie Savage",
+        "playerOut": "George Earthy",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Charlie Savage (Reading) Substitution at 62'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Reading",
+        "isHome": true,
+        "player": "Jacob Brown",
+        "assist": null,
+        "playerIn": "Jacob Brown",
+        "playerOut": "Daniel Kyerewaa",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Jacob Brown (Reading) Substitution at 70'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bromley",
+        "isHome": false,
+        "player": "Corey Whitely",
+        "assist": null,
+        "playerIn": "Corey Whitely",
+        "playerOut": "Mickel Miller",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Corey Whitely (Bromley) Substitution at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Reading",
+        "isHome": true,
+        "player": "Jamie Reid",
+        "assist": null,
+        "playerIn": "Jamie Reid",
+        "playerOut": "Jeriel Dorsett",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Jamie Reid (Reading) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Reading",
+        "isHome": true,
+        "player": "Jerae Jones",
+        "assist": null,
+        "playerIn": "Jerae Jones",
+        "playerOut": "Andy Rinomhota",
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Jerae Jones (Reading) Substitution at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Bromley",
+        "isHome": false,
+        "player": "Ethon Archer",
+        "assist": null,
+        "playerIn": "Ethon Archer",
+        "playerOut": "Jacob Mendy",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Ethon Archer (Bromley) Substitution at 88'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.944Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:53.927Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:53.927Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:31.323Z",
+    "fetchedAt": "2026-11-30T05:50:51.816Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "152",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Willem II",
+        "player": "Eser Gürbüz",
+        "playerId": "395480",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Nathan Tjoe-A-On",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 33,
+        "clock": "33'",
+        "period": 1,
+        "text": "Nathan Tjoe-A-On (Willem II) is shown the yellow card."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Nathan Tjoe-A-On",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Second yellow card to Nathan Tjoe-A-On (Willem II) for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Finn Stam",
+        "assist": null,
+        "playerIn": "Finn Stam",
+        "playerOut": "Tonny Vilhena",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Willem II. Finn Stam replaces Tonny Vilhena."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Devin Haen",
+        "assist": "Hidde ter Avest",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Twente 0, Willem II 1. Devin Haen (Willem II) right footed shot from the centre of the box to the bottom right corner. Assisted by Hidde ter Avest following a set piece situation."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Anass Zarrouk",
+        "assist": null,
+        "playerIn": "Anass Zarrouk",
+        "playerOut": "Vito van Crooij",
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Substitution, Willem II. Anass Zarrouk replaces Vito van Crooij."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "FC Twente",
+        "isHome": true,
+        "player": "Ramiz Zerrouki",
+        "assist": "Daouda Weidmann",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 59,
+        "clock": "59'",
+        "period": 2,
+        "text": "Goal! Twente 1, Willem II 1. Ramiz Zerrouki (Twente) right footed shot from outside the box to the bottom left corner. Assisted by Daouda Weidmann."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Twente",
+        "isHome": true,
+        "player": "Lucas Vennegoor Of Hesselink",
+        "assist": null,
+        "playerIn": "Lucas Vennegoor Of Hesselink",
+        "playerOut": "Aske Adelgaard",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Twente. Lucas Vennegoor of Hesselink replaces Aske Adelgaard."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Twente",
+        "isHome": true,
+        "player": "Marko Pjaca",
+        "assist": null,
+        "playerIn": "Marko Pjaca",
+        "playerOut": "Younes Taha",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Substitution, Twente. Marko Pjaca replaces Younes Taha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Twente",
+        "isHome": true,
+        "player": "Kristian Hlynsson",
+        "assist": null,
+        "playerIn": "Kristian Hlynsson",
+        "playerOut": "Sondre Ørjasaeter",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Twente. Kristian Hlynsson replaces Sondre Ørjasæter."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Per Van Loon",
+        "assist": null,
+        "playerIn": "Per Van Loon",
+        "playerOut": "Calvin Twigt",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Willem II. Per van Loon replaces Calvin Twigt."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Chido Obi",
+        "assist": null,
+        "playerIn": "Chido Obi",
+        "playerOut": "Devin Haen",
+        "minute": 76,
+        "clock": "76'",
+        "period": 2,
+        "text": "Substitution, Willem II. Chido Obi replaces Devin Haen."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "FC Twente",
+        "isHome": true,
+        "player": "Marko Pjaca",
+        "assist": "Kristian Hlynsson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Goal! Twente 2, Willem II 1. Marko Pjaca (Twente) header from the centre of the box to the bottom left corner. Assisted by Kristian Hlynsson with a cross."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Twente",
+        "isHome": true,
+        "player": "Stav Lemkin",
+        "assist": null,
+        "playerIn": "Stav Lemkin",
+        "playerOut": "Wout Weghorst",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Twente. Stav Lemkin replaces Wout Weghorst."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Willem II",
+        "isHome": false,
+        "player": "Jaden Slory",
+        "assist": null,
+        "playerIn": "Jaden Slory",
+        "playerOut": "Kasper Boogaard",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Willem II. Jaden Slory replaces Kasper Boogaard."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Twente",
+        "isHome": true,
+        "player": "Ruud Nijstad",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Ruud Nijstad (Twente) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.562Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.940Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:51.816Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:51.816Z"
 }

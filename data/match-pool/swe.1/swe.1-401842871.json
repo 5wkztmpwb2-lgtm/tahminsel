@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:35.753Z",
+    "fetchedAt": "2026-11-30T05:51:04.541Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "529",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Örgryte IS",
+        "player": "Rasmus Alm",
+        "playerId": "272154",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Owen Parker-Prince",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 6,
+        "clock": "6'",
+        "period": 1,
+        "text": "Owen Parker-Prince (Örgryte IS) Yellow Card at 6'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Elfsborg",
+        "isHome": true,
+        "player": "Sebastian Holmén",
+        "assist": null,
+        "playerIn": "Sebastian Holmén",
+        "playerOut": "Rasmus Wikstrom",
+        "minute": 51,
+        "clock": "51'",
+        "period": 2,
+        "text": "Sebastian Holmén (IF Elfsborg) Substitution at 51'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Tobias Sana",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Tobias Sana (Örgryte IS) Goal at 52'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "IF Elfsborg",
+        "isHome": true,
+        "player": "Júlíus Magnússon",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Júlíus Magnússon (IF Elfsborg) Goal at 65'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Adam Andersson",
+        "assist": null,
+        "playerIn": "Adam Andersson",
+        "playerOut": "Anton Andreasson",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Adam Andersson (Örgryte IS) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Viktor Ekblom",
+        "assist": null,
+        "playerIn": "Viktor Ekblom",
+        "playerOut": "Liam Andersson",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Viktor Ekblom (Örgryte IS) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Elfsborg",
+        "isHome": true,
+        "player": "Momoh Kamara",
+        "assist": null,
+        "playerIn": "Momoh Kamara",
+        "playerOut": "Ari Sigurpálsson",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Momoh Kamara (IF Elfsborg) Substitution at 66'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Elfsborg",
+        "isHome": true,
+        "player": "Marcus Rohdén",
+        "assist": null,
+        "playerIn": "Marcus Rohdén",
+        "playerOut": "Simon Olsson",
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Marcus Rohdén (IF Elfsborg) Substitution at 66'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IF Elfsborg",
+        "isHome": true,
+        "player": "Júlíus Magnússon",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Júlíus Magnússon (IF Elfsborg) Yellow Card at 75'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Rasmus Alm",
+        "assist": null,
+        "playerIn": "Rasmus Alm",
+        "playerOut": "William Hofvander",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Rasmus Alm (Örgryte IS) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Johan Hammar",
+        "assist": null,
+        "playerIn": "Johan Hammar",
+        "playerOut": "William Kenndal",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Johan Hammar (Örgryte IS) Substitution at 77'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Elfsborg",
+        "isHome": true,
+        "player": "Jonathan Esenga",
+        "assist": null,
+        "playerIn": "Jonathan Esenga",
+        "playerOut": "Niklas Hult",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Jonathan Esenga (IF Elfsborg) Substitution at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IF Elfsborg",
+        "isHome": true,
+        "player": "Taylor Silverholt",
+        "assist": null,
+        "playerIn": "Taylor Silverholt",
+        "playerOut": "Simon Hedlund",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Taylor Silverholt (IF Elfsborg) Substitution at 79'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IF Elfsborg",
+        "isHome": true,
+        "player": "Jonathan Esenga",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Jonathan Esenga (IF Elfsborg) Yellow Card at 83'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Adam Andersson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Adam Andersson (Örgryte IS) Yellow Card at 86'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Jerome Tibbling Ugwo",
+        "assist": null,
+        "playerIn": "Jerome Tibbling Ugwo",
+        "playerOut": "Tobias Sana",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Jerome Tibbling Ugwo (Örgryte IS) Substitution at 90'+1'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "IF Elfsborg",
+        "isHome": true,
+        "player": "Leo Östman",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Leo Östman (IF Elfsborg) Goal at 90'+3'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Örgryte IS",
+        "isHome": false,
+        "player": "Sebastian Lagerlund",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 97,
+        "clock": "90'+7'",
+        "period": 2,
+        "text": "Sebastian Lagerlund (Örgryte IS) Yellow Card at 90'+7'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.964Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:04.541Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:04.541Z"
 }

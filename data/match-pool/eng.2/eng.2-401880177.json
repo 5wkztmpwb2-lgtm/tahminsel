@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:36.823Z",
+    "fetchedAt": "2026-11-30T05:51:02.512Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "383",
@@ -649,9 +651,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Southampton",
+        "player": "Lewis Dobbin",
+        "playerId": "296615",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Isaac Price",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 22,
+        "clock": "22'",
+        "period": 1,
+        "text": "Goal! West Bromwich Albion 1, Southampton 0. Isaac Price (West Bromwich Albion) converts the penalty with a right footed shot to the top right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Nathaniel Phillips",
+        "assist": null,
+        "playerIn": "Nathaniel Phillips",
+        "playerOut": "George Campbell",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Nathaniel Phillips replaces George Campbell because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Southampton",
+        "isHome": false,
+        "player": "Samuel Edozie",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! West Bromwich Albion 1, Southampton 1. Samuel Edozie (Southampton) right footed shot from very close range to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Callum Styles",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Callum Styles (West Bromwich Albion) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Rabby Nzingoula",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 66,
+        "clock": "66'",
+        "period": 2,
+        "text": "Rabby Nzingoula (West Bromwich Albion) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Southampton",
+        "isHome": false,
+        "player": "Lewis Dobbin",
+        "assist": null,
+        "playerIn": "Lewis Dobbin",
+        "playerOut": "Divin Mubama",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Southampton. Lewis Dobbin replaces Divin Mubama."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Aune Heggebo",
+        "assist": null,
+        "playerIn": "Aune Heggebo",
+        "playerOut": "Felix Horn Myhre",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Aune Heggebø replaces Felix Myhre."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Harry Whitwell",
+        "assist": null,
+        "playerIn": "Harry Whitwell",
+        "playerOut": "Rabby Nzingoula",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Harry Whitwell replaces Rabby Nzingoula."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Southampton",
+        "isHome": false,
+        "player": "Flynn Downes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Flynn Downes (Southampton) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Tammer Bany",
+        "assist": null,
+        "playerIn": "Tammer Bany",
+        "playerOut": "Jimmy Morgan",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Tammer Bany replaces Jimmy-Jay Morgan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Southampton",
+        "isHome": false,
+        "player": "Tom Fellows",
+        "assist": null,
+        "playerIn": "Tom Fellows",
+        "playerOut": "Kuryu Matsuki",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Substitution, Southampton. Tom Fellows replaces Kuryu Matsuki."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.512Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.512Z"
 }

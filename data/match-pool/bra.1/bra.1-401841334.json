@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:41:03.996Z",
+    "fetchedAt": "2026-11-30T05:50:43.811Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "874",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Grêmio",
+        "player": "José Enamorado",
+        "playerId": "286714",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Mathías Villasanti",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 8,
+        "clock": "8'",
+        "period": 1,
+        "text": "Mathías Villasanti (Grêmio) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Yuri Alberto",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 9,
+        "clock": "9'",
+        "period": 1,
+        "text": "Goal! Corinthians 1, Grêmio 0. Yuri Alberto (Corinthians) right footed shot from the centre of the box to the bottom left corner following a corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Wallace",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Wallace (Grêmio) is shown the yellow card."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Kaio",
+        "assist": "Fabrizio Angileri",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 14,
+        "clock": "14'",
+        "period": 1,
+        "text": "Goal! Corinthians 2, Grêmio 0. Kaio César (Corinthians) left footed shot from the centre of the box to the bottom right corner. Assisted by Fabrizio Angileri."
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Fabián Balbuena",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 17,
+        "clock": "17'",
+        "period": 1,
+        "text": "Own Goal by Fabián Balbuena, Grêmio. Corinthians 3, Grêmio 0."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Danilo Barbosa",
+        "assist": null,
+        "playerIn": "Danilo Barbosa",
+        "playerOut": "Fabián Balbuena",
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Substitution, Grêmio. Danilo Barbosa replaces Fabián Balbuena."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Memphis Depay",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 28,
+        "clock": "28'",
+        "period": 1,
+        "text": "Memphis Depay (Corinthians) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Rodrigo Garro",
+        "assist": null,
+        "playerIn": "Rodrigo Garro",
+        "playerOut": "Memphis Depay",
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Substitution, Corinthians. Rodrigo Garro replaces Memphis Depay because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "André Carrillo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "André Carrillo (Corinthians) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Francis Amuzu",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 47,
+        "clock": "45'+2'",
+        "period": 1,
+        "text": "Goal! Corinthians 3, Grêmio 1. Francis Amuzu (Grêmio) left footed shot from the left side of the box to the bottom right corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Raniele",
+        "assist": null,
+        "playerIn": "Raniele",
+        "playerOut": "André Carrillo",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Corinthians. Raniele replaces André Carrillo."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Danilo Barbosa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 48,
+        "clock": "48'",
+        "period": 2,
+        "text": "Danilo Barbosa (Grêmio) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_red_card",
+        "rawType": "red-card",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Wallace",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Second yellow card to Wallace (Grêmio) for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Filip Krovinovic",
+        "assist": null,
+        "playerIn": "Filip Krovinovic",
+        "playerOut": "Carlos Vinícius",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Grêmio. Filip Krovinovic replaces Carlos Vinícius."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Corinthians",
+        "isHome": true,
+        "player": "Kaio",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Kaio César (Corinthians) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Diego Caito",
+        "assist": null,
+        "playerIn": "Diego Caito",
+        "playerOut": "Cristian Pavón",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Grêmio. Diego Caito replaces Cristian Pavón."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Caio Paulista",
+        "assist": null,
+        "playerIn": "Caio Paulista",
+        "playerOut": "Francis Amuzu",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Grêmio. Caio Paulista replaces Francis Amuzu."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Grêmio",
+        "isHome": false,
+        "player": "Wálter Kannemann",
+        "assist": null,
+        "playerIn": "Wálter Kannemann",
+        "playerOut": "Danilo Barbosa",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, Grêmio. Walter Kannemann replaces Danilo Barbosa."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:41:03.891Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.921Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:43.811Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:43.811Z"
 }

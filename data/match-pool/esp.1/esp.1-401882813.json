@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:29.502Z",
+    "fetchedAt": "2026-11-30T05:50:59.424Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "88",
@@ -649,9 +651,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Deportivo",
+        "player": "Diego Villares",
+        "playerId": "331742",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Luismi Cruz",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Luismi Cruz (Deportivo de A Coruña) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Espanyol",
+        "isHome": true,
+        "player": "Roberto Fernández",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 44,
+        "clock": "44'",
+        "period": 1,
+        "text": "Roberto Fernández (Espanyol) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Diego Villares",
+        "assist": null,
+        "playerIn": "Diego Villares",
+        "playerOut": "Luismi Cruz",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. Diego Villares replaces Luismi Cruz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Pierre-Emerick Aubameyang",
+        "assist": null,
+        "playerIn": "Pierre-Emerick Aubameyang",
+        "playerOut": "Yeremay Hernández",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. Pierre-Emerick Aubameyang replaces Yeremay Hernández."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Adama Traoré",
+        "assist": null,
+        "playerIn": "Adama Traoré",
+        "playerOut": "David Mella",
+        "minute": 61,
+        "clock": "61'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. Adama Traoré replaces David Mella."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": true,
+        "player": "Javi Hernandez",
+        "assist": null,
+        "playerIn": "Javi Hernandez",
+        "playerOut": "Cala",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Javi Hernández replaces Cala."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Marc Casadó",
+        "assist": null,
+        "playerIn": "Marc Casadó",
+        "playerOut": "Mario Soriano Carreno",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. Marc Casadó replaces Mario Soriano."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Espanyol",
+        "isHome": true,
+        "player": "Leandro Cabrera",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Leandro Cabrera (Espanyol) is shown the yellow card for handball."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Espanyol",
+        "isHome": true,
+        "player": "Alejandro Santiago",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Alejandro Santiago (Espanyol) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": true,
+        "player": "Marcos Fernández",
+        "assist": null,
+        "playerIn": "Marcos Fernández",
+        "playerOut": "Pere Milla",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Marcos Fernández replaces Pere Milla."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": true,
+        "player": "Bryan Zaragoza",
+        "assist": null,
+        "playerIn": "Bryan Zaragoza",
+        "playerOut": "Tyrhys Dolan",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Bryan Zaragoza replaces Tyrhys Dolan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": true,
+        "player": "Gabriel Moscardo",
+        "assist": null,
+        "playerIn": "Gabriel Moscardo",
+        "playerOut": "Edu Expósito",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Gabriel Moscardo replaces Edu Expósito."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Diego Villares",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Diego Villares (Deportivo de A Coruña) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Lorenzo Amatucci",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Lorenzo Amatucci (Deportivo de A Coruña) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Espanyol",
+        "isHome": true,
+        "player": "Vanja Drkusic",
+        "assist": null,
+        "playerIn": "Vanja Drkusic",
+        "playerOut": "Alejandro Santiago",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Substitution, Espanyol. Vanja Drkusic replaces Alejandro Santiago."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Espanyol",
+        "isHome": true,
+        "player": "Gabriel Moscardo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Gabriel Moscardo (Espanyol) is shown the yellow card."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Pierre-Emerick Aubameyang",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Pierre-Emerick Aubameyang (Deportivo de A Coruña) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Deportivo",
+        "isHome": false,
+        "player": "Riki Rodríguez",
+        "assist": null,
+        "playerIn": "Riki Rodríguez",
+        "playerOut": "Lorenzo Amatucci",
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Substitution, Deportivo de A Coruña. Riki Rodríguez replaces Lorenzo Amatucci."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.424Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.424Z"
 }

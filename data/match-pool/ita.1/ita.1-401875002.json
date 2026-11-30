@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T22:07:28.482Z",
+    "fetchedAt": "2026-11-30T05:51:05.494Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2572",
@@ -649,9 +651,281 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Venezia",
+        "player": "John Yeboah",
+        "playerId": "265926",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Simon Sohm",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Simon Sohm (Venezia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Juan Jesus",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 41,
+        "clock": "41'",
+        "period": 1,
+        "text": "Juan Jesus (Venezia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Como",
+        "isHome": true,
+        "player": "Lucas Da Cunha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Goal! Como 1, Venezia 0. Lucas da Cunha (Como) converts the penalty with a left footed shot to the top left corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Enrique Perez",
+        "assist": null,
+        "playerIn": "Enrique Perez",
+        "playerOut": "Gianluca Busio",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Venezia. Kike Pérez replaces Gianluca Busio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "John Yeboah",
+        "assist": null,
+        "playerIn": "John Yeboah",
+        "playerOut": "Lion Lauberbach",
+        "minute": 55,
+        "clock": "55'",
+        "period": 2,
+        "text": "Substitution, Venezia. John Yeboah replaces Lion Lauberbach."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Toma Basic",
+        "assist": null,
+        "playerIn": "Toma Basic",
+        "playerOut": "Simon Sohm",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Venezia. Toma Basic replaces Simon Sohm."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Richie Sagrado",
+        "assist": null,
+        "playerIn": "Richie Sagrado",
+        "playerOut": "Antoine Hainaut",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Venezia. Richie Sagrado replaces Antoine Hainaut."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Maxence Caqueret",
+        "assist": null,
+        "playerIn": "Maxence Caqueret",
+        "playerOut": "Nico Paz",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Como. Maxence Caqueret replaces Nico Paz."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Mattia Liberali",
+        "assist": null,
+        "playerIn": "Mattia Liberali",
+        "playerOut": "Lucas Da Cunha",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Como. Mattia Liberali replaces Lucas da Cunha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Máximo Perrone",
+        "assist": null,
+        "playerIn": "Máximo Perrone",
+        "playerOut": "Samuele Ricci",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Como. Máximo Perrone replaces Samuele Ricci."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Venezia",
+        "isHome": false,
+        "player": "Albion Rrahmani",
+        "assist": null,
+        "playerIn": "Albion Rrahmani",
+        "playerOut": "Thorir Johann Helgason",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Venezia. Albion Rrahmani replaces Thórir Helgason."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Ivan Smolcic",
+        "assist": null,
+        "playerIn": "Ivan Smolcic",
+        "playerOut": "Yan Couto",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Como. Ivan Smolcic replaces Yan Couto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Como",
+        "isHome": true,
+        "player": "Álex Valle",
+        "assist": null,
+        "playerIn": "Álex Valle",
+        "playerOut": "Martin Baturina",
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Substitution, Como. Álex Valle replaces Martin Baturina."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Como",
+        "isHome": true,
+        "player": "Kaiki",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Kaiki (Como) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T22:07:27.561Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.965Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:05.494Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:05.494Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.565Z",
+    "fetchedAt": "2026-11-30T05:50:47.206Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "11429",
@@ -539,9 +541,379 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Genclerbirligi",
+        "player": "Salih Ucan",
+        "playerId": "183152",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 1
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 1
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 2
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Mohamed Bayo",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Mohamed Bayo (Samsunspor) Goal at 7'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Elliot Watt",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Elliot Watt (Samsunspor) Yellow Card at 13'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Tanguy Coulibaly",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 26,
+        "clock": "26'",
+        "period": 1,
+        "text": "Tanguy Coulibaly (Samsunspor) Goal at 26'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Cheikh Niasse",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Cheikh Niasse (Genclerbirligi) Yellow Card at 30'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Irfan Can Egribayat",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 34,
+        "clock": "34'",
+        "period": 1,
+        "text": "Irfan Can Egribayat (Genclerbirligi) Yellow Card at 34'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Strahinja Erakovic",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Strahinja Erakovic (Samsunspor) Yellow Card at 36'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Tanguy Coulibaly",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Tanguy Coulibaly (Samsunspor) Goal at 39'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Ogulcan Ülgün",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Ogulcan Ülgün (Genclerbirligi) Yellow Card at 43'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Bilal Biyazit",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Bilal Biyazit (Samsunspor) Yellow Card at 43'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Salih Ucan",
+        "assist": null,
+        "playerIn": "Salih Ucan",
+        "playerOut": "Rafael Luís",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Salih Ucan (Genclerbirligi) Substitution at 45'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Pedro Mendes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Pedro Mendes (Genclerbirligi) Goal at 58'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Firatacan Uzum",
+        "assist": null,
+        "playerIn": "Firatacan Uzum",
+        "playerOut": "Pedro Pereira",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Firatacan Uzum (Genclerbirligi) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Oskar Øhlenschlaeger",
+        "assist": null,
+        "playerIn": "Oskar Øhlenschlaeger",
+        "playerOut": "Antoine Sekongo",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Oskar Øhlenschlaeger (Samsunspor) Substitution at 67'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Emre Kilinc",
+        "assist": null,
+        "playerIn": "Emre Kilinc",
+        "playerOut": "Afonso Sousa",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Emre Kilinc (Samsunspor) Substitution at 68'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Sekou Koita",
+        "assist": null,
+        "playerIn": "Sekou Koita",
+        "playerOut": "Tiago Gouveia",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Sekou Koita (Genclerbirligi) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Yalcin Kayan",
+        "assist": null,
+        "playerIn": "Yalcin Kayan",
+        "playerOut": "Tanguy Coulibaly",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Yalcin Kayan (Samsunspor) Substitution at 80'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Fatih Kaya",
+        "assist": null,
+        "playerIn": "Fatih Kaya",
+        "playerOut": "Mohamed Bayo",
+        "minute": 81,
+        "clock": "81'",
+        "period": 2,
+        "text": "Fatih Kaya (Samsunspor) Substitution at 81'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Adama Traoré",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Adama Traoré (Genclerbirligi) Yellow Card at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Erk Aslan",
+        "assist": null,
+        "playerIn": "Erk Aslan",
+        "playerOut": "Cheikh Niasse",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Erk Aslan (Genclerbirligi) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Genclerbirligi",
+        "isHome": false,
+        "player": "Victor Orakpo",
+        "assist": null,
+        "playerIn": "Victor Orakpo",
+        "playerOut": "Yigit Hamza Aydar",
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Victor Orakpo (Genclerbirligi) Substitution at 88'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Samsunspor",
+        "isHome": true,
+        "player": "Haluk Tan",
+        "assist": null,
+        "playerIn": "Haluk Tan",
+        "playerOut": "Samed Onur",
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Haluk Tan (Samsunspor) Substitution at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.927Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:47.206Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:47.206Z"
 }

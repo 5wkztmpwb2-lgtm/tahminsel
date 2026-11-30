@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.473Z",
+    "fetchedAt": "2026-11-30T05:51:02.515Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "83",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Aston Villa",
+        "player": "Alejandro Garnacho",
+        "playerId": "325555",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Lamine Yamal",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 7,
+        "clock": "7'",
+        "period": 1,
+        "text": "Goal! Barcelona 1, Aston Villa 0. Lamine Yamal (Barcelona) left footed shot from the centre of the box to the bottom left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Ian Maatsen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 11,
+        "clock": "11'",
+        "period": 1,
+        "text": "Ian Maatsen (Aston Villa) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Emiliano Buendía",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 31,
+        "clock": "31'",
+        "period": 1,
+        "text": "Emiliano Buendía (Aston Villa) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Nicolas Jackson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Nicolas Jackson (Aston Villa) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Raphinha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 45,
+        "clock": "45'",
+        "period": 1,
+        "text": "Raphinha (Barcelona) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Marc Bernal",
+        "assist": null,
+        "playerIn": "Marc Bernal",
+        "playerOut": "Rodri",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Marc Bernal replaces Rodri."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Raphinha",
+        "assist": "Fermín López",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Goal! Barcelona 2, Aston Villa 0. Raphinha (Barcelona) left footed shot from the centre of the box to the bottom right corner. Assisted by Fermín López."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Ibrahim Mbaye",
+        "assist": null,
+        "playerIn": "Ibrahim Mbaye",
+        "playerOut": "Emiliano Buendía",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Ibrahim Mbaye replaces Emiliano Buendía."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Leon Goretzka",
+        "assist": null,
+        "playerIn": "Leon Goretzka",
+        "playerOut": "Johan Manzambi",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Leon Goretzka replaces Johan Manzambi."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Ross Barkley",
+        "assist": null,
+        "playerIn": "Ross Barkley",
+        "playerOut": "João Gomes",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Ross Barkley replaces João Gomes."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Raphinha",
+        "assist": "João Cancelo",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Goal! Barcelona 3, Aston Villa 0. Raphinha (Barcelona) left footed shot from very close range to the bottom left corner. Assisted by João Cancelo."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Frenkie de Jong",
+        "assist": null,
+        "playerIn": "Frenkie de Jong",
+        "playerOut": "Pedri",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Frenkie de Jong replaces Pedri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Gavi",
+        "assist": null,
+        "playerIn": "Gavi",
+        "playerOut": "Fermín López",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Gavi replaces Fermín López."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Gabriel Jesus",
+        "assist": null,
+        "playerIn": "Gabriel Jesus",
+        "playerOut": "Raphinha",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Gabriel Jesus replaces Raphinha."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Tammy Abraham",
+        "assist": null,
+        "playerIn": "Tammy Abraham",
+        "playerOut": "Nicolas Jackson",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Tammy Abraham replaces Nicolas Jackson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Aston Villa",
+        "isHome": false,
+        "player": "Alysson",
+        "assist": null,
+        "playerIn": "Alysson",
+        "playerOut": "John McGinn",
+        "minute": 77,
+        "clock": "77'",
+        "period": 2,
+        "text": "Substitution, Aston Villa. Alysson replaces John McGinn."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barcelona",
+        "isHome": true,
+        "player": "Alejandro Balde",
+        "assist": null,
+        "playerIn": "Alejandro Balde",
+        "playerOut": "Brian Fariñas",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Barcelona. Alejandro Balde replaces Brian Fariñas."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.961Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:02.515Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:02.515Z"
 }

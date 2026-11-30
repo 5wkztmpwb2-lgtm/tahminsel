@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:43:15.935Z",
+    "fetchedAt": "2026-11-30T05:51:01.829Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "105",
@@ -649,9 +651,351 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Kairat Almaty",
+        "player": "Erkin Tapalov",
+        "playerId": "287874",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 1
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Gustavo Mendonça",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 20,
+        "clock": "20'",
+        "period": 1,
+        "text": "Gustavo Mendonça (Kairat) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Kamaldeen Sulemana",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Kamaldeen Sulemana (Atalanta) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Relja Obric",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 39,
+        "clock": "39'",
+        "period": 1,
+        "text": "Relja Obric (Atalanta) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Éderson",
+        "assist": null,
+        "playerIn": "Éderson",
+        "playerOut": "Kamaldeen Sulemana",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Éderson replaces Kamaldeen Sulemana."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Marc Gual",
+        "assist": "Edmilson",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Atalanta 0, Kairat 1. Marc Gual (Kairat) left footed shot from the centre of the box to the bottom right corner. Assisted by Edmilson following a fast break."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Gianluca Scamacca",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Gianluca Scamacca (Atalanta) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Charles De Ketelaere",
+        "assist": null,
+        "playerIn": "Charles De Ketelaere",
+        "playerOut": "Lazar Samardzic",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Charles De Ketelaere replaces Lazar Samardzic."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Nicola Zalewski",
+        "assist": null,
+        "playerIn": "Nicola Zalewski",
+        "playerOut": "Jon Rowe",
+        "minute": 58,
+        "clock": "58'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Nicola Zalewski replaces Jonathan Rowe."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Oiva Jukkola",
+        "assist": null,
+        "playerIn": "Oiva Jukkola",
+        "playerOut": "Azamat Tuyakbayev",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Kairat. Oiva Jukkola replaces Azamat Tuyakbayev."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Ismail Bekbolat",
+        "assist": null,
+        "playerIn": "Ismail Bekbolat",
+        "playerOut": "Edmilson",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Kairat. Ismail Bekbolat replaces Edmilson."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Nikola Krstovic",
+        "assist": null,
+        "playerIn": "Nikola Krstovic",
+        "playerOut": "Gianluca Scamacca",
+        "minute": 67,
+        "clock": "67'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Nikola Krstovic replaces Gianluca Scamacca."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Erkin Tapalov",
+        "assist": null,
+        "playerIn": "Erkin Tapalov",
+        "playerOut": "Marc Gual",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Kairat. Erkin Tapalov replaces Marc Gual."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Davide Zappacosta",
+        "assist": null,
+        "playerIn": "Davide Zappacosta",
+        "playerOut": "Lorenzo Bernasconi",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Substitution, Atalanta. Davide Zappacosta replaces Lorenzo Bernasconi."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Atalanta",
+        "isHome": true,
+        "player": "Nikola Krstovic",
+        "assist": "Relja Obric",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Goal! Atalanta 1, Kairat 1. Nikola Krstovic (Atalanta) right footed shot from very close range to the high centre of the goal. Assisted by Relja Obric with a headed pass following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Adilet Sadybekov",
+        "assist": null,
+        "playerIn": "Adilet Sadybekov",
+        "playerOut": "Gustavo Mendonça",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Kairat. Adilet Sadybekov replaces Gustavo Mendonça."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Olzhas Baybek",
+        "assist": null,
+        "playerIn": "Olzhas Baybek",
+        "playerOut": "Damir Kasabulat",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Substitution, Kairat. Olzhas Baybek replaces Damir Kasabulat."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Aleksandr Mrynskiy",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 86,
+        "clock": "86'",
+        "period": 2,
+        "text": "Aleksandr Mrynskiy (Kairat) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Ismail Bekbolat",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Ismail Bekbolat (Kairat) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Kairat Almaty",
+        "isHome": false,
+        "player": "Oiva Jukkola",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Oiva Jukkola (Kairat) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:43:13.758Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.535Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.960Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:51:01.829Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:51:01.829Z"
 }

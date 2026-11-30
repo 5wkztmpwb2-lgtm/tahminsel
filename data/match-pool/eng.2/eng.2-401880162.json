@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.336Z",
+    "fetchedAt": "2026-11-30T05:50:59.734Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "383",
@@ -649,9 +651,309 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Millwall",
+        "player": "Elkan Baggott",
+        "playerId": "308555",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 3
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Millwall",
+        "isHome": false,
+        "player": "Derek Mazou-Sacko",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 43,
+        "clock": "43'",
+        "period": 1,
+        "text": "Derek Mazou-Sacko (Millwall) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Millwall",
+        "isHome": false,
+        "player": "Mark Sykes",
+        "assist": null,
+        "playerIn": "Mark Sykes",
+        "playerOut": "Derek Mazou-Sacko",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Millwall. Mark Sykes replaces Derek Mazou-Sacko."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Isaac Price",
+        "assist": "Jayson Molumby",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Goal! West Bromwich Albion 1, Millwall 0. Isaac Price (West Bromwich Albion) right footed shot from outside the box to the bottom right corner. Assisted by Jayson Molumby."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Brayann Pereira",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Brayann Pereira (West Bromwich Albion) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Millwall",
+        "isHome": false,
+        "player": "Lyndon Dykes",
+        "assist": null,
+        "playerIn": "Lyndon Dykes",
+        "playerOut": "Josh Coburn",
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Substitution, Millwall. Lyndon Dykes replaces Josh Coburn."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Millwall",
+        "isHome": false,
+        "player": "Zak Sturge",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Zak Sturge (Millwall) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Felix Horn Myhre",
+        "assist": null,
+        "playerIn": "Felix Horn Myhre",
+        "playerOut": "Jimmy Morgan",
+        "minute": 64,
+        "clock": "64'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Felix Myhre replaces Jimmy-Jay Morgan."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Barney Stewart",
+        "assist": null,
+        "playerIn": "Barney Stewart",
+        "playerOut": "Aune Heggebo",
+        "minute": 65,
+        "clock": "65'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Barney Stewart replaces Aune Heggebø."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Millwall",
+        "isHome": false,
+        "player": "Alfie Doughty",
+        "assist": null,
+        "playerIn": "Alfie Doughty",
+        "playerOut": "Kyrell Lisbie",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Millwall. Alfie Doughty replaces Kyrell Lisbie."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Millwall",
+        "isHome": false,
+        "player": "Romain Esse",
+        "assist": null,
+        "playerIn": "Romain Esse",
+        "playerOut": "Luke Cundle",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Millwall. Romain Esse replaces Luke Cundle."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Kareem Tunde",
+        "assist": null,
+        "playerIn": "Kareem Tunde",
+        "playerOut": "Rabby Nzingoula",
+        "minute": 75,
+        "clock": "75'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Kareem Tunde replaces Rabby Nzingoula because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Jayson Molumby",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Goal! West Bromwich Albion 2, Millwall 0. Jayson Molumby (West Bromwich Albion) left footed shot from very close range to the centre of the goal."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Millwall",
+        "isHome": false,
+        "player": "Taïryk Arconte",
+        "assist": null,
+        "playerIn": "Taïryk Arconte",
+        "playerOut": "Jordi Osei-Tutu",
+        "minute": 80,
+        "clock": "80'",
+        "period": 2,
+        "text": "Substitution, Millwall. Taïryk Arconte replaces Jordi Osei-Tutu."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Felix Horn Myhre",
+        "assist": "Isaac Price",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 89,
+        "clock": "89'",
+        "period": 2,
+        "text": "Goal! West Bromwich Albion 3, Millwall 0. Felix Myhre (West Bromwich Albion) right footed shot from the centre of the box to the bottom right corner. Assisted by Isaac Price following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Conor Townsend",
+        "assist": null,
+        "playerIn": "Conor Townsend",
+        "playerOut": "Brayann Pereira",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Conor Townsend replaces Brayann Pereira."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "West Bromwich Albion",
+        "isHome": true,
+        "player": "Matthew Crowther",
+        "assist": null,
+        "playerIn": "Matthew Crowther",
+        "playerOut": "Jayson Molumby",
+        "minute": 90,
+        "clock": "90'",
+        "period": 2,
+        "text": "Substitution, West Bromwich Albion. Matthew Crowther replaces Jayson Molumby."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.957Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.734Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.734Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:47.254Z",
+    "fetchedAt": "2026-11-30T05:50:44.340Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "2790",
@@ -539,9 +541,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "LASK Linz",
+        "player": "Samuel Adeniran",
+        "playerId": "318956",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Daniel Elfadli",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 13,
+        "clock": "13'",
+        "period": 1,
+        "text": "Daniel Elfadli (LASK Linz) Yellow Card at 13'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": true,
+        "player": "Soumaïla Diabaté",
+        "assist": null,
+        "playerIn": "Soumaïla Diabaté",
+        "playerOut": "Jesper Lindstrom",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Soumaïla Diabaté (RB Salzburg) Substitution at 45'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "RB Salzburg",
+        "isHome": true,
+        "player": "Soumaïla Diabaté",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 50,
+        "clock": "50'",
+        "period": 2,
+        "text": "Soumaïla Diabaté (RB Salzburg) Yellow Card at 50'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": true,
+        "player": "Damir Redzic",
+        "assist": null,
+        "playerIn": "Damir Redzic",
+        "playerOut": "Yorbe Vertessen",
+        "minute": 60,
+        "clock": "60'",
+        "period": 2,
+        "text": "Damir Redzic (RB Salzburg) Substitution at 60'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Krystof Danek",
+        "assist": null,
+        "playerIn": "Krystof Danek",
+        "playerOut": "Daniel Elfadli",
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Krystof Danek (LASK Linz) Substitution at 69'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "RB Salzburg",
+        "isHome": true,
+        "player": "Bartosz Mazurek",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 69,
+        "clock": "69'",
+        "period": 2,
+        "text": "Bartosz Mazurek (RB Salzburg) Goal at 69'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Xavier Mbuyamba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Xavier Mbuyamba (LASK Linz) Goal at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": true,
+        "player": "Nikolas Veratschnig",
+        "assist": null,
+        "playerIn": "Nikolas Veratschnig",
+        "playerOut": "Leandro Morgalla",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Nikolas Veratschnig (RB Salzburg) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": true,
+        "player": "Enrique Aguilar",
+        "assist": null,
+        "playerIn": "Enrique Aguilar",
+        "playerOut": "Edmund Baidoo",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Enrique Aguilar (RB Salzburg) Substitution at 73'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Samuel Adeniran",
+        "assist": null,
+        "playerIn": "Samuel Adeniran",
+        "playerOut": "Moses Usor",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Samuel Adeniran (LASK Linz) Substitution at 78'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "LASK Linz",
+        "isHome": false,
+        "player": "Xavier Mbuyamba",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 84,
+        "clock": "84'",
+        "period": 2,
+        "text": "Xavier Mbuyamba (LASK Linz) Yellow Card at 84'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "RB Salzburg",
+        "isHome": true,
+        "player": "Oghenetejiri Adejenughure",
+        "assist": null,
+        "playerIn": "Oghenetejiri Adejenughure",
+        "playerOut": "Karim Konaté",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Oghenetejiri Adejenughure (RB Salzburg) Substitution at 85'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.836Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.539Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.922Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:44.340Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:44.340Z"
 }

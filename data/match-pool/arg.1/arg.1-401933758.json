@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:43.343Z",
+    "fetchedAt": "2026-11-30T05:50:52.176Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "8950",
@@ -649,9 +651,295 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Barracas Central",
+        "player": "Damián Martínez",
+        "playerId": "120501",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Defensa y Justicia",
+        "isHome": true,
+        "player": "Leandro Miguel Fernandez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Leandro Fernández (Defensa y Justicia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Barracas Central",
+        "isHome": false,
+        "player": "Norberto Briasco",
+        "assist": "Iván Tapia",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 29,
+        "clock": "29'",
+        "period": 1,
+        "text": "Goal! Defensa y Justicia 0, Barracas Central 1. Norberto Briasco (Barracas Central) header from the centre of the box to the bottom left corner. Assisted by Iván Tapia with a cross following a corner."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": true,
+        "player": "Maximiliano Porcel",
+        "assist": null,
+        "playerIn": "Maximiliano Porcel",
+        "playerOut": "David Barbona",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. Maximiliano Porcel replaces David Barbona."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barracas Central",
+        "isHome": false,
+        "player": "Tomás Porra",
+        "assist": null,
+        "playerIn": "Tomás Porra",
+        "playerOut": "Nicolás Orsini",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Barracas Central. Tomás Porra replaces Nicolás Orsini."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": true,
+        "player": "Ayrton Portillo",
+        "assist": null,
+        "playerIn": "Ayrton Portillo",
+        "playerOut": "Lucas Souto",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. Ayrton Portillo replaces Lucas Souto."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": true,
+        "player": "Tiziano Perrota",
+        "assist": null,
+        "playerIn": "Tiziano Perrota",
+        "playerOut": "César Pérez",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. Tiziano Perrotta replaces César Pérez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barracas Central",
+        "isHome": false,
+        "player": "Elías Pereyra",
+        "assist": null,
+        "playerIn": "Elías Pereyra",
+        "playerOut": "Rodrigo Bogarín",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Barracas Central. Elías Pereyra replaces Rodrigo Bogarín because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": true,
+        "player": "Aaron Molinas",
+        "assist": null,
+        "playerIn": "Aaron Molinas",
+        "playerOut": "Santiago Sosa",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. Aarón Molinas replaces Santiago Sosa."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Defensa y Justicia",
+        "isHome": true,
+        "player": "Héctor Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "David Martínez (Defensa y Justicia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barracas Central",
+        "isHome": false,
+        "player": "Facundo Bruera",
+        "assist": null,
+        "playerIn": "Facundo Bruera",
+        "playerOut": "Norberto Briasco",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Barracas Central. Facundo Bruera replaces Norberto Briasco."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barracas Central",
+        "isHome": false,
+        "player": "Kevin Jappert",
+        "assist": null,
+        "playerIn": "Kevin Jappert",
+        "playerOut": "Rodrigo Insúa",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Barracas Central. Kevin Jappert replaces Rodrigo Insúa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Barracas Central",
+        "isHome": false,
+        "player": "Jhonatan Candia",
+        "assist": null,
+        "playerIn": "Jhonatan Candia",
+        "playerOut": "Enzo Taborda",
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Substitution, Barracas Central. Jhonatan Candia replaces Enzo Taborda because of an injury."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Defensa y Justicia",
+        "isHome": true,
+        "player": "Agustin Hausch",
+        "assist": null,
+        "playerIn": "Agustin Hausch",
+        "playerOut": "Demian Domínguez",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Substitution, Defensa y Justicia. Agustín Hausch replaces Demián Domínguez."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Barracas Central",
+        "isHome": false,
+        "player": "Esteban Rolón",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Esteban Rolón (Barracas Central) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Barracas Central",
+        "isHome": false,
+        "player": "Iván Tapia",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Iván Tapia (Barracas Central) is shown the yellow card."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.537Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.940Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:52.176Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:52.176Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:45.023Z",
+    "fetchedAt": "2026-11-30T05:50:48.665Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "5",
@@ -649,9 +651,323 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Independiente Rivadavia",
+        "player": "Leonel Bucca",
+        "playerId": "290595",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 2
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 1
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leandro Paredes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 18,
+        "clock": "18'",
+        "period": 1,
+        "text": "Goal! Boca Juniors 1, Independiente Rivadavia 0. Leandro Paredes (Boca Juniors) converts the penalty with a right footed shot to the top left corner."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Independiente Rivadavia",
+        "isHome": false,
+        "player": "Alex Arce",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 30,
+        "clock": "30'",
+        "period": 1,
+        "text": "Álex Arce (Independiente Rivadavia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leandro Lozano",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 36,
+        "clock": "36'",
+        "period": 1,
+        "text": "Leandro Lozano (Boca Juniors) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "William Alarcón",
+        "assist": null,
+        "playerIn": "William Alarcón",
+        "playerOut": "Milton Delgado",
+        "minute": 37,
+        "clock": "37'",
+        "period": 1,
+        "text": "Substitution, Boca Juniors. Williams Alarcón replaces Milton Delgado."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Alan Velasco",
+        "assist": null,
+        "playerIn": "Alan Velasco",
+        "playerOut": "William Alarcón",
+        "minute": 49,
+        "clock": "49'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Alan Velasco replaces Williams Alarcón because of an injury."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---volley",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Miguel Merentiel",
+        "assist": "Leandro Lozano",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Goal! Boca Juniors 2, Independiente Rivadavia 0. Miguel Merentiel (Boca Juniors) right footed shot from the centre of the box to the centre of the goal. Assisted by Leandro Lozano with a cross."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Independiente Rivadavia",
+        "isHome": false,
+        "player": "Sheyko Studer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 54,
+        "clock": "54'",
+        "period": 2,
+        "text": "Sheyko Studer (Independiente Rivadavia) is shown the yellow card."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Independiente Rivadavia",
+        "isHome": false,
+        "player": "Fabrizio Sartori Prieto",
+        "assist": null,
+        "playerIn": "Fabrizio Sartori Prieto",
+        "playerOut": "Rodrigo Atencio",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Independiente Rivadavia. Fabrizio Sartori replaces Rodrigo Atencio."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Independiente Rivadavia",
+        "isHome": false,
+        "player": "Matías Reali",
+        "assist": null,
+        "playerIn": "Matías Reali",
+        "playerOut": "Luis Sequeira",
+        "minute": 56,
+        "clock": "56'",
+        "period": 2,
+        "text": "Substitution, Independiente Rivadavia. Matías Reali replaces Luis Sequeira."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Adam Bareiro",
+        "assist": null,
+        "playerIn": "Adam Bareiro",
+        "playerOut": "Miguel Merentiel",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Adam Bareiro replaces Miguel Merentiel."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Rodrigo Battaglia",
+        "assist": null,
+        "playerIn": "Rodrigo Battaglia",
+        "playerOut": "Tomás Aranda",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Rodrigo Battaglia replaces Tomás Aranda."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leonel Flores",
+        "assist": null,
+        "playerIn": "Leonel Flores",
+        "playerOut": "Sebastián Villa",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Substitution, Boca Juniors. Leonel Flores replaces Sebastián Villa."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Independiente Rivadavia",
+        "isHome": false,
+        "player": "Leonard Costa",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Leonard Costa (Independiente Rivadavia) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Independiente Rivadavia",
+        "isHome": false,
+        "player": "Tomás Bottari",
+        "assist": null,
+        "playerIn": "Tomás Bottari",
+        "playerOut": "Leonard Costa",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Independiente Rivadavia. Tomás Bottari replaces Leonard Costa."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Independiente Rivadavia",
+        "isHome": false,
+        "player": "Leonel Bucca",
+        "assist": null,
+        "playerIn": "Leonel Bucca",
+        "playerOut": "Gonzalo Rios",
+        "minute": 73,
+        "clock": "73'",
+        "period": 2,
+        "text": "Substitution, Independiente Rivadavia. Leonel Bucca replaces Gonzalo Ríos."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Boca Juniors",
+        "isHome": true,
+        "player": "Leandro Paredes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Leandro Paredes (Boca Juniors) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Independiente Rivadavia",
+        "isHome": false,
+        "player": "Leonel Bucca",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 92,
+        "clock": "90'+2'",
+        "period": 2,
+        "text": "Leonel Bucca (Independiente Rivadavia) is shown the yellow card for a bad foul."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.835Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.538Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.930Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:48.665Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:48.665Z"
 }

@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.557Z",
+    "fetchedAt": "2026-11-30T05:50:59.265Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "438",
@@ -539,9 +541,337 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "IK Start",
+        "player": "Frederik Palerud",
+        "playerId": "347008",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Ole Selnaes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 27,
+        "clock": "27'",
+        "period": 1,
+        "text": "Ole Selnaes (Rosenborg) Goal at 27'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Jonas Svensson",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 42,
+        "clock": "42'",
+        "period": 1,
+        "text": "Jonas Svensson (Rosenborg) Goal at 42'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IK Start",
+        "isHome": false,
+        "player": "Erlend Segberg",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 46,
+        "clock": "45'+1'",
+        "period": 1,
+        "text": "Erlend Segberg (IK Start) Yellow Card at 45'+1'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IK Start",
+        "isHome": false,
+        "player": "Johan Meyer",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 53,
+        "clock": "53'",
+        "period": 2,
+        "text": "Johan Meyer (IK Start) Yellow Card at 53'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Tomas Nemcik",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 57,
+        "clock": "57'",
+        "period": 2,
+        "text": "Tomas Nemcik (Rosenborg) Yellow Card at 57'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IK Start",
+        "isHome": false,
+        "player": "Marius Nordal",
+        "assist": null,
+        "playerIn": "Marius Nordal",
+        "playerOut": "Hakon Lorentzen",
+        "minute": 63,
+        "clock": "63'",
+        "period": 2,
+        "text": "Marius Nordal (IK Start) Substitution at 63'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Jesper Reitan-Sunde",
+        "assist": null,
+        "playerIn": "Jesper Reitan-Sunde",
+        "playerOut": "Noah Sahsah",
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Jesper Reitan-Sunde (Rosenborg) Substitution at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Iver Fossum",
+        "assist": null,
+        "playerIn": "Iver Fossum",
+        "playerOut": "Mathias Kjølø",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Iver Fossum (Rosenborg) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IK Start",
+        "isHome": false,
+        "player": "Nikolas Koutsakos",
+        "assist": null,
+        "playerIn": "Nikolas Koutsakos",
+        "playerOut": "Jesper Cornelius",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Nikolas Koutsakos (IK Start) Substitution at 72'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IK Start",
+        "isHome": false,
+        "player": "Eirik Schulze",
+        "assist": null,
+        "playerIn": "Eirik Schulze",
+        "playerOut": "Mikael Ugland",
+        "minute": 72,
+        "clock": "72'",
+        "period": 2,
+        "text": "Eirik Schulze (IK Start) Substitution at 72'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Ole Selnaes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Ole Selnaes (Rosenborg) Yellow Card at 74'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "IK Start",
+        "isHome": false,
+        "player": "Deni Dasjajev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 79,
+        "clock": "79'",
+        "period": 2,
+        "text": "Deni Dasjajev (IK Start) Yellow Card at 79'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Dávid Duris",
+        "assist": null,
+        "playerIn": "Dávid Duris",
+        "playerOut": "Jonas Svensson",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Dávid Duris (Rosenborg) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Jonas Mortensen",
+        "assist": null,
+        "playerIn": "Jonas Mortensen",
+        "playerOut": "Aslak Witry",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Jonas Mortensen (Rosenborg) Substitution at 82'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "IK Start",
+        "isHome": false,
+        "player": "Nikola Jojic",
+        "assist": null,
+        "playerIn": "Nikola Jojic",
+        "playerOut": "Steve Regis Mvoue",
+        "minute": 82,
+        "clock": "82'",
+        "period": 2,
+        "text": "Nikola Jojic (IK Start) Substitution at 82'"
+      },
+      {
+        "type": "penalty_goal",
+        "rawType": "penalty---scored",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Amin Chiakha",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 88,
+        "clock": "88'",
+        "period": 2,
+        "text": "Amin Chiakha (Rosenborg) Penalty - Scored at 88'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "IK Start",
+        "isHome": false,
+        "player": "Nikolas Koutsakos",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 93,
+        "clock": "90'+3'",
+        "period": 2,
+        "text": "Nikolas Koutsakos (IK Start) Goal at 90'+3'"
+      },
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Rosenborg",
+        "isHome": true,
+        "player": "Deni Dasjajev",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 95,
+        "clock": "90'+5'",
+        "period": 2,
+        "text": "Deni Dasjajev (IK Start) Own Goal at 90'+5'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.265Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.265Z"
 }

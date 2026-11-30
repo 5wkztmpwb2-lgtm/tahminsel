@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:38.628Z",
+    "fetchedAt": "2026-11-30T05:50:59.061Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "19",
@@ -649,9 +651,253 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "Estudiantes de La Plata",
+        "player": "Brian Aguirre",
+        "playerId": "309131",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 0
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 0
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 0
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 0
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "own_goal",
+        "rawType": "own-goal",
+        "team": "Estudiantes de La Plata",
+        "isHome": false,
+        "player": "Román Riquelme",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 38,
+        "clock": "38'",
+        "period": 1,
+        "text": "Own Goal by Román Riquelme, Talleres de Córdoba. Talleres de Córdoba 0, Estudiantes de La Plata 1."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Talleres (Córdoba)",
+        "isHome": true,
+        "player": "Emiliano Chiavassa",
+        "assist": null,
+        "playerIn": "Emiliano Chiavassa",
+        "playerOut": "Rick",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Substitution, Talleres de Córdoba. Emiliano Chiavassa replaces Rick."
+      },
+      {
+        "type": "goal",
+        "rawType": "goal---header",
+        "team": "Talleres (Córdoba)",
+        "isHome": true,
+        "player": "Alexandro Maidana",
+        "assist": "Emiliano Chiavassa",
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 52,
+        "clock": "52'",
+        "period": 2,
+        "text": "Goal! Talleres de Córdoba 1, Estudiantes de La Plata 1. Alexandro Maidana (Talleres de Córdoba) header from the centre of the box to the centre of the goal. Assisted by Emiliano Chiavassa with a cross following a fast break."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": false,
+        "player": "Baltasar Rodríguez",
+        "assist": null,
+        "playerIn": "Baltasar Rodríguez",
+        "playerOut": "Tiago Palacios",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Baltasar Rodríguez replaces Tiago Palacios."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": false,
+        "player": "Fabricio Pérez",
+        "assist": null,
+        "playerIn": "Fabricio Pérez",
+        "playerOut": "Eros Mancuso",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Fabricio Pérez replaces Eros Mancuso."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": false,
+        "player": "Eric Meza",
+        "assist": null,
+        "playerIn": "Eric Meza",
+        "playerOut": "Adolfo Gaich",
+        "minute": 62,
+        "clock": "62'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Eric Meza replaces Adolfo Gaich."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Talleres (Córdoba)",
+        "isHome": true,
+        "player": "Giovanni Baroni",
+        "assist": null,
+        "playerIn": "Giovanni Baroni",
+        "playerOut": "Valentin Depietri",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Talleres de Córdoba. Giovanni Baroni replaces Valentín Depietri."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Talleres (Córdoba)",
+        "isHome": true,
+        "player": "Lautaro Ortiz",
+        "assist": null,
+        "playerIn": "Lautaro Ortiz",
+        "playerOut": "Mateo Caceres",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Substitution, Talleres de Córdoba. Lautaro Ortíz replaces Mateo Cáceres."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": false,
+        "player": "Edwin Cetre",
+        "assist": null,
+        "playerIn": "Edwin Cetre",
+        "playerOut": "Joaquín Correa",
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Edwuin Cetré replaces Joaquín Correa because of an injury."
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Talleres (Córdoba)",
+        "isHome": true,
+        "player": "Agustín Álvarez Martínez",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 70,
+        "clock": "70'",
+        "period": 2,
+        "text": "Agustín Álvarez (Talleres de Córdoba) is shown the yellow card for a bad foul."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Talleres (Córdoba)",
+        "isHome": true,
+        "player": "Valentín Dávila",
+        "assist": null,
+        "playerIn": "Valentín Dávila",
+        "playerOut": "Agustín Álvarez Martínez",
+        "minute": 78,
+        "clock": "78'",
+        "period": 2,
+        "text": "Substitution, Talleres de Córdoba. Valentín Dávila replaces Agustín Álvarez."
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "Estudiantes de La Plata",
+        "isHome": false,
+        "player": "Bautista Kociubinski",
+        "assist": null,
+        "playerIn": "Bautista Kociubinski",
+        "playerOut": "Alexis Castro",
+        "minute": 85,
+        "clock": "85'",
+        "period": 2,
+        "text": "Substitution, Estudiantes de La Plata. Bautista Kociubinski replaces Alexis Castro."
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.833Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.956Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:59.061Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:59.061Z"
 }

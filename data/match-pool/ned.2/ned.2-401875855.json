@@ -17,8 +17,10 @@
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-11-29T23:31:39.851Z",
+    "fetchedAt": "2026-11-30T05:50:57.068Z",
     "available": true,
+    "statisticsStatus": "available",
+    "playerDataStatus": "available",
     "teamStatistics": [
       {
         "teamId": "3707",
@@ -539,9 +541,239 @@
         ]
       }
     ],
-    "playerStatistics": [],
-    "statisticsStatus": "available"
+    "playerStatistics": [
+      {
+        "team": "MVV Maastricht",
+        "player": "Samy Moumni",
+        "playerId": "5325918",
+        "started": false,
+        "minutes": 0,
+        "position": "Substitute",
+        "subbedInAt": null,
+        "subbedOutAt": null,
+        "statistics": [
+          {
+            "name": "appearances",
+            "value": 1
+          },
+          {
+            "name": "foulsCommitted",
+            "value": 1
+          },
+          {
+            "name": "foulsSuffered",
+            "value": 0
+          },
+          {
+            "name": "ownGoals",
+            "value": 0
+          },
+          {
+            "name": "redCards",
+            "value": 0
+          },
+          {
+            "name": "subIns",
+            "value": 1
+          },
+          {
+            "name": "yellowCards",
+            "value": 0
+          },
+          {
+            "name": "goalsConceded",
+            "value": 0
+          },
+          {
+            "name": "saves",
+            "value": 0
+          },
+          {
+            "name": "shotsFaced",
+            "value": 0
+          },
+          {
+            "name": "goalAssists",
+            "value": 0
+          },
+          {
+            "name": "shotsOnTarget",
+            "value": 0
+          },
+          {
+            "name": "totalGoals",
+            "value": 0
+          },
+          {
+            "name": "totalShots",
+            "value": 1
+          },
+          {
+            "name": "offsides",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "playerEvents": [
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "MVV Maastricht",
+        "isHome": false,
+        "player": "Thijme Verheijen",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 12,
+        "clock": "12'",
+        "period": 1,
+        "text": "Thijme Verheijen (MVV Maastricht) Goal at 12'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "MVV Maastricht",
+        "isHome": false,
+        "player": "Noa El Hamdaoui",
+        "assist": null,
+        "playerIn": "Noa El Hamdaoui",
+        "playerOut": "Toni Vinogradac",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Noa El Hamdaoui (MVV Maastricht) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": true,
+        "player": "Sybrand Veldhuis",
+        "assist": null,
+        "playerIn": "Sybrand Veldhuis",
+        "playerOut": "Daan Lambers",
+        "minute": 45,
+        "clock": "45'",
+        "period": 2,
+        "text": "Sybrand Veldhuis (FC Emmen) Substitution at 45'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": true,
+        "player": "Christian Østergaard",
+        "assist": null,
+        "playerIn": "Christian Østergaard",
+        "playerOut": "Joshua Mukeh",
+        "minute": 68,
+        "clock": "68'",
+        "period": 2,
+        "text": "Christian Østergaard (FC Emmen) Substitution at 68'"
+      },
+      {
+        "type": "goal",
+        "rawType": "goal",
+        "team": "MVV Maastricht",
+        "isHome": false,
+        "player": "Noa El Hamdaoui",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 71,
+        "clock": "71'",
+        "period": 2,
+        "text": "Noa El Hamdaoui (MVV Maastricht) Goal at 71'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": true,
+        "player": "Antonie Huijzer",
+        "assist": null,
+        "playerIn": "Antonie Huijzer",
+        "playerOut": "Mustafa Abdullatif",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Antonie Huijzer (FC Emmen) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": true,
+        "player": "Luca Denk",
+        "assist": null,
+        "playerIn": "Luca Denk",
+        "playerOut": "Torben Rhein",
+        "minute": 74,
+        "clock": "74'",
+        "period": 2,
+        "text": "Luca Denk (FC Emmen) Substitution at 74'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "MVV Maastricht",
+        "isHome": false,
+        "player": "Samy Moumni",
+        "assist": null,
+        "playerIn": "Samy Moumni",
+        "playerOut": "Mika Luijendijk",
+        "minute": 83,
+        "clock": "83'",
+        "period": 2,
+        "text": "Samy Moumni (MVV Maastricht) Substitution at 83'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "MVV Maastricht",
+        "isHome": false,
+        "player": "Onesime Zimuangana",
+        "assist": null,
+        "playerIn": "Onesime Zimuangana",
+        "playerOut": "Thijme Verheijen",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Onesime Zimuangana (MVV Maastricht) Substitution at 87'"
+      },
+      {
+        "type": "substitution",
+        "rawType": "substitution",
+        "team": "FC Emmen",
+        "isHome": true,
+        "player": "Stan Van Manen",
+        "assist": null,
+        "playerIn": "Stan Van Manen",
+        "playerOut": "Yanis Dedelhomme",
+        "minute": 87,
+        "clock": "87'",
+        "period": 2,
+        "text": "Stan Van Manen (FC Emmen) Substitution at 87'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "FC Emmen",
+        "isHome": true,
+        "player": "Bryan Van Hove",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 91,
+        "clock": "90'+1'",
+        "period": 2,
+        "text": "Bryan Van Hove (FC Emmen) Yellow Card at 90'+1'"
+      }
+    ]
   },
   "firstSeenAt": "2026-11-29T23:31:33.834Z",
-  "lastUpdatedAt": "2026-11-30T01:43:26.536Z"
+  "lastUpdatedAt": "2026-11-30T05:51:07.950Z",
+  "lastStatisticsAttemptAt": "2026-11-30T05:50:57.068Z",
+  "lastPlayerStatisticsAttemptAt": "2026-11-30T05:50:57.068Z"
 }
