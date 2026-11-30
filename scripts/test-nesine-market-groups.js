@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const {
   buildMarketGroupIndex,
+  buildMarkets,
   marketGroupName,
   marketNameOf,
   buildMarkets,
@@ -27,6 +28,17 @@ assert.equal(marketGroupName(index.get("91")), "Maç Sonucu");
 assert.equal(marketGroupName(index.get("604")), "İlk Yarı / Maç Sonucu");
 assert.equal(countryFromLeagueName("Kadınlar Dünya Kup. Ön Eleme Gr."), "Uluslararası",
   "Kadınlar Dünya Kupası eleme grupları uluslararası olarak sınıflandırılmalı.");
+
+const resolvedMarkets = buildMarkets({
+  MA: [{
+    MST: 603,
+    MTID: 12,
+    OCA: [{ O: 2.1, ON: "1", N: 1 }, { O: 3.2, ON: "X", N: 2 }]
+  }]
+}, index);
+assert.equal(resolvedMarkets[0].key, "nesine_market_603");
+assert.equal(resolvedMarkets[0].name, "Maç Sonucu",
+  "MST eşleşmezse MTID üzerinden doğru pazar adı bulunmalı.");
 
 assert.equal(marketGroupName(index.get("821")), "Toplam Korner",
   "Pazar sözlüğü anahtarı farklı alanda döndürülürse MST takma adıyla da bulunmalı.");
