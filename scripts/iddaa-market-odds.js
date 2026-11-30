@@ -33,7 +33,7 @@ function normalize(value) {
 function countryOfCompetition(competition) {
   if (!competition || typeof competition !== "object") return null;
   const names = {
-    turkey:"Türkiye", england:"İngiltere", united kingdom:"İngiltere", spain:"İspanya",
+    turkey:"Türkiye", england:"İngiltere", "united kingdom":"İngiltere", spain:"İspanya",
     germany:"Almanya", italy:"İtalya", france:"Fransa", netherlands:"Hollanda",
     portugal:"Portekiz", belgium:"Belçika", brazil:"Brezilya", argentina:"Arjantin",
     china:"Çin", scotland:"İskoçya", denmark:"Danimarka", norway:"Norveç",
