@@ -72,7 +72,8 @@ const COUNTRY_ALIASES={
  "isvec":["isvec","sweden"],
  "norvec":["norvec","norway"],
  "danimarka":["danimarka","denmark"],
- "iskocya":["iskocya","scotland"]
+ "iskocya":["iskocya","scotland"],
+ "avrupa":["avrupa","europe","uefa","uefachampionsleague","uefaeuropaleague","uefaeuropaconferenceleague"]
 };
 function normalizeCountry(value){
  const key=normalize(value);
@@ -100,7 +101,19 @@ const LEAGUE_ALIASES={
  "usa.1":["mls"],"chn.1":["chinasuperleague"]
 };
 function resolveLeague(match,leagues){
- const country=normalizeCountry(match.country),name=normalize(match.mackolikLeague);
+ const rawCountry=normalize(match.country),country=normalizeCountry(match.country),name=normalize(match.mackolikLeague);
+ const competitionSlug=({
+  "uefachampionsleague":"uefa.champions",
+  "uefachampionsleaguephase":"uefa.champions",
+  "uefaeuropaleague":"uefa.europa",
+  "uefaeuropaleaguephase":"uefa.europa",
+  "uefaeuropaconferenceleague":"uefa.europa.conf",
+  "uefaeuropaconferenceleaguephase":"uefa.europa.conf"
+ })[rawCountry];
+ if(competitionSlug){
+  const competition=(leagues||[]).find(item=>item.slug===competitionSlug);
+  if(competition)return competition;
+ }
  if(!name)return null;
  const exact=(leagues||[]).find(item=>normalizeCountry(item.country)===country&&(normalize(item.name)===name||normalize(item.league)===name));
  if(exact)return exact;
