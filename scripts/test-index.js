@@ -65,7 +65,7 @@ assert.match(updater, /relativePath/, "Her biten maç için ayrı JSON kayıt yo
 assert.match(updater, /matchPoolIndex/, "Bağımsız maç kayıtları için dizin manifestosu oluşturulmuyor.");
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
 assert.match(html, /completedReviewHtml/, "24 saatlik inceleme penceresindeki tamamlanmış maçın bot tercihleri detayda gösterilmeli.");
-assert.match(html, /15 \* 60 \* 1000/, "Hafif arşiv 24 saatlik inceleme için düzenli yenilenmeli.");
+assert.ok(navigationSource.includes("15*60*1000"), "Hafif arşiv yenileme aralığı navigasyon katmanında sınırlandırılmalı.");
 assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\| null/, "Arşiv istatistikleri korunmuyor.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS = 30/, "Yaklaşan maç listesi 30 günlük fikstür penceresini kullanmıyor.");
 assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(match\)/, "Lig sayaçlarında biten maçlar sayılmamalı.");
@@ -310,7 +310,7 @@ assert.match(html, /home\.n < 1/, "Model mevcut tek takım geçmişiyle de hesap
 
 
 assert.match(html, /data\/match-features\.json/, "İstatistik özellik dosyası arayüze bağlanmıyor.");
-assert.match(html, /matchFeatureDataLoadedAt >= 6 \* 60 \* 60 \* 1000/, "İstatistik profilleri gereksiz yere sık indiriliyor.");
+assert.ok(navigationSource.includes("6*60*60*1000"), "Maç özellikleri ve oyuncu verileri gecikmeli, seyrek yüklenmeli.");
 assert.match(html, /TAHMİNSEL İSTATİSTİK MOTORU/, "Maç detayında gelişmiş istatistik paneli yok.");
 assert.match(html, /venueLast10/, "İç saha ve deplasman profilleri gösterilmiyor.");
 assert.match(html, /feature\.leagueBaseline/, "Lig ortalamaları maç analizine bağlanmıyor.");
