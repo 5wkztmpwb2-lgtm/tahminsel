@@ -311,6 +311,6 @@ assert.match(serviceWorker, /caches\.open\(VERSION\)/, "PWA önbellek sistemi bu
 assert.match(serviceWorker, /request\.mode === "navigate"/, "Çevrimdışı sayfa açılış desteği bulunmuyor.");
 assert.match(serviceWorker, /notificationclick/, "Kupon bildirimi tıklanınca uygulama açılmalı.");
 assert.match(serviceWorker, /view=coupons/, "Kupon bildirimi doğrudan kupon sekmesini açmalı.");
-assert.match(html, /URLSearchParams\(window\.location\.search\).*view.*coupons/, "Kupon bildirimi bağlantısı kupon ekranını açmalı.");
+assert.match(navigationSource, /URLSearchParams\(window\.location\.search\).*view.*coupons/, "Kupon bildirimi bağlantısı kupon ekranını açmalı.");
 
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
