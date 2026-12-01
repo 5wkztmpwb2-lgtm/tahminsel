@@ -3396,36 +3396,9 @@ async function loadData() {
     }
 
     const data = await response.json();
-    try {
-      const performanceResponse = await fetch("data/bot-performance-summary.json", { cache: "no-cache" });
-      if (performanceResponse.ok) botPerformanceData = await performanceResponse.json();
-      const couponResponse = await fetch("data/coupons.json", { cache: "no-cache" });
-      if (couponResponse.ok) couponData = await couponResponse.json();
-    } catch (performanceError) {
-      console.warn("Bot başarı geçmişi yüklenemedi; mevcut kayıtlar korunuyor.", performanceError);
-    }
+    // Kupon, performans ve arşiv verileri yalnızca ilgili sekme/ekran açıldığında yüklenir.
 
-
-    // Hafif arşiv, 24 saatlik maç inceleme penceresini güncel tutmak için 15 dakikada bir yenilenir.
-    // Tam arşiv sunucuda korunur; istemci hafif görünümü indirir.
-    if (
-      !archiveDatabaseLoadedAt ||
-      Date.now() - archiveDatabaseLoadedAt >= 15 * 60 * 1000
-    ) {
-      try {
-        const archiveResponse = await fetch(
-          "data/match-archive-lite.json",
-          { cache: "no-cache" }
-        );
-
-        if (archiveResponse.ok) {
-          archiveDatabase = await archiveResponse.json();
-          archiveDatabaseLoadedAt = Date.now();
-        }
-      } catch (archiveError) {
-        console.warn("Hafif maç arşivi yenilenemedi; önceki kayıtlar korunuyor.", archiveError);
-      }
-    }
+    // Arşiv ana ekranda indirilmez; Veri Havuzu veya maç ayrıntısında gecikmeli yüklenir.
 
     try {
       const oddsResponse = await fetch(
@@ -3440,36 +3413,7 @@ async function loadData() {
       marketOddsData = { results: [] };
     }
 
-    if (
-      !matchFeatureDataLoadedAt ||
-      Date.now() - matchFeatureDataLoadedAt >= 6 * 60 * 60 * 1000
-    ) {
-      try {
-        const featureResponse = await fetch(
-          "data/match-features.json",
-          { cache: "no-cache" }
-        );
-        if (featureResponse.ok) {
-          matchFeatureData = await featureResponse.json();
-          matchFeatureDataLoadedAt = Date.now();
-        }
-      } catch (featureError) {
-        console.warn("Maç öncesi istatistik profilleri yüklenemedi.", featureError);
-        if (!matchFeatureDataLoadedAt) matchFeatureData = { features: {} };
-      }
-    }
-    try {
-      const playerResponse = await fetch(
-        "data/player-insights.json",
-        { cache: "no-cache" }
-      );
-      if (playerResponse.ok) {
-        playerInsightData = await playerResponse.json();
-      }
-    } catch (playerError) {
-      console.warn("Oyuncu geçmiş performans verisi yüklenemedi; oyuncu tahmini gösterilmeyecek.", playerError);
-      playerInsightData = { matches: {} };
-    }
+    // Maç özellikleri ve oyuncu geçmişi yalnızca maç ayrıntısı açıldığında yüklenir.
 
     try {
       const availabilityResponse = await fetch(
@@ -3522,9 +3466,9 @@ async function loadData() {
       ? marketOddsData.results.length
       : 0;
 
-    $("fixtureCount").textContent = upcomingCount;
-    $("archiveCount").textContent = archiveDatabase.matches?.length || 0;
-    $("oddsCount").textContent = oddsMatchCount;
+    if ($("fixtureCount")) $("fixtureCount").textContent = upcomingCount;
+    if ($("archiveCount")) $("archiveCount").textContent = archiveDatabase.matches?.length || 0;
+    if ($("oddsCount")) $("oddsCount").textContent = oddsMatchCount;
 
     const bsdStatsVerified = Boolean(
       bsdHealthData?.historicalMatchCheck?.homeStatsAvailable &&
@@ -3573,11 +3517,7 @@ async function loadData() {
       ).join("");
     }
 
-    $("loadStatus").textContent =
-      `Maç: ${allMatches.length} · ` +
-      `Arşiv: ${archiveDatabase.matches?.length || 0} · ` +
-      `İstatistik geçmişi: ${statsCount} · ` +
-      `Güncelleme: ${data.updated_at || "bilinmiyor"}`;
+    if ($("loadStatus")) $("loadStatus").textContent = `Veri güncellendi: ${data.updated_at || "bilinmiyor"}`;
 
     render();
 
@@ -3623,14 +3563,15 @@ if ("serviceWorker" in navigator) {
 }
 
 loadData();
-if (new URLSearchParams(window.location.search).get("view") === "coupons" && typeof openCoupons === "function") openCoupons();
+if (new URLSearchParams(window.location.search).get("view") === "coupons" && typeof openCoupons === "function") openMainView("coupons");
 setInterval(refreshOddsData, 60000);
-setInterval(() => TahminselCouponUI.refresh(), 60000);
+setInterval(() => { if (activeMainView === "coupons") TahminselCouponUI.refresh(); }, 60000);
 setInterval(() => { if (activeMainView === "systemStatus") refreshSystemStatus(); }, 60000);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") { refreshOddsData(); TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); }
+  if (document.visibilityState === "visible") { refreshOddsData(); if (activeMainView === "coupons") TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); if (activeMainView === "bot") loadData(); }
 });
-setInterval(loadData, 300000);
+setInterval(() => { if (document.visibilityState === "visible" && activeMainView === "bot") loadData(); }, 300000);
 </script>
+<script src="scripts/navigation.js"></script>
 </body>
 </html>
