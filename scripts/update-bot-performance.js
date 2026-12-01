@@ -120,20 +120,9 @@ function oddsPicksFor(match){
      if (!recognizedRule) continue;
      const normalizedSelection = betRules.normalizeSelection(selection, recognizedRule.type, match);
      if (!normalizedSelection) continue;
-     const settlementMarketKey=({
-      h2h_3_way_h1:"first_half_result",h2h_3_way_h2:"second_half_result",halftime_fulltime:"halftime_fulltime",
-      btts_h1:"btts_first_half",btts_h2:"btts_second_half",totals_h1:"first_half_total_goals",totals_h2:"second_half_total_goals",
-      alternate_totals_h1:"first_half_total_goals",alternate_totals_h2:"second_half_total_goals",
-      correct_score:"correct_score",correct_score_h1:"correct_score_h1",double_chance:"double_chance",h2h_3_way:"h2h_3_way",btts:"btts",
-      first_half_result_btts:"first_half_result_btts",first_half_home_goal:"first_half_home_goal",first_half_away_goal:"first_half_away_goal",
-      first_half_home_total_goals:"first_half_home_goal",first_half_away_total_goals:"first_half_away_goal",both_halves_btts:"both_halves_btts",
-      both_halves_over15:"both_halves_over15",home_team_total_goals:"home_team_total_goals",away_team_total_goals:"away_team_total_goals",
-      most_goals_half:"most_goals_half",odd_even_goals:"odd_even_goals",first_goal:"first_goal",alternate_totals:"alternate_totals",
-      alternate_totals_corners:"alternate_totals_corners",alternate_totals_cards:"alternate_totals_cards"
-     })[recognizedRule.key]||sourceMarketKey;
      const outputRow = {
-      marketKey:"odds:"+recognizedRule.key,
-      settlementMarketKey,
+      marketKey:"odds:"+(["both_halves_btts","first_half_home_goal","first_half_away_goal"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey),
+      settlementMarketKey:["first_half_result_btts","first_half_home_goal","first_half_away_goal","both_halves_btts"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey,
       market:marketName,
       point,
       selection,

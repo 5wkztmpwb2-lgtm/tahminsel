@@ -147,6 +147,7 @@ function findPick(decisions, market, outcome) {
   }
 
   const marketName = normalize(market.name);
+  const forDisplay = decision => decision.pick ? decision : decision.preferred ? { ...decision, pick: decision.preferred } : null;
   const sameProviderMarket = decision =>
     (!decision.market_key || !market.market_key || decision.market_key === market.market_key) &&
     (!decision.sourceProvider || !market.sourceProvider || decision.sourceProvider === market.sourceProvider) &&
@@ -155,15 +156,15 @@ function findPick(decisions, market, outcome) {
 
   if (marketName.includes("iy ms") || marketName.includes("halftime fulltime")) {
     for (const decision of decisions) {
-      if (!sameProviderMarket(decision)) continue;
-      if (!normalize(decision.market).includes("iy ms") && !normalize(decision.market).includes("halftime fulltime")) continue;
-      if (!decision.pick) continue;
+      const candidate = forDisplay(decision);
+      if (!candidate || !sameProviderMarket(candidate)) continue;
+      if (!normalize(candidate.market).includes("iy ms") && !normalize(candidate.market).includes("halftime fulltime")) continue;
 
       if (
-        normalize(decision.pick.selection) ===
+        normalize(candidate.pick.selection) ===
         normalize(outcome.name)
       ) {
-        return decision;
+        return candidate;
       }
     }
 
@@ -172,15 +173,15 @@ function findPick(decisions, market, outcome) {
 
   if (marketName.includes("dogru skor")) {
     for (const decision of decisions) {
-      if (!sameProviderMarket(decision)) continue;
-      if (normalize(decision.market) !== marketName) continue;
-      if (!decision.pick) continue;
+      const candidate = forDisplay(decision);
+      if (!candidate || !sameProviderMarket(candidate)) continue;
+      if (normalize(candidate.market) !== marketName) continue;
 
       if (
-        normalize(decision.pick.selection) ===
+        normalize(candidate.pick.selection) ===
         normalize(outcome.name)
       ) {
-        return decision;
+        return candidate;
       }
     }
 
@@ -196,19 +197,19 @@ function findPick(decisions, market, outcome) {
     : numberIn(outcome.name);
 
   for (const decision of decisions) {
-    if (!sameProviderMarket(decision)) continue;
-    if (!decision.pick) continue;
+    const candidate = forDisplay(decision);
+    if (!candidate || !sameProviderMarket(candidate)) continue;
 
-    const exactName = normalize(decision.market) === marketName;
+    const exactName = normalize(candidate.market) === marketName;
     const sameCategory =
-      normalize(decision.category) === normalize(market.category);
+      normalize(candidate.category) === normalize(market.category);
 
     if (!exactName && !sameCategory) continue;
 
-    if (decision.point !== null && decision.point !== undefined) {
+    if (candidate.point !== null && candidate.point !== undefined) {
       if (
         outcomeLine === null ||
-        Math.abs(outcomeLine - Number(decision.point)) > 0.000001
+        Math.abs(outcomeLine - Number(candidate.point)) > 0.000001
       ) {
         continue;
       }
@@ -216,9 +217,9 @@ function findPick(decisions, market, outcome) {
       continue;
     }
 
-    if (side(decision.pick.selection) !== outcomeSide) continue;
+    if (side(candidate.pick.selection) !== outcomeSide) continue;
 
-    return decision;
+    return candidate;
   }
 
   return null;
