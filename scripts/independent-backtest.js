@@ -227,6 +227,8 @@ function evaluate(forecasts, results, options = {}) {
         "away_fouls_over_85","away_fouls_over_105","away_fouls_over_125",
         "home_shots_on_target_over_25","home_shots_on_target_over_35","home_shots_on_target_over_45",
         "away_shots_on_target_over_25","away_shots_on_target_over_35","away_shots_on_target_over_45",
+        "home_shots_over_85","home_shots_over_105","home_shots_over_125",
+        "away_shots_over_85","away_shots_over_105","away_shots_over_125",
         "home_offsides_over_05","home_offsides_over_15","home_offsides_over_25",
         "away_offsides_over_05","away_offsides_over_15","away_offsides_over_25",
         "home_saves_over_15","home_saves_over_25","home_saves_over_35",
