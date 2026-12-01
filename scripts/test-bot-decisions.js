@@ -618,10 +618,35 @@ const closeModel = Bot.joinModelAndOdds(
 );
 const closeDecision = Bot.analyzeMarkets(closeModel);
 assert.equal(closeDecision.length, 1);
-assert.ok(closeDecision[0].pick, "Model tercihi gösterilmeli.");
-assert.equal(closeDecision[0].pick.selection, "Var");
+assert.equal(closeDecision[0].pick, null,
+  "Değer eşiğini geçmeyen model tercihi kuponluk pick olmamalı.");
+assert.equal(closeDecision[0].preferred.selection, "Var",
+  "En yüksek model olasılığı ayrı tercih olarak gösterilmeli.");
 assert.equal(closeDecision[0].valueQualified, false);
 
+
+// 14b. İlk yarı sonucu + KG pazarı model tercihini oran cazibesinden ayırmalı.
+const firstHalfComboNames=["1 ve Var","1 ve Yok","X ve Var","X ve Yok","2 ve Var","2 ve Yok"];
+const firstHalfComboProbabilities=[30,20,10,10,10,20];
+const firstHalfCombo=Bot.joinModelAndOdds(
+ [{
+  category:"İlk Yarı",
+  name:"Model · İlk Yarı Sonucu ve Karşılıklı Gol",
+  market_key:"first_half_result_btts",
+  samples:30,
+  outcomes:firstHalfComboNames.map((name,index)=>({name,model_probability:firstHalfComboProbabilities[index]}))
+ }],
+ oddsData("first_half_result_btts",firstHalfComboNames.map(name=>({name,price:name==="2 ve Var"?15:1.3}))),
+ match
+);
+assert.equal(firstHalfCombo.length,1);
+const firstHalfComboDecision=Bot.analyzeMarkets(firstHalfCombo)[0];
+assert.equal(firstHalfComboDecision.pick,null,
+ "İlk yarı sonucu + KG için yüksek oranlı düşük olasılıklı sonuç kupon pick'i olmamalı.");
+assert.equal(firstHalfComboDecision.preferred.selection,"1 ve Var",
+ "İlk yarı sonucu + KG'de modelin en olası 1 ve Var tercihi korunmalı.");
+assert.equal(firstHalfComboDecision.preferred.rawModelProbability,30);
+assert.equal(firstHalfComboDecision.valueQualified,false);
 
 // 15. İY/MS dokuzlu kombinasyon pazarı ve yüksek oranlı sürpriz seçimi.
 const htftNames = ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"];
@@ -651,10 +676,11 @@ assert.equal(htft.length, 1);
 assert.equal(htft[0].outcomeCount, 9);
 assert.equal(htft[0].outcomes.length, 9);
 const htftDecision = Bot.analyzeMarkets(htft)[0];
-assert.equal(htftDecision.pick.selection, "1/1",
-  "İY/MS pazarında yüksek oranlı 2/1, modelin en olası 1/1 tahmininin önüne geçmemeli.");
-assert.equal(htftDecision.pick.rawModelProbability, 40);
-assert.equal(htftDecision.pick.surpriseCandidate, false);
+assert.equal(htftDecision.pick, null,
+  "Değer eşiğini geçmeyen İY/MS tercihi kuponluk pick olmamalı.");
+assert.equal(htftDecision.preferred.selection, "1/1",
+  "İY/MS pazarında yüksek oranlı seçenek, modelin en olası 1/1 tahmininin önüne geçmemeli.");
+assert.equal(htftDecision.preferred.rawModelProbability, 40);
 assert.equal(htftDecision.valueQualified, false,
   "En olası İY/MS tercihi değer eşiğini karşılamıyorsa değer bahsi olarak işaretlenmemeli.");
 
