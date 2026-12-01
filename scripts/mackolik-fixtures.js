@@ -107,7 +107,7 @@ function resolveLeague(match,leagues){
   "uefasampiyonlarligi":"uefa.champions",
   "uefachampionsleaguephase":"uefa.champions",
   "uefaeuropaleague":"uefa.europa",
-  "uefaavrupligi":"uefa.europa",
+  "uefaavrupaligi":"uefa.europa",
   "uefaeuropaleaguephase":"uefa.europa",
   "uefaeuropaconferenceleague":"uefa.europa.conf",
   "uefakonferansligi":"uefa.europa.conf",
