@@ -278,7 +278,7 @@ function picksFor(match,feature,rows,insights){
  for(const [half,key,name] of [[1,"first_half_result","İlk Yarı Sonucu"],[2,"second_half_result","İkinci Yarı Sonucu"]]){const p=halfResult(half);add(key,name,[{name:"Ev Sahibi",p:p.home},{name:"Beraberlik",p:p.draw},{name:"Deplasman",p:p.away}]);}
  const firstHalfCombo={"1_yes":0,"1_no":0,"x_yes":0,"x_no":0,"2_yes":0,"2_no":0};
  for(const c of cells){
-  const result=side(c.hh,c.ha);
+  const result=c.hh>c.ha?"1":c.hh<c.ha?"2":"x";
   const both=c.hh>0&&c.ha>0;
   firstHalfCombo[result+"_"+(both?"yes":"no")]+=c.p;
  }
