@@ -553,7 +553,7 @@
             const groups = new Map();
 
             for (const real of realMarket.outcomes || []) {
-              const point = ["binary", "threeway", "doublechance", "combo"].includes(def.type)
+              const point = ["binary", "threeway", "doublechance", "combo", "firsthalfcombo"].includes(def.type)
                 ? null
                 : lineOf(real);
 
