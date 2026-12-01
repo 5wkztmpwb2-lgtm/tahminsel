@@ -109,7 +109,7 @@ function audit(latestData, leagueData, now = Date.now()) {
     const meta = bySlug.get(slug);
     const prefix = slug.split(/[.-]/)[0].toLowerCase();
     const expectedCountry = COUNTRY_BY_PREFIX[prefix] || null;
-    const sourceHint = (slug + " " + rawLeague).toLocaleLowerCase("tr");
+    const sourceHint = (slug + " " + rawLeague + " " + match.home + " " + match.away).toLocaleLowerCase("tr");
     const sourceCountry = /afc|asya/.test(sourceHint) ? "Asya"
       : /uluslararasi|dunya.?kup|world.?cup|fifa.*qualif|kadinlar.*kup|women.*world.?cup/.test(sourceHint) ? "Uluslararası"
       : /venezuela/.test(sourceHint) ? "Venezuela"
@@ -119,6 +119,8 @@ function audit(latestData, leagueData, now = Date.now()) {
       : /ruanda|rwanda/.test(sourceHint) ? "Ruanda"
       : /urdun|jordan/.test(sourceHint) ? "Ürdün"
       : /honduras/.test(sourceHint) ? "Honduras"
+      : /guatemala|guastatoya|xelaju|deportivo.?mixco/.test(sourceHint) ? "Guatemala"
+      : /costa.?rica|cartagines|alajuelense|saprissa|herediano|guanacasteca/.test(sourceHint) ? "Kosta Rika"
       : null;
     const rawCountry = meta?.country || match.country || match.countryName || expectedCountry;
     const actualCountry = /^futbol[- ]genel$/i.test(String(rawCountry || "").trim())

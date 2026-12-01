@@ -348,4 +348,8 @@ assert.match(serviceWorker, /notificationclick/, "Kupon bildirimi tıklanınca u
 assert.match(serviceWorker, /view=coupons/, "Kupon bildirimi doğrudan kupon sekmesini açmalı.");
 assert.match(navigationSource, /URLSearchParams\(window\.location\.search\).*view.*coupons/, "Kupon bildirimi bağlantısı kupon ekranını açmalı.");
 
+assert.match(html, /<details class="upcoming-league">/, "Yaklaşan maçlar her lig için ayrı açılır sekmede gösterilmeli.");
+assert.match(html, /<summary>[\\s\\S]*?group\\.name[\\s\\S]*?group\\.matches\\.length/, "Lig adı ve maç sayısı sekme başlığında görünmeli.");
+assert.match(html, /matches: group\\.matches\\.slice\\(\\)\\.sort\\(\\(a,b\\) => Date\\.parse\\(a\\.date\\)-Date\\.parse\\(b\\.date\\)\\)/, "Her lig sekmesindeki maçlar başlama saatine göre sıralanmalı.");
+assert.match(html, /<div class="match-list">[\\s\\S]*?group\\.matches\\.map\\(match =>/, "Maçlar yalnızca ilgili lig sekmesinin içinde listelenmeli.");
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");

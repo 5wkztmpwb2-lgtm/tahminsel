@@ -132,12 +132,19 @@ function countryFromLeagueName(value) {
     colombia: "Kolombiya", kolombiya: "Kolombiya", bolivia: "Bolivya", bolivya: "Bolivya",
     zambia: "Zambiya", zambiya: "Zambiya",
     bosniaandherzegovina: "Bosna-Hersek", bosnahersek: "Bosna-Hersek",
-    chile: "Şili", sili: "Şili"
+    chile: "Şili", sili: "Şili", guatemala: "Guatemala", costarica: "Kosta Rika"
   };
   for (const [prefix, country] of Object.entries(countries)) {
     if (name === prefix || name.startsWith(prefix)) return country;
   }
   if (/worldcup|dunyakup|kadinlar.*kup|women.*worldcup|fifa.*qualif/.test(name)) return "Uluslararası";
+  return null;
+}
+
+function countryFromTeams(home, away) {
+  const teams = normalize(String(home || "") + " " + String(away || ""));
+  if (/cartagines|alajuelense|saprissa|herediano|guanacasteca|municipalliberia/.test(teams)) return "Kosta Rika";
+  if (/guastatoya|xelaju|deportivomixco|antiguagfc|comunicaciones|cobanimperial/.test(teams)) return "Guatemala";
   return null;
 }
 
@@ -440,9 +447,11 @@ async function main() {
     footballEvents++;
     const leagueCatalogEntry = leagueCatalog.get(String(event.LC));
     const eventLeagueName = leagueNameOf(event, leagueCatalog);
-    const eventCountry = countryOf(event) ||
-      (leagueCatalogEntry ? countryOf(leagueCatalogEntry) : null) ||
-      countryFromLeagueName(eventLeagueName);
+    const rawEventCountry = countryOf(event) ||
+      (leagueCatalogEntry ? countryOf(leagueCatalogEntry) : null);
+    const eventCountry = /futbol[- ]genel|unknown/i.test(String(rawEventCountry || ""))
+      ? countryFromLeagueName(eventLeagueName) || countryFromTeams(event.HN, event.AN)
+      : rawEventCountry || countryFromLeagueName(eventLeagueName) || countryFromTeams(event.HN, event.AN);
     if ((!eventCountry || !eventLeagueName) && metadataDiagnostics.length < 12) {
       metadataDiagnostics.push({
         eventId: event.C || event.NID || null,
@@ -623,4 +632,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, buildMarketGroupIndex, buildObservedMarketNameIndex, marketGroupName, marketNameOf, fallbackMarketName, isGenericMarketName, backfillStoredMarketNames };
+module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, countryFromTeams, buildMarketGroupIndex, buildObservedMarketNameIndex, marketGroupName, marketNameOf, fallbackMarketName, isGenericMarketName, backfillStoredMarketNames };
