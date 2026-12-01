@@ -3,13 +3,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const couponEngine = require("./coupon-engine.js");
+const betRules = require("./bet-market-rules.js");
 
 const source = fs.readFileSync(path.join(__dirname, "update-bot-performance.js"), "utf8");
 const couponMappingDiagnostics = { matches:0, modelPicks:{}, providerRows:{}, sameTypeRows:{}, matchedRows:{}, unmatchedExamples:[] };
 const start = source.indexOf("function oddsPicksFor(match){");
 const end = source.indexOf("\nfunction playerPicksFor", start);
 assert.ok(start >= 0 && end > start, "oddsPicksFor source block must exist");
-const oddsPicksForFactory = new Function("oddsData", "couponEngine", "norm", "couponMappingDiagnostics", "return (" + source.slice(start, end) + ");");
+const oddsPicksForFactory = new Function("oddsData", "couponEngine", "norm", "couponMappingDiagnostics", "betRules", "return (" + source.slice(start, end) + ");");
 const norm = value => String(value || "").toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
 
@@ -38,7 +39,7 @@ const oddsData = { results:[{
   home:"Home",away:"Away",match:"Home - Away",kickoff,sourceProvider:"Nesine",
   bookmakers:[{name:"Nesine",markets}]
 }]};
-const oddsPicksFor = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics);
+const oddsPicksFor = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics,betRules);
 const rows = oddsPicksFor({id:"m1",home:"Home",away:"Away",date:kickoff});
 const typeOf = row => couponEngine.classify({market:row.market,market_key:row.marketKey,point:row.point,pick:{selection:row.selection}});
 const picks = type => rows.filter(row=>typeOf(row)===type);
