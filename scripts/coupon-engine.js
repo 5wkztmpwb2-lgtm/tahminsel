@@ -135,7 +135,7 @@
           kickoff: new Date(kickoff).toISOString(),
           type,
           market: type === "first_half_goal_1_2"
-            ? (/away|deplasman|gol var 2/.test(normalize(String(decision.market_key || decision.marketKey || decision.market || ""))) ? "İlk yarı gol var 2" : "İlk yarı gol var 1")
+            ? (/away|deplasman|gol var 2|ilkyarigolvar2/.test(normalize([decision.market_key,decision.marketKey,decision.market].filter(Boolean).join(" "))) ? "İlk yarı gol var 2" : "İlk yarı gol var 1")
             : labelFor(type),
           selection: String(decision.pick.selection),
           probability: p,
