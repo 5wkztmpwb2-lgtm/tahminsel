@@ -325,8 +325,8 @@ function picksFor(match,feature,rows,insights){
      : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
    const sideOf = (marketKey, marketName) => {
     const value = norm(String(marketKey||"")+" "+String(marketName||""));
-    if(/firsthalfgoalhome|evsahibi|home1sthalf/.test(value))return "home";
-    if(/firsthalfgoalaway|deplasman|away1sthalf/.test(value))return "away";
+    if(/firsthalfhomegoal|firsthalfgoalhome|evsahibigolvar1|ilkyarigolvar1|home1sthalf/.test(value))return "home";
+    if(/firsthalfawaygoal|firsthalfgoalaway|deplasman|ilkyarigolvar2|away1sthalf/.test(value))return "away";
     return null;
    };
    const modelSide=sideOf(modelPick.marketKey,modelPick.market);
