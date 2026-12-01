@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const engine = require("./coupon-engine.js");
+const betRules = require("./bet-market-rules.js");
 
 const match = {id:"m1",home:"Home",away:"Away",date:new Date(Date.now()+3600000).toISOString()};
 const decision = (market, market_key, selection, p=.72, odds=1.9, sourceProvider="Nesine") => ({
@@ -26,7 +27,12 @@ assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
 assert.match(performanceSource,/modelType === "iyms"/);
 assert.match(performanceSource,/Number\(row\.point\) === 0/);
 assert.match(performanceSource,/isBothHalvesBtts/);
-assert.match(performanceSource,/hayirhayir/);
+const bothHalvesRule = betRules.identifyMarket({name:"Her İki Yarı Karşılıklı Gol"});
+assert.equal(betRules.normalizeSelection("Evet / Evet",bothHalvesRule.type), "yes_yes");
+assert.equal(betRules.normalizeSelection("Evet / Hayır",bothHalvesRule.type), "yes_no");
+assert.equal(betRules.normalizeSelection("Hayır / Evet",bothHalvesRule.type), "no_yes");
+assert.equal(betRules.normalizeSelection("Hayır / Hayır",bothHalvesRule.type), "no_no");
+assert.equal(betRules.normalizeSelection("Yok",bothHalvesRule.type), "no_no");
 assert.match(performanceSource,/candidateSelection="Yok"/);
 
 assert.equal(engine.classify({market:"İlk Yarı/Maç Sonucu",market_key:"odds:nesine_market_90",pick:{selection:"1/1"}}),"iyms");
