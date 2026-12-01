@@ -1,5 +1,6 @@
 "use strict";
 (function(root){
+  let botPicksData={picks:[]},botPicksLoadedAt=0,botPicksLoading=false;
   function setActive(){
     const selectedView=activeMainView==="performance"?"bot":activeMainView;
     document.querySelectorAll(".main-nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === selectedView));
@@ -25,23 +26,23 @@
     if(botPerformanceData.loadedAt)return Promise.resolve();
     return fetch("data/bot-performance-summary.json",{cache:"no-cache"}).then(response=>response.ok?response.json():null).then(data=>{if(data){botPerformanceData=data;botPerformanceData.loadedAt=Date.now();}});
   }
-  function ensureBotSummary(){
-    if(botPerformanceData.loadedAt || botPerformanceData.loading)return;
-    botPerformanceData.loading=true;
-    fetch("data/bot-performance-summary.json",{cache:"no-cache"})
+  function ensureBotPicks(){
+    if(botPicksLoadedAt||botPicksLoading)return;
+    botPicksLoading=true;
+    fetch("data/bot-picks.json",{cache:"no-cache"})
       .then(response=>response.ok?response.json():null)
       .then(data=>{
-        if(data){botPerformanceData=data;botPerformanceData.loadedAt=Date.now();}
-        else botPerformanceData.loading=false;
-        if(activeMainView==="bot" && selectedMatch===null)renderMatches();
+        if(data){botPicksData=data;botPicksLoadedAt=Date.now();}
+        else botPicksLoading=false;
+        if(activeMainView==="bot"&&selectedMatch===null)renderMatches();
       })
-      .catch(error=>{botPerformanceData.loading=false;console.warn("Bot tahmin özeti yüklenemedi.",error);});
+      .catch(error=>{botPicksLoading=false;console.warn("Bot tahmin paketi yüklenemedi.",error);});
   }
   function picksForMatch(match){
-    const rows=(botPerformanceData.recent||[]).filter(row=>String(row.matchId)===String(match.id)&&row.status==="pending");
+    const rows=(botPicksData.picks||[]).filter(row=>String(row.matchId)===String(match.id));
     return rows.filter(row=>{
-      const rule=TahminselBetRules.identifyMarket({key:String(row.marketKey||"").replace(/^odds:/,""),name:row.market});
-      return rule && TahminselBetRules.normalizeSelection(row.selection,rule.type,match)!==null;
+      const rule=TahminselBetRules.identifyMarket({key:String(row.settlementMarketKey||row.marketKey||"").replace(/^odds:/,""),name:row.market});
+      return rule&&TahminselBetRules.normalizeSelection(row.selection,rule.type,match)!==null;
     }).slice(0,3);
   }
   function liveMatch(match){
@@ -61,7 +62,7 @@
     }).join("");
   }
   function renderMatches(){
-    ensureBotSummary();
+    ensureBotPicks();
     const all=getMatches();
     const live=all.filter(liveMatch).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
     const upcoming=all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
