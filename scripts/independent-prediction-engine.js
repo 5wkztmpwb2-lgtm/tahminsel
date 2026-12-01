@@ -3,7 +3,7 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-multimarket-engine-1.1.0-team-events";
+const MODEL_VERSION = "independent-multimarket-engine-1.2.0-team-cards";
 
 // Thresholds refitted from the blended-rate engine: first 70% chronological
 // training data; final 30% held out. Markets without positive lift stay disabled.
@@ -27,6 +27,8 @@ const POSITIVE_THRESHOLDS = Object.freeze({
   home_fouls_over_85: null, home_fouls_over_105: null, home_fouls_over_125: null,
   away_fouls_over_85: null, away_fouls_over_105: null, away_fouls_over_125: null,
   cards_over_25: 89.5, cards_over_35: 77.4, cards_over_45: 61.7,
+  home_cards_over_05: null, home_cards_over_15: null, home_cards_over_25: null,
+  away_cards_over_05: null, away_cards_over_15: null, away_cards_over_25: null,
   yellow_cards_over_25: 88.9, yellow_cards_over_35: 74.5, yellow_cards_over_45: 59.3,
   red_card_yes: null,
   offsides_over_15: null, offsides_over_25: null, offsides_over_35: null,
