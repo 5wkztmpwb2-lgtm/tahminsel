@@ -22,6 +22,6 @@ const odds = [{
 assert.equal(repairNesineSnapshotMarketNames(snapshots, odds), 2);
 assert.equal(snapshots[0].market, "İlk Yarı Karşılıklı Gol");
 assert.equal(snapshots[1].market, "Kart Puanı", "Kart puanı pazarındaki SOV yer tutucusu performans geçmişinde temizlenmeli.");
-assert.equal(snapshots[1].market, "Nesine Pazarı 719", "Başka sağlayıcının kaydı değişmemeli.");
-assert.equal(snapshots[2].market, "Nesine Pazarı 999", "Eşleşmeyen market ID için tahmin yürütülmemeli.");
+assert.equal(snapshots[2].market, "Nesine Pazarı 719", "Başka sağlayıcının kaydı değişmemeli.");
+assert.equal(snapshots[3].market, "Nesine Pazarı 999", "Eşleşmeyen market ID için tahmin yürütülmemeli.");
 console.log("BAŞARILI: Eski Nesine performans kayıtlarının pazar adı onarımı geçti.");
