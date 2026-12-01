@@ -1,6 +1,12 @@
 name: Tahminsel PR Doğrulama
 
 on:
+  push:
+    branches: [feature/tahminsel-ui-and-performance]
+    paths:
+      - "index.html"
+      - "scripts/**"
+      - ".github/workflows/**"
   pull_request:
     branches: [main]
     paths:
