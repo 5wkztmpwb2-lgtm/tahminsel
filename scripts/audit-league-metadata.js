@@ -112,18 +112,11 @@ function audit(latestData, leagueData, now = Date.now()) {
     const sourceHint = (slug + " " + rawLeague).toLocaleLowerCase("tr");
     const sourceCountry = /afc|asya/.test(sourceHint) ? "Asya"
       : /uluslararasi|dunya.?kup|world.?cup|fifa.*qualif|kadinlar.*kup|women.*world.?cup/.test(sourceHint) ? "Uluslararası"
-      : /venezuela/.test(sourceHint) ? "Venezuela"
-      : /filipinler|philippines/.test(sourceHint) ? "Filipinler"
-      : /kenya/.test(sourceHint) ? "Kenya"
-      : /ozbekistan|uzbekistan/.test(sourceHint) ? "Özbekistan"
-      : /ruanda|rwanda/.test(sourceHint) ? "Ruanda"
-      : /urdun|jordan/.test(sourceHint) ? "Ürdün"
-      : /honduras/.test(sourceHint) ? "Honduras"
       : null;
     const rawCountry = meta?.country || match.country || match.countryName || expectedCountry;
     const actualCountry = /^futbol[- ]genel$/i.test(String(rawCountry || "").trim())
       ? sourceCountry
-      : rawCountry || sourceCountry;
+      : rawCountry;
     if (!actualCountry || /^(ülke bilgisi doğrulanıyor|unknown|other|futbol[- ]genel)$/i.test(String(actualCountry).trim())) {
       missingCountry.push({ slug, league: rawLeague, match: match.home + " - " + match.away });
     } else {
