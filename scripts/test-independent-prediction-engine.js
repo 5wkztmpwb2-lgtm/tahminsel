@@ -48,6 +48,8 @@ const statMetrics = {
   offsidesOver15: 60,
   offsidesOver25: 45,
   offsidesOver35: 30,
+  offsidesForOver05: 75, offsidesForOver15: 60, offsidesForOver25: 45,
+  savesForOver15: 75, savesForOver25: 60, savesForOver35: 45,
   savesOver45: 65,
   savesOver55: 55,
   savesOver65: 45,
@@ -108,6 +110,12 @@ assert.ok(result.markets.some(row => row.marketKey === "first_half_corners_over_
 assert.ok(result.markets.some(row => row.marketKey === "second_half_corners_over_55"));
 assert.ok(result.markets.some(row => row.marketKey === "cards_over_35"));
 assert.ok(result.markets.some(row => row.marketKey === "offsides_over_25"));
+for (const key of [
+  "home_offsides_over_05","home_offsides_over_15","home_offsides_over_25",
+  "away_offsides_over_05","away_offsides_over_15","away_offsides_over_25",
+  "home_saves_over_15","home_saves_over_25","home_saves_over_35",
+  "away_saves_over_15","away_saves_over_25","away_saves_over_35"
+]) assert.ok(result.markets.some(row => row.marketKey === key));
 assert.ok(result.markets.some(row => row.marketKey === "shots_over_235"));
 assert.ok(result.markets.some(row => row.marketKey === "throw_ins_over_255"));
 assert.equal(result.markets.find(row => row.marketKey === "red_card_yes").probability, 19);
