@@ -129,21 +129,44 @@ function bttsProbability(lambdaHome, lambdaAway) {
   return (1 - Math.exp(-lambdaHome)) * (1 - Math.exp(-lambdaAway));
 }
 function score(predictions) {
-  if (!predictions.length) return { count: 0, accuracy: null, brier: null, logLoss: null };
-  let correct = 0, brier = 0, logLoss = 0;
+  if (!predictions.length) return {
+    count: 0, accuracy: null, balancedAccuracy: null, precision: null,
+    recall: null, specificity: null, positiveRate: null, predictedPositiveRate: null,
+    brier: null, logLoss: null, alwaysNoAccuracy: null, baselineBrier: null
+  };
+  let tp = 0, tn = 0, fp = 0, fn = 0, brier = 0, logLoss = 0;
   for (const item of predictions) {
     const p = Math.max(1e-9, Math.min(1 - 1e-9, item.probability));
     const actual = item.actual ? 1 : 0;
     const selected = p >= 0.5;
-    if (selected === item.actual) correct++;
+    if (selected && actual) tp++;
+    else if (selected && !actual) fp++;
+    else if (!selected && actual) fn++;
+    else tn++;
     brier += (p - actual) ** 2;
     logLoss -= actual ? Math.log(p) : Math.log(1 - p);
   }
+  const count = predictions.length;
+  const positives = tp + fn;
+  const negatives = tn + fp;
+  const recall = positives ? tp / positives : null;
+  const specificity = negatives ? tn / negatives : null;
+  const accuracy = (tp + tn) / count;
+  const positiveRate = positives / count;
   return {
-    count: predictions.length,
-    accuracy: +(100 * correct / predictions.length).toFixed(2),
-    brier: +(brier / predictions.length).toFixed(5),
-    logLoss: +(logLoss / predictions.length).toFixed(5)
+    count,
+    accuracy: +(100 * accuracy).toFixed(2),
+    balancedAccuracy: recall === null || specificity === null ? null :
+      +(50 * (recall + specificity)).toFixed(2),
+    precision: tp + fp ? +(100 * tp / (tp + fp)).toFixed(2) : null,
+    recall: recall === null ? null : +(100 * recall).toFixed(2),
+    specificity: specificity === null ? null : +(100 * specificity).toFixed(2),
+    positiveRate: +(100 * positiveRate).toFixed(2),
+    predictedPositiveRate: +(100 * (tp + fp) / count).toFixed(2),
+    brier: +(brier / count).toFixed(5),
+    logLoss: +(logLoss / count).toFixed(5),
+    alwaysNoAccuracy: +(100 * negatives / count).toFixed(2),
+    baselineBrier: +(positiveRate * (1 - positiveRate)).toFixed(5)
   };
 }
 function runBacktest(options = {}) {
