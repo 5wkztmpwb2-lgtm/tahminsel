@@ -34,6 +34,10 @@ assert.equal(betRules.normalizeSelection("Hayır / Evet",bothHalvesRule.type), "
 assert.equal(betRules.normalizeSelection("Hayır / Hayır",bothHalvesRule.type), "no_no");
 assert.equal(betRules.normalizeSelection("Yok",bothHalvesRule.type), null);
 assert.equal(betRules.normalizeSelection("Var",bothHalvesRule.type), null);
+assert.equal(betRules.normalizeSelection("Evet / Yok",bothHalvesRule.type), "yes_no");
+assert.equal(betRules.normalizeSelection("Hayır / Var",bothHalvesRule.type), "no_yes");
+assert.equal(betRules.normalizeSelection("No / Yes",bothHalvesRule.type), "no_yes");
+assert.equal(betRules.normalizeSelection("Yes / No",bothHalvesRule.type), "yes_no");
 assert.equal(betRules.validateOutcomes(bothHalvesRule, ["Var/Var","Var/Yok","Yok/Var","Yok/Yok"].map(name=>({name})), match), true);
 assert.equal(betRules.validateOutcomes(bothHalvesRule, ["Var/Var","Var/Yok","Yok/Var"].map(name=>({name})), match), false);
 assert.equal(betRules.identifyMarket({key:"both_halves_btts"}).key, "both_halves_btts");
