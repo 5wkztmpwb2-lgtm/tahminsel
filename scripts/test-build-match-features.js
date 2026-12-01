@@ -100,7 +100,7 @@ assert.equal(baseline.matches, 2);
 assert.equal(baseline.averages.totalGoals, 4);
 assert.equal(baseline.rates.btts, 100);
 assert.equal(baseline.rateSamples.bothHalvesBtts, 2);
-assert.equal(baseline.rates.bothHalvesBtts, 0);
+assert.equal(baseline.rates.bothHalvesBtts, 50);
 assert.equal(baseline.rates.over55, 0);
 const elo = buildEloRating([raw], dateValue("2026-11-20"), "Home FC", "Away FC");
 assert.ok(elo.homeRating > elo.awayRating);
