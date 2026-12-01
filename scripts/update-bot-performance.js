@@ -102,8 +102,8 @@ function oddsPicksFor(match){
      else if(normalizedName===clean(match.away))selection="Deplasman";
      const marketName=String(market.name||market.key||"Bahis pazarı");
      const normalizedMarketName=clean(marketName);
-     const isHomeFirstHalfGoals=/evsahibi1yari|home1sthalf/.test(normalizedMarketName);
-     const isAwayFirstHalfGoals=/deplasman1yari|away1sthalf/.test(normalizedMarketName);
+     const isHomeFirstHalfGoals=/evsahibi1yari|home1sthalf|ilkyarigolvar1/.test(normalizedMarketName);
+     const isAwayFirstHalfGoals=/deplasman1yari|away1sthalf|ilkyarigolvar2/.test(normalizedMarketName);
      const isBothHalvesBtts=/1yarive2yari(da)?karsilikligol|bothhalvesbtts/.test(normalizedMarketName);
      if(isHomeFirstHalfGoals||isAwayFirstHalfGoals){
       if(/^(ust|over)/.test(normalizedName))selection="Var";
