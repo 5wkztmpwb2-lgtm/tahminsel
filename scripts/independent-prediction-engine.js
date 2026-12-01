@@ -3,17 +3,33 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-goal-engine-0.2.0";
+const MODEL_VERSION = "independent-multimarket-engine-0.3.0";
 
 // Positive-pick thresholds fitted on the first 70% of history and checked on the final 30%.
 // First-half BTTS is intentionally disabled: it did not beat the holdout base rate.
 const POSITIVE_THRESHOLDS = Object.freeze({
+  // Goal-market thresholds from chronological holdout.
   btts_h1: null,
   btts_h2: 46.0,
   both_halves_btts: 16.3,
   first_half_home_goal: 63.3,
   first_half_away_goal: 62.8,
-  six_plus_goals: 16.3
+  six_plus_goals: 16.3,
+  // New statistical markets stay in observation mode until separately calibrated.
+  corners_over_75: null, corners_over_85: null, corners_over_95: null, corners_over_105: null,
+  home_corners_over_25: null, home_corners_over_35: null, home_corners_over_45: null,
+  away_corners_over_25: null, away_corners_over_35: null, away_corners_over_45: null,
+  shots_over_215: null, shots_over_235: null, shots_over_255: null,
+  shots_on_target_over_75: null, shots_on_target_over_85: null, shots_on_target_over_95: null,
+  home_shots_over_85: null, home_shots_over_105: null, home_shots_over_125: null,
+  away_shots_over_85: null, away_shots_over_105: null, away_shots_over_125: null,
+  fouls_over_215: null, fouls_over_235: null, fouls_over_255: null,
+  cards_over_25: null, cards_over_35: null, cards_over_45: null,
+  yellow_cards_over_25: null, yellow_cards_over_35: null, yellow_cards_over_45: null,
+  red_card_yes: null,
+  offsides_over_15: null, offsides_over_25: null, offsides_over_35: null,
+  saves_over_45: null, saves_over_55: null, saves_over_65: null,
+  throw_ins_over_255: null, throw_ins_over_295: null
 });
 const DEFAULTS = { minSamplesPerSignal: 3, priorStrength: 6, minLeaguePriorSamples: 20 };
 
@@ -23,7 +39,41 @@ const MARKET_DEFINITIONS = [
   { key: "both_halves_btts", label: "Her İki Yarı KG", signals: [["home", "bothHalvesBtts"], ["away", "bothHalvesBtts"]], prior: "bothHalvesBtts" },
   { key: "first_half_home_goal", label: "İlk Yarı Gol Var 1", signals: [["home", "firstHalfScored"], ["away", "firstHalfConceded"]], prior: "firstHalfHomeGoal" },
   { key: "first_half_away_goal", label: "İlk Yarı Gol Var 2", signals: [["away", "firstHalfScored"], ["home", "firstHalfConceded"]], prior: "firstHalfAwayGoal" },
-  { key: "six_plus_goals", label: "+6 Gol", signals: [["home", "over55"], ["away", "over55"]], prior: "over55" }
+  { key: "six_plus_goals", label: "+6 Gol", signals: [["home", "over55"], ["away", "over55"]], prior: "over55" },
+  { key: "corners_over_75", label: "Toplam Korner 7.5 Üst", signals: [["home", "cornersOver75"], ["away", "cornersOver75"]], prior: "cornersOver75" },
+  { key: "corners_over_85", label: "Toplam Korner 8.5 Üst", signals: [["home", "cornersOver85"], ["away", "cornersOver85"]], prior: "cornersOver85" },
+  { key: "corners_over_95", label: "Toplam Korner 9.5 Üst", signals: [["home", "cornersOver95"], ["away", "cornersOver95"]], prior: "cornersOver95" },
+  { key: "corners_over_105", label: "Toplam Korner 10.5 Üst", signals: [["home", "cornersOver105"], ["away", "cornersOver105"]], prior: "cornersOver105" },
+  { key: "home_corners_over_25", label: "Ev Sahibi Korner 2.5 Üst", signals: [["home", "cornersForOver25"], ["away", "cornersAgainstOver25"]], prior: "cornersForOver25" },
+  { key: "home_corners_over_35", label: "Ev Sahibi Korner 3.5 Üst", signals: [["home", "cornersForOver35"], ["away", "cornersAgainstOver35"]], prior: "cornersForOver35" },
+  { key: "home_corners_over_45", label: "Ev Sahibi Korner 4.5 Üst", signals: [["home", "cornersForOver45"], ["away", "cornersAgainstOver45"]], prior: "cornersForOver45" },
+  { key: "away_corners_over_25", label: "Deplasman Korner 2.5 Üst", signals: [["away", "cornersForOver25"], ["home", "cornersAgainstOver25"]], prior: "cornersForOver25" },
+  { key: "away_corners_over_35", label: "Deplasman Korner 3.5 Üst", signals: [["away", "cornersForOver35"], ["home", "cornersAgainstOver35"]], prior: "cornersForOver35" },
+  { key: "away_corners_over_45", label: "Deplasman Korner 4.5 Üst", signals: [["away", "cornersForOver45"], ["home", "cornersAgainstOver45"]], prior: "cornersForOver45" },
+  { key: "shots_over_215", label: "Toplam Şut 21.5 Üst", signals: [["home", "shotsOver215"], ["away", "shotsOver215"]], prior: "shotsOver215" },
+  { key: "shots_over_235", label: "Toplam Şut 23.5 Üst", signals: [["home", "shotsOver235"], ["away", "shotsOver235"]], prior: "shotsOver235" },
+  { key: "shots_over_255", label: "Toplam Şut 25.5 Üst", signals: [["home", "shotsOver255"], ["away", "shotsOver255"]], prior: "shotsOver255" },
+  { key: "shots_on_target_over_75", label: "İsabetli Şut 7.5 Üst", signals: [["home", "targetOver75"], ["away", "targetOver75"]], prior: "targetOver75" },
+  { key: "shots_on_target_over_85", label: "İsabetli Şut 8.5 Üst", signals: [["home", "targetOver85"], ["away", "targetOver85"]], prior: "targetOver85" },
+  { key: "shots_on_target_over_95", label: "İsabetli Şut 9.5 Üst", signals: [["home", "targetOver95"], ["away", "targetOver95"]], prior: "targetOver95" },
+  { key: "fouls_over_215", label: "Toplam Faul 21.5 Üst", signals: [["home", "foulsOver215"], ["away", "foulsOver215"]], prior: "foulsOver215" },
+  { key: "fouls_over_235", label: "Toplam Faul 23.5 Üst", signals: [["home", "foulsOver235"], ["away", "foulsOver235"]], prior: "foulsOver235" },
+  { key: "fouls_over_255", label: "Toplam Faul 25.5 Üst", signals: [["home", "foulsOver255"], ["away", "foulsOver255"]], prior: "foulsOver255" },
+  { key: "cards_over_25", label: "Toplam Kart 2.5 Üst", signals: [["home", "cardsOver25"], ["away", "cardsOver25"]], prior: "cardsOver25" },
+  { key: "cards_over_35", label: "Toplam Kart 3.5 Üst", signals: [["home", "cardsOver35"], ["away", "cardsOver35"]], prior: "cardsOver35" },
+  { key: "cards_over_45", label: "Toplam Kart 4.5 Üst", signals: [["home", "cardsOver45"], ["away", "cardsOver45"]], prior: "cardsOver45" },
+  { key: "yellow_cards_over_25", label: "Sarı Kart 2.5 Üst", signals: [["home", "yellowOver25"], ["away", "yellowOver25"]], prior: "yellowOver25" },
+  { key: "yellow_cards_over_35", label: "Sarı Kart 3.5 Üst", signals: [["home", "yellowOver35"], ["away", "yellowOver35"]], prior: "yellowOver35" },
+  { key: "yellow_cards_over_45", label: "Sarı Kart 4.5 Üst", signals: [["home", "yellowOver45"], ["away", "yellowOver45"]], prior: "yellowOver45" },
+  { key: "red_card_yes", label: "Kırmızı Kart Var", signals: [["home", "redCard"], ["away", "redCard"]], prior: "redCard" },
+  { key: "offsides_over_15", label: "Toplam Ofsayt 1.5 Üst", signals: [["home", "offsidesOver15"], ["away", "offsidesOver15"]], prior: "offsidesOver15" },
+  { key: "offsides_over_25", label: "Toplam Ofsayt 2.5 Üst", signals: [["home", "offsidesOver25"], ["away", "offsidesOver25"]], prior: "offsidesOver25" },
+  { key: "offsides_over_35", label: "Toplam Ofsayt 3.5 Üst", signals: [["home", "offsidesOver35"], ["away", "offsidesOver35"]], prior: "offsidesOver35" },
+  { key: "saves_over_45", label: "Toplam Kurtarış 4.5 Üst", signals: [["home", "savesOver45"], ["away", "savesOver45"]], prior: "savesOver45" },
+  { key: "saves_over_55", label: "Toplam Kurtarış 5.5 Üst", signals: [["home", "savesOver55"], ["away", "savesOver55"]], prior: "savesOver55" },
+  { key: "saves_over_65", label: "Toplam Kurtarış 6.5 Üst", signals: [["home", "savesOver65"], ["away", "savesOver65"]], prior: "savesOver65" },
+  { key: "throw_ins_over_255", label: "Toplam Taç 25.5 Üst", signals: [["home", "throwInsOver255"], ["away", "throwInsOver255"]], prior: "throwInsOver255" },
+  { key: "throw_ins_over_295", label: "Toplam Taç 29.5 Üst", signals: [["home", "throwInsOver295"], ["away", "throwInsOver295"]], prior: "throwInsOver295" }
 ];
 
 function validRate(value) {
