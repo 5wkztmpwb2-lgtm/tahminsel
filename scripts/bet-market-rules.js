@@ -239,7 +239,7 @@
     if(rule.type==="score")return value==="diger"?"Listelenen skorların dışındaki skor":"Skor "+String(selection);
     if(rule.type==="halfComparison")return ({first:"İlk yarı",second:"İkinci yarı",tie:"Eşit"})[value];
     if(rule.type==="oddEven")return value==="odd"?"Tek":"Çift";
-    if(rule.type==="firstGoal")return value==="1"?"İlk gol ev sahibi":"İlk gol deplasman";
+    if(rule.type==="firstGoal")return value==="1"?"İlk gol ev sahibi":value==="2"?"İlk gol deplasman":"Gol olmaz";
     return String(selection);
   }
   function description(market,selection,match){
