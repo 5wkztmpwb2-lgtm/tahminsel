@@ -5,6 +5,8 @@ const BetRules = require("./bet-market-rules.js");
 
 console.log("Tahminsel bot testleri başladı.");
 
+const fresh = new Date().toISOString();
+
 // İY/MS 1/2, 2/1, 1/X ve 2/X sonuçları KG Var'ı zorunlu kılar.
 // Oranlar KG Yok'u öne çıkarsa bile çelişkili seçim ekrana verilmemeli.
 const consistencyOutcomes = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"]
@@ -48,8 +50,6 @@ assert.ok(compatible.find(item => item.market_key === "btts")?.pick,
   "İY/MS X/X ile KG Yok mümkün olduğundan engellenmemeli.");
 
 
-
-const fresh = new Date().toISOString();
 
 const match = {
   leagueSlug: "eng.1",
