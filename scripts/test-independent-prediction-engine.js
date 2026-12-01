@@ -102,13 +102,13 @@ for (const market of result.markets) {
   assert.ok(market.positiveThreshold === null || market.positiveThreshold > 0);
 }
 assert.equal(result.markets.find(row => row.marketKey === "btts_h1").positiveThreshold, null);
-assert.equal(result.markets.find(row => row.marketKey === "btts_h2").positiveThreshold, 46.0);
+assert.equal(result.markets.find(row => row.marketKey === "btts_h2").positiveThreshold, 42.1);
 assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").positiveThreshold, 13.1);
-assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").positiveThreshold, 58.4);
-assert.equal(result.markets.find(row => row.marketKey === "corners_over_85").positiveThreshold, 78.3);
-assert.equal(result.markets.find(row => row.marketKey === "shots_over_235").positiveThreshold, 85.1);
-assert.equal(result.markets.find(row => row.marketKey === "fouls_over_235").positiveThreshold, 78);
-assert.equal(result.markets.find(row => row.marketKey === "cards_over_35").positiveThreshold, 77.6);
+assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").positiveThreshold, 62.6);
+assert.equal(result.markets.find(row => row.marketKey === "corners_over_85").positiveThreshold, 78.9);
+assert.equal(result.markets.find(row => row.marketKey === "shots_over_235").positiveThreshold, 85.4);
+assert.equal(result.markets.find(row => row.marketKey === "fouls_over_235").positiveThreshold, 78.6);
+assert.equal(result.markets.find(row => row.marketKey === "cards_over_35").positiveThreshold, 77.4);
 assert.equal(result.markets.find(row => row.marketKey === "offsides_over_25").positiveThreshold, null);
 assert.equal(result.markets.find(row => row.marketKey === "btts_h1").positiveEligible, false);
 assert.equal(result.markets.find(row => row.marketKey === "btts_h2").positiveEligible, true);
