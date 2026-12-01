@@ -11,6 +11,7 @@ const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)
 
 assert.ok(inlineScripts.length > 0, "index.html içinde uygulama JavaScript'i bulunamadı.");
 const navigationSource = fs.readFileSync("scripts/navigation.js", "utf8");
+const performanceSource = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
 const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
 assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/bot-decisions.js"), "Bahis kuralları bot karar motorundan önce yüklenmeli.");
@@ -392,4 +393,34 @@ assert.ok(html.includes('<details class="upcoming-league">'), "Yaklaşan maçlar
 assert.ok(html.includes("<summary>") && html.includes("group.name") && html.includes("group.matches.length"), "Lig adı ve maç sayısı sekme başlığında görünmeli.");
 assert.ok(html.includes("matches: group.matches.slice().sort((a,b) => Date.parse(a.date)-Date.parse(b.date))"), "Her lig sekmesindeki maçlar başlama saatine göre sıralanmalı.");
 assert.ok(html.includes('<div class="match-list">') && html.includes("group.matches.map(match =>"), "Maçlar yalnızca ilgili lig sekmesinin içinde listelenmeli.");
+const statSettlementStart = performanceSource.indexOf("function numericStat(stat){");
+const statSettlementEnd = performanceSource.indexOf("function outcome(", statSettlementStart);
+assert.ok(statSettlementStart >= 0 && statSettlementEnd > statSettlementStart, "İstatistik bahis sonuçlandırma fonksiyonları bulunmalı.");
+const settlementContext = {
+  norm: value => String(value || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "")
+};
+vm.runInNewContext(
+  performanceSource.slice(statSettlementStart, statSettlementEnd) + "\\nthis.settleStatMarket = settleStatMarket;",
+  settlementContext
+);
+const statMatch = {
+  home: "Home FC", away: "Away FC",
+  statistics: { teamStatistics: [
+    { team: "Home FC", statistics: [{ name: "Corner Kicks", value: "4" }, { name: "Yellow Cards", value: "2" }, { name: "Offsides", value: "1" }, { name: "Total Shots", value: "9" }] },
+    { team: "Away FC", statistics: [{ name: "Corner Kicks", value: "3" }, { name: "Yellow Cards", value: "1" }, { name: "Offsides", value: "2" }, { name: "Total Shots", value: "7" }] }
+  ]}
+};
+const settleStat = settlementContext.settleStatMarket;
+assert.equal(settleStat({ market: "Toplam Korner", selection: "Üst", point: null }, statMatch, 1, 0, 1, 0), null,
+  "Çizgisi bulunmayan korner pazarı sonuçlandırılmamalı.");
+assert.equal(settleStat({ market: "Toplam Korner", selection: "Üst", point: 6.5 }, statMatch, 1, 0, 1, 0), true,
+  "Toplam korner 7 olduğunda 6.5 üst kazanmalı.");
+assert.equal(settleStat({ market: "Toplam Kart", selection: "Üst", point: 3.5 }, statMatch, 1, 0, 1, 0), false,
+  "Sarı kart toplamı 3 olduğunda 3.5 üst kaybetmeli.");
+assert.equal(settleStat({ market: "Toplam Ofsayt", selection: "Üst", point: 2.5 }, statMatch, 1, 0, 1, 0), true,
+  "Toplam ofsayt 3 olduğunda 2.5 üst kazanmalı.");
+assert.equal(settleStat({ market: "Toplam Şut", selection: "Üst", point: 15.5 }, statMatch, 1, 0, 1, 0), true,
+  "Toplam şut 16 olduğunda 15.5 üst kazanmalı.");
+assert.equal(settleStat({ market: "Ev Sahibi Korner", description: "Home FC", selection: "Üst", point: 3.5 }, statMatch, 1, 0, 1, 0), true,
+  "Takım bazlı korner pazarında yalnızca açıklamadaki takımın istatistiği kullanılmalı.");
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
