@@ -784,27 +784,8 @@
       }
     }
 
-    // Gerçek oranı eksik, eski veya hiç bulunmayan pazarlar için model-only
-    // tercih üret. Sağlıklı ve tam gerçek oran pazarı varsa gereksiz kopya ekleme.
-    for (const model of models) {
-      const def = definition(model);
-      if (!def || (num(model.samples) || 0) < DEFAULTS.minSamples) continue;
-      const fallbacks = buildModelOnlyMarkets(model, def);
-      for (const fallback of fallbacks) {
-        const expected = fallback.outcomeCount;
-        const hasUsableOdds = joined.some(item =>
-          item.market_key === fallback.market_key &&
-          sameNumber(item.point ?? null, fallback.point ?? null) &&
-          item.outcomes.length === expected &&
-          item.outcomes.every(outcome =>
-            num(outcome.odds) > 1 &&
-            probability(outcome.model_probability) !== null
-          ) &&
-          isFresh(item.updatedAt, DEFAULTS)
-        );
-        if (!hasUsableOdds) joined.push(fallback);
-      }
-    }
+    // Gerçek, güncel ve aynı maça ait oranla eşleşmeyen model pazarları
+    // seçim havuzuna alınmaz. Oransız tahmin, bahis önerisi değildir.
 
     return joined;
   }
@@ -1052,7 +1033,12 @@
     }
 
     if (market.modelOnly === true) {
-      return evaluateModelOnlyMarket(market, samples);
+      return {
+        pick: null,
+        preferred: null,
+        reason: "Gerçek ve güncel sağlayıcı oranı bulunamadı",
+        samples
+      };
     }
 
     if (
