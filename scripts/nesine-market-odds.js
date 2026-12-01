@@ -223,8 +223,8 @@ function buildMarketGroupIndex(filterData) {
 
 function cleanMarketName(value) {
   return String(value || "")
-    .replace(/\\s*\\(\\{\\{\\s*SOV\\s*\\}\\}\\)\\s*/gi, "")
-    .replace(/\\{\\{\\s*SOV\\s*\\}\\}/gi, "")
+    .replace(/\s*\(\{\{\s*SOV\s*\}\}\)\s*/gi, "")
+    .replace(/\{\{\s*SOV\s*\}\}/gi, "")
     .trim();
 }
 
