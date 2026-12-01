@@ -73,7 +73,23 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
     };
     const old = byKey.get(key);
     const quality = item => Number(item.htHomeGoals !== null) + Number(item.htAwayGoals !== null);
-    if (!old || quality(candidate) > quality(old)) byKey.set(key, candidate);
+    if (!old) {
+      byKey.set(key, candidate);
+    } else {
+      const preferred = quality(candidate) > quality(old) ? candidate : old;
+      const fallback = preferred === candidate ? old : candidate;
+      const statFields = [
+        "homeCorners","awayCorners","homeShots","awayShots","homeTarget","awayTarget",
+        "homeFouls","awayFouls","homeYellow","awayYellow","homeRed","awayRed",
+        "homeOffsides","awayOffsides","homeSaves","awaySaves","homeThrowIns","awayThrowIns"
+      ];
+      for (const field of statFields) {
+        if (preferred[field] === null || preferred[field] === undefined) {
+          preferred[field] = fallback[field] ?? null;
+        }
+      }
+      byKey.set(key, preferred);
+    }
   };
 
   for (const [leagueSlug, rows] of Object.entries(latest.stats_history || {})) {
@@ -118,8 +134,8 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
 function eventActual(marketKey, result) {
   const htHome = result.htHomeGoals;
   const htAway = result.htAwayGoals;
-  const secondHome = result.homeGoals - htHome;
-  const secondAway = result.awayGoals - htAway;
+  const secondHome = htHome === null ? null : result.homeGoals - htHome;
+  const secondAway = htAway === null ? null : result.awayGoals - htAway;
   const total = (a, b) => a === null || b === null ? null : a + b;
   const corners = total(result.homeCorners, result.awayCorners);
   const shots = total(result.homeShots, result.awayShots);
@@ -149,6 +165,8 @@ function eventActual(marketKey, result) {
     saves_over_45: [saves, 4.5], saves_over_55: [saves, 5.5], saves_over_65: [saves, 6.5],
     throw_ins_over_255: [throwIns, 25.5], throw_ins_over_295: [throwIns, 29.5]
   };
+  if (["btts_h1","btts_h2","both_halves_btts","first_half_home_goal","first_half_away_goal"].includes(marketKey) &&
+      (htHome === null || htAway === null)) return null;
   switch (marketKey) {
     case "btts_h1": return htHome > 0 && htAway > 0;
     case "btts_h2": return secondHome > 0 && secondAway > 0;
@@ -243,10 +261,6 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
     const result = resultById.get(String(fixture.id));
     if (!feature || !result) {
       rejected.missingFeature++;
-      continue;
-    }
-    if (result.htHomeGoals === null || result.htAwayGoals === null) {
-      rejected.missingHalfTimeResult++;
       continue;
     }
     const prediction = predictMarkets(feature, { minSamplesPerSignal, minLeaguePriorSamples });
