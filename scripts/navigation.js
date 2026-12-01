@@ -17,6 +17,25 @@
     if(!botPerformanceData.loadedAt) tasks.push(fetch("data/bot-performance-summary.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){botPerformanceData=data;botPerformanceData.loadedAt=Date.now();}}));
     await Promise.allSettled(tasks);
   }
+  function ensureBotSummary(){
+    if(botPerformanceData.loadedAt || botPerformanceData.loading)return;
+    botPerformanceData.loading=true;
+    fetch("data/bot-performance-summary.json",{cache:"no-cache"})
+      .then(response=>response.ok?response.json():null)
+      .then(data=>{
+        if(data){botPerformanceData=data;botPerformanceData.loadedAt=Date.now();}
+        else botPerformanceData.loading=false;
+        if(activeMainView==="bot" && selectedMatch===null)renderMatches();
+      })
+      .catch(error=>{botPerformanceData.loading=false;console.warn("Bot tahmin özeti yüklenemedi.",error);});
+  }
+  function picksForMatch(match){
+    const rows=(botPerformanceData.recent||[]).filter(row=>String(row.matchId)===String(match.id)&&row.status==="pending");
+    return rows.filter(row=>{
+      const rule=TahminselBetRules.identifyMarket({key:String(row.marketKey||"").replace(/^odds:/,""),name:row.market});
+      return rule && TahminselBetRules.normalizeSelection(row.selection,rule.type,match)!==null;
+    }).slice(0,3);
+  }
   function liveMatch(match){
     const status=String(match && match.status || "").toLowerCase();
     const source=String(match && (match.fixtureSource || match.sourceProvider) || "").toLowerCase();
@@ -28,10 +47,13 @@
     return rows.map(match=>{
       const live=liveMatch(match);
       const time=live ? String(match.status || "CANLI").toUpperCase() + (match.homeScore!==null && match.homeScore!==undefined ? " · "+match.homeScore+" - "+match.awayScore : "") : new Date(match.date).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
-      return '<button class="match" onclick="selectMatch(\''+safe(match.id)+'\')"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div></button>';
+      const picks=picksForMatch(match);
+      const picksHtml=picks.length?'<div class="match-prediction">'+picks.map(row=>safe(row.market)+': <b>'+safe(row.selection)+'</b>').join(' · ')+'</div>':'';
+      return '<button class="match" onclick="selectMatch(\''+safe(match.id)+'\')"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
     }).join("");
   }
   function renderMatches(){
+    ensureBotSummary();
     const all=getMatches();
     const live=all.filter(liveMatch).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
     const upcoming=all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
