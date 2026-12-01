@@ -91,7 +91,29 @@ function metricRow(row) {
     homeYellow: number(row.home_yellow),
     awayYellow: number(row.away_yellow),
     homeRed: number(row.home_red),
-    awayRed: number(row.away_red)
+    awayRed: number(row.away_red),
+    homeOffsides: number(row.home_offsides),
+    awayOffsides: number(row.away_offsides),
+    homeSaves: number(row.home_saves),
+    awaySaves: number(row.away_saves),
+    homePossession: number(row.home_possession),
+    awayPossession: number(row.away_possession),
+    homePasses: number(row.home_passes),
+    awayPasses: number(row.away_passes),
+    homeCrosses: number(row.home_crosses),
+    awayCrosses: number(row.away_crosses),
+    homeTackles: number(row.home_tackles),
+    awayTackles: number(row.away_tackles),
+    homeInterceptions: number(row.home_interceptions),
+    awayInterceptions: number(row.away_interceptions),
+    homeClearances: number(row.home_clearances),
+    awayClearances: number(row.away_clearances),
+    homeBlockedShots: number(row.home_blocked_shots),
+    awayBlockedShots: number(row.away_blocked_shots),
+    homeXg: number(row.home_xg),
+    awayXg: number(row.away_xg),
+    homeThrowIns: number(row.home_throwins),
+    awayThrowIns: number(row.away_throwins)
   };
 }
 
@@ -114,6 +136,30 @@ function toTeamRecord(match, isHome) {
   const foulsAgainst = isHome ? match.awayFouls : match.homeFouls;
   const yellow = isHome ? match.homeYellow : match.awayYellow;
   const red = isHome ? match.homeRed : match.awayRed;
+  const offsidesFor = isHome ? match.homeOffsides : match.awayOffsides;
+  const offsidesAgainst = isHome ? match.awayOffsides : match.homeOffsides;
+  const savesFor = isHome ? match.homeSaves : match.awaySaves;
+  const savesAgainst = isHome ? match.awaySaves : match.homeSaves;
+  const possession = isHome ? match.homePossession : match.awayPossession;
+  const passesFor = isHome ? match.homePasses : match.awayPasses;
+  const crossesFor = isHome ? match.homeCrosses : match.awayCrosses;
+  const tacklesFor = isHome ? match.homeTackles : match.awayTackles;
+  const interceptionsFor = isHome ? match.homeInterceptions : match.awayInterceptions;
+  const clearancesFor = isHome ? match.homeClearances : match.awayClearances;
+  const blockedShotsFor = isHome ? match.homeBlockedShots : match.awayBlockedShots;
+  const xgFor = isHome ? match.homeXg : match.awayXg;
+  const throwInsFor = isHome ? match.homeThrowIns : match.awayThrowIns;
+  const totalCorners = match.homeCorners !== null && match.awayCorners !== null ? match.homeCorners + match.awayCorners : null;
+  const totalShots = match.homeShots !== null && match.awayShots !== null ? match.homeShots + match.awayShots : null;
+  const totalTarget = match.homeTarget !== null && match.awayTarget !== null ? match.homeTarget + match.awayTarget : null;
+  const totalFouls = match.homeFouls !== null && match.awayFouls !== null ? match.homeFouls + match.awayFouls : null;
+  const totalYellow = match.homeYellow !== null && match.awayYellow !== null ? match.homeYellow + match.awayYellow : null;
+  const totalRed = match.homeRed !== null && match.awayRed !== null ? match.homeRed + match.awayRed : null;
+  const totalOffsides = match.homeOffsides !== null && match.awayOffsides !== null ? match.homeOffsides + match.awayOffsides : null;
+  const totalSaves = match.homeSaves !== null && match.awaySaves !== null ? match.homeSaves + match.awaySaves : null;
+  const totalThrowIns = match.homeThrowIns !== null && match.awayThrowIns !== null ? match.homeThrowIns + match.awayThrowIns : null;
+  const cardsFor = yellow !== null && red !== null ? yellow + red : null;
+  const totalCards = totalYellow !== null && totalRed !== null ? totalYellow + totalRed : null;
 
   return {
     dateMs: match.dateMs,
@@ -126,7 +172,39 @@ function toTeamRecord(match, isHome) {
     corners1For, corners1Against,
     corners2For, corners2Against,
     shotsFor, shotsAgainst, targetFor, targetAgainst,
-    foulsFor, foulsAgainst, yellow, red,
+    foulsFor, foulsAgainst, yellow, red, cardsFor,
+    offsidesFor, offsidesAgainst, savesFor, savesAgainst, possession,
+    passesFor, crossesFor, tacklesFor, interceptionsFor, clearancesFor,
+    blockedShotsFor, xgFor, throwInsFor,
+    totalCorners, totalShots, totalTarget, totalFouls, totalYellow, totalRed,
+    totalCards, totalOffsides, totalSaves, totalThrowIns,
+    cornersOver75: totalCorners !== null ? totalCorners > 7.5 : null,
+    cornersOver85: totalCorners !== null ? totalCorners > 8.5 : null,
+    cornersOver95: totalCorners !== null ? totalCorners > 9.5 : null,
+    cornersOver105: totalCorners !== null ? totalCorners > 10.5 : null,
+    shotsOver215: totalShots !== null ? totalShots > 21.5 : null,
+    shotsOver235: totalShots !== null ? totalShots > 23.5 : null,
+    shotsOver255: totalShots !== null ? totalShots > 25.5 : null,
+    targetOver75: totalTarget !== null ? totalTarget > 7.5 : null,
+    targetOver85: totalTarget !== null ? totalTarget > 8.5 : null,
+    targetOver95: totalTarget !== null ? totalTarget > 9.5 : null,
+    foulsOver215: totalFouls !== null ? totalFouls > 21.5 : null,
+    foulsOver235: totalFouls !== null ? totalFouls > 23.5 : null,
+    foulsOver255: totalFouls !== null ? totalFouls > 25.5 : null,
+    cardsOver25: totalCards !== null ? totalCards > 2.5 : null,
+    cardsOver35: totalCards !== null ? totalCards > 3.5 : null,
+    cardsOver45: totalCards !== null ? totalCards > 4.5 : null,
+    yellowOver25: totalYellow !== null ? totalYellow > 2.5 : null,
+    yellowOver35: totalYellow !== null ? totalYellow > 3.5 : null,
+    yellowOver45: totalYellow !== null ? totalYellow > 4.5 : null,
+    offsidesOver15: totalOffsides !== null ? totalOffsides > 1.5 : null,
+    offsidesOver25: totalOffsides !== null ? totalOffsides > 2.5 : null,
+    offsidesOver35: totalOffsides !== null ? totalOffsides > 3.5 : null,
+    savesOver45: totalSaves !== null ? totalSaves > 4.5 : null,
+    savesOver55: totalSaves !== null ? totalSaves > 5.5 : null,
+    savesOver65: totalSaves !== null ? totalSaves > 6.5 : null,
+    throwInsOver255: totalThrowIns !== null ? totalThrowIns > 25.5 : null,
+    throwInsOver295: totalThrowIns !== null ? totalThrowIns > 29.5 : null,
     points: gf === null || ga === null ? null : gf > ga ? 3 : gf === ga ? 1 : 0,
     win: gf !== null && ga !== null ? gf > ga : null,
     draw: gf !== null && ga !== null ? gf === ga : null,
@@ -164,14 +242,23 @@ const AVERAGE_FIELDS = [
   "gf", "ga", "htFor", "htAgainst", "secondFor", "secondAgainst",
   "cornersFor", "cornersAgainst", "corners1For", "corners1Against",
   "corners2For", "corners2Against", "shotsFor", "shotsAgainst",
-  "targetFor", "targetAgainst", "foulsFor", "foulsAgainst", "yellow", "red",
-  "totalGoals", "totalCorners"
+  "targetFor", "targetAgainst", "foulsFor", "foulsAgainst", "yellow", "red", "cardsFor",
+  "offsidesFor", "offsidesAgainst", "savesFor", "savesAgainst", "possession",
+  "passesFor", "crossesFor", "tacklesFor", "interceptionsFor", "clearancesFor",
+  "blockedShotsFor", "xgFor", "throwInsFor",
+  "totalGoals", "totalCorners", "totalShots", "totalTarget", "totalFouls",
+  "totalYellow", "totalRed", "totalCards", "totalOffsides", "totalSaves", "totalThrowIns"
 ];
 const RATE_FIELDS = [
   "win", "draw", "loss", "btts", "btts1H", "btts2H", "bothHalvesBtts",
   "firstHalfScored", "firstHalfConceded", "secondHalfScored", "secondHalfConceded",
   "scored", "failedToScore", "cleanSheet", "firstHalfOver05", "secondHalfOver05",
-  "over15", "over25", "over35", "over45", "over55", "sixPlusGoals", "cornersOver75", "cornersOver85"
+  "over15", "over25", "over35", "over45", "over55", "sixPlusGoals",
+  "cornersOver75", "cornersOver85", "cornersOver95", "cornersOver105",
+  "shotsOver215", "shotsOver235", "shotsOver255", "targetOver75", "targetOver85", "targetOver95",
+  "foulsOver215", "foulsOver235", "foulsOver255", "cardsOver25", "cardsOver35", "cardsOver45",
+  "yellowOver25", "yellowOver35", "yellowOver45", "offsidesOver15", "offsidesOver25", "offsidesOver35",
+  "savesOver45", "savesOver55", "savesOver65", "throwInsOver255", "throwInsOver295"
 ];
 
 function average(values) {
