@@ -35,6 +35,9 @@ function resultFor(marketKey, selection, score) {
   };
 
   if (key === "both_halves_btts") {
+    // Binary "Her iki yarıda KG var/yok" forecasts coexist with the
+    // four-way Var/Var, Var/Yok, Yok/Var, Yok/Yok market.
+    if (yes || no) return actual.both_halves_btts === yes;
     const parts = String(selection || "").trim().toLowerCase()
       .split(/\s*(?:\/|&|\+|_)\s*|\s+ve\s+/)
       .map(normalize).filter(Boolean);
