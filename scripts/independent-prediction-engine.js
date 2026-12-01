@@ -127,12 +127,6 @@ const MARKET_DEFINITIONS = [
   { key: "away_throw_ins_over_145", label: "Deplasman Taç 14.5 Üst", signals: [["away", "throwInsForOver145"]], prior: "throwInsForOver145" },
   { key: "away_throw_ins_over_165", label: "Deplasman Taç 16.5 Üst", signals: [["away", "throwInsForOver165"]], prior: "throwInsForOver165" },
 
-  { key: "home_throw_ins_over_125", label: "Ev Sahibi Taç 12.5 Üst", signals: [["home", "throwInsForOver125"]], prior: "throwInsForOver125" },
-  { key: "home_throw_ins_over_145", label: "Ev Sahibi Taç 14.5 Üst", signals: [["home", "throwInsForOver145"]], prior: "throwInsForOver145" },
-  { key: "home_throw_ins_over_165", label: "Ev Sahibi Taç 16.5 Üst", signals: [["home", "throwInsForOver165"]], prior: "throwInsForOver165" },
-  { key: "away_throw_ins_over_125", label: "Deplasman Taç 12.5 Üst", signals: [["away", "throwInsForOver125"]], prior: "throwInsForOver125" },
-  { key: "away_throw_ins_over_145", label: "Deplasman Taç 14.5 Üst", signals: [["away", "throwInsForOver145"]], prior: "throwInsForOver145" },
-  { key: "away_throw_ins_over_165", label: "Deplasman Taç 16.5 Üst", signals: [["away", "throwInsForOver165"]], prior: "throwInsForOver165" },
 ];
 
 function validRate(value) {
@@ -177,9 +171,6 @@ function getRate(profile, metric, minimumSamples = 3) {
 function getAverage(profile, metric, minimumSamples = 3) {
   if (!profile) return null;
   const sources = [
-    { key: "venueLast10", weight: 0.5 },
-    { key: "last5", weight: 0.3 },
-    { key: "last10", weight: 0.2 }
   ];
   const usable = sources.map(source => {
     const summary = profile[source.key];
