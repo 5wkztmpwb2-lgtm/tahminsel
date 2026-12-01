@@ -455,6 +455,8 @@ module.exports = {
   metricRow,
   toTeamRecord,
   summarize,
+  buildTeamIndex,
+  teamProfile,
   buildLeagueBaseline,
   buildEloRating,
   buildFeatures
