@@ -83,8 +83,9 @@
       return null;
     }
     if(type==="doublechance"){
-      const aliases={"1x":"1x","x1":"1x","12":"12","21":"12","x2":"x2","2x":"x2","1-0":"1x","0-1":"1x","1-2":"12","2-1":"12","0-2":"x2","2-0":"x2","1ve0":"1x","0ve1":"1x","1ve2":"12","2ve1":"12","0ve2":"x2","2ve0":"x2"};
-      return aliases[compact]||null;
+      const value=compact.replace(/^(cs|cifte sans)/,"");
+      const aliases={"1x":"1x","x1":"1x","12":"12","21":"12","x2":"x2","2x":"x2","1-0":"1x","0-1":"1x","1-2":"12","2-1":"12","0-2":"x2","2-0":"x2","x-2":"x2","2-x":"x2","1-x":"1x","x-1":"1x","1ve0":"1x","0ve1":"1x","1ve2":"12","2ve1":"12","0ve2":"x2","2ve0":"x2"};
+      return aliases[value]||null;
     }
     if(type==="binary"){
       if(["var","yes","evet","y"].includes(raw))return "yes";
