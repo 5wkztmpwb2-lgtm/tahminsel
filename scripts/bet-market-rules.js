@@ -191,6 +191,7 @@
     }
     return Object.entries(totals).map(([key,probability])=>({
       name:({yes_yes:"Var/Var",yes_no:"Var/Yok",no_yes:"Yok/Var",no_no:"Yok/Yok"})[key],
+      p:probability,
       probability
     }));
   }
