@@ -244,6 +244,69 @@ function validatePositiveSelection(candidates, dataset, trainingShare = 0.7) {
   };
 }
 
+
+function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7) {
+  const splitCandidate = Math.max(1, Math.min(dataset.fixtures.length - 1,
+    Math.floor(dataset.fixtures.length * trainingShare)));
+  const holdoutDay = String(dataset.fixtures[splitCandidate]?.date || "").slice(0, 10);
+  const splitIndex = Math.max(1, dataset.fixtures.findIndex(row =>
+    String(row.date || "").slice(0, 10) >= holdoutDay
+  ));
+  const trainingIds = new Set(dataset.fixtures.slice(0, splitIndex).map(row => row.key));
+  const holdoutIds = new Set(dataset.fixtures.slice(splitIndex).map(row => row.key));
+  const brier = rows => rows.length
+    ? rows.reduce((sum, row) => sum + Math.pow(row.probability - Number(row.actual), 2), 0) / rows.length
+    : null;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const markets = {};
+  for (const marketKey of [...new Set(candidates.map(row => row.marketKey))]) {
+    const train = candidates.filter(row => row.marketKey === marketKey && trainingIds.has(row.fixtureKey));
+    const holdout = candidates.filter(row => row.marketKey === marketKey && holdoutIds.has(row.fixtureKey));
+    if (train.length < 30 || holdout.length < 30) {
+      markets[marketKey] = { trainingCandidates: train.length, holdoutCandidates: holdout.length, status: "insufficient_sample" };
+      continue;
+    }
+    const meanP = train.reduce((sum, row) => sum + row.probability, 0) / train.length;
+    const meanY = train.reduce((sum, row) => sum + Number(row.actual), 0) / train.length;
+    const variance = train.reduce((sum, row) => sum + Math.pow(row.probability - meanP, 2), 0);
+    const covariance = train.reduce((sum, row) =>
+      sum + (row.probability - meanP) * (Number(row.actual) - meanY), 0);
+    const slope = variance > 1e-9 ? Math.max(0.05, Math.min(3, covariance / variance)) : 1;
+    const intercept = meanY - slope * meanP;
+    const calibrated = holdout.map(row => ({
+      ...row,
+      probability: clamp(intercept + slope * row.probability)
+    }));
+    const trainingBaseRate = meanY;
+    const holdoutBaseRate = holdout.reduce((sum, row) => sum + Number(row.actual), 0) / holdout.length;
+    const baselineBrier = holdout.reduce((sum, row) =>
+      sum + Math.pow(trainingBaseRate - Number(row.actual), 2), 0) / holdout.length;
+    const rawBrier = brier(holdout);
+    const calibratedBrier = brier(calibrated);
+    markets[marketKey] = {
+      trainingCandidates: train.length,
+      holdoutCandidates: holdout.length,
+      trainingBaseRate: Number((trainingBaseRate * 100).toFixed(2)),
+      holdoutBaseRate: Number((holdoutBaseRate * 100).toFixed(2)),
+      calibration: { intercept: Number(intercept.toFixed(4)), slope: Number(slope.toFixed(4)) },
+      rawHoldoutBrier: Number(rawBrier.toFixed(5)),
+      calibratedHoldoutBrier: Number(calibratedBrier.toFixed(5)),
+      trainingRateBaselineBrier: Number(baselineBrier.toFixed(5)),
+      improvementVsRaw: Number((rawBrier - calibratedBrier).toFixed(5)),
+      improvementVsBaseline: Number((baselineBrier - calibratedBrier).toFixed(5)),
+      status: calibratedBrier < rawBrier && calibratedBrier < baselineBrier
+        ? "calibration_improves_holdout" : "not_yet_better_than_baseline"
+    };
+  }
+  return {
+    method: "linear probability calibration fitted on first 70% chronological training set; evaluated on final 30% holdout",
+    trainingShare,
+    trainingEnd: dataset.fixtures[splitIndex - 1]?.date || null,
+    holdoutStart: dataset.fixtures[splitIndex]?.date || null,
+    markets
+  };
+}
+
 function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeaguePriorSamples) {
   const resultById = new Map(dataset.results.map(row => [row.matchId, row]));
   const forecasts = [];
@@ -330,7 +393,8 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
     },
     overall,
     byLeague,
-    positiveSelectionValidation: validatePositiveSelection(positiveCandidates, dataset)
+    positiveSelectionValidation: validatePositiveSelection(positiveCandidates, dataset),
+    probabilityCalibrationValidation: validateProbabilityCalibration(positiveCandidates, dataset)
   };
 }
 
@@ -396,6 +460,7 @@ function run() {
     totals: report.overall.totals,
     markets: report.overall.markets,
     positiveSelectionValidation: report.positiveSelectionValidation,
+    probabilityCalibrationValidation: report.probabilityCalibrationValidation,
     output: "data/independent-bot-backtest-report.json"
   }, null, 2));
   return report;
