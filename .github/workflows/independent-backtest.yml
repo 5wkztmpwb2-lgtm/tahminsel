@@ -26,8 +26,6 @@ jobs:
         run: node scripts/test-backtest-bot.js
       - name: Test exact independent prediction engine replay
         run: node scripts/test-backtest-independent-predictions.js
-      - name: Run baseline walk-forward backtest
-        run: node scripts/backtest-bot.js
       - name: Run exact independent engine walk-forward backtest
         run: node scripts/backtest-independent-predictions.js
       - name: Upload report
@@ -35,6 +33,5 @@ jobs:
         with:
           name: tahminsel-backtest-report
           path: |
-            data/backtest-report.json
             data/independent-bot-backtest-report.json
           if-no-files-found: error
