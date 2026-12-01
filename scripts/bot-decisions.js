@@ -139,6 +139,11 @@
         keys: ["btts_h1"],
         type: "binary"
       },
+      "model ilk yari sonucu ve karsilikli gol": {
+        key: "first_half_result_btts",
+        keys: ["first_half_result_btts"],
+        type: "firsthalfcombo"
+      },
       "model ikinci yari karsilikli gol": {
         key: "btts_h2",
         keys: ["btts_h2"],
@@ -307,6 +312,7 @@
   }
 
   function modelSide(outcome, type, match) {
+    if (type === "firsthalfcombo") return betRules ? betRules.normalizeSelection(outcome.name, "firstHalfCombo", match) : null;
     if (type === "combo") {
       const value = normalize(outcome.name).replace(/\s+/g, "");
       const aliases = {
@@ -526,7 +532,7 @@
 
         for (const book of result.bookmakers || []) {
           for (const realMarket of book.markets || []) {
-            if (!acceptedKeys.includes(realMarket.key)) continue;
+            if (!acceptedKeys.includes(realMarket.key) && betRules?.identifyMarket(realMarket)?.key !== def.key) continue;
 
             if (def.type === "correctscore") {
               const joinedMarket = joinCorrectScoreMarket(
@@ -678,7 +684,7 @@
         for (const realMarket of book.markets || []) {
           const recognizedModel = models.some(model => {
             const def = definition(model);
-            return def && (def.keys || [def.key]).includes(realMarket.key);
+            return def && ((def.keys || [def.key]).includes(realMarket.key) || betRules?.identifyMarket(realMarket)?.key === def.key);
           });
           if (recognizedModel) continue;
           // Tanımı ve sonuçlandırma kuralı doğrulanmayan sağlayıcı pazarları bot seçimine alınmaz.
