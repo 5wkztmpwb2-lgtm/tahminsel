@@ -45,7 +45,7 @@ const typeOf = row => couponEngine.classify({market:row.market,market_key:row.ma
 const picks = type => rows.filter(row=>typeOf(row)===type);
 assert.ok(picks("first_half_btts").some(row=>row.selection==="Var"), "first-half BTTS Var outcome must map");
 console.log("BOTH_HALVES_DEBUG", rows.filter(row=>String(row.market||"").includes("Yarı ve")).map(row=>({market:row.market,selection:row.selection,marketKey:row.marketKey,type:typeOf(row)})));
-assert.ok(picks("both_halves_btts").some(row=>row.selection==="Var"), "both-halves Evet/Evet outcome must map");
+assert.ok(picks("both_halves_btts").some(row=>row.selection==="Evet / Evet"), "both-halves Evet/Evet outcome must map");
 assert.ok(picks("first_half_goal_1_2").some(row=>row.market.startsWith("Ev Sahibi")&&row.selection==="Var"), "home first-half goal market must map");
 assert.ok(picks("first_half_goal_1_2").some(row=>row.market.startsWith("Deplasman")&&row.selection==="Var"), "away first-half goal market must map");
 assert.equal(picks("iyms").length,9,"all nine HT/FT odds selections must map");
