@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {getIstanbulDayWindow}=require("./istanbul-day-window.js");
+const beforeMidnight=getIstanbulDayWindow(new Date("2026-12-01T20:59:59.000Z"));
+assert.equal(beforeMidnight.date,"2026-12-01");
+assert.equal(new Date(beforeMidnight.start).toISOString(),"2026-11-30T21:00:00.000Z");
+assert.equal(new Date(beforeMidnight.end).toISOString(),"2026-12-01T21:00:00.000Z");
+const atMidnight=getIstanbulDayWindow(new Date("2026-12-01T21:00:00.000Z"));
+assert.equal(atMidnight.date,"2026-12-02","Türkiye yerel gece yarısı yeni güne geçmeli.");
+assert.equal(atMidnight.start,beforeMidnight.end,"Ardışık gün aralıkları bitişik olmalı.");
+const source=require("node:fs").readFileSync("scripts/update-bot-performance.js","utf8");
+assert.match(source,/getIstanbulDayWindow/,"Bot tahmin paketi Türkiye yerel gün aralığını kullanmalı.");
+assert.match(source,/kickoffMs>=tomorrowStart/,"Yarının maçları bugünkü bot paketine girmemeli.");
+assert.doesNotMatch(source,/upcomingPicksCutoff\+30\*24\*60\*60\*1000/,"Bot paketi 30 günlük gereksiz veriyi yüklememeli.");
+console.log("Türkiye yerel günlük bot tahmin paketi testleri başarılı.");

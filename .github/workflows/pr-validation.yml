@@ -31,6 +31,8 @@ jobs:
         run: node scripts/test-generate-coupons.js
       - name: Bot arayüz eşleştirme testleri
         run: node scripts/test-bot-ui.js
+      - name: Türkiye yerel günlük bot tahmin aralığı
+        run: node scripts/test-istanbul-day-window.js
       - name: Maçkolik canlı fikstür ve yinelenen kimlik testleri
         run: node scripts/test-mackolik-fixtures.js
       - name: Yinelenen maç onarım betiği sözdizimi
