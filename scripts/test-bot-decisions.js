@@ -789,10 +789,7 @@ const genericMarket = Bot.joinModelAndOdds([], {
     }]
   }]
 }, match);
-assert.equal(genericMarket.length, 1);
-assert.equal(genericMarket[0].marketOddsFallback, true);
-assert.equal(genericMarket[0].sourceProvider, "Nesine");
-assert.ok(Bot.analyzeMarkets(genericMarket)[0].pick);
+assert.equal(genericMarket.length, 0, "Anlamı ve sonuçlandırma kuralı tanımlanmayan pazar bot tercihi üretmemeli.");
 
 // 20. Bilinen maç sonucu pazarı model yokken de takım isimleriyle eşleşmeli.
 const genericResult = Bot.joinModelAndOdds([], {
@@ -836,10 +833,7 @@ const oneSidedGeneric = Bot.joinModelAndOdds([], {
     }]
   }]
 }, match);
-assert.equal(oneSidedGeneric.length, 1);
-assert.equal(oneSidedGeneric[0].marketOddsFallback, true);
-assert.equal(oneSidedGeneric[0].outcomes[0].model_probability, 50);
-assert.equal(Bot.analyzeMarkets(oneSidedGeneric)[0].pick, null, "Tek taraflı pazarın karşı sonucu yoksa bot kupon seçimi üretmemeli.");
+assert.equal(oneSidedGeneric.length, 0, "Tanımsız ve tek taraflı pazar bot tercihi üretmemeli.");
 
 // 22. Aynı pazar farklı sağlayıcılarda ayrı kararlar olarak kalmalı.
 const splitSources = Bot.joinModelAndOdds([], {
@@ -888,3 +882,16 @@ assert.equal(alternateLeaguePick[0].sourceProvider, "Nesine");
 
 console.log("BAŞARILI: 30 bot kontrolü tamamlandı.");
 
+
+
+// 23. Merkezi bahis sözlüğü İY/MS'nin dokuz yönünü doğru ayırmalı.
+const BetRules = require("./bet-market-rules.js");
+const iymsRule = BetRules.identifyMarket({key:"halftime_fulltime",name:"İY/MS"});
+assert.ok(iymsRule);
+assert.equal(iymsRule.type,"combo");
+assert.equal(BetRules.normalizeSelection("2/1","combo"),"21");
+assert.equal(BetRules.normalizeSelection("X/X","combo"),"xx");
+assert.equal(BetRules.validateOutcomes(iymsRule,["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"].map(name=>({name})),match),true);
+assert.equal(BetRules.identifyMarket({key:"nesine_market_863",name:"Nesine Pazarı 863"}),null,"Tanımsız pazar adı eşleştirilmemeli.");
+assert.equal(BetRules.identifyMarket({key:"bilyoner_odd_99",name:"Bilyoner Pazarı 99"}),null,"Bilyoner'in jenerik pazar adı tahmin üretmemeli.");
+assert.equal(BetRules.normalizeSelection("2 ve Var","firstHalfCombo"),"2_yes");
