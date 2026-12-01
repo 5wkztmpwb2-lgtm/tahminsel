@@ -30,6 +30,7 @@ const statMetrics = {
   shotsOver215: 65,
   shotsOver235: 55,
   shotsOver255: 45,
+  shotsForOver85: 75, shotsForOver105: 60, shotsForOver125: 45,
   targetOver75: 60,
   targetOver85: 50,
   targetOver95: 40,
@@ -123,6 +124,10 @@ for (const key of [
   "away_saves_over_15","away_saves_over_25","away_saves_over_35"
 ]) assert.ok(result.markets.some(row => row.marketKey === key));
 assert.ok(result.markets.some(row => row.marketKey === "shots_over_235"));
+for (const key of [
+  "home_shots_over_85","home_shots_over_105","home_shots_over_125",
+  "away_shots_over_85","away_shots_over_105","away_shots_over_125"
+]) assert.ok(result.markets.some(row => row.marketKey === key));
 assert.ok(result.markets.some(row => row.marketKey === "throw_ins_over_255"));
 const missingTeamThrowMarkets = [
   "home_throw_ins_over_125","home_throw_ins_over_145","home_throw_ins_over_165",
