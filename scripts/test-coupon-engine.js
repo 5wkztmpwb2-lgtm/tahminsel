@@ -162,6 +162,8 @@ console.log("Tahminsel kupon motoru testleri başarılı.");
 assert.equal(engine.classify(decision("Model · İlk Yarı Sonucu ve Karşılıklı Gol","first_half_result_btts","1 ve Var")), "first_half_result_btts");
 assert.equal(engine.classify(decision("Model · İlk Yarı Sonucu ve Karşılıklı Gol","first_half_result_btts","2 ve Yok")), "first_half_result_btts");
 assert.equal(engine.allowedCouponSelection("first_half_result_btts","2 ve Var"), true);
+assert.equal(engine.classify(decision("İlk Yarı Sonucu ve Karşılıklı Gol","first_half_result_btts","1.Y 2 ve Var")), "first_half_result_btts");
+assert.equal(engine.allowedCouponSelection("first_half_result_btts","1.Y 2 ve Var"), true);
 assert.equal(engine.allowedCouponSelection("first_half_result_btts","3 ve Var"), false);
 
 
