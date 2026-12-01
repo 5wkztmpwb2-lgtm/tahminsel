@@ -50,5 +50,13 @@ for (const key of [
 }
 assert.equal(report.overall.rejected.postKickoff, 0);
 assert.equal(report.rejected.missingHalfTimeResult, 0);
+assert.equal(report.audit.postKickoffForecasts, 0);
+assert.equal(report.audit.forecastsCreatedBeforeKickoff, report.coverage.forecasts);
+
+// Default report compares three minimum-history thresholds using the same engine.
+const scenarios = runHistoricalBacktest({ latest, archive: { matches: [] } });
+assert.deepEqual(Object.keys(scenarios.scenarios), ["3", "5", "10"]);
+assert.equal(scenarios.configuration.primaryMinSamplesPerSignal, 3);
+assert.equal(scenarios.audit.postKickoffForecasts, 0);
 
 console.log("BAŞARILI: gerçek tahmin motoru kronolojik geçmiş maç testi geçti.");
