@@ -26,7 +26,12 @@
     {key:"correct_score_h1",name:"İlk Yarı Doğru Skor",type:"score",meaning:"İlk yarı sonunda iki takımın gol sayısının tam olarak tahmin edilmesi."},
     {key:"first_half_result_btts",name:"İlk Yarı Sonucu ve Karşılıklı Gol",type:"firstHalfCombo",meaning:"İlk yarı sonucu ve ilk yarıda iki takımın da gol atması/atmaması birlikte değerlendirilir."},
     {key:"first_half_home_goal",name:"İlk Yarı Ev Sahibi Golü",type:"binary",meaning:"Ev sahibi takımın ilk yarıda en az bir gol atması."},
-    {key:"first_half_away_goal",name:"İlk Yarı Deplasman Golü",type:"binary",meaning:"Deplasman takımının ilk yarıda en az bir gol atması."}
+    {key:"first_half_away_goal",name:"İlk Yarı Deplasman Golü",type:"binary",meaning:"Deplasman takımının ilk yarıda en az bir gol atması."},
+    {key:"home_team_total_goals",name:"Ev Sahibi Toplam Gol",type:"total",meaning:"Yalnızca ev sahibi takımın normal sürede attığı gol sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"away_team_total_goals",name:"Deplasman Toplam Gol",type:"total",meaning:"Yalnızca deplasman takımının normal sürede attığı gol sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"most_goals_half",name:"En Çok Gol Atılan Yarı",type:"halfComparison",meaning:"İlk yarı ve ikinci yarıda atılan gol sayıları karşılaştırılır; eşitlik ayrı seçenektir."},
+    {key:"first_goal",name:"İlk Golü Atan Takım",type:"firstGoal",meaning:"Maçta ilk golü atan taraf veya maçta gol olmaması seçilir."},
+    {key:"odd_even_goals",name:"Toplam Gol Tek/Çift",type:"oddEven",meaning:"Normal sürede atılan toplam gol sayısının tek veya çift olması."}
   ];
   const KEY_ALIASES={
     "h2h_3_way":["h2h_3_way"],"h2h_3_way_h1":["h2h_3_way_h1"],"h2h_3_way_h2":["h2h_3_way_h2"],
@@ -42,6 +47,9 @@
   }
   function normalizeSelection(value,type,match){
     const raw=normalize(value),compact=raw.replace(/\s+/g,"");
+    if(type==="halfComparison"){if(/^(1\.y|ilk yari|first half|iy)$/.test(raw))return "first";if(/^(2\.y|ikinci yari|second half|2y)$/.test(raw))return "second";if(/^(esit|equal|tie|beraberlik|x)$/.test(raw))return "tie";return null;}
+    if(type==="firstGoal"){if(["1","home","ev sahibi"].includes(raw)||normalize(match?.home)===raw)return "1";if(["2","away","deplasman"].includes(raw)||normalize(match?.away)===raw)return "2";if(["no goal","gol yok","gol olmaz","none"].includes(raw))return "none";return null;}
+    if(type==="oddEven"){if(["tek","odd"].includes(raw))return "odd";if(["cift","even"].includes(raw))return "even";return null;}
     if(type==="combo"){
       const aliases={"homehome":"11","homedraw":"1x","homeaway":"12","drawhome":"x1","drawdraw":"xx","drawaway":"x2","awayhome":"21","awaydraw":"2x","awayaway":"22","1/1":"11","1/x":"1x","1/2":"12","x/1":"x1","x/x":"xx","x/2":"x2","2/1":"21","2/x":"2x","2/2":"22"};
       return aliases[compact]||compact;
@@ -112,6 +120,9 @@
     if(rule.type==="binary")return rows.length===2&&unique.size===2&&unique.has("yes")&&unique.has("no");
     if(rule.type==="total")return rows.length===2&&unique.size===2&&unique.has("over")&&unique.has("under");
     if(rule.type==="firstHalfCombo")return rows.length===6&&unique.size===6&&["1_yes","1_no","x_yes","x_no","2_yes","2_no"].every(value=>unique.has(value));
+    if(rule.type==="halfComparison")return rows.length===3&&unique.size===3&&["first","second","tie"].every(value=>unique.has(value));
+    if(rule.type==="firstGoal")return rows.length===3&&unique.size===3&&["1","2","none"].every(value=>unique.has(value));
+    if(rule.type==="oddEven")return rows.length===2&&unique.size===2&&["odd","even"].every(value=>unique.has(value));
     return false;
   }
   function buildFirstHalfComboOutcomes(cells){
