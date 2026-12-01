@@ -207,6 +207,8 @@
     if(/kale vurusu/.test(name))return DEFINITIONS.find(x=>x.key==="total_goal_kicks");
     if(/kurtaris/.test(name))return DEFINITIONS.find(x=>x.key==="goalkeeper_saves");
     if(/penalti/.test(name))return DEFINITIONS.find(x=>x.key==="penalty_awarded");
+    const byName=DEFINITIONS.find(item=>normalize(item.name)===name);
+    if(byName)return byName;
     const byKey=DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key));
     if(byKey)return byKey;
     if(!name)return null;
