@@ -104,7 +104,7 @@ function oddsPicksFor(match){
      const normalizedMarketName=clean(marketName);
      const isHomeFirstHalfGoals=/evsahibi1yari|home1sthalf|ilkyarigolvar1/.test(normalizedMarketName);
      const isAwayFirstHalfGoals=/deplasman1yari|away1sthalf|ilkyarigolvar2/.test(normalizedMarketName);
-     const isBothHalvesBtts=/1yarive2yari(da)?karsilikligol|herikiyari(da)?(karsilikligol|kg)|bothhalvesbtts/.test(normalizedMarketName);
+     const isBothHalvesBtts=/1yarive2yari(da)?karsilikligol|herikiyari(da)?(karsilikligol|kg)|bothhalvesbtts|bothteamstoscoreinbothhalves|bothhalvesbothteams/.test(normalizedMarketName);
      if(isHomeFirstHalfGoals||isAwayFirstHalfGoals){
       if(/^(ust|over)/.test(normalizedName))selection="Var";
       else if(/^(alt|under)/.test(normalizedName))selection="Yok";
