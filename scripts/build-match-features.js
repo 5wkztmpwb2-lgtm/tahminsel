@@ -554,10 +554,14 @@ function buildLeagueContext(leagueSlug, historyByLeague, archive) {
     else {
       const old = dedupe.get(key);
       const quality = item => [
-        number(item.ht_home), number(item.ht_away),
-        number(item.home_corners), number(item.away_corners),
-        number(item.home_shots), number(item.away_shots)
-      ].filter(value => value !== null).length;
+        "ht_home","ht_away","home_corners","away_corners","home_shots","away_shots",
+        "home_target","away_target","home_fouls","away_fouls","home_yellow","away_yellow",
+        "home_red","away_red","home_offsides","away_offsides","home_saves","away_saves",
+        "home_possession","away_possession","home_passes","away_passes","home_crosses","away_crosses",
+        "home_tackles","away_tackles","home_interceptions","away_interceptions",
+        "home_clearances","away_clearances","home_blocked_shots","away_blocked_shots",
+        "home_xg","away_xg","home_throwins","away_throwins"
+      ].filter(field => number(item[field]) !== null).length;
       if (quality(row) > quality(old)) dedupe.set(key, row);
     }
   }
