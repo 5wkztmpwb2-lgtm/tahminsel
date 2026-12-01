@@ -10,6 +10,8 @@ on:
       - "data/bsd-stats-attempts.json"
       - "scripts/update-data.js"
       - "scripts/mackolik-fixtures.js"
+      - "scripts/repair-duplicate-fixture-ids.js"
+      - "scripts/build-client-data.js"
       - "scripts/merge-bsd-fixtures.js"
       - "scripts/enrich-bsd-league-stats.js"
       - "scripts/build-match-features.js"
@@ -80,6 +82,8 @@ jobs:
 
       - name: Bot tercihlerini ve başarı sonuçlarını oyuncu verileriyle yenile
         run: node scripts/update-bot-performance.js
+      - name: Arşiv ve fikstürlerdeki yinelenen maçları temizle
+        run: node scripts/dedupe-latest-matches.js
 
       - name: Yinelenen maç kimliklerini onar
         run: node scripts/repair-duplicate-fixture-ids.js
