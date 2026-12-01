@@ -154,7 +154,8 @@ assert.match(html, /players\[0\]\.name/, "Oyuncu pazarında en üst sıradaki te
 assert.match(html, /OYUNCU SON SEÇİMLERİ/, "Oyuncu seçimleri bot sekmesinde ayrı gösterilmeli.");
 assert.doesNotMatch(html, /Yüzdeler yalnızca yeterli kadro|probabilityLabel = hasProbability|Yüzde hesaplanmadı/, "Bot seçim ekranında oyuncu yüzdeleri ve açıklama metni bulunmamalı.");
 
-assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
+assert.match(html, /class="app-header"/, "Yeni stadyum temalı uygulama başlığı yüklenmiyor.");
+assert.match(html, /class="main-nav"/, "Yeni sekmeli ana navigasyon yüklenmiyor.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
 assert.match(html, /data\/bsd-api-health\.json/, "BSD doğrulama raporu arayüze bağlanmıyor.");
