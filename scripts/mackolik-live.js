@@ -34,12 +34,12 @@ async function main(){
     const liveRows=rows.filter(row=>row.status==="LIVE");
     const report={version:1,provider:"Maçkolik",checkedAt:new Date().toISOString(),requestedDate:date,status:"success",fetched:rows.length,mapped:result.mapped,merged:result.merged,added:result.added,live:liveRows.length,liveMatchIds:liveRows.map(row=>row.mackolikId)};
     write(files.live,report);
-    write(files.health,{...report,preferredRole:"primary_live_scores_and_match_status",fallbackActive:result.mapped===0,error:null});
+    // Canlı senkron, ana fikstür sağlık raporunu ezmemeli. Ayrı mackolik-live.json dosyası kullanılır.
     console.log("TAHMİNSEL MAÇKOLİK CANLI SENKRON",JSON.stringify(report,null,2));
   }catch(error){
     const report={version:1,provider:"Maçkolik",checkedAt:new Date().toISOString(),requestedDate:date,status:"error",error:String(error.message||error).slice(0,300)};
     write(files.live,report);
-    write(files.health,{...report,preferredRole:"primary_live_scores_and_match_status",fallbackActive:true});
+    // Canlı senkron hataları ana fikstür sağlık raporunu ezmemeli.
     console.error("Maçkolik canlı akışı yenilenemedi:",report.error);
     process.exitCode=1;
   }
