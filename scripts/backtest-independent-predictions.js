@@ -498,17 +498,25 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
         continue;
       }
       const meanTrain = train.reduce((sum, row) => sum + Number(row.actual), 0) / train.length;
-      const raw = brier(holdout);
+      const baseOnly = brier(holdout.map(row => ({ ...row, probability: row.baseProbability })));
+      const production = brier(holdout);
       const scored = holdout.map(row => ({ ...row, probability: clamp(coefficients[0] + coefficients[1] * row.probability + coefficients[2] * row.matchupSignal) }));
-      const matchup = brier(scored);
+      const regression = brier(scored);
       const baseline = holdout.reduce((sum, row) => sum + Math.pow(meanTrain - Number(row.actual), 2), 0) / holdout.length;
       folds.push({
         fold: foldIndex + 1, trainingCandidates: train.length, holdoutCandidates: holdout.length,
         trainThrough: dataset.fixtures[trainEnd - 1]?.date || null,
         holdoutThrough: dataset.fixtures[testEnd - 1]?.date || null,
-        rawBrier: Number(raw.toFixed(5)), matchupBrier: Number(matchup.toFixed(5)), baselineBrier: Number(baseline.toFixed(5)),
-        improvementVsRaw: Number((raw - matchup).toFixed(5)), improvementVsBaseline: Number((baseline - matchup).toFixed(5)),
-        beatsRaw: matchup < raw, beatsBaseline: matchup < baseline, status: "evaluated"
+        baseOnlyBrier: Number(baseOnly.toFixed(5)),
+        productionBrier: Number(production.toFixed(5)),
+        regressionBrier: Number(regression.toFixed(5)),
+        baselineBrier: Number(baseline.toFixed(5)),
+        productionImprovementVsBase: Number((baseOnly - production).toFixed(5)),
+        regressionImprovementVsProduction: Number((production - regression).toFixed(5)),
+        productionBeatsBase: production < baseOnly,
+        productionBeatsBaseline: production < baseline,
+        regressionBeatsBaseline: regression < baseline,
+        status: "evaluated"
       });
     }
     const evaluated = folds.filter(row => row.status === "evaluated");
@@ -516,11 +524,13 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
     const weighted = key => total ? evaluated.reduce((sum, row) => sum + row[key] * row.holdoutCandidates, 0) / total : null;
     matchupWalkForwardValidation[marketKey] = {
       folds, evaluatedFolds: evaluated.length,
-      foldsBeatingRaw: evaluated.filter(row => row.beatsRaw).length,
-      foldsBeatingBaseline: evaluated.filter(row => row.beatsBaseline).length,
+      foldsProductionBeatingBase: evaluated.filter(row => row.productionBeatsBase).length,
+      foldsProductionBeatingBaseline: evaluated.filter(row => row.productionBeatsBaseline).length,
+      foldsRegressionBeatingBaseline: evaluated.filter(row => row.regressionBeatsBaseline).length,
       holdoutCandidates: total,
-      weightedRawBrier: weighted("rawBrier") === null ? null : Number(weighted("rawBrier").toFixed(5)),
-      weightedMatchupBrier: weighted("matchupBrier") === null ? null : Number(weighted("matchupBrier").toFixed(5)),
+      weightedBaseOnlyBrier: weighted("baseOnlyBrier") === null ? null : Number(weighted("baseOnlyBrier").toFixed(5)),
+      weightedProductionBrier: weighted("productionBrier") === null ? null : Number(weighted("productionBrier").toFixed(5)),
+      weightedRegressionBrier: weighted("regressionBrier") === null ? null : Number(weighted("regressionBrier").toFixed(5)),
       weightedBaselineBrier: weighted("baselineBrier") === null ? null : Number(weighted("baselineBrier").toFixed(5))
     };
   }
@@ -574,6 +584,10 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
           fixtureKey: fixtureKey(fixture.leagueSlug, fixture.date, fixture.home, fixture.away),
           marketKey: market.marketKey,
           probability: market.probability / 100,
+          baseProbability: market.modelComponents &&
+            Number.isFinite(Number(market.modelComponents.teamFormProbability))
+            ? Number(market.modelComponents.teamFormProbability) / 100
+            : market.probability / 100,
           eloSignal: (() => {
             const expected = Number(feature.elo?.expectedHomeScore);
             if (!Number.isFinite(expected)) return 0;
