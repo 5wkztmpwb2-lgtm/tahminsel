@@ -6,11 +6,15 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const DATA_DIR = path.join(process.cwd(), "data");
-const DEFAULT_MIN_SAMPLES = [1, 5];
+const DEFAULT_MIN_SAMPLES = [3, 5, 10];
 const MARKETS = [
-  { key: "btts_first_half", label: "İlk Yarı KG", fields: ["ht_home", "ht_away"] },
-  { key: "btts_second_half", label: "İkinci Yarı KG", fields: ["sh_home", "sh_away"] },
-  { key: "btts_full_time", label: "Maç Sonu KG", fields: ["ft_home", "ft_away"] }
+  { key: "btts_first_half", label: "İlk Yarı KG" },
+  { key: "btts_second_half", label: "İkinci Yarı KG" },
+  { key: "btts_full_time", label: "Maç Sonu KG" },
+  { key: "both_halves_btts", label: "Her İki Yarı KG" },
+  { key: "first_half_home_goal", label: "İlk Yarı Gol Var 1" },
+  { key: "first_half_away_goal", label: "İlk Yarı Gol Var 2" },
+  { key: "six_plus_goals", label: "+6 Gol" }
 ];
 
 function readJson(file, fallback) {
@@ -128,6 +132,42 @@ function estimate(match, history, homeField, awayField) {
 function bttsProbability(lambdaHome, lambdaAway) {
   return (1 - Math.exp(-lambdaHome)) * (1 - Math.exp(-lambdaAway));
 }
+function factorial(value) {
+  let result = 1;
+  for (let i = 2; i <= value; i++) result *= i;
+  return result;
+}
+function poissonSixPlus(lambdaHome, lambdaAway) {
+  const lambda = Math.max(0, lambdaHome + lambdaAway);
+  let belowSix = 0;
+  for (let goals = 0; goals <= 5; goals++) {
+    belowSix += Math.exp(-lambda) * Math.pow(lambda, goals) / factorial(goals);
+  }
+  return Math.max(0, Math.min(1, 1 - belowSix));
+}
+function weightedRate(values) {
+  const valid = values.filter(value => typeof value === "boolean");
+  return valid.length ? weighted(valid.map(value => value ? 1 : 0)) : null;
+}
+function estimateEventProbability(match, history, homeEvent, awayEvent = homeEvent, leagueEvent = homeEvent, priorStrength = 5) {
+  const homeRows = history.filter(row => normalizeTeam(row.home) === normalizeTeam(match.home));
+  const awayRows = history.filter(row => normalizeTeam(row.away) === normalizeTeam(match.away));
+  const homeValues = homeRows.map(homeEvent);
+  const awayValues = awayRows.map(awayEvent);
+  const leagueValues = history.map(leagueEvent);
+  const homeRate = weightedRate(homeValues);
+  const awayRate = weightedRate(awayValues);
+  const leagueRate = weightedRate(leagueValues);
+  const homeSamples = homeValues.filter(value => typeof value === "boolean").length;
+  const awaySamples = awayValues.filter(value => typeof value === "boolean").length;
+  const leagueSamples = leagueValues.filter(value => typeof value === "boolean").length;
+  if (homeRate === null || awayRate === null || leagueRate === null) return null;
+  const shrink = (rate, count) => (rate * count + leagueRate * priorStrength) / (count + priorStrength);
+  return {
+    probability: Math.max(0, Math.min(1, (shrink(homeRate, homeSamples) + shrink(awayRate, awaySamples)) / 2)),
+    samples: Math.min(homeSamples, awaySamples), homeSamples, awaySamples, leagueSamples, leagueRate
+  };
+}
 function score(predictions) {
   if (!predictions.length) return {
     count: 0, accuracy: null, balancedAccuracy: null, precision: null,
@@ -166,7 +206,19 @@ function score(predictions) {
     brier: +(brier / count).toFixed(5),
     logLoss: +(logLoss / count).toFixed(5),
     alwaysNoAccuracy: +(100 * negatives / count).toFixed(2),
-    baselineBrier: +(positiveRate * (1 - positiveRate)).toFixed(5)
+    baselineBrier: +(positiveRate * (1 - positiveRate)).toFixed(5),
+    calibrationBins: Array.from({ length: 10 }, (_, index) => {
+      const lower = index / 10, upper = (index + 1) / 10;
+      const bin = predictions.filter(item =>
+        item.probability >= lower && (index === 9 ? item.probability <= upper : item.probability < upper)
+      );
+      return {
+        range: `${Math.round(lower * 100)}-${Math.round(upper * 100)}%`,
+        count: bin.length,
+        meanPredicted: bin.length ? +(average(bin.map(item => item.probability)) * 100).toFixed(2) : null,
+        observedRate: bin.length ? +(100 * bin.filter(item => item.actual).length / bin.length).toFixed(2) : null
+      };
+    }).filter(bin => bin.count > 0)
   };
 }
 function runBacktest(options = {}) {
@@ -192,38 +244,61 @@ function runBacktest(options = {}) {
 
   for (const minSamples of minSamplesList) {
     const marketPredictions = Object.fromEntries(MARKETS.map(m => [m.key, []]));
+    const leaguePredictions = {};
     const leagueCounts = {};
     for (const [leagueSlug, rows] of histories) {
       leagueCounts[leagueSlug] = 0;
+      leaguePredictions[leagueSlug] = Object.fromEntries(MARKETS.map(m => [m.key, []]));
       for (let index = 0; index < rows.length; index++) {
         const match = rows[index];
-        const prior = rows.slice(0, index).filter(row => row.dateMs < match.dateMs);
-        if (!prior.length) continue;
         const kickoff = match.dateMs;
-        // Same-day fixtures are excluded from each other's training history.
-        const strictlyPrior = prior.filter(row => row.dateMs < kickoff);
+        // Only strictly earlier matches are used. Same-day matches are excluded.
+        const strictlyPrior = rows.slice(0, index).filter(row => row.dateMs < kickoff);
         if (!strictlyPrior.length) continue;
+
         const full = estimate(match, strictlyPrior, "ft_home", "ft_away");
         const first = estimate(match, strictlyPrior, "ht_home", "ht_away");
         const secondRows = strictlyPrior.filter(row => row.sh_home !== null && row.sh_away !== null);
         const second = estimate(match, secondRows, "sh_home", "sh_away");
+        const bothHalves = estimateEventProbability(
+          match, strictlyPrior,
+          row => row.ht_home !== null && row.ht_away !== null && row.sh_home !== null && row.sh_away !== null
+            ? row.ht_home > 0 && row.ht_away > 0 && row.sh_home > 0 && row.sh_away > 0 : null
+        );
+        const firstHalfHomeGoal = estimateEventProbability(
+          match, strictlyPrior,
+          row => row.ht_home !== null ? row.ht_home > 0 : null
+        );
+        const firstHalfAwayGoal = estimateEventProbability(
+          match, strictlyPrior,
+          row => row.ht_away !== null ? row.ht_away > 0 : null
+        );
+        const sixPlus = estimateEventProbability(
+          match, strictlyPrior,
+          row => row.ft_home !== null && row.ft_away !== null ? row.ft_home + row.ft_away >= 6 : null
+        );
+
         const candidates = [
-          { key: "btts_full_time", model: full, fields: ["ft_home", "ft_away"] },
-          { key: "btts_first_half", model: first, fields: ["ht_home", "ht_away"] },
-          { key: "btts_second_half", model: second, fields: ["sh_home", "sh_away"] }
+          { key: "btts_full_time", model: full ? { probability: bttsProbability(full.home, full.away), samples: full.samples } : null, actual: match.ft_home > 0 && match.ft_away > 0 },
+          { key: "btts_first_half", model: first ? { probability: bttsProbability(first.home, first.away), samples: first.samples } : null, actual: match.ht_home !== null && match.ht_away !== null ? match.ht_home > 0 && match.ht_away > 0 : null },
+          { key: "btts_second_half", model: second ? { probability: bttsProbability(second.home, second.away), samples: second.samples } : null, actual: match.sh_home !== null && match.sh_away !== null ? match.sh_home > 0 && match.sh_away > 0 : null },
+          { key: "both_halves_btts", model: bothHalves, actual: match.ht_home !== null && match.ht_away !== null && match.sh_home !== null && match.sh_away !== null ? match.ht_home > 0 && match.ht_away > 0 && match.sh_home > 0 && match.sh_away > 0 : null },
+          { key: "first_half_home_goal", model: firstHalfHomeGoal, actual: match.ht_home !== null ? match.ht_home > 0 : null },
+          { key: "first_half_away_goal", model: firstHalfAwayGoal, actual: match.ht_away !== null ? match.ht_away > 0 : null },
+          { key: "six_plus_goals", model: sixPlus, actual: match.ft_home !== null && match.ft_away !== null ? match.ft_home + match.ft_away >= 6 : null }
         ];
         let used = false;
         for (const candidate of candidates) {
-          const [homeField, awayField] = candidate.fields;
-          if (!candidate.model || candidate.model.samples < minSamples) continue;
-          const homeGoals = match[homeField], awayGoals = match[awayField];
-          if (!Number.isFinite(homeGoals) || !Number.isFinite(awayGoals)) continue;
-          marketPredictions[candidate.key].push({
-            probability: bttsProbability(candidate.model.home, candidate.model.away),
-            actual: homeGoals > 0 && awayGoals > 0,
+          if (!candidate.model || candidate.model.samples < minSamples || typeof candidate.actual !== "boolean") continue;
+          const item = {
+            probability: Math.max(0, Math.min(1, candidate.model.probability)),
+            actual: candidate.actual,
             league: leagueSlug, date: match.date,
-            home: match.home, away: match.away
-          });
+            home: match.home, away: match.away,
+            samples: candidate.model.samples
+          };
+          marketPredictions[candidate.key].push(item);
+          leaguePredictions[leagueSlug][candidate.key].push(item);
           used = true;
         }
         if (used) leagueCounts[leagueSlug]++;
@@ -233,6 +308,12 @@ function runBacktest(options = {}) {
       minSamples,
       markets: Object.fromEntries(MARKETS.map(m => [
         m.key, { label: m.label, ...score(marketPredictions[m.key]) }
+      ])),
+      byLeague: Object.fromEntries(Object.entries(leaguePredictions).map(([league, markets]) => [
+        league,
+        Object.fromEntries(MARKETS.map(m => [
+          m.key, { label: m.label, ...score(markets[m.key]) }
+        ]))
       ])),
       leaguesWithTestedMatches: Object.values(leagueCounts).filter(Boolean).length
     };
@@ -254,4 +335,7 @@ function run() {
   return report;
 }
 if (require.main === module) run();
-module.exports = { dateMs, normalizeTeam, dedupeRows, estimate, bttsProbability, score, runBacktest };
+module.exports = {
+  dateMs, normalizeTeam, dedupeRows, estimate, bttsProbability,
+  poissonSixPlus, weightedRate, estimateEventProbability, score, runBacktest
+};
