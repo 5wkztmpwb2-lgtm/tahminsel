@@ -62,7 +62,7 @@
     if(activeMainView==="performance"){renderPerformance();return;}
     if(activeMainView==="coupons"){TahminselCouponUI.render();return;}
     if(activeMainView==="systemStatus"){renderSystemStatus();return;}
-    if(activeMainView==="dataPool"){root.renderDataPool();return;}
+    if(activeMainView==="dataPool"){return;}
     if(selectedMatch!==null){renderMatch();return;}
     renderMatches();
   };
@@ -80,4 +80,5 @@
   activeMainView="bot";
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{setActive();root.render();});
   else{setActive();root.render();}
+  if(new URLSearchParams(window.location.search).get("view")==="coupons")root.openMainView("coupons");
 })(window);
