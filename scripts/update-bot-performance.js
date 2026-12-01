@@ -568,6 +568,17 @@ for(const snapshot of file.snapshots){
 
 const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
 const repairedHistoricalNesineMarketNames=repairNesineSnapshotMarketNames(file.snapshots,oddsData.results||[]);
+const snapshotsBeforeMarketValidation=file.snapshots.length;
+file.snapshots=file.snapshots.filter(snapshot=>{
+ if(snapshot.status==="settled")return true;
+ const source=String(snapshot.probabilitySource||"");
+ const isProviderOdds=source.startsWith("Sağlayıcı oranlarından")||source.startsWith("Tek taraflı oran");
+ if(!isProviderOdds)return true;
+ const key=String(snapshot.settlementMarketKey||snapshot.marketKey||"").replace(/^odds:/,"");
+ const rule=betRules.identifyMarket({key,name:snapshot.market});
+ return Boolean(rule&&betRules.normalizeSelection(snapshot.selection,rule.type,{home:snapshot.home,away:snapshot.away}));
+});
+const filteredUnrecognizedProviderPicks=snapshotsBeforeMarketValidation-file.snapshots.length;
 const PICK_CUTOFF_MS=0; // Başlamamış tüm maçlarda, başlama saatine bakılmaksızın tercih üret.
 let created=0,settled=0,skippedInsideCutoff=0;
 for(const m of candidateMatches){
@@ -756,6 +767,7 @@ console.log("MAÇ SONU EŞLEŞTİRME TEŞHİSİ", JSON.stringify({
 console.log("TAHMİNSEL MODEL-ORAN EŞLEŞTİRME TEŞHİSİ", JSON.stringify(couponMappingDiagnostics));
 write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent,matchReviews});
 write("bot-performance.json",file);
+console.log("ANLAMI DOĞRULANMAYAN SAĞLAYICI TAHMİNLERİ FİLTRELENDİ:",filteredUnrecognizedProviderPicks);
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
 
