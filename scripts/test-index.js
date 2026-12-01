@@ -22,6 +22,9 @@ assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bö
 assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
 assert.ok(navigationSource.includes("function liveMatch"), "Maçkolik canlı maçları ayrı sınıflandırılmalı.");
 assert.ok(navigationSource.includes("function ensureDetailData"), "Maç detay verileri gecikmeli yüklenmeli.");
+assert.ok(navigationSource.includes('fetch("data/bot-picks.json"'), "Ana ekran performans özeti yerine hafif tahmin paketini yüklemeli.");
+assert.ok(navigationSource.includes("function picksForMatch"), "Yaklaşan maç kartlarında bot tahminleri gösterilmeli.");
+assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
 assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
 const clientBuilder = fs.readFileSync("scripts/build-client-data.js", "utf8");
