@@ -397,10 +397,10 @@ const statSettlementStart = performanceSource.indexOf("function numericStat(stat
 const statSettlementEnd = performanceSource.indexOf("function outcome(", statSettlementStart);
 assert.ok(statSettlementStart >= 0 && statSettlementEnd > statSettlementStart, "İstatistik bahis sonuçlandırma fonksiyonları bulunmalı.");
 const settlementContext = {
-  norm: value => String(value || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "")
+  norm: value => String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "")
 };
 vm.runInNewContext(
-  performanceSource.slice(statSettlementStart, statSettlementEnd) + "\\nthis.settleStatMarket = settleStatMarket;",
+  performanceSource.slice(statSettlementStart, statSettlementEnd) + "\nthis.settleStatMarket = settleStatMarket;",
   settlementContext
 );
 const statMatch = {
