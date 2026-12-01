@@ -427,7 +427,7 @@ function buildLeagueBaseline(rows, kickoffMs) {
       ? Number((valid.filter(Boolean).length * 100 / valid.length).toFixed(1))
       : null;
   };
-  const extendedRecords = matches.map(row => toTeamRecord(row, true));
+  const extendedRecords = matches.flatMap(row => [toTeamRecord(row, true), toTeamRecord(row, false)]);
   const extendedRates = {};
   const extendedRateSamples = {};
   for (const field of RATE_FIELDS) {
