@@ -41,7 +41,7 @@ async function main(){
     write(files.live,report);
     write(files.health,{...report,preferredRole:"primary_live_scores_and_match_status",fallbackActive:true});
     console.error("Maçkolik canlı akışı yenilenemedi:",report.error);
-    // Maçkolik erişim engeli canlı akışı durdurur ancak diğer veri kaynaklarının otomasyonunu bozmaz.
+    process.exitCode=1;
   }
 }
 if(require.main===module)main();

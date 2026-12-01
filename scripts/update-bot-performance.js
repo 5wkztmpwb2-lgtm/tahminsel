@@ -15,7 +15,6 @@ const { picksForMatchReview } = require("./match-review.js");
 const { isCompletedMatchForSettlement } = require("./match-settlement.js");
 const couponEngine = require("./coupon-engine.js");
 const betRules = require("./bet-market-rules.js");
-const {getIstanbulDayWindow}=require("./istanbul-day-window.js");
 const couponMappingDiagnostics = { matches: 0, modelPicks: {}, providerRows: {}, sameTypeRows: {}, matchedRows: {}, unmatchedExamples: [] };
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
 if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
@@ -120,20 +119,9 @@ function oddsPicksFor(match){
      if (!recognizedRule) continue;
      const normalizedSelection = betRules.normalizeSelection(selection, recognizedRule.type, match);
      if (!normalizedSelection) continue;
-     const settlementMarketKey=({
-      h2h_3_way_h1:"first_half_result",h2h_3_way_h2:"second_half_result",halftime_fulltime:"halftime_fulltime",
-      btts_h1:"btts_first_half",btts_h2:"btts_second_half",totals_h1:"first_half_total_goals",totals_h2:"second_half_total_goals",
-      alternate_totals_h1:"first_half_total_goals",alternate_totals_h2:"second_half_total_goals",
-      correct_score:"correct_score",correct_score_h1:"correct_score_h1",double_chance:"double_chance",h2h_3_way:"h2h_3_way",btts:"btts",
-      first_half_result_btts:"first_half_result_btts",first_half_home_goal:"first_half_home_goal",first_half_away_goal:"first_half_away_goal",
-      first_half_home_total_goals:"first_half_home_goal",first_half_away_total_goals:"first_half_away_goal",both_halves_btts:"both_halves_btts",
-      both_halves_over15:"both_halves_over15",home_team_total_goals:"home_team_total_goals",away_team_total_goals:"away_team_total_goals",
-      most_goals_half:"most_goals_half",odd_even_goals:"odd_even_goals",first_goal:"first_goal",alternate_totals:"alternate_totals",
-      alternate_totals_corners:"alternate_totals_corners",alternate_totals_cards:"alternate_totals_cards"
-     })[recognizedRule.key]||sourceMarketKey;
      const outputRow = {
-      marketKey:"odds:"+recognizedRule.key,
-      settlementMarketKey,
+      marketKey:"odds:"+(["both_halves_btts","first_half_home_goal","first_half_away_goal"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey),
+      settlementMarketKey:["first_half_result_btts","first_half_home_goal","first_half_away_goal","both_halves_btts"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey,
       market:marketName,
       point,
       selection,
@@ -753,10 +741,10 @@ const marketStats=[...performanceGroups.values()].map(group=>({
  accuracy:group.correct+group.wrong?Number((group.correct*100/(group.correct+group.wrong)).toFixed(2)):null
 })).sort((a,b)=>b.total-a.total||String(a.market).localeCompare(String(b.market),"tr"));
 const upcomingPicksByMatch=new Map();
-const {date:todayDate,start:todayStart,end:tomorrowStart}=getIstanbulDayWindow();
+const upcomingPicksCutoff=Date.now();
 for(const row of file.snapshots){
  const kickoffMs=Date.parse(row.kickoff||"");
- if(row.status!=="pending"||!row.matchId||!Number.isFinite(kickoffMs)||kickoffMs<todayStart||kickoffMs>=tomorrowStart)continue;
+ if(row.status!=="pending"||!row.matchId||!Number.isFinite(kickoffMs)||kickoffMs<upcomingPicksCutoff||kickoffMs>upcomingPicksCutoff+30*24*60*60*1000)continue;
  const rule=betRules.identifyMarket({key:String(row.settlementMarketKey||row.marketKey||"").replace(/^odds:/,""),name:row.market});
  if(!rule||!betRules.normalizeSelection(row.selection,rule.type,{home:row.home,away:row.away}))continue;
  const key=String(row.matchId);
@@ -819,7 +807,7 @@ console.log("MAÇ SONU EŞLEŞTİRME TEŞHİSİ", JSON.stringify({
 }));
 console.log("TAHMİNSEL MODEL-ORAN EŞLEŞTİRME TEŞHİSİ", JSON.stringify(couponMappingDiagnostics));
 write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent,matchReviews});
-write("bot-picks.json",{version:1,generatedAt:new Date().toISOString(),date:todayDate,timezone:"Europe/Istanbul",matchCount:upcomingPicksByMatch.size,picks:botPicks});
+write("bot-picks.json",{version:1,generatedAt:new Date().toISOString(),matchCount:upcomingPicksByMatch.size,picks:botPicks});
 write("bot-performance.json",file);
 console.log("ANLAMI DOĞRULANMAYAN SAĞLAYICI TAHMİNLERİ FİLTRELENDİ:",filteredUnrecognizedProviderPicks);
 console.log("YAKLAŞAN MAÇ BOT TAHMİNLERİ:",JSON.stringify({matches:upcomingPicksByMatch.size,picks:botPicks.length}));

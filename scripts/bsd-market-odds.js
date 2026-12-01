@@ -83,7 +83,7 @@ function normalizeOutcome(rawOutcome, key, match, row = {}) {
   const compact = value.replace(/\s/g, "");
   const home = ["home", "home win", "1", "local", "casa", "domicile", "heim", "equipo local", "squadra di casa"].includes(value);
   const away = ["away", "away win", "2", "visitor", "visiting", "visitante", "ospite", "trasferta", "auswaerts", "equipo visitante"].includes(value);
-  const draw = ["draw", "tie", "x", "empate", "pareggio", "nul", "remis", "unentschieden"].includes(value);
+  const draw = ["draw", "tie", "x", "0", "empate", "pareggio", "nul", "remis", "unentschieden"].includes(value);
 
   // Translate common selection words even when the provider market is unknown.
   if (["over", "more than", "mas de", "oltre", "piu di", "piu", "superior", "acima de", "uber", "plus", "above", "sopra"].includes(value)) return "Üst";
@@ -117,7 +117,7 @@ function normalizeOutcome(rawOutcome, key, match, row = {}) {
     const translate = part => {
       const p = languageKey(part);
       if (["home", "1", "local", "casa", "heim", "domicile"].includes(p)) return "1";
-      if (["draw", "x", "tie", "empate", "pareggio", "remis", "nul", "unentschieden"].includes(p)) return "X";
+      if (["draw", "x", "0", "tie", "empate", "pareggio", "remis", "nul", "unentschieden"].includes(p)) return "X";
       if (["away", "2", "visitor", "visitante", "ospite", "trasferta", "auswaerts"].includes(p)) return "2";
       return null;
     };

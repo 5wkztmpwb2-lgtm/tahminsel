@@ -19,6 +19,10 @@ assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
 assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
+assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
+assert.match(navigationSource, /upcoming=.*sort\(\(a,b\)=>Date\.parse\(a\.date\)-Date\.parse\(b\.date\)\)/, "Yaklaşan maçlar başlama saatine göre sıralanmalı.");
+for (const view of ["systemStatus","bot","coupons","dataPool"]) assert.ok(html.includes("data-view=\"" + view + "\""), "Ana sekme eksik: " + view);
+assert.equal([...html.matchAll(/data-view="([^"]+)"/g)].map(match=>match[1]).join(","), "systemStatus,bot,coupons,dataPool", "Ana sekmeler istenen sırada olmalı.");
 assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
 assert.ok(navigationSource.includes("function liveMatch"), "Maçkolik canlı maçları ayrı sınıflandırılmalı.");
 assert.ok(navigationSource.includes("function ensureDetailData"), "Maç detay verileri gecikmeli yüklenmeli.");
@@ -30,6 +34,11 @@ assert.match(performanceUpdaterSource, /write\("bot-picks\.json"/, "Ana ekran i�
 assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
 assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
+const loadDataScript = inlineScripts.find(source => source.includes("async function loadData()")) || "";
+const loadDataBlock = loadDataScript.slice(loadDataScript.indexOf("async function loadData()"), loadDataScript.indexOf("let deferredInstallPrompt"));
+assert.doesNotMatch(loadDataBlock, /market-odds\.json|market-availability\.json|bsd-api-health\.json/, "Ana ekran açılışında büyük oran ve kota dosyaları indirilmemeli.");
+assert.ok(navigationSource.includes("root.refreshOddsData()"), "Oranlar yalnızca maç ayrıntısı açıldığında yüklenmeli.");
+assert.match(html, /activeMainView === "bot" && selectedMatch !== null\) refreshOddsData\(\)/, "Arka plan oran yenilemesi yalnızca maç ayrıntısında çalışmalı.");
 const clientBuilder = fs.readFileSync("scripts/build-client-data.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(clientBuilder), "Hafif istemci veri paketi üreticisi sözdizimi hatası içeriyor.");
 assert.match(clientBuilder, /latest-lite\.json/, "Hafif fikstür paketi oluşturulmalı.");
@@ -164,9 +173,11 @@ assert.match(html, /class="app-header"/, "Yeni stadyum temalı uygulama başlı�
 assert.match(html, /class="main-nav"/, "Yeni sekmeli ana navigasyon yüklenmiyor.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
-assert.match(html, /data\/bsd-api-health\.json/, "BSD doğrulama raporu arayüze bağlanmıyor.");
-assert.match(html, /providerStatus\("bilyoner"\)/, "Bilyoner bahis kaynağı durum panelinde gösterilmeli.");
-assert.match(html, /Örnek geçmiş maç verisi doğrulandı/, "BSD istatistik doğrulama durumu gösterilmiyor.");
+assert.match(html, /async function refreshSystemStatus\(\)/, "Sistem Durumu sekmesi güncel sağlık verisini yüklemeli.");
+assert.match(html, /data\/system-status\.json\?ts=/, "Sistem durumu eski önbelleğe takılmadan yenilenmeli.");
+assert.match(html, /systemStatusData\.sources/, "Veri sağlayıcılarının sağlık bilgisi sistem durumu ekranında gösterilmeli.");
+assert.match(html, /systemStatusData\.operations/, "Otomasyon geçmişi sistem durumu ekranında gösterilmeli.");
+assert.doesNotMatch(html, /data\/bsd-api-health\.json|providerStatus\("bilyoner"\)|Örnek geçmiş maç verisi doğrulandı/, "Eski, kullanılmayan BSD sağlayıcı paneli ana arayüzde tutulmamalı.");
 assert.match(html, /function getRecentTeamForm\(rows, team, limit = 5\)/, "Takımların son beş maç formu hesaplanmıyor.");
 assert.match(html, /SON 5 MAÇ · TAKIM FORMU/, "Maç detayında son beş maç form paneli gösterilmiyor.");
 assert.match(html, /form\.wins/, "Takım formu galibiyet sayısını hesaplamıyor.");

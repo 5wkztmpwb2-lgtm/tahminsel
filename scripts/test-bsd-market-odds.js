@@ -36,6 +36,11 @@ for (const [row, expectedName, expectedKey] of expandedCases) {
   assert.equal(normalized.key, expectedKey);
 }
 
+const zeroDrawHtft = normalizeMarket({market:"Half Time Full Time",outcome:"Home/0"},match);
+assert.equal(zeroDrawHtft.name,"1/X","HT/FT provider draw code zero must normalize to X.");
+const zeroDrawResult = normalizeMarket({market:"1X2",outcome:"0"},match);
+assert.equal(zeroDrawResult.name,"Beraberlik","Three-way provider draw code zero must normalize to draw.");
+
 const converted = toBookmakers([
   { market: "Over/Under", line: 2.5, outcome: "Más de", price: 1.85 },
   { market: "Over/Under", line: 2.5, outcome: "Menos de", price: 1.95 },

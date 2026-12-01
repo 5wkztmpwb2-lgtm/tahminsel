@@ -636,7 +636,8 @@
                 num(model.outcomeCount) ||
                 (["threeway", "doublechance"].includes(def.type)
                   ? 3
-                  : def.type === "combo" ? 9 : 2);
+                  : def.type === "combo" ? 9
+                : def.type === "firsthalfcombo" ? 6 : 2);
 
               const uniqueSides = new Set(
                 paired.map(item =>
@@ -912,7 +913,10 @@
       (a, b) => b.expectedValue - a.expectedValue
     );
 
-    const best = candidates[0];
+    const outcomeCombo = ["halftime_fulltime", "first_half_result_btts"].includes(market.market_key);
+    const best = outcomeCombo
+      ? candidates.slice().sort((a, b) => b.rawModelProbability - a.rawModelProbability)[0]
+      : candidates[0];
 
     if (best.edge < config.minEdge) {
       return {
@@ -1155,12 +1159,15 @@
       (a, b) => b.expectedValue - a.expectedValue
     );
 
-    const best = candidates[0];
+    const recognizedMarketKey=betRules?.identifyMarket({key:market.market_key,name:market.name})?.key||market.market_key;
+    const outcomeCombo=["halftime_fulltime","first_half_result_btts"].includes(recognizedMarketKey);
+    const modelPreferred=candidates.slice().sort((a,b)=>b.rawModelProbability-a.rawModelProbability)[0];
+    const best=outcomeCombo?modelPreferred:candidates[0];
 
     if (best.edge < config.minEdge) {
       return {
         pick: null,
-        preferred: best,
+        preferred: modelPreferred,
         reason: "Model tercihi var; oran avantajı yeterli değil",
         samples
       };
@@ -1169,7 +1176,7 @@
     if (best.expectedValue < config.minExpectedValue) {
       return {
         pick: null,
-        preferred: best,
+        preferred: modelPreferred,
         reason: "Model tercihi var; beklenen değer eşiği karşılanmadı",
         samples
       };
@@ -1177,7 +1184,7 @@
 
     return {
       pick: best,
-      preferred: best,
+      preferred: modelPreferred,
       reason: "Oran avantajı ve beklenen değer uygun",
       samples
     };
@@ -1230,7 +1237,7 @@
           reason = result.reason;
         }
 
-        const preference = result.pick || result.preferred || null;
+        const preference = result.preferred || result.pick || null;
         if (
           preference?.surpriseCandidate &&
           (
@@ -1240,11 +1247,14 @@
         ) {
           bestSurprise = preference;
         }
+        const preferenceProbability = Number(preference?.rawModelProbability ?? preference?.modelProbability);
+        const bestPreferenceProbability = Number(bestPreference?.rawModelProbability ?? bestPreference?.modelProbability);
         if (
           preference &&
+          Number.isFinite(preferenceProbability) &&
           (
             !bestPreference ||
-            preference.modelProbability > bestPreference.modelProbability
+            preferenceProbability > bestPreferenceProbability
           )
         ) {
           bestPreference = preference;
@@ -1254,7 +1264,7 @@
         }
       }
 
-      const selectedPick = bestValue || bestSurprise || bestPreference;
+      const selectedPick = bestValue || bestSurprise;
       const finalPick = selectedPick &&
         selectedPick.modelProbability == null &&
         selectedPick.marketProbability != null
@@ -1274,6 +1284,7 @@
         description: rows[0].description || null,
         point: rows[0].point ?? null,
         pick: finalPick,
+        preferred: bestPreference,
         valueQualified: Boolean(bestValue),
         surpriseCandidate: Boolean(!bestValue && bestSurprise),
         reason,
