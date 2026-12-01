@@ -11,6 +11,7 @@ const oddsData=read("market-odds.json",{results:[]});
 const playerInsights=read("player-insights.json",{matches:{},teams:{}});
 const MODEL_VERSION="all-markets-v3";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
+const { matchKey: botPickMatchKey, uniqueRowsForMatch } = require("./bot-pick-output.js");
 const { picksForMatchReview } = require("./match-review.js");
 const { isCompletedMatchForSettlement } = require("./match-settlement.js");
 const couponEngine = require("./coupon-engine.js");
@@ -748,19 +749,14 @@ for(const row of file.snapshots){
  if(row.status!=="pending"||!row.matchId||!Number.isFinite(kickoffMs)||kickoffMs<todayStart||kickoffMs>=tomorrowStart)continue;
  const rule=betRules.identifyMarket({key:String(row.settlementMarketKey||row.marketKey||"").replace(/^odds:/,""),name:row.market});
  if(!rule||!betRules.normalizeSelection(row.selection,rule.type,{home:row.home,away:row.away}))continue;
- const key=String(row.matchId);
+ const key=botPickMatchKey(row);
  if(!upcomingPicksByMatch.has(key))upcomingPicksByMatch.set(key,[]);
  upcomingPicksByMatch.get(key).push(row);
 }
-const botPicks=[...upcomingPicksByMatch.entries()].flatMap(([matchId,rows])=>rows
- .sort((a,b)=>{
-  const aModel=String(a.probabilitySource||"").includes("Tahminsel istatistik modeli")?1:0;
-  const bModel=String(b.probabilitySource||"").includes("Tahminsel istatistik modeli")?1:0;
-  return bModel-aModel||Number(b.probability||0)-Number(a.probability||0)||String(a.market||"").localeCompare(String(b.market||""),"tr");
- })
+const botPicks=[...upcomingPicksByMatch.entries()].flatMap(([matchKey,rows])=>uniqueRowsForMatch(rows)
  .slice(0,3)
  .map(row=>({
-  matchId,home:row.home,away:row.away,kickoff:row.kickoff,league:row.league||"",
+  matchId:row.matchId||matchKey,home:row.home,away:row.away,kickoff:row.kickoff,league:row.league||"",
   marketKey:row.marketKey,settlementMarketKey:row.settlementMarketKey||row.marketKey,
   market:row.market,point:row.point??null,selection:row.selection,probability:row.probability,
   odds:row.odds??null,sourceProvider:row.sourceProvider||"Tahminsel",
