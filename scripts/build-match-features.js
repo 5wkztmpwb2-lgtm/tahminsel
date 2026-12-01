@@ -471,7 +471,29 @@ function buildLeagueContext(leagueSlug, historyByLeague, archive) {
       home_yellow: statValue(homeStats, "yellowCards"),
       away_yellow: statValue(awayStats, "yellowCards"),
       home_red: statValue(homeStats, "redCards"),
-      away_red: statValue(awayStats, "redCards")
+      away_red: statValue(awayStats, "redCards"),
+      home_offsides: statValue(homeStats, "offsides"),
+      away_offsides: statValue(awayStats, "offsides"),
+      home_saves: statValue(homeStats, "saves"),
+      away_saves: statValue(awayStats, "saves"),
+      home_possession: statValue(homeStats, "possessionPct"),
+      away_possession: statValue(awayStats, "possessionPct"),
+      home_passes: statValue(homeStats, "totalPasses"),
+      away_passes: statValue(awayStats, "totalPasses"),
+      home_crosses: statValue(homeStats, "totalCrosses"),
+      away_crosses: statValue(awayStats, "totalCrosses"),
+      home_tackles: statValue(homeStats, "totalTackles"),
+      away_tackles: statValue(awayStats, "totalTackles"),
+      home_interceptions: statValue(homeStats, "interceptions"),
+      away_interceptions: statValue(awayStats, "interceptions"),
+      home_clearances: statValue(homeStats, "totalClearance"),
+      away_clearances: statValue(awayStats, "totalClearance"),
+      home_blocked_shots: statValue(homeStats, "blockedShots"),
+      away_blocked_shots: statValue(awayStats, "blockedShots"),
+      home_xg: statValue(homeStats, "expectedGoals") ?? statValue(homeStats, "xG"),
+      away_xg: statValue(awayStats, "expectedGoals") ?? statValue(awayStats, "xG"),
+      home_throwins: statValue(homeStats, "throwIns"),
+      away_throwins: statValue(awayStats, "throwIns")
     };
   });
   const mergedHistory = [...leagueHistory, ...archiveRows];
