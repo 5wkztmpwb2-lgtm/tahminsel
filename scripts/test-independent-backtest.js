@@ -31,6 +31,18 @@ assert.equal(settle("first_half_away_goal", "Var", score), true);
 assert.equal(settle("totals", "Üst 4.5", score), true);
 assert.equal(settle("six_plus_goals", "6+", score), false);
 assert.equal(settle("six_plus_goals", "Alt 5.5", score), true);
+const statScore = {
+  ...score, homeCorners: 5, awayCorners: 4, homeShots: 15, awayShots: 12,
+  homeTarget: 5, awayTarget: 4, homeFouls: 12, awayFouls: 13,
+  homeYellow: 2, awayYellow: 2, homeRed: 0, awayRed: 0,
+  homeOffsides: 2, awayOffsides: 1, homeSaves: 3, awaySaves: 3,
+  homeThrowIns: 16, awayThrowIns: 15
+};
+assert.equal(settle("corners_over_85", "Üst", statScore), true);
+assert.equal(settle("cards_over_35", "Üst", statScore), true);
+assert.equal(settle("offsides_over_25", "Üst", statScore), true);
+assert.equal(settle("red_card_yes", "Var", statScore), false);
+assert.equal(settle("throw_ins_over_295", "Üst", statScore), true);
 
 const forecasts = [
   { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
@@ -38,18 +50,21 @@ const forecasts = [
   { matchId: "m1", market_key: "btts_h1", selection: "Var", probability: 0.7, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "btts_h2", selection: "Var", probability: 0.6, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "totals", selection: "Üst 4.5", probability: 0.75, createdAt: "2026-01-01T10:00:00Z" },
+  { matchId: "m1", market_key: "corners_over_85", selection: "Üst", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.9, createdAt: "2026-01-01T13:00:00Z" }
 ];
 const results = [{
   matchId: "m1", status: "finished", kickoff: "2026-01-01T12:00:00Z",
-  homeGoals: 3, awayGoals: 2, htHomeGoals: 1, htAwayGoals: 1
+  homeGoals: 3, awayGoals: 2, htHomeGoals: 1, htAwayGoals: 1,
+  homeCorners: 5, awayCorners: 4
 }, {
   matchId: "m2", status: "finished", kickoff: "2026-01-02T12:00:00Z",
   homeGoals: 0, awayGoals: 0, htHomeGoals: 0, htAwayGoals: 0
 }];
 const report = evaluate(forecasts, results);
-assert.equal(report.totals.predictions, 5);
-assert.equal(report.totals.correct, 5);
+assert.equal(report.totals.predictions, 6);
+assert.equal(report.totals.correct, 6);
+assert.equal(report.markets.corners_over_85.accuracy, 100);
 assert.equal(report.markets.btts.predictions, 2);
 assert.equal(report.rejected.postKickoff, 1);
 assert.equal(report.markets.btts.accuracy, 100);
