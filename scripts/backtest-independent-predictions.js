@@ -79,9 +79,84 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
   return { fixtures, matchFixtures, results };
 }
 
+function eventActual(marketKey, result) {
+  const htHome = result.htHomeGoals;
+  const htAway = result.htAwayGoals;
+  const secondHome = result.homeGoals - htHome;
+  const secondAway = result.awayGoals - htAway;
+  switch (marketKey) {
+    case "btts_h1": return htHome > 0 && htAway > 0;
+    case "btts_h2": return secondHome > 0 && secondAway > 0;
+    case "both_halves_btts":
+      return htHome > 0 && htAway > 0 && secondHome > 0 && secondAway > 0;
+    case "first_half_home_goal": return htHome > 0;
+    case "first_half_away_goal": return htAway > 0;
+    case "six_plus_goals": return result.homeGoals + result.awayGoals >= 6;
+    default: return null;
+  }
+}
+
+function validatePositiveSelection(candidates, dataset, trainingShare = 0.7) {
+  const splitIndex = Math.max(1, Math.min(dataset.fixtures.length - 1,
+    Math.floor(dataset.fixtures.length * trainingShare)));
+  const trainingIds = new Set(dataset.fixtures.slice(0, splitIndex).map(row => row.key));
+  const holdoutIds = new Set(dataset.fixtures.slice(splitIndex).map(row => row.key));
+  const trainingEnd = dataset.fixtures[splitIndex - 1]?.date || null;
+  const markets = {};
+  const quantiles = [5, 10, 20];
+  for (const marketKey of [...new Set(candidates.map(row => row.marketKey))]) {
+    const train = candidates.filter(row => row.marketKey === marketKey && trainingIds.has(row.fixtureKey));
+    const holdout = candidates.filter(row => row.marketKey === marketKey && holdoutIds.has(row.fixtureKey));
+    const eventRate = rows => rows.length
+      ? rows.filter(row => row.actual).length / rows.length : null;
+    const evaluateAt = (rows, threshold) => {
+      const selected = rows.filter(row => row.probability >= threshold);
+      const hits = selected.filter(row => row.actual).length;
+      const totalPositive = rows.filter(row => row.actual).length;
+      return {
+        threshold: Number((threshold * 100).toFixed(2)),
+        predictions: selected.length,
+        correctPositive: hits,
+        precision: selected.length ? Number((hits / selected.length * 100).toFixed(2)) : null,
+        recall: totalPositive ? Number((hits / totalPositive * 100).toFixed(2)) : null,
+        baseRate: rows.length ? Number((eventRate(rows) * 100).toFixed(2)) : null,
+        lift: selected.length && rows.length
+          ? Number(((hits / selected.length) / eventRate(rows)).toFixed(2)) : null
+      };
+    };
+    const thresholds = {};
+    for (const topPercent of quantiles) {
+      if (!train.length) continue;
+      const sorted = train.map(row => row.probability).sort((a, b) => a - b);
+      const index = Math.max(0, Math.min(sorted.length - 1,
+        Math.floor((1 - topPercent / 100) * sorted.length)));
+      const threshold = sorted[index];
+      thresholds[String(topPercent)] = {
+        training: evaluateAt(train, threshold),
+        holdout: evaluateAt(holdout, threshold)
+      };
+    }
+    markets[marketKey] = {
+      trainingCandidates: train.length,
+      holdoutCandidates: holdout.length,
+      trainingPositiveRate: train.length ? Number((eventRate(train) * 100).toFixed(2)) : null,
+      holdoutPositiveRate: holdout.length ? Number((eventRate(holdout) * 100).toFixed(2)) : null,
+      thresholds
+    };
+  }
+  return {
+    method: "chronological holdout; thresholds fitted on first 70% only and evaluated on final 30%",
+    trainingShare: trainingShare,
+    trainingEnd,
+    holdoutStart: dataset.fixtures[splitIndex]?.date || null,
+    markets
+  };
+}
+
 function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeaguePriorSamples) {
   const resultById = new Map(dataset.results.map(row => [row.matchId, row]));
   const forecasts = [];
+  const positiveCandidates = [];
   const rejected = {
     missingFeature: 0,
     missingHalfTimeResult: 0,
@@ -115,6 +190,12 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
         rejected.neutralProbability++;
         continue;
       }
+      positiveCandidates.push({
+        fixtureKey: fixtureKey(fixture.leagueSlug, fixture.date, fixture.home, fixture.away),
+        marketKey: market.marketKey,
+        probability: market.probability / 100,
+        actual: eventActual(market.marketKey, result)
+      });
       const isYes = market.probability > 50;
       const isSixPlus = market.marketKey === "six_plus_goals";
       forecasts.push({
@@ -156,7 +237,8 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
       postKickoffForecasts
     },
     overall,
-    byLeague
+    byLeague,
+    positiveSelectionValidation: validatePositiveSelection(positiveCandidates, dataset)
   };
 }
 
@@ -195,6 +277,7 @@ function runHistoricalBacktest(options = {}) {
     audit: primary?.audit || { forecastsCreatedBeforeKickoff: 0, postKickoffForecasts: 0 },
     overall: primary?.overall || evaluate([], []),
     byLeague: primary?.byLeague || {},
+    positiveSelectionValidation: primary?.positiveSelectionValidation || null,
     scenarios
   };
 }
