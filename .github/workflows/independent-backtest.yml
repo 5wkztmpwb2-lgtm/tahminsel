@@ -24,11 +24,17 @@ jobs:
         run: node scripts/test-bot-decisions.js
       - name: Test backtest engine
         run: node scripts/test-backtest-bot.js
-      - name: Run walk-forward backtest
+      - name: Test exact independent prediction engine replay
+        run: node scripts/test-backtest-independent-predictions.js
+      - name: Run baseline walk-forward backtest
         run: node scripts/backtest-bot.js
+      - name: Run exact independent engine walk-forward backtest
+        run: node scripts/backtest-independent-predictions.js
       - name: Upload report
         uses: actions/upload-artifact@v4
         with:
           name: tahminsel-backtest-report
-          path: data/backtest-report.json
+          path: |
+            data/backtest-report.json
+            data/independent-bot-backtest-report.json
           if-no-files-found: error
