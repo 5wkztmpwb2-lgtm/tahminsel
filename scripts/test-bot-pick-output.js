@@ -1,6 +1,10 @@
 "use strict";
 const assert = require("node:assert/strict");
-const { matchKey, uniqueRowsForMatch } = require("./bot-pick-output.js");
+const { hasRealOdds, matchKey, uniqueRowsForMatch } = require("./bot-pick-output.js");
+
+assert.equal(hasRealOdds({ odds: 1.85 }), true);
+assert.equal(hasRealOdds({ odds: null }), false, "Oransız model tahmini yaklaşan bahis listesine girmemeli.");
+assert.equal(hasRealOdds({ odds: 1 }), false, "Geçersiz oran bahis listesine girmemeli.");
 
 const first = {
   matchId: "eng.4-bsd-224755",
