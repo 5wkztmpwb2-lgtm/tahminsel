@@ -46,7 +46,8 @@
       return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "").replace(/0/g,"x")) ? "iyms" : null;
     }
     if (/ilk yari sonucu ve karsilikli gol|first half result and btts/.test(source)) {
-      return /^[1x2]\s+ve\s+(var|yok|yes|no)$/.test(selection.replace(/\b0\b/g,"x")) ? "first_half_result_btts" : null;
+      const comboSelection=selection.replace(/^(?:ilk yari|1\.?\s*yari|1\.?\s*y|iy)\s*/,"").replace(/\b0\b/g,"x");
+      return /^[1x2]\s+ve\s+(var|yok|yes|no)$/.test(comboSelection) ? "first_half_result_btts" : null;
     }
     if (
       /model both halves btts|both halves btts|both teams to score in both halves|both halves both teams|her iki yarida karsilikli gol|her iki yari kg|1\.? yari ve 2\.? yari(da)? karsilikli gol|1\.? yari ve 2\.? yari da karsilikli gol olur/.test(source)
@@ -95,7 +96,10 @@
     const selection = normalize(value);
     if (type === "iyms") return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/0/g,"x"));
     if (type === "first_half_other") return /^(diger|other|diger skor|other score)$/.test(selection);
-    if (type === "first_half_result_btts") return /^[1x2]\s+ve\s+(var|yok|yes|no)$/.test(selection.replace(/\b0\b/g,"x"));
+    if (type === "first_half_result_btts") {
+      const comboSelection=selection.replace(/^(?:ilk yari|1\.?\s*yari|1\.?\s*y|iy)\s*/,"").replace(/\b0\b/g,"x");
+      return /^[1x2]\s+ve\s+(var|yok|yes|no)$/.test(comboSelection);
+    }
     if (type === "both_halves_btts") {
       return /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
     }
