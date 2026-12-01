@@ -426,17 +426,17 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
  const isTotalLine=Number.isFinite(line)&&(over||under);
  const compare=(actual)=>over?actual>line:under?actual<line:null;
  // Yarıya özel KG pazarlarını maç geneli KG kontrolünden önce sonuçlandır.
- if(/bttsfirsthalf|firsthalf.*(btts|karsilikligol)|ilk yari.*(btts|karsilikligol)/.test(label)){
+ if(/bttsfirsthalf|firsthalf.*(btts|bothteamstoscore|karsilikligol)|bothteamstoscore.*(firsthalf|1sthalf)|ilkyari.*(btts|karsilikligol|bothteamstoscore)/.test(label)){
   if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;
   const yes=htH>0&&htA>0;
   return ["var","yes","evet"].includes(selection)?yes:["yok","no","hayir"].includes(selection)?!yes:null;
  }
- if(/bttssecondhalf|secondhalf.*(btts|karsilikligol)|ikinci yari.*(btts|karsilikligol)/.test(label)){
+ if(/bttssecondhalf|secondhalf.*(btts|bothteamstoscore|karsilikligol)|bothteamstoscore.*(secondhalf|2ndhalf)|ikinc iyari.*(btts|karsilikligol|bothteamstoscore)|ikinciyari.*(btts|karsilikligol|bothteamstoscore)/.test(label)){
   if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;
   const yes=hg-htH>0&&ag-htA>0;
   return ["var","yes","evet"].includes(selection)?yes:["yok","no","hayir"].includes(selection)?!yes:null;
  }
- if(/bothhalvesbtts|herikiyari.*(btts|karsilikligol|kg)/.test(label)){
+ if(/bothhalvesbtts|bothteamstoscoreinbothhalves|bothteams.*bothhalves|herikiyari.*(btts|karsilikligol|kg)/.test(label)){
   const actual=betRules.settleBothHalvesBtts(htH,htA,hg,ag);
   return actual===null?null:betRules.normalizeSelection(snapshot.selection,"bothHalvesBtts",match)===actual;
  }
