@@ -40,6 +40,10 @@ const oddsData = { results:[{
   bookmakers:[{name:"Nesine",markets}]
 }]};
 const oddsPicksFor = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics,betRules);
+const bothRuleForTest = betRules.identifyMarket({key:"btts",name:markets[1].name});
+assert.equal(bothRuleForTest?.key,"both_halves_btts","Her iki yarı KG açık pazar adı doğru tanınmalı.");
+assert.equal(betRules.normalizeSelection("Var",bothRuleForTest.type),"yes_yes","Her iki yarı KG Var seçimi normalize edilmeli.");
+assert.equal(couponEngine.classify({market:markets[1].name,market_key:"odds:both_halves_btts",pick:{selection:"Var"}}),"both_halves_btts","Her iki yarı KG Var kupon pazarı olarak sınıflandırılmalı.");
 const rows = oddsPicksFor({id:"m1",home:"Home",away:"Away",date:kickoff});
 const typeOf = row => couponEngine.classify({market:row.market,market_key:row.marketKey,point:row.point,pick:{selection:row.selection}});
 const picks = type => rows.filter(row=>typeOf(row)===type);
