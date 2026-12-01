@@ -34,8 +34,7 @@
     {key:"first_half_away_total_goals",name:"İlk Yarı Deplasman Gol Var/Yok",type:"binary",meaning:"Yalnızca deplasman takımının ilk yarıda attığı gol sayısının belirtilen çizgiyle karşılaştırılması."},
     {key:"most_goals_half",name:"En Çok Gol Atılan Yarı",type:"halfComparison",meaning:"İlk yarı ve ikinci yarıda atılan gol sayıları karşılaştırılır; eşitlik ayrı seçenektir."},
     {key:"first_goal",name:"İlk Golü Atan Takım",type:"firstGoal",meaning:"Maçta ilk golü atan taraf veya maçta gol olmaması seçilir."},
-    {key:"odd_even_goals",name:"Toplam Gol Tek/Çift",type:"oddEven",meaning:"Normal sürede atılan toplam gol sayısının tek veya çift olması."}
-
+    {key:"odd_even_goals",name:"Toplam Gol Tek/Çift",type:"oddEven",meaning:"Normal sürede atılan toplam gol sayısının tek veya çift olması."},
     {key:"home_team_corners",name:"Ev Sahibi Korner",type:"total",meaning:"Yalnızca ev sahibi takımın kullandığı korner sayısının çizgiyle karşılaştırılması."},
     {key:"away_team_corners",name:"Deplasman Korner",type:"total",meaning:"Yalnızca deplasman takımının kullandığı korner sayısının çizgiyle karşılaştırılması."},
     {key:"corners_h1",name:"İlk Yarı Toplam Korner",type:"total",meaning:"İlk yarıda kullanılan toplam korner sayısının çizgiyle karşılaştırılması."},
