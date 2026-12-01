@@ -54,6 +54,7 @@ function archiveRow(match) {
   };
 }
 function normalizeRow(row) {
+  if (!row) return null;
   const ftHome = number(row.ft_home);
   const ftAway = number(row.ft_away);
   const htHome = number(row.ht_home);
