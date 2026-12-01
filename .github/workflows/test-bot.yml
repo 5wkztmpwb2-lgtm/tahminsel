@@ -77,6 +77,8 @@ jobs:
           node --check scripts/coupon-ui.js
           node --check scripts/generate-coupons.js
           node --check scripts/update-bot-performance.js
+          node --check scripts/bot-pick-output.js
+          node --check scripts/test-bot-pick-output.js
           node --check scripts/market-name-repair.js
           node --check scripts/test-market-name-repair.js
           node --check scripts/test-bot-performance-category.js
@@ -197,6 +199,9 @@ jobs:
 
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
+
+      - name: Bot tahmin tekilleştirme testleri
+        run: node scripts/test-bot-pick-output.js
 
       - name: Bot arayüz testleri
         run: node scripts/test-bot-ui.js
