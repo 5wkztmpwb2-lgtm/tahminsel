@@ -5,6 +5,50 @@ const BetRules = require("./bet-market-rules.js");
 
 console.log("Tahminsel bot testleri başladı.");
 
+// İY/MS 1/2, 2/1, 1/X ve 2/X sonuçları KG Var'ı zorunlu kılar.
+// Oranlar KG Yok'u öne çıkarsa bile çelişkili seçim ekrana verilmemeli.
+const consistencyOutcomes = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"]
+  .map(name => ({name, odds:name==="1/2"?1.10:40}));
+const contradictory = Bot.analyzeMarkets([
+  {
+    category:"İY/MS", name:"İY/MS", market_key:"halftime_fulltime",
+    source_market_key:"halftime_fulltime", marketOddsFallback:true,
+    updatedAt:fresh, outcomeCount:9, samples:0, bookmaker:"Test",
+    outcomes:consistencyOutcomes
+  },
+  {
+    category:"KG", name:"Karşılıklı Gol", market_key:"btts",
+    source_market_key:"btts", marketOddsFallback:true,
+    updatedAt:fresh, outcomeCount:2, samples:0, bookmaker:"Test",
+    outcomes:[{name:"Var",odds:4},{name:"Yok",odds:1.10}]
+  }
+]);
+const contradictoryBtts = contradictory.find(item => item.market_key === "btts");
+assert.equal(contradictoryBtts?.pick ?? null, null,
+  "İY/MS 1/2 ile KG Yok aynı anda önerilmemeli.");
+assert.match(contradictoryBtts.reason,/İY\/MS tahminiyle çelişiyor/);
+
+// İY/MS X/X, KG Yok ile çelişmez; 0-0'dan da 1-1'den de oluşabilir.
+const compatible = Bot.analyzeMarkets([
+  {
+    category:"İY/MS", name:"İY/MS", market_key:"halftime_fulltime",
+    source_market_key:"halftime_fulltime", marketOddsFallback:true,
+    updatedAt:fresh, outcomeCount:9, samples:0, bookmaker:"Test",
+    outcomes:["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"]
+      .map(name => ({name,odds:name==="X/X"?1.10:40}))
+  },
+  {
+    category:"KG", name:"Karşılıklı Gol", market_key:"btts",
+    source_market_key:"btts", marketOddsFallback:true,
+    updatedAt:fresh, outcomeCount:2, samples:0, bookmaker:"Test",
+    outcomes:[{name:"Var",odds:4},{name:"Yok",odds:1.10}]
+  }
+]);
+assert.ok(compatible.find(item => item.market_key === "btts")?.pick,
+  "İY/MS X/X ile KG Yok mümkün olduğundan engellenmemeli.");
+
+
+
 const fresh = new Date().toISOString();
 
 const match = {
