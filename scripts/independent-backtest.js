@@ -108,6 +108,12 @@ function resultFor(marketKey, selection, score) {
     home_throw_ins_over_165: [score.homeThrowIns, 16.5],
     away_throw_ins_over_125: [score.awayThrowIns, 12.5],
     away_throw_ins_over_145: [score.awayThrowIns, 14.5],
+    away_throw_ins_over_165: [score.awayThrowIns, 16.5],
+    home_throw_ins_over_125: [score.homeThrowIns, 12.5],
+    home_throw_ins_over_145: [score.homeThrowIns, 14.5],
+    home_throw_ins_over_165: [score.homeThrowIns, 16.5],
+    away_throw_ins_over_125: [score.awayThrowIns, 12.5],
+    away_throw_ins_over_145: [score.awayThrowIns, 14.5],
     away_throw_ins_over_165: [score.awayThrowIns, 16.5]
   };
   if (key === "red_card_yes") {
