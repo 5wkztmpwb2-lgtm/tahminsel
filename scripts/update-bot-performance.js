@@ -57,6 +57,7 @@ function distribution(match,feature,sourceRows){
 }
 function oddsPicksFor(match){
  const output=[];
+ const rules = typeof betRules !== "undefined" ? betRules : globalThis.TahminselBetRules;
  const clean=norm;
  for(const result of oddsData.results||[]){
   const home=result.home||String(result.match||"").split(" - ")[0];
@@ -112,9 +113,9 @@ function oddsPicksFor(match){
      if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(normalizedName))selection="Var";
      else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(normalizedName))selection="Yok";
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
-     const recognizedRule = betRules.identifyMarket({ key: sourceMarketKey, name: marketName });
+     const recognizedRule = rules.identifyMarket({ key: sourceMarketKey, name: marketName });
      if (!recognizedRule) continue;
-     const normalizedSelection = betRules.normalizeSelection(selection, recognizedRule.type, match);
+     const normalizedSelection = rules.normalizeSelection(selection, recognizedRule.type, match);
      if (!normalizedSelection) continue;
      const outputRow = {
       marketKey:"odds:"+sourceMarketKey,
@@ -157,7 +158,7 @@ function oddsPicksFor(match){
        pick:{selection:candidateSelection}
       });
       if (!candidateType || candidateType === "first_half_other") continue;
-      if (!betRules.normalizeSelection(candidateSelection, recognizedRule.type, match)) continue;
+      if (!rules.normalizeSelection(candidateSelection, recognizedRule.type, match)) continue;
       output.push({
        ...outputRow,
        selection:candidateSelection,
@@ -169,7 +170,7 @@ function oddsPicksFor(match){
      }
      const firstHalfCorrectScore = /correctscoreh1|ilkyaridogruskor|ilkyaridigerskor|firsthalfcorrectscore/.test(clean(sourceMarketKey+" "+marketName));
      const otherOutcome = firstHalfCorrectScore ? ranked.find(entry => ["diger","other"].includes(clean(entry.item.name))) : null;
-     if (otherOutcome && betRules.normalizeSelection(String(otherOutcome.item.name), recognizedRule.type, match)) {
+     if (otherOutcome && rules.normalizeSelection(String(otherOutcome.item.name), recognizedRule.type, match)) {
       output.push({
        ...outputRow,
        selection: String(otherOutcome.item.name),
