@@ -49,7 +49,7 @@
   }
   function normalizeSelection(value,type,match){
     const raw=normalize(value),compact=raw.replace(/\s+/g,"");
-    if(type==="score"){const score=String(value||"").trim().toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/\\s+/g,"");return /^(other|diger|\\d+[:\\-]\\d+)$/.test(score)?score:null;}
+    if(type==="score"){const score=String(value||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/\s+/g,"");return /^(other|diger|\d+[:\-]\d+)$/.test(score)?score:null;}
     if(type==="halfComparison"){
       if(/^(1\.y|1y|ilk yari|first half|iy)$/.test(raw))return "first";
       if(/^(2\.y|2y|ikinci yari|second half)$/.test(raw))return "second";
