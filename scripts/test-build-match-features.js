@@ -38,9 +38,9 @@ const raw = {
   ht_away: 0,
   home_corners: 7,
   away_corners: 4,
-  home_corners_1h: 3,
-  away_corners_1h: 1,
-  home_corners_2h: 4,
+  home_corners_1h: 4,
+  away_corners_1h: 2,
+  home_corners_2h: 3,
   away_corners_2h: 3,
   home_shots: 20, away_shots: 12,
   home_target: 6, away_target: 3,
@@ -71,6 +71,10 @@ assert.equal(homeRecord.firstHalfOver05, true);
 assert.equal(homeRecord.secondHalfOver05, true);
 assert.equal(homeRecord.cornersOver75, true);
 assert.equal(homeRecord.cornersOver105, true);
+assert.equal(homeRecord.corners1Over45, true);
+assert.equal(homeRecord.corners1Over55, true);
+assert.equal(homeRecord.corners1Over65, false);
+assert.equal(homeRecord.corners2Over55, true);
 assert.equal(homeRecord.shotsOver255, true);
 assert.equal(homeRecord.targetOver85, true);
 assert.equal(homeRecord.foulsOver215, true);
