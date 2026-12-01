@@ -49,6 +49,43 @@ const compatible = Bot.analyzeMarkets([
 assert.ok(compatible.find(item => item.market_key === "btts")?.pick,
   "İY/MS X/X ile KG Yok mümkün olduğundan engellenmemeli.");
 
+// Sağlayıcı farklı pazar anahtarları kullansa da İY/MS–KG tutarlılığı korunmalı.
+const aliasedContradiction = Bot.analyzeMarkets([
+  {
+    category:"İY/MS", name:"İY/MS", market_key:"ht_ft",
+    source_market_key:"ht_ft", marketOddsFallback:true,
+    updatedAt:fresh, outcomeCount:9, samples:0, bookmaker:"Test",
+    outcomes:consistencyOutcomes
+  },
+  {
+    category:"KG", name:"KG", market_key:"kg",
+    source_market_key:"kg", marketOddsFallback:true,
+    updatedAt:fresh, outcomeCount:2, samples:0, bookmaker:"Test",
+    outcomes:[{name:"Var",odds:4},{name:"Yok",odds:1.10}]
+  }
+]);
+assert.equal(aliasedContradiction.find(item => item.market_key === "kg")?.pick ?? null, null,
+  "HT/FT ve KG sağlayıcı kısaltmalarıyla da çelişkili seçim engellenmeli.");
+
+// Tam maç KG kontrolü, ilk yarı KG pazarına uygulanmamalı.
+const halfMarketCompatibility = Bot.analyzeMarkets([
+  {
+    category:"İY/MS", name:"İY/MS", market_key:"halftime_fulltime",
+    source_market_key:"halftime_fulltime", marketOddsFallback:true,
+    updatedAt:fresh, outcomeCount:9, samples:0, bookmaker:"Test",
+    outcomes:consistencyOutcomes
+  },
+  {
+    category:"İlk Yarı KG", name:"İlk Yarı Karşılıklı Gol", market_key:"btts_h1",
+    source_market_key:"btts_h1", marketOddsFallback:true,
+    updatedAt:fresh, outcomeCount:2, samples:0, bookmaker:"Test",
+    outcomes:[{name:"Var",odds:4},{name:"Yok",odds:1.10}]
+  }
+]);
+assert.ok(halfMarketCompatibility.find(item => item.market_key === "btts_h1")?.pick,
+  "Tam maç İY/MS sonucu ilk yarı KG pazarını yanlışlıkla engellememeli.");
+
+
 
 
 const match = {
