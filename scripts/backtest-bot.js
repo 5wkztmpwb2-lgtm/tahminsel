@@ -132,19 +132,6 @@ function estimate(match, history, homeField, awayField) {
 function bttsProbability(lambdaHome, lambdaAway) {
   return (1 - Math.exp(-lambdaHome)) * (1 - Math.exp(-lambdaAway));
 }
-function factorial(value) {
-  let result = 1;
-  for (let i = 2; i <= value; i++) result *= i;
-  return result;
-}
-function poissonSixPlus(lambdaHome, lambdaAway) {
-  const lambda = Math.max(0, lambdaHome + lambdaAway);
-  let belowSix = 0;
-  for (let goals = 0; goals <= 5; goals++) {
-    belowSix += Math.exp(-lambda) * Math.pow(lambda, goals) / factorial(goals);
-  }
-  return Math.max(0, Math.min(1, 1 - belowSix));
-}
 function weightedRate(values) {
   const valid = values.filter(value => typeof value === "boolean");
   return valid.length ? weighted(valid.map(value => value ? 1 : 0)) : null;
@@ -337,5 +324,5 @@ function run() {
 if (require.main === module) run();
 module.exports = {
   dateMs, normalizeTeam, dedupeRows, estimate, bttsProbability,
-  poissonSixPlus, weightedRate, estimateEventProbability, score, runBacktest
+  weightedRate, estimateEventProbability, score, runBacktest
 };
