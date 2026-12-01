@@ -406,8 +406,8 @@ vm.runInNewContext(
 const statMatch = {
   home: "Home FC", away: "Away FC",
   statistics: { teamStatistics: [
-    { team: "Home FC", statistics: [{ name: "Corner Kicks", value: "4" }, { name: "Yellow Cards", value: "2" }, { name: "Red Cards", value: "1" }, { name: "Offsides", value: "1" }, { name: "Total Shots", value: "9" }] },
-    { team: "Away FC", statistics: [{ name: "Corner Kicks", value: "3" }, { name: "Yellow Cards", value: "1" }, { name: "Red Cards", value: "0" }, { name: "Offsides", value: "2" }, { name: "Total Shots", value: "7" }] }
+    { team: "Home FC", statistics: [{ name: "Corner Kicks", value: "4" }, { name: "Yellow Cards", value: "2" }, { name: "Red Cards", value: "1" }, { name: "Offsides", value: "1" }, { name: "Total Shots", value: "9" }, { name: "Shots on Target", value: "4" }, { name: "Fouls", value: "11" }, { name: "Throw-ins", value: "15" }, { name: "Goal Kicks", value: "6" }, { name: "Saves", value: "3" }] },
+    { team: "Away FC", statistics: [{ name: "Corner Kicks", value: "3" }, { name: "Yellow Cards", value: "1" }, { name: "Red Cards", value: "0" }, { name: "Offsides", value: "2" }, { name: "Total Shots", value: "7" }, { name: "Shots on Target", value: "2" }, { name: "Fouls", value: "9" }, { name: "Throw-ins", value: "12" }, { name: "Goal Kicks", value: "8" }, { name: "Saves", value: "5" }] }
   ]}
 };
 const settleStat = settlementContext.settleStatMarket;
@@ -423,4 +423,18 @@ assert.equal(settleStat({ market: "Toplam Şut", selection: "Üst", point: 15.5 
   "Toplam şut 16 olduğunda 15.5 üst kazanmalı.");
 assert.equal(settleStat({ market: "Ev Sahibi Korner", description: "Home FC", selection: "Üst", point: 3.5 }, statMatch, 1, 0, 1, 0), true,
   "Takım bazlı korner pazarında yalnızca açıklamadaki takımın istatistiği kullanılmalı.");
+
+assert.equal(settleStat({ market: "Toplam İsabetli Şut", selection: "Üst", point: 5.5 }, statMatch, 1, 0, 1, 0), true,
+  "İsabetli şut toplamı 6 olduğunda 5.5 üst kazanmalı.");
+assert.equal(settleStat({ market: "Toplam Faul", selection: "Üst", point: 19.5 }, statMatch, 1, 0, 1, 0), true,
+  "Faul toplamı 20 olduğunda 19.5 üst kazanmalı.");
+assert.equal(settleStat({ market: "Toplam Taç", selection: "Üst", point: 26.5 }, statMatch, 1, 0, 1, 0), true,
+  "Taç atışı toplamı 27 olduğunda 26.5 üst kazanmalı.");
+assert.equal(settleStat({ market: "Toplam Kale Vuruşu", selection: "Üst", point: 13.5 }, statMatch, 1, 0, 1, 0), true,
+  "Kale vuruşu toplamı 14 olduğunda 13.5 üst kazanmalı.");
+assert.equal(settleStat({ market: "Toplam Kurtarış", selection: "Üst", point: 7.5 }, statMatch, 1, 0, 1, 0), true,
+  "Kurtarış toplamı 8 olduğunda 7.5 üst kazanmalı.");
+const missingStatMatch = { home: "Home FC", away: "Away FC", statistics: { teamStatistics: [] } };
+assert.equal(settleStat({ market: "Toplam Taç", selection: "Üst", point: 20.5 }, missingStatMatch, 1, 0, 1, 0), null,
+  "İstatistik verisi bulunmayan taç pazarı yanlış sonuçlandırılmamalı.");
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
