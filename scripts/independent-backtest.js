@@ -169,7 +169,17 @@ function evaluate(forecasts, results, options = {}) {
       if (![
         "btts","btts_h1","btts_h2","both_halves_btts","first_half_home_goal","first_half_away_goal",
         "totals","alternate_totals","six_plus_goals","total_goals_6_plus","red_card_yes",
-        ...Object.keys(statLines)
+        "corners_over_75","corners_over_85","corners_over_95","corners_over_105",
+        "home_corners_over_25","home_corners_over_35","home_corners_over_45",
+        "away_corners_over_25","away_corners_over_35","away_corners_over_45",
+        "shots_over_215","shots_over_235","shots_over_255",
+        "shots_on_target_over_75","shots_on_target_over_85","shots_on_target_over_95",
+        "fouls_over_215","fouls_over_235","fouls_over_255",
+        "cards_over_25","cards_over_35","cards_over_45",
+        "yellow_cards_over_25","yellow_cards_over_35","yellow_cards_over_45",
+        "offsides_over_15","offsides_over_25","offsides_over_35",
+        "saves_over_45","saves_over_55","saves_over_65",
+        "throw_ins_over_255","throw_ins_over_295"
       ].includes(forecast.market_key)) rejected.unsupportedMarket++;
       else rejected.invalidForecast++;
       continue;
