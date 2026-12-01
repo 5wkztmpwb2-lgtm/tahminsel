@@ -3563,7 +3563,7 @@ if ("serviceWorker" in navigator) {
 }
 
 loadData();
-if (new URLSearchParams(window.location.search).get("view") === "coupons" && typeof openCoupons === "function") openMainView("coupons");
+
 setInterval(refreshOddsData, 60000);
 setInterval(() => { if (activeMainView === "coupons") TahminselCouponUI.refresh(); }, 60000);
 setInterval(() => { if (activeMainView === "systemStatus") refreshSystemStatus(); }, 60000);
