@@ -441,6 +441,7 @@ function runHistoricalBacktest(options = {}) {
     overall: primary?.overall || evaluate([], []),
     byLeague: primary?.byLeague || {},
     positiveSelectionValidation: primary?.positiveSelectionValidation || null,
+    probabilityCalibrationValidation: primary?.probabilityCalibrationValidation || null,
     scenarios
   };
 }
