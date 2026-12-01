@@ -146,7 +146,7 @@ assert.equal(result.markets.find(row => row.marketKey === "first_half_away_goal"
 assert.ok(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents);
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents.defensiveMatchupWeight, 0);
 assert.ok(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents.attackVsDefenseProbability > 0);
-assert.equal(result.modelVersion, "independent-multimarket-engine-1.1.0-team-events");
+assert.equal(result.modelVersion, "independent-multimarket-engine-1.2.0-team-cards");
 assert.equal(result.markets.find(row => row.marketKey === "six_plus_goals").positiveEligible, false);
 assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").evidence[0].metric, "bothHalvesBtts");
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").evidence[0].teamSide, "home");
