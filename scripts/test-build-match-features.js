@@ -115,7 +115,8 @@ assert.equal(fixture.home.last5.averages.gf, 2.5);
 assert.equal(fixture.home.venueLast10.averages.cornersFor, 6.5);
 assert.equal(fixture.away.last5.matches, 2);
 assert.equal(fixture.dataQuality.historicalDataAvailable, true);
-assert.equal(fixture.dataCutoff, "2026-11-20T18:00:00.000Z");
+assert.equal(fixture.dataCutoff, "2026-11-20T17:59:59.999Z");
+assert.ok(Date.parse(fixture.dataCutoff) < Date.parse(fixture.kickoff));
 assert.equal(features.fixtureCount, 1);
 
 console.log("BAŞARILI: özellik motoru, yarı istatistikleri ve maç öncesi veri kesimi testleri geçti.");
