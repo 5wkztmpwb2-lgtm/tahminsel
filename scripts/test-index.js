@@ -309,7 +309,7 @@ assert.doesNotMatch(html, /rows\.length < 8|rows\.length < 20|estimate\.nHome < 
 assert.match(html, /home\.n < 1/, "Model mevcut tek takım geçmişiyle de hesap yapabilmeli.");
 
 
-assert.match(html, /data\/match-features\.json/, "İstatistik özellik dosyası arayüze bağlanmıyor.");
+assert.ok(navigationSource.includes("data/match-features.json"), "İstatistik özellik dosyası maç ayrıntısı açılınca yüklenmeli.");
 assert.ok(navigationSource.includes("6*60*60*1000"), "Maç özellikleri ve oyuncu verileri gecikmeli, seyrek yüklenmeli.");
 assert.match(html, /TAHMİNSEL İSTATİSTİK MOTORU/, "Maç detayında gelişmiş istatistik paneli yok.");
 assert.match(html, /venueLast10/, "İç saha ve deplasman profilleri gösterilmiyor.");
