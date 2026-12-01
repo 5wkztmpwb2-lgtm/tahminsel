@@ -14,7 +14,7 @@ const oddsPicksForFactory = new Function("oddsData", "couponEngine", "norm", "co
 const norm = value => String(value || "").toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
 
-const htf = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
+const htf = ["1/1","1/0","1/2","0/1","0/0","0/2","2/1","2/0","2/2"];
 const markets = [
   { key:"btts", name:"1. Yarı Karşılıklı Gol", outcomes:[{name:"Var",price:2.2},{name:"Yok",price:1.6}] },
   { key:"btts", name:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur", outcomes:[
@@ -40,11 +40,17 @@ const oddsData = { results:[{
   bookmakers:[{name:"Nesine",markets}]
 }]};
 const oddsPicksFor = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics,betRules);
+const bothRuleForTest = betRules.identifyMarket({key:"btts",name:markets[1].name});
+assert.equal(bothRuleForTest?.key,"both_halves_btts","Her iki yarı KG açık pazar adı doğru tanınmalı.");
+assert.equal(betRules.normalizeSelection("Var",bothRuleForTest.type),null,"Her iki yarı KG tek başına Var seçimi iki yarıyı ayrı ayrı belirtmediği için reddedilmeli.");
+assert.equal(couponEngine.classify({market:markets[1].name,market_key:"odds:both_halves_btts",pick:{selection:"Var/Var"}}),"both_halves_btts","Her iki yarı KG Var/Var kupon pazarı olarak sınıflandırılmalı.");
+assert.equal(couponEngine.classify({market:markets[1].name,market_key:"odds:both_halves_btts",pick:{selection:"Var"}}),null,"Her iki yarı KG tek taraflı Var seçimi belirsiz sayılmalı.");
 const rows = oddsPicksFor({id:"m1",home:"Home",away:"Away",date:kickoff});
 const typeOf = row => couponEngine.classify({market:row.market,market_key:row.marketKey,point:row.point,pick:{selection:row.selection}});
 const picks = type => rows.filter(row=>typeOf(row)===type);
 assert.ok(picks("first_half_btts").some(row=>row.selection==="Var"), "first-half BTTS Var outcome must map");
-assert.ok(picks("both_halves_btts").some(row=>row.selection==="Var"), "both-halves Evet/Evet outcome must map");
+assert.ok(picks("both_halves_btts").some(row=>row.selection==="Var/Var"), "both-halves Evet/Evet outcome must map");
+for(const selection of ["Var/Var","Var/Yok","Yok/Var","Yok/Yok"]) assert.ok(picks("both_halves_btts").some(row=>row.selection===selection),"both-halves paired outcome must map: "+selection);
 assert.ok(picks("first_half_goal_1_2").some(row=>row.market.startsWith("Ev Sahibi")&&row.selection==="Var"), "home first-half goal market must map");
 assert.ok(picks("first_half_goal_1_2").some(row=>row.market.startsWith("Deplasman")&&row.selection==="Var"), "away first-half goal market must map");
 assert.equal(picks("iyms").length,9,"all nine HT/FT odds selections must map");
@@ -56,14 +62,16 @@ const picksStart = source.indexOf("function picksFor(match,feature,rows,insights
 const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
 assert.ok(picksStart >= 0 && picksEnd > picksStart, "picksFor source block must exist");
 const dist = { n:10, cells:[{hh:2,ha:1,sh:2,sa:1,p:.7},{hh:0,ha:0,sh:1,sa:0,p:.3}] };
-const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","couponMappingDiagnostics","return (" + source.slice(picksStart,picksEnd) + ");")(
+const picksFor = new Function("require","distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","couponMappingDiagnostics","betRules","return (" + source.slice(picksStart,picksEnd) + ");")(
+  require,
   () => dist,
   () => [],
   oddsPicksFor,
   couponEngine,
   norm,
   () => "Orta",
-  couponMappingDiagnostics
+  couponMappingDiagnostics,
+  betRules
 );
 const matchPicks = picksFor({id:"m1",home:"Home",away:"Away",date:kickoff},null,[],null);
 const modelProviderPicks = matchPicks.filter(row =>

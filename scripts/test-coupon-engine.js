@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const engine = require("./coupon-engine.js");
+const betRules = require("./bet-market-rules.js");
 
 const match = {id:"m1",home:"Home",away:"Away",date:new Date(Date.now()+3600000).toISOString()};
 const decision = (market, market_key, selection, p=.72, odds=1.9, sourceProvider="Nesine") => ({
@@ -12,7 +13,7 @@ assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime","X/2
 const halftimeFulltimeSelections = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
 for (const selection of halftimeFulltimeSelections) assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime",selection)), "iyms", "Missing HT/FT: "+selection);
 assert.equal(engine.classify(decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var")), "first_half_btts");
-assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var")), "both_halves_btts");
+assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var/Var")), "both_halves_btts");
 assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1","Diğer")), "first_half_other");
 assert.equal(engine.classify(decision("İlk Yarı Gol Var 1","first_half_goal_yes_home","Var")), "first_half_goal_1_2");
 assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Üst 5.5"),point:5.5}), "over_six_goals");
@@ -26,13 +27,72 @@ assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
 assert.match(performanceSource,/modelType === "iyms"/);
 assert.match(performanceSource,/Number\(row\.point\) === 0/);
 assert.match(performanceSource,/isBothHalvesBtts/);
-assert.match(performanceSource,/hayirhayir/);
+assert.match(performanceSource,/write\("bot-picks\.json"/,"Yaklaşan maç tahminleri ayrı hafif JSON dosyasına yazılmalı.");
+assert.match(performanceSource,/upcomingPicksByMatch/,"Ana ekran tahminleri kickoff zamanına göre hazırlanmalı.");
+const bothHalvesRule = betRules.identifyMarket({name:"Her İki Yarı Karşılıklı Gol"});
+assert.equal(betRules.normalizeSelection("Evet / Evet",bothHalvesRule.type), "yes_yes");
+assert.equal(betRules.normalizeSelection("Evet / Hayır",bothHalvesRule.type), "yes_no");
+assert.equal(betRules.normalizeSelection("Hayır / Evet",bothHalvesRule.type), "no_yes");
+assert.equal(betRules.normalizeSelection("Hayır / Hayır",bothHalvesRule.type), "no_no");
+assert.equal(betRules.normalizeSelection("Yok",bothHalvesRule.type), null);
+assert.equal(betRules.selectionMeaning(bothHalvesRule,"Var/Yok"), "İlk yarı: iki takım da gol atar; ikinci yarı: en az bir takım gol atamaz");
+const iymsRule = betRules.identifyMarket({key:"halftime_fulltime"});
+assert.equal(betRules.selectionMeaning(iymsRule,"1/X"), "ev sahibi takım / beraberlik");
+assert.equal(betRules.normalizeSelection("1/0","combo"), "1x");
+assert.equal(betRules.normalizeSelection("0/1","combo"), "x1");
+assert.equal(betRules.normalizeSelection("0/0","combo"), "xx");
+assert.equal(betRules.normalizeSelection("0/2","combo"), "x2");
+assert.equal(betRules.normalizeSelection("2/0","combo"), "2x");
+assert.equal(betRules.normalizeSelection("0","threeway"), "x");
+assert.equal(betRules.normalizeSelection("0 ve Var","firstHalfCombo"), "x_yes");
+assert.equal(engine.classify(decision("İlk Yarı/Maç Sonucu","halftime_fulltime","1/0")), "iyms");
+assert.equal(engine.allowedCouponSelection("iyms","0/2"), true);
+assert.match(betRules.description({key:"both_halves_btts"},"Var/Var"), /İlk yarı: iki takım da gol atar; ikinci yarı: iki takım da gol atar/);
+assert.equal(betRules.normalizeSelection("Var",bothHalvesRule.type), null);
+assert.equal(betRules.normalizeSelection("Evet / Yok",bothHalvesRule.type), "yes_no");
+assert.equal(betRules.normalizeSelection("Hayır / Var",bothHalvesRule.type), "no_yes");
+assert.equal(betRules.normalizeSelection("No / Yes",bothHalvesRule.type), "no_yes");
+assert.equal(betRules.normalizeSelection("Yes / No",bothHalvesRule.type), "yes_no");
+assert.equal(betRules.normalizeSelection("Hayır Var",bothHalvesRule.type), "no_yes");
+assert.equal(betRules.normalizeSelection("Yes No",bothHalvesRule.type), "yes_no");
+assert.equal(betRules.validateOutcomes(bothHalvesRule, ["Var/Var","Var/Yok","Yok/Var","Yok/Yok"].map(name=>({name})), match), true);
+assert.equal(betRules.validateOutcomes(bothHalvesRule, ["Var/Var","Var/Yok","Yok/Var"].map(name=>({name})), match), false);
+assert.equal(betRules.identifyMarket({key:"both_halves_btts"}).key, "both_halves_btts");
+assert.equal(betRules.identifyMarket({name:"Her İki Yarı KG"}).key, "both_halves_btts");
+assert.equal(betRules.identifyMarket({key:"btts",name:"Both Teams To Score in Both Halves"}).key, "both_halves_btts");
+assert.equal(engine.classify({market:"Both Teams To Score in Both Halves",market_key:"odds:btts",pick:{selection:"Yes / Yes"}}), "both_halves_btts");
+assert.equal(betRules.identifyMarket({key:"first_half_home_goal"}).key, "first_half_home_goal");
+assert.equal(betRules.identifyMarket({key:"first_half_away_goal"}).key, "first_half_away_goal");
+assert.equal(betRules.identifyMarket({name:"İlk Yarı Gol Var 1"}).key, "first_half_home_goal");
+assert.equal(betRules.identifyMarket({name:"İlk Yarı Gol Var 2"}).key, "first_half_away_goal");
+assert.equal(betRules.identifyMarket({key:"first_half_goal_yes_home"}).key, "first_half_home_goal");
+assert.equal(betRules.identifyMarket({key:"first_half_goal_yes_away"}).key, "first_half_away_goal");
+assert.equal(betRules.settleBothHalvesBtts(1,1,2,2), "yes_yes");
+assert.equal(betRules.settleBothHalvesBtts(1,0,2,1), "no_yes");
+assert.equal(betRules.settleBothHalvesBtts(0,0,0,0), "no_no");
+assert.equal(betRules.settleBothHalvesBtts(1,1,1,2), "yes_no");
+assert.equal(betRules.settleBothHalvesBtts(null,1,2,2), null);
+const fourWayBtts = betRules.bothHalvesBttsOutcomes([
+  {hh:1,ha:1,sh:1,sa:1,p:.1},
+  {hh:1,ha:1,sh:1,sa:0,p:.2},
+  {hh:1,ha:0,sh:1,sa:1,p:.3},
+  {hh:0,ha:0,sh:0,sa:0,p:.4}
+]);
+assert.deepEqual(fourWayBtts.map(row=>row.name), ["Var/Var","Var/Yok","Yok/Var","Yok/Yok"]);
+assert.deepEqual(fourWayBtts.map(row=>row.p), [.1,.2,.3,.4]);
 assert.match(performanceSource,/candidateSelection="Yok"/);
 
 assert.equal(engine.classify({market:"İlk Yarı/Maç Sonucu",market_key:"odds:nesine_market_90",pick:{selection:"1/1"}}),"iyms");
 assert.equal(engine.classify({market:"1. Yarı Karşılıklı Gol",market_key:"odds:btts",pick:{selection:"Var"}}),"first_half_btts");
 assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Evet / Evet"}}),"both_halves_btts");
 assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Hayır / Hayır"}}),"both_halves_btts");
+assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Evet / Hayır"}}),"both_halves_btts");
+assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Hayır / Evet"}}),"both_halves_btts");
+assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Var"}}),null,"Belirsiz tekli Var seçimi birleşik pazarda kabul edilmemeli.");
+assert.equal(engine.classify({market:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur",market_key:"odds:btts",pick:{selection:"Yok"}}),null,"Belirsiz tekli Yok seçimi birleşik pazarda kabul edilmemeli.");
+assert.equal(engine.allowedCouponSelection("both_halves_btts","Evet / Evet"),true);
+assert.equal(engine.allowedCouponSelection("both_halves_btts","Evet / Hayır"),false);
+assert.equal(engine.allowedCouponSelection("both_halves_btts","Yok"),false);
 assert.equal(engine.classify({market:"1. Yarı Karşılıklı Gol",market_key:"odds:btts",pick:{selection:"Yok"}}),"first_half_btts");
 assert.equal(engine.classify({market:"Ev Sahibi 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Alt 0.5"}}),"first_half_goal_1_2");
 assert.equal(engine.classify({market:"Deplasman 1. Yarı Altı/Üstü 0.5",point:0.5,pick:{selection:"Alt 0.5"}}),"first_half_goal_1_2");
@@ -56,7 +116,7 @@ const candidates = engine.collectCandidates([match], () => [
 ]);
 assert.equal(candidates.length,2);
 const negativeSides = engine.collectCandidates([match], () => [
-  decision("Model · Her İki Yarı KG","both_halves_btts","Yok"),
+  decision("Model · Her İki Yarı KG","both_halves_btts","Yok/Yok"),
   decision("Model · İlk Yarı Karşılıklı Gol","btts_first_half","Yok"),
   decision("İlk Yarı Gol Var 1","first_half_goal_home","Yok")
 ]);

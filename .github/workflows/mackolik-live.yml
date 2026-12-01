@@ -31,6 +31,8 @@ jobs:
           node-version: 20
       - name: Maçkolik canlı maçlarını ve skorlarını yenile
         run: node scripts/mackolik-live.js
+      - name: Yinelenen maç kimliklerini temizle
+        run: node scripts/dedupe-latest-matches.js
       - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
         run: node scripts/build-client-data.js
       - name: Canlı maç verilerini kaydet
