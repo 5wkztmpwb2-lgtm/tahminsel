@@ -3,7 +3,7 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-multimarket-engine-0.7.0-half-corners";
+const MODEL_VERSION = "independent-multimarket-engine-0.8.0-matchup-guard";
 
 // Thresholds refitted from the blended-rate engine: first 70% chronological
 // training data; final 30% held out. Markets without positive lift stay disabled.
@@ -272,9 +272,10 @@ function predictMarkets(feature, options = {}) {
       ? (1 - adjusted.reduce((remaining, signal) => remaining * (1 - signal.adjustedRate / 100), 1)) * 100
       : adjusted.reduce((sum, signal) => sum + signal.adjustedRate, 0) / adjusted.length;
     const matchupEstimate = goalMatchupEstimate(feature, definition.key, config.minSamplesPerSignal);
-    // Opponent defensive concessions are blended conservatively; this is an experimental
-    // feature whose incremental value is measured separately in chronological holdout.
-    const matchupWeight = matchupEstimate === null ? 0 : 0.2;
+    // The five-fold training-only weight search selected zero for every tested goal market.
+    // Keep matchup features for diagnostics, but do not let an unvalidated fixed blend
+    // alter production probabilities.
+    const matchupWeight = 0;
     const probability = baseProbability * (1 - matchupWeight) +
       (matchupEstimate ?? baseProbability) * matchupWeight;
     const confidence = confidenceFor(adjusted, prior);
