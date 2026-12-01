@@ -1088,7 +1088,12 @@
     if (valid.length !== expectedCount) {
       const oddsOnly = evaluateOddsOnlyMarket(market, samples);
       if (oddsOnly.pick) return oddsOnly;
-      return evaluateModelOnlyMarket(market, samples);
+      return {
+        pick: null,
+        preferred: null,
+        reason: "Eksik veya eşleşmeyen oran seçenekleri",
+        samples
+      };
     }
 
     const impliedTotal = valid.reduce(
