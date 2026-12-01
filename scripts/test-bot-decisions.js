@@ -962,6 +962,26 @@ assert.equal(compositeDecision.pick.rawModelProbability, 30);
 assert.equal(compositeDecision.valueQualified, false,
   "En olası seçim değer eşiğini karşılamıyorsa değer bahsi olarak işaretlenmemeli.");
 
+const htftProbabilities = [30, 15, 10, 10, 10, 8, 7, 5, 5];
+const htftNames = ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"];
+const htftMarket = {
+  category: "İY/MS",
+  name: "Model · İY/MS",
+  market_key: "halftime_fulltime",
+  samples: 30,
+  outcomeCount: 9,
+  updatedAt: fresh,
+  outcomes: htftNames.map((name, index) => ({
+    name,
+    model_probability: htftProbabilities[index],
+    odds: index === 8 ? 15 : 1.3
+  }))
+};
+const htftDecision = Bot.analyzeMarkets([htftMarket])[0];
+assert.equal(htftDecision.pick.selection, "1/1",
+  "İY/MS pazarında yüksek oranlı 2/2, modelin en olası 1/1 tahmininin önüne geçmemeli.");
+assert.equal(htftDecision.pick.rawModelProbability, 30);
+
 
 assert.equal(BetRules.identifyMarket({key:"nesine_market_863",name:"Nesine Pazarı 863"}), null,
   "Tanımı çözülemeyen sağlayıcı pazarına tahmin izni verilmemeli.");
