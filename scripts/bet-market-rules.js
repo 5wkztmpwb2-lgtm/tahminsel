@@ -35,6 +35,34 @@
     {key:"most_goals_half",name:"En Çok Gol Atılan Yarı",type:"halfComparison",meaning:"İlk yarı ve ikinci yarıda atılan gol sayıları karşılaştırılır; eşitlik ayrı seçenektir."},
     {key:"first_goal",name:"İlk Golü Atan Takım",type:"firstGoal",meaning:"Maçta ilk golü atan taraf veya maçta gol olmaması seçilir."},
     {key:"odd_even_goals",name:"Toplam Gol Tek/Çift",type:"oddEven",meaning:"Normal sürede atılan toplam gol sayısının tek veya çift olması."}
+
+    {key:"home_team_corners",name:"Ev Sahibi Korner",type:"total",meaning:"Yalnızca ev sahibi takımın kullandığı korner sayısının çizgiyle karşılaştırılması."},
+    {key:"away_team_corners",name:"Deplasman Korner",type:"total",meaning:"Yalnızca deplasman takımının kullandığı korner sayısının çizgiyle karşılaştırılması."},
+    {key:"corners_h1",name:"İlk Yarı Toplam Korner",type:"total",meaning:"İlk yarıda kullanılan toplam korner sayısının çizgiyle karşılaştırılması."},
+    {key:"corners_h2",name:"İkinci Yarı Toplam Korner",type:"total",meaning:"İkinci yarıda kullanılan toplam korner sayısının çizgiyle karşılaştırılması."},
+    {key:"yellow_cards",name:"Toplam Sarı Kart",type:"total",meaning:"Sağlayıcının kart sayım kuralına göre maçtaki sarı kart sayısının çizgiyle karşılaştırılması."},
+    {key:"red_cards",name:"Toplam Kırmızı Kart",type:"total",meaning:"Maçta gösterilen kırmızı kart sayısının çizgiyle karşılaştırılması."},
+    {key:"home_team_cards",name:"Ev Sahibi Kart",type:"total",meaning:"Ev sahibi takımın gördüğü kart sayısının çizgiyle karşılaştırılması."},
+    {key:"away_team_cards",name:"Deplasman Kart",type:"total",meaning:"Deplasman takımının gördüğü kart sayısının çizgiyle karşılaştırılması."},
+    {key:"total_shots",name:"Toplam Şut",type:"total",meaning:"İki takımın toplam şut sayısının çizgiyle karşılaştırılması."},
+    {key:"shots_on_target",name:"Toplam İsabetli Şut",type:"total",meaning:"İki takımın kaleyi bulan şut sayısının çizgiyle karşılaştırılması."},
+    {key:"home_shots",name:"Ev Sahibi Şut",type:"total",meaning:"Ev sahibi takımın toplam şut sayısının çizgiyle karşılaştırılması."},
+    {key:"away_shots",name:"Deplasman Şut",type:"total",meaning:"Deplasman takımının toplam şut sayısının çizgiyle karşılaştırılması."},
+    {key:"home_shots_on_target",name:"Ev Sahibi İsabetli Şut",type:"total",meaning:"Ev sahibi takımın kaleyi bulan şut sayısının çizgiyle karşılaştırılması."},
+    {key:"away_shots_on_target",name:"Deplasman İsabetli Şut",type:"total",meaning:"Deplasman takımının kaleyi bulan şut sayısının çizgiyle karşılaştırılması."},
+    {key:"total_fouls",name:"Toplam Faul",type:"total",meaning:"İki takımın yaptığı toplam faul sayısının çizgiyle karşılaştırılması."},
+    {key:"home_fouls",name:"Ev Sahibi Faul",type:"total",meaning:"Ev sahibi takımın yaptığı faul sayısının çizgiyle karşılaştırılması."},
+    {key:"away_fouls",name:"Deplasman Faul",type:"total",meaning:"Deplasman takımının yaptığı faul sayısının çizgiyle karşılaştırılması."},
+    {key:"total_offsides",name:"Toplam Ofsayt",type:"total",meaning:"Maçtaki toplam ofsayt sayısının çizgiyle karşılaştırılması."},
+    {key:"total_throw_ins",name:"Toplam Taç Atışı",type:"total",meaning:"Maçtaki toplam taç atışı sayısının çizgiyle karşılaştırılması."},
+    {key:"total_goal_kicks",name:"Toplam Kale Vuruşu",type:"total",meaning:"Maçtaki toplam kale vuruşu sayısının çizgiyle karşılaştırılması."},
+    {key:"goalkeeper_saves",name:"Toplam Kaleci Kurtarışı",type:"total",meaning:"İki kalecinin toplam kurtarış sayısının çizgiyle karşılaştırılması."},
+    {key:"penalty_awarded",name:"Penaltı Olur",type:"binary",meaning:"Maçta en az bir penaltı kararı verilip verilmemesi."},
+    {key:"player_goal",name:"Oyuncu Gol Atar",type:"binary",meaning:"Belirtilen oyuncunun maçta en az bir gol atıp atmaması; oyuncu adı zorunludur."},
+    {key:"player_assist",name:"Oyuncu Asist Yapar",type:"binary",meaning:"Belirtilen oyuncunun maçta en az bir asist yapıp yapmaması; oyuncu adı zorunludur."},
+    {key:"player_card",name:"Oyuncu Kart Görür",type:"binary",meaning:"Belirtilen oyuncunun maçta kart görüp görmemesi; oyuncu adı zorunludur."},
+    {key:"player_shots",name:"Oyuncu Şut Sayısı",type:"total",meaning:"Belirtilen oyuncunun şut sayısının çizgiyle karşılaştırılması; oyuncu adı zorunludur."},
+    {key:"player_shots_on_target",name:"Oyuncu İsabetli Şut",type:"total",meaning:"Belirtilen oyuncunun isabetli şut sayısının çizgiyle karşılaştırılması; oyuncu adı zorunludur."}
   ];
   const KEY_ALIASES={
     "h2h_3_way":["h2h_3_way"],"h2h_3_way_h1":["h2h_3_way_h1"],"h2h_3_way_h2":["h2h_3_way_h2"],
@@ -166,6 +194,20 @@
     if(/en cok gol/.test(name))return DEFINITIONS.find(x=>x.key==="most_goals_half");
     if(/ilk gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_goal");
     if(/tek.?cift|tek cift/.test(name))return DEFINITIONS.find(x=>x.key==="odd_even_goals");
+    if(/ilk yari.*korner|1\. yari.*korner/.test(name))return DEFINITIONS.find(x=>x.key==="corners_h1");
+    if(/ikinci yari.*korner|2\. yari.*korner/.test(name))return DEFINITIONS.find(x=>x.key==="corners_h2");
+    if(/ev sahibi.*korner/.test(name))return DEFINITIONS.find(x=>x.key==="home_team_corners");
+    if(/deplasman.*korner/.test(name))return DEFINITIONS.find(x=>x.key==="away_team_corners");
+    if(/kirmizi kart/.test(name))return DEFINITIONS.find(x=>x.key==="red_cards");
+    if(/sari kart|toplam kart/.test(name))return DEFINITIONS.find(x=>x.key==="yellow_cards");
+    if(/isabetli sut/.test(name))return DEFINITIONS.find(x=>x.key==="shots_on_target");
+    if(/sut/.test(name))return DEFINITIONS.find(x=>x.key==="total_shots");
+    if(/faul/.test(name))return DEFINITIONS.find(x=>x.key==="total_fouls");
+    if(/ofsayt/.test(name))return DEFINITIONS.find(x=>x.key==="total_offsides");
+    if(/tac atisi/.test(name))return DEFINITIONS.find(x=>x.key==="total_throw_ins");
+    if(/kale vurusu/.test(name))return DEFINITIONS.find(x=>x.key==="total_goal_kicks");
+    if(/kurtaris/.test(name))return DEFINITIONS.find(x=>x.key==="goalkeeper_saves");
+    if(/penalti/.test(name))return DEFINITIONS.find(x=>x.key==="penalty_awarded");
     const byKey=DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key));
     if(byKey)return byKey;
     if(!name)return null;
