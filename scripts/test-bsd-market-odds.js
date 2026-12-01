@@ -27,7 +27,8 @@ const expandedCases = [
   [{ market: "Clean Sheet", outcome: "Away", price: 2.8 }, "Milan", "clean_sheet"],
   [{ market: "Win To Nil", outcome: "Home", price: 2.4 }, "Inter", "win_to_nil"],
   [{ market: "Over/Under 15", period: "First Half", outcome: "Over", price: 1.9 }, "Üst", "alternate_totals_h1"],
-  [{ market: "Total Corners", line: 9.5, outcome: "Under", price: 1.9 }, "Alt", "alternate_totals_corners"]
+  [{ market: "Total Corners", line: 9.5, outcome: "Under", price: 1.9 }, "Alt", "alternate_totals_corners"],
+  [{ market: "Total Cards", line: 3.5, outcome: "Over", price: 1.85 }, "Üst", "alternate_totals_cards"]
 ];
 for (const [row, expectedName, expectedKey] of expandedCases) {
   const normalized = normalizeMarket(row, match);
