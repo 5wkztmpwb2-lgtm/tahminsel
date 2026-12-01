@@ -1237,7 +1237,7 @@
           reason = result.reason;
         }
 
-        const preference = result.pick || result.preferred || null;
+        const preference = result.preferred || result.pick || null;
         if (
           preference?.surpriseCandidate &&
           (
@@ -1247,11 +1247,14 @@
         ) {
           bestSurprise = preference;
         }
+        const preferenceProbability = Number(preference?.rawModelProbability ?? preference?.modelProbability);
+        const bestPreferenceProbability = Number(bestPreference?.rawModelProbability ?? bestPreference?.modelProbability);
         if (
           preference &&
+          Number.isFinite(preferenceProbability) &&
           (
             !bestPreference ||
-            preference.modelProbability > bestPreference.modelProbability
+            preferenceProbability > bestPreferenceProbability
           )
         ) {
           bestPreference = preference;
@@ -1261,7 +1264,7 @@
         }
       }
 
-      const selectedPick = bestValue || bestSurprise || bestPreference;
+      const selectedPick = bestValue || bestSurprise;
       const finalPick = selectedPick &&
         selectedPick.modelProbability == null &&
         selectedPick.marketProbability != null
@@ -1281,6 +1284,7 @@
         description: rows[0].description || null,
         point: rows[0].point ?? null,
         pick: finalPick,
+        preferred: bestPreference,
         valueQualified: Boolean(bestValue),
         surpriseCandidate: Boolean(!bestValue && bestSurprise),
         reason,
