@@ -218,9 +218,35 @@
     const secondHalf=values[2]-values[0]>0&&values[3]-values[1]>0;
     return (firstHalf?"yes":"no")+"_"+(secondHalf?"yes":"no");
   }
-  function description(market,selection){
-    const rule=identifyMarket(market);
-    return rule?rule.meaning+" Seçim: "+String(selection||"—")+".":"Bahis tanımı doğrulanamadı; otomatik tahmin üretilmemeli.";
+  function selectionMeaning(rule,selection,match){
+    if(!rule)return null;
+    const value=normalizeSelection(selection,rule.type,match);
+    if(!value)return null;
+    const sides={"1":"ev sahibi takım","x":"beraberlik","2":"deplasman takımı"};
+    if(rule.type==="combo")return sides[value[0]]+" / "+sides[value[1]];
+    if(rule.type==="bothHalvesBtts"){
+      const [first,second]=value.split("_");
+      return "İlk yarı: "+(first==="yes"?"iki takım da gol atar":"en az bir takım gol atamaz")+"; ikinci yarı: "+(second==="yes"?"iki takım da gol atar":"en az bir takım gol atamaz");
+    }
+    if(rule.type==="firstHalfCombo"){
+      const [side,btts]=value.split("_");
+      return "İlk yarı sonucu "+sides[side]+"; ilk yarı karşılıklı gol "+(btts==="yes"?"var":"yok");
+    }
+    if(rule.type==="threeway")return sides[value];
+    if(rule.type==="doublechance")return ({ "1x":"Ev sahibi veya beraberlik","12":"Ev sahibi veya deplasman","x2":"Beraberlik veya deplasman" })[value]||null;
+    if(rule.type==="binary")return value==="yes"?"Var":"Yok";
+    if(rule.type==="total")return value==="over"?"Belirtilen çizginin üstü":"Belirtilen çizginin altı";
+    if(rule.type==="score")return value==="diger"?"Listelenen skorların dışındaki skor":"Skor "+String(selection);
+    if(rule.type==="halfComparison")return ({first:"İlk yarı",second:"İkinci yarı",tie:"Eşit"})[value];
+    if(rule.type==="oddEven")return value==="odd"?"Tek":"Çift";
+    if(rule.type==="firstGoal")return value==="1"?"İlk gol ev sahibi":"İlk gol deplasman";
+    return String(selection);
   }
-  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,description};
+  function description(market,selection,match){
+    const rule=identifyMarket(market);
+    if(!rule)return "Bahis tanımı doğrulanamadı; otomatik tahmin üretilmemeli.";
+    const meaning=selectionMeaning(rule,selection,match);
+    return rule.meaning+(meaning?" Seçim anlamı: "+meaning+".":" Seçim tanınmadı; otomatik tahmin üretilmemeli.");
+  }
+  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,selectionMeaning,description};
 });
