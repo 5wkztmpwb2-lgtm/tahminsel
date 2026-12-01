@@ -652,9 +652,11 @@ assert.equal(htft[0].outcomeCount, 9);
 assert.equal(htft[0].outcomes.length, 9);
 const htftDecision = Bot.analyzeMarkets(htft)[0];
 assert.ok(htftDecision.pick, "İY/MS pazarında en makul tercih görünmeli.");
-assert.equal(htftDecision.pick.selection, "2/1");
-assert.equal(htftDecision.pick.surpriseCandidate, true);
-assert.ok(htftDecision.pick.riskPercent > 90, "Düşük ihtimalli sürprizde risk yüzdesi yüksek gösterilmeli.");
+assert.equal(htftDecision.pick.selection, "1/1",
+  "İY/MS'de en yüksek model olasılığı, yüksek oranlı sürpriz seçeneğin önünde olmalı.");
+assert.equal(htftDecision.pick.rawModelProbability, 40);
+assert.equal(htftDecision.pick.surpriseCandidate, false);
+assert.ok(htftDecision.pick.riskPercent < 90, "En olası İY/MS tercihi düşük olasılıklı sürpriz olarak etiketlenmemeli.");
 
 const htftWithoutOdds = Bot.joinModelAndOdds(
   [{
