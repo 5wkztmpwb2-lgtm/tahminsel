@@ -453,7 +453,7 @@ const oddsOnlyMarkets = Bot.joinModelAndOdds(
 );
 const oddsOnlyDecision = Bot.analyzeMarkets(oddsOnlyMarkets)[0];
 assert.ok(oddsOnlyDecision.pick, "Model geçmişi bulunmayan iki taraflı sağlayıcı pazarı da seçim üretmeli.");
-assert.equal(oddsOnlyDecision.pick.selection, "Over");
+assert.equal(oddsOnlyDecision.pick.selection, "Üst 9.5");
 assert.equal(oddsOnlyDecision.pick.probabilitySource, "Oranlardan türetilen olasılık");
 assert.equal(oddsOnlyDecision.pick.expectedValue, null, "Model olasılığı yoksa EV uydurulmamalı.");
 assert.equal(oddsOnlyDecision.pick.modelProbability, null, "Oran olasılığı model olasılığı diye gösterilmemeli.");
