@@ -41,6 +41,7 @@ assert.equal(betRules.normalizeSelection("0/1","combo"), "x1");
 assert.equal(betRules.normalizeSelection("0/0","combo"), "xx");
 assert.equal(betRules.normalizeSelection("0/2","combo"), "x2");
 assert.equal(betRules.normalizeSelection("2/0","combo"), "2x");
+assert.equal(betRules.normalizeSelection("0","threeway"), "x");
 assert.equal(betRules.normalizeSelection("0 ve Var","firstHalfCombo"), "x_yes");
 assert.equal(engine.classify(decision("İlk Yarı/Maç Sonucu","halftime_fulltime","1/0")), "iyms");
 assert.equal(engine.allowedCouponSelection("iyms","0/2"), true);
