@@ -10,6 +10,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
+  const betRules = root.TahminselBetRules || (typeof require === "function" ? require("./bet-market-rules.js") : null);
+
   const DEFAULTS = {
     minSamples: 1,
     minEdge: 2,
@@ -679,6 +681,9 @@
             return def && (def.keys || [def.key]).includes(realMarket.key);
           });
           if (recognizedModel) continue;
+          // Tanımı ve sonuçlandırma kuralı doğrulanmayan sağlayıcı pazarları bot seçimine alınmaz.
+          const betRule = betRules && betRules.identifyMarket(realMarket);
+          if (!betRule) continue;
           const groups = new Map();
           for (const real of realMarket.outcomes || []) {
             const odds = num(real.price);
@@ -692,6 +697,7 @@
           for (const [groupKey, outcomes] of groups) {
             const pointText = groupKey.split("|")[0];
             const point = pointText === "none" ? null : Number(pointText);
+            if (!betRules.validateOutcomes(betRule, outcomes, match)) continue;
             const alreadyJoined = joined.some(item =>
               item.source_market_key === realMarket.key &&
               item.bookmaker === book.name &&
