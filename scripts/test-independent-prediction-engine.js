@@ -144,6 +144,10 @@ for (const key of [
   "away_throw_ins_over_125","away_throw_ins_over_145","away_throw_ins_over_165"
 ]) assert.ok(result.markets.some(row => row.marketKey === key));
 assert.equal(result.markets.find(row => row.marketKey === "red_card_yes").probability, 19);
+assert.equal(result.markets.find(row => row.marketKey === "home_shots_over_85").positiveThreshold, 93.4);
+assert.equal(result.markets.find(row => row.marketKey === "away_shots_over_125").positiveThreshold, 70.0);
+assert.equal(result.markets.find(row => row.marketKey === "home_shots_on_target_over_45").positiveThreshold, 66.7);
+assert.equal(result.markets.find(row => row.marketKey === "away_shots_on_target_over_45").positiveThreshold, 65.7);
 for (const market of result.markets) {
   assert.ok(market.probability >= 0 && market.probability <= 100);
   assert.equal(market.eligible, true);
