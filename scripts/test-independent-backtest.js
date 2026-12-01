@@ -1,0 +1,34 @@
+"use strict";
+const assert = require("node:assert/strict");
+const { evaluate, settle } = require("./independent-backtest.js");
+
+const score = { homeGoals: 3, awayGoals: 2, htHomeGoals: 1, htAwayGoals: 1 };
+assert.equal(settle("btts", "Var", score), true);
+assert.equal(settle("btts_h1", "Var", score), true);
+assert.equal(settle("btts_h2", "Yok", score), true);
+assert.equal(settle("both_halves_btts", "Yok/Yok", score), false);
+assert.equal(settle("first_half_home_goal", "Var", score), true);
+assert.equal(settle("first_half_away_goal", "Var", score), true);
+assert.equal(settle("totals", "Üst 4.5", score), true);
+assert.equal(settle("six_plus_goals", "6+", score), false);
+
+const forecasts = [
+  { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
+  { matchId: "m1", market_key: "btts_h1", selection: "Var", probability: 0.7, createdAt: "2026-01-01T10:00:00Z" },
+  { matchId: "m1", market_key: "btts_h2", selection: "Yok", probability: 0.6, createdAt: "2026-01-01T10:00:00Z" },
+  { matchId: "m1", market_key: "totals", selection: "Üst 4.5", probability: 0.75, createdAt: "2026-01-01T10:00:00Z" },
+  { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.9, createdAt: "2026-01-01T13:00:00Z" }
+];
+const results = [{
+  matchId: "m1", status: "finished", kickoff: "2026-01-01T12:00:00Z",
+  homeGoals: 3, awayGoals: 2, htHomeGoals: 1, htAwayGoals: 1
+}];
+const report = evaluate(forecasts, results);
+assert.equal(report.totals.predictions, 4);
+assert.equal(report.totals.correct, 4);
+assert.equal(report.markets.btts.predictions, 1);
+assert.equal(report.rejected.postKickoff, 1);
+assert.equal(report.markets.btts.accuracy, 100);
+assert.ok(report.markets.btts.brierScore >= 0);
+assert.ok(report.markets.btts.logLoss >= 0);
+console.log("Bağımsız geriye dönük test başarılı.");
