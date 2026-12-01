@@ -119,7 +119,11 @@ function oddsPicksFor(match){
      if (!normalizedSelection) continue;
      const outputRow = {
       marketKey:"odds:"+sourceMarketKey,
-      settlementMarketKey:["first_half_result_btts","first_half_home_goal","first_half_away_goal"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey,
+      settlementMarketKey:({
+        h2h_3_way_h1:"first_half_result",h2h_3_way_h2:"second_half_result",
+        btts_h1:"btts_first_half",btts_h2:"btts_second_half",
+        totals_h1:"first_half_total_goals",totals_h2:"second_half_total_goals"
+       })[recognizedRule.key] || (["first_half_result_btts","first_half_home_goal","first_half_away_goal","both_halves_btts","both_halves_over15","home_team_total_goals","away_team_total_goals","most_goals_half","odd_even_goals"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey),
       market:marketName,
       point,
       selection,
@@ -326,7 +330,7 @@ function picksFor(match,feature,rows,insights){
      : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
    const sideOf = (marketKey, marketName) => {
     const value = norm(String(marketKey||"")+" "+String(marketName||""));
-    if(/firsthalfhomegoal|firsthalfgoalhome|evsahibigolvar1|ilkyarigolvar1|home1sthalf/.test(value))return "home";
+    if(/firsthalfhomegoal|firsthalfgoalhome|evsahibi|ilkyarigolvar1|home1sthalf/.test(value))return "home";
     if(/firsthalfawaygoal|firsthalfgoalaway|deplasman|ilkyarigolvar2|away1sthalf/.test(value))return "away";
     return null;
    };
@@ -509,6 +513,9 @@ function outcome(snapshot,match,historyRows=[]){
  if(key==="first_half_result"||key==="second_half_result"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const h=key==="first_half_result"?htH:hg-htH,a=key==="first_half_result"?htA:ag-htA;return sel===(h>a?"Ev Sahibi":h<a?"Deplasman":"Beraberlik");}
  if(key==="btts")return sel==="Var"?(hg>0&&ag>0):!(hg>0&&ag>0);
  if(key==="btts_first_half")return Number.isFinite(htH)&&Number.isFinite(htA)?(sel==="Var"?(htH>0&&htA>0):!(htH>0&&htA>0)):null;
+ if(key==="most_goals_half"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const first=htH+htA,second=hg+ag-first;const actual=first>second?"first":first<second?"second":"tie";return betRules.normalizeSelection(sel,"halfComparison",match)===actual;}
+ if(key==="home_team_total_goals"||key==="away_team_total_goals"){if(point===null||point===undefined)return null;const goals=key==="home_team_total_goals"?hg:ag;if(goals===point)return null;return sel.startsWith("Üst")?goals>point:sel.startsWith("Alt")?goals<point:null;}
+ if(key==="odd_even_goals"){const total=hg+ag;const choice=betRules.normalizeSelection(sel,"oddEven",match);return choice===(total%2?"odd":"even");}
  if(key==="first_half_goal_home"||key==="first_half_home_goal")return Number.isFinite(htH)?(sel==="Var"?htH>0:htH===0):null;
  if(key==="first_half_goal_away"||key==="first_half_away_goal")return Number.isFinite(htA)?(sel==="Var"?htA>0:htA===0):null;
  if(key==="btts_second_half"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=hg-htH>0&&ag-htA>0;return sel==="Var"?yes:!yes;}
