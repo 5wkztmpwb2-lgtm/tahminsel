@@ -94,6 +94,7 @@ assert.ok(result.markets.some(row => row.marketKey === "cards_over_35"));
 assert.ok(result.markets.some(row => row.marketKey === "offsides_over_25"));
 assert.ok(result.markets.some(row => row.marketKey === "shots_over_235"));
 assert.ok(result.markets.some(row => row.marketKey === "throw_ins_over_255"));
+assert.equal(result.markets.find(row => row.marketKey === "red_card_yes").probability, 19);
 for (const market of result.markets) {
   assert.ok(market.probability >= 0 && market.probability <= 100);
   assert.equal(market.eligible, true);
