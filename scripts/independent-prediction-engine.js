@@ -21,6 +21,8 @@ const POSITIVE_THRESHOLDS = Object.freeze({
   away_corners_over_25: 90.7, away_corners_over_35: 78.1, away_corners_over_45: 65.7,
   shots_over_215: 92.7, shots_over_235: 85.4, shots_over_255: 74.5,
   shots_on_target_over_75: null, shots_on_target_over_85: 71.1, shots_on_target_over_95: 61.7,
+  home_shots_on_target_over_25: null, home_shots_on_target_over_35: null, home_shots_on_target_over_45: null,
+  away_shots_on_target_over_25: null, away_shots_on_target_over_35: null, away_shots_on_target_over_45: null,
   fouls_over_215: 89.1, fouls_over_235: 78.6, fouls_over_255: 64.6,
   cards_over_25: 89.5, cards_over_35: 77.4, cards_over_45: 61.7,
   yellow_cards_over_25: 88.9, yellow_cards_over_35: 74.5, yellow_cards_over_45: 59.3,
