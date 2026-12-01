@@ -92,7 +92,8 @@
     }
     if(type==="combo"){
       const aliases={"homehome":"11","homedraw":"1x","homeaway":"12","drawhome":"x1","drawdraw":"xx","drawaway":"x2","awayhome":"21","awaydraw":"2x","awayaway":"22","1/1":"11","1/x":"1x","1/2":"12","x/1":"x1","x/x":"xx","x/2":"x2","2/1":"21","2/x":"2x","2/2":"22"};
-      return aliases[compact]||compact;
+      const canonical=compact.replace(/0/g,"x");
+      return aliases[canonical]||canonical;
     }
     if(type==="firstHalfCombo"){
       const side=raw.match(/(^| )(1|x|2|home|draw|away)( |$)/);
