@@ -69,6 +69,8 @@ jobs:
         run: node scripts/generate-coupons.js
       - name: Yayın öncesi veri bütünlüğü doğrulaması
         run: node scripts/validate-data.js data
+      - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
+        run: node scripts/build-client-data.js
 
       - name: Oranları ve pazarları kaydet
         run: |

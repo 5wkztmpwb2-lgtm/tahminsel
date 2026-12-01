@@ -1,0 +1,28 @@
+name: Tahminsel PR Testleri
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bahis anlamlandırma ve bot karar testleri
+        run: node scripts/test-bot-decisions.js
+      - name: Kupon motoru ve bahis pazarı testleri
+        run: node scripts/test-coupon-engine.js
+      - name: Arayüz ve canlı veri kodu sözdizimi testleri
+        run: node scripts/test-index.js
+      - name: Veri bütünlüğü testleri
+        run: node scripts/validate-data.js data

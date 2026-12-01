@@ -45,6 +45,9 @@
     ) {
       return /^([1x2])\s*\/\s*([1x2])$/.test(selection.replace(/\s/g, "")) ? "iyms" : null;
     }
+    if (/ilk yari sonucu ve karsilikli gol|first half result and btts/.test(source)) {
+      return /^[1x2]\s+ve\s+(var|yok|yes|no)$/.test(selection) ? "first_half_result_btts" : null;
+    }
     if (
       /model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg|1\.? yari ve 2\.? yari(da)? karsilikli gol|1\.? yari ve 2\.? yari da karsilikli gol olur/.test(source)
     ) {
@@ -81,6 +84,7 @@
     return ({
       iyms: "İY/MS",
       first_half_btts: "İlk yarı KG var",
+      first_half_result_btts: "İlk yarı sonucu + KG",
       first_half_other: "İlk yarı diğer (skor)",
       both_halves_btts: "Her iki yarıda KG var",
       first_half_goal_1_2: "İlk yarı gol var 1 & 2",
@@ -92,6 +96,7 @@
     const selection = normalize(value);
     if (type === "iyms") return /^([1x2])\s*\/\s*([1x2])$/.test(selection);
     if (type === "first_half_other") return /^(diger|other|diger skor|other score)$/.test(selection);
+    if (type === "first_half_result_btts") return /^[1x2]\s+ve\s+(var|yok|yes|no)$/.test(selection);
     if (type === "both_halves_btts") {
       return /^(var|yes|evet)$/.test(selection) ||
         /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
@@ -130,7 +135,7 @@
           kickoff: new Date(kickoff).toISOString(),
           type,
           market: type === "first_half_goal_1_2"
-            ? (/away|deplasman|gol var 2/.test(normalize(String(decision.market_key || decision.marketKey || decision.market || ""))) ? "İlk yarı gol var 2" : "İlk yarı gol var 1")
+            ? (/away|deplasman|gol var 2|ilkyarigolvar2/.test(normalize([decision.market_key,decision.marketKey,decision.market].filter(Boolean).join(" "))) ? "İlk yarı gol var 2" : "İlk yarı gol var 1")
             : labelFor(type),
           selection: String(decision.pick.selection),
           probability: p,

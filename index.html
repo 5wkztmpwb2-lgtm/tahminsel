@@ -568,6 +568,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .system-operation small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
 .system-operation a{color:#9fc2ff;font-size:10px;text-decoration:none;white-space:nowrap}
 .system-operation a:hover{text-decoration:underline}
+.app-main{max-width:1180px;margin:0 auto;padding:22px clamp(12px,3vw,30px) 48px}.main-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:7px;margin:0 0 20px;border:1px solid var(--line);border-radius:15px;background:rgba(8,18,30,.88)}.main-nav-button{min-height:48px;border:1px solid transparent;border-radius:10px;background:transparent;color:#9eb0c6;font-size:11px;font-weight:850;cursor:pointer}.main-nav-button.active{background:rgba(231,199,121,.16);border-color:rgba(231,199,121,.4);color:#f3dfac}.view-heading{display:flex;justify-content:space-between;align-items:center;margin:0 2px 16px}.view-heading h1{font-size:clamp(19px,3vw,27px);margin:5px 0;color:#f0d28b}.legacy-metrics{display:none!important}.match-sections{display:grid;gap:16px}.match-section{padding:14px;border:1px solid var(--line);border-radius:15px;background:rgba(12,23,37,.68)}.match-section-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.match-section-head strong{font-size:11px;letter-spacing:1px;color:#e9d39b}.match-section-head span{font-size:9px;color:var(--muted)}.match-section .match-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:7px}.match-section .match{width:100%;text-align:left;border:1px solid rgba(149,177,211,.13);border-radius:10px;background:rgba(4,12,21,.58);padding:12px;cursor:pointer}.match-section .teams{font-size:12px;font-weight:850;color:#edf4ff}.match-section .meta{font-size:9px;color:#91a4bd;margin-top:6px}.match-prediction{margin-top:8px;padding-top:7px;border-top:1px solid rgba(149,177,211,.1);font-size:9px;line-height:1.5;color:#9fbebf}.match-prediction b{color:#e9d39b}.live-match-section .match-section-head strong{color:#72dfb7}@media(max-width:620px){.app-main{padding-top:14px}.main-nav{gap:4px;padding:5px}.main-nav-button{font-size:9px;padding:4px 2px}.match-section{padding:10px}}
 </style>
 </head>
 
@@ -583,66 +584,25 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
   <div class="header-right">
     <span class="live-dot"></span>
     <span class="version">VERİ MERKEZİ AKTİF</span>
-    <button class="install-app" type="button" onclick="openSystemStatus()">SİSTEM DURUMU</button>
-    <button class="install-app" type="button" onclick="openPerformance()">BOT BAŞARI YÜZDESİ</button>
-    <button class="install-app" type="button" onclick="openCoupons()">KUPONLAR</button>
+
+
+
     <button class="install-app" id="installApp" type="button">UYGULAMAYI YÜKLE</button>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-copy">
-      <div class="hero-kicker"><span class="kicker-line"></span> MATCH INTELLIGENCE PLATFORM</div>
-      <h1>Futbolun verisi.<br><span>Kararın arkasındaki güç.</span></h1>
-      <p>Takım performanslarını incele, bahis seçeneklerini ve oranlarını ayrı ayrı değerlendir ve her tahminin sonucunu arşivde takip et.</p>
-      <div class="hero-tags">
-        <span>● <b id="leagueCount">—</b> LİG</span><span>● GERÇEK ORAN VERİSİ</span><span>● KALICI MAÇ ARŞİVİ</span>
-      </div>
-    </div>
-    <div class="hero-emblem" aria-hidden="true">
-      <div class="emblem-ring ring-one"></div>
-      <div class="emblem-ring ring-two"></div>
-      <div class="emblem-core">T</div>
-      <div class="emblem-label">DATA<br>DRIVEN</div>
-    </div>
-    <div class="hero-bottom">
-      <div class="hero-metric"><strong id="fixtureCount">—</strong><span>YAKLAŞAN MAÇ</span></div>
-      <div class="hero-metric"><strong id="archiveCount">—</strong><span>ARŞİVDEKİ MAÇ</span></div>
-      <div class="hero-metric"><strong id="oddsCount">—</strong><span>ORANLI MAÇ</span></div>
-    </div>
-  </section>
-
-  <section class="source-strip" aria-label="Veri kaynaklarının durumu">
-    <div class="source-strip-heading"><span>TAHMİNSEL VERİ AĞI</span><span class="source-strip-live"><i></i> SİSTEM DURUMU</span></div>
-    <div class="source-grid" id="sourceGrid">
-      <div class="source-card"><span class="source-icon">◉</span><div><b>Fikstür & sonuçlar</b><small>Veri bekleniyor</small></div><em class="source-pulse"></em></div>
-      <div class="source-card"><span class="source-icon">⌁</span><div><b>Maç istatistikleri</b><small>Kontrol ediliyor</small></div><em class="source-pulse"></em></div>
-      <div class="source-card"><span class="source-icon">↗</span><div><b>Gerçek bahis oranları</b><small>Veri bekleniyor</small></div><em class="source-pulse"></em></div>
-    </div>
-    <p class="source-note">Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir.</p>
-  </section>
-
-  <div id="quotaAlert" class="quota-alert" role="status" aria-live="polite"></div>
-
-  <div class="layout">
-    <section class="panel">
-      <div class="panel-title">LİGLER</div>
-      <div id="leagueList" class="league-list">
-        <div class="empty">Ligler yükleniyor...</div>
-      </div>
-      <div id="loadStatus" class="status">Veriler bekleniyor...</div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-title" id="rightTitle">MAÇLAR</div>
-      <div id="content">
-        <div class="empty">Maç verisi bekleniyor...</div>
-      </div>
-    </section>
-  </div>
+<main class="app-main">
+<nav class="main-nav" aria-label="Tahminsel ana menü">
+<button class="main-nav-button" data-view="systemStatus" onclick="openMainView('systemStatus')">⌘ Sistem Durumu</button>
+<button class="main-nav-button active" data-view="bot" onclick="openMainView('bot')">◈ Tahmin Botu</button>
+<button class="main-nav-button" data-view="coupons" onclick="openMainView('coupons')">▣ Hazır Kuponlar</button>
+<button class="main-nav-button" data-view="dataPool" onclick="openMainView('dataPool')">▤ Veri Havuzu</button>
+</nav>
+<div class="view-heading"><h1 id="rightTitle">TAHMİN BOTU</h1><span>● CANLI VERİ</span></div>
+<div id="content"><div class="empty">Maç verisi yükleniyor...</div></div>
+<div class="legacy-metrics"><span id="leagueCount">0</span><span id="fixtureCount">0</span><span id="archiveCount">0</span><span id="oddsCount">0</span><div id="sourceGrid"></div><div id="quotaAlert"></div><div id="loadStatus"></div></div>
 </main>
+<script src="scripts/bet-market-rules.js"></script>
 <script src="scripts/bot-decisions.js"></script>
 <script src="scripts/bot-ui.js"></script>
 <script src="scripts/coupon-engine.js"></script>
@@ -671,7 +631,7 @@ let statsHistoryTeamIndex = null;
 let statsHistoryTeamIndexSource = null;
 let archiveTeamHistoryIndex = null;
 let archiveTeamHistoryIndexSource = null;
-let activeMainView = "matches";
+let activeMainView = "bot";
 let selectedLeague = null;
 let selectedMatch = null;
 let selectedCategory = "Tümü";
@@ -2001,6 +1961,18 @@ function statsMarkets(match, rows, feature, goalDistribution) {
 
     summarizeBinary("Model · İlk Yarı Karşılıklı Gol", "İlk Yarı",
       cell => cell.hh > 0 && cell.ha > 0);
+    const firstHalfComboOutcomes = TahminselBetRules.buildFirstHalfComboOutcomes(goalDistribution.cells)
+      .map(item => makeOutcome(item.name, item.probability));
+    markets.push({
+      category: "İlk Yarı",
+      name: "Model · İlk Yarı Sonucu ve Karşılıklı Gol",
+      marketKey: "first_half_result_btts",
+      market_key: "first_half_result_btts",
+      outcomeCount: 6,
+      samples: goalDistribution.samples,
+      source: "İlk yarı skor dağılımı · sonuç ve iki takımın gol koşulu birlikte hesaplandı",
+      outcomes: firstHalfComboOutcomes
+    });
     summarizeBinary("Model · İkinci Yarı Karşılıklı Gol", "İkinci Yarı",
       cell => cell.sh > 0 && cell.sa > 0);
     summarizeBinary("Model · Her İki Yarıda Karşılıklı Gol", "KG",
@@ -3427,46 +3399,14 @@ async function loadData() {
       console.warn("Merkezi lig listesi yüklenemedi; yerleşik lig listesi kullanılacak.", leagueError);
     }
 
-    const response = await fetch(
-      "data/latest.json",
-      { cache: "no-cache" }
-    );
-
-    if (!response.ok) {
-      throw new Error("Veri dosyası HTTP " + response.status);
-    }
+    let response = await fetch("data/latest-lite.json", {cache:"no-cache"});
+    if (!response.ok) response = await fetch("data/latest.json", {cache:"no-cache"});
+    if (!response.ok) throw new Error("Veri dosyası HTTP " + response.status);
 
     const data = await response.json();
-    try {
-      const performanceResponse = await fetch("data/bot-performance-summary.json", { cache: "no-cache" });
-      if (performanceResponse.ok) botPerformanceData = await performanceResponse.json();
-      const couponResponse = await fetch("data/coupons.json", { cache: "no-cache" });
-      if (couponResponse.ok) couponData = await couponResponse.json();
-    } catch (performanceError) {
-      console.warn("Bot başarı geçmişi yüklenemedi; mevcut kayıtlar korunuyor.", performanceError);
-    }
+    // Kupon, performans ve arşiv verileri yalnızca ilgili sekme/ekran açıldığında yüklenir.
 
-
-    // Hafif arşiv, 24 saatlik maç inceleme penceresini güncel tutmak için 15 dakikada bir yenilenir.
-    // Tam arşiv sunucuda korunur; istemci hafif görünümü indirir.
-    if (
-      !archiveDatabaseLoadedAt ||
-      Date.now() - archiveDatabaseLoadedAt >= 15 * 60 * 1000
-    ) {
-      try {
-        const archiveResponse = await fetch(
-          "data/match-archive-lite.json",
-          { cache: "no-cache" }
-        );
-
-        if (archiveResponse.ok) {
-          archiveDatabase = await archiveResponse.json();
-          archiveDatabaseLoadedAt = Date.now();
-        }
-      } catch (archiveError) {
-        console.warn("Hafif maç arşivi yenilenemedi; önceki kayıtlar korunuyor.", archiveError);
-      }
-    }
+    // Arşiv ana ekranda indirilmez; Veri Havuzu veya maç ayrıntısında gecikmeli yüklenir.
 
     try {
       const oddsResponse = await fetch(
@@ -3481,36 +3421,7 @@ async function loadData() {
       marketOddsData = { results: [] };
     }
 
-    if (
-      !matchFeatureDataLoadedAt ||
-      Date.now() - matchFeatureDataLoadedAt >= 6 * 60 * 60 * 1000
-    ) {
-      try {
-        const featureResponse = await fetch(
-          "data/match-features.json",
-          { cache: "no-cache" }
-        );
-        if (featureResponse.ok) {
-          matchFeatureData = await featureResponse.json();
-          matchFeatureDataLoadedAt = Date.now();
-        }
-      } catch (featureError) {
-        console.warn("Maç öncesi istatistik profilleri yüklenemedi.", featureError);
-        if (!matchFeatureDataLoadedAt) matchFeatureData = { features: {} };
-      }
-    }
-    try {
-      const playerResponse = await fetch(
-        "data/player-insights.json",
-        { cache: "no-cache" }
-      );
-      if (playerResponse.ok) {
-        playerInsightData = await playerResponse.json();
-      }
-    } catch (playerError) {
-      console.warn("Oyuncu geçmiş performans verisi yüklenemedi; oyuncu tahmini gösterilmeyecek.", playerError);
-      playerInsightData = { matches: {} };
-    }
+    // Maç özellikleri ve oyuncu geçmişi yalnızca maç ayrıntısı açıldığında yüklenir.
 
     try {
       const availabilityResponse = await fetch(
@@ -3540,12 +3451,8 @@ async function loadData() {
     database = {
       ...data,
       matches: Array.isArray(data.matches) ? data.matches : [],
-      history: Array.isArray(data.history) ? data.history : [],
-      stats_history:
-        data.stats_history &&
-        typeof data.stats_history === "object"
-          ? data.stats_history
-          : {}
+      history: [],
+      stats_history: {}
     };
 
     const statsCount = Object.values(database.stats_history)
@@ -3563,9 +3470,9 @@ async function loadData() {
       ? marketOddsData.results.length
       : 0;
 
-    $("fixtureCount").textContent = upcomingCount;
-    $("archiveCount").textContent = archiveDatabase.matches?.length || 0;
-    $("oddsCount").textContent = oddsMatchCount;
+    if ($("fixtureCount")) $("fixtureCount").textContent = upcomingCount;
+    if ($("archiveCount")) $("archiveCount").textContent = archiveDatabase.matches?.length || 0;
+    if ($("oddsCount")) $("oddsCount").textContent = oddsMatchCount;
 
     const bsdStatsVerified = Boolean(
       bsdHealthData?.historicalMatchCheck?.homeStatsAvailable &&
@@ -3614,11 +3521,7 @@ async function loadData() {
       ).join("");
     }
 
-    $("loadStatus").textContent =
-      `Maç: ${allMatches.length} · ` +
-      `Arşiv: ${archiveDatabase.matches?.length || 0} · ` +
-      `İstatistik geçmişi: ${statsCount} · ` +
-      `Güncelleme: ${data.updated_at || "bilinmiyor"}`;
+    if ($("loadStatus")) $("loadStatus").textContent = `Veri güncellendi: ${data.updated_at || "bilinmiyor"}`;
 
     render();
 
@@ -3664,14 +3567,15 @@ if ("serviceWorker" in navigator) {
 }
 
 loadData();
-if (new URLSearchParams(window.location.search).get("view") === "coupons" && typeof openCoupons === "function") openCoupons();
-setInterval(refreshOddsData, 60000);
-setInterval(() => TahminselCouponUI.refresh(), 60000);
+
+setInterval(() => { if (activeMainView === "bot") refreshOddsData(); }, 60000);
+setInterval(() => { if (activeMainView === "coupons") TahminselCouponUI.refresh(); }, 60000);
 setInterval(() => { if (activeMainView === "systemStatus") refreshSystemStatus(); }, 60000);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") { refreshOddsData(); TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); }
+  if (document.visibilityState === "visible") { if (activeMainView === "bot") { refreshOddsData(); loadData(); } if (activeMainView === "coupons") TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); }
 });
-setInterval(loadData, 300000);
+setInterval(() => { if (document.visibilityState === "visible" && activeMainView === "bot") loadData(); }, 300000);
 </script>
+<script src="scripts/navigation.js"></script>
 </body>
 </html>

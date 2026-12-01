@@ -10,6 +10,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
+  const betRules = (typeof globalThis !== "undefined" && globalThis.TahminselBetRules) || (typeof require === "function" ? require("./bet-market-rules.js") : null);
+
   const DEFAULTS = {
     minSamples: 1,
     minEdge: 2,
@@ -136,6 +138,11 @@
         key: "btts_h1",
         keys: ["btts_h1"],
         type: "binary"
+      },
+      "model ilk yari sonucu ve karsilikli gol": {
+        key: "first_half_result_btts",
+        keys: ["first_half_result_btts"],
+        type: "firsthalfcombo"
       },
       "model ikinci yari karsilikli gol": {
         key: "btts_h2",
@@ -305,6 +312,7 @@
   }
 
   function modelSide(outcome, type, match) {
+    if (type === "firsthalfcombo") return betRules ? betRules.normalizeSelection(outcome.name, "firstHalfCombo", match) : null;
     if (type === "combo") {
       const value = normalize(outcome.name).replace(/\s+/g, "");
       const aliases = {
@@ -524,7 +532,7 @@
 
         for (const book of result.bookmakers || []) {
           for (const realMarket of book.markets || []) {
-            if (!acceptedKeys.includes(realMarket.key)) continue;
+            if (!acceptedKeys.includes(realMarket.key) && betRules?.identifyMarket(realMarket)?.key !== def.key) continue;
 
             if (def.type === "correctscore") {
               const joinedMarket = joinCorrectScoreMarket(
@@ -545,7 +553,7 @@
             const groups = new Map();
 
             for (const real of realMarket.outcomes || []) {
-              const point = ["binary", "threeway", "doublechance", "combo"].includes(def.type)
+              const point = ["binary", "threeway", "doublechance", "combo", "firsthalfcombo"].includes(def.type)
                 ? null
                 : lineOf(real);
 
@@ -598,7 +606,7 @@
                   }
 
                   if (
-                    ["binary", "threeway", "doublechance", "combo"].includes(def.type)
+                    ["binary", "threeway", "doublechance", "combo", "firsthalfcombo"].includes(def.type)
                   ) {
                     return true;
                   }
@@ -676,9 +684,12 @@
         for (const realMarket of book.markets || []) {
           const recognizedModel = models.some(model => {
             const def = definition(model);
-            return def && (def.keys || [def.key]).includes(realMarket.key);
+            return def && ((def.keys || [def.key]).includes(realMarket.key) || betRules?.identifyMarket(realMarket)?.key === def.key);
           });
           if (recognizedModel) continue;
+          // Tanımı ve sonuçlandırma kuralı doğrulanmayan sağlayıcı pazarları bot seçimine alınmaz.
+          const betRule = betRules && betRules.identifyMarket(realMarket);
+          if (!betRule) continue;
           const groups = new Map();
           for (const real of realMarket.outcomes || []) {
             const odds = num(real.price);
@@ -692,6 +703,7 @@
           for (const [groupKey, outcomes] of groups) {
             const pointText = groupKey.split("|")[0];
             const point = pointText === "none" ? null : Number(pointText);
+            if (!betRules.validateOutcomes(betRule, outcomes, match)) continue;
             const alreadyJoined = joined.some(item =>
               item.source_market_key === realMarket.key &&
               item.bookmaker === book.name &&

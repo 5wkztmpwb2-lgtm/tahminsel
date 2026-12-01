@@ -10,6 +10,32 @@ const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)
   .filter(source => source.trim());
 
 assert.ok(inlineScripts.length > 0, "index.html içinde uygulama JavaScript'i bulunamadı.");
+const navigationSource = fs.readFileSync("scripts/navigation.js", "utf8");
+const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
+assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
+assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/bot-decisions.js"), "Bahis kuralları bot karar motorundan önce yüklenmeli.");
+assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
+
+assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
+assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
+assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
+assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
+assert.ok(navigationSource.includes("function liveMatch"), "Maçkolik canlı maçları ayrı sınıflandırılmalı.");
+assert.ok(navigationSource.includes("function ensureDetailData"), "Maç detay verileri gecikmeli yüklenmeli.");
+assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
+assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
+const clientBuilder = fs.readFileSync("scripts/build-client-data.js", "utf8");
+assert.doesNotThrow(() => new vm.Script(clientBuilder), "Hafif istemci veri paketi üreticisi sözdizimi hatası içeriyor.");
+assert.match(clientBuilder, /latest-lite\.json/, "Hafif fikstür paketi oluşturulmalı.");
+assert.match(clientBuilder, /stats-history/, "Geçmiş istatistikler lig bazında ayrılmalı.");
+for (const workflow of ["update-data.yml","market-odds.yml","mackolik-live.yml"]) {
+  assert.ok(fs.readFileSync(".github/workflows/" + workflow, "utf8").includes("node scripts/build-client-data.js"), workflow + " hafif istemci veri paketlerini üretmeli.");
+}
+
+const liveSyncSource = fs.readFileSync("scripts/mackolik-live.js", "utf8");
+assert.doesNotThrow(() => new vm.Script(liveSyncSource), "Maçkolik canlı senkron kodunda sözdizimi hatası var.");
+const liveWorkflowSource = fs.readFileSync(".github/workflows/mackolik-live.yml", "utf8");
+assert.ok(liveWorkflowSource.includes('cron: "*/5 * * * *"'), "Maçkolik canlı verileri beş dakikada bir güncellenmeli.");
 
 for (const [index, source] of inlineScripts.entries()) {
   assert.doesNotThrow(
@@ -18,8 +44,8 @@ for (const [index, source] of inlineScripts.entries()) {
   );
 }
 
-assert.match(html, /data\/match-archive-lite\.json/, "Hafif arşiv istemciye yüklenmiyor.");
-assert.match(html, /archiveDatabaseLoadedAt >= 15 \* 60 \* 1000/, "Hafif arşiv 24 saatlik inceleme penceresini güncel tutmak için 15 dakikada bir yenilenmeli.");
+assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Hafif arşiv yalnızca gerektiğinde yüklenmeli.");
+assert.doesNotMatch(html, /const archiveResponse = await fetch\(/, "Büyük arşiv ana ekran başlangıcında indirilmemeli.");
 const healthReport = fs.readFileSync("scripts/report-data-health.js", "utf8");
 assert.match(healthReport, /statsHistoryCoverage/, "Sezonluk istatistik kapsamı arşiv istatistiklerinden ayrı raporlanmıyor.");
 assert.match(healthReport, /halfTimeScore/, "Devre skoru veri kapsamı ölçülmüyor.");
@@ -39,12 +65,12 @@ assert.match(updater, /relativePath/, "Her biten maç için ayrı JSON kayıt yo
 assert.match(updater, /matchPoolIndex/, "Bağımsız maç kayıtları için dizin manifestosu oluşturulmuyor.");
 assert.match(html, /const archivedMatches = Array\.isArray\(archiveDatabase\.matches\)/, "Arşiv maçları ana maç listesine katılmıyor.");
 assert.match(html, /completedReviewHtml/, "24 saatlik inceleme penceresindeki tamamlanmış maçın bot tercihleri detayda gösterilmeli.");
-assert.match(html, /15 \* 60 \* 1000/, "Hafif arşiv 24 saatlik inceleme için düzenli yenilenmeli.");
+assert.ok(navigationSource.includes("15*60*1000"), "Hafif arşiv yenileme aralığı navigasyon katmanında sınırlandırılmalı.");
 assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\| null/, "Arşiv istatistikleri korunmuyor.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS = 30/, "Yaklaşan maç listesi 30 günlük fikstür penceresini kullanmıyor.");
 assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(match\)/, "Lig sayaçlarında biten maçlar sayılmamalı.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
-assert.match(html, /bot-performance-summary\.json/, "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını yüklemeli.");
+assert.ok(navigationSource.includes("bot-performance-summary.json"), "Bot başarı ekranı hafif özet dosyasını gecikmeli yüklemeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /BUGÜNÜN KUPON RAPORU/, "Kupon merkezinde günlük özet bulunmalı.");
 const marketOddsWorkflow = fs.readFileSync(".github/workflows/market-odds.yml", "utf8");
 assert.ok(marketOddsWorkflow.includes('cron: "*/15 * * * *"'), "Gerçek bahis oranları 15 dakikada bir yenilenmeli.");
@@ -109,7 +135,6 @@ assert.match(html, /item\.leagueSlug === match\.leagueSlug/, "Arşiv verileri he
 assert.match(html, /merged\[field\] = existing\[field\] \?\? null/, "Eksik arşiv değerleri dolu geçmiş istatistikleri ezebilir.");
 assert.match(html, /const bookmakerMarkets = markets\.filter\(market => market\.isOddsOnly\)/, "Gerçek oranlı pazarlar ayrı tutulmuyor.");
 assert.match(html, /const modelMarkets = markets\.filter\(market => !market\.isOddsOnly\)/, "Model tahminleri gerçek oran verisinden ayrı tutulmuyor.");
-assert.match(html, /Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir/, "Gerçek bahis seçenekleri açıklaması eksik.");
 assert.match(html, /getMarkets\(match\)\.filter\(market => market\.isOddsOnly\)\.reduce/, "Maç kartında pazar değil bahis seçeneği sayısı gösterilmeli.");
 assert.match(html, /realName\.startsWith\("over"\) \|\| realName\.startsWith\("ust"\)/, "Üst bahis seçenekleri Türkçe normalizasyonda Alt olarak gösterilmemeli.");
 
@@ -127,7 +152,8 @@ assert.match(html, /players\[0\]\.name/, "Oyuncu pazarında en üst sıradaki te
 assert.match(html, /OYUNCU SON SEÇİMLERİ/, "Oyuncu seçimleri bot sekmesinde ayrı gösterilmeli.");
 assert.doesNotMatch(html, /Yüzdeler yalnızca yeterli kadro|probabilityLabel = hasProbability|Yüzde hesaplanmadı/, "Bot seçim ekranında oyuncu yüzdeleri ve açıklama metni bulunmamalı.");
 
-assert.match(html, /MATCH INTELLIGENCE PLATFORM/, "Yeni stadyum temalı arayüz yüklenmiyor.");
+assert.match(navigationSource, /YAKLAŞAN MAÇLAR/, "Yeni ana ekran yaklaşan maçlar sekmesiyle açılmalı.");
+assert.match(html, /Sistem Durumu[\s\S]*Tahmin Botu[\s\S]*Hazır Kuponlar[\s\S]*Veri Havuzu/, "Ana navigasyon dört sade sekmeden oluşmalı.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
 assert.match(html, /data\/bsd-api-health\.json/, "BSD doğrulama raporu arayüze bağlanmıyor.");
@@ -283,8 +309,8 @@ assert.doesNotMatch(html, /rows\.length < 8|rows\.length < 20|estimate\.nHome < 
 assert.match(html, /home\.n < 1/, "Model mevcut tek takım geçmişiyle de hesap yapabilmeli.");
 
 
-assert.match(html, /data\/match-features\.json/, "İstatistik özellik dosyası arayüze bağlanmıyor.");
-assert.match(html, /matchFeatureDataLoadedAt >= 6 \* 60 \* 60 \* 1000/, "İstatistik profilleri gereksiz yere sık indiriliyor.");
+assert.ok(navigationSource.includes("data/match-features.json"), "Maç özellikleri seçilen maç açılınca gecikmeli yüklenmeli.");
+assert.ok(navigationSource.includes("6*60*60*1000"), "Maç özellikleri ve oyuncu verileri gecikmeli, seyrek yüklenmeli.");
 assert.match(html, /TAHMİNSEL İSTATİSTİK MOTORU/, "Maç detayında gelişmiş istatistik paneli yok.");
 assert.match(html, /venueLast10/, "İç saha ve deplasman profilleri gösterilmiyor.");
 assert.match(html, /feature\.leagueBaseline/, "Lig ortalamaları maç analizine bağlanmıyor.");
@@ -301,6 +327,6 @@ assert.match(serviceWorker, /caches\.open\(VERSION\)/, "PWA önbellek sistemi bu
 assert.match(serviceWorker, /request\.mode === "navigate"/, "Çevrimdışı sayfa açılış desteği bulunmuyor.");
 assert.match(serviceWorker, /notificationclick/, "Kupon bildirimi tıklanınca uygulama açılmalı.");
 assert.match(serviceWorker, /view=coupons/, "Kupon bildirimi doğrudan kupon sekmesini açmalı.");
-assert.match(html, /URLSearchParams\(window\.location\.search\).*view.*coupons/, "Kupon bildirimi bağlantısı kupon ekranını açmalı.");
+assert.match(navigationSource, /URLSearchParams\(window\.location\.search\).*view.*coupons/, "Kupon bildirimi bağlantısı kupon ekranını açmalı.");
 
 console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
