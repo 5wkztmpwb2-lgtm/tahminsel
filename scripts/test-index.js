@@ -34,6 +34,11 @@ assert.match(performanceUpdaterSource, /write\("bot-picks\.json"/, "Ana ekran i�
 assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
 assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
+const loadDataScript = inlineScripts.find(source => source.includes("async function loadData()")) || "";
+const loadDataBlock = loadDataScript.slice(loadDataScript.indexOf("async function loadData()"), loadDataScript.indexOf("let deferredInstallPrompt"));
+assert.doesNotMatch(loadDataBlock, /market-odds\.json|market-availability\.json|bsd-api-health\.json/, "Ana ekran açılışında büyük oran ve kota dosyaları indirilmemeli.");
+assert.ok(navigationSource.includes("root.refreshOddsData()"), "Oranlar yalnızca maç ayrıntısı açıldığında yüklenmeli.");
+assert.match(html, /activeMainView === "bot" && selectedMatch !== null\) refreshOddsData\(\)/, "Arka plan oran yenilemesi yalnızca maç ayrıntısında çalışmalı.");
 const clientBuilder = fs.readFileSync("scripts/build-client-data.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(clientBuilder), "Hafif istemci veri paketi üreticisi sözdizimi hatası içeriyor.");
 assert.match(clientBuilder, /latest-lite\.json/, "Hafif fikstür paketi oluşturulmalı.");
