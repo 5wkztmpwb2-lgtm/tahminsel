@@ -42,6 +42,10 @@ function resultFor(marketKey, selection, score) {
   };
 
   const totalCorners = score.homeCorners !== null && score.awayCorners !== null ? score.homeCorners + score.awayCorners : null;
+  const totalCorners1H = score.homeCorners1H !== null && score.awayCorners1H !== null
+    ? score.homeCorners1H + score.awayCorners1H : null;
+  const totalCorners2H = score.homeCorners2H !== null && score.awayCorners2H !== null
+    ? score.homeCorners2H + score.awayCorners2H : null;
   const totalShots = score.homeShots !== null && score.awayShots !== null ? score.homeShots + score.awayShots : null;
   const totalTarget = score.homeTarget !== null && score.awayTarget !== null ? score.homeTarget + score.awayTarget : null;
   const totalFouls = score.homeFouls !== null && score.awayFouls !== null ? score.homeFouls + score.awayFouls : null;
@@ -54,6 +58,12 @@ function resultFor(marketKey, selection, score) {
   const statLines = {
     corners_over_75: [totalCorners, 7.5], corners_over_85: [totalCorners, 8.5],
     corners_over_95: [totalCorners, 9.5], corners_over_105: [totalCorners, 10.5],
+    first_half_corners_over_45: [totalCorners1H, 4.5],
+    first_half_corners_over_55: [totalCorners1H, 5.5],
+    first_half_corners_over_65: [totalCorners1H, 6.5],
+    second_half_corners_over_45: [totalCorners2H, 4.5],
+    second_half_corners_over_55: [totalCorners2H, 5.5],
+    second_half_corners_over_65: [totalCorners2H, 6.5],
     home_corners_over_25: [score.homeCorners, 2.5], home_corners_over_35: [score.homeCorners, 3.5],
     home_corners_over_45: [score.homeCorners, 4.5], away_corners_over_25: [score.awayCorners, 2.5],
     away_corners_over_35: [score.awayCorners, 3.5], away_corners_over_45: [score.awayCorners, 4.5],
