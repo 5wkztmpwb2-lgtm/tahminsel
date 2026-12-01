@@ -34,6 +34,22 @@ function resultFor(marketKey, selection, score) {
     first_half_away_goal: fhAway > 0
   };
 
+  if (key === "both_halves_btts") {
+    const parts = pick.split(/\\s*(?:\\/|&|\\+)\\s*|\\s+ve\\s+/).filter(Boolean);
+    if (parts.length !== 2) return null;
+    const side = value => {
+      if (["var", "yes", "evet"].includes(value)) return true;
+      if (["yok", "no", "hayir"].includes(value)) return false;
+      return null;
+    };
+    const first = side(parts[0]);
+    const second = side(parts[1]);
+    if (first === null || second === null) return null;
+    const firstHalfActual = fhHome > 0 && fhAway > 0;
+    const secondHalfActual = shHome > 0 && shAway > 0;
+    return firstHalfActual === first && secondHalfActual === second;
+  }
+
   if (Object.prototype.hasOwnProperty.call(actual, key)) {
     if (!yes && !no) return null;
     return actual[key] === yes;
