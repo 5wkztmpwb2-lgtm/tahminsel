@@ -625,6 +625,25 @@ assert.equal(closeDecision[0].preferred.selection, "Var",
 assert.equal(closeDecision[0].valueQualified, false);
 
 
+const probabilityVsValue=Bot.analyzeMarkets([{
+ category:"Gol",
+ name:"Karşılıklı Gol",
+ market_key:"btts",
+ samples:40,
+ outcomeCount:2,
+ updatedAt:fresh,
+ outcomes:[
+  {name:"Var",model_probability:60,odds:1.2},
+  {name:"Yok",model_probability:40,odds:4}
+ ]
+}])[0];
+assert.equal(probabilityVsValue.preferred.selection,"Var",
+ "Model tercihi her zaman en yüksek ham olasılığa göre belirlenmeli.");
+assert.equal(probabilityVsValue.pick.selection,"Yok",
+ "Kupon pick'i ayrı olarak oran avantajına göre seçilebilmeli.");
+assert.equal(probabilityVsValue.valueQualified,true);
+
+
 // 14b. İlk yarı sonucu + KG pazarı model tercihini oran cazibesinden ayırmalı.
 const firstHalfComboNames=["1 ve Var","1 ve Yok","X ve Var","X ve Yok","2 ve Var","2 ve Yok"];
 const firstHalfComboProbabilities=[30,20,10,10,10,20];
