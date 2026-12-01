@@ -406,8 +406,8 @@ vm.runInNewContext(
 const statMatch = {
   home: "Home FC", away: "Away FC",
   statistics: { teamStatistics: [
-    { team: "Home FC", statistics: [{ name: "Corner Kicks", value: "4" }, { name: "Yellow Cards", value: "2" }, { name: "Offsides", value: "1" }, { name: "Total Shots", value: "9" }] },
-    { team: "Away FC", statistics: [{ name: "Corner Kicks", value: "3" }, { name: "Yellow Cards", value: "1" }, { name: "Offsides", value: "2" }, { name: "Total Shots", value: "7" }] }
+    { team: "Home FC", statistics: [{ name: "Corner Kicks", value: "4" }, { name: "Yellow Cards", value: "2" }, { name: "Red Cards", value: "1" }, { name: "Offsides", value: "1" }, { name: "Total Shots", value: "9" }] },
+    { team: "Away FC", statistics: [{ name: "Corner Kicks", value: "3" }, { name: "Yellow Cards", value: "1" }, { name: "Red Cards", value: "0" }, { name: "Offsides", value: "2" }, { name: "Total Shots", value: "7" }] }
   ]}
 };
 const settleStat = settlementContext.settleStatMarket;
@@ -415,8 +415,8 @@ assert.equal(settleStat({ market: "Toplam Korner", selection: "Üst", point: nul
   "Çizgisi bulunmayan korner pazarı sonuçlandırılmamalı.");
 assert.equal(settleStat({ market: "Toplam Korner", selection: "Üst", point: 6.5 }, statMatch, 1, 0, 1, 0), true,
   "Toplam korner 7 olduğunda 6.5 üst kazanmalı.");
-assert.equal(settleStat({ market: "Toplam Kart", selection: "Üst", point: 3.5 }, statMatch, 1, 0, 1, 0), false,
-  "Sarı kart toplamı 3 olduğunda 3.5 üst kaybetmeli.");
+assert.equal(settleStat({ market: "Toplam Kart", selection: "Üst", point: 3.5 }, statMatch, 1, 0, 1, 0), true,
+  "Sarı ve kırmızı kart toplamı 4 olduğunda 3.5 üst kazanmalı.");
 assert.equal(settleStat({ market: "Toplam Ofsayt", selection: "Üst", point: 2.5 }, statMatch, 1, 0, 1, 0), true,
   "Toplam ofsayt 3 olduğunda 2.5 üst kazanmalı.");
 assert.equal(settleStat({ market: "Toplam Şut", selection: "Üst", point: 15.5 }, statMatch, 1, 0, 1, 0), true,
