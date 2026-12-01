@@ -35,11 +35,13 @@ function resultFor(marketKey, selection, score) {
   };
 
   if (key === "both_halves_btts") {
-    const parts = pick.split(/\s*(?:\/|&|\+)\s*|\s+ve\s+/).filter(Boolean);
+    const parts = String(selection || "").trim().toLowerCase()
+      .split(/\s*(?:\/|&|\+|_)\s*|\s+ve\s+/)
+      .map(normalize).filter(Boolean);
     if (parts.length !== 2) return null;
     const side = value => {
-      if (["var", "yes", "evet"].includes(value)) return true;
-      if (["yok", "no", "hayir"].includes(value)) return false;
+      if (["var", "yes", "evet", "y"].includes(value)) return true;
+      if (["yok", "no", "hayir", "n"].includes(value)) return false;
       return null;
     };
     const first = side(parts[0]);
