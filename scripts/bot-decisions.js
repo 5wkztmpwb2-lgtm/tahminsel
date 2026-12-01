@@ -1290,7 +1290,7 @@
     ].filter(Boolean).join(" "));
     const isHtftMarket = item => {
       const identity = marketIdentity(item);
-      return /halftime\s*fulltime|\biy\s*ms\b|ilk yari.*mac sonucu/.test(identity);
+      return /halftime\s*fulltime|\bht\s*ft\b|\bhtft\b|\biy\s*ms\b|ilk yari.*mac sonucu/.test(identity);
     };
     const isFullTimeBttsMarket = item => {
       const identity = marketIdentity(item);
