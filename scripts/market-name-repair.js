@@ -12,13 +12,13 @@ function isGenericMarketName(value) {
 }
 
 function hasMarketPlaceholder(value) {
-  return /\\{\\{\\s*SOV\\s*\\}\\}/i.test(String(value || ""));
+  return /\{\{\s*SOV\s*\}\}/i.test(String(value || ""));
 }
 
 function cleanMarketName(value) {
   return String(value || "")
-    .replace(/\\s*\\(\\{\\{\\s*SOV\\s*\\}\\}\\)\\s*/gi, "")
-    .replace(/\\{\\{\\s*SOV\\s*\\}\\}/gi, "")
+    .replace(/\s*\(\{\{\s*SOV\s*\}\}\)\s*/gi, "")
+    .replace(/\{\{\s*SOV\s*\}\}/gi, "")
     .trim();
 }
 
