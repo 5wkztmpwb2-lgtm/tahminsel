@@ -7,6 +7,8 @@ assert.equal(settle("btts", "Var", score), true);
 assert.equal(settle("btts_h1", "Var", score), true);
 assert.equal(settle("btts_h2", "Var", score), true);
 assert.equal(settle("both_halves_btts", "Var/Var", score), true);
+assert.equal(settle("both_halves_btts", "Var", score), true);
+assert.equal(settle("both_halves_btts", "Yok", score), false);
 assert.equal(settle("both_halves_btts", "Var/Yok", score), false);
 assert.equal(settle("both_halves_btts", "Yok/Var", score), false);
 assert.equal(settle("both_halves_btts", "Yok/Yok", score), false);
