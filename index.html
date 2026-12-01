@@ -3399,14 +3399,9 @@ async function loadData() {
       console.warn("Merkezi lig listesi yüklenemedi; yerleşik lig listesi kullanılacak.", leagueError);
     }
 
-    const response = await fetch(
-      "data/latest.json",
-      { cache: "no-cache" }
-    );
-
-    if (!response.ok) {
-      throw new Error("Veri dosyası HTTP " + response.status);
-    }
+    let response = await fetch("data/latest-lite.json", {cache:"no-cache"});
+    if (!response.ok) response = await fetch("data/latest.json", {cache:"no-cache"});
+    if (!response.ok) throw new Error("Veri dosyası HTTP " + response.status);
 
     const data = await response.json();
     // Kupon, performans ve arşiv verileri yalnızca ilgili sekme/ekran açıldığında yüklenir.
@@ -3456,12 +3451,8 @@ async function loadData() {
     database = {
       ...data,
       matches: Array.isArray(data.matches) ? data.matches : [],
-      history: Array.isArray(data.history) ? data.history : [],
-      stats_history:
-        data.stats_history &&
-        typeof data.stats_history === "object"
-          ? data.stats_history
-          : {}
+      history: [],
+      stats_history: {}
     };
 
     const statsCount = Object.values(database.stats_history)
