@@ -1,0 +1,35 @@
+name: Tahminsel PR Doğrulama
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "scripts/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bahis anlamlandırma ve bot seçim testleri
+        run: node scripts/test-bot-decisions.js
+      - name: Arayüz, canlı veri ve performans testleri
+        run: node scripts/test-index.js
+      - name: Kupon motoru regresyon testleri
+        run: node scripts/test-coupon-engine.js
+      - name: Kupon üretim hattı testleri
+        run: node scripts/test-generate-coupons.js
+      - name: Bot arayüz eşleştirme testleri
+        run: node scripts/test-bot-ui.js
+      - name: Veri bütünlüğü doğrulaması
+        run: node scripts/validate-data.js data
