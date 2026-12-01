@@ -41,7 +41,7 @@ const statScore = {
 };
 assert.equal(settle("corners_over_85", "Üst", statScore), true);
 assert.equal(settle("first_half_corners_over_55", "Üst", statScore), true);
-assert.equal(settle("second_half_corners_over_45", "Üst", statScore), true);
+assert.equal(settle("second_half_corners_over_45", "Üst", statScore), true); // İkinci yarı korner sonucu ayrıca doğrulanır.
 assert.equal(settle("cards_over_35", "Üst", statScore), true);
 assert.equal(settle("offsides_over_25", "Üst", statScore), true);
 assert.equal(settle("red_card_yes", "Var", statScore), false);
