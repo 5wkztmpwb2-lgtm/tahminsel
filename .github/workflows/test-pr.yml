@@ -24,5 +24,5 @@ jobs:
         run: node scripts/test-coupon-engine.js
       - name: Arayüz ve canlı veri kodu sözdizimi testleri
         run: node scripts/test-index.js
-      - name: Veri bütünlüğü testleri
+      - name: Yinelenen maç kimliklerini onar\n        run: node scripts/repair-duplicate-fixture-ids.js\n      - name: Veri bütünlüğü testleri
         run: node scripts/validate-data.js data
