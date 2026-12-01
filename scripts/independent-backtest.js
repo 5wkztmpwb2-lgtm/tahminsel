@@ -120,8 +120,12 @@ function evaluate(forecasts, results, options = {}) {
     const normalizedSelection = normalize(forecast.selection);
     const selectionSide = ["var", "yes", "evet", "over", "üst", "ust", "6+", "6 plus", "over 5.5", "üst 5.5", "ust 5.5"].includes(normalizedSelection)
       ? "positive" : "negative";
+    const eventProbabilityRaw = number(forecast.modelProbability);
+    const eventProbability = eventProbabilityRaw === null
+      ? (selectionSide === "positive" ? probability : 1 - probability)
+      : clamp(eventProbabilityRaw, 0, 1);
     groups.get(key).push({
-      hit: settled, probability, matchId: String(forecast.matchId),
+      hit: settled, probability, eventProbability, matchId: String(forecast.matchId),
       selection: String(forecast.selection), selectionSide, positiveEvent
     });
   }
@@ -172,6 +176,36 @@ function evaluate(forecasts, results, options = {}) {
     }
     const eventRows = rows.filter(row => typeof row.positiveEvent === "boolean");
     const positiveEvents = eventRows.filter(row => row.positiveEvent).length;
+    const probabilityThresholds = [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50].map(threshold => {
+      const selected = eventRows.filter(row => row.eventProbability >= threshold);
+      const selectedHits = selected.filter(row => row.positiveEvent).length;
+      return {
+        threshold: Number((threshold * 100).toFixed(0)),
+        predictions: selected.length,
+        correctPositive: selectedHits,
+        precision: selected.length ? Number((selectedHits / selected.length * 100).toFixed(2)) : null,
+        recall: positiveEvents ? Number((selectedHits / positiveEvents * 100).toFixed(2)) : null,
+        lift: selected.length && eventRows.length
+          ? Number(((selectedHits / selected.length) / (positiveEvents / eventRows.length)).toFixed(2)) : null
+      };
+    });
+    const sortedByEventProbability = [...eventRows].sort((a, b) => b.eventProbability - a.eventProbability);
+    const topProbabilityBands = [5, 10, 20, 30].map(percent => {
+      const selected = sortedByEventProbability.slice(0, Math.max(1, Math.ceil(sortedByEventProbability.length * percent / 100)));
+      const selectedHits = selected.filter(row => row.positiveEvent).length;
+      return {
+        topPercent: percent,
+        predictions: selected.length,
+        correctPositive: selectedHits,
+        precision: selected.length ? Number((selectedHits / selected.length * 100).toFixed(2)) : null,
+        recall: positiveEvents ? Number((selectedHits / positiveEvents * 100).toFixed(2)) : null,
+        lift: selected.length && eventRows.length
+          ? Number(((selectedHits / selected.length) / (positiveEvents / eventRows.length)).toFixed(2)) : null
+      };
+    });
+    const eventBrier = eventRows.length
+      ? eventRows.reduce((sum, row) => sum + Math.pow(row.eventProbability - Number(row.positiveEvent), 2), 0) / eventRows.length
+      : null;
     markets[key] = {
       predictions: count,
       correct: hits,
@@ -179,6 +213,9 @@ function evaluate(forecasts, results, options = {}) {
       accuracy: Number((positiveRate * 100).toFixed(2)),
       positiveEventRate: eventRows.length
         ? Number((positiveEvents / eventRows.length * 100).toFixed(2)) : null,
+      eventBrierScore: eventBrier === null ? null : Number(eventBrier.toFixed(5)),
+      probabilityThresholds,
+      topProbabilityBands,
       selectionBreakdown,
       brierScore: Number(brier.toFixed(5)),
       baselineBrier: Number((positiveRate * (1 - positiveRate)).toFixed(5)),
