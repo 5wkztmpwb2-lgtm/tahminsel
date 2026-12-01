@@ -38,11 +38,38 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
     if (!key) return;
     const htHome = numeric(row.ht_home ?? row.halfTimeHomeScore ?? row.htHomeScore);
     const htAway = numeric(row.ht_away ?? row.halfTimeAwayScore ?? row.htAwayScore);
+    const teams = row.statistics?.teamStatistics || [];
+    const homeStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(row.home));
+    const awayStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(row.away));
+    const statValue = (team, name) => {
+      const item = (team?.statistics || []).find(value => value.name === name);
+      return numeric(item?.displayValue ?? item?.value);
+    };
+    const stats = {
+      homeCorners: numeric(row.home_corners) ?? statValue(homeStats, "wonCorners"),
+      awayCorners: numeric(row.away_corners) ?? statValue(awayStats, "wonCorners"),
+      homeShots: numeric(row.home_shots) ?? statValue(homeStats, "totalShots"),
+      awayShots: numeric(row.away_shots) ?? statValue(awayStats, "totalShots"),
+      homeTarget: numeric(row.home_target) ?? statValue(homeStats, "shotsOnTarget"),
+      awayTarget: numeric(row.away_target) ?? statValue(awayStats, "shotsOnTarget"),
+      homeFouls: numeric(row.home_fouls) ?? statValue(homeStats, "foulsCommitted"),
+      awayFouls: numeric(row.away_fouls) ?? statValue(awayStats, "foulsCommitted"),
+      homeYellow: numeric(row.home_yellow) ?? statValue(homeStats, "yellowCards"),
+      awayYellow: numeric(row.away_yellow) ?? statValue(awayStats, "yellowCards"),
+      homeRed: numeric(row.home_red) ?? statValue(homeStats, "redCards"),
+      awayRed: numeric(row.away_red) ?? statValue(awayStats, "redCards"),
+      homeOffsides: numeric(row.home_offsides) ?? statValue(homeStats, "offsides"),
+      awayOffsides: numeric(row.away_offsides) ?? statValue(awayStats, "offsides"),
+      homeSaves: numeric(row.home_saves) ?? statValue(homeStats, "saves"),
+      awaySaves: numeric(row.away_saves) ?? statValue(awayStats, "saves"),
+      homeThrowIns: numeric(row.home_throwins) ?? statValue(homeStats, "throwIns"),
+      awayThrowIns: numeric(row.away_throwins) ?? statValue(awayStats, "throwIns")
+    };
     const candidate = {
       key, leagueSlug: String(leagueSlug || "archive"),
       date: new Date(dateValue(date)).toISOString(),
       home: row.home, away: row.away, homeGoals, awayGoals,
-      htHomeGoals: htHome, htAwayGoals: htAway, source
+      htHomeGoals: htHome, htAwayGoals: htAway, ...stats, source
     };
     const old = byKey.get(key);
     const quality = item => Number(item.htHomeGoals !== null) + Number(item.htAwayGoals !== null);
@@ -74,6 +101,15 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
     awayGoals: row.awayGoals,
     htHomeGoals: row.htHomeGoals,
     htAwayGoals: row.htAwayGoals,
+    homeCorners: row.homeCorners, awayCorners: row.awayCorners,
+    homeShots: row.homeShots, awayShots: row.awayShots,
+    homeTarget: row.homeTarget, awayTarget: row.awayTarget,
+    homeFouls: row.homeFouls, awayFouls: row.awayFouls,
+    homeYellow: row.homeYellow, awayYellow: row.awayYellow,
+    homeRed: row.homeRed, awayRed: row.awayRed,
+    homeOffsides: row.homeOffsides, awayOffsides: row.awayOffsides,
+    homeSaves: row.homeSaves, awaySaves: row.awaySaves,
+    homeThrowIns: row.homeThrowIns, awayThrowIns: row.awayThrowIns,
     leagueSlug: row.leagueSlug
   }));
   return { fixtures, matchFixtures, results };
