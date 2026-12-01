@@ -98,7 +98,7 @@
     if(type==="firstHalfCombo"){
       const parts=raw.split(/\s*(?:\/|&|\+)\s*|\s+ve\s+/).filter(Boolean);
       if(parts.length!==2)return null;
-      const result=parts[0].replace(/\b0\b/g,"x").trim();
+      const result=parts[0].replace(/^(?:ilk yari|1 yari|1y|iy)\s*/,"").replace(/\b0\b/g,"x").trim();
       const btts=parts[1].trim();
       const home=normalize(match?.home),away=normalize(match?.away);
       let selected=null;
