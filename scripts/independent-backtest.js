@@ -67,8 +67,10 @@ function resultFor(marketKey, selection, score) {
       ? total > line : total < line;
   }
   if (key === "six_plus_goals" || key === "total_goals_6_plus") {
-    if (!["6+", "6 plus", "over 5.5", "üst 5.5", "ust 5.5"].includes(pick)) return null;
-    return score.homeGoals + score.awayGoals >= 6;
+    const total = score.homeGoals + score.awayGoals;
+    if (["6+", "6 plus", "over 5.5", "üst 5.5", "ust 5.5"].includes(pick)) return total >= 6;
+    if (["under 5.5", "alt 5.5", "5-", "0-5"].includes(pick)) return total < 6;
+    return null;
   }
   return null;
 }
