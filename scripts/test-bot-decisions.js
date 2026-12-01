@@ -488,6 +488,10 @@ for (let home = 0; home <= 8; home++) {
     exactScoreOutcomes.push({ name: home + ":" + away, price: 8 + home + away });
   }
 }
+const scoreRuleForTest = BetRules.identifyMarket({key:"correct_score",name:"Maç Sonu Doğru Skor"});
+assert.ok(scoreRuleForTest, "Maç sonu doğru skor pazarı tanınmalı.");
+assert.equal(BetRules.normalizeSelection("0:0","score"),"0:0");
+assert.equal(BetRules.validateOutcomes(scoreRuleForTest, exactScoreOutcomes, match),true,"81 doğru skor seçeneği tam set olarak doğrulanmalı.");
 const oddsOnlyCorrectScores = Bot.joinModelAndOdds(
   [],
   oddsData("correct_score", exactScoreOutcomes),
