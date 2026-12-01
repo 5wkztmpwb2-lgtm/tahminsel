@@ -978,3 +978,5 @@ assert.match(performanceScript,/normalizeSelection\(candidateSelection, recogniz
 
 assert.equal(BetRules.normalizeSelection("ÇŞ X-2", "doublechance", match), "x2", "Çifte şans X-2 doğru eşlenmeli.");
 assert.equal(BetRules.normalizeSelection("ÇŞ 1-2", "doublechance", match), "12", "Çifte şans 1-2 doğru eşlenmeli.");
+
+assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"1. Yarı / Maç Sonucu"})?.key,"halftime_fulltime","Sağlayıcı İY/MS pazarı genel maç sonucu olarak okunmamalı.");
