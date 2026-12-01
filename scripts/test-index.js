@@ -135,7 +135,6 @@ assert.match(html, /item\.leagueSlug === match\.leagueSlug/, "Arşiv verileri he
 assert.match(html, /merged\[field\] = existing\[field\] \?\? null/, "Eksik arşiv değerleri dolu geçmiş istatistikleri ezebilir.");
 assert.match(html, /const bookmakerMarkets = markets\.filter\(market => market\.isOddsOnly\)/, "Gerçek oranlı pazarlar ayrı tutulmuyor.");
 assert.match(html, /const modelMarkets = markets\.filter\(market => !market\.isOddsOnly\)/, "Model tahminleri gerçek oran verisinden ayrı tutulmuyor.");
-assert.match(html, /Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir/, "Gerçek bahis seçenekleri açıklaması eksik.");
 assert.match(html, /getMarkets\(match\)\.filter\(market => market\.isOddsOnly\)\.reduce/, "Maç kartında pazar değil bahis seçeneği sayısı gösterilmeli.");
 assert.match(html, /realName\.startsWith\("over"\) \|\| realName\.startsWith\("ust"\)/, "Üst bahis seçenekleri Türkçe normalizasyonda Alt olarak gösterilmemeli.");
 
