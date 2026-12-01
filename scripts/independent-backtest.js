@@ -22,8 +22,15 @@ function resultFor(marketKey, selection, score) {
   const yes = ["var", "yes", "evet", "over", "üst", "ust"].includes(pick);
   const no = ["yok", "no", "hayır", "hayir", "under", "alt"].includes(pick);
 
-  if ([score.homeGoals, score.awayGoals, fhHome, fhAway].some(v => !Number.isInteger(v) || v < 0)) return null;
-  if (score.homeGoals < fhHome || score.awayGoals < fhAway) return null;
+  const goalMarketKeys = new Set([
+    "btts", "btts_h1", "btts_h2", "both_halves_btts",
+    "first_half_home_goal", "first_half_away_goal", "totals",
+    "alternate_totals", "six_plus_goals", "total_goals_6_plus"
+  ]);
+  if (goalMarketKeys.has(key)) {
+    if ([score.homeGoals, score.awayGoals, fhHome, fhAway].some(v => !Number.isInteger(v) || v < 0)) return null;
+    if (score.homeGoals < fhHome || score.awayGoals < fhAway) return null;
+  }
 
   const actual = {
     btts: score.homeGoals > 0 && score.awayGoals > 0,
@@ -33,6 +40,44 @@ function resultFor(marketKey, selection, score) {
     first_half_home_goal: fhHome > 0,
     first_half_away_goal: fhAway > 0
   };
+
+  const totalCorners = score.homeCorners !== null && score.awayCorners !== null ? score.homeCorners + score.awayCorners : null;
+  const totalShots = score.homeShots !== null && score.awayShots !== null ? score.homeShots + score.awayShots : null;
+  const totalTarget = score.homeTarget !== null && score.awayTarget !== null ? score.homeTarget + score.awayTarget : null;
+  const totalFouls = score.homeFouls !== null && score.awayFouls !== null ? score.homeFouls + score.awayFouls : null;
+  const totalYellow = score.homeYellow !== null && score.awayYellow !== null ? score.homeYellow + score.awayYellow : null;
+  const totalRed = score.homeRed !== null && score.awayRed !== null ? score.homeRed + score.awayRed : null;
+  const totalOffsides = score.homeOffsides !== null && score.awayOffsides !== null ? score.homeOffsides + score.awayOffsides : null;
+  const totalSaves = score.homeSaves !== null && score.awaySaves !== null ? score.homeSaves + score.awaySaves : null;
+  const totalThrowIns = score.homeThrowIns !== null && score.awayThrowIns !== null ? score.homeThrowIns + score.awayThrowIns : null;
+  const totalCards = totalYellow !== null && totalRed !== null ? totalYellow + totalRed : null;
+  const statLines = {
+    corners_over_75: [totalCorners, 7.5], corners_over_85: [totalCorners, 8.5],
+    corners_over_95: [totalCorners, 9.5], corners_over_105: [totalCorners, 10.5],
+    home_corners_over_25: [score.homeCorners, 2.5], home_corners_over_35: [score.homeCorners, 3.5],
+    home_corners_over_45: [score.homeCorners, 4.5], away_corners_over_25: [score.awayCorners, 2.5],
+    away_corners_over_35: [score.awayCorners, 3.5], away_corners_over_45: [score.awayCorners, 4.5],
+    shots_over_215: [totalShots, 21.5], shots_over_235: [totalShots, 23.5], shots_over_255: [totalShots, 25.5],
+    shots_on_target_over_75: [totalTarget, 7.5], shots_on_target_over_85: [totalTarget, 8.5],
+    shots_on_target_over_95: [totalTarget, 9.5],
+    fouls_over_215: [totalFouls, 21.5], fouls_over_235: [totalFouls, 23.5], fouls_over_255: [totalFouls, 25.5],
+    cards_over_25: [totalCards, 2.5], cards_over_35: [totalCards, 3.5], cards_over_45: [totalCards, 4.5],
+    yellow_cards_over_25: [totalYellow, 2.5], yellow_cards_over_35: [totalYellow, 3.5],
+    yellow_cards_over_45: [totalYellow, 4.5],
+    offsides_over_15: [totalOffsides, 1.5], offsides_over_25: [totalOffsides, 2.5],
+    offsides_over_35: [totalOffsides, 3.5],
+    saves_over_45: [totalSaves, 4.5], saves_over_55: [totalSaves, 5.5], saves_over_65: [totalSaves, 6.5],
+    throw_ins_over_255: [totalThrowIns, 25.5], throw_ins_over_295: [totalThrowIns, 29.5]
+  };
+  if (key === "red_card_yes") {
+    if (totalRed === null || (!yes && !no)) return null;
+    return (totalRed > 0) === yes;
+  }
+  if (Object.prototype.hasOwnProperty.call(statLines, key)) {
+    const [value, line] = statLines[key];
+    if (value === null || (!yes && !no)) return null;
+    return (value > line) === yes;
+  }
 
   if (key === "both_halves_btts") {
     // Binary "Her iki yarıda KG var/yok" forecasts coexist with the
@@ -104,12 +149,28 @@ function evaluate(forecasts, results, options = {}) {
       homeGoals: number(result.homeGoals),
       awayGoals: number(result.awayGoals),
       htHomeGoals: number(result.htHomeGoals),
-      htAwayGoals: number(result.htAwayGoals)
+      htAwayGoals: number(result.htAwayGoals),
+      homeCorners: number(result.homeCorners), awayCorners: number(result.awayCorners),
+      homeShots: number(result.homeShots), awayShots: number(result.awayShots),
+      homeTarget: number(result.homeTarget), awayTarget: number(result.awayTarget),
+      homeFouls: number(result.homeFouls), awayFouls: number(result.awayFouls),
+      homeYellow: number(result.homeYellow), awayYellow: number(result.awayYellow),
+      homeRed: number(result.homeRed), awayRed: number(result.awayRed),
+      homeOffsides: number(result.homeOffsides), awayOffsides: number(result.awayOffsides),
+      homeSaves: number(result.homeSaves), awaySaves: number(result.awaySaves),
+      homeThrowIns: number(result.homeThrowIns), awayThrowIns: number(result.awayThrowIns)
     };
-    if (Object.values(score).some(v => v === null)) { rejected.invalidScore++; continue; }
+    const goalMarket = ["btts","btts_h1","btts_h2","both_halves_btts","first_half_home_goal","first_half_away_goal","totals","alternate_totals","six_plus_goals","total_goals_6_plus"].includes(forecast.market_key);
+    if (goalMarket && [score.homeGoals, score.awayGoals, score.htHomeGoals, score.htAwayGoals].some(v => v === null)) {
+      rejected.invalidScore++; continue;
+    }
     const settled = resultFor(forecast.market_key, forecast.selection, score);
     if (settled === null) {
-      if (!["btts","btts_h1","btts_h2","both_halves_btts","first_half_home_goal","first_half_away_goal","totals","alternate_totals","six_plus_goals","total_goals_6_plus"].includes(forecast.market_key)) rejected.unsupportedMarket++;
+      if (![
+        "btts","btts_h1","btts_h2","both_halves_btts","first_half_home_goal","first_half_away_goal",
+        "totals","alternate_totals","six_plus_goals","total_goals_6_plus","red_card_yes",
+        ...Object.keys(statLines)
+      ].includes(forecast.market_key)) rejected.unsupportedMarket++;
       else rejected.invalidForecast++;
       continue;
     }
