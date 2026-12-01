@@ -1264,7 +1264,7 @@
         }
       }
 
-      const selectedPick = bestValue || bestSurprise || bestPreference;
+      const selectedPick = bestValue || bestSurprise;
       const finalPick = selectedPick &&
         selectedPick.modelProbability == null &&
         selectedPick.marketProbability != null
