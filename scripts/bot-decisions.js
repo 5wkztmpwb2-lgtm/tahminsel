@@ -1202,7 +1202,7 @@
       groups.get(key).push(market);
     }
 
-    return Array.from(groups.entries()).map(([key, rows]) => {
+    const decisions = Array.from(groups.entries()).map(([key, rows]) => {
       let bestValue = null;
       let bestSurprise = null;
       let bestPreference = null;
@@ -1282,6 +1282,31 @@
         samples
       };
     });
+
+    // İY/MS kombinasyonlarının zorunlu kıldığı KG sonucuyla çelişen KG seçimini engelle.
+    // 1/X, 1/2, 2/X ve 2/1 sonuçlarında iki takım da maç içinde gol atmış olmak zorundadır.
+    const htft = decisions.find(item =>
+      item.market_key === "halftime_fulltime" ||
+      item.key.includes("|halftime_fulltime|")
+    );
+    const htftSelection = betRules?.normalizeSelection(
+      htft?.pick?.selection || htft?.preferred?.selection,
+      "combo"
+    );
+    const impliesBttsYes = ["1x", "12", "2x", "21"].includes(htftSelection);
+    if (impliesBttsYes) {
+      for (const item of decisions) {
+        if (item.market_key === "btts" || item.key.includes("|btts|")) {
+          const selection = betRules?.normalizeSelection(item.pick?.selection, "binary");
+          if (selection === "no") {
+            item.pick = null;
+            item.valueQualified = false;
+            item.reason = "İY/MS tahminiyle çelişiyor: bu İY/MS sonucu KG Var gerektirir.";
+          }
+        }
+      }
+    }
+    return decisions;
   }
 
   return {
