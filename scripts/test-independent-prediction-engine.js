@@ -128,7 +128,7 @@ const missingTeamThrowMarkets = [
   "home_throw_ins_over_125","home_throw_ins_over_145","home_throw_ins_over_165",
   "away_throw_ins_over_125","away_throw_ins_over_145","away_throw_ins_over_165"
 ].filter(key => !result.markets.some(row => row.marketKey === key));
-if (missing.length) console.log("MISSING_TEAM_THROW_MARKETS", missing);
+if (missingTeamThrowMarkets.length) console.log("MISSING_TEAM_THROW_MARKETS", missingTeamThrowMarkets);
 for (const key of [
   "home_throw_ins_over_125","home_throw_ins_over_145","home_throw_ins_over_165",
   "away_throw_ins_over_125","away_throw_ins_over_145","away_throw_ins_over_165"
