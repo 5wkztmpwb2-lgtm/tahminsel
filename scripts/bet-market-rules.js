@@ -1,0 +1,122 @@
+"use strict";
+(function(root,factory){
+  const api=factory();
+  if(typeof module!=="undefined"&&module.exports)module.exports=api;
+  root.TahminselBetRules=api;
+})(typeof globalThis!=="undefined"?globalThis:this,function(){
+  const PROVIDERS=["Nesine","İddaa","Bilyoner","Oley","Misli"];
+  const DEFINITIONS=[
+    {key:"h2h_3_way",name:"Maç Sonucu",type:"threeway",meaning:"Maçın normal süresi sonunda ev sahibi, beraberlik veya deplasman sonucu."},
+    {key:"h2h_3_way_h1",name:"İlk Yarı Maç Sonucu",type:"threeway",meaning:"İlk 45 dakika ve hakemin eklediği süre sonunda oluşan sonuç."},
+    {key:"h2h_3_way_h2",name:"İkinci Yarı Maç Sonucu",type:"threeway",meaning:"Yalnızca ikinci yarıda atılan gollere göre oluşan sonuç."},
+    {key:"double_chance",name:"Çifte Şans",type:"doublechance",meaning:"Üç maç sonucu ihtimalinden ikisini kapsayan 1X, 12 veya X2 seçimi."},
+    {key:"btts",name:"Karşılıklı Gol",type:"binary",meaning:"Normal süre içinde iki takımın da en az bir gol atması."},
+    {key:"btts_h1",name:"İlk Yarı Karşılıklı Gol",type:"binary",meaning:"İlk yarıda iki takımın da en az bir gol atması."},
+    {key:"btts_h2",name:"İkinci Yarı Karşılıklı Gol",type:"binary",meaning:"İkinci yarıda iki takımın da en az bir gol atması; ilk yarı golleri sayılmaz."},
+    {key:"halftime_fulltime",name:"İlk Yarı / Maç Sonucu (İY/MS)",type:"combo",meaning:"İlk yarı sonucu ile normal süre maç sonucu sırasıyla değerlendirilir. Dokuz kombinasyon vardır."},
+    {key:"totals",name:"Toplam Gol Alt/Üst",type:"total",meaning:"Maçın toplam gol sayısının belirtilen çizginin üstünde veya altında kalması."},
+    {key:"totals_h1",name:"İlk Yarı Toplam Gol",type:"total",meaning:"Yalnızca ilk yarıda atılan toplam gol sayısının çizgiyle karşılaştırılması."},
+    {key:"totals_h2",name:"İkinci Yarı Toplam Gol",type:"total",meaning:"Yalnızca ikinci yarıda atılan toplam gol sayısının çizgiyle karşılaştırılması."},
+    {key:"alternate_totals",name:"Alternatif Toplam Gol",type:"total",meaning:"Maç toplam golünün seçilen alternatif gol çizgisiyle karşılaştırılması."},
+    {key:"alternate_totals_h1",name:"Alternatif İlk Yarı Gol",type:"total",meaning:"İlk yarı toplam golünün seçilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_h2",name:"Alternatif İkinci Yarı Gol",type:"total",meaning:"İkinci yarı toplam golünün seçilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_corners",name:"Toplam Korner",type:"total",meaning:"Maç boyunca kullanılan toplam korner sayısının çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_cards",name:"Toplam Kart",type:"total",meaning:"Bahis sağlayıcısının kart puanlama kuralına göre maç kart toplamının çizgiyle karşılaştırılması."},
+    {key:"correct_score",name:"Maç Sonu Doğru Skor",type:"score",meaning:"Normal süre sonunda iki takımın gol sayısının tam olarak tahmin edilmesi."},
+    {key:"correct_score_h1",name:"İlk Yarı Doğru Skor",type:"score",meaning:"İlk yarı sonunda iki takımın gol sayısının tam olarak tahmin edilmesi."},
+    {key:"first_half_result_btts",name:"İlk Yarı Sonucu ve Karşılıklı Gol",type:"firstHalfCombo",meaning:"İlk yarı sonucu ve ilk yarıda iki takımın da gol atması/atmaması birlikte değerlendirilir."},
+    {key:"first_half_home_goal",name:"İlk Yarı Ev Sahibi Golü",type:"binary",meaning:"Ev sahibi takımın ilk yarıda en az bir gol atması."},
+    {key:"first_half_away_goal",name:"İlk Yarı Deplasman Golü",type:"binary",meaning:"Deplasman takımının ilk yarıda en az bir gol atması."}
+  ];
+  const KEY_ALIASES={
+    "h2h_3_way":["h2h_3_way"],"h2h_3_way_h1":["h2h_3_way_h1"],"h2h_3_way_h2":["h2h_3_way_h2"],
+    "double_chance":["double_chance"],"btts":["btts"],"btts_h1":["btts_h1"],"btts_h2":["btts_h2"],
+    "halftime_fulltime":["halftime_fulltime"],"totals":["totals"],"totals_h1":["totals_h1","alternate_totals_h1"],
+    "totals_h2":["totals_h2","alternate_totals_h2"],"alternate_totals":["alternate_totals"],
+    "alternate_totals_h1":["alternate_totals_h1"],"alternate_totals_h2":["alternate_totals_h2"],
+    "alternate_totals_corners":["alternate_totals_corners"],"alternate_totals_cards":["alternate_totals_cards"],
+    "correct_score":["correct_score"],"correct_score_h1":["correct_score_h1"]
+  };
+  function normalize(value){
+    return String(value||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9/+.-]+/g," ").trim().replace(/\s+/g," ");
+  }
+  function normalizeSelection(value,type,match){
+    const raw=normalize(value),compact=raw.replace(/\s+/g,"");
+    if(type==="combo"){
+      const aliases={"homehome":"11","homedraw":"1x","homeaway":"12","drawhome":"x1","drawdraw":"xx","drawaway":"x2","awayhome":"21","awaydraw":"2x","awayaway":"22","1/1":"11","1/x":"1x","1/2":"12","x/1":"x1","x/x":"xx","x/2":"x2","2/1":"21","2/x":"2x","2/2":"22"};
+      return aliases[compact]||compact;
+    }
+    if(type==="firstHalfCombo"){
+      const side=raw.match(/(^| )(1|x|2|home|draw|away)( |$)/);
+      const yes=/var|yes|evet/.test(raw),no=/yok|no|hayir/.test(raw);
+      if(!side||yes===no)return null;
+      const s=side[2]==="home"?"1":side[2]==="draw"?"x":side[2]==="away"?"2":side[2];
+      return s+"_"+(yes?"yes":"no");
+    }
+    if(type==="threeway"){
+      if(["x","draw","tie","beraberlik"].includes(raw))return "x";
+      if(["1","home","ev sahibi"].includes(raw)||normalize(match?.home)===raw)return "1";
+      if(["2","away","deplasman"].includes(raw)||normalize(match?.away)===raw)return "2";
+      return null;
+    }
+    if(type==="doublechance"){
+      const aliases={"1x":"1x","x1":"1x","12":"12","21":"12","x2":"x2","2x":"x2","1ve0":"1x","0ve1":"1x","1ve2":"12","2ve1":"12","0ve2":"x2","2ve0":"x2"};
+      return aliases[compact]||null;
+    }
+    if(type==="binary"){
+      if(["var","yes","evet","y"].includes(raw))return "yes";
+      if(["yok","no","hayir","n"].includes(raw))return "no";
+      return null;
+    }
+    if(type==="total"){
+      if(/^(over|more than|ust|over )/.test(raw))return "over";
+      if(/^(under|less than|alt|under )/.test(raw))return "under";
+      return null;
+    }
+    return raw||null;
+  }
+  function identifyMarket(market){
+    const key=String(market?.key||market?.market_key||market?.marketKey||"").toLowerCase();
+    const byKey=DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key));
+    if(byKey)return byKey;
+    const name=normalize(market?.name||market?.market||"");
+    if(!name||/^(nesine )?pazari? \d+$/.test(name)||/^bilyoner pazari/.test(name)||/^oley pazari/.test(name)||/^misli pazari/.test(name)||/^iddaa pazari/.test(name))return null;
+    if(/iy\s*\/?\s*ms|halftime fulltime|ilk yari\s*\/\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
+    if(/ilk yari.*(sonuc.*gol|sonuc.*kg|karsilikli gol)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
+    if(/mac sonu dogru skor|dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score");
+    if(/ilk yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
+    if(/ikinci yari mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
+    if(/ilk yari mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
+    if(/mac sonucu|1x2|full time result/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way");
+    if(/cifte sans|double chance/.test(name))return DEFINITIONS.find(x=>x.key==="double_chance");
+    if(/ilk yari karsilikli gol|ilk yari kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
+    if(/ikinci yari karsilikli gol|ikinci yari kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
+    if(/karsilikli gol|both teams to score|\\bkg\\b/.test(name))return DEFINITIONS.find(x=>x.key==="btts");
+    if(/ilk yari ev sahibi gol|ev sahibi ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
+    if(/ilk yari deplasman gol|deplasman ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
+    if(/korner/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_corners");
+    if(/kart/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_cards");
+    if(/ilk yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
+    if(/ikinci yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
+    if(/toplam gol|alt.?ust|over.?under|\\btoplam\\b/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
+    return null;
+  }
+  function validateOutcomes(rule,outcomes,match){
+    const rows=Array.isArray(outcomes)?outcomes:[];
+    const values=rows.map(row=>normalizeSelection(row.name,rule.type,match));
+    if(values.some(value=>!value))return false;
+    const unique=new Set(values);
+    if(rule.type==="threeway")return rows.length===3&&unique.size===3&&["1","x","2"].every(value=>unique.has(value));
+    if(rule.type==="doublechance")return rows.length===3&&unique.size===3&&["1x","12","x2"].every(value=>unique.has(value));
+    if(rule.type==="combo")return rows.length===9&&unique.size===9&&["11","1x","12","x1","xx","x2","21","2x","22"].every(value=>unique.has(value));
+    if(rule.type==="binary")return rows.length===2&&unique.size===2&&unique.has("yes")&&unique.has("no");
+    if(rule.type==="total")return rows.length===2&&unique.size===2&&unique.has("over")&&unique.has("under");
+    if(rule.type==="firstHalfCombo")return rows.length===6&&unique.size===6;
+    return false;
+  }
+  function description(market,selection){
+    const rule=identifyMarket(market);
+    return rule?rule.meaning+" Seçim: "+String(selection||"—")+".":"Bahis tanımı doğrulanamadı; otomatik tahmin üretilmemeli.";
+  }
+  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,description};
+});
