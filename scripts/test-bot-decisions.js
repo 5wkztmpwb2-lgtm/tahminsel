@@ -895,3 +895,41 @@ assert.equal(BetRules.validateOutcomes(iymsRule,["1/1","1/X","1/2","X/1","X/X","
 assert.equal(BetRules.identifyMarket({key:"nesine_market_863",name:"Nesine Pazarı 863"}),null,"Tanımsız pazar adı eşleştirilmemeli.");
 assert.equal(BetRules.identifyMarket({key:"bilyoner_odd_99",name:"Bilyoner Pazarı 99"}),null,"Bilyoner'in jenerik pazar adı tahmin üretmemeli.");
 assert.equal(BetRules.normalizeSelection("2 ve Var","firstHalfCombo"),"2_yes");
+
+
+const comboCells = [
+  {hh:2,ha:1,probability:0.30},
+  {hh:1,ha:0,probability:0.20},
+  {hh:0,ha:0,probability:0.10},
+  {hh:1,ha:1,probability:0.10},
+  {hh:0,ha:1,probability:0.20},
+  {hh:1,ha:2,probability:0.10}
+];
+const comboOutcomes = BetRules.buildFirstHalfComboOutcomes(comboCells);
+assert.equal(comboOutcomes.length,6);
+assert.equal(comboOutcomes.find(item=>item.name==="1 ve Var").probability,0.30);
+assert.equal(comboOutcomes.find(item=>item.name==="1 ve Yok").probability,0.20);
+assert.equal(comboOutcomes.find(item=>item.name==="X ve Yok").probability,0.10);
+assert.equal(comboOutcomes.find(item=>item.name==="X ve Var").probability,0.10);
+assert.equal(comboOutcomes.find(item=>item.name==="2 ve Yok").probability,0.20);
+assert.equal(comboOutcomes.find(item=>item.name==="2 ve Var").probability,0.10);
+const compositeModel = [{
+  category:"İlk Yarı",
+  name:"Model · İlk Yarı Sonucu ve Karşılıklı Gol",
+  market_key:"first_half_result_btts",
+  outcomeCount:6,
+  samples:30,
+  outcomes:comboOutcomes.map(item=>({name:item.name,model_probability:item.probability*100}))
+}];
+const compositeOdds = {
+  results:[{sourceProvider:"Nesine",league:"eng.1",match:"Arsenal - Manchester City",bookmakers:[{
+    name:"Nesine",markets:[{key:"nesine_market_60",name:"İlk Yarı Sonucu ve Karşılıklı Gol",updatedAt:fresh,outcomes:[
+      {name:"1 ve Var",price:2.4},{name:"1 ve Yok",price:3.0},{name:"X ve Var",price:4.5},
+      {name:"X ve Yok",price:3.4},{name:"2 ve Var",price:5.0},{name:"2 ve Yok",price:3.2}
+    ]}]
+  }]}]
+};
+const compositeJoined=Bot.joinModelAndOdds(compositeModel,compositeOdds,match);
+assert.equal(compositeJoined.length,1,"İlk yarı sonuç+KG pazarı model ve gerçek oranla eşleşmeli.");
+assert.equal(compositeJoined[0].outcomeCount,6);
+assert.equal(compositeJoined[0].outcomes.find(item=>item.name==="2 ve Var").model_probability,10);
