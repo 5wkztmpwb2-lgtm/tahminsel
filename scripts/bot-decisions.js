@@ -1161,14 +1161,13 @@
 
     const recognizedMarketKey=betRules?.identifyMarket({key:market.market_key,name:market.name})?.key||market.market_key;
     const outcomeCombo=["halftime_fulltime","first_half_result_btts"].includes(recognizedMarketKey);
-    const best=outcomeCombo
-      ? candidates.slice().sort((a,b)=>b.rawModelProbability-a.rawModelProbability)[0]
-      : candidates[0];
+    const modelPreferred=candidates.slice().sort((a,b)=>b.rawModelProbability-a.rawModelProbability)[0];
+    const best=outcomeCombo?modelPreferred:candidates[0];
 
     if (best.edge < config.minEdge) {
       return {
         pick: null,
-        preferred: best,
+        preferred: modelPreferred,
         reason: "Model tercihi var; oran avantajı yeterli değil",
         samples
       };
@@ -1177,7 +1176,7 @@
     if (best.expectedValue < config.minExpectedValue) {
       return {
         pick: null,
-        preferred: best,
+        preferred: modelPreferred,
         reason: "Model tercihi var; beklenen değer eşiği karşılanmadı",
         samples
       };
@@ -1185,7 +1184,7 @@
 
     return {
       pick: best,
-      preferred: best,
+      preferred: modelPreferred,
       reason: "Oran avantajı ve beklenen değer uygun",
       samples
     };
