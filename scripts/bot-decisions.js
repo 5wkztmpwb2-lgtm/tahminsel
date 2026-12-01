@@ -279,7 +279,17 @@
       player_card: { key: "player_card", keys: [], type: "binary" }
     };
     const marketKey = String(model.market_key || model.marketKey || "");
-    return playerKeys[marketKey] || definitions[name] || null;
+    if (playerKeys[marketKey]) return playerKeys[marketKey];
+    if (definitions[name]) return definitions[name];
+    const rule = betRules && betRules.identifyMarket({
+      key: marketKey,
+      name: String(model.name || "").replace(/^model\\s*[·:-]?\\s*/i, "")
+    });
+    if (rule) {
+      const types = { score: "correctscore" };
+      return { key: rule.key, keys: [rule.key], type: types[rule.type] || rule.type };
+    }
+    return null;
   }
 
   function isFresh(stamp, config) {
@@ -350,6 +360,10 @@
       return "away";
     }
 
+    if (betRules) {
+      const normalized = betRules.normalizeSelection(outcome.name, type, match);
+      if (normalized !== null && normalized !== undefined) return normalized;
+    }
     return value;
   }
 
@@ -676,117 +690,7 @@
       }
     }
 
-    // Model tanımı bulunmayan sağlayıcı pazarları da dışarıda bırakma.
-    // Bağımsız istatistik modeli yoksa, aynı sağlayıcı/bookmaker pazarındaki
-    // oranları normalize ederek yalnızca piyasa-kökenli bir tercih üret.
-    for (const result of results) {
-      if (!matchOddsResult(result, match)) continue;
-      for (const book of result.bookmakers || []) {
-        for (const realMarket of book.markets || []) {
-          const recognizedModel = models.some(model => {
-            const def = definition(model);
-            return def && ((def.keys || [def.key]).includes(realMarket.key) || betRules?.identifyMarket(realMarket)?.key === def.key);
-          });
-          if (recognizedModel) continue;
-          // Tanımı ve sonuçlandırma kuralı doğrulanmayan sağlayıcı pazarları bot seçimine alınmaz.
-          const betRule = betRules && betRules.identifyMarket(realMarket);
-          if (!betRule) continue;
-          const groups = new Map();
-          for (const real of realMarket.outcomes || []) {
-            const odds = num(real.price);
-            if (!real.name || odds === null || odds <= 1) continue;
-            const point = num(real.point);
-            const team = String(real.description || "");
-            const groupKey = `${point ?? "none"}|${normalize(team)}`;
-            if (!groups.has(groupKey)) groups.set(groupKey, []);
-            groups.get(groupKey).push({ ...real, odds, point, team });
-          }
-          for (const [groupKey, outcomes] of groups) {
-            const pointText = groupKey.split("|")[0];
-            const point = pointText === "none" ? null : Number(pointText);
-            if (!betRules.validateOutcomes(betRule, outcomes, match)) continue;
-            const alreadyJoined = joined.some(item =>
-              item.source_market_key === realMarket.key &&
-              item.bookmaker === book.name &&
-              String(item.sourceProvider || "unknown") === String(result.sourceProvider || "unknown") &&
-              sameNumber(item.point ?? null, point)
-            );
-            if (alreadyJoined || outcomes.length < 1) continue;
-            const implied = outcomes.map(item => 1 / item.odds);
-            const total = implied.reduce((sum, value) => sum + value, 0);
-            if (!(total > 0)) continue;
-            const marketKey = String(realMarket.key || "");
-            const normalized = outcomes.map((item, index) => {
-              const rawName = String(item.name || "");
-              const normalizedName = normalize(rawName);
-              let displayName = rawName;
-              if (["h2h_3_way","h2h_3_way_h1","h2h_3_way_h2","draw_no_bet","clean_sheet","win_to_nil"].includes(marketKey)) {
-                if (normalizedName === normalize(match?.home) || /^(ms|iy|1y)?\s*1$/.test(normalizedName.replace(/\s+/g,""))) displayName = "Ev Sahibi";
-                else if (normalizedName === normalize(match?.away) || /^(ms|iy|1y)?\s*2$/.test(normalizedName.replace(/\s+/g,""))) displayName = "Deplasman";
-                else if (["draw","tie","x","beraberlik"].includes(normalizedName) || /^(ms|iy|1y)?\s*x$/.test(normalizedName.replace(/\s+/g,""))) displayName = "Beraberlik";
-              } else if (marketKey === "double_chance") {
-                const aliases = {"1ve0":"1X","0ve1":"1X","1ve2":"12","2ve1":"12","0ve2":"X2","2ve0":"X2","1x":"1X","12":"12","x2":"X2"};
-                displayName = aliases[normalizedName.replace(/\s+/g,"")] || rawName;
-              } else if (marketKey === "halftime_fulltime") {
-                const aliases = {"homehome":"1/1","homedraw":"1/X","homeaway":"1/2","drawhome":"X/1","drawdraw":"X/X","drawaway":"X/2","awayhome":"2/1","awaydraw":"2/X","awayaway":"2/2"};
-                displayName = aliases[normalizedName.replace(/\s+/g,"")] || rawName;
-              } else if (["btts","btts_h1","btts_h2"].includes(marketKey)) {
-                if (["yes","var","evet"].includes(normalizedName)) displayName = "Var";
-                else if (["no","yok","hayir"].includes(normalizedName)) displayName = "Yok";
-              } else if (/totals|alternate_totals/.test(marketKey)) {
-                const direction = side(rawName);
-                if (direction === "over") displayName = point === null ? "Üst" : "Üst " + point;
-                else if (direction === "under") displayName = point === null ? "Alt" : "Alt " + point;
-              }
-              return {
-                name: displayName,
-                originalName: rawName,
-                point,
-                description: item.description || null,
-                odds: item.odds,
-                model_probability: Number(((outcomes.length > 1 ? implied[index] / total : implied[index]) * 100).toFixed(3))
-              };
-            });
-            const categoryText = normalize(marketKey + " " + String(realMarket.name || ""));
-            const category = /h2h|double.?chance|draw.?no.?bet|halftime.?fulltime/.test(categoryText) ? "Maç Sonucu" :
-              /corner|korner/.test(categoryText) ? "Korner" :
-              /throw|tac/.test(categoryText) ? "Taç" :
-              /shot|sut/.test(categoryText) ? "Şut" :
-              /card|kart|booking/.test(categoryText) ? "Kart" :
-              /foul|faul/.test(categoryText) ? "Faul" :
-              /offside|ofsayt/.test(categoryText) ? "Ofsayt" :
-              /goal.?kick|kale.?vur/.test(categoryText) ? "Kale Vuruşu" :
-              /save|kurtaris/.test(categoryText) ? "Kurtarış" :
-              /btts|both.?teams|karsilikli.?gol|kg/.test(categoryText) ? "KG" :
-              /player|oyuncu|assists|scorer/.test(categoryText) ? "Oyuncu" :
-              /team.?total|team.?to.?score|home.?team|away.?team/.test(categoryText) ? "Takım" :
-              /correct.?score|dogru.?skor|scoreline/.test(categoryText) ? "Skor" :
-              /goal|gol|score|total|totals/.test(categoryText) ? "Gol" :
-              /handicap|spread/.test(categoryText) ? "Handikap" : "Diğer";
-            joined.push({
-              category,
-              name: realMarket.name || realMarket.key || "Bahis pazarı",
-              market_key: realMarket.key,
-              source_market_key: realMarket.key,
-              sourceProvider: result.sourceProvider || "unknown",
-              description: outcomes[0]?.description || null,
-              point,
-              outcomeCount: normalized.length,
-              samples: 1,
-              bookmaker: book.name || book.key || result.sourceProvider || "Sağlayıcı",
-              updatedAt: realMarket.updatedAt || book.updatedAt || result.updatedAt || null,
-              modelOnly: false,
-              marketOddsFallback: true,
-              outcomes: normalized
-            });
-          }
-        }
-      }
-    }
-
-    // Gerçek, güncel ve aynı maça ait oranla eşleşmeyen model pazarları
-    // seçim havuzuna alınmaz. Oransız tahmin, bahis önerisi değildir.
-
+    // Yalnızca tanımlı pazarın gerçek oranları ve geçmiş model tahmini eşleşirse devam et.
     return joined;
   }
 
@@ -1026,10 +930,7 @@
     const samples = num(market.samples) || 0;
 
     if (market.marketOddsFallback === true) {
-      if (!isFresh(market.updatedAt, config)) {
-        return { pick: null, preferred: null, reason: "Oran verisi güncel değil", samples };
-      }
-      return evaluateOddsOnlyMarket(market, samples);
+      return { pick: null, preferred: null, reason: "Geçmiş model tahmini bulunamadı; oran tek başına yeterli değil", samples };
     }
 
     if (market.modelOnly === true) {
@@ -1048,8 +949,7 @@
     ) {
       const correctScore = evaluateCorrectScoreMarket(market, config);
       if (correctScore.pick) return correctScore;
-      const oddsOnly = evaluateOddsOnlyMarket(market, samples);
-      return oddsOnly.pick ? oddsOnly : correctScore;
+      return correctScore;
     }
 
     const outcomes = Array.isArray(market.outcomes)
@@ -1066,10 +966,9 @@
     }
 
     if (samples < config.minSamples) {
-      const oddsOnly = evaluateOddsOnlyMarket(market, samples);
-      if (oddsOnly.pick) return oddsOnly;
       return {
         pick: null,
+        preferred: null,
         reason: "Yetersiz geçmiş maç örneği",
         samples
       };
@@ -1086,12 +985,10 @@
     );
 
     if (valid.length !== expectedCount) {
-      const oddsOnly = evaluateOddsOnlyMarket(market, samples);
-      if (oddsOnly.pick) return oddsOnly;
       return {
         pick: null,
         preferred: null,
-        reason: "Eksik veya eşleşmeyen oran seçenekleri",
+        reason: "Eksik model olasılığı veya eşleşmeyen oran seçenekleri",
         samples
       };
     }
