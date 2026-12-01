@@ -67,7 +67,9 @@ jobs:
         run: node scripts/update-bot-performance.js
       - name: Günlük sistem kuponlarını üret ve sonuçlandır
         run: node scripts/generate-coupons.js
-      - name: Yinelenen maç kimliklerini onar\n        run: node scripts/repair-duplicate-fixture-ids.js\n      - name: Yayın öncesi veri bütünlüğü doğrulaması
+      - name: Yinelenen maç kimliklerini onar
+        run: node scripts/repair-duplicate-fixture-ids.js
+      - name: Yayın öncesi veri bütünlüğü doğrulaması
         run: node scripts/validate-data.js data
       - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
         run: node scripts/build-client-data.js
