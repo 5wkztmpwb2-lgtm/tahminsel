@@ -3577,11 +3577,11 @@ if ("serviceWorker" in navigator) {
 
 loadData();
 
-setInterval(refreshOddsData, 60000);
+setInterval(() => { if (activeMainView === "bot") refreshOddsData(); }, 60000);
 setInterval(() => { if (activeMainView === "coupons") TahminselCouponUI.refresh(); }, 60000);
 setInterval(() => { if (activeMainView === "systemStatus") refreshSystemStatus(); }, 60000);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") { refreshOddsData(); if (activeMainView === "coupons") TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); if (activeMainView === "bot") loadData(); }
+  if (document.visibilityState === "visible") { if (activeMainView === "bot") { refreshOddsData(); loadData(); } if (activeMainView === "coupons") TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); }
 });
 setInterval(() => { if (document.visibilityState === "visible" && activeMainView === "bot") loadData(); }, 300000);
 </script>
