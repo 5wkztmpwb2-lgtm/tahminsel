@@ -1,0 +1,196 @@
+"use strict";
+
+// Replays the independent prediction engine against historical matches.
+// Every feature is rebuilt with build-match-features.js, which filters history
+// strictly before the target kickoff. This is a genuine walk-forward replay.
+const fs = require("node:fs");
+const path = require("node:path");
+const { buildFeatures, dateValue, normalizeTeam } = require("./build-match-features.js");
+const { predictMarkets, MODEL_VERSION } = require("./independent-prediction-engine.js");
+const { evaluate } = require("./independent-backtest.js");
+
+const DATA_DIR = path.join(process.cwd(), "data");
+
+function numeric(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const parsed = Number(String(value).replace(",", "."));
+  return Number.isFinite(parsed) ? parsed : null;
+}
+function fixtureKey(league, date, home, away) {
+  const timestamp = dateValue(date);
+  if (!Number.isFinite(timestamp)) return null;
+  return [
+    String(league || "archive"),
+    new Date(timestamp).toISOString().slice(0, 10),
+    normalizeTeam(home),
+    normalizeTeam(away)
+  ].join("|");
+}
+function historicalDataset(latest = {}, archive = { matches: [] }) {
+  const byKey = new Map();
+  const add = (row, leagueSlug, source) => {
+    if (!row || !row.home || !row.away) return;
+    const date = row.date;
+    const homeGoals = numeric(row.ft_home ?? row.homeScore);
+    const awayGoals = numeric(row.ft_away ?? row.awayScore);
+    if (homeGoals === null || awayGoals === null) return;
+    const key = fixtureKey(leagueSlug, date, row.home, row.away);
+    if (!key) return;
+    const htHome = numeric(row.ht_home ?? row.halfTimeHomeScore ?? row.htHomeScore);
+    const htAway = numeric(row.ht_away ?? row.halfTimeAwayScore ?? row.htAwayScore);
+    const candidate = {
+      key, leagueSlug: String(leagueSlug || "archive"),
+      date: new Date(dateValue(date)).toISOString(),
+      home: row.home, away: row.away, homeGoals, awayGoals,
+      htHomeGoals: htHome, htAwayGoals: htAway, source
+    };
+    const old = byKey.get(key);
+    const quality = item => Number(item.htHomeGoals !== null) + Number(item.htAwayGoals !== null);
+    if (!old || quality(candidate) > quality(old)) byKey.set(key, candidate);
+  };
+
+  for (const [leagueSlug, rows] of Object.entries(latest.stats_history || {})) {
+    for (const row of Array.isArray(rows) ? rows : []) add(row, leagueSlug, "stats_history");
+  }
+  for (const row of archive.matches || []) {
+    if (row.completed === false) continue;
+    add(row, row.leagueSlug || "archive", "archive");
+  }
+
+  const fixtures = [...byKey.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  const matchFixtures = fixtures.map((row, index) => ({
+    id: `hist-${index}-${row.key}`,
+    leagueSlug: row.leagueSlug,
+    date: row.date,
+    home: row.home,
+    away: row.away,
+    completed: false
+  }));
+  const results = fixtures.map((row, index) => ({
+    matchId: `hist-${index}-${row.key}`,
+    status: "finished",
+    kickoff: row.date,
+    homeGoals: row.homeGoals,
+    awayGoals: row.awayGoals,
+    htHomeGoals: row.htHomeGoals,
+    htAwayGoals: row.htAwayGoals,
+    leagueSlug: row.leagueSlug
+  }));
+  return { fixtures, matchFixtures, results };
+}
+
+function runHistoricalBacktest(options = {}) {
+  const latest = options.latest || readJson("latest.json", { stats_history: {} });
+  const archive = options.archive || readJson("match-archive.json", { matches: [] });
+  const dataset = historicalDataset(latest, archive);
+  const featureDocument = buildFeatures({
+    stats_history: latest.stats_history || {},
+    matches: dataset.matchFixtures
+  }, archive);
+  const resultById = new Map(dataset.results.map(row => [row.matchId, row]));
+  const forecasts = [];
+  const rejected = {
+    missingFeature: 0,
+    missingHalfTimeResult: 0,
+    invalidPrediction: 0,
+    insufficientSamples: 0,
+    neutralProbability: 0
+  };
+  const minSamplesPerSignal = options.minSamplesPerSignal ?? 3;
+
+  for (const fixture of dataset.matchFixtures) {
+    const feature = featureDocument.features[String(fixture.id)];
+    const result = resultById.get(String(fixture.id));
+    if (!feature || !result) {
+      rejected.missingFeature++;
+      continue;
+    }
+    if (result.htHomeGoals === null || result.htAwayGoals === null) {
+      rejected.missingHalfTimeResult++;
+      continue;
+    }
+    const prediction = predictMarkets(feature, {
+      minSamplesPerSignal,
+      minLeaguePriorSamples: options.minLeaguePriorSamples ?? 20
+    });
+    if (prediction.status !== "ready") {
+      rejected.invalidPrediction++;
+      continue;
+    }
+    for (const market of prediction.markets) {
+      if (!market.eligible || market.probability === null) {
+        rejected.insufficientSamples++;
+        continue;
+      }
+      if (Math.abs(market.probability - 50) < 0.000001) {
+        rejected.neutralProbability++;
+        continue;
+      }
+      const isYes = market.probability > 50;
+      const isSixPlus = market.marketKey === "six_plus_goals";
+      forecasts.push({
+        matchId: String(fixture.id),
+        home: feature.homeTeam,
+        away: feature.awayTeam,
+        kickoff: feature.kickoff,
+        leagueSlug: feature.leagueSlug,
+        market_key: market.marketKey,
+        market: market.market,
+        selection: isSixPlus ? (isYes ? "6+" : "Alt 5.5") : (isYes ? "Var" : "Yok"),
+        probability: Number(((isYes ? market.probability : 100 - market.probability) / 100).toFixed(4)),
+        modelProbability: Number((market.probability / 100).toFixed(4)),
+        confidence: market.confidence,
+        createdAt: feature.dataCutoff,
+        modelVersion: MODEL_VERSION
+      });
+    }
+  }
+
+  const report = evaluate(forecasts, dataset.results);
+  const leagues = [...new Set(dataset.results.map(row => row.leagueSlug))];
+  const byLeague = {};
+  for (const league of leagues) {
+    const leagueForecasts = forecasts.filter(row => row.leagueSlug === league);
+    const leagueResults = dataset.results.filter(row => row.leagueSlug === league);
+    byLeague[league] = evaluate(leagueForecasts, leagueResults);
+  }
+  return {
+    generatedAt: new Date().toISOString(),
+    modelVersion: MODEL_VERSION,
+    methodology: "Exact independent prediction engine replay; each historical fixture receives only strictly earlier same-league history; no odds or post-kickoff data.",
+    configuration: { minSamplesPerSignal, minLeaguePriorSamples: options.minLeaguePriorSamples ?? 20 },
+    coverage: {
+      historicalMatches: dataset.fixtures.length,
+      fixturesWithFeatures: Object.keys(featureDocument.features).length,
+      forecasts: forecasts.length,
+      leagues: leagues.length
+    },
+    rejected,
+    overall: report,
+    byLeague
+  };
+}
+
+function readJson(file, fallback) {
+  const fullPath = path.join(DATA_DIR, file);
+  return fs.existsSync(fullPath) ? JSON.parse(fs.readFileSync(fullPath, "utf8")) : fallback;
+}
+function run() {
+  const report = runHistoricalBacktest();
+  const outputPath = path.join(DATA_DIR, "independent-bot-backtest-report.json");
+  fs.writeFileSync(outputPath, JSON.stringify(report, null, 2), "utf8");
+  console.log("TAHMİNSEL GERÇEK MOTOR WALK-FORWARD TESTİ");
+  console.log(JSON.stringify({
+    modelVersion: report.modelVersion,
+    coverage: report.coverage,
+    rejected: report.rejected,
+    totals: report.overall.totals,
+    markets: report.overall.markets,
+    output: "data/independent-bot-backtest-report.json"
+  }, null, 2));
+  return report;
+}
+
+if (require.main === module) run();
+
+module.exports = { fixtureKey, historicalDataset, runHistoricalBacktest };
