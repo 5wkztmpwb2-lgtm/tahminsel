@@ -35,7 +35,10 @@ function buildForecasts(featureRows, createdAt = new Date().toISOString()) {
         continue;
       }
       const overSix = market.marketKey === "six_plus_goals";
-      const selection = overSix ? "6+" : "Var";
+      const redCardMarket = market.marketKey === "red_card_yes";
+      const selection = overSix ? "6+" : redCardMarket ? "Var" :
+        market.marketKey.startsWith("btts") || market.marketKey.includes("goal") || market.marketKey === "both_halves_btts"
+          ? "Var" : "Üst";
       const selectedProbability = market.probability;
 
       forecasts.push({
