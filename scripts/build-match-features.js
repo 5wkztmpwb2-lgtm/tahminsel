@@ -302,6 +302,7 @@ const RATE_FIELDS = [
   "targetForOver25", "targetForOver35", "targetForOver45",
   "foulsForOver85", "foulsForOver105", "foulsForOver125",
   "cardsForOver05", "cardsForOver15", "cardsForOver25",
+  "yellowForOver05", "yellowForOver15", "yellowForOver25",
   "offsidesForOver05", "offsidesForOver15", "offsidesForOver25",
   "savesForOver15", "savesForOver25", "savesForOver35",
   "throwInsForOver125", "throwInsForOver145", "throwInsForOver165",
