@@ -64,28 +64,32 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
     }
   ];
 
-  const operations = runs
-    .filter(run => run && run.head_branch === "main" && !String(run.name || "").includes("Sistem Durumu Güncellemesi") && !["cancelled", "skipped"].includes(run.conclusion))
-    .slice(0, 30)
-    .map(run => ({
-      id: Number(run.id),
-      name: String(run.name || "Tahminsel işlemi"),
-      label: LABELS[run.name] || String(run.name || "Tahminsel işlemi"),
-      branch: String(run.head_branch || ""),
-      event: String(run.event || ""),
-      status: String(run.status || "unknown"),
-      conclusion: run.conclusion || null,
-      createdAt: run.created_at || null,
-      updatedAt: run.updated_at || null,
-      url: run.html_url || null
-    }));
-
-  const latestByWorkflow = new Map();
-  for (const item of operations) {
-    if (item.status !== "completed" || ["cancelled", "skipped"].includes(item.conclusion)) continue;
-    if (!latestByWorkflow.has(item.name)) latestByWorkflow.set(item.name, item);
+  const latestRunsByWorkflow = new Map();
+  const orderedRuns = (Array.isArray(runs) ? runs : []).slice().sort((a, b) =>
+    Date.parse(b?.created_at || "") - Date.parse(a?.created_at || "")
+  );
+  for (const run of orderedRuns) {
+    if (!run || run.head_branch !== "main" ||
+        String(run.name || "").includes("Sistem Durumu Güncellemesi") ||
+        ["cancelled", "skipped"].includes(run.conclusion)) continue;
+    const name = String(run.name || "Tahminsel işlemi");
+    if (!latestRunsByWorkflow.has(name)) latestRunsByWorkflow.set(name, run);
   }
-  const recentFailure = [...latestByWorkflow.values()].some(item =>
+  const operations = [...latestRunsByWorkflow.values()].slice(0, 30).map(run => ({
+    id: Number(run.id),
+    name: String(run.name || "Tahminsel işlemi"),
+    label: LABELS[run.name] || String(run.name || "Tahminsel işlemi"),
+    branch: String(run.head_branch || ""),
+    event: String(run.event || ""),
+    status: String(run.status || "unknown"),
+    conclusion: run.conclusion || null,
+    createdAt: run.created_at || null,
+    updatedAt: run.updated_at || null,
+    url: run.html_url || null
+  }));
+
+  const recentFailure = operations.some(item =>
+    item.status === "completed" &&
     ["failure", "timed_out", "action_required", "startup_failure"].includes(item.conclusion) &&
     Date.parse(item.updatedAt || item.createdAt || "") >= now.getTime() - 24 * 3600000
   );
