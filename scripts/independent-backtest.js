@@ -1,0 +1,134 @@
+"use strict";
+
+// Bağımsız, geçmiş maç tahminlerini geriye dönük ölçen çekirdek.
+// Yalnızca tamamlanmış maç sonuçları ve maç başlamadan önce kaydedilmiş tahminleri kabul eder.
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const number = value => {
+  if (value === null || value === undefined || value === "") return null;
+  const parsed = Number(String(value).replace(",", "."));
+  return Number.isFinite(parsed) ? parsed : null;
+};
+const normalize = value => String(value || "").trim().toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i")
+  .replace(/[^a-z0-9+./ -]/g, "").replace(/\s+/g, " ");
+
+function resultFor(marketKey, selection, score) {
+  const fhHome = score.htHomeGoals;
+  const fhAway = score.htAwayGoals;
+  const shHome = score.homeGoals - fhHome;
+  const shAway = score.awayGoals - fhAway;
+  const key = String(marketKey || "");
+  const pick = normalize(selection);
+  const yes = ["var", "yes", "evet", "over", "üst", "ust"].includes(pick);
+  const no = ["yok", "no", "hayır", "hayir", "under", "alt"].includes(pick);
+
+  if ([score.homeGoals, score.awayGoals, fhHome, fhAway].some(v => !Number.isInteger(v) || v < 0)) return null;
+  if (score.homeGoals < fhHome || score.awayGoals < fhAway) return null;
+
+  const actual = {
+    btts: score.homeGoals > 0 && score.awayGoals > 0,
+    btts_h1: fhHome > 0 && fhAway > 0,
+    btts_h2: shHome > 0 && shAway > 0,
+    both_halves_btts: fhHome > 0 && fhAway > 0 && shHome > 0 && shAway > 0,
+    first_half_home_goal: fhHome > 0,
+    first_half_away_goal: fhAway > 0
+  };
+
+  if (Object.prototype.hasOwnProperty.call(actual, key)) {
+    if (!yes && !no) return null;
+    return actual[key] === yes;
+  }
+
+  const lineMatch = pick.match(/^(over|üst|ust|under|alt)\s*(\d+(?:\.\d+)?)$/);
+  if (key === "totals" || key === "alternate_totals") {
+    if (!lineMatch) return null;
+    const line = Number(lineMatch[2]);
+    const total = score.homeGoals + score.awayGoals;
+    if (total === line) return null;
+    return lineMatch[1] === "over" || lineMatch[1] === "üst" || lineMatch[1] === "ust"
+      ? total > line : total < line;
+  }
+  if (key === "six_plus_goals" || key === "total_goals_6_plus") {
+    if (!["6+", "6 plus", "over 5.5", "üst 5.5", "ust 5.5"].includes(pick)) return null;
+    return score.homeGoals + score.awayGoals >= 6;
+  }
+  return null;
+}
+
+function evaluate(forecasts, results, options = {}) {
+  const resultMap = new Map((Array.isArray(results) ? results : []).map(row => [String(row.matchId), row]));
+  const minProbability = number(options.minProbability) ?? 0;
+  const maxProbability = number(options.maxProbability) ?? 1;
+  const groups = new Map();
+  const rejected = { missingResult: 0, invalidForecast: 0, invalidScore: 0, postKickoff: 0, unsupportedMarket: 0 };
+
+  for (const forecast of Array.isArray(forecasts) ? forecasts : []) {
+    if (!forecast || !forecast.matchId || !forecast.market_key || !forecast.selection) {
+      rejected.invalidForecast++; continue;
+    }
+    const result = resultMap.get(String(forecast.matchId));
+    if (!result || result.status !== "finished") { rejected.missingResult++; continue; }
+    const kickoff = Date.parse(result.kickoff || "");
+    const created = Date.parse(forecast.createdAt || "");
+    if (!Number.isFinite(kickoff) || !Number.isFinite(created) || created >= kickoff) {
+      rejected.postKickoff++; continue;
+    }
+    const probability = number(forecast.probability ?? forecast.modelProbability);
+    if (probability === null || probability < minProbability || probability > maxProbability || probability < 0 || probability > 1) {
+      rejected.invalidForecast++; continue;
+    }
+    const score = {
+      homeGoals: number(result.homeGoals),
+      awayGoals: number(result.awayGoals),
+      htHomeGoals: number(result.htHomeGoals),
+      htAwayGoals: number(result.htAwayGoals)
+    };
+    if (Object.values(score).some(v => v === null)) { rejected.invalidScore++; continue; }
+    const settled = resultFor(forecast.market_key, forecast.selection, score);
+    if (settled === null) {
+      if (!["btts","btts_h1","btts_h2","both_halves_btts","first_half_home_goal","first_half_away_goal","totals","alternate_totals","six_plus_goals","total_goals_6_plus"].includes(forecast.market_key)) rejected.unsupportedMarket++;
+      else rejected.invalidForecast++;
+      continue;
+    }
+    const key = forecast.market_key;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ hit: settled, probability, matchId: String(forecast.matchId) });
+  }
+
+  const markets = {};
+  for (const [key, rows] of groups) {
+    const count = rows.length;
+    const hits = rows.filter(row => row.hit).length;
+    const brier = rows.reduce((sum, row) => sum + Math.pow(row.probability - Number(row.hit), 2), 0) / count;
+    const logLoss = rows.reduce((sum, row) => {
+      const p = clamp(row.probability, 0.000001, 0.999999);
+      return sum - (row.hit ? Math.log(p) : Math.log(1 - p));
+    }, 0) / count;
+    markets[key] = {
+      predictions: count,
+      correct: hits,
+      incorrect: count - hits,
+      accuracy: Number((hits / count * 100).toFixed(2)),
+      brierScore: Number(brier.toFixed(5)),
+      logLoss: Number(logLoss.toFixed(5))
+    };
+  }
+
+  const totals = Object.values(markets).reduce((sum, row) => ({
+    predictions: sum.predictions + row.predictions,
+    correct: sum.correct + row.correct,
+    incorrect: sum.incorrect + row.incorrect
+  }), { predictions: 0, correct: 0, incorrect: 0 });
+  return {
+    generatedAt: new Date().toISOString(),
+    methodology: "walk-forward settlement; forecast timestamp must precede kickoff; only finished matches",
+    totals: {
+      ...totals,
+      accuracy: totals.predictions ? Number((totals.correct / totals.predictions * 100).toFixed(2)) : null
+    },
+    markets,
+    rejected
+  };
+}
+
+module.exports = { evaluate, settle: resultFor };
