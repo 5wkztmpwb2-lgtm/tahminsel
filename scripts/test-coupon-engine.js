@@ -33,6 +33,10 @@ assert.equal(betRules.normalizeSelection("Evet / Hayır",bothHalvesRule.type), "
 assert.equal(betRules.normalizeSelection("Hayır / Evet",bothHalvesRule.type), "no_yes");
 assert.equal(betRules.normalizeSelection("Hayır / Hayır",bothHalvesRule.type), "no_no");
 assert.equal(betRules.normalizeSelection("Yok",bothHalvesRule.type), null);
+assert.equal(betRules.selectionMeaning(bothHalvesRule,"Var/Yok"), "İlk yarı: iki takım da gol atar; ikinci yarı: en az bir takım gol atamaz");
+const iymsRule = betRules.identifyMarket({key:"halftime_fulltime"});
+assert.equal(betRules.selectionMeaning(iymsRule,"1/X"), "ev sahibi takım / beraberlik");
+assert.match(betRules.description({key:"both_halves_btts"},"Var/Var"), /İlk yarı: iki takım da gol atar; ikinci yarı: iki takım da gol atar/);
 assert.equal(betRules.normalizeSelection("Var",bothHalvesRule.type), null);
 assert.equal(betRules.normalizeSelection("Evet / Yok",bothHalvesRule.type), "yes_no");
 assert.equal(betRules.normalizeSelection("Hayır / Var",bothHalvesRule.type), "no_yes");
