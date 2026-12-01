@@ -9,6 +9,8 @@ on:
       - "scripts/new-prediction-engine.js"
       - "scripts/test-new-prediction-engine.js"
       - "scripts/run-new-prediction-engine.js"
+      - "scripts/backtest-new-prediction-engine.js"
+      - "scripts/build-match-features.js"
       - ".github/workflows/test-independent-prediction-engine.yml"
 
 permissions:
@@ -30,11 +32,19 @@ jobs:
         run: |
           node --check scripts/new-prediction-engine.js
           node --check scripts/run-new-prediction-engine.js
+          node --check scripts/backtest-new-prediction-engine.js
+          node --check scripts/build-match-features.js
       - name: Shadow run on existing historical features
         run: |
           if [ -f data/match-features.json ]; then
             node scripts/run-new-prediction-engine.js
           else
-            echo "SKIPPED: data/match-features.json is generated locally and is not committed to the repository."
-            echo "Unit tests and syntax checks still validate the isolated engine."
+            echo "SKIPPED: data/match-features.json is unavailable."
+          fi
+      - name: Walk-forward historical backtest
+        run: |
+          if [ -f data/latest.json ]; then
+            node scripts/backtest-new-prediction-engine.js
+          else
+            echo "SKIPPED: data/latest.json is unavailable; no historical backtest was run."
           fi
