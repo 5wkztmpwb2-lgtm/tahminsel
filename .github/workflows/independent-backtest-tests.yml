@@ -1,0 +1,29 @@
+name: Tahminsel Bağımsız Backtest Testleri
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - experiment/independent-backtest-engine
+    paths:
+      - "scripts/independent-backtest.js"
+      - "scripts/test-independent-backtest.js"
+      - ".github/workflows/independent-backtest-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  backtest-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          ref: experiment/independent-backtest-engine
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bağımsız geriye dönük testleri çalıştır
+        run: node scripts/test-independent-backtest.js
