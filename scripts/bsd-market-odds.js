@@ -117,7 +117,7 @@ function normalizeOutcome(rawOutcome, key, match, row = {}) {
     const translate = part => {
       const p = languageKey(part);
       if (["home", "1", "local", "casa", "heim", "domicile"].includes(p)) return "1";
-      if (["draw", "x", "tie", "empate", "pareggio", "remis", "nul", "unentschieden"].includes(p)) return "X";
+      if (["draw", "x", "0", "tie", "empate", "pareggio", "remis", "nul", "unentschieden"].includes(p)) return "X";
       if (["away", "2", "visitor", "visitante", "ospite", "trasferta", "auswaerts"].includes(p)) return "2";
       return null;
     };
