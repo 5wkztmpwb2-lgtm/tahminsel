@@ -129,7 +129,7 @@
     if(/kart/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_cards");
     if(/ilk yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
     if(/ikinci yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
-    if(/toplam gol|alternatif toplam gol|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
+    if(/toplam|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
     return null;
   }
   function validateOutcomes(rule,outcomes,match){
