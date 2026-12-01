@@ -431,7 +431,7 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
   if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;
   const side=(h,a)=>h>a?"1":h<a?"2":"X";
   const actual=side(htH,htA)+"/"+side(hg,ag);
-  return selection===norm(actual)||selection===norm(actual.replace("/",""));
+  return betRules.normalizeSelection(snapshot.selection,"combo",match)===betRules.normalizeSelection(actual,"combo",match);
  }
  if(/matchwinner|matchresult|1x2|macsonucu/.test(label)){
   const expected=hg>ag?"1":hg<ag?"2":"x";
@@ -504,7 +504,7 @@ function outcome(snapshot,match,historyRows=[]){
  }
  if(key==="correct_score")return sel===hg+":"+ag;
  if(key==="correct_score_h1"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const actual=htH+":"+htA;if(["diger","other"].includes(norm(sel))){const listed=new Set((snapshot.scoreOutcomes||[]).map(value=>{const match=String(value).match(/(\d+)\s*[-:–]\s*(\d+)/);return match?Number(match[1])+":"+Number(match[2]):null;}).filter(Boolean));return !listed.has(actual);}return sel===actual;}
- if(key==="halftime_fulltime"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const s=(h,a)=>h>a?"1":h<a?"2":"X";return sel===s(htH,htA)+"/"+s(hg,ag);}
+ if(key==="halftime_fulltime"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const s=(h,a)=>h>a?"1":h<a?"2":"X";const actual=s(htH,htA)+"/"+s(hg,ag);return betRules.normalizeSelection(sel,"combo",match)===betRules.normalizeSelection(actual,"combo",match);}
  if(key==="first_half_result_btts"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const side=htH>htA?"1":htH<htA?"2":"x";const actual=side+"_"+(htH>0&&htA>0?"yes":"no");return betRules.normalizeSelection(sel,"firstHalfCombo",match)===actual;}
  if(key.startsWith("total_goals_")||key==="alternate_totals"||key==="totals"){
   if(point===null||point===undefined)return null;
