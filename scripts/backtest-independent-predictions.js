@@ -303,6 +303,42 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
     const rawBrier = brier(holdout);
     const calibratedBrier = brier(calibrated);
     let eloAware = null;
+    let matchupAware = null;
+    if (train.some(row => Number.isFinite(row.matchupSignal)) &&
+        holdout.some(row => Number.isFinite(row.matchupSignal))) {
+      const matchupTrain = train.filter(row => Number.isFinite(row.matchupSignal));
+      const matchupHoldout = holdout.filter(row => Number.isFinite(row.matchupSignal));
+      if (matchupTrain.length >= 30 && matchupHoldout.length >= 30) {
+        const sums = Array.from({ length: 3 }, () => Array(4).fill(0));
+        for (const row of matchupTrain) {
+          const x = [1, row.probability, row.matchupSignal];
+          const y = Number(row.actual);
+          for (let r = 0; r < 3; r++) {
+            for (let col = 0; col < 3; col++) sums[r][col] += x[r] * x[col];
+            sums[r][3] += x[r] * y;
+          }
+        }
+        const coefficients = solve3(sums);
+        if (coefficients) {
+          const scored = matchupHoldout.map(row => ({
+            ...row,
+            probability: clamp(coefficients[0] + coefficients[1] * row.probability +
+              coefficients[2] * row.matchupSignal)
+          }));
+          const matchupBrier = brier(scored);
+          matchupAware = {
+            trainingCandidates: matchupTrain.length,
+            holdoutCandidates: matchupHoldout.length,
+            coefficients: coefficients.map(value => Number(value.toFixed(4))),
+            holdoutBrier: Number(matchupBrier.toFixed(5)),
+            improvementVsRaw: Number((rawBrier - matchupBrier).toFixed(5)),
+            improvementVsCalibrated: Number((calibratedBrier - matchupBrier).toFixed(5)),
+            improvementVsBaseline: Number((baselineBrier - matchupBrier).toFixed(5)),
+            beatsBaseline: matchupBrier < baselineBrier
+          };
+        }
+      }
+    }
     if (["first_half_home_goal", "first_half_away_goal", "btts_h1", "btts_h2", "both_halves_btts"].includes(marketKey)) {
       const sums = Array.from({ length: 3 }, () => Array(4).fill(0));
       for (const row of train) {
@@ -341,6 +377,7 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
       calibratedHoldoutBrier: Number(calibratedBrier.toFixed(5)),
       trainingRateBaselineBrier: Number(baselineBrier.toFixed(5)),
       eloAware,
+      matchupAware,
       improvementVsRaw: Number((rawBrier - calibratedBrier).toFixed(5)),
       improvementVsBaseline: Number((baselineBrier - calibratedBrier).toFixed(5)),
       status: calibratedBrier < rawBrier && calibratedBrier < baselineBrier
@@ -486,6 +523,12 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
             if (["btts_h1", "btts_h2", "both_halves_btts"].includes(market.marketKey)) return -Math.abs(edge);
             return 0;
           })(),
+          matchupSignal: market.modelComponents &&
+            Number.isFinite(Number(market.modelComponents.attackVsDefenseProbability)) &&
+            Number.isFinite(Number(market.modelComponents.teamFormProbability))
+            ? (Number(market.modelComponents.attackVsDefenseProbability) -
+              Number(market.modelComponents.teamFormProbability)) / 100
+            : null,
           actual: positiveActual
         });
       }
