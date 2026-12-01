@@ -22,7 +22,9 @@ const estimateResult = estimate({ home: "A", away: "B" }, history, "ft_home", "f
 assert.ok(estimateResult);
 assert.ok(estimateResult.home > 0 && estimateResult.away > 0);
 assert.ok(bttsProbability(1.2, 1.1) > 0 && bttsProbability(1.2, 1.1) < 1);
-assert.equal(score([]).count, 0);\nassert.equal(score([]).balancedAccuracy, null);\nassert.equal(score([{ probability: 0.8, actual: true }, { probability: 0.2, actual: false }]).balancedAccuracy, 100);
+assert.equal(score([]).count, 0);
+assert.equal(score([]).balancedAccuracy, null);
+assert.equal(score([{ probability: 0.8, actual: true }, { probability: 0.2, actual: false }]).balancedAccuracy, 100);
 
 const latest = { stats_history: { test: [
   { date: "2026-01-01", home: "A", away: "B", ft_home: 1, ft_away: 1, ht_home: 1, ht_away: 0 },
