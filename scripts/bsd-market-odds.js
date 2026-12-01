@@ -5,7 +5,7 @@ const BASE = "https://sports.bzzoiro.com/api/v2";
 const API_KEY = process.env.BSD_API_KEY;
 const HOURS_AHEAD = 72;
 const RETRY_AFTER_MS = 60 * 60 * 1000;
-const PARSER_VERSION = 6;
+const PARSER_VERSION = 7;
 
 const dataDir = path.join(process.cwd(), "data");
 const latestPath = path.join(dataDir, "latest.json");
@@ -145,6 +145,7 @@ function normalizeMarket(row, match) {
   else if (/clean.?sheet|team.?to.?score.?no|keep.?a.?clean/.test(raw)) key = "clean_sheet";
   else if (/win.?to.?nil|win.?without.?conceding/.test(raw)) key = "win_to_nil";
   else if (/total.?corners|corners_total|totale.*corner/.test(raw)) key = "alternate_totals_corners";
+  else if (/total.?cards|cards_total|total.?bookings|bookings_total|yellow.?cards|sari.?kart|toplam.?kart/.test(raw)) key = "alternate_totals_cards";
   else if (/^(over under|overunder|total goals|goals total)$/.test(raw) || /over.?under|total.?goals|goals_total|totale.*gol|total.*goles|gesamt.*tore/.test(raw)) {
     key = suffix ? "alternate_totals" + suffix : "alternate_totals";
     if (point == null) {
@@ -246,11 +247,11 @@ async function main() {
     const priorFailure = failureMap.get(eventId);
     const lastAttempt = Date.parse(priorFailure?.attemptedAt || "");
     const hasExistingMarkets = Boolean(old?.bookmakers?.some(book => (book.markets || []).some(market => (market.outcomes || []).length)));
-    if (hasExistingMarkets) {
+    if (hasExistingMarkets && !parserChanged) {
       availabilityResults.push({ league: match.leagueSlug, match: old.match, home: match.home, away: match.away, eventId, kickoff: match.date, marketKeys: old.returnedMarkets || [] });
       continue;
     }
-    if (hasExistingOddsForMatch(previousOdds.results, match, kickoff)) continue;
+    if (!parserChanged && hasExistingOddsForMatch(previousOdds.results, match, kickoff)) continue;
     const previousAuthFailure = /HTTP 401|Invalid token/i.test(priorFailure?.error || "");
     if (!previousAuthFailure && Number.isFinite(lastAttempt) && now - lastAttempt < RETRY_AFTER_MS) {
       if (old) {
