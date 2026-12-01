@@ -259,6 +259,25 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
     : null;
   const clamp = value => Math.max(0, Math.min(1, value));
   const markets = {};
+  const solve3 = matrix => {
+    const a = matrix.map(row => row.slice());
+    for (let col = 0; col < 3; col++) {
+      let pivot = col;
+      for (let row = col + 1; row < 3; row++) {
+        if (Math.abs(a[row][col]) > Math.abs(a[pivot][col])) pivot = row;
+      }
+      if (Math.abs(a[pivot][col]) < 1e-10) return null;
+      [a[col], a[pivot]] = [a[pivot], a[col]];
+      const divisor = a[col][col];
+      for (let k = col; k < 4; k++) a[col][k] /= divisor;
+      for (let row = 0; row < 3; row++) {
+        if (row === col) continue;
+        const factor = a[row][col];
+        for (let k = col; k < 4; k++) a[row][k] -= factor * a[col][k];
+      }
+    }
+    return a.map(row => row[3]);
+  };
   for (const marketKey of [...new Set(candidates.map(row => row.marketKey))]) {
     const train = candidates.filter(row => row.marketKey === marketKey && trainingIds.has(row.fixtureKey));
     const holdout = candidates.filter(row => row.marketKey === marketKey && holdoutIds.has(row.fixtureKey));
@@ -283,6 +302,35 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
       sum + Math.pow(trainingBaseRate - Number(row.actual), 2), 0) / holdout.length;
     const rawBrier = brier(holdout);
     const calibratedBrier = brier(calibrated);
+    let eloAware = null;
+    if (["first_half_home_goal", "first_half_away_goal", "btts_h1", "btts_h2", "both_halves_btts"].includes(marketKey)) {
+      const sums = Array.from({ length: 3 }, () => Array(4).fill(0));
+      for (const row of train) {
+        const x = [1, row.probability, Number(row.eloSignal || 0)];
+        const y = Number(row.actual);
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) sums[r][c] += x[r] * x[c];
+          sums[r][3] += x[r] * y;
+        }
+      }
+      const coefficients = solve3(sums);
+      if (coefficients) {
+        const scored = holdout.map(row => ({
+          ...row,
+          probability: clamp(coefficients[0] + coefficients[1] * row.probability +
+            coefficients[2] * Number(row.eloSignal || 0))
+        }));
+        const eloBrier = brier(scored);
+        eloAware = {
+          coefficients: coefficients.map(value => Number(value.toFixed(4))),
+          holdoutBrier: Number(eloBrier.toFixed(5)),
+          improvementVsRaw: Number((rawBrier - eloBrier).toFixed(5)),
+          improvementVsCalibrated: Number((calibratedBrier - eloBrier).toFixed(5)),
+          improvementVsBaseline: Number((baselineBrier - eloBrier).toFixed(5)),
+          beatsBaseline: eloBrier < baselineBrier
+        };
+      }
+    }
     markets[marketKey] = {
       trainingCandidates: train.length,
       holdoutCandidates: holdout.length,
@@ -292,6 +340,7 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
       rawHoldoutBrier: Number(rawBrier.toFixed(5)),
       calibratedHoldoutBrier: Number(calibratedBrier.toFixed(5)),
       trainingRateBaselineBrier: Number(baselineBrier.toFixed(5)),
+      eloAware,
       improvementVsRaw: Number((rawBrier - calibratedBrier).toFixed(5)),
       improvementVsBaseline: Number((baselineBrier - calibratedBrier).toFixed(5)),
       status: calibratedBrier < rawBrier && calibratedBrier < baselineBrier
@@ -346,6 +395,15 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
           fixtureKey: fixtureKey(fixture.leagueSlug, fixture.date, fixture.home, fixture.away),
           marketKey: market.marketKey,
           probability: market.probability / 100,
+          eloSignal: (() => {
+            const expected = Number(feature.elo?.expectedHomeScore);
+            if (!Number.isFinite(expected)) return 0;
+            const edge = (expected - 0.5) * 2;
+            if (market.marketKey === "first_half_home_goal") return edge;
+            if (market.marketKey === "first_half_away_goal") return -edge;
+            if (["btts_h1", "btts_h2", "both_halves_btts"].includes(market.marketKey)) return -Math.abs(edge);
+            return 0;
+          })(),
           actual: positiveActual
         });
       }
