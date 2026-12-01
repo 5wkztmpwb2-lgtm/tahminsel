@@ -290,6 +290,8 @@ const RATE_FIELDS = [
   "over15", "over25", "over35", "over45", "over55", "sixPlusGoals",
   "redCard", "cornersForOver25", "cornersForOver35", "cornersForOver45",
   "cornersAgainstOver25", "cornersAgainstOver35", "cornersAgainstOver45",
+  "corners1Over45", "corners1Over55", "corners1Over65",
+  "corners2Over45", "corners2Over55", "corners2Over65",
   "shotsForOver85", "shotsForOver105", "shotsForOver125",
   "targetForOver25", "targetForOver35", "targetForOver45",
   "foulsForOver85", "foulsForOver105", "foulsForOver125",
