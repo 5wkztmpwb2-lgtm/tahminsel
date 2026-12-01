@@ -135,6 +135,12 @@ function toTeamRecord(match, isHome) {
     btts1H: htFor !== null && htAgainst !== null ? htFor > 0 && htAgainst > 0 : null,
     btts2H: gf !== null && ga !== null && htFor !== null && htAgainst !== null
       ? gf - htFor > 0 && ga - htAgainst > 0 : null,
+    bothHalvesBtts: gf !== null && ga !== null && htFor !== null && htAgainst !== null
+      ? htFor > 0 && htAgainst > 0 && gf - htFor > 0 && ga - htAgainst > 0 : null,
+    firstHalfScored: htFor !== null ? htFor > 0 : null,
+    firstHalfConceded: htAgainst !== null ? htAgainst > 0 : null,
+    secondHalfScored: gf !== null && htFor !== null ? gf - htFor > 0 : null,
+    secondHalfConceded: ga !== null && htAgainst !== null ? ga - htAgainst > 0 : null,
     scored: gf !== null ? gf > 0 : null,
     failedToScore: gf !== null ? gf === 0 : null,
     cleanSheet: ga !== null ? ga === 0 : null,
@@ -148,6 +154,7 @@ function toTeamRecord(match, isHome) {
     over35: gf !== null && ga !== null ? gf + ga > 3.5 : null,
     over45: gf !== null && ga !== null ? gf + ga > 4.5 : null,
     over55: gf !== null && ga !== null ? gf + ga > 5.5 : null,
+    sixPlusGoals: gf !== null && ga !== null ? gf + ga >= 6 : null,
     cornersOver75: cornersFor !== null && cornersAgainst !== null ? cornersFor + cornersAgainst > 7.5 : null,
     cornersOver85: cornersFor !== null && cornersAgainst !== null ? cornersFor + cornersAgainst > 8.5 : null
   };
@@ -161,9 +168,10 @@ const AVERAGE_FIELDS = [
   "totalGoals", "totalCorners"
 ];
 const RATE_FIELDS = [
-  "win", "draw", "loss", "btts", "btts1H", "btts2H",
+  "win", "draw", "loss", "btts", "btts1H", "btts2H", "bothHalvesBtts",
+  "firstHalfScored", "firstHalfConceded", "secondHalfScored", "secondHalfConceded",
   "scored", "failedToScore", "cleanSheet", "firstHalfOver05", "secondHalfOver05",
-  "over15", "over25", "over35", "over45", "over55", "cornersOver75", "cornersOver85"
+  "over15", "over25", "over35", "over45", "over55", "sixPlusGoals", "cornersOver75", "cornersOver85"
 ];
 
 function average(values) {
@@ -182,14 +190,20 @@ function summarize(records, sampleSize) {
   const selected = records.slice(0, sampleSize);
   const averages = {};
   const rates = {};
+  const rateSamples = {};
   for (const field of AVERAGE_FIELDS) averages[field] = average(selected.map(row => row[field]));
-  for (const field of RATE_FIELDS) rates[field] = rate(selected.map(row => row[field]));
+  for (const field of RATE_FIELDS) {
+    const values = selected.map(row => row[field]);
+    rates[field] = rate(values);
+    rateSamples[field] = values.filter(value => typeof value === "boolean").length;
+  }
   const points = selected.map(row => row.points).filter(value => value !== null);
   return {
     matches: selected.length,
     averagePoints: average(points),
     averages,
     rates,
+    rateSamples,
     goalCoverage: selected.length ? Number((Math.min(
       ...["gf", "ga", "htFor", "htAgainst", "secondFor", "secondAgainst"]
         .map(field => selected.filter(row => row[field] !== null).length)
@@ -313,9 +327,26 @@ function buildLeagueBaseline(rows, kickoffMs) {
         row.homeHT !== null && row.awayHT !== null &&
         row.homeGoals - row.homeHT > 0 && row.awayGoals - row.awayHT > 0
       )),
+      bothHalvesBtts: rateOf(matches.map(row =>
+        row.homeHT !== null && row.awayHT !== null &&
+        row.homeHT > 0 && row.awayHT > 0 &&
+        row.homeGoals - row.homeHT > 0 && row.awayGoals - row.awayHT > 0
+      )),
+      firstHalfHomeGoal: rateOf(matches.map(row => row.homeHT !== null && row.homeHT > 0)),
+      firstHalfAwayGoal: rateOf(matches.map(row => row.awayHT !== null && row.awayHT > 0)),
       over15: rateOf(totalGoals.map(value => value > 1.5)),
       over25: rateOf(totalGoals.map(value => value > 2.5)),
-      over35: rateOf(totalGoals.map(value => value > 3.5))
+      over35: rateOf(totalGoals.map(value => value > 3.5)),
+      over55: rateOf(totalGoals.map(value => value >= 6))
+    },
+    rateSamples: {
+      btts: matches.length,
+      btts1H: matches.filter(row => row.homeHT !== null && row.awayHT !== null).length,
+      btts2H: matches.filter(row => row.homeHT !== null && row.awayHT !== null).length,
+      bothHalvesBtts: matches.filter(row => row.homeHT !== null && row.awayHT !== null).length,
+      firstHalfHomeGoal: matches.filter(row => row.homeHT !== null).length,
+      firstHalfAwayGoal: matches.filter(row => row.awayHT !== null).length,
+      over55: totalGoals.length
     }
   };
 }
