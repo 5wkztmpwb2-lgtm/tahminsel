@@ -51,4 +51,7 @@ assert.equal(report.rejected.postKickoff, 1);
 assert.equal(report.markets.btts.accuracy, 100);
 assert.ok(report.markets.btts.brierScore >= 0);
 assert.ok(report.markets.btts.logLoss >= 0);
+assert.ok(report.markets.btts.baselineBrier >= 0);
+assert.equal(report.markets.btts.calibrationBins.length, 1);
+assert.equal(report.markets.btts.calibrationBins[0].predictions, 1);
 console.log("Bağımsız geriye dönük test başarılı.");
