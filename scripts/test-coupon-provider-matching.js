@@ -42,7 +42,7 @@ const oddsData = { results:[{
 const oddsPicksFor = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics,betRules);
 const bothRuleForTest = betRules.identifyMarket({key:"btts",name:markets[1].name});
 assert.equal(bothRuleForTest?.key,"both_halves_btts","Her iki yarı KG açık pazar adı doğru tanınmalı.");
-assert.equal(betRules.normalizeSelection("Var",bothRuleForTest.type),"yes_yes","Her iki yarı KG Var seçimi normalize edilmeli.");
+assert.equal(betRules.normalizeSelection("Var",bothRuleForTest.type),null,"Her iki yarı KG tek başına Var seçimi iki yarıyı ayrı ayrı belirtmediği için reddedilmeli.");
 assert.equal(couponEngine.classify({market:markets[1].name,market_key:"odds:both_halves_btts",pick:{selection:"Var/Var"}}),"both_halves_btts","Her iki yarı KG Var/Var kupon pazarı olarak sınıflandırılmalı.");
 assert.equal(couponEngine.classify({market:markets[1].name,market_key:"odds:both_halves_btts",pick:{selection:"Var"}}),null,"Her iki yarı KG tek taraflı Var seçimi belirsiz sayılmalı.");
 const rows = oddsPicksFor({id:"m1",home:"Home",away:"Away",date:kickoff});
