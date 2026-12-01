@@ -573,7 +573,33 @@ function buildLeagueContext(leagueSlug, historyByLeague, archive) {
   return { rows, teamIndex: buildTeamIndex(rows) };
 }
 
-function buildFeatures(latest, archive) {
+function loadMatchPoolRows(directory = path.join(DATA, "match-pool")) {
+  if (!fs.existsSync(directory)) return [];
+  const rows = [];
+  for (const leagueEntry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (!leagueEntry.isDirectory()) continue;
+    const leagueDir = path.join(directory, leagueEntry.name);
+    for (const file of fs.readdirSync(leagueDir)) {
+      if (!file.endsWith(".json")) continue;
+      try {
+        const item = JSON.parse(fs.readFileSync(path.join(leagueDir, file), "utf8"));
+        if (item.completed !== true || !item.home || !item.away || !item.date ||
+            item.homeScore === null || item.homeScore === undefined ||
+            item.awayScore === null || item.awayScore === undefined) continue;
+        rows.push(item);
+      } catch {
+        // A malformed pool item must not block the full feature build.
+      }
+    }
+  }
+  return rows;
+}
+
+function buildFeatures(latest, archive, matchPoolRows = []) {
+  const featureArchive = {
+    ...(archive || {}),
+    matches: [...((archive && archive.matches) || []), ...(Array.isArray(matchPoolRows) ? matchPoolRows : [])]
+  };
   const historyByLeague = latest.stats_history || {};
   const fixtures = (latest.matches || []).filter(match =>
     !match.completed && match.home && match.away && Number.isFinite(dateValue(match.date))
@@ -583,7 +609,7 @@ function buildFeatures(latest, archive) {
   const contexts = new Map();
   for (const match of fixtures) {
     if (!contexts.has(match.leagueSlug)) {
-      contexts.set(match.leagueSlug, buildLeagueContext(match.leagueSlug, historyByLeague, archive));
+      contexts.set(match.leagueSlug, buildLeagueContext(match.leagueSlug, historyByLeague, featureArchive));
     }
   }
   for (const match of fixtures) {
@@ -647,7 +673,7 @@ function buildFeatures(latest, archive) {
 function run() {
   const latest = readJSON(LATEST_FILE, {});
   const archive = readJSON(ARCHIVE_FILE, { matches: [] });
-  const output = buildFeatures(latest, archive);
+  const output = buildFeatures(latest, archive, loadMatchPoolRows());
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2), "utf8");
   console.log("TAHMİNSEL İSTATİSTİK ÖZELLİK MOTORU");
   console.log(JSON.stringify({
@@ -671,5 +697,6 @@ module.exports = {
   summarize,
   buildLeagueBaseline,
   buildEloRating,
-  buildFeatures
+  buildFeatures,
+  loadMatchPoolRows
 };
