@@ -46,9 +46,21 @@ assert.ok(result.markets.total_goals_6_plus > 0);
 assert.ok(Math.abs(result.markets.both_halves_btts -
   (result.markets.btts_h1 * result.markets.btts_h2 / 100)) < 0.02);
 
-const lowSample = Engine.estimateMatch({
+// Venue sample is too small, so the engine must fall back to the team's overall last-10 profile.
+const venueFallback = Engine.estimateMatch({
   ...fixture,
   home: { ...fixture.home, venueLast10: { ...fixture.home.venueLast10, matches: 2 } }
+});
+assert.equal(venueFallback.status, "estimated");
+assert.equal(venueFallback.sampleCounts.homeVenue, 10);
+
+// When both venue and overall samples are too small, no estimate is allowed.
+const lowSample = Engine.estimateMatch({
+  ...fixture,
+  home: {
+    last10: { ...fixture.home.last10, matches: 2 },
+    venueLast10: { ...fixture.home.venueLast10, matches: 2 }
+  }
 });
 assert.equal(lowSample.status, "insufficient_data");
 assert.deepEqual(lowSample.markets, {});
