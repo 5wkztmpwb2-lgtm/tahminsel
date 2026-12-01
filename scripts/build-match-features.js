@@ -397,15 +397,24 @@ function buildFeatures(latest, archive) {
     const mergedHistory = [...leagueHistory, ...archiveRows];
     const dedupe = new Map();
     for (const row of mergedHistory) {
+      const rowDateMs = dateValue(row.date);
+      const dayKey = Number.isFinite(rowDateMs)
+        ? new Date(rowDateMs).toISOString().slice(0, 10)
+        : String(row.date || "").slice(0, 10);
       const key = [
-        String(row.date || "").slice(0, 10),
+        dayKey,
         normalizeTeam(row.home),
         normalizeTeam(row.away)
       ].join("|");
       if (!dedupe.has(key)) dedupe.set(key, row);
       else {
         const old = dedupe.get(key);
-        if (number(old.home_corners) === null && number(row.home_corners) !== null) dedupe.set(key, row);
+        const quality = item => [
+          number(item.ht_home), number(item.ht_away),
+          number(item.home_corners), number(item.away_corners),
+          number(item.home_shots), number(item.away_shots)
+        ].filter(value => value !== null).length;
+        if (quality(row) > quality(old)) dedupe.set(key, row);
       }
     }
     const teamIndex = buildTeamIndex([...dedupe.values()]);
