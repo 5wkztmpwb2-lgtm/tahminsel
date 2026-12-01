@@ -117,8 +117,8 @@
     if(/ilk yari karsilikli gol|ilk yari kg|1\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
     if(/ikinci yari karsilikli gol|ikinci yari kg|2\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
     if(/karsilikli gol|both teams to score|kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts");
-    if(/ilk yari ev sahibi gol|ev sahibi ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
-    if(/ilk yari deplasman gol|deplasman ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
+    if(/ilk yari gol var 1|ilk yari ev sahibi gol|ev sahibi ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
+    if(/ilk yari gol var 2|ilk yari deplasman gol|deplasman ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
     if(/en cok gol/.test(name))return DEFINITIONS.find(x=>x.key==="most_goals_half");
     if(/ilk gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_goal");
     if(/tek.?cift|tek cift/.test(name))return DEFINITIONS.find(x=>x.key==="odd_even_goals");
