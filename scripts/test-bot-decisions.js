@@ -436,9 +436,8 @@ for (const [name, key, yes] of [
     [],
     match
   );
-  assert.equal(halfBtts.length, 1);
-  assert.equal(halfBtts[0].market_key, key);
-  assert.ok(Bot.analyzeMarkets(halfBtts)[0].pick);
+  assert.equal(halfBtts.length, 0, name + " için sağlayıcı oranı yoksa seçim üretilmemeli.");
+  assert.equal(Bot.analyzeMarkets(halfBtts).length, 0);
 }
 
 for (const [name, key, yes] of [
@@ -483,11 +482,8 @@ for (const [marketKey, name, selection] of [
     [],
     match
   );
-  assert.equal(playerMarket.length, 1, marketKey + " oyuncu pazarı bot kararlarına eklenmeli.");
-  assert.equal(playerMarket[0].market_key, marketKey);
-  const decision = Bot.analyzeMarkets(playerMarket)[0];
-  assert.ok(decision.pick, marketKey + " için model seçimi üretilmeli.");
-  assert.equal(decision.pick.description, name.split(" · ")[0], "Oyuncu adı bot kararında korunmalı.");
+  assert.equal(playerMarket.length, 0, marketKey + " için gerçek sağlayıcı oranı olmadan seçim üretilmemeli.");
+  assert.equal(Bot.analyzeMarkets(playerMarket).length, 0);
 }
 
 for (const [name, key, category] of [
@@ -511,9 +507,8 @@ for (const [name, key, category] of [
     [],
     match
   );
-  assert.equal(modelOnly.length, 1, name + " model pazarı bot kararlarında bulunmalı.");
-  assert.equal(modelOnly[0].market_key, key);
-  assert.ok(Bot.analyzeMarkets(modelOnly)[0].pick, name + " için model seçimi üretilmeli.");
+  assert.equal(modelOnly.length, 0, name + " için sağlayıcı oranı olmadan seçim üretilmemeli.");
+  assert.equal(Bot.analyzeMarkets(modelOnly).length, 0);
 }
 
 const oddsOnlyMarkets = Bot.joinModelAndOdds(
@@ -589,8 +584,8 @@ const partialOdds = Bot.joinModelAndOdds(
   ]),
   match
 );
-assert.ok(partialOdds.some(item => item.modelOnly), "Eksik pazar için model-only tahmin eklenmeli.");
-assert.ok(Bot.analyzeMarkets(partialOdds).some(item => item.pick));
+assert.equal(partialOdds.length, 0, "Tek taraflı oran, eksik pazarda model-only seçim üretmemeli.");
+assert.equal(Bot.analyzeMarkets(partialOdds).length, 0);
 
 const redCardsModel = Bot.joinModelAndOdds(
   [{
@@ -605,8 +600,8 @@ const redCardsModel = Bot.joinModelAndOdds(
   [],
   match
 );
-assert.equal(redCardsModel[0].market_key, "model_only_total_red_cards");
-assert.equal(Bot.analyzeMarkets(redCardsModel)[0].pick.selection, "Alt 0.5");
+assert.equal(redCardsModel.length, 0, "Kırmızı kart pazarı için sağlayıcı oranı olmadan seçim üretilmemeli.");
+assert.equal(Bot.analyzeMarkets(redCardsModel).length, 0);
 
 // 11. Normal toplam gol: totals marketi
 const fullTimeTotals = Bot.joinModelAndOdds(
