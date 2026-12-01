@@ -1,7 +1,8 @@
 "use strict";
 (function(root){
   function setActive(){
-    document.querySelectorAll(".main-nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === activeMainView));
+    const selectedView=activeMainView==="performance"?"bot":activeMainView;
+    document.querySelectorAll(".main-nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === selectedView));
   }
   async function ensureArchive(){
     if(archiveDatabaseLoadedAt && Date.now()-archiveDatabaseLoadedAt < 15*60*1000) return;
