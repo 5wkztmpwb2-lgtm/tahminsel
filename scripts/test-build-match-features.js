@@ -1,7 +1,10 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { dateValue, normalizeTeam, metricRow, toTeamRecord, summarize, buildLeagueBaseline, buildEloRating, buildFeatures } = require("./build-match-features.js");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { dateValue, normalizeTeam, metricRow, toTeamRecord, summarize, buildLeagueBaseline, buildEloRating, buildFeatures, loadMatchPoolRows } = require("./build-match-features.js");
 
 assert.equal(normalizeTeam("Manchester United"), "manchesterunited");
 assert.equal(normalizeTeam("Liverpool FC"), "liverpool");
@@ -10,6 +13,20 @@ assert.equal(normalizeTeam("St.Louis City"), "stlouiscitysc");
 assert.equal(normalizeTeam("Red Bull Salzburg"), "fcredbullsalzburg");
 assert.ok(Number.isFinite(dateValue("2026-11-29T18:00:00Z")));
 assert.ok(Number.isFinite(dateValue("29/11/26")));
+
+const poolDir = fs.mkdtempSync(path.join(os.tmpdir(), "tahminsel-pool-"));
+fs.mkdirSync(path.join(poolDir, "eng.1"));
+fs.writeFileSync(path.join(poolDir, "eng.1", "finished.json"), JSON.stringify({
+  completed: true, date: "2026-11-28T17:30:00Z", leagueSlug: "eng.1",
+  home: "Pool Home", away: "Pool Away", homeScore: 2, awayScore: 1,
+  statistics: { available: true }
+}));
+fs.writeFileSync(path.join(poolDir, "eng.1", "upcoming.json"), JSON.stringify({
+  completed: false, date: "2026-12-05T17:30:00Z",
+  home: "Future Home", away: "Future Away"
+}));
+assert.equal(loadMatchPoolRows(poolDir).length, 1);
+fs.rmSync(poolDir, { recursive: true, force: true });
 
 const raw = {
   date: "2026-11-01",
