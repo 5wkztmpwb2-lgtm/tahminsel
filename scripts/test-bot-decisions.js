@@ -846,8 +846,8 @@ const splitSources = Bot.joinModelAndOdds([], {
     bookmakers: [{
       name: provider,
       markets: [{
-        key: "provider_specific_total",
-        name: "Toplam",
+        key: "alternate_totals",
+        name: "Toplam Gol",
         outcomes: [
           { name: "Over", price: index ? 2.1 : 1.7, point: 2.5 },
           { name: "Under", price: index ? 1.7 : 2.1, point: 2.5 }
@@ -869,11 +869,11 @@ const alternateLeaguePick = Bot.joinModelAndOdds([], {
     bookmakers: [{
       name: "Nesine",
       markets: [{
-        key: "nesine_market_alt_league",
-        name: "Alternatif Lig Pazar Testi",
+        key: "alternate_totals",
+        name: "Alternatif Toplam Gol",
         outcomes: [
-          { name: "1", price: 1.9 },
-          { name: "2", price: 2.1 }
+          { name: "Üst 2.5", price: 1.9, point: 2.5 },
+          { name: "Alt 2.5", price: 2.1, point: 2.5 }
         ]
       }]
     }]
