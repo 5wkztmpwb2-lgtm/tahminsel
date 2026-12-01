@@ -2,6 +2,7 @@
 
 const assert = require("node:assert/strict");
 const { historicalDataset, runHistoricalBacktest } = require("./backtest-independent-predictions.js");
+const { buildFeatures } = require("./build-match-features.js");
 
 const rows = [
   { date: "2026-01-01T12:00:00Z", home: "A FC", away: "B FC", ft_home: 2, ft_away: 1, ht_home: 1, ht_away: 0 },
@@ -16,7 +17,7 @@ const rows = [
 for (const [index, row] of rows.entries()) {
   Object.assign(row, {
     home_corners: 5 + (index % 2), away_corners: 4,
-    home_corners_1h: 3, away_corners_1h: 2,
+    home_corners_1h: 4, away_corners_1h: 2,
     home_corners_2h: 2, away_corners_2h: 2,
     home_shots: 15, away_shots: 12,
     home_target: 5, away_target: 4,
@@ -32,6 +33,15 @@ const latest = { stats_history: { "test-league": rows } };
 const dataset = historicalDataset(latest, { matches: [] });
 assert.equal(dataset.fixtures.length, rows.length);
 assert.ok(dataset.results.every(row => row.status === "finished"));
+assert.equal(dataset.results[0].homeCorners1H, 4);
+assert.equal(dataset.results[0].awayCorners1H, 2);
+const cornerFeatures = buildFeatures({
+  stats_history: latest.stats_history,
+  matches: dataset.matchFixtures
+}, { matches: [] }, []);
+const cornerTarget = cornerFeatures.features[dataset.matchFixtures[3].id];
+assert.equal(cornerTarget.home.venueLast10.rates.corners1Over55, 100);
+assert.equal(cornerTarget.away.venueLast10.rates.corners1Over55, 100);
 assert.ok(dataset.matchFixtures.every(row => row.completed === false));
 
 // Duplicate sources resolve to one historical fixture and prefer available half-time data.
