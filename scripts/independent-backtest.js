@@ -127,13 +127,34 @@ function evaluate(forecasts, results, options = {}) {
       const p = clamp(row.probability, 0.000001, 0.999999);
       return sum - (row.hit ? Math.log(p) : Math.log(1 - p));
     }, 0) / count;
+    const positiveRate = hits / count;
+    const calibrationBins = Array.from({ length: 10 }, (_, index) => {
+      const lower = index / 10;
+      const upper = (index + 1) / 10;
+      const bin = rows.filter(row =>
+        row.probability >= lower &&
+        (index === 9 ? row.probability <= upper : row.probability < upper)
+      );
+      return {
+        range: `${Math.round(lower * 100)}-${Math.round(upper * 100)}%`,
+        predictions: bin.length,
+        meanProbability: bin.length
+          ? Number((bin.reduce((sum, row) => sum + row.probability, 0) / bin.length * 100).toFixed(2))
+          : null,
+        observedAccuracy: bin.length
+          ? Number((bin.filter(row => row.hit).length / bin.length * 100).toFixed(2))
+          : null
+      };
+    }).filter(bin => bin.predictions > 0);
     markets[key] = {
       predictions: count,
       correct: hits,
       incorrect: count - hits,
-      accuracy: Number((hits / count * 100).toFixed(2)),
+      accuracy: Number((positiveRate * 100).toFixed(2)),
       brierScore: Number(brier.toFixed(5)),
-      logLoss: Number(logLoss.toFixed(5))
+      baselineBrier: Number((positiveRate * (1 - positiveRate)).toFixed(5)),
+      logLoss: Number(logLoss.toFixed(5)),
+      calibrationBins
     };
   }
 
