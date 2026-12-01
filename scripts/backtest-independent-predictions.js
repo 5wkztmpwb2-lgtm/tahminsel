@@ -97,8 +97,12 @@ function eventActual(marketKey, result) {
 }
 
 function validatePositiveSelection(candidates, dataset, trainingShare = 0.7) {
-  const splitIndex = Math.max(1, Math.min(dataset.fixtures.length - 1,
+  const splitCandidate = Math.max(1, Math.min(dataset.fixtures.length - 1,
     Math.floor(dataset.fixtures.length * trainingShare)));
+  const holdoutDay = String(dataset.fixtures[splitCandidate]?.date || "").slice(0, 10);
+  const splitIndex = Math.max(1, dataset.fixtures.findIndex(row =>
+    String(row.date || "").slice(0, 10) >= holdoutDay
+  ));
   const trainingIds = new Set(dataset.fixtures.slice(0, splitIndex).map(row => row.key));
   const holdoutIds = new Set(dataset.fixtures.slice(splitIndex).map(row => row.key));
   const trainingEnd = dataset.fixtures[splitIndex - 1]?.date || null;
@@ -145,7 +149,7 @@ function validatePositiveSelection(candidates, dataset, trainingShare = 0.7) {
     };
   }
   return {
-    method: "chronological holdout; thresholds fitted on first 70% only and evaluated on final 30%",
+    method: "whole-day chronological holdout; thresholds fitted on first 70% only and evaluated on final 30%",
     trainingShare: trainingShare,
     trainingEnd,
     holdoutStart: dataset.fixtures[splitIndex]?.date || null,
