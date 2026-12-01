@@ -1283,28 +1283,40 @@
       };
     });
 
-    // İY/MS kombinasyonlarının zorunlu kıldığı KG sonucuyla çelişen KG seçimini engelle.
-    // 1/X, 1/2, 2/X ve 2/1 sonuçlarında iki takım da maç içinde gol atmış olmak zorundadır.
-    const htft = decisions.find(item =>
-      item.market_key === "halftime_fulltime" ||
-      item.key.includes("|halftime_fulltime|")
-    );
-    const htftSelection = betRules?.normalizeSelection(
-      htft?.pick?.selection || htft?.preferred?.selection,
-      "combo"
-    );
-    const impliesBttsYes = ["1x", "12", "2x", "21"].includes(htftSelection);
+    // Pazar kimliğini yalnızca sağlayıcı anahtarından değil; ad, kategori ve
+    // kaynak anahtarından da çöz. Sağlayıcılar aynı pazarı farklı adlandırabiliyor.
+    const marketIdentity = item => normalize([
+      item.market_key, item.source_market_key, item.market, item.category, item.key
+    ].filter(Boolean).join(" "));
+    const isHtftMarket = item => {
+      const identity = marketIdentity(item);
+      return /halftime\s*fulltime|\biy\s*ms\b|ilk yari.*mac sonucu/.test(identity);
+    };
+    const isFullTimeBttsMarket = item => {
+      const identity = marketIdentity(item);
+      if (/ilk yari|ikinci yari|her iki yari|first half|second half|both halves/.test(identity)) return false;
+      return /\bbtts\b|karsilikli gol|(^|\s)kg($|\s)/.test(identity);
+    };
+
+    // 1/X, 1/2, 2/X ve 2/1 İY/MS sonuçları iki takımın da gol atmasını
+    // zorunlu kılar. Birden fazla sağlayıcı varsa tüm görünen İY/MS
+    // seçimlerini denetle; ilk satıra denk gelmeye bağlı kalma.
+    const impliesBttsYes = decisions.some(item => {
+      if (!isHtftMarket(item)) return false;
+      const selected = item.pick?.selection || item.preferred?.selection;
+      const normalized = betRules?.normalizeSelection(selected, "combo");
+      return ["1x", "12", "2x", "21"].includes(normalized);
+    });
     if (impliesBttsYes) {
       for (const item of decisions) {
-        if (item.market_key === "btts" || item.key.includes("|btts|")) {
-          const pickSelection = betRules?.normalizeSelection(item.pick?.selection, "binary");
-          const preferredSelection = betRules?.normalizeSelection(item.preferred?.selection, "binary");
-          if (pickSelection === "no" || preferredSelection === "no") {
-            if (pickSelection === "no") item.pick = null;
-            if (preferredSelection === "no") item.preferred = null;
-            item.valueQualified = false;
-            item.reason = "İY/MS tahminiyle çelişiyor: bu İY/MS sonucu KG Var gerektirir.";
-          }
+        if (!isFullTimeBttsMarket(item)) continue;
+        const pickSelection = betRules?.normalizeSelection(item.pick?.selection, "binary");
+        const preferredSelection = betRules?.normalizeSelection(item.preferred?.selection, "binary");
+        if (pickSelection === "no" || preferredSelection === "no") {
+          if (pickSelection === "no") item.pick = null;
+          if (preferredSelection === "no") item.preferred = null;
+          item.valueQualified = false;
+          item.reason = "İY/MS tahminiyle çelişiyor: bu İY/MS sonucu KG Var gerektirir.";
         }
       }
     }
