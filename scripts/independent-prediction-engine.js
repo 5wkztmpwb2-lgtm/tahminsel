@@ -120,14 +120,16 @@ function getAverage(profile, metric, minimumSamples = 3) {
   ];
   const usable = sources.map(source => {
     const summary = profile[source.key];
-    const value = Number(summary?.averages?.[metric]);
+    const rawValue = summary?.averages?.[metric];
+    const value = rawValue === null || rawValue === undefined ? NaN : Number(rawValue);
     const samples = Number(summary?.matches || 0);
     if (!Number.isFinite(value) || samples < minimumSamples) return null;
     return { value, samples, weight: source.weight };
   }).filter(Boolean);
   if (!usable.length) {
     const fallback = profile.last15;
-    const value = Number(fallback?.averages?.[metric]);
+    const rawValue = fallback?.averages?.[metric];
+    const value = rawValue === null || rawValue === undefined ? NaN : Number(rawValue);
     const samples = Number(fallback?.matches || 0);
     return Number.isFinite(value) && samples >= minimumSamples
       ? { value, samples } : null;
