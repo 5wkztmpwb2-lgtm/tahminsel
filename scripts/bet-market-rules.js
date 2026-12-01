@@ -64,7 +64,7 @@
     }
     if(type==="bothHalvesBtts"){
       const value=compact.replace(/[^a-z]/g,"");
-      const aliases={"evetevet":"yes_yes","yesyes":"yes_yes","varvar":"yes_yes","evethayir":"yes_no","yesno":"yes_no","varyok":"yes_no","hayirevet":"no_yes","noyes":"no_yes","yokevet":"no_yes","yokvar":"no_yes","hayirhayir":"no_no","nono":"no_no","yokyok":"no_no"};
+      const aliases={"evetevet":"yes_yes","yesyes":"yes_yes","varvar":"yes_yes","evethayir":"yes_no","yesno":"yes_no","varyok":"yes_no","hayirevet":"no_yes","hayirvar":"no_yes","hayiryes":"no_yes","noyes":"no_yes","novar":"no_yes","yokvar":"no_yes","yokyes":"no_yes","yokevet":"no_yes","yokvar":"no_yes","hayirhayir":"no_no","nono":"no_no","yokyok":"no_no"};
       return aliases[value]||null;
     }
     if(type==="firstGoal"){
