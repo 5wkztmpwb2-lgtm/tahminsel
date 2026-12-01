@@ -1,0 +1,93 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const { predictMarkets, MARKET_DEFINITIONS } = require("./independent-prediction-engine.js");
+
+function profile(values, samples = 8) {
+  const rates = {};
+  const rateSamples = {};
+  for (const [key, value] of Object.entries(values)) {
+    rates[key] = value;
+    rateSamples[key] = samples;
+  }
+  const window = { matches: samples, rates, rateSamples };
+  return { last5: window, last10: window, last15: window, venueLast10: window, totalHistoricalMatches: samples };
+}
+
+function fixture(overrides = {}) {
+  return {
+    matchId: "fx-1",
+    kickoff: "2026-12-05T18:00:00Z",
+    dataCutoff: "2026-12-05T17:59:59Z",
+    homeTeam: "Home FC",
+    awayTeam: "Away FC",
+    home: profile({
+      btts1H: 62.5, btts2H: 50, bothHalvesBtts: 25,
+      firstHalfScored: 75, firstHalfConceded: 37.5, over55: 12.5
+    }),
+    away: profile({
+      btts1H: 50, btts2H: 62.5, bothHalvesBtts: 25,
+      firstHalfScored: 50, firstHalfConceded: 62.5, over55: 25
+    }),
+    leagueBaseline: {
+      rates: {
+        btts1H: 45, btts2H: 40, bothHalvesBtts: 15,
+        firstHalfHomeGoal: 65, firstHalfAwayGoal: 55, over55: 10
+      },
+      rateSamples: {
+        btts1H: 80, btts2H: 80, bothHalvesBtts: 80,
+        firstHalfHomeGoal: 80, firstHalfAwayGoal: 80, over55: 80
+      }
+    },
+    dataQuality: { historicalDataAvailable: true },
+    ...overrides
+  };
+}
+
+const result = predictMarkets(fixture(), { home: "Home FC", away: "Away FC" });
+assert.equal(result.status, "ready");
+assert.equal(result.markets.length, MARKET_DEFINITIONS.length);
+assert.deepEqual(result.markets.map(row => row.marketKey), [
+  "btts_h1", "btts_h2", "both_halves_btts",
+  "first_half_home_goal", "first_half_away_goal", "six_plus_goals"
+]);
+for (const market of result.markets) {
+  assert.ok(market.probability >= 0 && market.probability <= 100);
+  assert.equal(market.eligible, true);
+  assert.ok(market.confidence.score >= 0 && market.confidence.score <= 100);
+}
+assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").evidence[0].metric, "bothHalvesBtts");
+assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").evidence[0].teamSide, "home");
+assert.equal(result.markets.find(row => row.marketKey === "first_half_away_goal").evidence[0].teamSide, "away");
+
+// Takım profilleri karıştırılmaz: ev/deplasman pazar yönü sabit kalır.
+const reversed = predictMarkets(fixture({
+  homeTeam: "Away FC", awayTeam: "Home FC"
+}), { home: "Home FC", away: "Away FC" });
+assert.equal(reversed.status, "rejected");
+assert.match(reversed.reason, /eşleşmesi/);
+
+// Maç başlangıcından sonraki veri kesinlikle kabul edilmez.
+const leaked = predictMarkets(fixture({ dataCutoff: "2026-12-05T18:00:00Z" }));
+assert.equal(leaked.status, "rejected");
+assert.match(leaked.reason, /kesimi/);
+
+// Eksik takım geçmişi sahte yüzdeye çevrilmez.
+const missing = predictMarkets(fixture({ away: null }));
+assert.equal(missing.markets[0].probability, null);
+assert.equal(missing.markets[0].eligible, false);
+
+// Az örnek varsa oran görünür ama bahis adayı olarak onaylanmaz.
+const smallAway = profile({
+  btts1H: 50, btts2H: 50, bothHalvesBtts: 20,
+  firstHalfScored: 50, firstHalfConceded: 50, over55: 10
+}, 2);
+const lowSample = predictMarkets(fixture({ away: smallAway }));
+assert.equal(lowSample.markets[0].eligible, false);
+assert.match(lowSample.markets[0].reason, /örnek sayısı/);
+
+// Lig öncülü bulunmuyorsa model yalnızca takım geçmişine dayanır ve bunu açıkça işaretler.
+const noPrior = predictMarkets(fixture({ leagueBaseline: { rates: {}, rateSamples: {} } }));
+assert.equal(noPrior.markets[0].leaguePrior, null);
+
+console.log("BAŞARILI: bağımsız gol tahmin motoru, pazar yönü, veri kesimi ve örnek sayısı kontrolleri geçti.");
