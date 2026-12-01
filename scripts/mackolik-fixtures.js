@@ -217,4 +217,4 @@ async function main(){
  console.log("Maçkolik kaynak durumu:",JSON.stringify(health,null,2));return health;
 }
 if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;});
-module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,sameFixture,deduplicateMatchesById,applyFixtures,dateRange,fetchDate,main};
+module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,sameFixture,deduplicateMatchesById,dedupeMatches:deduplicateMatchesById,applyFixtures,dateRange,fetchDate,main};
