@@ -120,7 +120,7 @@ function oddsPicksFor(match){
      const outputRow = {
       marketKey:"odds:"+sourceMarketKey,
       settlementMarketKey:({
-        h2h_3_way_h1:"first_half_result",h2h_3_way_h2:"second_half_result",
+        h2h_3_way_h1:"first_half_result",h2h_3_way_h2:"second_half_result",halftime_fulltime:"halftime_fulltime",
         btts_h1:"btts_first_half",btts_h2:"btts_second_half",
         totals_h1:"first_half_total_goals",totals_h2:"second_half_total_goals"
        })[recognizedRule.key] || (["first_half_result_btts","first_half_home_goal","first_half_away_goal","both_halves_btts","both_halves_over15","home_team_total_goals","away_team_total_goals","most_goals_half","odd_even_goals"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey),
