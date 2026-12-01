@@ -107,6 +107,7 @@
     const name=normalize(market?.name||market?.market||"");
     if(name&&(/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name)))return null;
     // Explicit half-specific names override generic provider keys such as h2h_3_way or alternate_totals.
+    if(/iy\\s*\\/?\\s*ms|halftime fulltime|1\\. yari\\s*\\/?\\s*mac sonucu|ilk yari\\s*\\/?\\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
     if(/ilk yari.*(sonuc.*gol|sonuc.*kg|karsilikli gol)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
     if(/ilk yari dogru skor|1\. yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
     if(/ikinci yari mac sonucu|2\.y sonucu|2\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
