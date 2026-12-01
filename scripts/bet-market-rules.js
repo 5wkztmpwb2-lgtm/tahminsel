@@ -102,35 +102,34 @@
   }
   function identifyMarket(market){
     const key=String(market?.key||market?.market_key||market?.marketKey||"").toLowerCase();
-    const byKey=DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key));
-    if(byKey)return byKey;
     const name=normalize(market?.name||market?.market||"");
-    if(!name||/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name))return null;
-    if(/iy\s*\/?\s*ms|halftime fulltime|ilk yari\s*\/\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
+    if(name&&(/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name)))return null;
+    // Explicit half-specific names override generic provider keys such as h2h_3_way or alternate_totals.
     if(/ilk yari.*(sonuc.*gol|sonuc.*kg|karsilikli gol)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
     if(/ilk yari dogru skor|1\. yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
-    if(/mac sonu dogru skor|dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score");
     if(/ikinci yari mac sonucu|2\.y sonucu|2\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
     if(/ilk yari mac sonucu|1\.y sonucu|1\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
-    if(/mac sonucu|1x2|full time result/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way");
-    if(/cifte sans|double chance/.test(name))return DEFINITIONS.find(x=>x.key==="double_chance");
     if(/ilk yari karsilikli gol|ilk yari kg|1\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
     if(/ikinci yari karsilikli gol|ikinci yari kg|2\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
-    if(/karsilikli gol|both teams to score|kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts");
-    if(/ilk yari gol var 1|ilk yari ev sahibi gol|ev sahibi ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
-    if(/ilk yari gol var 2|ilk yari deplasman gol|deplasman ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
+    if(/ev sahibi.*(1\. yari|ilk yari).*0\.5/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
+    if(/deplasman.*(1\. yari|ilk yari).*0\.5/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
     if(/en cok gol/.test(name))return DEFINITIONS.find(x=>x.key==="most_goals_half");
     if(/ilk gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_goal");
     if(/tek.?cift|tek cift/.test(name))return DEFINITIONS.find(x=>x.key==="odd_even_goals");
+    const byKey=DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key));
+    if(byKey)return byKey;
+    if(!name)return null;
+    if(/mac sonu dogru skor|dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score");
+    if(/mac sonucu|1x2|full time result/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way");
+    if(/cifte sans|double chance/.test(name))return DEFINITIONS.find(x=>x.key==="double_chance");
+    if(/karsilikli gol|both teams to score|kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts");
     if(/ev sahibi gol|ev\.? gol/.test(name))return DEFINITIONS.find(x=>x.key==="home_team_total_goals");
     if(/deplasman gol|dep\.? gol/.test(name))return DEFINITIONS.find(x=>x.key==="away_team_total_goals");
     if(/1\.y gol|1\. yari gol|ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
     if(/2\.y gol|2\. yari gol|ikinci yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
     if(/korner/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_corners");
     if(/kart/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_cards");
-    if(/ilk yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
-    if(/ikinci yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
-    if(/toplam|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
+    if(/toplam gol|alternatif toplam gol|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
     return null;
   }
   function validateOutcomes(rule,outcomes,match){
