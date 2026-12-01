@@ -33,9 +33,11 @@ const baseFeature = {
 const built = buildForecasts({ "fixture-runner-1": baseFeature }, "2026-12-02T20:00:00Z");
 assert.ok(built.forecasts.length > 0);
 assert.ok(built.forecasts.every(row => row.createdAt === "2026-12-02T20:00:00Z"));
-assert.ok(built.forecasts.every(row => row.probability > 0.5));
+assert.ok(built.forecasts.every(row => row.selection === "Var" || row.selection === "6+"));
+assert.ok(built.forecasts.every(row => row.probability * 100 >= row.positiveThreshold));
 assert.ok(built.forecasts.some(row => row.market_key === "six_plus_goals" && row.selection === "6+"));
-assert.ok(built.forecasts.some(row => row.market_key === "btts_h1" && row.selection === "Var"));
+assert.ok(built.forecasts.some(row => row.market_key === "btts_h2" && row.selection === "Var"));
+assert.ok(!built.forecasts.some(row => row.market_key === "btts_h1"));
 
 const underFeature = {
   ...baseFeature,
@@ -49,13 +51,15 @@ const underFeature = {
   })
 };
 const under = buildForecasts([underFeature], "2026-12-02T20:00:00Z");
-assert.ok(under.forecasts.some(row => row.market_key === "six_plus_goals" && row.selection === "Alt 5.5"));
-assert.ok(under.forecasts.every(row => row.probability > 0.5));
+assert.equal(under.forecasts.length, 0);
+assert.ok(under.rejected.belowPositiveThreshold > 0);
+assert.ok(under.rejected.disabledMarket > 0);
 
 const output = buildOutput({ features: { "fixture-runner-1": baseFeature } }, "2026-12-02T20:00:00Z");
 assert.equal(output.fixtureCount, 1);
 assert.equal(output.forecastCount, built.forecasts.length);
 assert.equal(output.modelVersion, built.forecasts[0].modelVersion);
-assert.ok(output.forecastsByMarket.btts_h1 >= 1);
+assert.ok(output.forecastsByMarket.btts_h2 >= 1);
+assert.equal(output.forecastsByMarket.btts_h1, undefined);
 
 console.log("BAŞARILI: bağımsız tahmin çıktısı, seçim yönü ve olasılık formatı testleri geçti.");
