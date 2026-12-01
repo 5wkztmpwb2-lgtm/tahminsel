@@ -60,12 +60,14 @@ function fixture(overrides = {}) {
     awayTeam: "Away FC",
     home: profile({
       btts1H: 62.5, btts2H: 50, bothHalvesBtts: 25,
-      firstHalfScored: 75, firstHalfConceded: 37.5, over55: 12.5,
+      firstHalfScored: 75, firstHalfConceded: 37.5,
+      secondHalfScored: 62.5, secondHalfConceded: 37.5, over55: 12.5,
       ...statMetrics
     }),
     away: profile({
       btts1H: 50, btts2H: 62.5, bothHalvesBtts: 25,
-      firstHalfScored: 50, firstHalfConceded: 62.5, over55: 25,
+      firstHalfScored: 50, firstHalfConceded: 62.5,
+      secondHalfScored: 62.5, secondHalfConceded: 50, over55: 25,
       ...statMetrics
     }),
     leagueBaseline: {
@@ -115,6 +117,10 @@ assert.equal(result.markets.find(row => row.marketKey === "btts_h2").positiveEli
 assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").positiveEligible, true);
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").positiveEligible, true);
 assert.equal(result.markets.find(row => row.marketKey === "first_half_away_goal").positiveEligible, false);
+assert.ok(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents);
+assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents.defensiveMatchupWeight, 0.2);
+assert.ok(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents.attackVsDefenseProbability > 0);
+assert.equal(result.modelVersion, "independent-multimarket-engine-0.6.0-form-defense");
 assert.equal(result.markets.find(row => row.marketKey === "six_plus_goals").positiveEligible, false);
 assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").evidence[0].metric, "bothHalvesBtts");
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").evidence[0].teamSide, "home");
