@@ -122,7 +122,7 @@ function oddsPicksFor(match){
      if (!normalizedSelection) continue;
      const outputRow = {
       marketKey:"odds:"+(["both_halves_btts","first_half_home_goal","first_half_away_goal"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey),
-      settlementMarketKey:["first_half_result_btts","first_half_home_goal","first_half_away_goal","both_halves_btts"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey,
+      settlementMarketKey:recognizedRule.key==="btts_h1"?"btts_first_half":recognizedRule.key==="btts_h2"?"btts_second_half":["first_half_result_btts","first_half_home_goal","first_half_away_goal","both_halves_btts"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey,
       market:marketName,
       point,
       selection,
