@@ -51,9 +51,9 @@
     if (
       /model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg|1\.? yari ve 2\.? yari(da)? karsilikli gol|1\.? yari ve 2\.? yari da karsilikli gol olur/.test(source)
     ) {
-      const positive = /^(var|yes|evet)$/.test(selection) || /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
-      const negative = /^(yok|no|hayir)$/.test(selection) || /^(yok|no|hayir)\s*\/\s*(yok|no|hayir)$/.test(selection);
-      return positive || negative ? "both_halves_btts" : null;
+      return /^(var|yes|evet)\s*\/\s*(var|yes|evet|yok|no|hayir)$/.test(selection) ||
+        /^(yok|no|hayir)\s*\/\s*(var|yes|evet|yok|no|hayir)$/.test(selection)
+        ? "both_halves_btts" : null;
     }
     if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(source)) {
       return /^(diger|other|diger skor|other score)$/.test(selection) ? "first_half_other" : null;
@@ -98,8 +98,7 @@
     if (type === "first_half_other") return /^(diger|other|diger skor|other score)$/.test(selection);
     if (type === "first_half_result_btts") return /^[1x2]\s+ve\s+(var|yok|yes|no)$/.test(selection);
     if (type === "both_halves_btts") {
-      return /^(var|yes|evet)$/.test(selection) ||
-        /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
+      return /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
     }
     if (type === "first_half_btts" || type === "first_half_goal_1_2") {
       return /^(var|yes|evet)$/.test(selection) || /^(ust|over)(\s|$)/.test(selection);
