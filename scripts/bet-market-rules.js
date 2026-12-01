@@ -64,7 +64,8 @@
       return null;
     }
     if(type==="bothHalvesBtts"){
-      const parts=raw.split(/\s*(?:\/|&|\+)\s*|\s+ve\s+/).filter(Boolean);
+      let parts=raw.split(/\s*(?:\/|&|\+)\s*|\s+ve\s+/).filter(Boolean);
+      if(parts.length===1)parts=raw.split(/\s+/).filter(Boolean);
       const side=value=>{
         if(["var","yes","evet","y"].includes(value))return "yes";
         if(["yok","no","hayir","n"].includes(value))return "no";
