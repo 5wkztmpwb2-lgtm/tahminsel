@@ -16,6 +16,8 @@ const rows = [
 for (const [index, row] of rows.entries()) {
   Object.assign(row, {
     home_corners: 5 + (index % 2), away_corners: 4,
+    home_corners_1h: 3, away_corners_1h: 2,
+    home_corners_2h: 2, away_corners_2h: 2,
     home_shots: 15, away_shots: 12,
     home_target: 5, away_target: 4,
     home_fouls: 12, away_fouls: 13,
@@ -58,7 +60,8 @@ assert.ok(report.byLeague["test-league"]);
 for (const key of [
   "btts_h1", "btts_h2", "both_halves_btts",
   "first_half_home_goal", "first_half_away_goal", "six_plus_goals",
-  "corners_over_85", "shots_over_235", "cards_over_35",
+  "corners_over_85", "first_half_corners_over_55", "second_half_corners_over_55",
+  "shots_over_235", "cards_over_35",
   "offsides_over_25", "saves_over_55", "throw_ins_over_295"
 ]) {
   assert.ok(Object.prototype.hasOwnProperty.call(report.overall.markets, key), `Missing market: ${key}`);
