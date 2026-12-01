@@ -6,6 +6,10 @@ on:
     paths:
       - ".github/workflows/mackolik-live.yml"
       - "scripts/mackolik-live.js"
+      - "scripts/mackolik-fixtures.js"
+      - "scripts/build-client-data.js"
+      - "scripts/navigation.js"
+      - "index.html"
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
