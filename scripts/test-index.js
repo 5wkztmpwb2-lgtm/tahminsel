@@ -70,7 +70,7 @@ assert.match(html, /statistics: match\.statistics \|\| archived\.statistics \|\|
 assert.match(html, /UPCOMING_FIXTURE_DAYS = 30/, "Yaklaşan maç listesi 30 günlük fikstür penceresini kullanmıyor.");
 assert.match(html, /isMatchCompleted\(match\) \|\| !isWithinUpcomingWindow\(match\)/, "Lig sayaçlarında biten maçlar sayılmamalı.");
 assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih penceresiyle filtrelenmiyor.");
-assert.match(html, /bot-performance-summary\.json/, "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını yüklemeli.");
+assert.ok(navigationSource.includes("bot-performance-summary.json"), "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını gecikmeli yüklemeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /BUGÜNÜN KUPON RAPORU/, "Kupon merkezinde günlük özet bulunmalı.");
 const marketOddsWorkflow = fs.readFileSync(".github/workflows/market-odds.yml", "utf8");
 assert.ok(marketOddsWorkflow.includes('cron: "*/15 * * * *"'), "Gerçek bahis oranları 15 dakikada bir yenilenmeli.");
