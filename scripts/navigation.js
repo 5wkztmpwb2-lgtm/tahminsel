@@ -18,8 +18,11 @@
     if(!archiveDatabaseLoadedAt || Date.now()-archiveDatabaseLoadedAt>=15*60*1000) tasks.push(ensureArchive().catch(error=>console.warn("Arşiv ayrıntısı yüklenemedi.",error)));
     if(!matchFeatureDataLoadedAt || Date.now()-matchFeatureDataLoadedAt>=6*60*60*1000) tasks.push(fetch("data/match-features.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){matchFeatureData=data;matchFeatureDataLoadedAt=Date.now();}}));
     if(!playerInsightData.loadedAt || Date.now()-playerInsightData.loadedAt>=6*60*60*1000) tasks.push(fetch("data/player-insights.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){playerInsightData=data;playerInsightData.loadedAt=Date.now();}}));
-    if(!botPerformanceData.loadedAt) tasks.push(fetch("data/bot-performance-summary.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){botPerformanceData=data;botPerformanceData.loadedAt=Date.now();}}));
     await Promise.allSettled(tasks);
+  }
+  function ensurePerformanceData(){
+    if(botPerformanceData.loadedAt)return Promise.resolve();
+    return fetch("data/bot-performance-summary.json",{cache:"no-cache"}).then(response=>response.ok?response.json():null).then(data=>{if(data){botPerformanceData=data;botPerformanceData.loadedAt=Date.now();}});
   }
   function ensureBotSummary(){
     if(botPerformanceData.loadedAt || botPerformanceData.loading)return;
@@ -100,7 +103,7 @@
   };
   root.openPerformance=function(){
     activeMainView="performance";selectedMatch=null;setActive();
-    ensureDetailData().then(renderPerformance);renderPerformance();
+    ensurePerformanceData().then(renderPerformance).catch(error=>console.warn("Başarı özeti yüklenemedi.",error));renderPerformance();
   };
   root.closePerformance=function(){activeMainView="bot";selectedMatch=null;setActive();renderMatches();};
   root.closeCoupons=function(){activeMainView="bot";selectedMatch=null;setActive();renderMatches();};
