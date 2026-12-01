@@ -111,12 +111,26 @@
     if(rule.type==="combo")return rows.length===9&&unique.size===9&&["11","1x","12","x1","xx","x2","21","2x","22"].every(value=>unique.has(value));
     if(rule.type==="binary")return rows.length===2&&unique.size===2&&unique.has("yes")&&unique.has("no");
     if(rule.type==="total")return rows.length===2&&unique.size===2&&unique.has("over")&&unique.has("under");
-    if(rule.type==="firstHalfCombo")return rows.length===6&&unique.size===6;
+    if(rule.type==="firstHalfCombo")return rows.length===6&&unique.size===6&&["1_yes","1_no","x_yes","x_no","2_yes","2_no"].every(value=>unique.has(value));
     return false;
+  }
+  function buildFirstHalfComboOutcomes(cells){
+    const totals={"1_yes":0,"1_no":0,"x_yes":0,"x_no":0,"2_yes":0,"2_no":0};
+    for(const cell of Array.isArray(cells)?cells:[]){
+      const home=Number(cell.hh),away=Number(cell.ha),probability=Number(cell.probability);
+      if(!Number.isFinite(home)||!Number.isFinite(away)||!Number.isFinite(probability))continue;
+      const result=home>away?"1":home<away?"2":"x";
+      const btts=home>0&&away>0;
+      totals[result+"_"+(btts?"yes":"no")]+=probability;
+    }
+    return Object.entries(totals).map(([key,probability])=>({
+      name:key.replace("_yes"," ve Var").replace("_no"," ve Yok").replace(/^x /,"X ").replace(/^x ve/,"X ve"),
+      probability
+    }));
   }
   function description(market,selection){
     const rule=identifyMarket(market);
     return rule?rule.meaning+" Seçim: "+String(selection||"—")+".":"Bahis tanımı doğrulanamadı; otomatik tahmin üretilmemeli.";
   }
-  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,description};
+  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,buildFirstHalfComboOutcomes,description};
 });
