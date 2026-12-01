@@ -1,6 +1,11 @@
 name: Tahminsel Maçkolik Canlı Maç Güncelleme
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/mackolik-live.yml"
+      - "scripts/mackolik-live.js"
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
