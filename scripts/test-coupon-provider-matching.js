@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const couponEngine = require("./coupon-engine.js");
 const betRules = require("./bet-market-rules.js");
+globalThis.betRules = betRules;
 
 const source = fs.readFileSync(path.join(__dirname, "update-bot-performance.js"), "utf8");
 const couponMappingDiagnostics = { matches:0, modelPicks:{}, providerRows:{}, sameTypeRows:{}, matchedRows:{}, unmatchedExamples:[] };
