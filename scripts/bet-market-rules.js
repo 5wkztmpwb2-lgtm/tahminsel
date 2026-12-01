@@ -47,7 +47,7 @@
   }
   function normalizeSelection(value,type,match){
     const raw=normalize(value),compact=raw.replace(/\s+/g,"");
-    if(type==="score"){const score=String(value||"").trim().toLowerCase().replace(/\s+/g,"");return /^(other|diger|\\d+[:\\-]\\d+)$/.test(score)?score:null;}
+    if(type==="score"){const score=String(value||"").trim().toLowerCase().replace(/\s+/g,"");return /^(other|diger|\d+[:\-]\d+)$/.test(score)?score:null;}
     if(type==="halfComparison"){
       if(/^(1\.y|1y|ilk yari|first half|iy)$/.test(raw))return "first";
       if(/^(2\.y|2y|ikinci yari|second half)$/.test(raw))return "second";
@@ -147,7 +147,7 @@
     if(rule.type==="halfComparison")return rows.length===3&&unique.size===3&&["first","second","tie"].every(value=>unique.has(value));
     if(rule.type==="firstGoal")return rows.length===3&&unique.size===3&&["1","2","none"].every(value=>unique.has(value));
     if(rule.type==="oddEven")return rows.length===2&&unique.size===2&&["odd","even"].every(value=>unique.has(value));
-    if(rule.type==="score")return rows.length>=2&&unique.size===rows.length&&values.every(value=>/^(other|diger|\\d+[:\\-]\\d+)$/.test(value));
+    if(rule.type==="score")return rows.length>=2&&unique.size===rows.length&&values.every(value=>/^(other|diger|\d+[:\-]\d+)$/.test(value));
     return false;
   }
   function buildFirstHalfComboOutcomes(cells){
