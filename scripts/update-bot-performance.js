@@ -431,7 +431,7 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
   const yes=htH>0&&htA>0;
   return ["var","yes","evet"].includes(selection)?yes:["yok","no","hayir"].includes(selection)?!yes:null;
  }
- if(/bttssecondhalf|secondhalf.*(btts|bothteamstoscore|karsilikligol)|bothteamstoscore.*(secondhalf|2ndhalf)|ikinc iyari.*(btts|karsilikligol|bothteamstoscore)|ikinciyari.*(btts|karsilikligol|bothteamstoscore)/.test(label)){
+ if(/bttssecondhalf|secondhalf.*(btts|bothteamstoscore|karsilikligol)|bothteamstoscore.*(secondhalf|2ndhalf)|ikinciyari.*(btts|karsilikligol|bothteamstoscore)/.test(label)){
   if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;
   const yes=hg-htH>0&&ag-htA>0;
   return ["var","yes","evet"].includes(selection)?yes:["yok","no","hayir"].includes(selection)?!yes:null;
