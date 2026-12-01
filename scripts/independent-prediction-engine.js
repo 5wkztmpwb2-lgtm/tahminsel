@@ -3,7 +3,18 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-goal-engine-0.1.0";
+const MODEL_VERSION = "independent-goal-engine-0.2.0";
+
+// Positive-pick thresholds fitted on the first 70% of history and checked on the final 30%.
+// First-half BTTS is intentionally disabled: it did not beat the holdout base rate.
+const POSITIVE_THRESHOLDS = Object.freeze({
+  btts_h1: null,
+  btts_h2: 41.9,
+  both_halves_btts: 16.1,
+  first_half_home_goal: 63.3,
+  first_half_away_goal: 58.7,
+  six_plus_goals: 16.3
+});
 const DEFAULTS = { minSamplesPerSignal: 3, priorStrength: 6, minLeaguePriorSamples: 20 };
 
 const MARKET_DEFINITIONS = [
@@ -120,7 +131,16 @@ function predictMarkets(feature, options = {}) {
       market: definition.label,
       probability: Number(probability.toFixed(1)),
       eligible: enoughSamples,
-      reason: enoughSamples ? null : "Asgari örnek sayısı karşılanmadı",
+      positiveThreshold: POSITIVE_THRESHOLDS[definition.key],
+      positiveEligible: enoughSamples &&
+        POSITIVE_THRESHOLDS[definition.key] !== null &&
+        probability >= POSITIVE_THRESHOLDS[definition.key],
+      reason: !enoughSamples
+        ? "Asgari örnek sayısı karşılanmadı"
+        : POSITIVE_THRESHOLDS[definition.key] === null
+          ? "Pozitif seçim holdout testinde doğrulanmadı"
+          : probability < POSITIVE_THRESHOLDS[definition.key]
+            ? "Pozitif seçim eşiğinin altında" : null,
       confidence,
       evidence: adjusted.map(signal => ({
         teamSide: signal.team,
@@ -148,4 +168,4 @@ function predictMarkets(feature, options = {}) {
   };
 }
 
-module.exports = { MODEL_VERSION, MARKET_DEFINITIONS, predictMarkets };
+module.exports = { MODEL_VERSION, MARKET_DEFINITIONS, POSITIVE_THRESHOLDS, predictMarkets };
