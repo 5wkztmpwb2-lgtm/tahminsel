@@ -48,6 +48,10 @@ assert.equal(settle("cards_over_35", "Üst", statScore), true);
 assert.equal(settle("home_fouls_over_105", "Üst", statScore), true);
 assert.equal(settle("away_fouls_over_105", "Üst", statScore), true);
 assert.equal(settle("offsides_over_25", "Üst", statScore), true);
+assert.equal(settle("home_offsides_over_15", "Üst", statScore), true);
+assert.equal(settle("away_offsides_over_15", "Üst", statScore), true);
+assert.equal(settle("home_saves_over_25", "Üst", statScore), true);
+assert.equal(settle("away_saves_over_35", "Üst", statScore), false);
 assert.equal(settle("red_card_yes", "Var", statScore), false);
 assert.equal(settle("throw_ins_over_295", "Üst", statScore), true);
 
