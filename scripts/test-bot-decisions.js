@@ -1,6 +1,7 @@
 
 const assert = require("node:assert/strict");
 const Bot = require("./bot-decisions.js");
+const BetRules = require("./bet-market-rules.js");
 
 console.log("Tahminsel bot testleri başladı.");
 
@@ -891,7 +892,6 @@ console.log("BAŞARILI: 30 bot kontrolü tamamlandı.");
 
 
 // 23. Merkezi bahis sözlüğü İY/MS'nin dokuz yönünü doğru ayırmalı.
-const BetRules = require("./bet-market-rules.js");
 const iymsRule = BetRules.identifyMarket({key:"halftime_fulltime",name:"İY/MS"});
 assert.ok(iymsRule);
 assert.equal(iymsRule.type,"combo");
