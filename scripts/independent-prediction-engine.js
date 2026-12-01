@@ -3,7 +3,7 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-multimarket-engine-1.2.0-team-cards";
+const MODEL_VERSION = "independent-multimarket-engine-1.3.0-team-markets";
 
 // Thresholds refitted from the blended-rate engine: first 70% chronological
 // training data; final 30% held out. Markets without positive lift stay disabled.
@@ -37,7 +37,9 @@ const POSITIVE_THRESHOLDS = Object.freeze({
   away_offsides_over_05: null, away_offsides_over_15: null, away_offsides_over_25: null,
   home_saves_over_15: null, home_saves_over_25: null, home_saves_over_35: null,
   away_saves_over_15: null, away_saves_over_25: null, away_saves_over_35: null,
-  throw_ins_over_255: null, throw_ins_over_295: null
+  throw_ins_over_255: null, throw_ins_over_295: null,
+  home_throw_ins_over_125: null, home_throw_ins_over_145: null, home_throw_ins_over_165: null,
+  away_throw_ins_over_125: null, away_throw_ins_over_145: null, away_throw_ins_over_165: null
 });
 const DEFAULTS = { minSamplesPerSignal: 3, priorStrength: 6, minLeaguePriorSamples: 20 };
 
