@@ -1,0 +1,34 @@
+name: Independent Prediction Engine Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - experiment/new-prediction-engine-2026-12-02
+    paths:
+      - "scripts/new-prediction-engine.js"
+      - "scripts/test-new-prediction-engine.js"
+      - "scripts/run-new-prediction-engine.js"
+      - ".github/workflows/test-independent-prediction-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated branch
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Unit tests
+        run: node scripts/test-new-prediction-engine.js
+      - name: Syntax checks
+        run: |
+          node --check scripts/new-prediction-engine.js
+          node --check scripts/run-new-prediction-engine.js
+      - name: Shadow run on existing historical features
+        run: node scripts/run-new-prediction-engine.js
