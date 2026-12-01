@@ -89,6 +89,12 @@ function resultFor(marketKey, selection, score) {
     yellow_cards_over_45: [totalYellow, 4.5],
     offsides_over_15: [totalOffsides, 1.5], offsides_over_25: [totalOffsides, 2.5],
     offsides_over_35: [totalOffsides, 3.5],
+    home_offsides_over_05: [score.homeOffsides, 0.5], home_offsides_over_15: [score.homeOffsides, 1.5],
+    home_offsides_over_25: [score.homeOffsides, 2.5], away_offsides_over_05: [score.awayOffsides, 0.5],
+    away_offsides_over_15: [score.awayOffsides, 1.5], away_offsides_over_25: [score.awayOffsides, 2.5],
+    home_saves_over_15: [score.homeSaves, 1.5], home_saves_over_25: [score.homeSaves, 2.5],
+    home_saves_over_35: [score.homeSaves, 3.5], away_saves_over_15: [score.awaySaves, 1.5],
+    away_saves_over_25: [score.awaySaves, 2.5], away_saves_over_35: [score.awaySaves, 3.5],
     saves_over_45: [totalSaves, 4.5], saves_over_55: [totalSaves, 5.5], saves_over_65: [totalSaves, 6.5],
     throw_ins_over_255: [totalThrowIns, 25.5], throw_ins_over_295: [totalThrowIns, 29.5]
   };
