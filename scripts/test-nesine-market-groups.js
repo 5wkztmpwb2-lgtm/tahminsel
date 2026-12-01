@@ -78,6 +78,18 @@ assert.equal(marketNameOf({ MN: "Nesine Pazarı 91" }, index.get("91"), 91), "Ma
   "Genel Nesine pazar etiketi, sözlükteki gerçek pazar adıyla değiştirilmelidir.");
 assert.equal(marketNameOf({ MN: "Özel Pazar Adı" }, index.get("91"), 91), "Özel Pazar Adı",
   "Sağlayıcının gerçek pazar adı sözlük etiketiyle ezilmemelidir.");
+assert.equal(marketNameOf({ MN: "Kart Puanı ({{SOV}})" }, null, 658), "Kart Puanı",
+  "Nesine'nin çizgi yer tutucusu pazar adında ham metin olarak gösterilmemeli.");
+const cardMarket = buildMarkets({
+  MA: [{
+    MST: 658,
+    MN: "Kart Puanı ({{SOV}})",
+    SOV: 2.5,
+    OCA: [{ N: 1, ON: "Üst", O: "1.80" }]
+  }]
+}, index);
+assert.equal(cardMarket[0].name, "Kart Puanı");
+assert.equal(cardMarket[0].point, 2.5, "Kart puan çizgisi pazar adından ayrı korunmalı.");
 const builtMarkets = buildMarkets({
   MA: [{ MST: 91, MN: "Nesine Pazarı 91", OCA: [{ N: 1, ON: "1", O: "1.75" }] }]
 }, index);
