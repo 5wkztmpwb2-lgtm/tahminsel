@@ -35,6 +35,16 @@ assert.equal(parsed.halfTimeAwayScore,0);
 assert.equal(resolveLeague(parsed,leagues).slug,"tur.1");
 assert.equal(resolveLeague({...parsed,country:"England",mackolikLeague:"Premier Lig"},[{slug:"eng.1",country:"İngiltere",name:"Premier League"}]).slug,"eng.1");
 
+const uefaChampions=resolveLeague({country:"UEFA Şampiyonlar Ligi",mackolikLeague:"Lig Aşaması"},[
+ {slug:"uefa.champions",country:"Avrupa",name:"Şampiyonlar Ligi"}
+]);
+assert.equal(uefaChampions.slug,"uefa.champions","UEFA Şampiyonlar Ligi lig aşaması Avrupa kupası olarak eşleşmeli.");
+const uefaEuropa=resolveLeague({country:"UEFA Avrupa Ligi",mackolikLeague:"Lig Aşaması"},[
+ {slug:"uefa.europa",country:"Avrupa",name:"Avrupa Ligi"}
+]);
+assert.equal(uefaEuropa.slug,"uefa.europa","UEFA Avrupa Ligi lig aşaması eşleşmeli.");
+
+
 assert.equal(parseLivedata({m:[row(),["short"]]}).length,1);
 
 const upcoming=parseMatchRow(row({5:0,6:"Başlamadı",7:""}));
