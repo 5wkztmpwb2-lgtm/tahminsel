@@ -606,7 +606,7 @@
                   }
 
                   if (
-                    ["binary", "threeway", "doublechance", "combo"].includes(def.type)
+                    ["binary", "threeway", "doublechance", "combo", "firsthalfcombo"].includes(def.type)
                   ) {
                     return true;
                   }
