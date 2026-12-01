@@ -120,6 +120,35 @@ function eventActual(marketKey, result) {
   const htAway = result.htAwayGoals;
   const secondHome = result.homeGoals - htHome;
   const secondAway = result.awayGoals - htAway;
+  const total = (a, b) => a === null || b === null ? null : a + b;
+  const corners = total(result.homeCorners, result.awayCorners);
+  const shots = total(result.homeShots, result.awayShots);
+  const target = total(result.homeTarget, result.awayTarget);
+  const fouls = total(result.homeFouls, result.awayFouls);
+  const yellows = total(result.homeYellow, result.awayYellow);
+  const reds = total(result.homeRed, result.awayRed);
+  const cards = total(yellows, reds);
+  const offsides = total(result.homeOffsides, result.awayOffsides);
+  const saves = total(result.homeSaves, result.awaySaves);
+  const throwIns = total(result.homeThrowIns, result.awayThrowIns);
+  const lines = {
+    corners_over_75: [corners, 7.5], corners_over_85: [corners, 8.5],
+    corners_over_95: [corners, 9.5], corners_over_105: [corners, 10.5],
+    home_corners_over_25: [result.homeCorners, 2.5], home_corners_over_35: [result.homeCorners, 3.5],
+    home_corners_over_45: [result.homeCorners, 4.5], away_corners_over_25: [result.awayCorners, 2.5],
+    away_corners_over_35: [result.awayCorners, 3.5], away_corners_over_45: [result.awayCorners, 4.5],
+    shots_over_215: [shots, 21.5], shots_over_235: [shots, 23.5], shots_over_255: [shots, 25.5],
+    shots_on_target_over_75: [target, 7.5], shots_on_target_over_85: [target, 8.5],
+    shots_on_target_over_95: [target, 9.5],
+    fouls_over_215: [fouls, 21.5], fouls_over_235: [fouls, 23.5], fouls_over_255: [fouls, 25.5],
+    cards_over_25: [cards, 2.5], cards_over_35: [cards, 3.5], cards_over_45: [cards, 4.5],
+    yellow_cards_over_25: [yellows, 2.5], yellow_cards_over_35: [yellows, 3.5],
+    yellow_cards_over_45: [yellows, 4.5],
+    offsides_over_15: [offsides, 1.5], offsides_over_25: [offsides, 2.5],
+    offsides_over_35: [offsides, 3.5],
+    saves_over_45: [saves, 4.5], saves_over_55: [saves, 5.5], saves_over_65: [saves, 6.5],
+    throw_ins_over_255: [throwIns, 25.5], throw_ins_over_295: [throwIns, 29.5]
+  };
   switch (marketKey) {
     case "btts_h1": return htHome > 0 && htAway > 0;
     case "btts_h2": return secondHome > 0 && secondAway > 0;
@@ -128,7 +157,11 @@ function eventActual(marketKey, result) {
     case "first_half_home_goal": return htHome > 0;
     case "first_half_away_goal": return htAway > 0;
     case "six_plus_goals": return result.homeGoals + result.awayGoals >= 6;
-    default: return null;
+    case "red_card_yes": return reds === null ? null : reds > 0;
+    default: {
+      const line = lines[marketKey];
+      return line && line[0] !== null ? line[0] > line[1] : null;
+    }
   }
 }
 
@@ -230,12 +263,15 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
         rejected.neutralProbability++;
         continue;
       }
-      positiveCandidates.push({
-        fixtureKey: fixtureKey(fixture.leagueSlug, fixture.date, fixture.home, fixture.away),
-        marketKey: market.marketKey,
-        probability: market.probability / 100,
-        actual: eventActual(market.marketKey, result)
-      });
+      const positiveActual = eventActual(market.marketKey, result);
+      if (typeof positiveActual === "boolean") {
+        positiveCandidates.push({
+          fixtureKey: fixtureKey(fixture.leagueSlug, fixture.date, fixture.home, fixture.away),
+          marketKey: market.marketKey,
+          probability: market.probability / 100,
+          actual: positiveActual
+        });
+      }
       const isYes = market.probability > 50;
       const isSixPlus = market.marketKey === "six_plus_goals";
       forecasts.push({
