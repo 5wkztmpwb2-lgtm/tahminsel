@@ -1158,7 +1158,11 @@
       (a, b) => b.expectedValue - a.expectedValue
     );
 
-    const best = candidates[0];
+    const recognizedMarketKey=betRules?.identifyMarket({key:market.market_key,name:market.name})?.key||market.market_key;
+    const outcomeCombo=["halftime_fulltime","first_half_result_btts"].includes(recognizedMarketKey);
+    const best=outcomeCombo
+      ? candidates.slice().sort((a,b)=>b.rawModelProbability-a.rawModelProbability)[0]
+      : candidates[0];
 
     if (best.edge < config.minEdge) {
       return {
