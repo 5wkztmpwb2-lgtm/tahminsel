@@ -19,6 +19,8 @@ const statMetrics = {
   cornersOver85: 70,
   cornersOver95: 60,
   cornersOver105: 50,
+  corners1Over45: 75, corners1Over55: 60, corners1Over65: 45,
+  corners2Over45: 70, corners2Over55: 55, corners2Over65: 40,
   cornersForOver25: 75,
   cornersForOver35: 60,
   cornersForOver45: 45,
@@ -92,6 +94,8 @@ assert.equal(result.status, "ready");
 assert.equal(result.markets.length, MARKET_DEFINITIONS.length);
 assert.ok(result.markets.length >= 35);
 assert.ok(result.markets.some(row => row.marketKey === "corners_over_85"));
+assert.ok(result.markets.some(row => row.marketKey === "first_half_corners_over_55"));
+assert.ok(result.markets.some(row => row.marketKey === "second_half_corners_over_55"));
 assert.ok(result.markets.some(row => row.marketKey === "cards_over_35"));
 assert.ok(result.markets.some(row => row.marketKey === "offsides_over_25"));
 assert.ok(result.markets.some(row => row.marketKey === "shots_over_235"));
