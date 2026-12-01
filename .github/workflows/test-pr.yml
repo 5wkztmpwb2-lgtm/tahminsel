@@ -1,6 +1,8 @@
 name: Tahminsel PR Testleri
 
 on:
+  push:
+    branches: [feature/tahminsel-ui-and-performance]
   pull_request:
     branches: [main]
   workflow_dispatch:
