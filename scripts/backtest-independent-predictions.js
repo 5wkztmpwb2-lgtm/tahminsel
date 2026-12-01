@@ -197,7 +197,13 @@ function eventActual(marketKey, result) {
     home_saves_over_35: [result.homeSaves, 3.5], away_saves_over_15: [result.awaySaves, 1.5],
     away_saves_over_25: [result.awaySaves, 2.5], away_saves_over_35: [result.awaySaves, 3.5],
     saves_over_45: [saves, 4.5], saves_over_55: [saves, 5.5], saves_over_65: [saves, 6.5],
-    throw_ins_over_255: [throwIns, 25.5], throw_ins_over_295: [throwIns, 29.5]
+    throw_ins_over_255: [throwIns, 25.5], throw_ins_over_295: [throwIns, 29.5],
+    home_throw_ins_over_125: [result.homeThrowIns, 12.5],
+    home_throw_ins_over_145: [result.homeThrowIns, 14.5],
+    home_throw_ins_over_165: [result.homeThrowIns, 16.5],
+    away_throw_ins_over_125: [result.awayThrowIns, 12.5],
+    away_throw_ins_over_145: [result.awayThrowIns, 14.5],
+    away_throw_ins_over_165: [result.awayThrowIns, 16.5]
   };
   if (["btts_h1","btts_h2","both_halves_btts","first_half_home_goal","first_half_away_goal"].includes(marketKey) &&
       (htHome === null || htAway === null)) return null;
