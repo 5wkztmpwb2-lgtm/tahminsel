@@ -17,6 +17,16 @@ assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bö
 assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
 assert.ok(navigationSource.includes("function liveMatch"), "Maçkolik canlı maçları ayrı sınıflandırılmalı.");
 assert.ok(navigationSource.includes("function ensureDetailData"), "Maç detay verileri gecikmeli yüklenmeli.");
+assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
+assert.match(html, /data\\/latest-lite\\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
+const clientBuilder = fs.readFileSync("scripts/build-client-data.js", "utf8");
+assert.doesNotThrow(() => new vm.Script(clientBuilder), "Hafif istemci veri paketi üreticisi sözdizimi hatası içeriyor.");
+assert.match(clientBuilder, /latest-lite\\.json/, "Hafif fikstür paketi oluşturulmalı.");
+assert.match(clientBuilder, /stats-history/, "Geçmiş istatistikler lig bazında ayrılmalı.");
+for (const workflow of ["update-data.yml","market-odds.yml","mackolik-live.yml"]) {
+  assert.ok(fs.readFileSync(".github/workflows/" + workflow, "utf8").includes("node scripts/build-client-data.js"), workflow + " hafif istemci veri paketlerini üretmeli.");
+}
+
 const liveSyncSource = fs.readFileSync("scripts/mackolik-live.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(liveSyncSource), "Maçkolik canlı senkron kodunda sözdizimi hatası var.");
 const liveWorkflowSource = fs.readFileSync(".github/workflows/mackolik-live.yml", "utf8");
