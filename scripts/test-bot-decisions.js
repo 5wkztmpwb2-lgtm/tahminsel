@@ -983,4 +983,4 @@ assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"1. Yarı / Maç Sonu
 
 for(const [selection,expected] of [["Var/Var","yes_yes"],["Var/Yok","yes_no"],["Yok/Var","no_yes"],["Yok/Yok","no_no"]]) assert.equal(BetRules.normalizeSelection(selection,"bothHalvesBtts"),expected,"Her iki yarı KG kombinasyonu yanlış çözümlendi: "+selection);
 assert.equal(BetRules.settleBothHalvesBtts(1,1,2,2),"yes_yes");
-assert.equal(BetRules.settleBothHalvesBtts(1,0,2,1),"yes_no");
+assert.equal(BetRules.settleBothHalvesBtts(1,0,2,1),"no_yes");
