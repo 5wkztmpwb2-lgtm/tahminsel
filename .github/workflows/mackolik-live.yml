@@ -1,0 +1,45 @@
+name: Tahminsel Maçkolik Canlı Maç Güncelleme
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tahminsel-mackolik-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Maçkolik canlı maçlarını ve skorlarını yenile
+        run: node scripts/mackolik-live.js
+      - name: Canlı maç verilerini kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/
+          if git diff --cached --quiet; then
+            echo "Maçkolik verisinde değişiklik yok."
+            exit 0
+          fi
+          git commit -m "Maçkolik canlı maç ve skor güncellemesi"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push; then exit 0; fi
+            echo "Push çakışması; yeniden denenecek ($attempt/5)."
+            sleep $((attempt * 3))
+          done
+          exit 1
