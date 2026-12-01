@@ -520,6 +520,22 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
       const scored = holdout.map(row => ({ ...row, probability: clamp(coefficients[0] + coefficients[1] * row.probability + coefficients[2] * row.matchupSignal) }));
       const regression = brier(scored);
       const baseline = holdout.reduce((sum, row) => sum + Math.pow(meanTrain - Number(row.actual), 2), 0) / holdout.length;
+      const weightGrid = Array.from({ length: 11 }, (_, index) => index / 20);
+      const trainingWeightScores = weightGrid.map(weight => ({
+        weight,
+        brier: brier(train.map(row => ({
+          ...row,
+          probability: clamp(row.baseProbability * (1 - weight) +
+            (row.baseProbability + row.matchupSignal * 100) * weight)
+        })))
+      }));
+      const selectedWeight = trainingWeightScores.reduce((best, current) =>
+        current.brier < best.brier ? current : best, trainingWeightScores[0]);
+      const selectedWeightBrier = brier(holdout.map(row => ({
+        ...row,
+        probability: clamp(row.baseProbability * (1 - selectedWeight.weight) +
+          (row.baseProbability + row.matchupSignal * 100) * selectedWeight.weight)
+      })));
       folds.push({
         fold: foldIndex + 1, trainingCandidates: train.length, holdoutCandidates: holdout.length,
         trainThrough: dataset.fixtures[trainEnd - 1]?.date || null,
@@ -527,6 +543,11 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
         baseOnlyBrier: Number(baseOnly.toFixed(5)),
         productionBrier: Number(production.toFixed(5)),
         regressionBrier: Number(regression.toFixed(5)),
+        trainingSelectedWeight: selectedWeight.weight,
+        trainingSelectedWeightBrier: Number(selectedWeight.brier.toFixed(5)),
+        selectedWeightHoldoutBrier: Number(selectedWeightBrier.toFixed(5)),
+        selectedWeightBeatsBase: selectedWeightBrier < baseOnly,
+        selectedWeightBeatsBaseline: selectedWeightBrier < baseline,
         baselineBrier: Number(baseline.toFixed(5)),
         productionImprovementVsBase: Number((baseOnly - production).toFixed(5)),
         regressionImprovementVsProduction: Number((production - regression).toFixed(5)),
@@ -544,6 +565,10 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
       foldsProductionBeatingBase: evaluated.filter(row => row.productionBeatsBase).length,
       foldsProductionBeatingBaseline: evaluated.filter(row => row.productionBeatsBaseline).length,
       foldsRegressionBeatingBaseline: evaluated.filter(row => row.regressionBeatsBaseline).length,
+      foldsSelectedWeightBeatingBase: evaluated.filter(row => row.selectedWeightBeatsBase).length,
+      foldsSelectedWeightBeatingBaseline: evaluated.filter(row => row.selectedWeightBeatsBaseline).length,
+      weightedSelectedWeightHoldoutBrier: total ? Number((evaluated.reduce((sum, row) => sum + row.selectedWeightHoldoutBrier * row.holdoutCandidates, 0) / total).toFixed(5)) : null,
+      selectedWeights: evaluated.map(row => row.trainingSelectedWeight),
       holdoutCandidates: total,
       weightedBaseOnlyBrier: weighted("baseOnlyBrier") === null ? null : Number(weighted("baseOnlyBrier").toFixed(5)),
       weightedProductionBrier: weighted("productionBrier") === null ? null : Number(weighted("productionBrier").toFixed(5)),
