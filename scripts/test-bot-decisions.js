@@ -415,9 +415,8 @@ const modelOnlyBtts = Bot.joinModelAndOdds(
   match
 );
 assert.equal(modelOnlyBtts.length, 0, "Oran bulunmayan pazar seçim havuzuna alınmamalı.");
-const modelOnlyDecision = Bot.analyzeMarkets(modelOnlyBtts)[0];
-assert.equal(modelOnlyDecision.pick.selection, "Yok");
-assert.equal(modelOnlyDecision.pick.modelProbability, 58);
+assert.equal(Bot.analyzeMarkets(modelOnlyBtts).length, 0,
+  "Gerçek sağlayıcı oranı bulunmayan model pazarı bot seçim listesine girmemeli.");
 
 // 10c. İlk yarı ve ikinci yarı KG ayrı ayrı model tahmini üretmeli.
 for (const [name, key, yes] of [
