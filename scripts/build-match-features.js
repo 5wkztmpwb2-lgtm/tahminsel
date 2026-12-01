@@ -430,7 +430,11 @@ function buildLeagueBaseline(rows, kickoffMs) {
   const extendedRecords = matches.flatMap(row => [toTeamRecord(row, true), toTeamRecord(row, false)]);
   const extendedRates = {};
   const extendedRateSamples = {};
-  for (const field of RATE_FIELDS) {
+  const existingLeagueRates = new Set([
+    "btts","btts1H","btts2H","bothHalvesBtts",
+    "firstHalfHomeGoal","firstHalfAwayGoal","over15","over25","over35","over55"
+  ]);
+  for (const field of RATE_FIELDS.filter(item => !existingLeagueRates.has(item))) {
     const values = extendedRecords.map(row => row[field]);
     extendedRates[field] = rateOf(values);
     extendedRateSamples[field] = values.filter(value => typeof value === "boolean").length;
