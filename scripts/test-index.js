@@ -27,6 +27,40 @@ assert.match(navigationSource, /const live=sortMatchesByDate\(all\.filter\(liveM
 assert.match(navigationSource, /matches:sortMatchesByDate\(group\.matches\)/, "Lig gruplarındaki maçlar kendi içinde başlangıç saatine göre sıralanmalı.");
 assert.ok(navigationSource.includes('a.country.localeCompare(b.country,"tr")'), "Aynı başlangıç zamanındaki lig grupları kararlı sırada gösterilmeli.");
 assert.match(navigationSource, /botPicksLoading=false;\s*if\(data&&activeMainView==="bot"/, "Bot tahmin isteği başarısız olsa da yükleme kilidi kapatılmalı.");
+
+const sortingHelpersStart = navigationSource.indexOf("  function matchTimestamp(match){");
+const sortingHelpersEnd = navigationSource.indexOf("  root.filterBotMatches=function(value){", sortingHelpersStart);
+assert.ok(sortingHelpersStart >= 0 && sortingHelpersEnd > sortingHelpersStart, "Sıralama yardımcıları test için ayrıştırılabilmeli.");
+const sortingContext = {
+  Map, Date, Number, String,
+  getMatchCountry: match => match.country,
+  getLeague: match => match.league,
+  renderRows: rows => rows.map(match => match.id).join(","),
+  safe: value => String(value)
+};
+vm.runInNewContext(navigationSource.slice(sortingHelpersStart, sortingHelpersEnd), sortingContext);
+const sortableMatches = [
+  {id:"invalid",date:"not-a-date"},
+  {id:"later",date:"2026-12-03T12:00:00Z"},
+  {id:"same-b",date:"2026-12-02T12:00:00Z"},
+  {id:"same-a",date:"2026-12-02T12:00:00Z"}
+];
+assert.deepEqual(
+  sortingContext.sortMatchesByDate(sortableMatches).map(match => match.id),
+  ["same-a","same-b","later","invalid"],
+  "Maçlar başlangıç saatine göre, eşit saatlerde kimliğe göre sıralanmalı; geçersiz tarihler sona gitmeli."
+);
+const groupedHtml = sortingContext.renderLeagueGroups([
+  {id:"late-home",date:"2026-12-03T12:00:00Z",country:"Türkiye",league:"Süper Lig"},
+  {id:"early-away",date:"2026-12-02T10:00:00Z",country:"İngiltere",league:"Championship"},
+  {id:"early-home-b",date:"2026-12-02T10:00:00Z",country:"Türkiye",league:"Süper Lig"},
+  {id:"early-home-a",date:"2026-12-02T09:00:00Z",country:"Türkiye",league:"Süper Lig"}
+]);
+assert.ok(groupedHtml.indexOf("Türkiye · Süper Lig") < groupedHtml.indexOf("İngiltere · Championship"),
+  "Lig grupları en erken maç saatine göre sıralanmalı.");
+assert.ok(groupedHtml.indexOf("early-home-a") < groupedHtml.indexOf("early-home-b")
+  && groupedHtml.indexOf("early-home-b") < groupedHtml.indexOf("late-home"),
+  "Aynı ligdeki maçlar başlangıç saatine göre sıralanmalı.");
 for (const view of ["systemStatus","bot","coupons","dataPool"]) assert.ok(html.includes("data-view=\"" + view + "\""), "Ana sekme eksik: " + view);
 assert.equal([...html.matchAll(/data-view="([^"]+)"/g)].map(match=>match[1]).join(","), "systemStatus,bot,coupons,dataPool", "Ana sekmeler istenen sırada olmalı.");
 assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
