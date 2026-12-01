@@ -41,6 +41,8 @@ const statScore = {
 };
 assert.equal(settle("corners_over_85", "Üst", statScore), true);
 assert.equal(settle("first_half_corners_over_55", "Üst", statScore), true);
+assert.equal(settle("second_half_corners_over_45", "Üst", statScore), false);
+assert.equal(settle("first_half_corners_over_55", "Üst", statScore), true);
 assert.equal(settle("second_half_corners_over_45", "Üst", statScore), true);
 assert.equal(settle("cards_over_35", "Üst", statScore), true);
 assert.equal(settle("offsides_over_25", "Üst", statScore), true);
@@ -54,6 +56,7 @@ const forecasts = [
   { matchId: "m1", market_key: "btts_h2", selection: "Var", probability: 0.6, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "totals", selection: "Üst 4.5", probability: 0.75, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "corners_over_85", selection: "Üst", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
+  { matchId: "m1", market_key: "first_half_corners_over_55", selection: "Üst", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "first_half_corners_over_55", selection: "Üst", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "second_half_corners_over_45", selection: "Üst", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.9, createdAt: "2026-01-01T13:00:00Z" }
@@ -71,6 +74,7 @@ const report = evaluate(forecasts, results);
 assert.equal(report.totals.predictions, 8);
 assert.equal(report.totals.correct, 6);
 assert.equal(report.markets.corners_over_85.accuracy, 100);
+assert.equal(report.markets.first_half_corners_over_55.accuracy, 100);
 assert.equal(report.markets.first_half_corners_over_55.accuracy, 100);
 assert.equal(report.markets.second_half_corners_over_45.accuracy, 100);
 assert.equal(report.markets.btts.predictions, 2);
