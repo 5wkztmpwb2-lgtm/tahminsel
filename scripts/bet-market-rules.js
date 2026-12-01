@@ -146,6 +146,7 @@
     if(rule.type==="halfComparison")return rows.length===3&&unique.size===3&&["first","second","tie"].every(value=>unique.has(value));
     if(rule.type==="firstGoal")return rows.length===3&&unique.size===3&&["1","2","none"].every(value=>unique.has(value));
     if(rule.type==="oddEven")return rows.length===2&&unique.size===2&&["odd","even"].every(value=>unique.has(value));
+    if(rule.type==="score")return rows.length>=2&&unique.size===rows.length&&values.every(value=>/^(other|diger|\\d+[:\\-]\\d+)$/.test(value));
     return false;
   }
   function buildFirstHalfComboOutcomes(cells){
