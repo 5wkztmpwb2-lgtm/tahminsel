@@ -38,6 +38,7 @@ const statMetrics = {
   foulsOver235: 55,
   foulsOver255: 45,
   foulsForOver85: 75, foulsForOver105: 60, foulsForOver125: 45,
+  cardsForOver05: 85, cardsForOver15: 70, cardsForOver25: 55,
   cardsOver25: 70,
   cardsOver35: 55,
   cardsOver45: 40,
