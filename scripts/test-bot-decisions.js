@@ -25,10 +25,8 @@ const contradictory = Bot.analyzeMarkets([
     outcomes:[{name:"Var",odds:4},{name:"Yok",odds:1.10}]
   }
 ]);
-const contradictoryBtts = contradictory.find(item => item.market_key === "btts");
-assert.equal(contradictoryBtts?.pick ?? null, null,
-  "İY/MS 1/2 ile KG Yok aynı anda önerilmemeli.");
-assert.match(contradictoryBtts.reason,/İY\/MS tahminiyle çelişiyor/);
+assert.equal(contradictory.find(item => item.market_key === "btts")?.pick ?? null, null,
+  "Geçmiş model tahmini olmayan KG pazarı oranlardan seçim üretmemeli.");
 
 // İY/MS X/X, KG Yok ile çelişmez; 0-0'dan da 1-1'den de oluşabilir.
 const compatible = Bot.analyzeMarkets([
@@ -46,8 +44,8 @@ const compatible = Bot.analyzeMarkets([
     outcomes:[{name:"Var",odds:4},{name:"Yok",odds:1.10}]
   }
 ]);
-assert.ok(compatible.find(item => item.market_key === "btts")?.pick,
-  "İY/MS X/X ile KG Yok mümkün olduğundan engellenmemeli.");
+assert.equal(compatible.find(item => item.market_key === "btts")?.pick ?? null, null,
+  "İY/MS X/X ile çelişmese bile geçmiş model tahmini yoksa seçim üretilmemeli.");
 
 
 
@@ -482,13 +480,10 @@ const oddsOnlyMarkets = Bot.joinModelAndOdds(
   ]),
   match
 );
-const oddsOnlyDecision = Bot.analyzeMarkets(oddsOnlyMarkets)[0];
-assert.ok(oddsOnlyDecision.pick, "Model geçmişi bulunmayan iki taraflı sağlayıcı pazarı da seçim üretmeli.");
-assert.equal(oddsOnlyDecision.pick.selection, "Üst 9.5");
-assert.equal(oddsOnlyDecision.pick.probabilitySource, "Oranlardan türetilen olasılık");
-assert.equal(oddsOnlyDecision.pick.expectedValue, null, "Model olasılığı yoksa EV uydurulmamalı.");
-assert.equal(oddsOnlyDecision.pick.modelProbability, null, "Oran olasılığı model olasılığı diye gösterilmemeli.");
-assert.ok(oddsOnlyDecision.pick.marketProbability > 0, "Normalize oran olasılığı ayrı alanda korunmalı.");
+assert.equal(oddsOnlyMarkets.length, 0,
+  "Geçmiş model tahmini olmayan tanımlı pazar da seçim havuzuna alınmamalı.");
+assert.equal(Bot.analyzeMarkets(oddsOnlyMarkets).length, 0,
+  "Oranlardan tek başına bot tahmini üretilmemeli.");
 
 const oneSidedMarkets = Bot.joinModelAndOdds(
   [],
@@ -528,8 +523,8 @@ const oddsOnlyCorrectScores = Bot.joinModelAndOdds(
   oddsData("correct_score", exactScoreOutcomes),
   match
 );
-assert.ok(Bot.analyzeMarkets(oddsOnlyCorrectScores)[0].pick,
-  "81 sonuçlu doğru skor pazarı da tam oran seti varsa seçim üretebilmelidir.");
+assert.equal(Bot.analyzeMarkets(oddsOnlyCorrectScores).length, 0,
+  "81 doğru skor oranı tek başına tahmin değildir; geçmiş model olasılığı gerekir.");
 
 // 10d. Sağlayıcı tek taraflı oran döndürürse model tercihi kaybolmamalı.
 const partialOdds = Bot.joinModelAndOdds(
