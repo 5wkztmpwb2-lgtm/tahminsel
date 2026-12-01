@@ -636,7 +636,8 @@
                 num(model.outcomeCount) ||
                 (["threeway", "doublechance"].includes(def.type)
                   ? 3
-                  : def.type === "combo" ? 9 : 2);
+                  : def.type === "combo" ? 9
+                : def.type === "firsthalfcombo" ? 6 : 2);
 
               const uniqueSides = new Set(
                 paired.map(item =>
