@@ -511,7 +511,8 @@ function outcome(snapshot,match,historyRows=[]){
  if(key==="first_half_goal_home"||key==="first_half_home_goal")return Number.isFinite(htH)?(sel==="Var"?htH>0:htH===0):null;
  if(key==="first_half_goal_away"||key==="first_half_away_goal")return Number.isFinite(htA)?(sel==="Var"?htA>0:htA===0):null;
  if(key==="btts_second_half"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=hg-htH>0&&ag-htA>0;return sel==="Var"?yes:!yes;}
- if(key==="both_halves_btts"||key==="both_halves_over15"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=key==="both_halves_btts"?htH>0&&htA>0&&hg-htH>0&&ag-htA>0:htH+htA>=2&&hg+ag-htH-htA>=2;return sel==="Var"?yes:!yes;}
+ if(key==="both_halves_btts"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const firstHalf=htH>0&&htA>0,secondHalf=hg-htH>0&&ag-htA>0;const actual=(firstHalf?"yes":"no")+"_"+(secondHalf?"yes":"no");return betRules.normalizeSelection(sel,"bothHalvesBtts",match)===actual;}
+ if(key==="both_halves_over15"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=htH+htA>=2&&hg+ag-htH-htA>=2;return sel==="Var"?yes:!yes;}
  return settleStatMarket(snapshot,match,hg,ag,htH,htA);
 }
 const candidateMap=new Map((latest.matches||[]).filter(m=>m&&m.id).map(m=>[String(m.id),{...m}]));
