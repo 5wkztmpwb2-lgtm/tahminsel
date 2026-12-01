@@ -106,6 +106,12 @@ function oddsPicksFor(match){
      const isHomeFirstHalfGoals=/evsahibi1yari|home1sthalf|ilkyarigolvar1/.test(normalizedMarketName);
      const isAwayFirstHalfGoals=/deplasman1yari|away1sthalf|ilkyarigolvar2/.test(normalizedMarketName);
      const isBothHalvesBtts=/1yarive2yari(da)?karsilikligol|bothhalvesbtts/.test(normalizedMarketName);
+     if(isBothHalvesBtts&&items.length>2){
+      best=ranked.find(entry=>/^(evetevet|yesyes|varvar)$/.test(clean(entry.item.name)));
+      if(!best)continue;
+      normalizedName=clean(best.item.name);
+      selection=String(best.item.name);
+     }
      if(isHomeFirstHalfGoals||isAwayFirstHalfGoals){
       if(/^(ust|over)/.test(normalizedName))selection="Var";
       else if(/^(alt|under)/.test(normalizedName))selection="Yok";
@@ -143,6 +149,7 @@ function oddsPicksFor(match){
       if (norm(entry.item.name) === norm(best.item.name)) continue;
       const candidateRaw = String(entry.item.name);
       const candidateName = clean(candidateRaw);
+      if(isBothHalvesBtts&&items.length>2&&!/^(evetevet|yesyes|varvar)$/.test(candidateName))continue;
       let candidateSelection = candidateRaw;
       if (["yes","true","gg"].includes(candidateName)) candidateSelection = "Var";
       else if (["no","false","ng"].includes(candidateName)) candidateSelection = "Yok";
