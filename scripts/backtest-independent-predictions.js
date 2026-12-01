@@ -223,6 +223,12 @@ function validatePositiveSelection(candidates, dataset, trainingShare = 0.7) {
   const trainingEnd = dataset.fixtures[splitIndex - 1]?.date || null;
   const markets = {};
   const quantiles = [5, 10, 20];
+  const fixtureDateByKey = new Map(dataset.fixtures.map(row => [
+    row.key, String(row.date || "").slice(0, 10)
+  ]));
+  const uniqueDays = [...new Set(dataset.fixtures.map(row =>
+    String(row.date || "").slice(0, 10)
+  ))].filter(Boolean).sort();
   for (const marketKey of [...new Set(candidates.map(row => row.marketKey))]) {
     const train = candidates.filter(row => row.marketKey === marketKey && trainingIds.has(row.fixtureKey));
     const holdout = candidates.filter(row => row.marketKey === marketKey && holdoutIds.has(row.fixtureKey));
@@ -255,12 +261,62 @@ function validatePositiveSelection(candidates, dataset, trainingShare = 0.7) {
         holdout: evaluateAt(holdout, threshold)
       };
     }
+    const walkForwardFolds = [];
+    const foldShares = [0.5, 0.6, 0.7, 0.8, 0.9];
+    for (const share of foldShares) {
+      const trainEndDay = Math.max(1, Math.floor(uniqueDays.length * share));
+      const holdoutEndDay = Math.min(uniqueDays.length,
+        trainEndDay + Math.max(1, Math.ceil(uniqueDays.length * 0.1)));
+      const trainDays = new Set(uniqueDays.slice(0, trainEndDay));
+      const holdoutDays = new Set(uniqueDays.slice(trainEndDay, holdoutEndDay));
+      const foldTrain = candidates.filter(row => row.marketKey === marketKey &&
+        trainDays.has(fixtureDateByKey.get(row.fixtureKey)));
+      const foldHoldout = candidates.filter(row => row.marketKey === marketKey &&
+        holdoutDays.has(fixtureDateByKey.get(row.fixtureKey)));
+      if (foldTrain.length < 30 || foldHoldout.length < 20) continue;
+      const sorted = foldTrain.map(row => row.probability).sort((a, b) => a - b);
+      const thresholdIndex = Math.max(0, Math.min(sorted.length - 1, Math.floor(0.9 * sorted.length)));
+      const threshold = sorted[thresholdIndex];
+      const selected = foldHoldout.filter(row => row.probability >= threshold);
+      const hits = selected.filter(row => row.actual).length;
+      const precision = selected.length ? hits / selected.length : null;
+      const baseRate = eventRate(foldHoldout);
+      walkForwardFolds.push({
+        trainingShare: share,
+        trainingCandidates: foldTrain.length,
+        holdoutCandidates: foldHoldout.length,
+        selected: selected.length,
+        threshold: Number((threshold * 100).toFixed(2)),
+        precision: precision === null ? null : Number((precision * 100).toFixed(2)),
+        baseRate: baseRate === null ? null : Number((baseRate * 100).toFixed(2)),
+        lift: precision !== null && baseRate > 0 ? Number((precision / baseRate).toFixed(2)) : null,
+        beatsBaseline: precision !== null && baseRate !== null && precision > baseRate
+      });
+    }
+    const selectedTotal = walkForwardFolds.reduce((sum, row) => sum + row.selected, 0);
+    const hitTotal = walkForwardFolds.reduce((sum, row) =>
+      sum + Math.round((row.precision || 0) * row.selected / 100), 0);
+    const holdoutTotal = walkForwardFolds.reduce((sum, row) => sum + row.holdoutCandidates, 0);
+    const positiveTotal = walkForwardFolds.reduce((sum, row) =>
+      sum + Math.round((row.baseRate || 0) * row.holdoutCandidates / 100), 0);
+    const walkForwardSummary = {
+      method: "expanding chronological folds; top 10% threshold fitted on each training window only",
+      evaluatedFolds: walkForwardFolds.length,
+      foldsBeatingBaseline: walkForwardFolds.filter(row => row.beatsBaseline).length,
+      selected: selectedTotal,
+      precision: selectedTotal ? Number((hitTotal / selectedTotal * 100).toFixed(2)) : null,
+      baseRate: holdoutTotal ? Number((positiveTotal / holdoutTotal * 100).toFixed(2)) : null,
+      lift: selectedTotal && holdoutTotal && positiveTotal
+        ? Number(((hitTotal / selectedTotal) / (positiveTotal / holdoutTotal)).toFixed(2)) : null,
+      folds: walkForwardFolds
+    };
     markets[marketKey] = {
       trainingCandidates: train.length,
       holdoutCandidates: holdout.length,
       trainingPositiveRate: train.length ? Number((eventRate(train) * 100).toFixed(2)) : null,
       holdoutPositiveRate: holdout.length ? Number((eventRate(holdout) * 100).toFixed(2)) : null,
-      thresholds
+      thresholds,
+      walkForward: walkForwardSummary
     };
   }
   return {
