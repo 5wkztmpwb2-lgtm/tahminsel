@@ -14,6 +14,7 @@
     {key:"btts_h1",name:"İlk Yarı Karşılıklı Gol",type:"binary",meaning:"İlk yarıda iki takımın da en az bir gol atması."},
     {key:"btts_h2",name:"İkinci Yarı Karşılıklı Gol",type:"binary",meaning:"İkinci yarıda iki takımın da en az bir gol atması; ilk yarı golleri sayılmaz."},
     {key:"both_halves_btts",name:"Her İki Yarı Karşılıklı Gol",type:"bothHalvesBtts",meaning:"İlk yarıda da ikinci yarıda da iki takımın ayrı ayrı en az bir gol atması."},
+    {key:"both_halves_over15",name:"Her İki Yarıda 1.5 Üst",type:"binary",meaning:"İlk yarıda en az iki ve ikinci yarıda en az iki gol atılması."},
     {key:"halftime_fulltime",name:"İlk Yarı / Maç Sonucu (İY/MS)",type:"combo",meaning:"İlk yarı sonucu ile normal süre maç sonucu sırasıyla değerlendirilir. Dokuz kombinasyon vardır."},
     {key:"totals",name:"Toplam Gol Alt/Üst",type:"total",meaning:"Maçın toplam gol sayısının belirtilen çizginin üstünde veya altında kalması."},
     {key:"totals_h1",name:"İlk Yarı Toplam Gol",type:"total",meaning:"Yalnızca ilk yarıda atılan toplam gol sayısının çizgiyle karşılaştırılması."},
