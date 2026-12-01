@@ -283,7 +283,7 @@
     if (definitions[name]) return definitions[name];
     const rule = betRules && betRules.identifyMarket({
       key: marketKey,
-      name: String(model.name || "").replace(/^model\s*[·:-]?\\s*/i, "")
+      name: String(model.name || "").replace(/^model\s*[·:-]?\s*/i, "")
     });
     if (rule) {
       const types = { score: "correctscore" };
