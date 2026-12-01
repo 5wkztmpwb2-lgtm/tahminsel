@@ -177,6 +177,8 @@
     const key=String(market?.key||market?.market_key||market?.marketKey||"").toLowerCase();
     const name=normalize(market?.name||market?.market||"");
     if(name&&(/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name)))return null;
+    const byName=DEFINITIONS.find(item=>normalize(item.name)===name);
+    if(byName)return byName;
     // Explicit half-specific names override generic provider keys such as h2h_3_way or alternate_totals.
     if(/iy\s*\/?\s*ms|halftime fulltime|1\. yari\s*\/\s*mac sonucu|ilk yari\s*\/\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
     if(/1\. yari.*2\. yari.*karsilikli gol|both halves btts|both teams.*score.*both halves|both halves.*both teams|her iki yari.*karsilikli gol|her iki yari(da)? kg/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_btts");
@@ -210,8 +212,6 @@
     const byKey=DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key));
     if(byKey)return byKey;
     if(!name)return null;
-    const byName=DEFINITIONS.find(item=>normalize(item.name)===name);
-    if(byName)return byName;
     if(/mac sonu dogru skor|dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score");
     if(/mac sonucu|1x2|full time result/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way");
     if(/cifte sans|double chance/.test(name))return DEFINITIONS.find(x=>x.key==="double_chance");
