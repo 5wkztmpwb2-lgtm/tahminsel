@@ -13,6 +13,19 @@ const rows = [
   { date: "2026-02-12T12:00:00Z", home: "A FC", away: "B FC", ft_home: 3, ft_away: 3, ht_home: 1, ht_away: 1 },
   { date: "2026-02-19T12:00:00Z", home: "A FC", away: "C FC", ft_home: 6, ft_away: 1, ht_home: 3, ht_away: 0 }
 ];
+for (const [index, row] of rows.entries()) {
+  Object.assign(row, {
+    home_corners: 5 + (index % 2), away_corners: 4,
+    home_shots: 15, away_shots: 12,
+    home_target: 5, away_target: 4,
+    home_fouls: 12, away_fouls: 13,
+    home_yellow: 2, away_yellow: 2,
+    home_red: 0, away_red: 0,
+    home_offsides: 2, away_offsides: 1,
+    home_saves: 3, away_saves: 3,
+    home_throwins: 16, away_throwins: 15
+  });
+}
 const latest = { stats_history: { "test-league": rows } };
 const dataset = historicalDataset(latest, { matches: [] });
 assert.equal(dataset.fixtures.length, rows.length);
@@ -37,14 +50,16 @@ const report = runHistoricalBacktest({
   minSamplesPerSignal: 1,
   minLeaguePriorSamples: 2
 });
-assert.equal(report.modelVersion, "independent-goal-engine-0.2.0");
+assert.equal(report.modelVersion, "independent-multimarket-engine-0.3.0");
 assert.equal(report.coverage.historicalMatches, rows.length);
 assert.ok(report.coverage.forecasts > 0);
 assert.ok(report.overall.totals.predictions > 0);
 assert.ok(report.byLeague["test-league"]);
 for (const key of [
   "btts_h1", "btts_h2", "both_halves_btts",
-  "first_half_home_goal", "first_half_away_goal", "six_plus_goals"
+  "first_half_home_goal", "first_half_away_goal", "six_plus_goals",
+  "corners_over_85", "shots_over_235", "cards_over_35",
+  "offsides_over_25", "saves_over_55", "throw_ins_over_295"
 ]) {
   assert.ok(Object.prototype.hasOwnProperty.call(report.overall.markets, key), `Missing market: ${key}`);
 }
