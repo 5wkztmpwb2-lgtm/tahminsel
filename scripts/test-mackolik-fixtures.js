@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {
-  parseMatchRow,parseLivedata,resolveLeague,sameFixture,applyFixtures,dateRange,fetchDate
+  parseMatchRow,parseLivedata,resolveLeague,sameFixture,dedupeMatches,applyFixtures,dateRange,fetchDate
 }=require("./mackolik-fixtures");
 
 function row(overrides={}){
@@ -76,6 +76,16 @@ const unmapped=applyFixtures({
 assert.equal(unmapped.mapped,0);
 assert.equal(unmapped.unmapped.length,1);
 assert.equal(unmapped.added,0);
+
+const duplicateA={id:"mackolik-4481135",leagueSlug:"eng.1",home:"Team A",away:"Team B",date:"2026-12-01T18:00:00.000Z",sourceProvider:"ESPN",sourceProviders:["ESPN"],markets:[{key:"h2h",name:"Maç Sonucu",outcomes:[{name:"1"}]}]};
+const duplicateB={id:"mackolik-4481135",leagueSlug:"eng.1",home:"Team A",away:"Team B",date:"2026-12-01T18:00:00.000Z",sourceProvider:"Maçkolik",sourceProviders:["Maçkolik"],homeScore:2,markets:[{key:"btts",name:"Karşılıklı Gol",outcomes:[{name:"Var"}]}]};
+const deduped=dedupeMatches([duplicateA,duplicateB]);
+assert.equal(deduped.length,1,"Aynı maç kimliği yalnızca bir kez tutulmalı.");
+assert.equal(deduped[0].homeScore,2,"Daha yeni skor alanı korunmalı.");
+assert.deepEqual(deduped[0].sourceProviders,["ESPN","Maçkolik"],"Sağlayıcı kaynakları birleştirilmeli.");
+assert.equal(deduped[0].markets.length,2,"Farklı pazarlar kaybolmadan birleştirilmeli.");
+const repaired=applyFixtures({latest:{matches:[duplicateA,duplicateB],history:[],stats_history:{}},archive:{matches:[]},publicArchive:{matches:[]},rawMatches:[],leagues});
+assert.equal(repaired.latest.matches.length,1,"applyFixtures mevcut yinelenen kimlikleri de onarmalı.");
 
 const dates=dateRange(new Date("2026-12-01T00:30:00.000Z"));
 assert.equal(dates.length,22);
