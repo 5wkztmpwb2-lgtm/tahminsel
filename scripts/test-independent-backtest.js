@@ -32,7 +32,7 @@ assert.equal(settle("six_plus_goals", "6+", score), false);
 const forecasts = [
   { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "btts_h1", selection: "Var", probability: 0.7, createdAt: "2026-01-01T10:00:00Z" },
-  { matchId: "m1", market_key: "btts_h2", selection: "Yok", probability: 0.6, createdAt: "2026-01-01T10:00:00Z" },
+  { matchId: "m1", market_key: "btts_h2", selection: "Var", probability: 0.6, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "totals", selection: "Üst 4.5", probability: 0.75, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.9, createdAt: "2026-01-01T13:00:00Z" }
 ];
