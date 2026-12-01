@@ -31,5 +31,7 @@ jobs:
         run: node scripts/test-generate-coupons.js
       - name: Bot arayüz eşleştirme testleri
         run: node scripts/test-bot-ui.js
+      - name: Yinelenen maç kayıtlarını güvenle birleştir
+        run: node scripts/dedupe-latest-matches.js
       - name: Veri bütünlüğü doğrulaması
         run: node scripts/validate-data.js data
