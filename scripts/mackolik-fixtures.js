@@ -142,7 +142,8 @@ function applyFixtures(args){
   if(!league){if(unmapped.length<40)unmapped.push({country:source.country,league:source.mackolikLeague});continue;}
   mapped++;
   const normalized={...source,league:league.country+" · "+league.name,leagueName:league.name,leagueSlug:league.slug};
-  const canonicalId="mackolik-"+String(source.mackolikId);\n  const index=matches.findIndex(item=>String(item.mackolikId||"")===String(source.mackolikId)||String(item.id||"")===canonicalId||sameFixture(item,normalized));
+  const canonicalId="mackolik-"+String(source.mackolikId);
+  const index=matches.findIndex(item=>String(item.mackolikId||"")===String(source.mackolikId)||String(item.id||"")===canonicalId||sameFixture(item,normalized));
   if(index>=0){matches[index]=mergeFixture(matches[index],normalized,league);merged++;}
   else{matches.push({id:"mackolik-"+source.mackolikId,eventId:null,sourceProvider:"Maçkolik",sourceProviders:["Maçkolik"],fixtureSource:"Maçkolik",...normalized,markets:[]});added++;}
   if(source.completed){
