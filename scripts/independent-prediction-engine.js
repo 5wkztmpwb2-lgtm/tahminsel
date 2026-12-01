@@ -3,7 +3,7 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-multimarket-engine-0.5.0";
+const MODEL_VERSION = "independent-multimarket-engine-0.6.0-form-defense";
 
 // Thresholds refitted from the blended-rate engine: first 70% chronological
 // training data; final 30% held out. Markets without positive lift stay disabled.
@@ -111,6 +111,81 @@ function getRate(profile, metric, minimumSamples = 3) {
   };
 }
 
+function getAverage(profile, metric, minimumSamples = 3) {
+  if (!profile) return null;
+  const sources = [
+    { key: "venueLast10", weight: 0.5 },
+    { key: "last5", weight: 0.3 },
+    { key: "last10", weight: 0.2 }
+  ];
+  const usable = sources.map(source => {
+    const summary = profile[source.key];
+    const value = Number(summary?.averages?.[metric]);
+    const samples = Number(summary?.matches || 0);
+    if (!Number.isFinite(value) || samples < minimumSamples) return null;
+    return { value, samples, weight: source.weight };
+  }).filter(Boolean);
+  if (!usable.length) {
+    const fallback = profile.last15;
+    const value = Number(fallback?.averages?.[metric]);
+    const samples = Number(fallback?.matches || 0);
+    return Number.isFinite(value) && samples >= minimumSamples
+      ? { value, samples } : null;
+  }
+  const weight = usable.reduce((sum, item) => sum + item.weight, 0);
+  return {
+    value: usable.reduce((sum, item) => sum + item.value * item.weight, 0) / weight,
+    samples: Math.max(...usable.map(item => item.samples))
+  };
+}
+
+function averageAvailable(values) {
+  const usable = values.filter(value => Number.isFinite(value));
+  return usable.length ? usable.reduce((sum, value) => sum + value, 0) / usable.length : null;
+}
+
+function poissonTailAtLeastSix(lambda) {
+  if (!Number.isFinite(lambda) || lambda < 0) return null;
+  let term = Math.exp(-lambda);
+  let cumulative = term;
+  for (let k = 1; k <= 5; k++) {
+    term *= lambda / k;
+    cumulative += term;
+  }
+  return (1 - cumulative) * 100;
+}
+
+function goalMatchupEstimate(feature, marketKey, minimumSamples) {
+  const home = feature.home;
+  const away = feature.away;
+  const rate = (profile, metric) => getRate(profile, metric, minimumSamples)?.rate ?? null;
+  const pair = (attack, opposingConcession) => averageAvailable([attack, opposingConcession]);
+  const homeFirst = pair(rate(home, "firstHalfScored"), rate(away, "firstHalfConceded"));
+  const awayFirst = pair(rate(away, "firstHalfScored"), rate(home, "firstHalfConceded"));
+  const homeSecond = pair(rate(home, "secondHalfScored"), rate(away, "secondHalfConceded"));
+  const awaySecond = pair(rate(away, "secondHalfScored"), rate(home, "secondHalfConceded"));
+  if (marketKey === "first_half_home_goal") return homeFirst;
+  if (marketKey === "first_half_away_goal") return awayFirst;
+  if (marketKey === "btts_h1" && homeFirst !== null && awayFirst !== null) return homeFirst * awayFirst / 100;
+  if (marketKey === "btts_h2" && homeSecond !== null && awaySecond !== null) return homeSecond * awaySecond / 100;
+  if (marketKey === "both_halves_btts" &&
+      [homeFirst, awayFirst, homeSecond, awaySecond].every(Number.isFinite)) {
+    return homeFirst * awayFirst * homeSecond * awaySecond / 1000000;
+  }
+  if (marketKey === "six_plus_goals") {
+    const homeFor = getAverage(home, "gf", minimumSamples)?.value;
+    const awayAgainst = getAverage(away, "ga", minimumSamples)?.value;
+    const awayFor = getAverage(away, "gf", minimumSamples)?.value;
+    const homeAgainst = getAverage(home, "ga", minimumSamples)?.value;
+    const homeExpected = averageAvailable([homeFor, awayAgainst]);
+    const awayExpected = averageAvailable([awayFor, homeAgainst]);
+    if (homeExpected !== null && awayExpected !== null) {
+      return poissonTailAtLeastSix(homeExpected + awayExpected);
+    }
+  }
+  return null;
+}
+
 function getLeaguePrior(feature, metric, minimum) {
   const baseline = feature?.leagueBaseline;
   const rate = validRate(baseline?.rates?.[metric]);
@@ -183,15 +258,26 @@ function predictMarkets(feature, options = {}) {
       metric: signal.metric,
       adjustedRate: shrink(signal.raw, prior, config.priorStrength)
     }));
-    const probability = definition.combination === "union"
+    const baseProbability = definition.combination === "union"
       ? (1 - adjusted.reduce((remaining, signal) => remaining * (1 - signal.adjustedRate / 100), 1)) * 100
       : adjusted.reduce((sum, signal) => sum + signal.adjustedRate, 0) / adjusted.length;
+    const matchupEstimate = goalMatchupEstimate(feature, definition.key, config.minSamplesPerSignal);
+    // Opponent defensive concessions are blended conservatively; this is an experimental
+    // feature whose incremental value is measured separately in chronological holdout.
+    const matchupWeight = matchupEstimate === null ? 0 : 0.2;
+    const probability = baseProbability * (1 - matchupWeight) +
+      (matchupEstimate ?? baseProbability) * matchupWeight;
     const confidence = confidenceFor(adjusted, prior);
     const enoughSamples = adjusted.every(signal => signal.samples >= config.minSamplesPerSignal);
     return {
       marketKey: definition.key,
       market: definition.label,
       probability: Number(probability.toFixed(1)),
+      modelComponents: matchupEstimate === null ? null : {
+        teamFormProbability: Number(baseProbability.toFixed(2)),
+        attackVsDefenseProbability: Number(matchupEstimate.toFixed(2)),
+        defensiveMatchupWeight: matchupWeight
+      },
       eligible: enoughSamples,
       positiveThreshold: POSITIVE_THRESHOLDS[definition.key],
       positiveEligible: enoughSamples &&
