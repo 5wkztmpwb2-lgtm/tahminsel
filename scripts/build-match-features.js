@@ -434,7 +434,9 @@ function buildFeatures(latest, archive) {
       awayTeam: match.away,
       calculatedAt: new Date().toISOString(),
       source: "Tahminsel historical match feature engine",
-      dataCutoff: new Date(kickoffMs).toISOString(),
+      // The feature builder only consumes rows strictly before kickoff.
+      // Record the last admissible millisecond so downstream models can verify this.
+      dataCutoff: new Date(kickoffMs - 1).toISOString(),
       home,
       away,
       leagueBaseline: buildLeagueBaseline([...dedupe.values()], kickoffMs),
