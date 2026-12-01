@@ -20,6 +20,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Test market definitions and bot decisions
+        run: node scripts/test-bot-decisions.js
       - name: Test backtest engine
         run: node scripts/test-backtest-bot.js
       - name: Run walk-forward backtest
