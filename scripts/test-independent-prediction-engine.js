@@ -86,6 +86,19 @@ const lowSample = predictMarkets(fixture({ away: smallAway }));
 assert.equal(lowSample.markets[0].eligible, false);
 assert.match(lowSample.markets[0].reason, /örnek sayısı/);
 
+// İnce iç saha örneği, yeterli sayıdaki genel form verisinin önüne geçmemeli.
+const mixedHome = profile({
+  btts1H: 62.5, btts2H: 50, bothHalvesBtts: 25,
+  firstHalfScored: 75, firstHalfConceded: 37.5, over55: 12.5
+}, 8);
+mixedHome.venueLast10 = {
+  matches: 2,
+  rates: { btts1H: 10 },
+  rateSamples: { btts1H: 2 }
+};
+const fallback = predictMarkets(fixture({ home: mixedHome }));
+assert.equal(fallback.markets[0].evidence[0].observedRate, 62.5);
+
 // Lig öncülü bulunmuyorsa model yalnızca takım geçmişine dayanır ve bunu açıkça işaretler.
 const noPrior = predictMarkets(fixture({ leagueBaseline: { rates: {}, rateSamples: {} } }));
 assert.equal(noPrior.markets[0].leaguePrior, null);
