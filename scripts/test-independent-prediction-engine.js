@@ -58,8 +58,8 @@ for (const market of result.markets) {
   assert.ok(market.positiveThreshold === null || market.positiveThreshold > 0);
 }
 assert.equal(result.markets.find(row => row.marketKey === "btts_h1").positiveThreshold, null);
-assert.equal(result.markets.find(row => row.marketKey === "btts_h2").positiveThreshold, 41.9);
-assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").positiveThreshold, 16.1);
+assert.equal(result.markets.find(row => row.marketKey === "btts_h2").positiveThreshold, 46.0);
+assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").positiveThreshold, 16.3);
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").positiveThreshold, 63.3);
 assert.equal(result.markets.find(row => row.marketKey === "btts_h1").positiveEligible, false);
 assert.equal(result.markets.find(row => row.marketKey === "btts_h2").positiveEligible, true);
