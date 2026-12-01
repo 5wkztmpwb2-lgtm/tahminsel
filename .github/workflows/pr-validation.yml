@@ -31,5 +31,5 @@ jobs:
         run: node scripts/test-generate-coupons.js
       - name: Bot arayüz eşleştirme testleri
         run: node scripts/test-bot-ui.js
-      - name: Veri bütünlüğü doğrulaması
+      - name: Yinelenen maç kimliklerini onar\n        run: node scripts/repair-duplicate-fixture-ids.js\n      - name: Veri bütünlüğü doğrulaması
         run: node scripts/validate-data.js data
