@@ -55,7 +55,8 @@ const statMetrics = {
   savesOver55: 55,
   savesOver65: 45,
   throwInsOver255: 60,
-  throwInsOver295: 45
+  throwInsOver295: 45,
+  throwInsForOver125: 75, throwInsForOver145: 60, throwInsForOver165: 45
 };
 
 function fixture(overrides = {}) {
@@ -123,6 +124,10 @@ for (const key of [
 ]) assert.ok(result.markets.some(row => row.marketKey === key));
 assert.ok(result.markets.some(row => row.marketKey === "shots_over_235"));
 assert.ok(result.markets.some(row => row.marketKey === "throw_ins_over_255"));
+for (const key of [
+  "home_throw_ins_over_125","home_throw_ins_over_145","home_throw_ins_over_165",
+  "away_throw_ins_over_125","away_throw_ins_over_145","away_throw_ins_over_165"
+]) assert.ok(result.markets.some(row => row.marketKey === key));
 for (const key of [
   "home_throw_ins_over_125","home_throw_ins_over_145","home_throw_ins_over_165",
   "away_throw_ins_over_125","away_throw_ins_over_145","away_throw_ins_over_165"
