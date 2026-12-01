@@ -60,7 +60,9 @@ const latest = {
   stats_history: {
     "league-a": [
       raw,
-      { ...raw, date: "2026-11-10", home: "Away FC", away: "Other FC", ft_home: 2, ft_away: 2, ht_home: 1, ht_away: 1 }
+      { ...raw, date: "2026-11-10", home: "Away FC", away: "Other FC", ft_home: 2, ft_away: 2, ht_home: 1, ht_away: 1 },
+      { ...raw, date: "2026-11-20T18:00:00Z", home: "Home FC", away: "Same-Time FC", ft_home: 9, ft_away: 9, ht_home: 4, ht_away: 4 },
+      { ...raw, date: "2026-11-21T18:00:00Z", home: "Home FC", away: "Future FC", ft_home: 8, ft_away: 7, ht_home: 4, ht_away: 3 }
     ]
   },
   matches: [{
@@ -115,6 +117,12 @@ assert.equal(fixture.home.last5.averages.gf, 2.5);
 assert.equal(fixture.home.venueLast10.averages.cornersFor, 6.5);
 assert.equal(fixture.away.last5.matches, 2);
 assert.equal(fixture.dataQuality.historicalDataAvailable, true);
+// Same-kickoff and future results must never enter historical features.
+assert.equal(fixture.home.last5.matches, 2);
+assert.equal(fixture.leagueBaseline.matches, 3);
+assert.equal(fixture.elo.historicalMatches, 3);
+assert.equal(fixture.home.last5.averages.gf, 2.5);
+assert.equal(fixture.home.last5.rates.btts, 50);
 assert.equal(fixture.kickoff, "2026-11-20T18:00:00.000Z");
 assert.equal(fixture.dataCutoff, "2026-11-20T17:59:59.999Z");
 assert.ok(Date.parse(fixture.dataCutoff) < Date.parse(fixture.kickoff));
