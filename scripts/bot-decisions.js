@@ -10,7 +10,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const betRules = root.TahminselBetRules || (typeof require === "function" ? require("./bet-market-rules.js") : null);
+  const betRules = (typeof globalThis !== "undefined" && globalThis.TahminselBetRules) || (typeof require === "function" ? require("./bet-market-rules.js") : null);
 
   const DEFAULTS = {
     minSamples: 1,
