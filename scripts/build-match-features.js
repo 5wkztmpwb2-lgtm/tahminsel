@@ -429,7 +429,7 @@ function buildFeatures(latest, archive) {
     result[String(match.id)] = {
       matchId: String(match.id),
       leagueSlug: match.leagueSlug,
-      kickoff: match.date,
+      kickoff: new Date(kickoffMs).toISOString(),
       homeTeam: match.home,
       awayTeam: match.away,
       calculatedAt: new Date().toISOString(),
