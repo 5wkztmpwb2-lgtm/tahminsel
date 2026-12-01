@@ -301,6 +301,7 @@ const RATE_FIELDS = [
   "cardsForOver05", "cardsForOver15", "cardsForOver25",
   "offsidesForOver05", "offsidesForOver15", "offsidesForOver25",
   "savesForOver15", "savesForOver25", "savesForOver35",
+  "throwInsForOver125", "throwInsForOver145", "throwInsForOver165",
   "cornersOver75", "cornersOver85", "cornersOver95", "cornersOver105",
   "shotsOver215", "shotsOver235", "shotsOver255", "targetOver75", "targetOver85", "targetOver95",
   "foulsOver215", "foulsOver235", "foulsOver255", "cardsOver25", "cardsOver35", "cardsOver45",
