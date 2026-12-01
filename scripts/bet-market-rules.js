@@ -106,29 +106,28 @@
     const key=String(market?.key||market?.market_key||market?.marketKey||"").toLowerCase();
     const name=normalize(market?.name||market?.market||"");
     if(!name)return DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key))||null;
-    if(/^(nesine )?pazari? \\d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name))return null;
+    if(/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name))return null;
 
-    // Önce pazarın açık adı okunur. Sağlayıcılar aynı teknik anahtarı
-    // farklı bahis türleri için kullandığından ad, yön/yarı bilgisinde önceliklidir.
-    if(/iy\\s*\\/?\\s*ms|halftime fulltime|ilk yari\\s*\\/\\s*mac sonucu|1\\.? yari\\s*\\/\\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
-    if(/1\\.? yari ve 2\\.? yari.*karsilikli gol|her iki yarida karsilikli gol|her iki yari kg|both halves btts/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_btts");
+    // Önce açık pazar adı okunur; sağlayıcı anahtarları aynı ID altında farklı isimlerle gelebilir.
+    if(/iy\s*\/?\s*ms|halftime fulltime|ilk yari\s*\/\s*mac sonucu|1\.? yari\s*\/\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
+    if(/1\.? yari ve 2\.? yari.*karsilikli gol|her iki yarida karsilikli gol|her iki yari kg|both halves btts/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_btts");
+    if(/her iki yarida 1\.?5 ust|both halves over 1\.?5/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_over15");
     if(/ilk yari.*(sonuc.*gol|sonuc.*kg|karsilikli gol)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
-    if(/her iki yarida 1\\.?5 ust|both halves over 1\\.?5/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_over15");
-    if(/ilk yari dogru skor|1\\.? yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
+    if(/ilk yari dogru skor|1\.? yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
     if(/mac sonu dogru skor|dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score");
-    if(/ikinci yari mac sonucu|2\\.?y sonucu|2\\.? yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
-    if(/ilk yari mac sonucu|1\\.?y sonucu|1\\.? yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
-    if(/ilk yari karsilikli gol|ilk yari kg|1\\.? yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
-    if(/ikinci yari karsilikli gol|ikinci yari kg|2\\.? yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
-    if(/ilk yari gol var 1|ev sahibi 1\\.? yari.*(alti|alt|ustu|ust)|evsahibi1yari/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
-    if(/ilk yari gol var 2|deplasman 1\\.? yari.*(alti|alt|ustu|ust)|deplasman1yari/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
+    if(/ikinci yari mac sonucu|2\.?y sonucu|2\.? yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
+    if(/ilk yari mac sonucu|1\.?y sonucu|1\.? yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
+    if(/ilk yari karsilikli gol|ilk yari kg|1\.? yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
+    if(/ikinci yari karsilikli gol|ikinci yari kg|2\.? yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
+    if(/ilk yari gol var 1|ev sahibi 1\.? yari.*(alti|alt|ustu|ust)|evsahibi1yari/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
+    if(/ilk yari gol var 2|deplasman 1\.? yari.*(alti|alt|ustu|ust)|deplasman1yari/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
     if(/ilk yari ev sahibi gol|ev sahibi ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
     if(/ilk yari deplasman gol|deplasman ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
     if(/en cok gol/.test(name))return DEFINITIONS.find(x=>x.key==="most_goals_half");
     if(/ilk gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_goal");
     if(/tek.?cift|tek cift/.test(name))return DEFINITIONS.find(x=>x.key==="odd_even_goals");
-    if(/ev sahibi gol|ev\\.? gol/.test(name))return DEFINITIONS.find(x=>x.key==="home_team_total_goals");
-    if(/deplasman gol|dep\\.? gol/.test(name))return DEFINITIONS.find(x=>x.key==="away_team_total_goals");
+    if(/ev sahibi gol|ev\.? gol/.test(name))return DEFINITIONS.find(x=>x.key==="home_team_total_goals");
+    if(/deplasman gol|dep\.? gol/.test(name))return DEFINITIONS.find(x=>x.key==="away_team_total_goals");
     if(/ilk yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
     if(/ikinci yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
     if(/mac sonucu|1x2|full time result/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way");
