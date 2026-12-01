@@ -3,10 +3,6 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-multimarket-engine-0.4.0";
-
-// Positive-pick thresholds fitted on the first 70% of history and checked on the final 30%.
-// First-half BTTS is intentionally disabled: it did not beat the holdout base rate.
 const MODEL_VERSION = "independent-multimarket-engine-0.5.0";
 
 // Thresholds refitted from the blended-rate engine: first 70% chronological
