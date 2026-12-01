@@ -9,8 +9,12 @@
     if(!response.ok) throw new Error("Arşiv HTTP "+response.status);
     archiveDatabase=await response.json(); archiveDatabaseLoadedAt=Date.now();
   }
-  async function ensureDetailData(){
+  async function ensureDetailData(match){
     const tasks=[];
+    if(match && match.leagueSlug){
+      const slug=String(match.leagueSlug).replace(/[^a-zA-Z0-9._-]/g,"_");
+      if(!Array.isArray(database.stats_history[match.leagueSlug])) tasks.push(fetch("data/stats-history/"+encodeURIComponent(slug)+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data && Array.isArray(data.rows))database.stats_history[match.leagueSlug]=data.rows;}));
+    }
     if(!archiveDatabaseLoadedAt || Date.now()-archiveDatabaseLoadedAt>=15*60*1000) tasks.push(ensureArchive().catch(error=>console.warn("Arşiv ayrıntısı yüklenemedi.",error)));
     if(!matchFeatureDataLoadedAt || Date.now()-matchFeatureDataLoadedAt>=6*60*60*1000) tasks.push(fetch("data/match-features.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){matchFeatureData=data;matchFeatureDataLoadedAt=Date.now();}}));
     if(!playerInsightData.loadedAt || Date.now()-playerInsightData.loadedAt>=6*60*60*1000) tasks.push(fetch("data/player-insights.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){playerInsightData=data;playerInsightData.loadedAt=Date.now();}}));
@@ -90,7 +94,8 @@
   };
   root.selectMatch=function(id){
     selectedMatch=String(id);selectedCategory="Tümü";selectedDetailSection=null;
-    ensureDetailData().then(()=>{if(selectedMatch===String(id))renderMatch();});
+    const match=getMatches().find(item=>String(item.id)===String(id));
+    ensureDetailData(match).then(()=>{if(selectedMatch===String(id))renderMatch();});
     renderMatch();
   };
   root.openPerformance=function(){
