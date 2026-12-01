@@ -31,5 +31,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Maç özellik motoru testleri
+        run: node scripts/test-build-match-features.js
+      - name: Bağımsız tahmin zekâsı testleri
+        run: node scripts/test-independent-prediction-engine.js
+      - name: Bağımsız tahmin çıktı testleri
+        run: node scripts/test-run-independent-predictions.js
       - name: Bağımsız geriye dönük testleri çalıştır
         run: node scripts/test-independent-backtest.js
+      - name: Gerçek veri setinden maç özelliklerini üret
+        run: node scripts/build-match-features.js
+      - name: Bağımsız botun maç tahminlerini üret
+        run: node scripts/run-independent-predictions.js
