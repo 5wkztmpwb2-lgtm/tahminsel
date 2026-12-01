@@ -28,6 +28,7 @@ assert.equal(settle("first_half_home_goal", "Var", score), true);
 assert.equal(settle("first_half_away_goal", "Var", score), true);
 assert.equal(settle("totals", "Üst 4.5", score), true);
 assert.equal(settle("six_plus_goals", "6+", score), false);
+assert.equal(settle("six_plus_goals", "Alt 5.5", score), true);
 
 const forecasts = [
   { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
