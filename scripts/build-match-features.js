@@ -150,6 +150,8 @@ function toTeamRecord(match, isHome) {
   const xgFor = isHome ? match.homeXg : match.awayXg;
   const throwInsFor = isHome ? match.homeThrowIns : match.awayThrowIns;
   const totalCorners = match.homeCorners !== null && match.awayCorners !== null ? match.homeCorners + match.awayCorners : null;
+  const totalCorners1H = corners1For !== null && corners1Against !== null ? corners1For + corners1Against : null;
+  const totalCorners2H = corners2For !== null && corners2Against !== null ? corners2For + corners2Against : null;
   const totalShots = match.homeShots !== null && match.awayShots !== null ? match.homeShots + match.awayShots : null;
   const totalTarget = match.homeTarget !== null && match.awayTarget !== null ? match.homeTarget + match.awayTarget : null;
   const totalFouls = match.homeFouls !== null && match.awayFouls !== null ? match.homeFouls + match.awayFouls : null;
@@ -171,6 +173,13 @@ function toTeamRecord(match, isHome) {
     cornersFor, cornersAgainst,
     corners1For, corners1Against,
     corners2For, corners2Against,
+    totalCorners1H, totalCorners2H,
+    corners1Over45: totalCorners1H !== null ? totalCorners1H > 4.5 : null,
+    corners1Over55: totalCorners1H !== null ? totalCorners1H > 5.5 : null,
+    corners1Over65: totalCorners1H !== null ? totalCorners1H > 6.5 : null,
+    corners2Over45: totalCorners2H !== null ? totalCorners2H > 4.5 : null,
+    corners2Over55: totalCorners2H !== null ? totalCorners2H > 5.5 : null,
+    corners2Over65: totalCorners2H !== null ? totalCorners2H > 6.5 : null,
     shotsFor, shotsAgainst, targetFor, targetAgainst,
     foulsFor, foulsAgainst, yellow, red, cardsFor, redCard: red !== null ? red > 0 : null,
     offsidesFor, offsidesAgainst, savesFor, savesAgainst, possession,
@@ -265,7 +274,8 @@ function toTeamRecord(match, isHome) {
 const AVERAGE_FIELDS = [
   "gf", "ga", "htFor", "htAgainst", "secondFor", "secondAgainst",
   "cornersFor", "cornersAgainst", "corners1For", "corners1Against",
-  "corners2For", "corners2Against", "shotsFor", "shotsAgainst",
+  "corners2For", "corners2Against", "totalCorners1H", "totalCorners2H",
+  "shotsFor", "shotsAgainst",
   "targetFor", "targetAgainst", "foulsFor", "foulsAgainst", "yellow", "red", "cardsFor",
   "offsidesFor", "offsidesAgainst", "savesFor", "savesAgainst", "possession",
   "passesFor", "crossesFor", "tacklesFor", "interceptionsFor", "clearancesFor",
