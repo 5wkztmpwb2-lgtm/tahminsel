@@ -91,14 +91,14 @@
     if(/cifte sans|double chance/.test(name))return DEFINITIONS.find(x=>x.key==="double_chance");
     if(/ilk yari karsilikli gol|ilk yari kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
     if(/ikinci yari karsilikli gol|ikinci yari kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
-    if(/karsilikli gol|both teams to score|\\bkg\\b/.test(name))return DEFINITIONS.find(x=>x.key==="btts");
+    if(/karsilikli gol|both teams to score|kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts");
     if(/ilk yari ev sahibi gol|ev sahibi ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
     if(/ilk yari deplasman gol|deplasman ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
     if(/korner/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_corners");
     if(/kart/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_cards");
     if(/ilk yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
     if(/ikinci yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
-    if(/toplam gol|alt.?ust|over.?under|\\btoplam\\b/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
+    if(/toplam|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
     return null;
   }
   function validateOutcomes(rule,outcomes,match){
