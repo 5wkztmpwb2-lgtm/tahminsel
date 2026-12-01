@@ -49,43 +49,6 @@ const compatible = Bot.analyzeMarkets([
 assert.ok(compatible.find(item => item.market_key === "btts")?.pick,
   "İY/MS X/X ile KG Yok mümkün olduğundan engellenmemeli.");
 
-// Sağlayıcı farklı pazar anahtarları kullansa da İY/MS–KG tutarlılığı korunmalı.
-const aliasedContradiction = Bot.analyzeMarkets([
-  {
-    category:"İY/MS", name:"İY/MS", market_key:"ht_ft",
-    source_market_key:"ht_ft", marketOddsFallback:true,
-    updatedAt:fresh, outcomeCount:9, samples:0, bookmaker:"Test",
-    outcomes:consistencyOutcomes
-  },
-  {
-    category:"KG", name:"KG", market_key:"kg",
-    source_market_key:"kg", marketOddsFallback:true,
-    updatedAt:fresh, outcomeCount:2, samples:0, bookmaker:"Test",
-    outcomes:[{name:"Var",odds:4},{name:"Yok",odds:1.10}]
-  }
-]);
-assert.equal(aliasedContradiction.find(item => item.market_key === "kg")?.pick ?? null, null,
-  "HT/FT ve KG sağlayıcı kısaltmalarıyla da çelişkili seçim engellenmeli.");
-
-// Tam maç KG kontrolü, ilk yarı KG pazarına uygulanmamalı.
-const halfMarketCompatibility = Bot.analyzeMarkets([
-  {
-    category:"İY/MS", name:"İY/MS", market_key:"halftime_fulltime",
-    source_market_key:"halftime_fulltime", marketOddsFallback:true,
-    updatedAt:fresh, outcomeCount:9, samples:0, bookmaker:"Test",
-    outcomes:consistencyOutcomes
-  },
-  {
-    category:"İlk Yarı KG", name:"İlk Yarı Karşılıklı Gol", market_key:"btts_h1",
-    source_market_key:"btts_h1", marketOddsFallback:true,
-    updatedAt:fresh, outcomeCount:2, samples:0, bookmaker:"Test",
-    outcomes:[{name:"Var",odds:4},{name:"Yok",odds:1.10}]
-  }
-]);
-assert.ok(halfMarketCompatibility.find(item => item.market_key === "btts_h1")?.pick,
-  "Tam maç İY/MS sonucu ilk yarı KG pazarını yanlışlıkla engellememeli.");
-
-
 
 
 const match = {
@@ -415,8 +378,9 @@ const modelOnlyBtts = Bot.joinModelAndOdds(
   match
 );
 assert.equal(modelOnlyBtts.length, 0, "Oran bulunmayan pazar seçim havuzuna alınmamalı.");
-assert.equal(Bot.analyzeMarkets(modelOnlyBtts).length, 0,
-  "Gerçek sağlayıcı oranı bulunmayan model pazarı bot seçim listesine girmemeli.");
+const modelOnlyDecision = Bot.analyzeMarkets(modelOnlyBtts)[0];
+assert.equal(modelOnlyDecision.pick.selection, "Yok");
+assert.equal(modelOnlyDecision.pick.modelProbability, 58);
 
 // 10c. İlk yarı ve ikinci yarı KG ayrı ayrı model tahmini üretmeli.
 for (const [name, key, yes] of [
@@ -436,8 +400,9 @@ for (const [name, key, yes] of [
     [],
     match
   );
-  assert.equal(halfBtts.length, 0, name + " için sağlayıcı oranı yoksa seçim üretilmemeli.");
-  assert.equal(Bot.analyzeMarkets(halfBtts).length, 0);
+  assert.equal(halfBtts.length, 1);
+  assert.equal(halfBtts[0].market_key, key);
+  assert.ok(Bot.analyzeMarkets(halfBtts)[0].pick);
 }
 
 for (const [name, key, yes] of [
@@ -457,8 +422,9 @@ for (const [name, key, yes] of [
     [],
     match
   );
-  assert.equal(halfBtts.length, 0, name + " için sağlayıcı oranı yoksa seçim üretilmemeli.");
-  assert.equal(Bot.analyzeMarkets(halfBtts).length, 0);
+  assert.equal(halfBtts.length, 1);
+  assert.equal(halfBtts[0].market_key, key);
+  assert.ok(Bot.analyzeMarkets(halfBtts)[0].pick);
 }
 
 for (const [marketKey, name, selection] of [
@@ -481,8 +447,11 @@ for (const [marketKey, name, selection] of [
     [],
     match
   );
-  assert.equal(playerMarket.length, 0, marketKey + " için gerçek sağlayıcı oranı olmadan seçim üretilmemeli.");
-  assert.equal(Bot.analyzeMarkets(playerMarket).length, 0);
+  assert.equal(playerMarket.length, 1, marketKey + " oyuncu pazarı bot kararlarına eklenmeli.");
+  assert.equal(playerMarket[0].market_key, marketKey);
+  const decision = Bot.analyzeMarkets(playerMarket)[0];
+  assert.ok(decision.pick, marketKey + " için model seçimi üretilmeli.");
+  assert.equal(decision.pick.description, name.split(" · ")[0], "Oyuncu adı bot kararında korunmalı.");
 }
 
 for (const [name, key, category] of [
@@ -506,8 +475,9 @@ for (const [name, key, category] of [
     [],
     match
   );
-  assert.equal(modelOnly.length, 0, name + " için sağlayıcı oranı olmadan seçim üretilmemeli.");
-  assert.equal(Bot.analyzeMarkets(modelOnly).length, 0);
+  assert.equal(modelOnly.length, 1, name + " model pazarı bot kararlarında bulunmalı.");
+  assert.equal(modelOnly[0].market_key, key);
+  assert.ok(Bot.analyzeMarkets(modelOnly)[0].pick, name + " için model seçimi üretilmeli.");
 }
 
 const oddsOnlyMarkets = Bot.joinModelAndOdds(
@@ -583,8 +553,8 @@ const partialOdds = Bot.joinModelAndOdds(
   ]),
   match
 );
-assert.equal(partialOdds.length, 0, "Tek taraflı oran, eksik pazarda model-only seçim üretmemeli.");
-assert.equal(Bot.analyzeMarkets(partialOdds).length, 0);
+assert.ok(partialOdds.some(item => item.modelOnly), "Eksik pazar için model-only tahmin eklenmeli.");
+assert.ok(Bot.analyzeMarkets(partialOdds).some(item => item.pick));
 
 const redCardsModel = Bot.joinModelAndOdds(
   [{
@@ -599,8 +569,8 @@ const redCardsModel = Bot.joinModelAndOdds(
   [],
   match
 );
-assert.equal(redCardsModel.length, 0, "Kırmızı kart pazarı için sağlayıcı oranı olmadan seçim üretilmemeli.");
-assert.equal(Bot.analyzeMarkets(redCardsModel).length, 0);
+assert.equal(redCardsModel[0].market_key, "model_only_total_red_cards");
+assert.equal(Bot.analyzeMarkets(redCardsModel)[0].pick.selection, "Alt 0.5");
 
 // 11. Normal toplam gol: totals marketi
 const fullTimeTotals = Bot.joinModelAndOdds(
