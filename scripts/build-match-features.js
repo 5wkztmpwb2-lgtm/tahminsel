@@ -672,7 +672,7 @@ function buildFeatures(latest, archive, matchPoolRows = []) {
   }
   return {
     generatedAt: new Date().toISOString(),
-    engineVersion: "1.6.0-elo-strength",
+    engineVersion: "1.7.0-half-corners",
     fixtureCount: fixtures.length,
     leagues: Object.keys(coverage).length,
     fixturesByLeague: coverage,
