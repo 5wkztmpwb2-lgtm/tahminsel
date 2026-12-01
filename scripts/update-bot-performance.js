@@ -272,7 +272,12 @@ function picksFor(match,feature,rows,insights){
  binary("first_half_home_goal","İlk Yarı Gol Var 1",sum(c=>c.hh>0));
  binary("first_half_away_goal","İlk Yarı Gol Var 2",sum(c=>c.ha>0));
  binary("btts_second_half","İkinci Yarı Karşılıklı Gol",sum(c=>c.sh>0&&c.sa>0));
- binary("both_halves_btts","Her İki Yarı KG",sum(c=>c.hh>0&&c.ha>0&&c.sh>0&&c.sa>0),"Var/Var","Yok/Yok");
+ add("both_halves_btts","Her İki Yarı KG",[
+  {name:"Var/Var",p:sum(c=>c.hh>0&&c.ha>0&&c.sh>0&&c.sa>0)},
+  {name:"Var/Yok",p:sum(c=>c.hh>0&&c.ha>0&&!(c.sh>0&&c.sa>0))},
+  {name:"Yok/Var",p:sum(c=>!(c.hh>0&&c.ha>0)&&c.sh>0&&c.sa>0)},
+  {name:"Yok/Yok",p:sum(c=>!(c.hh>0&&c.ha>0)&&!(c.sh>0&&c.sa>0))}
+ ]);
  binary("both_halves_over15","Her İki Yarı 1.5 Üst",sum(c=>c.hh+c.ha>=2&&c.sh+c.sa>=2));
  for(const [key,name,fn] of [
   ["first_half_total_goals","İlk Yarı Toplam Gol",c=>c.hh+c.ha],
