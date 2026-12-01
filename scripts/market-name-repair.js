@@ -11,11 +11,22 @@ function isGenericMarketName(value) {
   return /^(?:nesine)?pazari?[0-9]+$|^market[0-9]+$/.test(key);
 }
 
+function hasMarketPlaceholder(value) {
+  return /\\{\\{\\s*SOV\\s*\\}\\}/i.test(String(value || ""));
+}
+
+function cleanMarketName(value) {
+  return String(value || "")
+    .replace(/\\s*\\(\\{\\{\\s*SOV\\s*\\}\\}\\)\\s*/gi, "")
+    .replace(/\\{\\{\\s*SOV\\s*\\}\\}/gi, "")
+    .trim();
+}
+
 function repairNesineSnapshotMarketNames(snapshots, oddsResults) {
   let updated = 0;
   const rows = Array.isArray(oddsResults) ? oddsResults : [];
   for (const snapshot of snapshots || []) {
-    if (snapshot.sourceProvider !== "Nesine" || !isGenericMarketName(snapshot.market)) continue;
+    if (snapshot.sourceProvider !== "Nesine" || (!isGenericMarketName(snapshot.market) && !hasMarketPlaceholder(snapshot.market))) continue;
     const kickoff = Date.parse(snapshot.kickoff || "");
     const fixture = rows.find(row =>
       row.sourceProvider === "Nesine" &&
@@ -32,7 +43,7 @@ function repairNesineSnapshotMarketNames(snapshots, oddsResults) {
       .flatMap(book => book.markets || [])
       .find(item => String(item.key || "") === marketKey);
     if (!market?.name || isGenericMarketName(market.name)) continue;
-    snapshot.market = market.name;
+    snapshot.market = cleanMarketName(market.name);
     updated++;
   }
   return updated;
