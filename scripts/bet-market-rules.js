@@ -96,7 +96,8 @@
       return aliases[canonical]||canonical;
     }
     if(type==="firstHalfCombo"){
-      const side=raw.match(/(^| )(1|x|2|home|draw|away)( |$)/);
+      const canonicalRaw=raw.replace(/\b0\b/g,"x");
+      const side=canonicalRaw.match(/(^| )(1|x|2|home|draw|away)( |$)/);
       const yes=/var|yes|evet/.test(raw),no=/yok|no|hayir/.test(raw);
       if(!side||yes===no)return null;
       const selected=side[2]==="home"?"1":side[2]==="draw"?"x":side[2]==="away"?"2":side[2];
