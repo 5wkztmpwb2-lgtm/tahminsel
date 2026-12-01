@@ -461,7 +461,7 @@ assert.ok(oddsOnlyDecision.pick.marketProbability > 0, "Normalize oran olasılı
 
 const oneSidedMarkets = Bot.joinModelAndOdds(
   [],
-  oddsData("provider_one_sided", [{ name: "Over", price: 1.80, point: 9.5 }]),
+  oddsData("alternate_totals", [{ name: "Over", price: 1.80, point: 9.5 }]),
   match
 );
 assert.equal(oneSidedMarkets.length, 0,
