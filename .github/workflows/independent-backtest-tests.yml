@@ -8,6 +8,10 @@ on:
     paths:
       - "scripts/independent-backtest.js"
       - "scripts/test-independent-backtest.js"
+      - "scripts/build-match-features.js"
+      - "scripts/test-build-match-features.js"
+      - "scripts/independent-prediction-engine.js"
+      - "scripts/test-independent-prediction-engine.js"
       - ".github/workflows/independent-backtest-tests.yml"
 
 permissions:
