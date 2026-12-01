@@ -1297,9 +1297,11 @@
     if (impliesBttsYes) {
       for (const item of decisions) {
         if (item.market_key === "btts" || item.key.includes("|btts|")) {
-          const selection = betRules?.normalizeSelection(item.pick?.selection, "binary");
-          if (selection === "no") {
-            item.pick = null;
+          const pickSelection = betRules?.normalizeSelection(item.pick?.selection, "binary");
+          const preferredSelection = betRules?.normalizeSelection(item.preferred?.selection, "binary");
+          if (pickSelection === "no" || preferredSelection === "no") {
+            if (pickSelection === "no") item.pick = null;
+            if (preferredSelection === "no") item.preferred = null;
             item.valueQualified = false;
             item.reason = "İY/MS tahminiyle çelişiyor: bu İY/MS sonucu KG Var gerektirir.";
           }
