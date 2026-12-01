@@ -41,6 +41,7 @@ const statMetrics = {
   foulsOver255: 45,
   foulsForOver85: 75, foulsForOver105: 60, foulsForOver125: 45,
   cardsForOver05: 85, cardsForOver15: 70, cardsForOver25: 55,
+  yellowForOver05: 85, yellowForOver15: 70, yellowForOver25: 55,
   cardsOver25: 70,
   cardsOver35: 55,
   cardsOver45: 40,
@@ -113,6 +114,10 @@ for (const key of [
 assert.ok(result.markets.some(row => row.marketKey === "first_half_corners_over_55"));
 assert.ok(result.markets.some(row => row.marketKey === "second_half_corners_over_55"));
 assert.ok(result.markets.some(row => row.marketKey === "cards_over_35"));
+for (const key of [
+  "home_yellow_cards_over_05","home_yellow_cards_over_15","home_yellow_cards_over_25",
+  "away_yellow_cards_over_05","away_yellow_cards_over_15","away_yellow_cards_over_25"
+]) assert.ok(result.markets.some(row => row.marketKey === key));
 for (const key of [
   "home_cards_over_05","home_cards_over_15","home_cards_over_25",
   "away_cards_over_05","away_cards_over_15","away_cards_over_25"
