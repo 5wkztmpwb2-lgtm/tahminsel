@@ -410,7 +410,7 @@ function buildLeagueContext(leagueSlug, historyByLeague, archive) {
       if (quality(row) > quality(old)) dedupe.set(key, row);
     }
   }
-  const rows = dedupeRows;
+  const rows = [...dedupe.values()];
   return { rows, teamIndex: buildTeamIndex(rows) };
 }
 
