@@ -44,6 +44,8 @@ assert.equal(cornerTarget.home.venueLast10.rates.corners1Over55, 100);
 assert.equal(cornerTarget.away.venueLast10.rates.corners1Over55, 100);
 assert.equal(cornerTarget.home.venueLast10.rates.throwInsForOver145, 100);
 assert.equal(cornerTarget.away.venueLast10.rates.throwInsForOver145, 100);
+assert.equal(cornerTarget.home.venueLast10.rates.shotsForOver125, 100);
+assert.equal(cornerTarget.away.venueLast10.rates.shotsForOver105, 100);
 assert.ok(dataset.matchFixtures.every(row => row.completed === false));
 
 // Duplicate sources resolve to one historical fixture and prefer available half-time data.
