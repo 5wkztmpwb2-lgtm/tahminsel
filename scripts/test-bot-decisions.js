@@ -1008,6 +1008,14 @@ assert.equal(BetRules.normalizeSelection("İlk Yarı 1 ve Var", "firstHalfCombo"
 assert.equal(BetRules.normalizeSelection("1.Y 2 ve Var", "firstHalfCombo", match), "2_yes",
   "1.Y 2 seçimi deplasman tarafına eşlenmeli.");
 assert.equal(BetRules.normalizeSelection("X ve Var", "firstHalfCombo", match), "x_yes");
+assert.equal(BetRules.normalizeSelection("Ev Sahibi / Deplasman", "combo", match), "12",
+  "İY/MS ev sahibi/deplasman metinleri sırasıyla 1/2 olarak yorumlanmalı.");
+assert.equal(BetRules.normalizeSelection("Manchester City / Arsenal", "combo", match), "21",
+  "İY/MS deplasman/ev sahibi metinleri sırasıyla 2/1 olarak yorumlanmalı.");
+assert.equal(BetRules.normalizeSelection("1-X", "combo", match), "1x",
+  "İY/MS kısa 1-X biçimi de doğru eşlenmeli.");
+assert.equal(BetRules.normalizeSelection("Bilinmeyen / Arsenal", "combo", match), null,
+  "Eşleşmeyen İY/MS takım adı geçerli sonuç gibi kabul edilmemeli.");
 assert.equal(BetRules.normalizeSelection("Arsenal ve Var", "firstHalfCombo", match), "1_yes",
   "Ev sahibi takım adı 1 olarak yorumlanmalı.");
 assert.equal(BetRules.normalizeSelection("Manchester City ve Var", "firstHalfCombo", match), "2_yes",
