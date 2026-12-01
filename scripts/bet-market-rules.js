@@ -43,7 +43,12 @@
     "totals_h2":["totals_h2","alternate_totals_h2"],"alternate_totals":["alternate_totals"],
     "alternate_totals_h1":["alternate_totals_h1"],"alternate_totals_h2":["alternate_totals_h2"],
     "alternate_totals_corners":["alternate_totals_corners"],"alternate_totals_cards":["alternate_totals_cards"],
-    "correct_score":["correct_score"],"correct_score_h1":["correct_score_h1"]
+    "correct_score":["correct_score"],"correct_score_h1":["correct_score_h1"],
+    "both_halves_btts":["both_halves_btts"],"first_half_result_btts":["first_half_result_btts"],
+    "first_half_home_goal":["first_half_home_goal"],"first_half_away_goal":["first_half_away_goal"],
+    "home_team_total_goals":["home_team_total_goals"],"away_team_total_goals":["away_team_total_goals"],
+    "first_half_home_total_goals":["first_half_home_total_goals"],"first_half_away_total_goals":["first_half_away_total_goals"],
+    "most_goals_half":["most_goals_half"],"first_goal":["first_goal"],"odd_even_goals":["odd_even_goals"]
   };
   function normalize(value){
     return String(value||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9/+.-]+/g," ").trim().replace(/\s+/g," ");
