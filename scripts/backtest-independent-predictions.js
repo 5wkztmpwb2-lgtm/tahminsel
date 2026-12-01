@@ -526,7 +526,7 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
         brier: brier(train.map(row => ({
           ...row,
           probability: clamp(row.baseProbability * (1 - weight) +
-            (row.baseProbability + row.matchupSignal * 100) * weight)
+            (row.baseProbability + row.matchupSignal) * weight)
         })))
       }));
       const selectedWeight = trainingWeightScores.reduce((best, current) =>
@@ -534,7 +534,7 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
       const selectedWeightBrier = brier(holdout.map(row => ({
         ...row,
         probability: clamp(row.baseProbability * (1 - selectedWeight.weight) +
-          (row.baseProbability + row.matchupSignal * 100) * selectedWeight.weight)
+          (row.baseProbability + row.matchupSignal) * selectedWeight.weight)
       })));
       folds.push({
         fold: foldIndex + 1, trainingCandidates: train.length, holdoutCandidates: holdout.length,
