@@ -980,3 +980,7 @@ assert.equal(BetRules.normalizeSelection("ÇŞ X-2", "doublechance", match), "x2
 assert.equal(BetRules.normalizeSelection("ÇŞ 1-2", "doublechance", match), "12", "Çifte şans 1-2 doğru eşlenmeli.");
 
 assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"1. Yarı / Maç Sonucu"})?.key,"halftime_fulltime","Sağlayıcı İY/MS pazarı genel maç sonucu olarak okunmamalı.");
+
+for(const [selection,expected] of [["Var/Var","yes_yes"],["Var/Yok","yes_no"],["Yok/Var","no_yes"],["Yok/Yok","no_no"]]) assert.equal(BetRules.normalizeSelection(selection,"bothHalvesBtts"),expected,"Her iki yarı KG kombinasyonu yanlış çözümlendi: "+selection);
+assert.equal(BetRules.settleBothHalvesBtts(1,1,2,2),"yes_yes");
+assert.equal(BetRules.settleBothHalvesBtts(1,0,2,1),"yes_no");
