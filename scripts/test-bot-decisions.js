@@ -948,6 +948,20 @@ assert.equal(compositeJoined.length,1,"İlk yarı sonuç+KG pazarı model ve ger
 assert.equal(compositeJoined[0].outcomeCount,6);
 assert.equal(compositeJoined[0].outcomes.find(item=>item.name==="2 ve Var").model_probability,10);
 
+const probabilityPriorityMarket = {
+  ...compositeJoined[0],
+  outcomes: compositeJoined[0].outcomes.map(item => ({
+    ...item,
+    odds: item.name === "2 ve Var" ? 15 : 1.3
+  }))
+};
+const compositeDecision = Bot.analyzeMarkets([probabilityPriorityMarket])[0];
+assert.equal(compositeDecision.pick.selection, "1 ve Var",
+  "İY sonucu + KG birleşik pazarında en yüksek model olasılığı seçilmeli; yüksek oran tek başına deplasman sonucunu öne geçirmemeli.");
+assert.equal(compositeDecision.pick.rawModelProbability, 30);
+assert.equal(compositeDecision.valueQualified, false,
+  "En olası seçim değer eşiğini karşılamıyorsa değer bahsi olarak işaretlenmemeli.");
+
 
 assert.equal(BetRules.identifyMarket({key:"nesine_market_863",name:"Nesine Pazarı 863"}), null,
   "Tanımı çözülemeyen sağlayıcı pazarına tahmin izni verilmemeli.");
@@ -964,6 +978,12 @@ assert.equal(BetRules.normalizeSelection("1.Y 1,5 Alt", "total", match), "under"
 assert.equal(BetRules.identifyMarket({key:"first_half_result_btts",name:"İlk Yarı Sonucu ve Karşılıklı Gol"})?.key, "first_half_result_btts");
 assert.equal(BetRules.normalizeSelection("1 ve Var", "firstHalfCombo", match), "1_yes");
 assert.equal(BetRules.normalizeSelection("X ve Var", "firstHalfCombo", match), "x_yes");
+assert.equal(BetRules.normalizeSelection("Arsenal ve Var", "firstHalfCombo", match), "1_yes",
+  "Ev sahibi takım adı 1 olarak yorumlanmalı.");
+assert.equal(BetRules.normalizeSelection("Manchester City ve Var", "firstHalfCombo", match), "2_yes",
+  "Deplasman takım adı 2 olarak yorumlanmalı.");
+assert.equal(BetRules.normalizeSelection("Bilinmeyen Takım ve Var", "firstHalfCombo", match), null,
+  "Eşleşmeyen takım adı tahmine dönüştürülmemeli.");
 assert.equal(BetRules.identifyMarket({key:"nesine_market_6",name:"En Çok Gol"})?.key, "most_goals_half");
 assert.equal(BetRules.normalizeSelection("1.Y", "halfComparison", match), "first");
 assert.equal(BetRules.normalizeSelection("2.Y", "halfComparison", match), "second");
