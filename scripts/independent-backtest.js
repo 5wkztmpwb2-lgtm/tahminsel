@@ -115,7 +115,15 @@ function evaluate(forecasts, results, options = {}) {
     }
     const key = forecast.market_key;
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push({ hit: settled, probability, matchId: String(forecast.matchId) });
+    const positiveSelection = ["six_plus_goals", "total_goals_6_plus"].includes(key) ? "6+" : "Var";
+    const positiveEvent = resultFor(key, positiveSelection, score);
+    const normalizedSelection = normalize(forecast.selection);
+    const selectionSide = ["var", "yes", "evet", "over", "üst", "ust", "6+", "6 plus", "over 5.5", "üst 5.5", "ust 5.5"].includes(normalizedSelection)
+      ? "positive" : "negative";
+    groups.get(key).push({
+      hit: settled, probability, matchId: String(forecast.matchId),
+      selection: String(forecast.selection), selectionSide, positiveEvent
+    });
   }
 
   const markets = {};
@@ -146,11 +154,32 @@ function evaluate(forecasts, results, options = {}) {
           : null
       };
     }).filter(bin => bin.predictions > 0);
+    const selectionBreakdown = {};
+    for (const side of ["positive", "negative"]) {
+      const selected = rows.filter(row => row.selectionSide === side);
+      if (!selected.length) continue;
+      const selectedHits = selected.filter(row => row.hit).length;
+      selectionBreakdown[side] = {
+        selection: side === "positive"
+          ? (["six_plus_goals", "total_goals_6_plus"].includes(key) ? "6+" : "Var")
+          : (["six_plus_goals", "total_goals_6_plus"].includes(key) ? "Alt 5.5" : "Yok"),
+        predictions: selected.length,
+        correct: selectedHits,
+        incorrect: selected.length - selectedHits,
+        accuracy: Number((selectedHits / selected.length * 100).toFixed(2)),
+        averageSelectedProbability: Number((selected.reduce((sum, row) => sum + row.probability, 0) / selected.length * 100).toFixed(2))
+      };
+    }
+    const eventRows = rows.filter(row => typeof row.positiveEvent === "boolean");
+    const positiveEvents = eventRows.filter(row => row.positiveEvent).length;
     markets[key] = {
       predictions: count,
       correct: hits,
       incorrect: count - hits,
       accuracy: Number((positiveRate * 100).toFixed(2)),
+      positiveEventRate: eventRows.length
+        ? Number((positiveEvents / eventRows.length * 100).toFixed(2)) : null,
+      selectionBreakdown,
       brierScore: Number(brier.toFixed(5)),
       baselineBrier: Number((positiveRate * (1 - positiveRate)).toFixed(5)),
       logLoss: Number(logLoss.toFixed(5)),
