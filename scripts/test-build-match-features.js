@@ -33,6 +33,12 @@ assert.equal(homeRecord.secondFor, 2);
 assert.equal(homeRecord.btts, true);
 assert.equal(homeRecord.btts1H, false);
 assert.equal(homeRecord.btts2H, true);
+assert.equal(homeRecord.bothHalvesBtts, false);
+assert.equal(homeRecord.firstHalfScored, true);
+assert.equal(homeRecord.firstHalfConceded, false);
+assert.equal(homeRecord.secondHalfScored, true);
+assert.equal(homeRecord.secondHalfConceded, true);
+assert.equal(homeRecord.sixPlusGoals, false);
 assert.equal(homeRecord.cornersFor, 7);
 assert.equal(homeRecord.scored, true);
 assert.equal(homeRecord.cleanSheet, false);
@@ -47,6 +53,8 @@ assert.equal(summary.matches, 2);
 assert.equal(summary.goalCoverage, 1);
 assert.equal(summary.averages.gf, 2);
 assert.equal(summary.rates.btts, 100);
+assert.equal(summary.rateSamples.btts, 2);
+assert.equal(summary.rateSamples.bothHalvesBtts, 2);
 
 const latest = {
   stats_history: {
@@ -91,6 +99,9 @@ const baseline = buildLeagueBaseline(latest.stats_history["league-a"], dateValue
 assert.equal(baseline.matches, 2);
 assert.equal(baseline.averages.totalGoals, 4);
 assert.equal(baseline.rates.btts, 100);
+assert.equal(baseline.rateSamples.bothHalvesBtts, 2);
+assert.equal(baseline.rates.bothHalvesBtts, 0);
+assert.equal(baseline.rates.over55, 0);
 const elo = buildEloRating([raw], dateValue("2026-11-20"), "Home FC", "Away FC");
 assert.ok(elo.homeRating > elo.awayRating);
 assert.equal(elo.homeSamples, 1);
