@@ -111,8 +111,8 @@
     // Önce pazarın açık adı okunur. Sağlayıcılar aynı teknik anahtarı
     // farklı bahis türleri için kullandığından ad, yön/yarı bilgisinde önceliklidir.
     if(/iy\\s*\\/?\\s*ms|halftime fulltime|ilk yari\\s*\\/\\s*mac sonucu|1\\.? yari\\s*\\/\\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
-    if(/ilk yari.*(sonuc.*gol|sonuc.*kg|karsilikli gol)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
     if(/1\\.? yari ve 2\\.? yari.*karsilikli gol|her iki yarida karsilikli gol|her iki yari kg|both halves btts/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_btts");
+    if(/ilk yari.*(sonuc.*gol|sonuc.*kg|karsilikli gol)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
     if(/her iki yarida 1\\.?5 ust|both halves over 1\\.?5/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_over15");
     if(/ilk yari dogru skor|1\\.? yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
     if(/mac sonu dogru skor|dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score");
