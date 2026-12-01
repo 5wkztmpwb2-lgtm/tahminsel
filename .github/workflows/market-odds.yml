@@ -10,6 +10,8 @@ on:
       - "scripts/iddaa-market-odds.js"
       - "scripts/bilyoner-market-odds.js"
       - "scripts/update-bot-performance.js"
+      - "scripts/bet-market-rules.js"
+      - "scripts/bot-decisions.js"
       - "scripts/coupon-engine.js"
       - "scripts/generate-coupons.js"
       - "scripts/the-odds-api.js"
@@ -67,6 +69,8 @@ jobs:
         run: node scripts/update-bot-performance.js
       - name: Günlük sistem kuponlarını üret ve sonuçlandır
         run: node scripts/generate-coupons.js
+      - name: Yinelenen maç kimliklerini temizle
+        run: node scripts/dedupe-latest-matches.js
       - name: Yinelenen maç kimliklerini onar
         run: node scripts/repair-duplicate-fixture-ids.js
       - name: Yayın öncesi veri bütünlüğü doğrulaması
