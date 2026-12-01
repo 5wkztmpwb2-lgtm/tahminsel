@@ -330,6 +330,10 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
             trainingCandidates: matchupTrain.length,
             holdoutCandidates: matchupHoldout.length,
             coefficients: coefficients.map(value => Number(value.toFixed(4))),
+            baseOnlyHoldoutBrier: Number(brier(matchupHoldout.map(row => ({
+              ...row, probability: row.baseProbability
+            }))).toFixed(5)),
+            fixedBlendHoldoutBrier: Number(brier(matchupHoldout).toFixed(5)),
             holdoutBrier: Number(matchupBrier.toFixed(5)),
             improvementVsRaw: Number((rawBrier - matchupBrier).toFixed(5)),
             improvementVsCalibrated: Number((calibratedBrier - matchupBrier).toFixed(5)),
