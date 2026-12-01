@@ -7,28 +7,26 @@ const MODEL_VERSION = "independent-multimarket-engine-0.4.0";
 
 // Positive-pick thresholds fitted on the first 70% of history and checked on the final 30%.
 // First-half BTTS is intentionally disabled: it did not beat the holdout base rate.
+const MODEL_VERSION = "independent-multimarket-engine-0.5.0";
+
+// Thresholds refitted from the blended-rate engine: first 70% chronological
+// training data; final 30% held out. Markets without positive lift stay disabled.
 const POSITIVE_THRESHOLDS = Object.freeze({
-  // Chronological holdout thresholds: train first 70%, evaluate final 30%.
-  // First-half BTTS did not beat the base rate and remains disabled.
   btts_h1: null,
-  btts_h2: 46.0,
+  btts_h2: 42.1,
   both_halves_btts: 13.1,
-  first_half_home_goal: 58.4,
-  first_half_away_goal: 58.8,
+  first_half_home_goal: 62.6,
+  first_half_away_goal: 59.0,
   six_plus_goals: 15.3,
-  // Corners
-  corners_over_75: 87.9, corners_over_85: 78.3, corners_over_95: 67.1, corners_over_105: 59.6,
-  home_corners_over_25: null, home_corners_over_35: 78.9, home_corners_over_45: 66.9,
-  away_corners_over_25: 89.9, away_corners_over_35: 77.1, away_corners_over_45: 64.5,
-  // Shots
-  shots_over_215: 92.5, shots_over_235: 85.1, shots_over_255: 73.6,
-  shots_on_target_over_75: null, shots_on_target_over_85: 65.2, shots_on_target_over_95: 54.2,
-  // Fouls and cards
-  fouls_over_215: 88.9, fouls_over_235: 78.0, fouls_over_255: 65.9,
-  cards_over_25: 88.9, cards_over_35: 77.6, cards_over_45: 62.3,
-  yellow_cards_over_25: 88.6, yellow_cards_over_35: 74.5, yellow_cards_over_45: 59.4,
+  corners_over_75: 88.5, corners_over_85: 78.9, corners_over_95: 67.7, corners_over_105: 56.4,
+  home_corners_over_25: 91.0, home_corners_over_35: 79.2, home_corners_over_45: 67.1,
+  away_corners_over_25: 90.7, away_corners_over_35: 78.1, away_corners_over_45: 65.7,
+  shots_over_215: 92.7, shots_over_235: 85.4, shots_over_255: 74.5,
+  shots_on_target_over_75: null, shots_on_target_over_85: 71.1, shots_on_target_over_95: 61.7,
+  fouls_over_215: 89.1, fouls_over_235: 78.6, fouls_over_255: 64.6,
+  cards_over_25: 89.5, cards_over_35: 77.4, cards_over_45: 61.7,
+  yellow_cards_over_25: 88.9, yellow_cards_over_35: 74.5, yellow_cards_over_45: 59.3,
   red_card_yes: null,
-  // Insufficient chronological training coverage so far; remain observation-only.
   offsides_over_15: null, offsides_over_25: null, offsides_over_35: null,
   saves_over_45: null, saves_over_55: null, saves_over_65: null,
   throw_ins_over_255: null, throw_ins_over_295: null
