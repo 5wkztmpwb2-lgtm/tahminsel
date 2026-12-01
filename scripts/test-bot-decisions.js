@@ -464,8 +464,10 @@ const oneSidedMarkets = Bot.joinModelAndOdds(
   oddsData("provider_one_sided", [{ name: "Over", price: 1.80, point: 9.5 }]),
   match
 );
-assert.equal(Bot.analyzeMarkets(oneSidedMarkets)[0].pick, null,
-  "Tek taraflı oran verisinden sahte olasılık üretilmemeli.");
+assert.equal(oneSidedMarkets.length, 0,
+  "Tanımı olmayan tek taraflı sağlayıcı pazarı tahmin havuzuna hiç alınmamalı.");
+assert.equal(Bot.analyzeMarkets(oneSidedMarkets).length, 0,
+  "Tek taraflı oran verisinden sahte olasılık veya seçim üretilmemeli.");
 
 const fourWayMarkets = Bot.joinModelAndOdds(
   [],
