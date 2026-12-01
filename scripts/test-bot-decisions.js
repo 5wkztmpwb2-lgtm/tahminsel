@@ -1,6 +1,7 @@
 
 const assert = require("node:assert/strict");
 const Bot = require("./bot-decisions.js");
+const BetRules = require("./bet-market-rules.js");
 
 console.log("Tahminsel bot testleri başladı.");
 
@@ -488,6 +489,10 @@ for (let home = 0; home <= 8; home++) {
     exactScoreOutcomes.push({ name: home + ":" + away, price: 8 + home + away });
   }
 }
+const scoreRuleForTest = BetRules.identifyMarket({key:"correct_score",name:"Maç Sonu Doğru Skor"});
+assert.ok(scoreRuleForTest, "Maç sonu doğru skor pazarı tanınmalı.");
+assert.equal(BetRules.normalizeSelection("0:0","score"),"0:0");
+assert.equal(BetRules.validateOutcomes(scoreRuleForTest, exactScoreOutcomes, match),true,"81 doğru skor seçeneği tam set olarak doğrulanmalı.");
 const oddsOnlyCorrectScores = Bot.joinModelAndOdds(
   [],
   oddsData("correct_score", exactScoreOutcomes),
@@ -887,7 +892,6 @@ console.log("BAŞARILI: 30 bot kontrolü tamamlandı.");
 
 
 // 23. Merkezi bahis sözlüğü İY/MS'nin dokuz yönünü doğru ayırmalı.
-const BetRules = require("./bet-market-rules.js");
 const iymsRule = BetRules.identifyMarket({key:"halftime_fulltime",name:"İY/MS"});
 assert.ok(iymsRule);
 assert.equal(iymsRule.type,"combo");
@@ -897,6 +901,14 @@ assert.equal(BetRules.validateOutcomes(iymsRule,["1/1","1/X","1/2","X/1","X/X","
 assert.equal(BetRules.identifyMarket({key:"nesine_market_863",name:"Nesine Pazarı 863"}),null,"Tanımsız pazar adı eşleştirilmemeli.");
 assert.equal(BetRules.identifyMarket({key:"bilyoner_odd_99",name:"Bilyoner Pazarı 99"}),null,"Bilyoner'in jenerik pazar adı tahmin üretmemeli.");
 assert.equal(BetRules.normalizeSelection("2 ve Var","firstHalfCombo"),"2_yes");
+
+assert.deepEqual(BetRules.PROVIDERS,["Nesine","İddaa","Bilyoner","Oley","Misli"],"Beş bahis sağlayıcısı sözlükte tanımlı olmalı.");
+assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"1.Y Sonucu"})?.key,"h2h_3_way_h1","Açık ilk yarı adı genel maç sonucu anahtarını geçersiz kılmalı.");
+assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"2.Y Sonucu"})?.key,"h2h_3_way_h2","Açık ikinci yarı adı genel maç sonucu anahtarını geçersiz kılmalı.");
+assert.equal(BetRules.identifyMarket({key:"correct_score",name:"İlk Yarı Doğru Skor"})?.key,"correct_score_h1","İlk yarı doğru skor genel doğru skor anahtarına karışmamalı.");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals",name:"Ev Sahibi 1. Yarı Altı/Üstü 0.5"})?.key,"first_half_home_goal","Ev sahibi ilk yarı 0.5 gol pazarı doğru tanımlanmalı.");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals",name:"Deplasman 1. Yarı Altı/Üstü 0.5"})?.key,"first_half_away_goal","Deplasman ilk yarı 0.5 gol pazarı doğru tanımlanmalı.");
+
 
 
 const comboCells = [
@@ -909,19 +921,19 @@ const comboCells = [
 ];
 const comboOutcomes = BetRules.buildFirstHalfComboOutcomes(comboCells);
 assert.equal(comboOutcomes.length,6);
-assert.equal(comboOutcomes.find(item=>item.name==="1 ve Var").probability,0.30);
-assert.equal(comboOutcomes.find(item=>item.name==="1 ve Yok").probability,0.20);
-assert.equal(comboOutcomes.find(item=>item.name==="X ve Yok").probability,0.10);
-assert.equal(comboOutcomes.find(item=>item.name==="X ve Var").probability,0.10);
-assert.equal(comboOutcomes.find(item=>item.name==="2 ve Yok").probability,0.20);
-assert.equal(comboOutcomes.find(item=>item.name==="2 ve Var").probability,0.10);
+assert.equal(comboOutcomes.find(item=>item.name==="1 ve Var").p,0.30);
+assert.equal(comboOutcomes.find(item=>item.name==="1 ve Yok").p,0.20);
+assert.equal(comboOutcomes.find(item=>item.name==="X ve Yok").p,0.10);
+assert.equal(comboOutcomes.find(item=>item.name==="X ve Var").p,0.10);
+assert.equal(comboOutcomes.find(item=>item.name==="2 ve Yok").p,0.20);
+assert.equal(comboOutcomes.find(item=>item.name==="2 ve Var").p,0.10);
 const compositeModel = [{
   category:"İlk Yarı",
   name:"Model · İlk Yarı Sonucu ve Karşılıklı Gol",
   market_key:"first_half_result_btts",
   outcomeCount:6,
   samples:30,
-  outcomes:comboOutcomes.map(item=>({name:item.name,model_probability:item.probability*100}))
+  outcomes:comboOutcomes.map(item=>({name:item.name,model_probability:item.p*100}))
 }];
 const compositeOdds = {
   results:[{sourceProvider:"Nesine",league:"eng.1",match:"Arsenal - Manchester City",bookmakers:[{
@@ -967,9 +979,8 @@ assert.match(performanceScript,/normalizeSelection\(candidateSelection, recogniz
 assert.equal(BetRules.normalizeSelection("ÇŞ X-2", "doublechance", match), "x2", "Çifte şans X-2 doğru eşlenmeli.");
 assert.equal(BetRules.normalizeSelection("ÇŞ 1-2", "doublechance", match), "12", "Çifte şans 1-2 doğru eşlenmeli.");
 
+assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"1. Yarı / Maç Sonucu"})?.key,"halftime_fulltime","Sağlayıcı İY/MS pazarı genel maç sonucu olarak okunmamalı.");
 
-assert.equal(BetRules.identifyMarket({key:"btts",name:"1. Yarı Karşılıklı Gol"})?.key,"btts_h1","İlk yarı KG adı sağlayıcının genel BTTS anahtarından önce gelmeli.");
-assert.equal(BetRules.identifyMarket({key:"btts",name:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur"})?.key,"both_halves_btts");
-assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"1. Yarı / Maç Sonucu"})?.key,"halftime_fulltime","İY/MS, genel maç sonucu anahtarına indirgenmemeli.");
-assert.equal(BetRules.identifyMarket({key:"alternate_totals",name:"Ev Sahibi 1. Yarı Altı/Üstü 0.5"})?.key,"first_half_home_goal");
-assert.equal(BetRules.identifyMarket({key:"alternate_totals",name:"Deplasman 1. Yarı Altı/Üstü 0.5"})?.key,"first_half_away_goal");
+for(const [selection,expected] of [["Var/Var","yes_yes"],["Var/Yok","yes_no"],["Yok/Var","no_yes"],["Yok/Yok","no_no"]]) assert.equal(BetRules.normalizeSelection(selection,"bothHalvesBtts"),expected,"Her iki yarı KG kombinasyonu yanlış çözümlendi: "+selection);
+assert.equal(BetRules.settleBothHalvesBtts(1,1,2,2),"yes_yes");
+assert.equal(BetRules.settleBothHalvesBtts(1,0,2,1),"no_yes");
