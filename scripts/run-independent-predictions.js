@@ -13,7 +13,7 @@ function buildForecasts(featureRows, createdAt = new Date().toISOString()) {
     ? featureRows
     : Object.values(featureRows || {});
   const forecasts = [];
-  const rejected = { invalidFeature: 0, insufficientSamples: 0, neutralProbability: 0 };
+  const rejected = { invalidFeature: 0, insufficientSamples: 0, belowPositiveThreshold: 0, disabledMarket: 0 };
 
   for (const feature of rows) {
     const prediction = predictMarkets(feature);
@@ -26,18 +26,17 @@ function buildForecasts(featureRows, createdAt = new Date().toISOString()) {
         rejected.insufficientSamples++;
         continue;
       }
-      if (Math.abs(market.probability - 50) < 0.000001) {
-        rejected.neutralProbability++;
+      if (market.positiveThreshold === null || market.positiveThreshold === undefined) {
+        rejected.disabledMarket++;
+        continue;
+      }
+      if (!market.positiveEligible) {
+        rejected.belowPositiveThreshold++;
         continue;
       }
       const overSix = market.marketKey === "six_plus_goals";
-      const isYes = market.probability > 50;
-      const selection = overSix
-        ? (isYes ? "6+" : "Alt 5.5")
-        : (isYes ? "Var" : "Yok");
-      const selectedProbability = isYes
-        ? market.probability
-        : 100 - market.probability;
+      const selection = overSix ? "6+" : "Var";
+      const selectedProbability = market.probability;
 
       forecasts.push({
         matchId: String(feature.matchId),
@@ -47,6 +46,7 @@ function buildForecasts(featureRows, createdAt = new Date().toISOString()) {
         market_key: market.marketKey,
         market: market.market,
         selection,
+        positiveThreshold: market.positiveThreshold,
         probability: Number((selectedProbability / 100).toFixed(4)),
         modelProbability: Number((market.probability / 100).toFixed(4)),
         confidence: market.confidence,
