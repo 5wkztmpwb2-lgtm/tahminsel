@@ -42,6 +42,8 @@ assert.equal(betRules.validateOutcomes(bothHalvesRule, ["Var/Var","Var/Yok","Yok
 assert.equal(betRules.validateOutcomes(bothHalvesRule, ["Var/Var","Var/Yok","Yok/Var"].map(name=>({name})), match), false);
 assert.equal(betRules.identifyMarket({key:"both_halves_btts"}).key, "both_halves_btts");
 assert.equal(betRules.identifyMarket({name:"Her İki Yarı KG"}).key, "both_halves_btts");
+assert.equal(betRules.identifyMarket({key:"btts",name:"Both Teams To Score in Both Halves"}).key, "both_halves_btts");
+assert.equal(engine.classify({market:"Both Teams To Score in Both Halves",market_key:"odds:btts",pick:{selection:"Yes / Yes"}}), "both_halves_btts");
 assert.equal(betRules.identifyMarket({key:"first_half_home_goal"}).key, "first_half_home_goal");
 assert.equal(betRules.identifyMarket({key:"first_half_away_goal"}).key, "first_half_away_goal");
 assert.equal(betRules.settleBothHalvesBtts(1,1,2,2), "yes_yes");
