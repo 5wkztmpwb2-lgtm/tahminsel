@@ -3,30 +3,32 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-multimarket-engine-0.3.0";
+const MODEL_VERSION = "independent-multimarket-engine-0.4.0";
 
 // Positive-pick thresholds fitted on the first 70% of history and checked on the final 30%.
 // First-half BTTS is intentionally disabled: it did not beat the holdout base rate.
 const POSITIVE_THRESHOLDS = Object.freeze({
-  // Goal-market thresholds from chronological holdout.
+  // Chronological holdout thresholds: train first 70%, evaluate final 30%.
+  // First-half BTTS did not beat the base rate and remains disabled.
   btts_h1: null,
   btts_h2: 46.0,
-  both_halves_btts: 16.3,
-  first_half_home_goal: 63.3,
-  first_half_away_goal: 62.8,
-  six_plus_goals: 16.3,
-  // New statistical markets stay in observation mode until separately calibrated.
-  corners_over_75: null, corners_over_85: null, corners_over_95: null, corners_over_105: null,
-  home_corners_over_25: null, home_corners_over_35: null, home_corners_over_45: null,
-  away_corners_over_25: null, away_corners_over_35: null, away_corners_over_45: null,
-  shots_over_215: null, shots_over_235: null, shots_over_255: null,
-  shots_on_target_over_75: null, shots_on_target_over_85: null, shots_on_target_over_95: null,
-  home_shots_over_85: null, home_shots_over_105: null, home_shots_over_125: null,
-  away_shots_over_85: null, away_shots_over_105: null, away_shots_over_125: null,
-  fouls_over_215: null, fouls_over_235: null, fouls_over_255: null,
-  cards_over_25: null, cards_over_35: null, cards_over_45: null,
-  yellow_cards_over_25: null, yellow_cards_over_35: null, yellow_cards_over_45: null,
+  both_halves_btts: 13.1,
+  first_half_home_goal: 58.4,
+  first_half_away_goal: 58.8,
+  six_plus_goals: 15.3,
+  // Corners
+  corners_over_75: 87.9, corners_over_85: 78.3, corners_over_95: 67.1, corners_over_105: 59.6,
+  home_corners_over_25: null, home_corners_over_35: 78.9, home_corners_over_45: 66.9,
+  away_corners_over_25: 89.9, away_corners_over_35: 77.1, away_corners_over_45: 64.5,
+  // Shots
+  shots_over_215: 92.5, shots_over_235: 85.1, shots_over_255: 73.6,
+  shots_on_target_over_75: null, shots_on_target_over_85: 65.2, shots_on_target_over_95: 54.2,
+  // Fouls and cards
+  fouls_over_215: 88.9, fouls_over_235: 78.0, fouls_over_255: 65.9,
+  cards_over_25: 88.9, cards_over_35: 77.6, cards_over_45: 62.3,
+  yellow_cards_over_25: 88.6, yellow_cards_over_35: 74.5, yellow_cards_over_45: 59.4,
   red_card_yes: null,
+  // Insufficient chronological training coverage so far; remain observation-only.
   offsides_over_15: null, offsides_over_25: null, offsides_over_35: null,
   saves_over_45: null, saves_over_55: null, saves_over_65: null,
   throw_ins_over_255: null, throw_ins_over_295: null
