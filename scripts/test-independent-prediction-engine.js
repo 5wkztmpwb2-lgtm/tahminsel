@@ -14,6 +14,43 @@ function profile(values, samples = 8) {
   return { last5: window, last10: window, last15: window, venueLast10: window, totalHistoricalMatches: samples };
 }
 
+const statMetrics = {
+  cornersOver75: 80,
+  cornersOver85: 70,
+  cornersOver95: 60,
+  cornersOver105: 50,
+  cornersForOver25: 75,
+  cornersForOver35: 60,
+  cornersForOver45: 45,
+  cornersAgainstOver25: 70,
+  cornersAgainstOver35: 55,
+  cornersAgainstOver45: 40,
+  shotsOver215: 65,
+  shotsOver235: 55,
+  shotsOver255: 45,
+  targetOver75: 60,
+  targetOver85: 50,
+  targetOver95: 40,
+  foulsOver215: 65,
+  foulsOver235: 55,
+  foulsOver255: 45,
+  cardsOver25: 70,
+  cardsOver35: 55,
+  cardsOver45: 40,
+  yellowOver25: 70,
+  yellowOver35: 55,
+  yellowOver45: 40,
+  redCard: 10,
+  offsidesOver15: 60,
+  offsidesOver25: 45,
+  offsidesOver35: 30,
+  savesOver45: 65,
+  savesOver55: 55,
+  savesOver65: 45,
+  throwInsOver255: 60,
+  throwInsOver295: 45
+};
+
 function fixture(overrides = {}) {
   return {
     matchId: "fx-1",
@@ -23,20 +60,24 @@ function fixture(overrides = {}) {
     awayTeam: "Away FC",
     home: profile({
       btts1H: 62.5, btts2H: 50, bothHalvesBtts: 25,
-      firstHalfScored: 75, firstHalfConceded: 37.5, over55: 12.5
+      firstHalfScored: 75, firstHalfConceded: 37.5, over55: 12.5,
+      ...statMetrics
     }),
     away: profile({
       btts1H: 50, btts2H: 62.5, bothHalvesBtts: 25,
-      firstHalfScored: 50, firstHalfConceded: 62.5, over55: 25
+      firstHalfScored: 50, firstHalfConceded: 62.5, over55: 25,
+      ...statMetrics
     }),
     leagueBaseline: {
       rates: {
         btts1H: 45, btts2H: 40, bothHalvesBtts: 15,
-        firstHalfHomeGoal: 65, firstHalfAwayGoal: 55, over55: 10
+        firstHalfHomeGoal: 65, firstHalfAwayGoal: 55, over55: 10,
+        ...statMetrics
       },
       rateSamples: {
         btts1H: 80, btts2H: 80, bothHalvesBtts: 80,
-        firstHalfHomeGoal: 80, firstHalfAwayGoal: 80, over55: 80
+        firstHalfHomeGoal: 80, firstHalfAwayGoal: 80, over55: 80,
+        ...Object.fromEntries(Object.keys(statMetrics).map(key => [key, 80]))
       }
     },
     dataQuality: { historicalDataAvailable: true },
@@ -47,10 +88,12 @@ function fixture(overrides = {}) {
 const result = predictMarkets(fixture(), { home: "Home FC", away: "Away FC" });
 assert.equal(result.status, "ready");
 assert.equal(result.markets.length, MARKET_DEFINITIONS.length);
-assert.deepEqual(result.markets.map(row => row.marketKey), [
-  "btts_h1", "btts_h2", "both_halves_btts",
-  "first_half_home_goal", "first_half_away_goal", "six_plus_goals"
-]);
+assert.ok(result.markets.length >= 35);
+assert.ok(result.markets.some(row => row.marketKey === "corners_over_85"));
+assert.ok(result.markets.some(row => row.marketKey === "cards_over_35"));
+assert.ok(result.markets.some(row => row.marketKey === "offsides_over_25"));
+assert.ok(result.markets.some(row => row.marketKey === "shots_over_235"));
+assert.ok(result.markets.some(row => row.marketKey === "throw_ins_over_255"));
 for (const market of result.markets) {
   assert.ok(market.probability >= 0 && market.probability <= 100);
   assert.equal(market.eligible, true);
