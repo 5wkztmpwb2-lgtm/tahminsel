@@ -933,3 +933,32 @@ const compositeJoined=Bot.joinModelAndOdds(compositeModel,compositeOdds,match);
 assert.equal(compositeJoined.length,1,"İlk yarı sonuç+KG pazarı model ve gerçek oranla eşleşmeli.");
 assert.equal(compositeJoined[0].outcomeCount,6);
 assert.equal(compositeJoined[0].outcomes.find(item=>item.name==="2 ve Var").model_probability,10);
+
+
+const BetRules = require("./bet-market-rules.js");
+assert.equal(BetRules.identifyMarket({key:"nesine_market_863",name:"Nesine Pazarı 863"}), null,
+  "Tanımı çözülemeyen sağlayıcı pazarına tahmin izni verilmemeli.");
+assert.equal(BetRules.identifyMarket({key:"nesine_market_88",name:"1.Y Sonucu"})?.key, "h2h_3_way_h1",
+  "Nesine ilk yarı sonucu doğru pazara eşlenmeli.");
+assert.equal(BetRules.identifyMarket({key:"nesine_market_36",name:"2.Y Sonucu"})?.key, "h2h_3_way_h2",
+  "Nesine ikinci yarı sonucu doğru pazara eşlenmeli.");
+assert.equal(BetRules.identifyMarket({key:"nesine_market_717",name:"İlk Yarı Doğru Skor"})?.key, "correct_score_h1",
+  "İlk yarı doğru skor, maç sonu doğru skorla karıştırılmamalı.");
+assert.equal(BetRules.normalizeSelection("1.Y 2", "threeway", match), "2",
+  "İlk yarı 2 seçimi deplasman olarak anlamlandırılmalı.");
+assert.equal(BetRules.normalizeSelection("1.Y 1,5 Alt", "total", match), "under",
+  "İlk yarı gol alt seçimi doğru okunmalı.");
+assert.equal(BetRules.identifyMarket({key:"first_half_result_btts",name:"İlk Yarı Sonucu ve Karşılıklı Gol"})?.key, "first_half_result_btts");
+assert.equal(BetRules.normalizeSelection("1 ve Var", "firstHalfCombo", match), "1_yes");
+assert.equal(BetRules.normalizeSelection("X ve Var", "firstHalfCombo", match), "x_yes");
+assert.equal(BetRules.identifyMarket({key:"nesine_market_6",name:"En Çok Gol"})?.key, "most_goals_half");
+assert.equal(BetRules.normalizeSelection("1.Y", "halfComparison", match), "first");
+assert.equal(BetRules.normalizeSelection("2.Y", "halfComparison", match), "second");
+assert.equal(BetRules.normalizeSelection("Eşit", "halfComparison", match), "tie");
+assert.equal(BetRules.identifyMarket({key:"nesine_market_603",name:"Ev Sahibi Gol"})?.key, "home_team_total_goals");
+assert.equal(BetRules.identifyMarket({key:"nesine_market_604",name:"Dep. Gol"})?.key, "away_team_total_goals");
+const performanceScript = require("node:fs").readFileSync("scripts/update-bot-performance.js","utf8");
+assert.match(performanceScript,/if \(!recognizedRule\) continue;/,
+  "Tanımsız pazarlar performans/tahmin havuzuna eklenmemeli.");
+assert.match(performanceScript,/normalizeSelection\(candidateSelection, recognizedRule\.type, match\)/,
+  "Her sağlayıcı seçimi pazarın anlamına göre doğrulanmalı.");
