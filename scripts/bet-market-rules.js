@@ -47,9 +47,23 @@
   }
   function normalizeSelection(value,type,match){
     const raw=normalize(value),compact=raw.replace(/\s+/g,"");
-    if(type==="halfComparison"){if(/^(1\.y|ilk yari|first half|iy)$/.test(raw))return "first";if(/^(2\.y|ikinci yari|second half|2y)$/.test(raw))return "second";if(/^(esit|equal|tie|beraberlik|x)$/.test(raw))return "tie";return null;}
-    if(type==="firstGoal"){if(["1","home","ev sahibi"].includes(raw)||normalize(match?.home)===raw)return "1";if(["2","away","deplasman"].includes(raw)||normalize(match?.away)===raw)return "2";if(["no goal","gol yok","gol olmaz","none"].includes(raw))return "none";return null;}
-    if(type==="oddEven"){if(["tek","odd"].includes(raw))return "odd";if(["cift","even"].includes(raw))return "even";return null;}
+    if(type==="halfComparison"){
+      if(/^(1\.y|1y|ilk yari|first half|iy)$/.test(raw))return "first";
+      if(/^(2\.y|2y|ikinci yari|second half)$/.test(raw))return "second";
+      if(/^(esit|equal|tie|beraberlik|x)$/.test(raw))return "tie";
+      return null;
+    }
+    if(type==="firstGoal"){
+      if(["1","home","ev sahibi"].includes(raw)||normalize(match?.home)===raw)return "1";
+      if(["2","away","deplasman"].includes(raw)||normalize(match?.away)===raw)return "2";
+      if(["no goal","gol yok","gol olmaz","none"].includes(raw))return "none";
+      return null;
+    }
+    if(type==="oddEven"){
+      if(["tek","odd"].includes(raw))return "odd";
+      if(["cift","even"].includes(raw))return "even";
+      return null;
+    }
     if(type==="combo"){
       const aliases={"homehome":"11","homedraw":"1x","homeaway":"12","drawhome":"x1","drawdraw":"xx","drawaway":"x2","awayhome":"21","awaydraw":"2x","awayaway":"22","1/1":"11","1/x":"1x","1/2":"12","x/1":"x1","x/x":"xx","x/2":"x2","2/1":"21","2/x":"2x","2/2":"22"};
       return aliases[compact]||compact;
@@ -58,17 +72,18 @@
       const side=raw.match(/(^| )(1|x|2|home|draw|away)( |$)/);
       const yes=/var|yes|evet/.test(raw),no=/yok|no|hayir/.test(raw);
       if(!side||yes===no)return null;
-      const s=side[2]==="home"?"1":side[2]==="draw"?"x":side[2]==="away"?"2":side[2];
-      return s+"_"+(yes?"yes":"no");
+      const selected=side[2]==="home"?"1":side[2]==="draw"?"x":side[2]==="away"?"2":side[2];
+      return selected+"_"+(yes?"yes":"no");
     }
     if(type==="threeway"){
-      if(["x","draw","tie","beraberlik"].includes(raw))return "x";
-      if(["1","home","ev sahibi"].includes(raw)||normalize(match?.home)===raw)return "1";
-      if(["2","away","deplasman"].includes(raw)||normalize(match?.away)===raw)return "2";
+      const selected=raw.replace(/^(ms|iy|1y|1\.y|2y|2\.y)\s*/,"").trim();
+      if(["x","draw","tie","beraberlik"].includes(selected))return "x";
+      if(["1","home","ev sahibi"].includes(selected)||normalize(match?.home)===selected)return "1";
+      if(["2","away","deplasman"].includes(selected)||normalize(match?.away)===selected)return "2";
       return null;
     }
     if(type==="doublechance"){
-      const aliases={"1x":"1x","x1":"1x","12":"12","21":"12","x2":"x2","2x":"x2","1ve0":"1x","0ve1":"1x","1ve2":"12","2ve1":"12","0ve2":"x2","2ve0":"x2"};
+      const aliases={"1x":"1x","x1":"1x","12":"12","21":"12","x2":"x2","2x":"x2","1-0":"1x","0-1":"1x","1-2":"12","2-1":"12","0-2":"x2","2-0":"x2","1ve0":"1x","0ve1":"1x","1ve2":"12","2ve1":"12","0ve2":"x2","2ve0":"x2"};
       return aliases[compact]||null;
     }
     if(type==="binary"){
@@ -77,8 +92,8 @@
       return null;
     }
     if(type==="total"){
-      if(/^(over|more than|ust|over )/.test(raw))return "over";
-      if(/^(under|less than|alt|under )/.test(raw))return "under";
+      if(/^(over|more than|ust|over )/.test(raw)||/\b(ust|over)$/.test(raw))return "over";
+      if(/^(under|less than|alt|under )/.test(raw)||/\b(alt|under)$/.test(raw))return "under";
       return null;
     }
     return raw||null;
@@ -88,25 +103,32 @@
     const byKey=DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key));
     if(byKey)return byKey;
     const name=normalize(market?.name||market?.market||"");
-    if(!name||/^(nesine )?pazari? \d+$/.test(name)||/^bilyoner pazari/.test(name)||/^oley pazari/.test(name)||/^misli pazari/.test(name)||/^iddaa pazari/.test(name))return null;
+    if(!name||/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name))return null;
     if(/iy\s*\/?\s*ms|halftime fulltime|ilk yari\s*\/\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
     if(/ilk yari.*(sonuc.*gol|sonuc.*kg|karsilikli gol)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
+    if(/ilk yari dogru skor|1\. yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
     if(/mac sonu dogru skor|dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score");
-    if(/ilk yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
-    if(/ikinci yari mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
-    if(/ilk yari mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
+    if(/ikinci yari mac sonucu|2\.y sonucu|2\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
+    if(/ilk yari mac sonucu|1\.y sonucu|1\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
     if(/mac sonucu|1x2|full time result/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way");
     if(/cifte sans|double chance/.test(name))return DEFINITIONS.find(x=>x.key==="double_chance");
-    if(/ilk yari karsilikli gol|ilk yari kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
-    if(/ikinci yari karsilikli gol|ikinci yari kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
+    if(/ilk yari karsilikli gol|ilk yari kg|1\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
+    if(/ikinci yari karsilikli gol|ikinci yari kg|2\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
     if(/karsilikli gol|both teams to score|kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts");
     if(/ilk yari ev sahibi gol|ev sahibi ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
     if(/ilk yari deplasman gol|deplasman ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
+    if(/en cok gol/.test(name))return DEFINITIONS.find(x=>x.key==="most_goals_half");
+    if(/ilk gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_goal");
+    if(/tek.?cift|tek cift/.test(name))return DEFINITIONS.find(x=>x.key==="odd_even_goals");
+    if(/ev sahibi gol|ev\. gol/.test(name))return DEFINITIONS.find(x=>x.key==="home_team_total_goals");
+    if(/deplasman gol|dep\. gol/.test(name))return DEFINITIONS.find(x=>x.key==="away_team_total_goals");
+    if(/1\.y gol|1\. yari gol|ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
+    if(/2\.y gol|2\. yari gol|ikinci yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
     if(/korner/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_corners");
     if(/kart/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_cards");
     if(/ilk yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
     if(/ikinci yari.*(toplam gol|alt|ust)/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
-    if(/toplam|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
+    if(/toplam gol|alternatif toplam gol|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
     return null;
   }
   function validateOutcomes(rule,outcomes,match){
