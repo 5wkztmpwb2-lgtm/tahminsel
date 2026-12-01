@@ -15,6 +15,7 @@ const result = buildStatus({
   },
   runs: [
     { id: 1, name: "Tahminsel Bot Başarı Takibi", head_branch: "main", status: "completed", conclusion: "success", created_at: "2026-11-30T23:00:00Z", updated_at: "2026-11-30T23:01:00Z", html_url: "https://github.com/example/run/1" },
+    { id: 5, name: "Tahminsel Bot Başarı Takibi", head_branch: "main", status: "completed", conclusion: "failure", created_at: "2026-11-30T21:00:00Z", updated_at: "2026-11-30T21:01:00Z" },
     { id: 2, name: "Tahminsel Otomatik Veri Güncelleme", head_branch: "main", status: "completed", conclusion: "failure", created_at: "2026-11-30T22:00:00Z", updated_at: "2026-11-30T22:01:00Z" },
     { id: 3, name: "Tahminsel Sistem Durumu Güncellemesi", head_branch: "main", status: "completed", conclusion: "success" },
     { id: 4, name: "Tahminsel Bot Başarı Takibi", head_branch: "feature", status: "completed", conclusion: "failure" }
