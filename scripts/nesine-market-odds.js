@@ -221,9 +221,17 @@ function buildMarketGroupIndex(filterData) {
   return index;
 }
 
+function cleanMarketName(value) {
+  return String(value || "")
+    .replace(/\\s*\\(\\{\\{\\s*SOV\\s*\\}\\}\\)\\s*/gi, "")
+    .replace(/\\{\\{\\s*SOV\\s*\\}\\}/gi, "")
+    .trim();
+}
+
 function marketGroupName(group) {
   for (const value of [group?.ctitle, group?.title, group?.name, group?.marketName, group?.label]) {
-    if (typeof value === "string" && value.trim()) return value.trim();
+    const name = cleanMarketName(value);
+    if (name) return name;
   }
   return null;
 }
@@ -262,7 +270,7 @@ function fallbackMarketName(marketId) {
 }
 
 function marketNameOf(market, group, fallbackId) {
-  const direct = String(market?.MN || "").trim();
+  const direct = cleanMarketName(market?.MN);
   const groupName = marketGroupName(group);
   const fallbackName = fallbackMarketName(fallbackId);
   const generic = isGenericMarketName(direct);
@@ -303,8 +311,9 @@ function backfillStoredMarketNames(rows, marketGroups, observedNames = new Map()
         const match = String(market.key || "").match(/^nesine_market_(.+)$/);
         if (!match) continue;
         const group = marketGroups.get(match[1]);
-        const name = observedNames.get(match[1]) || fallbackMarketName(match[1]) || marketGroupName(group);
-        if (name && (!market.name || isGenericMarketName(market.name))) {
+        const name = cleanMarketName(observedNames.get(match[1]) || fallbackMarketName(match[1]) || marketGroupName(group));
+        const currentName = cleanMarketName(market.name);
+        if (name && (!market.name || isGenericMarketName(market.name) || currentName !== market.name)) {
           market.name = name;
           updated++;
         }
