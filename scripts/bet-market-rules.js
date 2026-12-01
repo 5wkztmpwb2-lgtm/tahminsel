@@ -96,11 +96,18 @@
       return aliases[canonical]||canonical;
     }
     if(type==="firstHalfCombo"){
-      const canonicalRaw=raw.replace(/\b0\b/g,"x");
-      const side=canonicalRaw.match(/(^| )(1|x|2|home|draw|away)( |$)/);
-      const yes=/var|yes|evet/.test(raw),no=/yok|no|hayir/.test(raw);
-      if(!side||yes===no)return null;
-      const selected=side[2]==="home"?"1":side[2]==="draw"?"x":side[2]==="away"?"2":side[2];
+      const parts=raw.split(/\s*(?:\/|&|\+)\s*|\s+ve\s+/).filter(Boolean);
+      if(parts.length!==2)return null;
+      const result=parts[0].replace(/\b0\b/g,"x").trim();
+      const btts=parts[1].trim();
+      const home=normalize(match?.home),away=normalize(match?.away);
+      let selected=null;
+      if(["1","home","ev sahibi"].includes(result)||home===result)selected="1";
+      else if(["x","draw","tie","beraberlik"].includes(result))selected="x";
+      else if(["2","away","deplasman"].includes(result)||away===result)selected="2";
+      const yes=["var","yes","evet","y"].includes(btts);
+      const no=["yok","no","hayir","n"].includes(btts);
+      if(!selected||yes===no)return null;
       return selected+"_"+(yes?"yes":"no");
     }
     if(type==="threeway"){
