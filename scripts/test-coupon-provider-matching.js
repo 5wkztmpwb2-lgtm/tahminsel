@@ -14,7 +14,7 @@ const oddsPicksForFactory = new Function("oddsData", "couponEngine", "norm", "co
 const norm = value => String(value || "").toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
 
-const htf = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
+const htf = ["1/1","1/0","1/2","0/1","0/0","0/2","2/1","2/0","2/2"];
 const markets = [
   { key:"btts", name:"1. Yarı Karşılıklı Gol", outcomes:[{name:"Var",price:2.2},{name:"Yok",price:1.6}] },
   { key:"btts", name:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur", outcomes:[
