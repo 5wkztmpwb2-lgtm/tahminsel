@@ -109,7 +109,9 @@ function validateDataDir(directory) {
 
 if (require.main === module) {
   try {
-    const report = validateDataDir(process.argv[2] || "data");
+    const dataDirectory=process.argv[2]||"data";
+    require("./dedupe-latest-matches.js").main(dataDirectory);
+    const report = validateDataDir(dataDirectory);
     console.log("TAHMİNSEL VERİ DOĞRULAMA BAŞARILI");
     console.log(JSON.stringify(report, null, 2));
   } catch (error) {
