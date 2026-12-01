@@ -6,7 +6,19 @@ const score = { homeGoals: 3, awayGoals: 2, htHomeGoals: 1, htAwayGoals: 1 };
 assert.equal(settle("btts", "Var", score), true);
 assert.equal(settle("btts_h1", "Var", score), true);
 assert.equal(settle("btts_h2", "Yok", score), true);
+assert.equal(settle("both_halves_btts", "Var/Var", score), true);
+assert.equal(settle("both_halves_btts", "Var/Yok", score), false);
+assert.equal(settle("both_halves_btts", "Yok/Var", score), false);
 assert.equal(settle("both_halves_btts", "Yok/Yok", score), false);
+assert.equal(settle("both_halves_btts", "Var/Yok", {
+  homeGoals: 2, awayGoals: 1, htHomeGoals: 1, htAwayGoals: 1
+}), true);
+assert.equal(settle("both_halves_btts", "Yok/Yok", {
+  homeGoals: 1, awayGoals: 1, htHomeGoals: 0, htAwayGoals: 0
+}), true);
+assert.equal(settle("both_halves_btts", "Var/Var", {
+  homeGoals: 1, awayGoals: 1, htHomeGoals: 0, htAwayGoals: 0
+}), false);
 assert.equal(settle("first_half_home_goal", "Var", score), true);
 assert.equal(settle("first_half_away_goal", "Var", score), true);
 assert.equal(settle("totals", "Üst 4.5", score), true);
