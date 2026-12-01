@@ -61,6 +61,12 @@ assert.equal(result.markets.find(row => row.marketKey === "btts_h1").positiveThr
 assert.equal(result.markets.find(row => row.marketKey === "btts_h2").positiveThreshold, 41.9);
 assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").positiveThreshold, 16.1);
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").positiveThreshold, 63.3);
+assert.equal(result.markets.find(row => row.marketKey === "btts_h1").positiveEligible, false);
+assert.equal(result.markets.find(row => row.marketKey === "btts_h2").positiveEligible, true);
+assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").positiveEligible, true);
+assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").positiveEligible, true);
+assert.equal(result.markets.find(row => row.marketKey === "first_half_away_goal").positiveEligible, false);
+assert.equal(result.markets.find(row => row.marketKey === "six_plus_goals").positiveEligible, false);
 assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").evidence[0].metric, "bothHalvesBtts");
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").evidence[0].teamSide, "home");
 assert.equal(result.markets.find(row => row.marketKey === "first_half_away_goal").evidence[0].teamSide, "away");
