@@ -87,12 +87,12 @@ function oddsPicksFor(match){
      if(!(total>0))continue;
      const ranked=items.map((item,index)=>({item,probability:items.length>1?implied[index]/total:implied[index]}))
       .sort((a,b)=>b.probability-a.probability);
-     const best=ranked[0];
+     let best=ranked[0];
      const sourceProvider=String(result.sourceProvider||"unknown");
      const sourceBookmaker=String(book.name||book.key||sourceProvider);
      const sourceMarketKey=String(market.key||market.name||"unknown");
      const point=best.item.point;
-     const normalizedName=clean(best.item.name);
+     let normalizedName=clean(best.item.name);
      let selection=best.item.name;
      if(["yes","var","evet"].includes(normalizedName))selection="Var";
      else if(["no","yok","hayir"].includes(normalizedName))selection="Yok";
