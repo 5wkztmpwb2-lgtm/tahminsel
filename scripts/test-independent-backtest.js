@@ -10,6 +10,11 @@ assert.equal(settle("both_halves_btts", "Var/Var", score), true);
 assert.equal(settle("both_halves_btts", "Var/Yok", score), false);
 assert.equal(settle("both_halves_btts", "Yok/Var", score), false);
 assert.equal(settle("both_halves_btts", "Yok/Yok", score), false);
+// Mevcut Tahminsel pazar motorunun canonical yes_no kodlarıyla uyumluluk.
+assert.equal(settle("both_halves_btts", "yes_yes", score), true);
+assert.equal(settle("both_halves_btts", "yes_no", score), false);
+assert.equal(settle("both_halves_btts", "no_yes", score), false);
+assert.equal(settle("both_halves_btts", "no_no", score), false);
 assert.equal(settle("both_halves_btts", "Var/Yok", {
   homeGoals: 2, awayGoals: 1, htHomeGoals: 1, htAwayGoals: 1
 }), true);
