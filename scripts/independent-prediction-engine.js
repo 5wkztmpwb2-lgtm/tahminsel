@@ -65,7 +65,7 @@ const MARKET_DEFINITIONS = [
   { key: "yellow_cards_over_25", label: "Sarı Kart 2.5 Üst", signals: [["home", "yellowOver25"], ["away", "yellowOver25"]], prior: "yellowOver25" },
   { key: "yellow_cards_over_35", label: "Sarı Kart 3.5 Üst", signals: [["home", "yellowOver35"], ["away", "yellowOver35"]], prior: "yellowOver35" },
   { key: "yellow_cards_over_45", label: "Sarı Kart 4.5 Üst", signals: [["home", "yellowOver45"], ["away", "yellowOver45"]], prior: "yellowOver45" },
-  { key: "red_card_yes", label: "Kırmızı Kart Var", signals: [["home", "redCard"], ["away", "redCard"]], prior: "redCard" },
+  { key: "red_card_yes", label: "Kırmızı Kart Var", signals: [["home", "redCard"], ["away", "redCard"]], prior: "redCard", combination: "union" },
   { key: "offsides_over_15", label: "Toplam Ofsayt 1.5 Üst", signals: [["home", "offsidesOver15"], ["away", "offsidesOver15"]], prior: "offsidesOver15" },
   { key: "offsides_over_25", label: "Toplam Ofsayt 2.5 Üst", signals: [["home", "offsidesOver25"], ["away", "offsidesOver25"]], prior: "offsidesOver25" },
   { key: "offsides_over_35", label: "Toplam Ofsayt 3.5 Üst", signals: [["home", "offsidesOver35"], ["away", "offsidesOver35"]], prior: "offsidesOver35" },
@@ -173,7 +173,9 @@ function predictMarkets(feature, options = {}) {
       metric: signal.metric,
       adjustedRate: shrink(signal.raw, prior, config.priorStrength)
     }));
-    const probability = adjusted.reduce((sum, signal) => sum + signal.adjustedRate, 0) / adjusted.length;
+    const probability = definition.combination === "union"
+      ? (1 - adjusted.reduce((remaining, signal) => remaining * (1 - signal.adjustedRate / 100), 1)) * 100
+      : adjusted.reduce((sum, signal) => sum + signal.adjustedRate, 0) / adjusted.length;
     const confidence = confidenceFor(adjusted, prior);
     const enoughSamples = adjusted.every(signal => signal.samples >= config.minSamplesPerSignal);
     return {
