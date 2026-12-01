@@ -34,6 +34,7 @@ assert.equal(settle("six_plus_goals", "Alt 5.5", score), true);
 
 const forecasts = [
   { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
+  { matchId: "m2", market_key: "btts", selection: "Yok", probability: 0.8, createdAt: "2026-01-02T10:00:00Z" },
   { matchId: "m1", market_key: "btts_h1", selection: "Var", probability: 0.7, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "btts_h2", selection: "Var", probability: 0.6, createdAt: "2026-01-01T10:00:00Z" },
   { matchId: "m1", market_key: "totals", selection: "Üst 4.5", probability: 0.75, createdAt: "2026-01-01T10:00:00Z" },
@@ -44,11 +45,16 @@ const results = [{
   homeGoals: 3, awayGoals: 2, htHomeGoals: 1, htAwayGoals: 1
 }];
 const report = evaluate(forecasts, results);
-assert.equal(report.totals.predictions, 4);
+assert.equal(report.totals.predictions, 5);
 assert.equal(report.totals.correct, 4);
-assert.equal(report.markets.btts.predictions, 1);
+assert.equal(report.markets.btts.predictions, 2);
 assert.equal(report.rejected.postKickoff, 1);
 assert.equal(report.markets.btts.accuracy, 100);
+assert.equal(report.markets.btts.positiveEventRate, 50);
+assert.equal(report.markets.btts.selectionBreakdown.positive.predictions, 1);
+assert.equal(report.markets.btts.selectionBreakdown.negative.predictions, 1);
+assert.equal(report.markets.btts.selectionBreakdown.positive.accuracy, 100);
+assert.equal(report.markets.btts.selectionBreakdown.negative.accuracy, 100);
 assert.ok(report.markets.btts.brierScore >= 0);
 assert.ok(report.markets.btts.logLoss >= 0);
 assert.ok(report.markets.btts.baselineBrier >= 0);
