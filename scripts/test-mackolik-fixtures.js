@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {
-  parseMatchRow,parseLivedata,resolveLeague,sameFixture,applyFixtures,dateRange,fetchDate
+  parseMatchRow,parseLivedata,resolveLeague,sameFixture,deduplicateMatchesById,applyFixtures,dateRange,fetchDate
 }=require("./mackolik-fixtures");
 
 function row(overrides={}){
@@ -68,6 +68,26 @@ assert.equal(result.publicArchive.matches.length,1);
 
 assert.equal(sameFixture(baseMatch,{...baseMatch,home:"Fenerbahçe",away:"Galatasaray"}),false,
   "Home/away order must never be reversed.");
+const duplicateIdRows=deduplicateMatchesById([
+ {...baseMatch,id:"mackolik-90001",mackolikId:"90001",sourceProviders:["ESPN"],markets:[{key:"btts"}]},
+ {...baseMatch,id:"mackolik-90001",mackolikId:"90001",status:"FT",completed:true,sourceProviders:["Maçkolik"],markets:[{key:"btts"},{key:"h2h_3_way"}],statistics:{available:true,teamStatistics:[]}}
+]);
+assert.equal(duplicateIdRows.length,1,"Aynı kanonik maç kimliği yalnızca bir kez tutulmalı.");
+assert.equal(duplicateIdRows[0].status,"FT","Yinelenen kayıtlarda güncel maç durumu korunmalı.");
+assert.deepEqual(duplicateIdRows[0].sourceProviders,["ESPN","Maçkolik"],"Birleşen sağlayıcı kaynakları korunmalı.");
+assert.equal(duplicateIdRows[0].markets.length,2,"Daha kapsamlı pazar listesi korunmalı.");
+assert.equal(duplicateIdRows[0].statistics.available,true,"Mevcut istatistikler korunmalı.");
+
+const duplicateLatest=applyFixtures({
+ latest:{matches:[
+  {...baseMatch,id:"mackolik-90001",mackolikId:"90001"},
+  {...baseMatch,id:"mackolik-90001",mackolikId:"90001",sourceProviders:["Maçkolik"]}
+ ],history:[],stats_history:{}},
+ archive:{matches:[]},publicArchive:{matches:[]},rawMatches:[parsed],leagues
+});
+assert.equal(duplicateLatest.latest.matches.filter(item=>item.id==="mackolik-90001").length,1,
+ "Maçkolik senkronu mevcut yinelenen maç kimliklerini temizlemeli.");
+
 const unmapped=applyFixtures({
  latest:{matches:[],history:[],stats_history:{}},
  archive:{matches:[]},publicArchive:{matches:[]},
