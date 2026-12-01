@@ -33,8 +33,8 @@
       .then(response=>response.ok?response.json():null)
       .then(data=>{
         if(data){botPicksData=data;botPicksLoadedAt=Date.now();}
-        else botPicksLoading=false;
-        if(activeMainView==="bot"&&selectedMatch===null)renderMatches();
+        botPicksLoading=false;
+        if(data&&activeMainView==="bot"&&selectedMatch===null)renderMatches();
       })
       .catch(error=>{botPicksLoading=false;console.warn("Bot tahmin paketi yüklenemedi.",error);});
   }
@@ -63,6 +63,13 @@
       return '<button class="match bot-match-card" data-search="'+safe(searchable)+'" onclick="selectMatch(\''+safe(match.id)+'\')"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
     }).join("");
   }
+  function matchTimestamp(match){
+    const timestamp=Date.parse(match&&match.date||"");
+    return Number.isFinite(timestamp)?timestamp:Number.MAX_SAFE_INTEGER;
+  }
+  function sortMatchesByDate(rows){
+    return rows.slice().sort((a,b)=>matchTimestamp(a)-matchTimestamp(b)||String(a.id||"").localeCompare(String(b.id||""),"tr"));
+  }
   function renderLeagueGroups(rows){
     const groups=new Map();
     rows.forEach(match=>{
@@ -72,7 +79,7 @@
       if(!groups.has(key))groups.set(key,{country,league,matches:[]});
       groups.get(key).matches.push(match);
     });
-    return [...groups.values()].sort((a,b)=>Date.parse(a.matches[0]?.date||0)-Date.parse(b.matches[0]?.date||0)).map(group=>
+    return [...groups.values()].map(group=>({...group,matches:sortMatchesByDate(group.matches)})).sort((a,b)=>matchTimestamp(a.matches[0])-matchTimestamp(b.matches[0])||a.country.localeCompare(b.country,"tr")||a.league.localeCompare(b.league,"tr")).map(group=>
       '<section class="bot-league-group"><div class="bot-league-head"><strong>'+safe(group.country)+' · '+safe(group.league)+'</strong><span>'+group.matches.length+' maç</span></div><div class="match-list">'+renderRows(group.matches)+'</div></section>'
     ).join("");
   }
@@ -107,8 +114,8 @@
   function renderMatches(){
     ensureBotPicks();
     const all=getMatches();
-    const live=all.filter(liveMatch).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
-    const upcoming=all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+    const live=sortMatchesByDate(all.filter(liveMatch));
+    const upcoming=sortMatchesByDate(all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)));
     $("rightTitle").textContent="TAHMİN BOTU";
     $("content").innerHTML='<div class="main-view-actions"><button type="button" onclick="openPerformance()">BOT BAŞARI İSTATİSTİKLERİ</button></div><div class="bot-search-toolbar"><input type="search" class="bot-search-input" value="'+safe(botSearchText)+'" placeholder="Lig veya takım ara..." aria-label="Lig veya maç ara" oninput="filterBotMatches(this.value)"><button type="button" class="bot-search-clear" onclick="clearBotSearch()">Temizle</button></div><div class="match-sections"><section class="match-section bot-match-section"><div class="match-section-head"><strong>YAKLAŞAN MAÇLAR</strong><span class="bot-section-count">'+upcoming.length+' maç · saate göre sıralı</span></div>'+(upcoming.length?renderLeagueGroups(upcoming):'<div class="empty">Yaklaşan maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen yaklaşan maç bulunamadı.</div></section><section class="match-section live-match-section bot-match-section"><div class="match-section-head"><strong>CANLI MAÇLAR · MAÇKOLİK</strong><span class="bot-section-count">'+live.length+' canlı maç</span></div>'+(live.length?renderLeagueGroups(live):'<div class="empty">Şu anda Maçkolik kaynaklı canlı maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen canlı maç bulunamadı.</div></section></div><div class="empty bot-search-no-results" hidden>Aramayla eşleşen maç bulunamadı.</div>';
     root.filterBotMatches(botSearchText);
