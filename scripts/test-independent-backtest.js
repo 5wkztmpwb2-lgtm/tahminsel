@@ -41,6 +41,8 @@ const statScore = {
 };
 assert.equal(settle("corners_over_85", "Üst", statScore), true);
 assert.equal(settle("home_shots_on_target_over_45", "Üst", statScore), true);
+assert.equal(settle("home_shots_over_105", "Üst", statScore), true);
+assert.equal(settle("away_shots_over_125", "Üst", statScore), false);
 assert.equal(settle("away_shots_on_target_over_45", "Üst", statScore), false);
 assert.equal(settle("first_half_corners_over_55", "Üst", statScore), true);
 assert.equal(settle("second_half_corners_over_45", "Üst", statScore), true); // İkinci yarı korner sonucu ayrıca doğrulanır.
