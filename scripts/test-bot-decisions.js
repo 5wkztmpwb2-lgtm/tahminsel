@@ -902,6 +902,14 @@ assert.equal(BetRules.identifyMarket({key:"nesine_market_863",name:"Nesine Pazar
 assert.equal(BetRules.identifyMarket({key:"bilyoner_odd_99",name:"Bilyoner Pazarı 99"}),null,"Bilyoner'in jenerik pazar adı tahmin üretmemeli.");
 assert.equal(BetRules.normalizeSelection("2 ve Var","firstHalfCombo"),"2_yes");
 
+assert.deepEqual(BetRules.PROVIDERS,["Nesine","İddaa","Bilyoner","Oley","Misli"],"Beş bahis sağlayıcısı sözlükte tanımlı olmalı.");
+assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"1.Y Sonucu"})?.key,"h2h_3_way_h1","Açık ilk yarı adı genel maç sonucu anahtarını geçersiz kılmalı.");
+assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"2.Y Sonucu"})?.key,"h2h_3_way_h2","Açık ikinci yarı adı genel maç sonucu anahtarını geçersiz kılmalı.");
+assert.equal(BetRules.identifyMarket({key:"correct_score",name:"İlk Yarı Doğru Skor"})?.key,"correct_score_h1","İlk yarı doğru skor genel doğru skor anahtarına karışmamalı.");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals",name:"Ev Sahibi 1. Yarı Altı/Üstü 0.5"})?.key,"first_half_home_goal","Ev sahibi ilk yarı 0.5 gol pazarı doğru tanımlanmalı.");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals",name:"Deplasman 1. Yarı Altı/Üstü 0.5"})?.key,"first_half_away_goal","Deplasman ilk yarı 0.5 gol pazarı doğru tanımlanmalı.");
+
+
 
 const comboCells = [
   {hh:2,ha:1,probability:0.30},
