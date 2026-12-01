@@ -29,6 +29,8 @@
     {key:"first_half_away_goal",name:"İlk Yarı Deplasman Golü",type:"binary",meaning:"Deplasman takımının ilk yarıda en az bir gol atması."},
     {key:"home_team_total_goals",name:"Ev Sahibi Toplam Gol",type:"total",meaning:"Yalnızca ev sahibi takımın normal sürede attığı gol sayısının belirtilen çizgiyle karşılaştırılması."},
     {key:"away_team_total_goals",name:"Deplasman Toplam Gol",type:"total",meaning:"Yalnızca deplasman takımının normal sürede attığı gol sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"first_half_home_total_goals",name:"İlk Yarı Ev Sahibi Gol Alt/Üst",type:"total",meaning:"Yalnızca ev sahibi takımın ilk yarıda attığı gol sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"first_half_away_total_goals",name:"İlk Yarı Deplasman Gol Alt/Üst",type:"total",meaning:"Yalnızca deplasman takımının ilk yarıda attığı gol sayısının belirtilen çizgiyle karşılaştırılması."},
     {key:"most_goals_half",name:"En Çok Gol Atılan Yarı",type:"halfComparison",meaning:"İlk yarı ve ikinci yarıda atılan gol sayıları karşılaştırılır; eşitlik ayrı seçenektir."},
     {key:"first_goal",name:"İlk Golü Atan Takım",type:"firstGoal",meaning:"Maçta ilk golü atan taraf veya maçta gol olmaması seçilir."},
     {key:"odd_even_goals",name:"Toplam Gol Tek/Çift",type:"oddEven",meaning:"Normal sürede atılan toplam gol sayısının tek veya çift olması."}
@@ -123,6 +125,8 @@
     if(/mac sonucu|1x2|full time result/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way");
     if(/cifte sans|double chance/.test(name))return DEFINITIONS.find(x=>x.key==="double_chance");
     if(/karsilikli gol|both teams to score|kg/.test(name))return DEFINITIONS.find(x=>x.key==="btts");
+    if(/ev sahibi.*(1\. yari|ilk yari).*(alt|ust)|ev sahibi.*(alt|ust).*(1\. yari|ilk yari)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_total_goals");
+    if(/deplasman.*(1\. yari|ilk yari).*(alt|ust)|deplasman.*(alt|ust).*(1\. yari|ilk yari)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_total_goals");
     if(/ev sahibi gol|ev\.? gol/.test(name))return DEFINITIONS.find(x=>x.key==="home_team_total_goals");
     if(/deplasman gol|dep\.? gol/.test(name))return DEFINITIONS.find(x=>x.key==="away_team_total_goals");
     if(/1\.y gol|1\. yari gol|ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
