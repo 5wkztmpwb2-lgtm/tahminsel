@@ -425,6 +425,21 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
  const away=teams.find(t=>norm(t.team||t.name||"")===norm(match.away));
  const isTotalLine=Number.isFinite(line)&&(over||under);
  const compare=(actual)=>over?actual>line:under?actual<line:null;
+ // Yarıya özel KG pazarlarını maç geneli KG kontrolünden önce sonuçlandır.
+ if(/bttsfirsthalf|firsthalf.*(btts|karsilikligol)|ilk yari.*(btts|karsilikligol)/.test(label)){
+  if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;
+  const yes=htH>0&&htA>0;
+  return ["var","yes","evet"].includes(selection)?yes:["yok","no","hayir"].includes(selection)?!yes:null;
+ }
+ if(/bttssecondhalf|secondhalf.*(btts|karsilikligol)|ikinci yari.*(btts|karsilikligol)/.test(label)){
+  if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;
+  const yes=hg-htH>0&&ag-htA>0;
+  return ["var","yes","evet"].includes(selection)?yes:["yok","no","hayir"].includes(selection)?!yes:null;
+ }
+ if(/bothhalvesbtts|herikiyari.*(btts|karsilikligol|kg)/.test(label)){
+  const actual=betRules.settleBothHalvesBtts(htH,htA,hg,ag);
+  return actual===null?null:betRules.normalizeSelection(snapshot.selection,"bothHalvesBtts",match)===actual;
+ }
  if(/bothteamstoscore|karsilikligol|btts/.test(label)){
   const yes=hg>0&&ag>0;return ["var","yes","evet"].includes(selection)?yes:["yok","no","hayir"].includes(selection)?!yes:null;
  }
