@@ -11,6 +11,11 @@ const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)
 
 assert.ok(inlineScripts.length > 0, "index.html içinde uygulama JavaScript'i bulunamadı.");
 const navigationSource = fs.readFileSync("scripts/navigation.js", "utf8");
+const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
+assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
+assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/bot-decisions.js"), "Bahis kuralları bot karar motorundan önce yüklenmeli.");
+assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
+
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
 assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
