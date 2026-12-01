@@ -32,7 +32,8 @@ assert.equal(betRules.normalizeSelection("Evet / Evet",bothHalvesRule.type), "ye
 assert.equal(betRules.normalizeSelection("Evet / Hayır",bothHalvesRule.type), "yes_no");
 assert.equal(betRules.normalizeSelection("Hayır / Evet",bothHalvesRule.type), "no_yes");
 assert.equal(betRules.normalizeSelection("Hayır / Hayır",bothHalvesRule.type), "no_no");
-assert.equal(betRules.normalizeSelection("Yok",bothHalvesRule.type), "no_no");
+assert.equal(betRules.normalizeSelection("Yok",bothHalvesRule.type), null);
+assert.equal(betRules.normalizeSelection("Var",bothHalvesRule.type), null);
 assert.match(performanceSource,/candidateSelection="Yok"/);
 
 assert.equal(engine.classify({market:"İlk Yarı/Maç Sonucu",market_key:"odds:nesine_market_90",pick:{selection:"1/1"}}),"iyms");
