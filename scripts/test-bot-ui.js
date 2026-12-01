@@ -114,6 +114,29 @@ assert.ok(
   "İY/MS sürpriz tercihi gerçek oran kartında işaretlenmeli."
 );
 
+
+const modelPreferenceOnly = [{
+  market: "Model · İY/MS",
+  market_key: "halftime_fulltime",
+  pick: null,
+  preferred: { selection: "1/1", modelProbability: 30, rawModelProbability: 30 },
+  valueQualified: false
+}];
+const displayedPreference = ui.findPick(
+  modelPreferenceOnly,
+  { name: "İY/MS", market_key: "halftime_fulltime" },
+  { name: "1/1" }
+);
+assert.ok(displayedPreference, "Oran avantajı olmayan en olası model tercihi bot ekranında görünmeli.");
+assert.equal(displayedPreference.pick.selection, "1/1");
+assert.equal(displayedPreference.valueQualified, false,
+  "Model tercihi gösterilirken kuponluk değer bahsi gibi işaretlenmemeli.");
+assert.equal(
+  ui.findPick(modelPreferenceOnly, { name: "İY/MS", market_key: "halftime_fulltime" }, { name: "2/2" }),
+  null,
+  "Bot yalnızca en olası İY/MS sonucunu işaretlemeli."
+);
+
 const gradeMarket = {
   samples: 30,
   outcomes: [

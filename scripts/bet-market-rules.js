@@ -91,16 +91,35 @@
       return null;
     }
     if(type==="combo"){
-      const aliases={"homehome":"11","homedraw":"1x","homeaway":"12","drawhome":"x1","drawdraw":"xx","drawaway":"x2","awayhome":"21","awaydraw":"2x","awayaway":"22","1/1":"11","1/x":"1x","1/2":"12","x/1":"x1","x/x":"xx","x/2":"x2","2/1":"21","2/x":"2x","2/2":"22"};
-      const canonical=compact.replace(/0/g,"x");
-      return aliases[canonical]||canonical;
+      const tokens=raw.split(/\s*(?:\/|&|\+|-)\s*|\s+ve\s+/).filter(Boolean);
+      const resultSide=token=>{
+        const value=token.replace(/0/g,"x").trim();
+        if(["1","home","ev sahibi"].includes(value)||normalize(match?.home)===value)return "1";
+        if(["x","draw","tie","beraberlik"].includes(value))return "x";
+        if(["2","away","deplasman"].includes(value)||normalize(match?.away)===value)return "2";
+        return null;
+      };
+      if(tokens.length===2){
+        const first=resultSide(tokens[0]),second=resultSide(tokens[1]);
+        return first&&second?first+second:null;
+      }
+      const aliases={"homehome":"11","homedraw":"1x","homeaway":"12","drawhome":"x1","drawdraw":"xx","drawaway":"x2","awayhome":"21","awaydraw":"2x","awayaway":"22","evsahibievsahibi":"11","evsahiberaberlik":"1x","evsahibideplasman":"12","beraberlikevsahibi":"x1","beraberlikberaberlik":"xx","beraberlikdeplasman":"x2","deplasmanevsahibi":"21","deplasmanberaberlik":"2x","deplasmandeplasman":"22"};
+      const canonical=compact.replace(/0/g,"x").replace(/[^a-z0-9]/g,"");
+      return aliases[canonical]||(/^(?:11|1x|12|x1|xx|x2|21|2x|22)$/.test(canonical)?canonical:null);
     }
     if(type==="firstHalfCombo"){
-      const canonicalRaw=raw.replace(/\b0\b/g,"x");
-      const side=canonicalRaw.match(/(^| )(1|x|2|home|draw|away)( |$)/);
-      const yes=/var|yes|evet/.test(raw),no=/yok|no|hayir/.test(raw);
-      if(!side||yes===no)return null;
-      const selected=side[2]==="home"?"1":side[2]==="draw"?"x":side[2]==="away"?"2":side[2];
+      const parts=raw.split(/\s*(?:\/|&|\+)\s*|\s+ve\s+/).filter(Boolean);
+      if(parts.length!==2)return null;
+      const result=parts[0].replace(/^(?:ilk yari|1\.?\s*yari|1\.?\s*y|iy)\s*/,"").replace(/\b0\b/g,"x").trim();
+      const btts=parts[1].trim();
+      const home=normalize(match?.home),away=normalize(match?.away);
+      let selected=null;
+      if(["1","home","ev sahibi"].includes(result)||home===result)selected="1";
+      else if(["x","draw","tie","beraberlik"].includes(result))selected="x";
+      else if(["2","away","deplasman"].includes(result)||away===result)selected="2";
+      const yes=["var","yes","evet","y"].includes(btts);
+      const no=["yok","no","hayir","n"].includes(btts);
+      if(!selected||yes===no)return null;
       return selected+"_"+(yes?"yes":"no");
     }
     if(type==="threeway"){

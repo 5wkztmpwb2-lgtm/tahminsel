@@ -1,6 +1,8 @@
 name: Tahminsel PR Testleri
 
 on:
+  push:
+    branches: [feature/tahminsel-ui-and-performance]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -24,5 +26,7 @@ jobs:
         run: node scripts/test-coupon-engine.js
       - name: Arayüz ve canlı veri kodu sözdizimi testleri
         run: node scripts/test-index.js
+      - name: Yinelenen maç kimliklerini onar
+        run: node scripts/repair-duplicate-fixture-ids.js
       - name: Veri bütünlüğü testleri
         run: node scripts/validate-data.js data

@@ -3408,46 +3408,8 @@ async function loadData() {
 
     // Arşiv ana ekranda indirilmez; Veri Havuzu veya maç ayrıntısında gecikmeli yüklenir.
 
-    try {
-      const oddsResponse = await fetch(
-        "data/market-odds.json",
-        { cache: "no-cache" }
-      );
+    // Provider odds and quota data are loaded only when a match detail is opened.
 
-      if (oddsResponse.ok) {
-        marketOddsData = await oddsResponse.json();
-      }
-    } catch (oddsError) {
-      marketOddsData = { results: [] };
-    }
-
-    // Maç özellikleri ve oyuncu geçmişi yalnızca maç ayrıntısı açıldığında yüklenir.
-
-    try {
-      const availabilityResponse = await fetch(
-        "data/market-availability.json",
-        { cache: "no-cache" }
-      );
-      if (availabilityResponse.ok) {
-        const availabilityData = await availabilityResponse.json();
-        const quota = availabilityData?.quota;
-        if (quota && Number.isFinite(Number(quota.remaining))) {
-          marketOddsData.quota = quota;
-        }
-      }
-    } catch (availabilityError) {
-      console.warn("Pazar kota bilgisi okunamadı.", availabilityError);
-    }
-    try {
-      const bsdResponse = await fetch(
-        "data/bsd-api-health.json",
-        { cache: "no-cache" }
-      );
-      bsdHealthData = bsdResponse.ok ? await bsdResponse.json() : null;
-    } catch (bsdError) {
-      bsdHealthData = null;
-    }
-    refreshQuotaAlert();
     database = {
       ...data,
       matches: Array.isArray(data.matches) ? data.matches : [],
@@ -3455,71 +3417,14 @@ async function loadData() {
       stats_history: {}
     };
 
-    const statsCount = Object.values(database.stats_history)
-      .reduce((total, rows) =>
-        total + (Array.isArray(rows) ? rows.length : 0), 0
-      );
-
     const allMatches = getMatches();
     const upcomingCount = allMatches.filter(match =>
       !isArchivedMatch(match) &&
       !isMatchCompleted(match) &&
       isWithinUpcomingWindow(match)
     ).length;
-    const oddsMatchCount = Array.isArray(marketOddsData.results)
-      ? marketOddsData.results.length
-      : 0;
-
     if ($("fixtureCount")) $("fixtureCount").textContent = upcomingCount;
     if ($("archiveCount")) $("archiveCount").textContent = archiveDatabase.matches?.length || 0;
-    if ($("oddsCount")) $("oddsCount").textContent = oddsMatchCount;
-
-    const bsdStatsVerified = Boolean(
-      bsdHealthData?.historicalMatchCheck?.homeStatsAvailable &&
-      bsdHealthData?.historicalMatchCheck?.awayStatsAvailable
-    );
-    const sourceGrid = $("sourceGrid");
-    if (sourceGrid) {
-      const fixtureStatus = database.matches.length
-        ? "Güncel fikstür verisi yüklendi"
-        : "Fikstür verisi bulunamadı";
-      const statsStatus = bsdStatsVerified
-        ? "Örnek geçmiş maç verisi doğrulandı"
-        : "İstatistik doğrulaması bekleniyor";
-      const providerStats = new Map();
-      for (const row of marketOddsData.results || []) {
-        const provider = String(row.sourceProvider || "").toLowerCase();
-        if (!providerStats.has(provider)) providerStats.set(provider, { matches: 0, selections: 0 });
-        const stats = providerStats.get(provider);
-        stats.matches++;
-        for (const book of row.bookmakers || []) {
-          for (const market of book.markets || []) stats.selections += (market.outcomes || []).length;
-        }
-      }
-      const providerStatus = key => {
-        const stats = providerStats.get(key) || { matches: 0, selections: 0 };
-        return stats.matches
-          ? stats.matches + " maç · " + stats.selections.toLocaleString("tr-TR") + " seçenek"
-          : "Veri bekleniyor";
-      };
-      const oddsStatus = oddsMatchCount
-        ? oddsMatchCount + " maç için gerçek oran verisi"
-        : "Şu anda oranlı maç bulunmuyor";
-      sourceGrid.innerHTML = [
-        ["◉", "Fikstür & sonuçlar", fixtureStatus, database.matches.length > 0],
-        ["⌁", "BSD maç istatistikleri", statsStatus, bsdStatsVerified],
-        ["↗", "Nesine", providerStatus("nesine"), providerStats.has("nesine")],
-        ["↗", "iddaa.com", providerStatus("iddaa"), providerStats.has("iddaa")],
-        ["↗", "Bilyoner", providerStatus("bilyoner"), providerStats.has("bilyoner")],
-        ["↗", "BSD oran ağı", providerStatus("bsd"), providerStats.has("bsd")],
-        ["◎", "Oranlı maç havuzu", oddsStatus, oddsMatchCount > 0]
-      ].map(([icon, title, status, active]) =>
-        '<div class="source-card"><span class="source-icon">' + icon +
-        '</span><div><b>' + safe(title) + '</b><small>' + safe(status) +
-        '</small></div><em class="' + (active ? '' : 'pending') +
-        '"></em></div>'
-      ).join("");
-    }
 
     if ($("loadStatus")) $("loadStatus").textContent = `Veri güncellendi: ${data.updated_at || "bilinmiyor"}`;
 
@@ -3568,11 +3473,11 @@ if ("serviceWorker" in navigator) {
 
 loadData();
 
-setInterval(() => { if (activeMainView === "bot") refreshOddsData(); }, 60000);
+setInterval(() => { if (activeMainView === "bot" && selectedMatch !== null) refreshOddsData(); }, 60000);
 setInterval(() => { if (activeMainView === "coupons") TahminselCouponUI.refresh(); }, 60000);
 setInterval(() => { if (activeMainView === "systemStatus") refreshSystemStatus(); }, 60000);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") { if (activeMainView === "bot") { refreshOddsData(); loadData(); } if (activeMainView === "coupons") TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); }
+  if (document.visibilityState === "visible") { if (activeMainView === "bot") { if (selectedMatch !== null) refreshOddsData(); loadData(); } if (activeMainView === "coupons") TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); }
 });
 setInterval(() => { if (document.visibilityState === "visible" && activeMainView === "bot") loadData(); }, 300000);
 </script>

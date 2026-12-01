@@ -2,6 +2,15 @@ name: Tahminsel Bot Başarı Takibi
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update-bot-performance.js"
+      - "scripts/bet-market-rules.js"
+      - "scripts/bot-decisions.js"
+      - "scripts/coupon-engine.js"
+      - "scripts/generate-coupons.js"
+      - ".github/workflows/bot-performance.yml"
   schedule:
     - cron: "7,22,37,52 * * * *"
 
@@ -27,8 +36,6 @@ jobs:
       - name: Nesine ana bahis pazarlarını 15 dakikada bir yenile
         run: node scripts/nesine-market-odds.js
         continue-on-error: true
-      - name: Yinelenen maç kimliklerini temizle
-        run: node scripts/dedupe-latest-matches.js
       - name: Bot tercihlerini kaydet ve sonuçları işle
         run: node scripts/update-bot-performance.js
       - name: Günlük sistem kuponlarını üret ve sonuçlandır

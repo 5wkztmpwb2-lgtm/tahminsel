@@ -106,40 +106,24 @@ function resolveLeague(match,leagues){
  if(exact)return exact;
  return (leagues||[]).find(item=>normalize(item.country)===country&&(LEAGUE_ALIASES[item.slug]||[]).includes(name))||null;
 }
-function mergeDuplicateMatch(existing,incoming){
- const merged={...existing};
- for(const [key,value] of Object.entries(incoming||{})){
-  if(value===null||value===undefined||value==="")continue;
-  if(key==="sourceProviders"){
-   merged.sourceProviders=[...new Set([...(Array.isArray(existing.sourceProviders)?existing.sourceProviders:existing.sourceProvider?[existing.sourceProvider]:[]),...(Array.isArray(value)?value:[]),...(incoming.sourceProvider?[incoming.sourceProvider]:[])])];
-  }else if(key==="markets"&&Array.isArray(value)){
-   const markets=new Map();
-   for(const item of [...(Array.isArray(existing.markets)?existing.markets:[]),...value]){
-    const marketKey=[item.key||item.name||"",item.point??""].join("|");
-    const previous=markets.get(marketKey);
-    markets.set(marketKey,previous?{...previous,...item,outcomes:Array.isArray(previous.outcomes)||Array.isArray(item.outcomes)?[...(previous.outcomes||[]),...(item.outcomes||[])].filter((row,index,all)=>all.findIndex(other=>String(other.name||other.selection)===String(row.name||row.selection))===index):item}:item);
-   }
-   merged.markets=[...markets.values()];
-  }else if(value&&typeof value==="object"&&!Array.isArray(value)){
-   merged[key]={...(existing[key]&&typeof existing[key]==="object"?existing[key]:{}),...value};
-  }else merged[key]=value;
+function deduplicateMatchesById(rows){
+ const result=[],positions=new Map();
+ for(const item of Array.isArray(rows)?rows:[]){
+  const id=item&&item.mackolikId!==null&&item.mackolikId!==undefined?"mackolik:"+String(item.mackolikId):(item&&item.id!==null&&item.id!==undefined?"id:"+String(item.id):"");
+  if(!id){result.push(item);continue;}
+  if(!positions.has(id)){positions.set(id,result.length);result.push(item);continue;}
+  const index=positions.get(id),previous=result[index];
+  const previousMarkets=Array.isArray(previous.markets)?previous.markets:[];
+  const nextMarkets=Array.isArray(item.markets)?item.markets:[];
+  result[index]={
+   ...previous,...item,
+   sourceProviders:[...new Set([...(previous.sourceProviders||[]),previous.sourceProvider,...(item.sourceProviders||[]),item.sourceProvider].filter(Boolean))],
+   markets:nextMarkets.length>=previousMarkets.length?nextMarkets:previousMarkets,
+   statistics:item.statistics&&item.statistics.available===true?item.statistics:(previous.statistics||item.statistics||null),
+   halfTimeScore:item.halfTimeScore||previous.halfTimeScore||null
+  };
  }
- merged.id=existing.id??incoming.id;
- const providers=[...(Array.isArray(existing.sourceProviders)?existing.sourceProviders:existing.sourceProvider?[existing.sourceProvider]:[]),...(Array.isArray(incoming.sourceProviders)?incoming.sourceProviders:[]),...(incoming.sourceProvider?[incoming.sourceProvider]:[])];
- if(providers.length)merged.sourceProviders=[...new Set(providers)];
- return merged;
-}
-function dedupeMatches(rows){
- const output=[],indexes=new Map();
- for(const row of Array.isArray(rows)?rows:[]){
-  if(!row||typeof row!=="object")continue;
-  const id=row.id!==null&&row.id!==undefined&&String(row.id).trim()?"id:"+String(row.id):"fixture:"+[row.leagueSlug||"",normalize(row.home),normalize(row.away),String(row.date||"").slice(0,10)].join("|");
-  if(indexes.has(id)){
-   const index=indexes.get(id);
-   output[index]=mergeDuplicateMatch(output[index],row);
-  }else{indexes.set(id,output.length);output.push(row);}
- }
- return output;
+ return result;
 }
 function sameFixture(a,b){
  return !!a&&!!b&&a.leagueSlug===b.leagueSlug&&normalize(a.home)===normalize(b.home)&&normalize(a.away)===normalize(b.away)&&Number.isFinite(Date.parse(a.date))&&Number.isFinite(Date.parse(b.date))&&Math.abs(Date.parse(a.date)-Date.parse(b.date))<=4*60*60*1000;
@@ -151,14 +135,15 @@ function mergeFixture(existing,source,league){
 }
 function applyFixtures(args){
  const latest=args.latest,archive=args.archive,publicArchive=args.publicArchive,rawMatches=args.rawMatches,leagues=args.leagues;
- const matches=dedupeMatches(Array.isArray(latest.matches)?latest.matches:[]),archived=dedupeMatches(Array.isArray(archive.matches)?archive.matches:[]),publicRows=dedupeMatches(Array.isArray(publicArchive.matches)?publicArchive.matches:[]);
+ const matches=deduplicateMatchesById(Array.isArray(latest.matches)?latest.matches:[]),archived=Array.isArray(archive.matches)?archive.matches:[],publicRows=Array.isArray(publicArchive.matches)?publicArchive.matches:[];
  let mapped=0,merged=0,added=0,archivedAdded=0;const unmapped=[],completedHistory=[];
  for(const source of rawMatches){
   const league=resolveLeague(source,leagues);
   if(!league){if(unmapped.length<40)unmapped.push({country:source.country,league:source.mackolikLeague});continue;}
   mapped++;
   const normalized={...source,league:league.country+" · "+league.name,leagueName:league.name,leagueSlug:league.slug};
-  const index=matches.findIndex(item=>String(item.id||"")==="mackolik-"+String(source.mackolikId)||sameFixture(item,normalized));
+  const canonicalId="mackolik-"+String(source.mackolikId);
+  const index=matches.findIndex(item=>String(item.mackolikId||"")===String(source.mackolikId)||String(item.id||"")===canonicalId||sameFixture(item,normalized));
   if(index>=0){matches[index]=mergeFixture(matches[index],normalized,league);merged++;}
   else{matches.push({id:"mackolik-"+source.mackolikId,eventId:null,sourceProvider:"Maçkolik",sourceProviders:["Maçkolik"],fixtureSource:"Maçkolik",...normalized,markets:[]});added++;}
   if(source.completed){
@@ -173,7 +158,7 @@ function applyFixtures(args){
    completedHistory.push({leagueSlug:league.slug,date:source.date,home:source.home,away:source.away,ft_home:source.homeScore,ft_away:source.awayScore,ht_home:source.halfTimeHomeScore,ht_away:source.halfTimeAwayScore,source:"Maçkolik"});
   }
  }
- latest.matches=matches;latest.matches_count=matches.length;
+ latest.matches=deduplicateMatchesById(matches);latest.matches_count=latest.matches.length;
  for(const item of completedHistory){
   latest.stats_history=latest.stats_history||{};
   const rows=latest.stats_history[item.leagueSlug]||(latest.stats_history[item.leagueSlug]=[]);
@@ -232,4 +217,4 @@ async function main(){
  console.log("Maçkolik kaynak durumu:",JSON.stringify(health,null,2));return health;
 }
 if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;});
-module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,sameFixture,dedupeMatches,applyFixtures,dateRange,fetchDate,main};
+module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,sameFixture,deduplicateMatchesById,applyFixtures,dateRange,fetchDate,main};
