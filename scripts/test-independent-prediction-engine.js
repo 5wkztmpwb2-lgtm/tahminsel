@@ -109,6 +109,10 @@ for (const key of [
 assert.ok(result.markets.some(row => row.marketKey === "first_half_corners_over_55"));
 assert.ok(result.markets.some(row => row.marketKey === "second_half_corners_over_55"));
 assert.ok(result.markets.some(row => row.marketKey === "cards_over_35"));
+for (const key of [
+  "home_cards_over_05","home_cards_over_15","home_cards_over_25",
+  "away_cards_over_05","away_cards_over_15","away_cards_over_25"
+]) assert.ok(result.markets.some(row => row.marketKey === key));
 assert.ok(result.markets.some(row => row.marketKey === "offsides_over_25"));
 for (const key of [
   "home_offsides_over_05","home_offsides_over_15","home_offsides_over_25",
