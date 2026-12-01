@@ -102,7 +102,13 @@ function resultFor(marketKey, selection, score) {
     home_saves_over_35: [score.homeSaves, 3.5], away_saves_over_15: [score.awaySaves, 1.5],
     away_saves_over_25: [score.awaySaves, 2.5], away_saves_over_35: [score.awaySaves, 3.5],
     saves_over_45: [totalSaves, 4.5], saves_over_55: [totalSaves, 5.5], saves_over_65: [totalSaves, 6.5],
-    throw_ins_over_255: [totalThrowIns, 25.5], throw_ins_over_295: [totalThrowIns, 29.5]
+    throw_ins_over_255: [totalThrowIns, 25.5], throw_ins_over_295: [totalThrowIns, 29.5],
+    home_throw_ins_over_125: [score.homeThrowIns, 12.5],
+    home_throw_ins_over_145: [score.homeThrowIns, 14.5],
+    home_throw_ins_over_165: [score.homeThrowIns, 16.5],
+    away_throw_ins_over_125: [score.awayThrowIns, 12.5],
+    away_throw_ins_over_145: [score.awayThrowIns, 14.5],
+    away_throw_ins_over_165: [score.awayThrowIns, 16.5]
   };
   if (key === "red_card_yes") {
     if (totalRed === null || (!yes && !no)) return null;
