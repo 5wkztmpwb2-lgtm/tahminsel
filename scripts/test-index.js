@@ -273,7 +273,7 @@ assert.ok(html.includes("const shared = homeValues.filter(item => away.has(item.
 assert.ok(html.includes("sortedLeagues.map"), "Lig grupları başlama saatine göre gösterilmeli.");
 
 assert.match(html, /upcoming-day-heading/, "Farklı tarihlerdeki aynı saatli maçlar aynı grupta karışmamalı.");
-assert.match(html, /countryFlag\(group\.country\).*safe\(group\.name\).*safe\(group\.country\)/, "Lig başlığında ülke bayrağı, lig ve ülke adı görünmeli.");
+assert.match(navigationSource, /getLeague\(match\)/, "Maç kartlarında gerçek lig adı gösterilmeli.");
 assert.match(html, /function getLeagueCountryFromName\(value\)/, "Kaynak lig adından ülke ve lig kimliği çıkarılmalı.");
 assert.match(html, /Lig adı doğrulanıyor/, "Bilinmeyen ligler 'Diğer' diye etiketlenmemeli; doğrulama durumu gösterilmeli.");
 assert.match(html, /function getLeague\(match\)[\s\S]*LEAGUE_META\[match\?\.leagueSlug\]/, "Sayısal lig adları merkezi lig kataloğundaki gerçek adla değiştirilmeli.");
