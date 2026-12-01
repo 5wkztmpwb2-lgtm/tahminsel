@@ -1,0 +1,64 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const Engine = require("./new-prediction-engine.js");
+
+const p = Engine.poisson(1.5, 12);
+assert.ok(Math.abs(p.reduce((a, b) => a + b, 0) - 1) < 1e-10);
+assert.ok(p.every(value => value >= 0 && Number.isFinite(value)));
+assert.throws(() => Engine.poisson(-1), /Geçersiz/);
+
+const matrix = Engine.jointMatrix(1.2, 0.9, 10);
+assert.ok(Math.abs(matrix.flat().reduce((a, b) => a + b, 0) - 1) < 1e-10);
+assert.ok(Engine.sumWhere(matrix, (h, a) => h > 0 && a > 0) > 0);
+
+const fixture = {
+  matchId: "test-1",
+  leagueSlug: "eng.1",
+  kickoff: "2026-12-10T18:00:00Z",
+  dataCutoff: "2026-12-10T18:00:00.000Z",
+  homeTeam: "Home FC",
+  awayTeam: "Away FC",
+  leagueBaseline: {
+    matches: 120,
+    averages: { homeGoals: 1.55, awayGoals: 1.2, firstHalfGoals: 1.15, secondHalfGoals: 1.6 }
+  },
+  home: {
+    last10: { matches: 10 },
+    venueLast10: { matches: 8, averages: { gf: 1.9, ga: 0.8, htFor: 0.9, htAgainst: 0.3, secondFor: 1.0, secondAgainst: 0.5 } }
+  },
+  away: {
+    last10: { matches: 10 },
+    venueLast10: { matches: 7, averages: { gf: 1.4, ga: 1.5, htFor: 0.5, htAgainst: 0.7, secondFor: 0.9, secondAgainst: 0.8 } }
+  }
+};
+
+const result = Engine.estimateMatch(fixture);
+assert.equal(result.status, "estimated");
+assert.equal(result.homeTeam, "Home FC");
+assert.equal(result.awayTeam, "Away FC");
+assert.ok(result.expectedGoals.home > result.expectedGoals.away);
+for (const key of Engine.MARKETS) {
+  assert.ok(result.markets[key] >= 0 && result.markets[key] <= 100, key + " yüzde aralığında olmalı");
+}
+assert.ok(result.markets.btts_h1 < 100);
+assert.ok(result.markets.total_goals_6_plus > 0);
+assert.ok(Math.abs(result.markets.both_halves_btts -
+  (result.markets.btts_h1 * result.markets.btts_h2 / 100)) < 0.02);
+
+const lowSample = Engine.estimateMatch({
+  ...fixture,
+  home: { ...fixture.home, venueLast10: { ...fixture.home.venueLast10, matches: 2 } }
+});
+assert.equal(lowSample.status, "insufficient_data");
+assert.deepEqual(lowSample.markets, {});
+
+const noData = Engine.estimateMatch({ homeTeam: "A", awayTeam: "B" });
+assert.equal(noData.status, "insufficient_data");
+
+const document = Engine.run({ generatedAt: "2026-12-02T00:00:00Z", features: { "test-1": fixture } });
+assert.equal(document.fixtureCount, 1);
+assert.equal(document.estimatedCount, 1);
+assert.equal(document.predictions["test-1"].status, "estimated");
+
+console.log("BAŞARILI: bağımsız gol olasılığı motoru testleri geçti.");
