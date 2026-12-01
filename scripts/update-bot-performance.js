@@ -566,7 +566,6 @@ for(const snapshot of file.snapshots){
  snapshot.finalScore=null;snapshot.halfTimeScore=null;reopenedInvalidSettlements++;
 }
 
-const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
 const repairedHistoricalNesineMarketNames=repairNesineSnapshotMarketNames(file.snapshots,oddsData.results||[]);
 const snapshotsBeforeMarketValidation=file.snapshots.length;
 file.snapshots=file.snapshots.filter(snapshot=>{
@@ -579,6 +578,7 @@ file.snapshots=file.snapshots.filter(snapshot=>{
  return Boolean(rule&&betRules.normalizeSelection(snapshot.selection,rule.type,{home:snapshot.home,away:snapshot.away}));
 });
 const filteredUnrecognizedProviderPicks=snapshotsBeforeMarketValidation-file.snapshots.length;
+const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
 const PICK_CUTOFF_MS=0; // Başlamamış tüm maçlarda, başlama saatine bakılmaksızın tercih üret.
 let created=0,settled=0,skippedInsideCutoff=0;
 for(const m of candidateMatches){
