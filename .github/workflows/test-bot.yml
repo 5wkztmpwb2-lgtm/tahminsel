@@ -3,7 +3,7 @@ name: Tahminsel Otomatik Testler
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/tahminsel-ui-and-performance]
     paths:
       - "index.html"
       - "manifest.webmanifest"
