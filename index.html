@@ -568,6 +568,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .system-operation small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
 .system-operation a{color:#9fc2ff;font-size:10px;text-decoration:none;white-space:nowrap}
 .system-operation a:hover{text-decoration:underline}
+.app-main{max-width:1180px;margin:0 auto;padding:22px clamp(12px,3vw,30px) 48px}.main-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:7px;margin:0 0 20px;border:1px solid var(--line);border-radius:15px;background:rgba(8,18,30,.88)}.main-nav-button{min-height:48px;border:1px solid transparent;border-radius:10px;background:transparent;color:#9eb0c6;font-size:11px;font-weight:850;cursor:pointer}.main-nav-button.active{background:rgba(231,199,121,.16);border-color:rgba(231,199,121,.4);color:#f3dfac}.view-heading{display:flex;justify-content:space-between;align-items:center;margin:0 2px 16px}.view-heading h1{font-size:clamp(19px,3vw,27px);margin:5px 0;color:#f0d28b}.legacy-metrics{display:none!important}.match-sections{display:grid;gap:16px}.match-section{padding:14px;border:1px solid var(--line);border-radius:15px;background:rgba(12,23,37,.68)}.match-section-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.match-section-head strong{font-size:11px;letter-spacing:1px;color:#e9d39b}.match-section-head span{font-size:9px;color:var(--muted)}.match-section .match-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:7px}.match-section .match{width:100%;text-align:left;border:1px solid rgba(149,177,211,.13);border-radius:10px;background:rgba(4,12,21,.58);padding:12px;cursor:pointer}.match-section .teams{font-size:12px;font-weight:850;color:#edf4ff}.match-section .meta{font-size:9px;color:#91a4bd;margin-top:6px}.live-match-section .match-section-head strong{color:#72dfb7}@media(max-width:620px){.app-main{padding-top:14px}.main-nav{gap:4px;padding:5px}.main-nav-button{font-size:9px;padding:4px 2px}.match-section{padding:10px}}
 </style>
 </head>
 
@@ -583,65 +584,23 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
   <div class="header-right">
     <span class="live-dot"></span>
     <span class="version">VERİ MERKEZİ AKTİF</span>
-    <button class="install-app" type="button" onclick="openSystemStatus()">SİSTEM DURUMU</button>
-    <button class="install-app" type="button" onclick="openPerformance()">BOT BAŞARI YÜZDESİ</button>
-    <button class="install-app" type="button" onclick="openCoupons()">KUPONLAR</button>
+
+
+
     <button class="install-app" id="installApp" type="button">UYGULAMAYI YÜKLE</button>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-copy">
-      <div class="hero-kicker"><span class="kicker-line"></span> MATCH INTELLIGENCE PLATFORM</div>
-      <h1>Futbolun verisi.<br><span>Kararın arkasındaki güç.</span></h1>
-      <p>Takım performanslarını incele, bahis seçeneklerini ve oranlarını ayrı ayrı değerlendir ve her tahminin sonucunu arşivde takip et.</p>
-      <div class="hero-tags">
-        <span>● <b id="leagueCount">—</b> LİG</span><span>● GERÇEK ORAN VERİSİ</span><span>● KALICI MAÇ ARŞİVİ</span>
-      </div>
-    </div>
-    <div class="hero-emblem" aria-hidden="true">
-      <div class="emblem-ring ring-one"></div>
-      <div class="emblem-ring ring-two"></div>
-      <div class="emblem-core">T</div>
-      <div class="emblem-label">DATA<br>DRIVEN</div>
-    </div>
-    <div class="hero-bottom">
-      <div class="hero-metric"><strong id="fixtureCount">—</strong><span>YAKLAŞAN MAÇ</span></div>
-      <div class="hero-metric"><strong id="archiveCount">—</strong><span>ARŞİVDEKİ MAÇ</span></div>
-      <div class="hero-metric"><strong id="oddsCount">—</strong><span>ORANLI MAÇ</span></div>
-    </div>
-  </section>
-
-  <section class="source-strip" aria-label="Veri kaynaklarının durumu">
-    <div class="source-strip-heading"><span>TAHMİNSEL VERİ AĞI</span><span class="source-strip-live"><i></i> SİSTEM DURUMU</span></div>
-    <div class="source-grid" id="sourceGrid">
-      <div class="source-card"><span class="source-icon">◉</span><div><b>Fikstür & sonuçlar</b><small>Veri bekleniyor</small></div><em class="source-pulse"></em></div>
-      <div class="source-card"><span class="source-icon">⌁</span><div><b>Maç istatistikleri</b><small>Kontrol ediliyor</small></div><em class="source-pulse"></em></div>
-      <div class="source-card"><span class="source-icon">↗</span><div><b>Gerçek bahis oranları</b><small>Veri bekleniyor</small></div><em class="source-pulse"></em></div>
-    </div>
-    <p class="source-note">Yalnızca kaynakların sunduğu gerçek bahis seçenekleri ve oranları gösterilir.</p>
-  </section>
-
-  <div id="quotaAlert" class="quota-alert" role="status" aria-live="polite"></div>
-
-  <div class="layout">
-    <section class="panel">
-      <div class="panel-title">LİGLER</div>
-      <div id="leagueList" class="league-list">
-        <div class="empty">Ligler yükleniyor...</div>
-      </div>
-      <div id="loadStatus" class="status">Veriler bekleniyor...</div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-title" id="rightTitle">MAÇLAR</div>
-      <div id="content">
-        <div class="empty">Maç verisi bekleniyor...</div>
-      </div>
-    </section>
-  </div>
+<main class="app-main">
+<nav class="main-nav" aria-label="Tahminsel ana menü">
+<button class="main-nav-button active" data-view="bot" onclick="openMainView('bot')">◈ Tahmin Botu</button>
+<button class="main-nav-button" data-view="coupons" onclick="openMainView('coupons')">▣ Hazır Kuponlar</button>
+<button class="main-nav-button" data-view="systemStatus" onclick="openMainView('systemStatus')">⌘ Sistem Durumu</button>
+<button class="main-nav-button" data-view="dataPool" onclick="openMainView('dataPool')">▤ Veri Havuzu</button>
+</nav>
+<div class="view-heading"><h1 id="rightTitle">TAHMİN BOTU</h1><span>● CANLI VERİ</span></div>
+<div id="content"><div class="empty">Maç verisi yükleniyor...</div></div>
+<div class="legacy-metrics"><span id="leagueCount">0</span><span id="fixtureCount">0</span><span id="archiveCount">0</span><span id="oddsCount">0</span><div id="sourceGrid"></div><div id="quotaAlert"></div><div id="loadStatus"></div></div>
 </main>
 <script src="scripts/bot-decisions.js"></script>
 <script src="scripts/bot-ui.js"></script>
@@ -671,7 +630,7 @@ let statsHistoryTeamIndex = null;
 let statsHistoryTeamIndexSource = null;
 let archiveTeamHistoryIndex = null;
 let archiveTeamHistoryIndexSource = null;
-let activeMainView = "matches";
+let activeMainView = "bot";
 let selectedLeague = null;
 let selectedMatch = null;
 let selectedCategory = "Tümü";
