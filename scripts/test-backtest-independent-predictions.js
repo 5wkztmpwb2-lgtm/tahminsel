@@ -62,7 +62,7 @@ const report = runHistoricalBacktest({
   minSamplesPerSignal: 1,
   minLeaguePriorSamples: 2
 });
-assert.equal(report.modelVersion, "independent-multimarket-engine-0.9.0-team-sot");
+assert.equal(report.modelVersion, "independent-multimarket-engine-1.0.0-team-stats");
 assert.equal(report.coverage.historicalMatches, rows.length);
 assert.ok(report.coverage.forecasts > 0);
 assert.ok(report.overall.totals.predictions > 0);
