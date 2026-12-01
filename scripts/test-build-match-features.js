@@ -24,7 +24,15 @@ const raw = {
   home_corners_1h: 3,
   away_corners_1h: 1,
   home_corners_2h: 4,
-  away_corners_2h: 3
+  away_corners_2h: 3,
+  home_shots: 20, away_shots: 12,
+  home_target: 6, away_target: 3,
+  home_fouls: 10, away_fouls: 14,
+  home_yellow: 2, away_yellow: 2,
+  home_red: 0, away_red: 0,
+  home_offsides: 2, away_offsides: 1,
+  home_saves: 4, away_saves: 3,
+  home_throwins: 15, away_throwins: 16
 };
 const row = metricRow(raw);
 const homeRecord = toTeamRecord(row, true);
@@ -45,6 +53,17 @@ assert.equal(homeRecord.cleanSheet, false);
 assert.equal(homeRecord.firstHalfOver05, true);
 assert.equal(homeRecord.secondHalfOver05, true);
 assert.equal(homeRecord.cornersOver75, true);
+assert.equal(homeRecord.cornersOver105, true);
+assert.equal(homeRecord.shotsOver255, true);
+assert.equal(homeRecord.targetOver85, true);
+assert.equal(homeRecord.foulsOver215, true);
+assert.equal(homeRecord.cardsOver35, true);
+assert.equal(homeRecord.redCard, false);
+assert.equal(homeRecord.offsidesOver25, true);
+assert.equal(homeRecord.savesOver65, true);
+assert.equal(homeRecord.throwInsOver295, true);
+assert.equal(homeRecord.cornersForOver45, true);
+assert.equal(awayRecord.cornersAgainstOver45, true);
 assert.equal(awayRecord.gf, 1);
 assert.equal(awayRecord.cornersAgainst, 7);
 
