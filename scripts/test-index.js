@@ -153,7 +153,7 @@ assert.match(html, /OYUNCU SON SEÇİMLERİ/, "Oyuncu seçimleri bot sekmesinde 
 assert.doesNotMatch(html, /Yüzdeler yalnızca yeterli kadro|probabilityLabel = hasProbability|Yüzde hesaplanmadı/, "Bot seçim ekranında oyuncu yüzdeleri ve açıklama metni bulunmamalı.");
 
 assert.match(navigationSource, /YAKLAŞAN MAÇLAR/, "Yeni ana ekran yaklaşan maçlar sekmesiyle açılmalı.");
-assert.match(html, /SİSTEM DURUMU[\s\S]*TAHMİN BOTU[\s\S]*HAZIR KUPONLAR[\s\S]*VERİ HAVUZU/i, "Ana navigasyon dört sade sekmeden oluşmalı.");
+assert.match(html, /Sistem Durumu[\s\S]*Tahmin Botu[\s\S]*Hazır Kuponlar[\s\S]*Veri Havuzu/, "Ana navigasyon dört sade sekmeden oluşmalı.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
 assert.match(html, /data\/bsd-api-health\.json/, "BSD doğrulama raporu arayüze bağlanmıyor.");
