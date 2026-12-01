@@ -956,11 +956,11 @@ const probabilityPriorityMarket = {
   }))
 };
 const compositeDecision = Bot.analyzeMarkets([probabilityPriorityMarket])[0];
-assert.equal(compositeDecision.pick.selection, "1 ve Var",
-  "İY sonucu + KG birleşik pazarında en yüksek model olasılığı seçilmeli; yüksek oran tek başına deplasman sonucunu öne geçirmemeli.");
-assert.equal(compositeDecision.pick.rawModelProbability, 30);
-assert.equal(compositeDecision.valueQualified, false,
-  "En olası seçim değer eşiğini karşılamıyorsa değer bahsi olarak işaretlenmemeli.");
+assert.equal(compositeDecision.preferred.selection, "1 ve Var",
+  "İY sonucu + KG birleşik pazarında en yüksek model olasılığı tercih edilmeli; yüksek oran tek başına deplasman sonucunu öne geçirmemeli.");
+assert.equal(compositeDecision.preferred.rawModelProbability, 30);
+assert.equal(compositeDecision.pick, null,
+  "En olası seçim değer eşiğini karşılamıyorsa kuponluk tercih olarak işaretlenmemeli.");
 
 {
 const htftProbabilities = [30, 15, 10, 10, 10, 8, 7, 5, 5];
@@ -979,9 +979,11 @@ const htftMarket = {
   }))
 };
 const htftDecision = Bot.analyzeMarkets([htftMarket])[0];
-assert.equal(htftDecision.pick.selection, "1/1",
+assert.equal(htftDecision.preferred.selection, "1/1",
   "İY/MS pazarında yüksek oranlı 2/2, modelin en olası 1/1 tahmininin önüne geçmemeli.");
-assert.equal(htftDecision.pick.rawModelProbability, 30);
+assert.equal(htftDecision.preferred.rawModelProbability, 30);
+assert.equal(htftDecision.pick, null,
+  "İY/MS en olası sonucu oran eşiğini geçmiyorsa kupon seçimi olarak sunulmamalı.");
 }
 
 
