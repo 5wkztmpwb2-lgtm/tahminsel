@@ -36,7 +36,7 @@ assert.equal(betRules.normalizeSelection("Yok",bothHalvesRule.type), null);
 assert.equal(betRules.normalizeSelection("Var",bothHalvesRule.type), null);
 assert.equal(betRules.settleBothHalvesBtts(1,1,2,2), "yes_yes");
 assert.equal(betRules.settleBothHalvesBtts(1,0,2,1), "no_yes");
-assert.equal(betRules.settleBothHalvesBtts(0,0,1,1), "no_no");
+assert.equal(betRules.settleBothHalvesBtts(0,0,0,0), "no_no");
 assert.equal(betRules.settleBothHalvesBtts(1,1,1,2), "yes_no");
 assert.equal(betRules.settleBothHalvesBtts(null,1,2,2), null);
 assert.match(performanceSource,/candidateSelection="Yok"/);
