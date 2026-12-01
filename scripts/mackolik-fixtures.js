@@ -109,7 +109,7 @@ function resolveLeague(match,leagues){
 function deduplicateMatchesById(rows){
  const result=[],positions=new Map();
  for(const item of Array.isArray(rows)?rows:[]){
-  const id=item&&item.id!==null&&item.id!==undefined?String(item.id):"";
+  const id=item&&item.mackolikId!==null&&item.mackolikId!==undefined?"mackolik:"+String(item.mackolikId):(item&&item.id!==null&&item.id!==undefined?"id:"+String(item.id):"");
   if(!id){result.push(item);continue;}
   if(!positions.has(id)){positions.set(id,result.length);result.push(item);continue;}
   const index=positions.get(id),previous=result[index];
