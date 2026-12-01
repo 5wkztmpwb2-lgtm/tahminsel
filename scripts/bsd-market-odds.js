@@ -83,7 +83,7 @@ function normalizeOutcome(rawOutcome, key, match, row = {}) {
   const compact = value.replace(/\s/g, "");
   const home = ["home", "home win", "1", "local", "casa", "domicile", "heim", "equipo local", "squadra di casa"].includes(value);
   const away = ["away", "away win", "2", "visitor", "visiting", "visitante", "ospite", "trasferta", "auswaerts", "equipo visitante"].includes(value);
-  const draw = ["draw", "tie", "x", "empate", "pareggio", "nul", "remis", "unentschieden"].includes(value);
+  const draw = ["draw", "tie", "x", "0", "empate", "pareggio", "nul", "remis", "unentschieden"].includes(value);
 
   // Translate common selection words even when the provider market is unknown.
   if (["over", "more than", "mas de", "oltre", "piu di", "piu", "superior", "acima de", "uber", "plus", "above", "sopra"].includes(value)) return "Üst";
