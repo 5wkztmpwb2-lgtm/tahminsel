@@ -81,7 +81,7 @@ jobs:
       - name: Bot tercihlerini ve başarı sonuçlarını oyuncu verileriyle yenile
         run: node scripts/update-bot-performance.js
 
-      - name: Yayın öncesi veri bütünlüğü doğrulaması
+      - name: Yinelenen maç kimliklerini onar\n        run: node scripts/repair-duplicate-fixture-ids.js\n      - name: Yayın öncesi veri bütünlüğü doğrulaması
         run: node scripts/validate-data.js data
 
       - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
