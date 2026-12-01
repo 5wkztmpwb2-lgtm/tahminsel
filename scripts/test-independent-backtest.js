@@ -43,10 +43,13 @@ const forecasts = [
 const results = [{
   matchId: "m1", status: "finished", kickoff: "2026-01-01T12:00:00Z",
   homeGoals: 3, awayGoals: 2, htHomeGoals: 1, htAwayGoals: 1
+}, {
+  matchId: "m2", status: "finished", kickoff: "2026-01-02T12:00:00Z",
+  homeGoals: 0, awayGoals: 0, htHomeGoals: 0, htAwayGoals: 0
 }];
 const report = evaluate(forecasts, results);
 assert.equal(report.totals.predictions, 5);
-assert.equal(report.totals.correct, 4);
+assert.equal(report.totals.correct, 5);
 assert.equal(report.markets.btts.predictions, 2);
 assert.equal(report.rejected.postKickoff, 1);
 assert.equal(report.markets.btts.accuracy, 100);
@@ -59,5 +62,5 @@ assert.ok(report.markets.btts.brierScore >= 0);
 assert.ok(report.markets.btts.logLoss >= 0);
 assert.ok(report.markets.btts.baselineBrier >= 0);
 assert.equal(report.markets.btts.calibrationBins.length, 1);
-assert.equal(report.markets.btts.calibrationBins[0].predictions, 1);
+assert.equal(report.markets.btts.calibrationBins[0].predictions, 2);
 console.log("Bağımsız geriye dönük test başarılı.");
