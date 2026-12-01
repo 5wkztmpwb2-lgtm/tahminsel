@@ -106,6 +106,41 @@ function resolveLeague(match,leagues){
  if(exact)return exact;
  return (leagues||[]).find(item=>normalize(item.country)===country&&(LEAGUE_ALIASES[item.slug]||[]).includes(name))||null;
 }
+function mergeDuplicateMatch(existing,incoming){
+ const merged={...existing};
+ for(const [key,value] of Object.entries(incoming||{})){
+  if(value===null||value===undefined||value==="")continue;
+  if(key==="sourceProviders"){
+   merged.sourceProviders=[...new Set([...(Array.isArray(existing.sourceProviders)?existing.sourceProviders:existing.sourceProvider?[existing.sourceProvider]:[]),...(Array.isArray(value)?value:[]),...(incoming.sourceProvider?[incoming.sourceProvider]:[])])];
+  }else if(key==="markets"&&Array.isArray(value)){
+   const markets=new Map();
+   for(const item of [...(Array.isArray(existing.markets)?existing.markets:[]),...value]){
+    const marketKey=[item.key||item.name||"",item.point??""].join("|");
+    const previous=markets.get(marketKey);
+    markets.set(marketKey,previous?{...previous,...item,outcomes:Array.isArray(previous.outcomes)||Array.isArray(item.outcomes)?[...(previous.outcomes||[]),...(item.outcomes||[])].filter((row,index,all)=>all.findIndex(other=>String(other.name||other.selection)===String(row.name||row.selection))===index):item}:item);
+   }
+   merged.markets=[...markets.values()];
+  }else if(value&&typeof value==="object"&&!Array.isArray(value)){
+   merged[key]={...(existing[key]&&typeof existing[key]==="object"?existing[key]:{}),...value};
+  }else merged[key]=value;
+ }
+ merged.id=existing.id??incoming.id;
+ const providers=[...(Array.isArray(existing.sourceProviders)?existing.sourceProviders:existing.sourceProvider?[existing.sourceProvider]:[]),...(Array.isArray(incoming.sourceProviders)?incoming.sourceProviders:[]),...(incoming.sourceProvider?[incoming.sourceProvider]:[])];
+ if(providers.length)merged.sourceProviders=[...new Set(providers)];
+ return merged;
+}
+function dedupeMatches(rows){
+ const output=[],indexes=new Map();
+ for(const row of Array.isArray(rows)?rows:[]){
+  if(!row||typeof row!=="object")continue;
+  const id=row.id!==null&&row.id!==undefined&&String(row.id).trim()?"id:"+String(row.id):"fixture:"+[row.leagueSlug||"",normalize(row.home),normalize(row.away),String(row.date||"").slice(0,10)].join("|");
+  if(indexes.has(id)){
+   const index=indexes.get(id);
+   output[index]=mergeDuplicateMatch(output[index],row);
+  }else{indexes.set(id,output.length);output.push(row);}
+ }
+ return output;
+}
 function deduplicateMatchesById(rows){
  const result=[],positions=new Map();
  for(const item of Array.isArray(rows)?rows:[]){
@@ -217,4 +252,4 @@ async function main(){
  console.log("Maçkolik kaynak durumu:",JSON.stringify(health,null,2));return health;
 }
 if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;});
-module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,sameFixture,deduplicateMatchesById,applyFixtures,dateRange,fetchDate,main};
+module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,sameFixture,dedupeMatches,mergeDuplicateMatch,deduplicateMatchesById,applyFixtures,dateRange,fetchDate,main};
