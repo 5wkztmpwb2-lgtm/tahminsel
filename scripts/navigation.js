@@ -27,7 +27,7 @@
     return fetch("data/bot-performance-summary.json",{cache:"no-cache"}).then(response=>response.ok?response.json():null).then(data=>{if(data){botPerformanceData=data;botPerformanceData.loadedAt=Date.now();}});
   }
   function ensureBotPicks(){
-    if(botPicksLoadedAt||botPicksLoading)return;
+    if(botPicksLoading||(botPicksLoadedAt&&Date.now()-botPicksLoadedAt<5*60*1000))return;
     botPicksLoading=true;
     fetch("data/bot-picks.json",{cache:"no-cache"})
       .then(response=>response.ok?response.json():null)
