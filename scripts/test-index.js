@@ -44,7 +44,8 @@ for (const [index, source] of inlineScripts.entries()) {
   );
 }
 
-assert.match(html, /data\/match-archive-lite\.json/, "Hafif arşiv istemciye yüklenmiyor.");
+assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Hafif arşiv yalnızca gerektiğinde yüklenmeli.");
+assert.doesNotMatch(html, /const archiveResponse = await fetch\(/, "Büyük arşiv ana ekran başlangıcında indirilmemeli.");
 const healthReport = fs.readFileSync("scripts/report-data-health.js", "utf8");
 assert.match(healthReport, /statsHistoryCoverage/, "Sezonluk istatistik kapsamı arşiv istatistiklerinden ayrı raporlanmıyor.");
 assert.match(healthReport, /halfTimeScore/, "Devre skoru veri kapsamı ölçülmüyor.");
