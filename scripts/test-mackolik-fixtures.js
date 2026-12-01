@@ -77,6 +77,14 @@ assert.equal(duplicateIdRows[0].status,"FT","Yinelenen kayıtlarda güncel maç 
 assert.deepEqual(duplicateIdRows[0].sourceProviders,["ESPN","Maçkolik"],"Birleşen sağlayıcı kaynakları korunmalı.");
 assert.equal(duplicateIdRows[0].markets.length,2,"Daha kapsamlı pazar listesi korunmalı.");
 assert.equal(duplicateIdRows[0].statistics.available,true,"Mevcut istatistikler korunmalı.");
+const duplicateSourceRows=deduplicateMatchesById([
+ {...baseMatch,id:"espn-event-1",mackolikId:"90001",sourceProvider:"ESPN"},
+ {...baseMatch,id:"mackolik-90001",mackolikId:"90001",sourceProvider:"Maçkolik",completed:true,status:"FT"}
+]);
+assert.equal(duplicateSourceRows.length,1,
+ "Farklı sağlayıcı kimlikleri aynı Maçkolik maç kimliğine bağlanıyorsa tek kayıt kalmalı.");
+assert.equal(duplicateSourceRows[0].id,"mackolik-90001",
+ "Maçkolik eşleşmesi sonrası kanonik kaynak kimliği korunmalı.");
 
 const duplicateLatest=applyFixtures({
  latest:{matches:[
