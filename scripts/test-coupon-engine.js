@@ -12,7 +12,7 @@ assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime","X/2
 const halftimeFulltimeSelections = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
 for (const selection of halftimeFulltimeSelections) assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime",selection)), "iyms", "Missing HT/FT: "+selection);
 assert.equal(engine.classify(decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var")), "first_half_btts");
-assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var")), "both_halves_btts");
+assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var/Var")), "both_halves_btts");
 assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1","Diğer")), "first_half_other");
 assert.equal(engine.classify(decision("İlk Yarı Gol Var 1","first_half_goal_yes_home","Var")), "first_half_goal_1_2");
 assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Üst 5.5"),point:5.5}), "over_six_goals");
@@ -26,8 +26,10 @@ assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
 assert.match(performanceSource,/modelType === "iyms"/);
 assert.match(performanceSource,/Number\(row\.point\) === 0/);
 assert.match(performanceSource,/isBothHalvesBtts/);
+assert.match(performanceSource,/write\("bot-picks\.json"/);
+assert.match(performanceSource,/upcomingPicksByMatch/);
 assert.match(performanceSource,/hayirhayir/);
-assert.match(performanceSource,/candidateSelection="Yok"/);
+assert.match(performanceSource,/candidateSelection="Yok\/Yok"/);
 
 assert.equal(engine.classify({market:"İlk Yarı/Maç Sonucu",market_key:"odds:nesine_market_90",pick:{selection:"1/1"}}),"iyms");
 assert.equal(engine.classify({market:"1. Yarı Karşılıklı Gol",market_key:"odds:btts",pick:{selection:"Var"}}),"first_half_btts");
