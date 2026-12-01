@@ -207,11 +207,11 @@
     if(/kale vurusu/.test(name))return DEFINITIONS.find(x=>x.key==="total_goal_kicks");
     if(/kurtaris/.test(name))return DEFINITIONS.find(x=>x.key==="goalkeeper_saves");
     if(/penalti/.test(name))return DEFINITIONS.find(x=>x.key==="penalty_awarded");
-    const byName=DEFINITIONS.find(item=>normalize(item.name)===name);
-    if(byName)return byName;
     const byKey=DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key));
     if(byKey)return byKey;
     if(!name)return null;
+    const byName=DEFINITIONS.find(item=>normalize(item.name)===name);
+    if(byName)return byName;
     if(/mac sonu dogru skor|dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score");
     if(/mac sonucu|1x2|full time result/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way");
     if(/cifte sans|double chance/.test(name))return DEFINITIONS.find(x=>x.key==="double_chance");
