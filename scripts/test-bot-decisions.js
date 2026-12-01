@@ -657,8 +657,6 @@ assert.equal(htftDecision.pick.rawModelProbability, 40);
 assert.equal(htftDecision.pick.surpriseCandidate, false);
 assert.equal(htftDecision.valueQualified, false,
   "En olası İY/MS tercihi değer eşiğini karşılamıyorsa değer bahsi olarak işaretlenmemeli.");
-}
-
 
 assert.equal(BetRules.identifyMarket({key:"nesine_market_863",name:"Nesine Pazarı 863"}), null,
   "Tanımı çözülemeyen sağlayıcı pazarına tahmin izni verilmemeli.");
