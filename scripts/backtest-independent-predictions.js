@@ -79,14 +79,7 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
   return { fixtures, matchFixtures, results };
 }
 
-function runHistoricalBacktest(options = {}) {
-  const latest = options.latest || readJson("latest.json", { stats_history: {} });
-  const archive = options.archive || readJson("match-archive.json", { matches: [] });
-  const dataset = historicalDataset(latest, archive);
-  const featureDocument = buildFeatures({
-    stats_history: latest.stats_history || {},
-    matches: dataset.matchFixtures
-  }, archive);
+function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeaguePriorSamples) {
   const resultById = new Map(dataset.results.map(row => [row.matchId, row]));
   const forecasts = [];
   const rejected = {
@@ -96,7 +89,6 @@ function runHistoricalBacktest(options = {}) {
     insufficientSamples: 0,
     neutralProbability: 0
   };
-  const minSamplesPerSignal = options.minSamplesPerSignal ?? 3;
 
   for (const fixture of dataset.matchFixtures) {
     const feature = featureDocument.features[String(fixture.id)];
@@ -109,10 +101,7 @@ function runHistoricalBacktest(options = {}) {
       rejected.missingHalfTimeResult++;
       continue;
     }
-    const prediction = predictMarkets(feature, {
-      minSamplesPerSignal,
-      minLeaguePriorSamples: options.minLeaguePriorSamples ?? 20
-    });
+    const prediction = predictMarkets(feature, { minSamplesPerSignal, minLeaguePriorSamples });
     if (prediction.status !== "ready") {
       rejected.invalidPrediction++;
       continue;
@@ -146,31 +135,69 @@ function runHistoricalBacktest(options = {}) {
     }
   }
 
-  const report = evaluate(forecasts, dataset.results);
+  const overall = evaluate(forecasts, dataset.results);
   const leagues = [...new Set(dataset.results.map(row => row.leagueSlug))];
   const byLeague = {};
   for (const league of leagues) {
-    const leagueForecasts = forecasts.filter(row => row.leagueSlug === league);
-    const leagueResults = dataset.results.filter(row => row.leagueSlug === league);
-    byLeague[league] = evaluate(leagueForecasts, leagueResults);
+    byLeague[league] = evaluate(
+      forecasts.filter(row => row.leagueSlug === league),
+      dataset.results.filter(row => row.leagueSlug === league)
+    );
   }
+  const postKickoffForecasts = forecasts.filter(row =>
+    Date.parse(row.createdAt) >= Date.parse(row.kickoff)
+  ).length;
   return {
-    generatedAt: new Date().toISOString(),
-    modelVersion: MODEL_VERSION,
-    methodology: "Exact independent prediction engine replay; each historical fixture receives only strictly earlier same-league history; no odds or post-kickoff data.",
-    configuration: { minSamplesPerSignal, minLeaguePriorSamples: options.minLeaguePriorSamples ?? 20 },
-    coverage: {
-      historicalMatches: dataset.fixtures.length,
-      fixturesWithFeatures: Object.keys(featureDocument.features).length,
-      forecasts: forecasts.length,
-      leagues: leagues.length
-    },
+    configuration: { minSamplesPerSignal, minLeaguePriorSamples },
+    coverage: { forecasts: forecasts.length, leagues: leagues.length },
     rejected,
-    overall: report,
+    audit: {
+      forecastsCreatedBeforeKickoff: forecasts.length - postKickoffForecasts,
+      postKickoffForecasts
+    },
+    overall,
     byLeague
   };
 }
 
+function runHistoricalBacktest(options = {}) {
+  const latest = options.latest || readJson("latest.json", { stats_history: {} });
+  const archive = options.archive || readJson("match-archive.json", { matches: [] });
+  const dataset = historicalDataset(latest, archive);
+  const featureDocument = buildFeatures({
+    stats_history: latest.stats_history || {},
+    matches: dataset.matchFixtures
+  }, archive);
+  const minLeaguePriorSamples = options.minLeaguePriorSamples ?? 20;
+  const sampleScenarios = options.sampleScenarios ||
+    (options.minSamplesPerSignal !== undefined ? [options.minSamplesPerSignal] : [3, 5, 10]);
+  const scenarios = {};
+  for (const minSamplesPerSignal of sampleScenarios) {
+    scenarios[String(minSamplesPerSignal)] = evaluateScenario(
+      dataset, featureDocument, minSamplesPerSignal, minLeaguePriorSamples
+    );
+  }
+  const primaryKey = String(options.minSamplesPerSignal ?? sampleScenarios[0] ?? 3);
+  const primary = scenarios[primaryKey] || Object.values(scenarios)[0];
+  const leagues = [...new Set(dataset.results.map(row => row.leagueSlug))];
+  return {
+    generatedAt: new Date().toISOString(),
+    modelVersion: MODEL_VERSION,
+    methodology: "Exact independent prediction engine replay; each historical fixture receives only strictly earlier same-league history; no odds or post-kickoff data.",
+    configuration: { primaryMinSamplesPerSignal: Number(primaryKey), minLeaguePriorSamples, sampleScenarios },
+    coverage: {
+      historicalMatches: dataset.fixtures.length,
+      fixturesWithFeatures: Object.keys(featureDocument.features).length,
+      forecasts: primary?.coverage.forecasts || 0,
+      leagues: leagues.length
+    },
+    rejected: primary?.rejected || {},
+    audit: primary?.audit || { forecastsCreatedBeforeKickoff: 0, postKickoffForecasts: 0 },
+    overall: primary?.overall || evaluate([], []),
+    byLeague: primary?.byLeague || {},
+    scenarios
+  };
+}
 function readJson(file, fallback) {
   const fullPath = path.join(DATA_DIR, file);
   return fs.existsSync(fullPath) ? JSON.parse(fs.readFileSync(fullPath, "utf8")) : fallback;
