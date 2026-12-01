@@ -104,10 +104,13 @@ function resolveLeague(match,leagues){
  const rawCountry=normalize(match.country),country=normalizeCountry(match.country),name=normalize(match.mackolikLeague);
  const competitionSlug=({
   "uefachampionsleague":"uefa.champions",
+  "uefasampiyonlarligi":"uefa.champions",
   "uefachampionsleaguephase":"uefa.champions",
   "uefaeuropaleague":"uefa.europa",
+  "uefaavrupligi":"uefa.europa",
   "uefaeuropaleaguephase":"uefa.europa",
   "uefaeuropaconferenceleague":"uefa.europa.conf",
+  "uefakonferansligi":"uefa.europa.conf",
   "uefaeuropaconferenceleaguephase":"uefa.europa.conf"
  })[rawCountry];
  if(competitionSlug){
