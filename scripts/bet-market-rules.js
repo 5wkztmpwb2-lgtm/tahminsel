@@ -176,6 +176,19 @@
       probability
     }));
   }
+  function bothHalvesBttsOutcomes(cells){
+    const totals={yes_yes:0,yes_no:0,no_yes:0,no_no:0};
+    for(const cell of Array.isArray(cells)?cells:[]){
+      const hh=Number(cell.hh),ha=Number(cell.ha),sh=Number(cell.sh),sa=Number(cell.sa),p=Number(cell.p);
+      if([hh,ha,sh,sa,p].some(value=>!Number.isFinite(value))||p<0)continue;
+      const first=hh>0&&ha>0,second=sh>0&&sa>0;
+      totals[(first?"yes":"no")+"_"+(second?"yes":"no")]+=p;
+    }
+    return Object.entries(totals).map(([key,probability])=>({
+      name:({yes_yes:"Var/Var",yes_no:"Var/Yok",no_yes:"Yok/Var",no_no:"Yok/Yok"})[key],
+      probability
+    }));
+  }
   function settleBothHalvesBtts(halfHome,halfAway,fullHome,fullAway){
     const raw=[halfHome,halfAway,fullHome,fullAway];
     if(raw.some(value=>value===null||value===undefined||value===""))return null;
@@ -189,5 +202,5 @@
     const rule=identifyMarket(market);
     return rule?rule.meaning+" Seçim: "+String(selection||"—")+".":"Bahis tanımı doğrulanamadı; otomatik tahmin üretilmemeli.";
   }
-  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,buildFirstHalfComboOutcomes,settleBothHalvesBtts,description};
+  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,description};
 });
