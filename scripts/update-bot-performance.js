@@ -740,6 +740,31 @@ const marketStats=[...performanceGroups.values()].map(group=>({
  ...group,
  accuracy:group.correct+group.wrong?Number((group.correct*100/(group.correct+group.wrong)).toFixed(2)):null
 })).sort((a,b)=>b.total-a.total||String(a.market).localeCompare(String(b.market),"tr"));
+const upcomingPicksByMatch=new Map();
+const upcomingPicksCutoff=Date.now();
+for(const row of file.snapshots){
+ const kickoffMs=Date.parse(row.kickoff||"");
+ if(row.status!=="pending"||!row.matchId||!Number.isFinite(kickoffMs)||kickoffMs<upcomingPicksCutoff||kickoffMs>upcomingPicksCutoff+30*24*60*60*1000)continue;
+ const rule=betRules.identifyMarket({key:String(row.settlementMarketKey||row.marketKey||"").replace(/^odds:/,""),name:row.market});
+ if(!rule||!betRules.normalizeSelection(row.selection,rule.type,{home:row.home,away:row.away}))continue;
+ const key=String(row.matchId);
+ if(!upcomingPicksByMatch.has(key))upcomingPicksByMatch.set(key,[]);
+ upcomingPicksByMatch.get(key).push(row);
+}
+const botPicks=[...upcomingPicksByMatch.entries()].flatMap(([matchId,rows])=>rows
+ .sort((a,b)=>{
+  const aModel=String(a.probabilitySource||"").includes("Tahminsel istatistik modeli")?1:0;
+  const bModel=String(b.probabilitySource||"").includes("Tahminsel istatistik modeli")?1:0;
+  return bModel-aModel||Number(b.probability||0)-Number(a.probability||0)||String(a.market||"").localeCompare(String(b.market||""),"tr");
+ })
+ .slice(0,3)
+ .map(row=>({
+  matchId,home:row.home,away:row.away,kickoff:row.kickoff,league:row.league||"",
+  marketKey:row.marketKey,settlementMarketKey:row.settlementMarketKey||row.marketKey,
+  market:row.market,point:row.point??null,selection:row.selection,probability:row.probability,
+  odds:row.odds??null,sourceProvider:row.sourceProvider||"Tahminsel",
+  probabilitySource:row.probabilitySource||null,status:row.status
+ })));
 const recent=[...file.snapshots].sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,80).map(row=>({
  matchId:row.matchId,home:row.home,away:row.away,marketKey:row.marketKey,market:row.market,
  point:row.point??null,description:row.description||null,selection:row.selection,
@@ -782,8 +807,10 @@ console.log("MAÇ SONU EŞLEŞTİRME TEŞHİSİ", JSON.stringify({
 }));
 console.log("TAHMİNSEL MODEL-ORAN EŞLEŞTİRME TEŞHİSİ", JSON.stringify(couponMappingDiagnostics));
 write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent,matchReviews});
+write("bot-picks.json",{version:1,generatedAt:new Date().toISOString(),matchCount:upcomingPicksByMatch.size,picks:botPicks});
 write("bot-performance.json",file);
 console.log("ANLAMI DOĞRULANMAYAN SAĞLAYICI TAHMİNLERİ FİLTRELENDİ:",filteredUnrecognizedProviderPicks);
+console.log("YAKLAŞAN MAÇ BOT TAHMİNLERİ:",JSON.stringify({matches:upcomingPicksByMatch.size,picks:botPicks.length}));
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
 
