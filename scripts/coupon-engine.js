@@ -49,7 +49,7 @@
       return /^[1x2]\s+ve\s+(var|yok|yes|no)$/.test(selection) ? "first_half_result_btts" : null;
     }
     if (
-      /model both halves btts|both halves btts|her iki yarida karsilikli gol|her iki yari kg|1\.? yari ve 2\.? yari(da)? karsilikli gol|1\.? yari ve 2\.? yari da karsilikli gol olur/.test(source)
+      /model both halves btts|both halves btts|both teams to score in both halves|both halves both teams|her iki yarida karsilikli gol|her iki yari kg|1\.? yari ve 2\.? yari(da)? karsilikli gol|1\.? yari ve 2\.? yari da karsilikli gol olur/.test(source)
     ) {
       return /^(var|yes|evet|yok|no|hayir)\s*\/\s*(var|yes|evet|yok|no|hayir)$/.test(selection)
         ? "both_halves_btts" : null;
