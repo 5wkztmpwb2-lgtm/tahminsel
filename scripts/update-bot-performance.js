@@ -11,7 +11,7 @@ const oddsData=read("market-odds.json",{results:[]});
 const playerInsights=read("player-insights.json",{matches:{},teams:{}});
 const MODEL_VERSION="all-markets-v3";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
-const { matchKey: botPickMatchKey, uniqueRowsForMatch } = require("./bot-pick-output.js");
+const { hasRealOdds, matchKey: botPickMatchKey, uniqueRowsForMatch } = require("./bot-pick-output.js");
 const { picksForMatchReview } = require("./match-review.js");
 const { isCompletedMatchForSettlement } = require("./match-settlement.js");
 const couponEngine = require("./coupon-engine.js");
@@ -746,7 +746,7 @@ const upcomingPicksByMatch=new Map();
 const {date:todayDate,start:todayStart,end:tomorrowStart}=getIstanbulDayWindow();
 for(const row of file.snapshots){
  const kickoffMs=Date.parse(row.kickoff||"");
- if(row.status!=="pending"||!row.matchId||!Number.isFinite(kickoffMs)||kickoffMs<todayStart||kickoffMs>=tomorrowStart)continue;
+ if(row.status!=="pending"||!row.matchId||!Number.isFinite(kickoffMs)||kickoffMs<todayStart||kickoffMs>=tomorrowStart||!hasRealOdds(row))continue;
  const rule=betRules.identifyMarket({key:String(row.settlementMarketKey||row.marketKey||"").replace(/^odds:/,""),name:row.market});
  if(!rule||!betRules.normalizeSelection(row.selection,rule.type,{home:row.home,away:row.away}))continue;
  const key=botPickMatchKey(row);
