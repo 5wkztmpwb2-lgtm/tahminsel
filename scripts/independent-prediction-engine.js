@@ -3,7 +3,7 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-multimarket-engine-1.3.0-team-markets";
+const MODEL_VERSION = "independent-multimarket-engine-1.4.0-team-shots";
 
 // Thresholds refitted from the blended-rate engine: first 70% chronological
 // training data; final 30% held out. Markets without positive lift stay disabled.
@@ -20,6 +20,8 @@ const POSITIVE_THRESHOLDS = Object.freeze({
   home_corners_over_25: 91.0, home_corners_over_35: 79.2, home_corners_over_45: 67.1,
   away_corners_over_25: 90.7, away_corners_over_35: 78.1, away_corners_over_45: 65.7,
   shots_over_215: 92.7, shots_over_235: 85.4, shots_over_255: 74.5,
+  home_shots_over_85: null, home_shots_over_105: null, home_shots_over_125: null,
+  away_shots_over_85: null, away_shots_over_105: null, away_shots_over_125: null,
   shots_on_target_over_75: null, shots_on_target_over_85: 71.1, shots_on_target_over_95: 61.7,
   home_shots_on_target_over_25: null, home_shots_on_target_over_35: null, home_shots_on_target_over_45: null,
   away_shots_on_target_over_25: null, away_shots_on_target_over_35: null, away_shots_on_target_over_45: null,
