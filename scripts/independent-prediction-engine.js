@@ -20,7 +20,7 @@ function validRate(value) {
   return Number.isFinite(n) && n >= 0 && n <= 100 ? n : null;
 }
 
-function getRate(profile, metric) {
+function getRate(profile, metric, minimumSamples = 3) {
   if (!profile) return null;
   const sources = [
     profile.venueLast10,
@@ -28,14 +28,16 @@ function getRate(profile, metric) {
     profile.last5,
     profile.last15
   ];
+  let best = null;
   for (const source of sources) {
     const rate = validRate(source?.rates?.[metric]);
     const samples = Number(source?.rateSamples?.[metric] || 0);
-    if (rate !== null && Number.isFinite(samples) && samples > 0) {
-      return { rate, samples, windowMatches: Number(source.matches || 0) };
-    }
+    if (rate === null || !Number.isFinite(samples) || samples <= 0) continue;
+    const candidate = { rate, samples, windowMatches: Number(source.matches || 0) };
+    if (!best || candidate.samples > best.samples) best = candidate;
+    if (candidate.samples >= minimumSamples) return candidate;
   }
-  return null;
+  return best;
 }
 
 function getLeaguePrior(feature, metric, minimum) {
@@ -91,7 +93,7 @@ function predictMarkets(feature, options = {}) {
     const signals = definition.signals.map(([team, metric]) => ({
       team,
       metric,
-      raw: getRate(feature[team], metric)
+      raw: getRate(feature[team], metric, config.minSamplesPerSignal)
     }));
     if (signals.some(signal => !signal.raw)) {
       return {
