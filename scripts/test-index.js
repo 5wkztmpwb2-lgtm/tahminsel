@@ -25,6 +25,8 @@ assert.ok(navigationSource.includes("function ensureDetailData"), "Maç detay ve
 assert.ok(navigationSource.includes('fetch("data/bot-picks.json"'), "Ana ekran performans özeti yerine hafif tahmin paketini yüklemeli.");
 assert.doesNotThrow(() => JSON.parse(fs.readFileSync("data/bot-picks.json","utf8")), "Hafif bot tahmin dosyası geçerli JSON olmalı.");
 assert.ok(navigationSource.includes("function picksForMatch"), "Yaklaşan maç kartlarında bot tahminleri gösterilmeli.");
+const performanceUpdaterSource = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
+assert.match(performanceUpdaterSource, /write\("bot-picks\.json"/, "Ana ekran için hafif bot tahmin paketi üretilmeli.");
 assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
 assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
