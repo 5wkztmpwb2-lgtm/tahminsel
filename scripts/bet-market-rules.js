@@ -45,7 +45,8 @@
     "alternate_totals_corners":["alternate_totals_corners"],"alternate_totals_cards":["alternate_totals_cards"],
     "correct_score":["correct_score"],"correct_score_h1":["correct_score_h1"],
     "both_halves_btts":["both_halves_btts"],"first_half_result_btts":["first_half_result_btts"],
-    "first_half_home_goal":["first_half_home_goal"],"first_half_away_goal":["first_half_away_goal"],
+    "first_half_home_goal":["first_half_home_goal","first_half_goal_home","first_half_goal_yes_home"],
+    "first_half_away_goal":["first_half_away_goal","first_half_goal_away","first_half_goal_yes_away"],
     "home_team_total_goals":["home_team_total_goals"],"away_team_total_goals":["away_team_total_goals"],
     "first_half_home_total_goals":["first_half_home_total_goals"],"first_half_away_total_goals":["first_half_away_total_goals"],
     "most_goals_half":["most_goals_half"],"first_goal":["first_goal"],"odd_even_goals":["odd_even_goals"]
@@ -136,6 +137,8 @@
     if(/ilk yari mac sonucu|1\.y sonucu|1\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
     if(/ilk yari karsilikli gol|ilk yari kg|1\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
     if(/ikinci yari karsilikli gol|ikinci yari kg|2\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
+    if(/ilk yari gol var 1|first half goal.*home|first half home goal/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
+    if(/ilk yari gol var 2|first half goal.*away|first half away goal/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
     if(/ev sahibi.*(1\. yari|ilk yari).*0\.5/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
     if(/deplasman.*(1\. yari|ilk yari).*0\.5/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
     if(/en cok gol/.test(name))return DEFINITIONS.find(x=>x.key==="most_goals_half");
