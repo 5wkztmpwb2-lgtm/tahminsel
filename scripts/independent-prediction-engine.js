@@ -171,6 +171,9 @@ function getRate(profile, metric, minimumSamples = 3) {
 function getAverage(profile, metric, minimumSamples = 3) {
   if (!profile) return null;
   const sources = [
+    { key: "venueLast10", weight: 0.5 },
+    { key: "last5", weight: 0.3 },
+    { key: "last10", weight: 0.2 }
   ];
   const usable = sources.map(source => {
     const summary = profile[source.key];
