@@ -123,6 +123,10 @@ for (const key of [
 ]) assert.ok(result.markets.some(row => row.marketKey === key));
 assert.ok(result.markets.some(row => row.marketKey === "shots_over_235"));
 assert.ok(result.markets.some(row => row.marketKey === "throw_ins_over_255"));
+for (const key of [
+  "home_throw_ins_over_125","home_throw_ins_over_145","home_throw_ins_over_165",
+  "away_throw_ins_over_125","away_throw_ins_over_145","away_throw_ins_over_165"
+]) assert.ok(result.markets.some(row => row.marketKey === key));
 assert.equal(result.markets.find(row => row.marketKey === "red_card_yes").probability, 19);
 for (const market of result.markets) {
   assert.ok(market.probability >= 0 && market.probability <= 100);
