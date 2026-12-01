@@ -966,3 +966,10 @@ assert.match(performanceScript,/normalizeSelection\(candidateSelection, recogniz
 
 assert.equal(BetRules.normalizeSelection("ÇŞ X-2", "doublechance", match), "x2", "Çifte şans X-2 doğru eşlenmeli.");
 assert.equal(BetRules.normalizeSelection("ÇŞ 1-2", "doublechance", match), "12", "Çifte şans 1-2 doğru eşlenmeli.");
+
+
+assert.equal(BetRules.identifyMarket({key:"btts",name:"1. Yarı Karşılıklı Gol"})?.key,"btts_h1","İlk yarı KG adı sağlayıcının genel BTTS anahtarından önce gelmeli.");
+assert.equal(BetRules.identifyMarket({key:"btts",name:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur"})?.key,"both_halves_btts");
+assert.equal(BetRules.identifyMarket({key:"h2h_3_way",name:"1. Yarı / Maç Sonucu"})?.key,"halftime_fulltime","İY/MS, genel maç sonucu anahtarına indirgenmemeli.");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals",name:"Ev Sahibi 1. Yarı Altı/Üstü 0.5"})?.key,"first_half_home_goal");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals",name:"Deplasman 1. Yarı Altı/Üstü 0.5"})?.key,"first_half_away_goal");
