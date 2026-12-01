@@ -31,4 +31,10 @@ jobs:
           node --check scripts/new-prediction-engine.js
           node --check scripts/run-new-prediction-engine.js
       - name: Shadow run on existing historical features
-        run: node scripts/run-new-prediction-engine.js
+        run: |
+          if [ -f data/match-features.json ]; then
+            node scripts/run-new-prediction-engine.js
+          else
+            echo "SKIPPED: data/match-features.json is generated locally and is not committed to the repository."
+            echo "Unit tests and syntax checks still validate the isolated engine."
+          fi
