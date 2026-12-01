@@ -5,7 +5,7 @@
 // strictly before the target kickoff. This is a genuine walk-forward replay.
 const fs = require("node:fs");
 const path = require("node:path");
-const { buildFeatures, dateValue, normalizeTeam } = require("./build-match-features.js");
+const { buildFeatures, dateValue, normalizeTeam, loadMatchPoolRows } = require("./build-match-features.js");
 const { predictMarkets, MODEL_VERSION } = require("./independent-prediction-engine.js");
 const { evaluate } = require("./independent-backtest.js");
 
@@ -337,11 +337,18 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
 function runHistoricalBacktest(options = {}) {
   const latest = options.latest || readJson("latest.json", { stats_history: {} });
   const archive = options.archive || readJson("match-archive.json", { matches: [] });
-  const dataset = historicalDataset(latest, archive);
+  const matchPoolRows = Array.isArray(options.matchPoolRows)
+    ? options.matchPoolRows
+    : options.latest ? [] : loadMatchPoolRows();
+  const expandedArchive = {
+    ...archive,
+    matches: [...(archive.matches || []), ...matchPoolRows]
+  };
+  const dataset = historicalDataset(latest, expandedArchive);
   const featureDocument = buildFeatures({
     stats_history: latest.stats_history || {},
     matches: dataset.matchFixtures
-  }, archive);
+  }, expandedArchive, []);
   const minLeaguePriorSamples = options.minLeaguePriorSamples ?? 20;
   const sampleScenarios = options.sampleScenarios ||
     (options.minSamplesPerSignal !== undefined ? [options.minSamplesPerSignal] : [3, 5, 10]);
