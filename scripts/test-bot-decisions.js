@@ -457,9 +457,8 @@ for (const [name, key, yes] of [
     [],
     match
   );
-  assert.equal(halfBtts.length, 1);
-  assert.equal(halfBtts[0].market_key, key);
-  assert.ok(Bot.analyzeMarkets(halfBtts)[0].pick);
+  assert.equal(halfBtts.length, 0, name + " için sağlayıcı oranı yoksa seçim üretilmemeli.");
+  assert.equal(Bot.analyzeMarkets(halfBtts).length, 0);
 }
 
 for (const [marketKey, name, selection] of [
