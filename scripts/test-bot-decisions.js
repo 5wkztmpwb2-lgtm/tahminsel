@@ -981,11 +981,11 @@ const htftMarket = {
   }))
 };
 const htftDecision = Bot.analyzeMarkets([htftMarket])[0];
-assert.equal(htftDecision.preferred.selection, "1/1",
+assert.equal(htftDecision.pick.selection, "1/1",
   "İY/MS pazarında yüksek oranlı 2/2, modelin en olası 1/1 tahmininin önüne geçmemeli.");
-assert.equal(htftDecision.preferred.rawModelProbability, 30);
-assert.equal(htftDecision.pick, null,
-  "İY/MS en olası sonucu oran eşiğini geçmiyorsa kupon seçimi olarak sunulmamalı.");
+assert.equal(htftDecision.pick.rawModelProbability, 30);
+assert.equal(htftDecision.valueQualified, false,
+  "İY/MS en olası sonucu oran eşiğini geçmiyorsa değer bahsi olarak işaretlenmemeli.");
 }
 
 
