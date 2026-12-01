@@ -41,7 +41,6 @@ const statMetrics = {
   foulsOver255: 45,
   foulsForOver85: 75, foulsForOver105: 60, foulsForOver125: 45,
   cardsForOver05: 85, cardsForOver15: 70, cardsForOver25: 55,
-  yellowForOver05: 75, yellowForOver15: 60, yellowForOver25: 45,
   yellowForOver05: 85, yellowForOver15: 70, yellowForOver25: 55,
   cardsOver25: 70,
   cardsOver35: 55,
@@ -120,10 +119,6 @@ for (const key of [
   "away_yellow_cards_over_05","away_yellow_cards_over_15","away_yellow_cards_over_25"
 ]) assert.ok(result.markets.some(row => row.marketKey === key));
 for (const key of [
-  "home_yellow_cards_over_05","home_yellow_cards_over_15","home_yellow_cards_over_25",
-  "away_yellow_cards_over_05","away_yellow_cards_over_15","away_yellow_cards_over_25"
-]) assert.ok(result.markets.some(row => row.marketKey === key));
-for (const key of [
   "home_cards_over_05","home_cards_over_15","home_cards_over_25",
   "away_cards_over_05","away_cards_over_15","away_cards_over_25"
 ]) assert.ok(result.markets.some(row => row.marketKey === key));
@@ -181,7 +176,7 @@ assert.equal(result.markets.find(row => row.marketKey === "first_half_away_goal"
 assert.ok(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents);
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents.defensiveMatchupWeight, 0);
 assert.ok(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents.attackVsDefenseProbability > 0);
-assert.equal(result.modelVersion, "independent-multimarket-engine-1.4.0-team-shots");
+assert.equal(result.modelVersion, "independent-multimarket-engine-1.5.0-team-yellow");
 assert.equal(result.markets.find(row => row.marketKey === "six_plus_goals").positiveEligible, false);
 assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").evidence[0].metric, "bothHalvesBtts");
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").evidence[0].teamSide, "home");
