@@ -921,19 +921,19 @@ const comboCells = [
 ];
 const comboOutcomes = BetRules.buildFirstHalfComboOutcomes(comboCells);
 assert.equal(comboOutcomes.length,6);
-assert.equal(comboOutcomes.find(item=>item.name==="1 ve Var").probability,0.30);
-assert.equal(comboOutcomes.find(item=>item.name==="1 ve Yok").probability,0.20);
-assert.equal(comboOutcomes.find(item=>item.name==="X ve Yok").probability,0.10);
-assert.equal(comboOutcomes.find(item=>item.name==="X ve Var").probability,0.10);
-assert.equal(comboOutcomes.find(item=>item.name==="2 ve Yok").probability,0.20);
-assert.equal(comboOutcomes.find(item=>item.name==="2 ve Var").probability,0.10);
+assert.equal(comboOutcomes.find(item=>item.name==="1 ve Var").p,0.30);
+assert.equal(comboOutcomes.find(item=>item.name==="1 ve Yok").p,0.20);
+assert.equal(comboOutcomes.find(item=>item.name==="X ve Yok").p,0.10);
+assert.equal(comboOutcomes.find(item=>item.name==="X ve Var").p,0.10);
+assert.equal(comboOutcomes.find(item=>item.name==="2 ve Yok").p,0.20);
+assert.equal(comboOutcomes.find(item=>item.name==="2 ve Var").p,0.10);
 const compositeModel = [{
   category:"İlk Yarı",
   name:"Model · İlk Yarı Sonucu ve Karşılıklı Gol",
   market_key:"first_half_result_btts",
   outcomeCount:6,
   samples:30,
-  outcomes:comboOutcomes.map(item=>({name:item.name,model_probability:item.probability*100}))
+  outcomes:comboOutcomes.map(item=>({name:item.name,model_probability:item.p*100}))
 }];
 const compositeOdds = {
   results:[{sourceProvider:"Nesine",league:"eng.1",match:"Arsenal - Manchester City",bookmakers:[{
