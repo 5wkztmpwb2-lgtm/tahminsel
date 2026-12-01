@@ -173,7 +173,7 @@
     }
     return Object.entries(totals).map(([key,probability])=>({
       name:key.replace("_yes"," ve Var").replace("_no"," ve Yok").replace(/^x /,"X ").replace(/^x ve/,"X ve"),
-      probability
+      p:probability
     }));
   }
   function bothHalvesBttsOutcomes(cells){
