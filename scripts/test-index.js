@@ -10,6 +10,17 @@ const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)
   .filter(source => source.trim());
 
 assert.ok(inlineScripts.length > 0, "index.html içinde uygulama JavaScript'i bulunamadı.");
+const navigationSource = fs.readFileSync("scripts/navigation.js", "utf8");
+assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
+assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
+assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
+assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
+assert.ok(navigationSource.includes("function liveMatch"), "Maçkolik canlı maçları ayrı sınıflandırılmalı.");
+assert.ok(navigationSource.includes("function ensureDetailData"), "Maç detay verileri gecikmeli yüklenmeli.");
+const liveSyncSource = fs.readFileSync("scripts/mackolik-live.js", "utf8");
+assert.doesNotThrow(() => new vm.Script(liveSyncSource), "Maçkolik canlı senkron kodunda sözdizimi hatası var.");
+const liveWorkflowSource = fs.readFileSync(".github/workflows/mackolik-live.yml", "utf8");
+assert.ok(liveWorkflowSource.includes('cron: "*/5 * * * *"'), "Maçkolik canlı verileri beş dakikada bir güncellenmeli.");
 
 for (const [index, source] of inlineScripts.entries()) {
   assert.doesNotThrow(
@@ -19,7 +30,6 @@ for (const [index, source] of inlineScripts.entries()) {
 }
 
 assert.match(html, /data\/match-archive-lite\.json/, "Hafif arşiv istemciye yüklenmiyor.");
-assert.match(html, /archiveDatabaseLoadedAt >= 15 \* 60 \* 1000/, "Hafif arşiv 24 saatlik inceleme penceresini güncel tutmak için 15 dakikada bir yenilenmeli.");
 const healthReport = fs.readFileSync("scripts/report-data-health.js", "utf8");
 assert.match(healthReport, /statsHistoryCoverage/, "Sezonluk istatistik kapsamı arşiv istatistiklerinden ayrı raporlanmıyor.");
 assert.match(healthReport, /halfTimeScore/, "Devre skoru veri kapsamı ölçülmüyor.");
