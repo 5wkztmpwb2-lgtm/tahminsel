@@ -1,6 +1,9 @@
 name: Independent Bot Backtest
 
 on:
+  push:
+    branches:
+      - experiment/independent-backtest-engine
   workflow_dispatch:
 
 permissions:
