@@ -14,6 +14,7 @@ const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
 const { picksForMatchReview } = require("./match-review.js");
 const { isCompletedMatchForSettlement } = require("./match-settlement.js");
 const couponEngine = require("./coupon-engine.js");
+const betRules = require("./bet-market-rules.js");
 const couponMappingDiagnostics = { matches: 0, modelPicks: {}, providerRows: {}, sameTypeRows: {}, matchedRows: {}, unmatchedExamples: [] };
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
 if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
@@ -111,6 +112,10 @@ function oddsPicksFor(match){
      if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(normalizedName))selection="Var";
      else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(normalizedName))selection="Yok";
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
+     const recognizedRule = betRules.identifyMarket({ key: sourceMarketKey, name: marketName });
+     if (!recognizedRule) continue;
+     const normalizedSelection = betRules.normalizeSelection(selection, recognizedRule.type, match);
+     if (!normalizedSelection) continue;
      const outputRow = {
       marketKey:"odds:"+sourceMarketKey,
       settlementMarketKey:sourceMarketKey,
@@ -152,6 +157,7 @@ function oddsPicksFor(match){
        pick:{selection:candidateSelection}
       });
       if (!candidateType || candidateType === "first_half_other") continue;
+      if (!betRules.normalizeSelection(candidateSelection, recognizedRule.type, match)) continue;
       output.push({
        ...outputRow,
        selection:candidateSelection,
@@ -163,7 +169,7 @@ function oddsPicksFor(match){
      }
      const firstHalfCorrectScore = /correctscoreh1|ilkyaridogruskor|ilkyaridigerskor|firsthalfcorrectscore/.test(clean(sourceMarketKey+" "+marketName));
      const otherOutcome = firstHalfCorrectScore ? ranked.find(entry => ["diger","other"].includes(clean(entry.item.name))) : null;
-     if (otherOutcome) {
+     if (otherOutcome && betRules.normalizeSelection(String(otherOutcome.item.name), recognizedRule.type, match)) {
       output.push({
        ...outputRow,
        selection: String(otherOutcome.item.name),
