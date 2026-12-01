@@ -62,14 +62,15 @@ const picksStart = source.indexOf("function picksFor(match,feature,rows,insights
 const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
 assert.ok(picksStart >= 0 && picksEnd > picksStart, "picksFor source block must exist");
 const dist = { n:10, cells:[{hh:2,ha:1,sh:2,sa:1,p:.7},{hh:0,ha:0,sh:1,sa:0,p:.3}] };
-const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","couponMappingDiagnostics","return (" + source.slice(picksStart,picksEnd) + ");")(
+const picksFor = new Function("distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","couponMappingDiagnostics","betRules","return (" + source.slice(picksStart,picksEnd) + ");")(
   () => dist,
   () => [],
   oddsPicksFor,
   couponEngine,
   norm,
   () => "Orta",
-  couponMappingDiagnostics
+  couponMappingDiagnostics,
+  betRules
 );
 const matchPicks = picksFor({id:"m1",home:"Home",away:"Away",date:kickoff},null,[],null);
 const modelProviderPicks = matchPicks.filter(row =>
