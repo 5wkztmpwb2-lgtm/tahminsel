@@ -9,10 +9,10 @@ const MODEL_VERSION = "independent-goal-engine-0.2.0";
 // First-half BTTS is intentionally disabled: it did not beat the holdout base rate.
 const POSITIVE_THRESHOLDS = Object.freeze({
   btts_h1: null,
-  btts_h2: 41.9,
-  both_halves_btts: 16.1,
+  btts_h2: 46.0,
+  both_halves_btts: 16.3,
   first_half_home_goal: 63.3,
-  first_half_away_goal: 58.7,
+  first_half_away_goal: 62.8,
   six_plus_goals: 16.3
 });
 const DEFAULTS = { minSamplesPerSignal: 3, priorStrength: 6, minLeaguePriorSamples: 20 };
