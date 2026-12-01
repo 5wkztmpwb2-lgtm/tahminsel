@@ -173,9 +173,11 @@ assert.match(html, /class="app-header"/, "Yeni stadyum temalı uygulama başlı�
 assert.match(html, /class="main-nav"/, "Yeni sekmeli ana navigasyon yüklenmiyor.");
 assert.match(html, /id="leagueCount"/, "Lig sayısı merkezi lig listesinden dinamik gösterilmiyor.");
 assert.match(html, /id="sourceGrid"/, "Veri kaynakları durum paneli bulunamadı.");
-assert.match(html, /data\/bsd-api-health\.json/, "BSD doğrulama raporu arayüze bağlanmıyor.");
-assert.match(html, /providerStatus\("bilyoner"\)/, "Bilyoner bahis kaynağı durum panelinde gösterilmeli.");
-assert.match(html, /Örnek geçmiş maç verisi doğrulandı/, "BSD istatistik doğrulama durumu gösterilmiyor.");
+assert.match(html, /async function refreshSystemStatus\(\)/, "Sistem Durumu sekmesi güncel sağlık verisini yüklemeli.");
+assert.match(html, /data\/system-status\.json\?ts=/, "Sistem durumu eski önbelleğe takılmadan yenilenmeli.");
+assert.match(html, /systemStatusData\.sources/, "Veri sağlayıcılarının sağlık bilgisi sistem durumu ekranında gösterilmeli.");
+assert.match(html, /systemStatusData\.operations/, "Otomasyon geçmişi sistem durumu ekranında gösterilmeli.");
+assert.doesNotMatch(html, /data\/bsd-api-health\.json|providerStatus\("bilyoner"\)|Örnek geçmiş maç verisi doğrulandı/, "Eski, kullanılmayan BSD sağlayıcı paneli ana arayüzde tutulmamalı.");
 assert.match(html, /function getRecentTeamForm\(rows, team, limit = 5\)/, "Takımların son beş maç formu hesaplanmıyor.");
 assert.match(html, /SON 5 MAÇ · TAKIM FORMU/, "Maç detayında son beş maç form paneli gösterilmiyor.");
 assert.match(html, /form\.wins/, "Takım formu galibiyet sayısını hesaplamıyor.");
