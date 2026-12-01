@@ -458,7 +458,7 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
   {test:/card|kart/,patterns:[/totalcards/,/^cards$/],name:"cards"},
   {test:/offside|ofsayt/,patterns:[/offsides/],name:"offsides"},
   {test:/throwin|tac/,patterns:[/throwins/],name:"throwIns"},
-  {test:/goalkick/,patterns:[/goalkicks/],name:"goalKicks"},
+  {test:/goalkick|kalevurus/,patterns:[/goalkicks/],name:"goalKicks"},
   {test:/save|kurtaris/,patterns:[/saves/],name:"saves"}
  ];
  const definition=statDefinitions.find(item=>item.test.test(label));
