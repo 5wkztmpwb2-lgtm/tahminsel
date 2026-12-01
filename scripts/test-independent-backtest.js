@@ -5,7 +5,7 @@ const { evaluate, settle } = require("./independent-backtest.js");
 const score = { homeGoals: 3, awayGoals: 2, htHomeGoals: 1, htAwayGoals: 1 };
 assert.equal(settle("btts", "Var", score), true);
 assert.equal(settle("btts_h1", "Var", score), true);
-assert.equal(settle("btts_h2", "Yok", score), true);
+assert.equal(settle("btts_h2", "Var", score), true);
 assert.equal(settle("both_halves_btts", "Var/Var", score), true);
 assert.equal(settle("both_halves_btts", "Var/Yok", score), false);
 assert.equal(settle("both_halves_btts", "Yok/Var", score), false);
