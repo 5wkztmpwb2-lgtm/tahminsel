@@ -85,22 +85,36 @@ function validRate(value) {
 
 function getRate(profile, metric, minimumSamples = 3) {
   if (!profile) return null;
+  // Blend venue performance with recent overall form instead of selecting one
+  // window. The windows overlap, so sample confidence remains the largest
+  // observed sample count rather than summing them as if independent.
   const sources = [
-    profile.venueLast10,
-    profile.last10,
-    profile.last5,
-    profile.last15
+    { key: "venueLast10", weight: 0.5 },
+    { key: "last5", weight: 0.3 },
+    { key: "last10", weight: 0.2 }
   ];
-  let best = null;
-  for (const source of sources) {
-    const rate = validRate(source?.rates?.[metric]);
-    const samples = Number(source?.rateSamples?.[metric] || 0);
-    if (rate === null || !Number.isFinite(samples) || samples <= 0) continue;
-    const candidate = { rate, samples, windowMatches: Number(source.matches || 0) };
-    if (!best || candidate.samples > best.samples) best = candidate;
-    if (candidate.samples >= minimumSamples) return candidate;
+  const usable = sources.map(source => {
+    const summary = profile[source.key];
+    const rate = validRate(summary?.rates?.[metric]);
+    const samples = Number(summary?.rateSamples?.[metric] || 0);
+    if (rate === null || !Number.isFinite(samples) || samples < minimumSamples) return null;
+    return { rate, samples, windowMatches: Number(summary.matches || 0), weight: source.weight };
+  }).filter(Boolean);
+  if (!usable.length) {
+    const fallback = profile.last15;
+    const rate = validRate(fallback?.rates?.[metric]);
+    const samples = Number(fallback?.rateSamples?.[metric] || 0);
+    return rate === null || !Number.isFinite(samples) || samples < minimumSamples
+      ? null : { rate, samples, windowMatches: Number(fallback.matches || 0) };
   }
-  return best;
+  const weightTotal = usable.reduce((sum, item) => sum + item.weight, 0);
+  const rate = usable.reduce((sum, item) => sum + item.rate * item.weight, 0) / weightTotal;
+  return {
+    rate: Number(rate.toFixed(2)),
+    samples: Math.max(...usable.map(item => item.samples)),
+    windowMatches: Math.max(...usable.map(item => item.windowMatches)),
+    blendedSources: usable.length
+  };
 }
 
 function getLeaguePrior(feature, metric, minimum) {
