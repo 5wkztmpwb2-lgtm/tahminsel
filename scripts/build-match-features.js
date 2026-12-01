@@ -427,6 +427,14 @@ function buildLeagueBaseline(rows, kickoffMs) {
       ? Number((valid.filter(Boolean).length * 100 / valid.length).toFixed(1))
       : null;
   };
+  const extendedRecords = matches.map(row => toTeamRecord(row, true));
+  const extendedRates = {};
+  const extendedRateSamples = {};
+  for (const field of RATE_FIELDS) {
+    const values = extendedRecords.map(row => row[field]);
+    extendedRates[field] = rateOf(values);
+    extendedRateSamples[field] = values.filter(value => typeof value === "boolean").length;
+  }
   return {
     matches: matches.length,
     averages: {
@@ -456,7 +464,8 @@ function buildLeagueBaseline(rows, kickoffMs) {
       over15: rateOf(totalGoals.map(value => value > 1.5)),
       over25: rateOf(totalGoals.map(value => value > 2.5)),
       over35: rateOf(totalGoals.map(value => value > 3.5)),
-      over55: rateOf(totalGoals.map(value => value >= 6))
+      over55: rateOf(totalGoals.map(value => value >= 6)),
+      ...extendedRates
     },
     rateSamples: {
       btts: matches.length,
@@ -465,7 +474,8 @@ function buildLeagueBaseline(rows, kickoffMs) {
       bothHalvesBtts: matches.filter(row => row.homeHT !== null && row.awayHT !== null).length,
       firstHalfHomeGoal: matches.filter(row => row.homeHT !== null).length,
       firstHalfAwayGoal: matches.filter(row => row.awayHT !== null).length,
-      over55: totalGoals.length
+      over55: totalGoals.length,
+      ...extendedRateSamples
     }
   };
 }
