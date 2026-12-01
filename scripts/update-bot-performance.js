@@ -109,6 +109,10 @@ function oddsPicksFor(match){
       if(/^(ust|over)/.test(normalizedName))selection="Var";
       else if(/^(alt|under)/.test(normalizedName))selection="Yok";
      }
+     if(isBothHalvesBtts){
+      const paired={"evetevet":"Var/Var","yesyes":"Var/Var","varvar":"Var/Var","evethayir":"Var/Yok","yesno":"Var/Yok","varyok":"Var/Yok","hayirevet":"Yok/Var","noyes":"Yok/Var","yokevet":"Yok/Var","hayirhayir":"Yok/Yok","nono":"Yok/Yok","yokyok":"Yok/Yok"};
+      if(paired[normalizedName])selection=paired[normalizedName];
+     }
      if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(normalizedName))selection="Var";
      else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(normalizedName))selection="Yok";
      
@@ -150,6 +154,10 @@ function oddsPicksFor(match){
       if(isHomeFirstHalfGoals||isAwayFirstHalfGoals){
        if(/^(ust|over)/.test(candidateName))candidateSelection="Var";
        else if(/^(alt|under)/.test(candidateName))candidateSelection="Yok";
+      }
+      if(isBothHalvesBtts){
+       const paired={"evetevet":"Var/Var","yesyes":"Var/Var","varvar":"Var/Var","evethayir":"Var/Yok","yesno":"Var/Yok","varyok":"Var/Yok","hayirevet":"Yok/Var","noyes":"Yok/Var","yokevet":"Yok/Var","hayirhayir":"Yok/Yok","nono":"Yok/Yok","yokyok":"Yok/Yok"};
+       if(paired[candidateName])candidateSelection=paired[candidateName];
       }
       
       const candidateType = couponEngine.classify({
@@ -259,14 +267,14 @@ function picksFor(match,feature,rows,insights){
  const cells=dist.cells, markets=[];
  const add=(key,name,outs,point=null)=>{const sorted=outs.filter(x=>Number.isFinite(x.p)).sort((a,b)=>b.p-a.p);if(sorted.length)markets.push({marketKey:key,market:name,point,selection:sorted[0].name,probability:+(sorted[0].p*100).toFixed(2)});};
  const sum=(pred)=>cells.reduce((s,c)=>s+(pred(c)?c.p:0),0);
- const binary=(key,name,p)=>add(key,name,[{name:"Var",p},{name:"Yok",p:1-p}]);
+ const binary=(key,name,p,yesLabel="Var",noLabel="Yok")=>add(key,name,[{name:yesLabel,p},{name:noLabel,p:1-p}]);
  for(const line of [0.5,1.5,2.5,3.5,4.5,5.5]){const p=sum(c=>c.hh+c.ha+c.sh+c.sa>line);add("total_goals_"+line,"Toplam Gol",[{name:"Üst "+line,p},{name:"Alt "+line,p:1-p}],line);}
  binary("btts","Karşılıklı Gol",sum(c=>c.hh+c.sh>0&&c.ha+c.sa>0));
  binary("btts_first_half","İlk Yarı Karşılıklı Gol",sum(c=>c.hh>0&&c.ha>0));
  binary("first_half_home_goal","İlk Yarı Gol Var 1",sum(c=>c.hh>0));
  binary("first_half_away_goal","İlk Yarı Gol Var 2",sum(c=>c.ha>0));
  binary("btts_second_half","İkinci Yarı Karşılıklı Gol",sum(c=>c.sh>0&&c.sa>0));
- binary("both_halves_btts","Her İki Yarı KG",sum(c=>c.hh>0&&c.ha>0&&c.sh>0&&c.sa>0));
+ binary("both_halves_btts","Her İki Yarı KG",sum(c=>c.hh>0&&c.ha>0&&c.sh>0&&c.sa>0),"Var/Var","Yok/Yok");
  binary("both_halves_over15","Her İki Yarı 1.5 Üst",sum(c=>c.hh+c.ha>=2&&c.sh+c.sa>=2));
  for(const [key,name,fn] of [
   ["first_half_total_goals","İlk Yarı Toplam Gol",c=>c.hh+c.ha],
