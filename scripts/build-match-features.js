@@ -351,6 +351,69 @@ function buildLeagueBaseline(rows, kickoffMs) {
   };
 }
 
+function buildLeagueContext(leagueSlug, historyByLeague, archive) {
+  const leagueHistory = Array.isArray(historyByLeague[leagueSlug])
+    ? historyByLeague[leagueSlug] : [];
+  const archiveRows = (archive.matches || []).filter(item =>
+    item.leagueSlug === leagueSlug && item.completed &&
+    item.home && item.away && item.homeScore !== null && item.awayScore !== null
+  ).map(item => {
+    const teams = item.statistics?.teamStatistics || [];
+    const homeStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.home));
+    const awayStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.away));
+    const statValue = (team, name) => {
+      const stat = (team?.statistics || []).find(value => value.name === name);
+      return stat ? number(stat.displayValue ?? stat.value) : null;
+    };
+    return {
+      date: item.date,
+      home: item.home,
+      away: item.away,
+      ft_home: item.homeScore,
+      ft_away: item.awayScore,
+      ht_home: item.halfTimeHomeScore ?? item.htHomeScore ?? null,
+      ht_away: item.halfTimeAwayScore ?? item.htAwayScore ?? null,
+      home_shots: statValue(homeStats, "totalShots"),
+      away_shots: statValue(awayStats, "totalShots"),
+      home_target: statValue(homeStats, "shotsOnTarget"),
+      away_target: statValue(awayStats, "shotsOnTarget"),
+      home_fouls: statValue(homeStats, "foulsCommitted"),
+      away_fouls: statValue(awayStats, "foulsCommitted"),
+      home_corners: statValue(homeStats, "wonCorners"),
+      away_corners: statValue(awayStats, "wonCorners"),
+      home_yellow: statValue(homeStats, "yellowCards"),
+      away_yellow: statValue(awayStats, "yellowCards"),
+      home_red: statValue(homeStats, "redCards"),
+      away_red: statValue(awayStats, "redCards")
+    };
+  });
+  const mergedHistory = [...leagueHistory, ...archiveRows];
+  const dedupe = new Map();
+  for (const row of mergedHistory) {
+    const rowDateMs = dateValue(row.date);
+    const dayKey = Number.isFinite(rowDateMs)
+      ? new Date(rowDateMs).toISOString().slice(0, 10)
+      : String(row.date || "").slice(0, 10);
+    const key = [
+      dayKey,
+      normalizeTeam(row.home),
+      normalizeTeam(row.away)
+    ].join("|");
+    if (!dedupe.has(key)) dedupe.set(key, row);
+    else {
+      const old = dedupe.get(key);
+      const quality = item => [
+        number(item.ht_home), number(item.ht_away),
+        number(item.home_corners), number(item.away_corners),
+        number(item.home_shots), number(item.away_shots)
+      ].filter(value => value !== null).length;
+      if (quality(row) > quality(old)) dedupe.set(key, row);
+    }
+  }
+  const rows = dedupeRows;
+  return { rows, teamIndex: buildTeamIndex(rows) };
+}
+
 function buildFeatures(latest, archive) {
   const historyByLeague = latest.stats_history || {};
   const fixtures = (latest.matches || []).filter(match =>
@@ -358,70 +421,20 @@ function buildFeatures(latest, archive) {
   );
   const result = {};
   const coverage = {};
+  const contexts = new Map();
   for (const match of fixtures) {
-    const leagueHistory = Array.isArray(historyByLeague[match.leagueSlug])
-      ? historyByLeague[match.leagueSlug] : [];
-    const archiveRows = (archive.matches || []).filter(item =>
-      item.leagueSlug === match.leagueSlug && item.completed &&
-      item.home && item.away && item.homeScore !== null && item.awayScore !== null
-    ).map(item => {
-      const teams = item.statistics?.teamStatistics || [];
-      const homeStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.home));
-      const awayStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.away));
-      const statValue = (team, name) => {
-        const stat = (team?.statistics || []).find(value => value.name === name);
-        return stat ? number(stat.displayValue ?? stat.value) : null;
-      };
-      return {
-        date: item.date,
-        home: item.home,
-        away: item.away,
-        ft_home: item.homeScore,
-        ft_away: item.awayScore,
-        ht_home: item.halfTimeHomeScore ?? item.htHomeScore ?? null,
-        ht_away: item.halfTimeAwayScore ?? item.htAwayScore ?? null,
-        home_shots: statValue(homeStats, "totalShots"),
-        away_shots: statValue(awayStats, "totalShots"),
-        home_target: statValue(homeStats, "shotsOnTarget"),
-        away_target: statValue(awayStats, "shotsOnTarget"),
-        home_fouls: statValue(homeStats, "foulsCommitted"),
-        away_fouls: statValue(awayStats, "foulsCommitted"),
-        home_corners: statValue(homeStats, "wonCorners"),
-        away_corners: statValue(awayStats, "wonCorners"),
-        home_yellow: statValue(homeStats, "yellowCards"),
-        away_yellow: statValue(awayStats, "yellowCards"),
-        home_red: statValue(homeStats, "redCards"),
-        away_red: statValue(awayStats, "redCards")
-      };
-    });
-    const mergedHistory = [...leagueHistory, ...archiveRows];
-    const dedupe = new Map();
-    for (const row of mergedHistory) {
-      const rowDateMs = dateValue(row.date);
-      const dayKey = Number.isFinite(rowDateMs)
-        ? new Date(rowDateMs).toISOString().slice(0, 10)
-        : String(row.date || "").slice(0, 10);
-      const key = [
-        dayKey,
-        normalizeTeam(row.home),
-        normalizeTeam(row.away)
-      ].join("|");
-      if (!dedupe.has(key)) dedupe.set(key, row);
-      else {
-        const old = dedupe.get(key);
-        const quality = item => [
-          number(item.ht_home), number(item.ht_away),
-          number(item.home_corners), number(item.away_corners),
-          number(item.home_shots), number(item.away_shots)
-        ].filter(value => value !== null).length;
-        if (quality(row) > quality(old)) dedupe.set(key, row);
-      }
+    if (!contexts.has(match.leagueSlug)) {
+      contexts.set(match.leagueSlug, buildLeagueContext(match.leagueSlug, historyByLeague, archive));
     }
-    const teamIndex = buildTeamIndex([...dedupe.values()]);
+  }
+  for (const match of fixtures) {
+    const context = contexts.get(match.leagueSlug);
+    const dedupeRows = context.rows;
+    const teamIndex = context.teamIndex;
     const kickoffMs = dateValue(match.date);
     const home = teamProfile(teamIndex, match.home, kickoffMs, "home");
     const away = teamProfile(teamIndex, match.away, kickoffMs, "away");
-    const h2h = [...dedupe.values()]
+    const h2h = dedupeRows
       .map(metricRow)
       .filter(row => row.dateMs < kickoffMs &&
         ((row.home === normalizeTeam(match.home) && row.away === normalizeTeam(match.away)) ||
@@ -448,15 +461,15 @@ function buildFeatures(latest, archive) {
       dataCutoff: new Date(kickoffMs - 1).toISOString(),
       home,
       away,
-      leagueBaseline: buildLeagueBaseline([...dedupe.values()], kickoffMs),
-      elo: buildEloRating([...dedupe.values()], kickoffMs, match.home, match.away),
+      leagueBaseline: buildLeagueBaseline(dedupeRows, kickoffMs),
+      elo: buildEloRating(dedupeRows, kickoffMs, match.home, match.away),
       headToHead: h2h,
       dataQuality: {
         homeHistoricalMatches: home.totalHistoricalMatches,
         awayHistoricalMatches: away.totalHistoricalMatches,
         homeHomeMatches: home.venueLast10.matches,
         awayAwayMatches: away.venueLast10.matches,
-        leagueHistoryRows: dedupe.size,
+        leagueHistoryRows: dedupeRows.length,
         historicalDataAvailable: home.totalHistoricalMatches > 0 && away.totalHistoricalMatches > 0
       }
     };
