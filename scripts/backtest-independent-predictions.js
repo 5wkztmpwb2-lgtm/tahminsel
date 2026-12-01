@@ -347,9 +347,91 @@ function validateProbabilityCalibration(candidates, dataset, trainingShare = 0.7
         ? "calibration_improves_holdout" : "not_yet_better_than_baseline"
     };
   }
+  const eloWalkForwardValidation = {};
+  for (const marketKey of ["first_half_home_goal", "first_half_away_goal"]) {
+    const folds = [];
+    for (const [foldIndex, trainShare] of [0.5, 0.6, 0.7, 0.8, 0.9].entries()) {
+      const trainBoundaryIndex = Math.max(1, Math.min(dataset.fixtures.length - 1,
+        Math.floor(dataset.fixtures.length * trainShare)));
+      const trainBoundaryDay = String(dataset.fixtures[trainBoundaryIndex]?.date || "").slice(0, 10);
+      const trainEndIndex = Math.max(1, dataset.fixtures.findIndex(row =>
+        String(row.date || "").slice(0, 10) >= trainBoundaryDay
+      ));
+      const nextShare = trainShare + 0.1;
+      const testBoundaryIndex = Math.min(dataset.fixtures.length - 1,
+        Math.floor(dataset.fixtures.length * nextShare));
+      const testBoundaryDay = String(dataset.fixtures[testBoundaryIndex]?.date || "").slice(0, 10);
+      const testEndIndex = foldIndex === 4 ? dataset.fixtures.length :
+        Math.max(trainEndIndex + 1, dataset.fixtures.findIndex(row =>
+          String(row.date || "").slice(0, 10) >= testBoundaryDay
+        ));
+      const trainingIds = new Set(dataset.fixtures.slice(0, trainEndIndex).map(row => row.key));
+      const holdoutIds = new Set(dataset.fixtures.slice(trainEndIndex, testEndIndex).map(row => row.key));
+      const train = candidates.filter(row => row.marketKey === marketKey && trainingIds.has(row.fixtureKey));
+      const holdout = candidates.filter(row => row.marketKey === marketKey && holdoutIds.has(row.fixtureKey));
+      if (train.length < 50 || holdout.length < 30) {
+        folds.push({ fold: foldIndex + 1, trainingCandidates: train.length, holdoutCandidates: holdout.length, status: "insufficient_sample" });
+        continue;
+      }
+      const sums = Array.from({ length: 3 }, () => Array(4).fill(0));
+      for (const row of train) {
+        const x = [1, row.probability, Number(row.eloSignal || 0)];
+        const y = Number(row.actual);
+        for (let r = 0; r < 3; r++) {
+          for (let col = 0; col < 3; col++) sums[r][col] += x[r] * x[col];
+          sums[r][3] += x[r] * y;
+        }
+      }
+      const coefficients = solve3(sums);
+      if (!coefficients) {
+        folds.push({ fold: foldIndex + 1, trainingCandidates: train.length, holdoutCandidates: holdout.length, status: "singular_model" });
+        continue;
+      }
+      const meanTrain = train.reduce((sum, row) => sum + Number(row.actual), 0) / train.length;
+      const raw = brier(holdout);
+      const scored = holdout.map(row => ({
+        ...row,
+        probability: clamp(coefficients[0] + coefficients[1] * row.probability +
+          coefficients[2] * Number(row.eloSignal || 0))
+      }));
+      const elo = brier(scored);
+      const baseline = holdout.reduce((sum, row) =>
+        sum + Math.pow(meanTrain - Number(row.actual), 2), 0) / holdout.length;
+      folds.push({
+        fold: foldIndex + 1,
+        trainingCandidates: train.length,
+        holdoutCandidates: holdout.length,
+        trainThrough: dataset.fixtures[trainEndIndex - 1]?.date || null,
+        holdoutThrough: dataset.fixtures[testEndIndex - 1]?.date || null,
+        rawBrier: Number(raw.toFixed(5)),
+        eloBrier: Number(elo.toFixed(5)),
+        baselineBrier: Number(baseline.toFixed(5)),
+        improvementVsRaw: Number((raw - elo).toFixed(5)),
+        improvementVsBaseline: Number((baseline - elo).toFixed(5)),
+        beatsRaw: elo < raw,
+        beatsBaseline: elo < baseline,
+        status: "evaluated"
+      });
+    }
+    const evaluated = folds.filter(row => row.status === "evaluated");
+    const total = evaluated.reduce((sum, row) => sum + row.holdoutCandidates, 0);
+    const weighted = key => total ? evaluated.reduce((sum, row) =>
+      sum + row[key] * row.holdoutCandidates, 0) / total : null;
+    eloWalkForwardValidation[marketKey] = {
+      folds,
+      evaluatedFolds: evaluated.length,
+      foldsBeatingRaw: evaluated.filter(row => row.beatsRaw).length,
+      foldsBeatingBaseline: evaluated.filter(row => row.beatsBaseline).length,
+      holdoutCandidates: total,
+      weightedRawBrier: weighted("rawBrier") === null ? null : Number(weighted("rawBrier").toFixed(5)),
+      weightedEloBrier: weighted("eloBrier") === null ? null : Number(weighted("eloBrier").toFixed(5)),
+      weightedBaselineBrier: weighted("baselineBrier") === null ? null : Number(weighted("baselineBrier").toFixed(5))
+    };
+  }
   return {
     method: "linear probability calibration fitted on first 70% chronological training set; evaluated on final 30% holdout",
     trainingShare,
+    eloWalkForwardValidation,
     trainingEnd: dataset.fixtures[splitIndex - 1]?.date || null,
     holdoutStart: dataset.fixtures[splitIndex]?.date || null,
     markets
