@@ -127,8 +127,7 @@ const wrongMatch = Bot.joinModelAndOdds(
   match
 );
 
-assert.equal(wrongMatch.length, 1);
-assert.equal(wrongMatch[0].modelOnly, true, "Yanlış maç oranı bağlanmamalı; yalnızca kendi model tahmini gösterilmeli.");
+assert.equal(wrongMatch.length, 0, "Yanlış maça ait oranla veya oransız modelle seçim üretilmemeli.");
 
 // 4. Tek taraflı oran kabul edilmemeli
 const incomplete = Bot.joinModelAndOdds(
@@ -147,8 +146,7 @@ const incomplete = Bot.joinModelAndOdds(
   match
 );
 
-assert.equal(incomplete.length, 1);
-assert.equal(incomplete[0].modelOnly, true, "Tek taraflı oran pazarında model tercihi kaybolmamalı.");
+assert.equal(incomplete.length, 0, "Tek taraflı oran pazarından seçim üretilmemeli.");
 
 // 5. Ev sahibi / deplasman sırası ters maç eşleşmemeli
 const reversedMatch = Bot.joinModelAndOdds(
@@ -181,8 +179,7 @@ const reversedMatch = Bot.joinModelAndOdds(
   match
 );
 
-assert.equal(reversedMatch.length, 1);
-assert.equal(reversedMatch[0].modelOnly, true, "Ters fikstür oranı bağlanmamalı; maçın kendi modeli kullanılmalı.");
+assert.equal(reversedMatch.length, 0, "Ters fikstür oranından seçim üretilmemeli.");
 
 // 6. Tek bir geçmiş maç verisi bile varsa model eşleşmesi yapılmalı.
 const lowSamples = Bot.joinModelAndOdds(
@@ -261,7 +258,7 @@ const incompleteScores = Bot.joinModelAndOdds(
 const incompleteScoreModel = incompleteScores.find(market =>
   market.market_key === "correct_score" && market.modelOnly === true
 );
-assert.ok(incompleteScoreModel, "Eksik doğru skor oranında modelin en olası skoru kaybolmamalı.");
+assert.equal(incompleteScoreModel, undefined, "81 seçeneği tamamlanmayan doğru skor pazarı seçim üretmemeli.");
 
 // 9. Maç sonucu 1-X-2 eşleştirmesi
 const matchResult = Bot.joinModelAndOdds(
@@ -320,11 +317,7 @@ const noOdds = Bot.evaluateMarket({
     { name: "Yok", odds: 2.00, model_probability: 35 }
   ]
 });
-assert.ok(noOdds.pick, "Oran eksik olsa da model tercihi gösterilmeli.");
-assert.equal(noOdds.pick.selection, "Var");
-assert.equal(noOdds.pick.odds, null);
-assert.equal(noOdds.pick.modelOnly, true);
-assert.equal(noOdds.valueQualified, false);
+assert.equal(noOdds.pick, null, "Eksik oranlı pazardan bahis seçimi üretilmemeli.");
 
 // 10b. Oransız model pazarı da bot karar listesine girmeli.
 const modelOnlyBtts = Bot.joinModelAndOdds(
@@ -340,8 +333,7 @@ const modelOnlyBtts = Bot.joinModelAndOdds(
   [],
   match
 );
-assert.equal(modelOnlyBtts.length, 1);
-assert.equal(modelOnlyBtts[0].modelOnly, true);
+assert.equal(modelOnlyBtts.length, 0, "Oran bulunmayan pazar seçim havuzuna alınmamalı.");
 const modelOnlyDecision = Bot.analyzeMarkets(modelOnlyBtts)[0];
 assert.equal(modelOnlyDecision.pick.selection, "Yok");
 assert.equal(modelOnlyDecision.pick.modelProbability, 58);
