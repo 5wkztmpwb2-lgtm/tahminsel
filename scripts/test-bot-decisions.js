@@ -1003,6 +1003,10 @@ assert.equal(BetRules.normalizeSelection("1.Y 1,5 Alt", "total", match), "under"
   "İlk yarı gol alt seçimi doğru okunmalı.");
 assert.equal(BetRules.identifyMarket({key:"first_half_result_btts",name:"İlk Yarı Sonucu ve Karşılıklı Gol"})?.key, "first_half_result_btts");
 assert.equal(BetRules.normalizeSelection("1 ve Var", "firstHalfCombo", match), "1_yes");
+assert.equal(BetRules.normalizeSelection("İlk Yarı 1 ve Var", "firstHalfCombo", match), "1_yes",
+  "Sağlayıcı seçimindeki İlk Yarı ön eki ev sahibi sonucunu bozmamalı.");
+assert.equal(BetRules.normalizeSelection("1.Y 2 ve Var", "firstHalfCombo", match), "2_yes",
+  "1.Y 2 seçimi deplasman tarafına eşlenmeli.");
 assert.equal(BetRules.normalizeSelection("X ve Var", "firstHalfCombo", match), "x_yes");
 assert.equal(BetRules.normalizeSelection("Arsenal ve Var", "firstHalfCombo", match), "1_yes",
   "Ev sahibi takım adı 1 olarak yorumlanmalı.");
