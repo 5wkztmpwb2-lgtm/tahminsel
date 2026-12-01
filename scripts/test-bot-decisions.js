@@ -962,3 +962,6 @@ assert.match(performanceScript,/if \(!recognizedRule\) continue;/,
   "Tanımsız pazarlar performans/tahmin havuzuna eklenmemeli.");
 assert.match(performanceScript,/normalizeSelection\(candidateSelection, recognizedRule\.type, match\)/,
   "Her sağlayıcı seçimi pazarın anlamına göre doğrulanmalı.");
+
+assert.equal(BetRules.normalizeSelection("ÇŞ X-2", "doublechance", match), "x2", "Çifte şans X-2 doğru eşlenmeli.");
+assert.equal(BetRules.normalizeSelection("ÇŞ 1-2", "doublechance", match), "12", "Çifte şans 1-2 doğru eşlenmeli.");
