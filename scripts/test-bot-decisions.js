@@ -302,6 +302,13 @@ const incompleteScoreModel = incompleteScores.find(market =>
 );
 assert.equal(incompleteScoreModel, undefined, "81 seçeneği tamamlanmayan doğru skor pazarı seçim üretmemeli.");
 
+for (const marketDefinition of BetRules.DEFINITIONS) {
+  assert.equal(BetRules.identifyMarket({name:marketDefinition.name})?.key, marketDefinition.key,
+    "Katalogdaki bahis tanımı adıyla tanınmalı: " + marketDefinition.name);
+}
+assert.equal(BetRules.identifyMarket({key:"unknown_provider_market_999",name:"Bilinmeyen Sağlayıcı Pazarı"}), null,
+  "Katalogda olmayan sağlayıcı pazarı tanımsız kalmalı.");
+
 // 9. Maç sonucu 1-X-2 eşleştirmesi
 const matchResult = Bot.joinModelAndOdds(
   [{
