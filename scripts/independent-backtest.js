@@ -222,6 +222,8 @@ function evaluate(forecasts, results, options = {}) {
         "away_offsides_over_05","away_offsides_over_15","away_offsides_over_25",
         "home_saves_over_15","home_saves_over_25","home_saves_over_35",
         "away_saves_over_15","away_saves_over_25","away_saves_over_35",
+        "home_cards_over_05","home_cards_over_15","home_cards_over_25",
+        "away_cards_over_05","away_cards_over_15","away_cards_over_25",
         "cards_over_25","cards_over_35","cards_over_45",
         "yellow_cards_over_25","yellow_cards_over_35","yellow_cards_over_45",
         "offsides_over_15","offsides_over_25","offsides_over_35",
@@ -284,9 +286,9 @@ function evaluate(forecasts, results, options = {}) {
       selectionBreakdown[side] = {
         selection: side === "positive"
           ? (["six_plus_goals", "total_goals_6_plus"].includes(key) ? "6+" :
-            /^(corners_|home_corners_|away_corners_|shots_|fouls_|cards_|yellow_cards_|offsides_|saves_|throw_ins_)/.test(key) ? "Üst" : "Var")
+            /(?:^|_)(?:corners|shots|fouls|cards|yellow_cards|offsides|saves|throw_ins)_/.test(key) ? "Üst" : "Var")
           : (["six_plus_goals", "total_goals_6_plus"].includes(key) ? "Alt 5.5" :
-            /^(corners_|home_corners_|away_corners_|shots_|fouls_|cards_|yellow_cards_|offsides_|saves_|throw_ins_)/.test(key) ? "Alt" : "Yok"),
+            /(?:^|_)(?:corners|shots|fouls|cards|yellow_cards|offsides|saves|throw_ins)_/.test(key) ? "Alt" : "Yok"),
         predictions: selected.length,
         correct: selectedHits,
         incorrect: selected.length - selectedHits,
