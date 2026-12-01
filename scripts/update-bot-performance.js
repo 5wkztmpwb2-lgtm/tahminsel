@@ -113,8 +113,6 @@ function oddsPicksFor(match){
       const paired={"evetevet":"Var/Var","yesyes":"Var/Var","varvar":"Var/Var","evethayir":"Var/Yok","yesno":"Var/Yok","varyok":"Var/Yok","hayirevet":"Yok/Var","noyes":"Yok/Var","yokevet":"Yok/Var","hayirhayir":"Yok/Yok","nono":"Yok/Yok","yokyok":"Yok/Yok"};
       if(paired[normalizedName])selection=paired[normalizedName];
      }
-     if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(normalizedName))selection="Var";
-     else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(normalizedName))selection="Yok";
      
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
      const recognizedRule = betRules.identifyMarket({ key: sourceMarketKey, name: marketName });
