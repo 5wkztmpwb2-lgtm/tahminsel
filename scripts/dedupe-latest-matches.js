@@ -3,8 +3,8 @@ const fs=require("node:fs");
 const path=require("node:path");
 const {dedupeMatches}=require("./mackolik-fixtures.js");
 const DATA=path.join(process.cwd(),"data");
-function repair(file,key,summary){
- const target=path.join(DATA,file);
+function repair(file,key,summary,dataDir=DATA){
+ const target=path.join(dataDir,file);
  if(!fs.existsSync(target))return;
  const data=JSON.parse(fs.readFileSync(target,"utf8"));
  const rows=Array.isArray(data[key])?data[key]:[];
@@ -20,12 +20,13 @@ function repair(file,key,summary){
  fs.writeFileSync(target,JSON.stringify(data,null,file==="latest.json"?2:0)+"\n","utf8");
  summary[file]={before:rows.length,after:unique.length,removed};
 }
-function main(){
+function main(directory=DATA){
+ const dataDir=path.resolve(directory);
  const summary={};
- repair("latest.json","matches",summary);
- repair("latest.json","history",summary);
- repair("match-archive.json","matches",summary);
- repair("match-archive-lite.json","matches",summary);
+ repair("latest.json","matches",summary,dataDir);
+ repair("latest.json","history",summary,dataDir);
+ repair("match-archive.json","matches",summary,dataDir);
+ repair("match-archive-lite.json","matches",summary,dataDir);
  console.log("TAHMİNSEL YİNELENEN MAÇ ONARIMI",JSON.stringify({changedFiles:Object.keys(summary).length,files:summary},null,2));
  return summary;
 }
