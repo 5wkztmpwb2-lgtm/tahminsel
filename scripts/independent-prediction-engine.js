@@ -20,11 +20,13 @@ const POSITIVE_THRESHOLDS = Object.freeze({
   home_corners_over_25: 91.0, home_corners_over_35: 79.2, home_corners_over_45: 67.1,
   away_corners_over_25: 90.7, away_corners_over_35: 78.1, away_corners_over_45: 65.7,
   shots_over_215: 92.7, shots_over_235: 85.4, shots_over_255: 74.5,
-  home_shots_over_85: null, home_shots_over_105: null, home_shots_over_125: null,
-  away_shots_over_85: null, away_shots_over_105: null, away_shots_over_125: null,
+  // Thresholds fitted on the first 70% chronological training window; top-10% cutoffs
+  // retained only after positive lift across 4-5 of 5 rolling holdout folds.
+  home_shots_over_85: 93.4, home_shots_over_105: 84.5, home_shots_over_125: 72.1,
+  away_shots_over_85: 93.4, away_shots_over_105: 84.0, away_shots_over_125: 70.0,
   shots_on_target_over_75: null, shots_on_target_over_85: 71.1, shots_on_target_over_95: 61.7,
-  home_shots_on_target_over_25: null, home_shots_on_target_over_35: null, home_shots_on_target_over_45: null,
-  away_shots_on_target_over_25: null, away_shots_on_target_over_35: null, away_shots_on_target_over_45: null,
+  home_shots_on_target_over_25: 90.6, home_shots_on_target_over_35: 80.1, home_shots_on_target_over_45: 66.7,
+  away_shots_on_target_over_25: 90.5, away_shots_on_target_over_35: 79.9, away_shots_on_target_over_45: 65.7,
   fouls_over_215: 89.1, fouls_over_235: 78.6, fouls_over_255: 64.6,
   home_fouls_over_85: null, home_fouls_over_105: null, home_fouls_over_125: null,
   away_fouls_over_85: null, away_fouls_over_105: null, away_fouls_over_125: null,
