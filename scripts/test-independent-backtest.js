@@ -58,6 +58,8 @@ assert.equal(settle("red_card_yes", "Var", statScore), false);
 assert.equal(settle("throw_ins_over_295", "Üst", statScore), true);
 assert.equal(settle("home_throw_ins_over_145", "Üst", statScore), true);
 assert.equal(settle("away_throw_ins_over_165", "Üst", statScore), false);
+assert.equal(settle("home_throw_ins_over_145", "Üst", statScore), true);
+assert.equal(settle("away_throw_ins_over_165", "Üst", statScore), false);
 
 const forecasts = [
   { matchId: "m1", market_key: "btts", selection: "Var", probability: 0.8, createdAt: "2026-01-01T10:00:00Z" },
