@@ -105,7 +105,7 @@
     }
     if(type==="threeway"){
       const selected=raw.replace(/^(ms|iy|1y|1\.y|2y|2\.y)\s*/,"").trim();
-      if(["x","draw","tie","beraberlik"].includes(selected))return "x";
+      if(["x","0","draw","tie","beraberlik"].includes(selected))return "x";
       if(["1","home","ev sahibi"].includes(selected)||normalize(match?.home)===selected)return "1";
       if(["2","away","deplasman"].includes(selected)||normalize(match?.away)===selected)return "2";
       return null;
