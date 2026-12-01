@@ -14,10 +14,10 @@ assert.equal(settle("both_halves_btts", "Var/Yok", {
   homeGoals: 2, awayGoals: 1, htHomeGoals: 1, htAwayGoals: 1
 }), true);
 assert.equal(settle("both_halves_btts", "Yok/Yok", {
-  homeGoals: 1, awayGoals: 1, htHomeGoals: 0, htAwayGoals: 0
+  homeGoals: 1, awayGoals: 0, htHomeGoals: 0, htAwayGoals: 0
 }), true);
 assert.equal(settle("both_halves_btts", "Var/Var", {
-  homeGoals: 1, awayGoals: 1, htHomeGoals: 0, htAwayGoals: 0
+  homeGoals: 1, awayGoals: 0, htHomeGoals: 0, htAwayGoals: 0
 }), false);
 assert.equal(settle("first_half_home_goal", "Var", score), true);
 assert.equal(settle("first_half_away_goal", "Var", score), true);
