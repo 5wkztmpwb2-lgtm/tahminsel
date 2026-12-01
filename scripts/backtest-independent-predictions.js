@@ -286,6 +286,8 @@ function validatePositiveSelection(candidates, dataset, trainingShare = 0.7) {
         trainingCandidates: foldTrain.length,
         holdoutCandidates: foldHoldout.length,
         selected: selected.length,
+        correctPositive: hits,
+        holdoutPositive: foldHoldout.filter(row => row.actual).length,
         threshold: Number((threshold * 100).toFixed(2)),
         precision: precision === null ? null : Number((precision * 100).toFixed(2)),
         baseRate: baseRate === null ? null : Number((baseRate * 100).toFixed(2)),
@@ -294,11 +296,9 @@ function validatePositiveSelection(candidates, dataset, trainingShare = 0.7) {
       });
     }
     const selectedTotal = walkForwardFolds.reduce((sum, row) => sum + row.selected, 0);
-    const hitTotal = walkForwardFolds.reduce((sum, row) =>
-      sum + Math.round((row.precision || 0) * row.selected / 100), 0);
+    const hitTotal = walkForwardFolds.reduce((sum, row) => sum + row.correctPositive, 0);
     const holdoutTotal = walkForwardFolds.reduce((sum, row) => sum + row.holdoutCandidates, 0);
-    const positiveTotal = walkForwardFolds.reduce((sum, row) =>
-      sum + Math.round((row.baseRate || 0) * row.holdoutCandidates / 100), 0);
+    const positiveTotal = walkForwardFolds.reduce((sum, row) => sum + row.holdoutPositive, 0);
     const walkForwardSummary = {
       method: "expanding chronological folds; top 10% threshold fitted on each training window only",
       evaluatedFolds: walkForwardFolds.length,
