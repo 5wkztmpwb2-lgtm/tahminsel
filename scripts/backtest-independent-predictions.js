@@ -395,6 +395,7 @@ function run() {
     rejected: report.rejected,
     totals: report.overall.totals,
     markets: report.overall.markets,
+    positiveSelectionValidation: report.positiveSelectionValidation,
     output: "data/independent-bot-backtest-report.json"
   }, null, 2));
   return report;
