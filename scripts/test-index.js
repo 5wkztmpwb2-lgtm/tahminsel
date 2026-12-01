@@ -21,8 +21,6 @@ assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dos
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
 assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
 assert.match(navigationSource, /upcoming=.*sort\(\(a,b\)=>Date\.parse\(a\.date\)-Date\.parse\(b\.date\)\)/, "Yaklaşan maçlar başlama saatine göre sıralanmalı.");
-assert.match(navigationSource, /renderRows\(upcoming\)/, "Ana ekranda yalnızca yaklaşan maçlar kronolojik sırayla gösterilmeli.");
-assert.doesNotMatch(navigationSource, /countryGroups|sortedCountries|TÜM MAÇLAR/, "Ana ekranda eski ülke grupları veya tüm maçlar listesi bulunmamalı.");
 for (const view of ["systemStatus","bot","coupons","dataPool"]) assert.ok(html.includes("data-view=\"" + view + "\""), "Ana sekme eksik: " + view);
 assert.equal([...html.matchAll(/data-view="([^"]+)"/g)].map(match=>match[1]).join(","), "systemStatus,bot,coupons,dataPool", "Ana sekmeler istenen sırada olmalı.");
 assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
@@ -191,14 +189,14 @@ assert.match(html, /allVisibleLeagues\.length/, "Dinamik keşfedilen ligler topl
 assert.match(html, /const visibleBySlug = new Map\(configured\.map/, "Merkezi katalog dışındaki kaynak ligleri de keşfedilerek eklenmeli.");
 assert.match(html, /visibleBySlug\.set\(slug, \{ slug, country, name, league: name, enabled: true, discovered: true \}\)/, "Kaynakta doğrulanan ülke ve lig bilgisi katalogda görünmeli.");
 assert.match(html, /const allVisibleLeagues = \[\.\.\.visibleBySlug\.values\(\)\]/, "Lig sayısı merkezi ve keşfedilen liglerin tamamından hesaplanmalı.");
-
-assert.match(html, /const leagueGroups = new Map\(\)/, "Yaklaşan maçlar ülke yerine lig başlıkları altında gruplanmalı.");
-
+assert.match(html, /function getMatchCountry\(match\)/, "Yeni ligler ülke alanına göre gruplanmalı.");
+assert.match(html, /const countryGroups = new Map\(\)/, "Maçlar ülke, lig ve takım sırasıyla gruplanmalı.");
+assert.match(html, /getMatchCountry\(match\)[\s\S]*getLeague\(match\)/, "Ülke ve lig bilgisi maç verisinden sınıflandırılmalı.");
 assert.doesNotMatch(html, /isKnownLeagueMatch\(match\) === false\) return false/, "Eksik ülke veya lig metadatası olan maçlar ana listeden atılmamalı.");
 assert.match(html, /Metadata eksikliği fikstürü gizlemez/, "Sınıflandırılamayan fikstürlerin korunma kuralı belgelenmeli.");
-assert.match(html, /firstKickoff - b\.firstKickoff/, "Lig grupları en yakın maçın başlama saatine göre sıralanmalı.");
-
-
+assert.match(html, /aPending \? 1 : -1/, "Doğrulanmamış ülke ve lig grupları listenin sonunda gösterilmeli.");
+assert.match(html, /countryByLeagueCode/, "Yeni ligler ülke kodundan ülkeye eşlenmeli.");
+assert.match(html, /"Polonya":"🇵🇱"/, "Yeni ülke bayrakları katalogda bulunmalı.");
 assert.match(html, /String\(match\.leagueSlug\) === String\(selectedLeague\)/, "Aynı isimli ligler slug üzerinden ayrıştırılmalı.");
 assert.match(html, /BAHİS BOTU TERCİHLERİ/, "Bot tercihleri ekranı bulunmuyor.");
 assert.match(html, /BOTUN SON SEÇİMİ/, "Bot her desteklenen pazar için son seçimini göstermeli.");
@@ -264,16 +262,16 @@ assert.match(html, /savedMatchReview = \(botPerformanceData\?\.matchReviews \|\|
   "Tamamlanan maç seçildiğinde kendi bot inceleme kaydı yüklenmeli.");
 assert.ok(html.includes("MAÇ SONU BOT KONTROLÜ"), "Maç detayında botun son kararları için ayrı inceleme alanı bulunmalı.");
 assert.match(html, /savedMatchReview\.picks\.map/, "Maç sonu incelemesinde her bahis tercihi ayrı ayrı gösterilmeli.");
-assert.ok(html.includes("const leagueGroups = new Map()"), "Yaklaşan maçlar lig bazında gruplanmalı.");
+assert.ok(html.includes("const countryGroups = new Map()"), "Maçlar ülke ve lig bazında gruplanmalı.");
 assert.ok(html.includes("function getTeamLeagueIdentity(match)"), "Takım adlarından doğrulanmış ülke ve lig eşleştirmesi yapılmalı.");
 assert.ok(html.includes("let teamLeagueIdentitySources = null"), "Takım-lig eşleştirme önbelleğinin kaynakları izlenmeli.");
 assert.ok(html.includes("sources.some((source, index) => source !== teamLeagueIdentitySources[index])"), "Yeni fikstür veya arşiv verisi geldiğinde takım-lig eşleştirme önbelleği yenilenmeli.");
 assert.ok(html.includes("teamLeagueIdentitySources = sources"), "Takım-lig eşleştirme önbelleği kullandığı veri sürümünü kaydetmeli.");
 assert.ok(html.includes("const shared = homeValues.filter(item => away.has(item.key))"), "İki takımın ortak ülke ve lig kimliği eşleşmeden tahmin yürütülmemeli.");
-assert.ok(html.includes("sortedLeagues.map"), "Lig grupları başlama saatine göre gösterilmeli.");
-
+assert.ok(html.includes("sortedCountries.map"), "Ülkeler alfabetik sıralanarak gösterilmeli.");
+assert.ok(html.includes("league-match-group"), "Her ülkenin altında lig grupları gösterilmeli.");
 assert.match(html, /upcoming-day-heading/, "Farklı tarihlerdeki aynı saatli maçlar aynı grupta karışmamalı.");
-assert.match(navigationSource, /getLeague\(match\)/, "Maç kartlarında gerçek lig adı gösterilmeli.");
+assert.match(html, /countryFlag\(getMatchCountry\(match\)\).*safe\(getMatchCountry\(match\)\).*safe\(getLeague\(match\)\)/, "Her maçta ülke bayrağı, ülke ve gerçek lig adı görünmeli.");
 assert.match(html, /function getLeagueCountryFromName\(value\)/, "Kaynak lig adından ülke ve lig kimliği çıkarılmalı.");
 assert.match(html, /Lig adı doğrulanıyor/, "Bilinmeyen ligler 'Diğer' diye etiketlenmemeli; doğrulama durumu gösterilmeli.");
 assert.match(html, /function getLeague\(match\)[\s\S]*LEAGUE_META\[match\?\.leagueSlug\]/, "Sayısal lig adları merkezi lig kataloğundaki gerçek adla değiştirilmeli.");
