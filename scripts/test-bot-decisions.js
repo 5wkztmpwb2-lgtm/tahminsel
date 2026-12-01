@@ -935,7 +935,6 @@ assert.equal(compositeJoined[0].outcomeCount,6);
 assert.equal(compositeJoined[0].outcomes.find(item=>item.name==="2 ve Var").model_probability,10);
 
 
-const BetRules = require("./bet-market-rules.js");
 assert.equal(BetRules.identifyMarket({key:"nesine_market_863",name:"Nesine Pazarı 863"}), null,
   "Tanımı çözülemeyen sağlayıcı pazarına tahmin izni verilmemeli.");
 assert.equal(BetRules.identifyMarket({key:"nesine_market_88",name:"1.Y Sonucu"})?.key, "h2h_3_way_h1",
