@@ -1961,6 +1961,18 @@ function statsMarkets(match, rows, feature, goalDistribution) {
 
     summarizeBinary("Model · İlk Yarı Karşılıklı Gol", "İlk Yarı",
       cell => cell.hh > 0 && cell.ha > 0);
+    const firstHalfComboOutcomes = TahminselBetRules.buildFirstHalfComboOutcomes(goalDistribution.cells)
+      .map(item => makeOutcome(item.name, item.probability));
+    markets.push({
+      category: "İlk Yarı",
+      name: "Model · İlk Yarı Sonucu ve Karşılıklı Gol",
+      marketKey: "first_half_result_btts",
+      market_key: "first_half_result_btts",
+      outcomeCount: 6,
+      samples: goalDistribution.samples,
+      source: "İlk yarı skor dağılımı · sonuç ve iki takımın gol koşulu birlikte hesaplandı",
+      outcomes: firstHalfComboOutcomes
+    });
     summarizeBinary("Model · İkinci Yarı Karşılıklı Gol", "İkinci Yarı",
       cell => cell.sh > 0 && cell.sa > 0);
     summarizeBinary("Model · Her İki Yarıda Karşılıklı Gol", "KG",
