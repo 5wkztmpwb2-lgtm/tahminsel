@@ -176,9 +176,16 @@
       probability
     }));
   }
+  function settleBothHalvesBtts(halfHome,halfAway,fullHome,fullAway){
+    const values=[halfHome,halfAway,fullHome,fullAway].map(Number);
+    if(values.some(value=>!Number.isFinite(value)))return null;
+    const firstHalf=values[0]>0&&values[1]>0;
+    const secondHalf=values[2]-values[0]>0&&values[3]-values[1]>0;
+    return (firstHalf?"yes":"no")+"_"+(secondHalf?"yes":"no");
+  }
   function description(market,selection){
     const rule=identifyMarket(market);
     return rule?rule.meaning+" Seçim: "+String(selection||"—")+".":"Bahis tanımı doğrulanamadı; otomatik tahmin üretilmemeli.";
   }
-  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,buildFirstHalfComboOutcomes,description};
+  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,buildFirstHalfComboOutcomes,settleBothHalvesBtts,description};
 });
