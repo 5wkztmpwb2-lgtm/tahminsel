@@ -260,7 +260,6 @@ function playerBetOutcome(snapshot, match) {
  return yes === actual;
 }
 function picksFor(match,feature,rows,insights){
- const betRules = require("./bet-market-rules.js");
  const playerPicks=playerPicksFor(match,insights);
  const dist=distribution(match,feature,rows);if(!dist||dist.n<1)return [...oddsPicksFor(match),...playerPicks];
  const cells=dist.cells, markets=[];
