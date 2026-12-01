@@ -117,7 +117,14 @@ const MARKET_DEFINITIONS = [
   { key: "saves_over_55", label: "Toplam Kurtarış 5.5 Üst", signals: [["home", "savesOver55"], ["away", "savesOver55"]], prior: "savesOver55" },
   { key: "saves_over_65", label: "Toplam Kurtarış 6.5 Üst", signals: [["home", "savesOver65"], ["away", "savesOver65"]], prior: "savesOver65" },
   { key: "throw_ins_over_255", label: "Toplam Taç 25.5 Üst", signals: [["home", "throwInsOver255"], ["away", "throwInsOver255"]], prior: "throwInsOver255" },
-  { key: "throw_ins_over_295", label: "Toplam Taç 29.5 Üst", signals: [["home", "throwInsOver295"], ["away", "throwInsOver295"]], prior: "throwInsOver295" }
+  { key: "throw_ins_over_295", label: "Toplam Taç 29.5 Üst", signals: [["home", "throwInsOver295"], ["away", "throwInsOver295"]], prior: "throwInsOver295" },
+
+  { key: "home_throw_ins_over_125", label: "Ev Sahibi Taç 12.5 Üst", signals: [["home", "throwInsForOver125"]], prior: "throwInsForOver125" },
+  { key: "home_throw_ins_over_145", label: "Ev Sahibi Taç 14.5 Üst", signals: [["home", "throwInsForOver145"]], prior: "throwInsForOver145" },
+  { key: "home_throw_ins_over_165", label: "Ev Sahibi Taç 16.5 Üst", signals: [["home", "throwInsForOver165"]], prior: "throwInsForOver165" },
+  { key: "away_throw_ins_over_125", label: "Deplasman Taç 12.5 Üst", signals: [["away", "throwInsForOver125"]], prior: "throwInsForOver125" },
+  { key: "away_throw_ins_over_145", label: "Deplasman Taç 14.5 Üst", signals: [["away", "throwInsForOver145"]], prior: "throwInsForOver145" },
+  { key: "away_throw_ins_over_165", label: "Deplasman Taç 16.5 Üst", signals: [["away", "throwInsForOver165"]], prior: "throwInsForOver165" },
 ];
 
 function validRate(value) {
