@@ -75,7 +75,7 @@ const candidates = engine.collectCandidates([match], () => [
 ]);
 assert.equal(candidates.length,2);
 const negativeSides = engine.collectCandidates([match], () => [
-  decision("Model · Her İki Yarı KG","both_halves_btts","Yok"),
+  decision("Model · Her İki Yarı KG","both_halves_btts","Yok/Yok"),
   decision("Model · İlk Yarı Karşılıklı Gol","btts_first_half","Yok"),
   decision("İlk Yarı Gol Var 1","first_half_goal_home","Yok")
 ]);
