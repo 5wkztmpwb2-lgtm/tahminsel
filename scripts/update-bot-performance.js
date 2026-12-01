@@ -455,7 +455,7 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
   {test:/foul|faul/,patterns:[/fouls/],name:"fouls"},
   {test:/yellowcard|sarikart/,patterns:[/yellowcard/],name:"yellow"},
   {test:/redcard|kirmizikart/,patterns:[/redcard/],name:"red"},
-  {test:/card|kart/,patterns:[/totalcards/,/^cards$/,/yellowcard/],name:"cards"},
+  {test:/card|kart/,patterns:[/totalcards/,/^cards$/],name:"cards"},
   {test:/offside|ofsayt/,patterns:[/offsides/],name:"offsides"},
   {test:/throwin|tac/,patterns:[/throwins/],name:"throwIns"},
   {test:/goalkick/,patterns:[/goalkicks/],name:"goalKicks"},
