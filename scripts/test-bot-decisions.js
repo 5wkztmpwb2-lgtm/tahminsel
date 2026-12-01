@@ -650,12 +650,13 @@ const htft = Bot.joinModelAndOdds(
 assert.equal(htft.length, 1);
 assert.equal(htft[0].outcomeCount, 9);
 assert.equal(htft[0].outcomes.length, 9);
-const htftDecision = Bot.analyzeMarkets([htftMarket])[0];
-assert.equal(htftDecision.preferred.selection, "1/1",
-  "İY/MS pazarında yüksek oranlı 2/2, modelin en olası 1/1 tahmininin önüne geçmemeli.");
-assert.equal(htftDecision.preferred.rawModelProbability, 30);
-assert.equal(htftDecision.pick, null,
-  "İY/MS en olası sonucu oran eşiğini geçmiyorsa kupon seçimi olarak sunulmamalı.");
+const htftDecision = Bot.analyzeMarkets(htft)[0];
+assert.equal(htftDecision.pick.selection, "1/1",
+  "İY/MS pazarında yüksek oranlı 2/1, modelin en olası 1/1 tahmininin önüne geçmemeli.");
+assert.equal(htftDecision.pick.rawModelProbability, 40);
+assert.equal(htftDecision.pick.surpriseCandidate, false);
+assert.equal(htftDecision.valueQualified, false,
+  "En olası İY/MS tercihi değer eşiğini karşılamıyorsa değer bahsi olarak işaretlenmemeli.");
 }
 
 
