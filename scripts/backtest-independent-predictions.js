@@ -625,7 +625,7 @@ function evaluateScenario(dataset, featureDocument, minSamplesPerSignal, minLeag
       }
       const isYes = market.probability > 50;
       const isSixPlus = market.marketKey === "six_plus_goals";
-      const isOverMarket = /^(corners_|home_corners_|away_corners_|shots_|fouls_|cards_|yellow_cards_|offsides_|saves_|throw_ins_)/.test(market.marketKey);
+      const isOverMarket = /^(corners_|first_half_corners_|second_half_corners_|home_corners_|away_corners_|shots_|fouls_|cards_|yellow_cards_|offsides_|saves_|throw_ins_)/.test(market.marketKey);
       forecasts.push({
         matchId: String(fixture.id),
         home: feature.homeTeam,
