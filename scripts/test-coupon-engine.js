@@ -39,6 +39,14 @@ assert.equal(betRules.settleBothHalvesBtts(1,0,2,1), "no_yes");
 assert.equal(betRules.settleBothHalvesBtts(0,0,0,0), "no_no");
 assert.equal(betRules.settleBothHalvesBtts(1,1,1,2), "yes_no");
 assert.equal(betRules.settleBothHalvesBtts(null,1,2,2), null);
+const fourWayBtts = betRules.bothHalvesBttsOutcomes([
+  {hh:1,ha:1,sh:1,sa:1,p:.1},
+  {hh:1,ha:1,sh:1,sa:0,p:.2},
+  {hh:1,ha:0,sh:1,sa:1,p:.3},
+  {hh:0,ha:0,sh:0,sa:0,p:.4}
+]);
+assert.deepEqual(fourWayBtts.map(row=>row.name), ["Var/Var","Var/Yok","Yok/Var","Yok/Yok"]);
+assert.deepEqual(fourWayBtts.map(row=>row.p), [.1,.2,.3,.4]);
 assert.match(performanceSource,/candidateSelection="Yok"/);
 
 assert.equal(engine.classify({market:"İlk Yarı/Maç Sonucu",market_key:"odds:nesine_market_90",pick:{selection:"1/1"}}),"iyms");
