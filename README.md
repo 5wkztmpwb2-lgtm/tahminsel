@@ -34,3 +34,17 @@ Ayrıntılı sahiplik, eşleştirme, çakışma çözümü ve yayın güvenliği
 - Günlük kuponlar arka plan iş akışında hazırlanır, sonuçları model performans kayıtlarıyla sonuçlandırılır ve aylık arşive taşınır.
 - Oynama tutarı ve gerçek geri dönüş kaydı statik GitHub Pages sürümünde tarayıcının yerel depolamasında tutulur; cihazlar arasında senkronize değildir.
 - Bildirimler tarayıcı izniyle uygulama açıkken alınabilir. Uygulama kapalıyken push bildirimi için ayrıca sunucu tarafı push altyapısı gerekir.
+
+
+## Bahis anlamlandırma ve sağlayıcı eşleştirme
+
+Tahminsel, Nesine, İddaa, Bilyoner, Oley ve Misli kaynaklarından gelen pazar adlarını doğrudan tahmin seçeneği olarak kabul etmez. Önce \`scripts/bet-market-rules.js\` içindeki ortak pazar sözlüğüne göre pazarın anlamını ve seçim biçimini doğrular.
+
+- İY/MS, ilk yarı sonucu ve maç sonucu sırasıyla değerlendirilir; dokuz sonuç (1/1, 1/X, 1/2, X/1, X/X, X/2, 2/1, 2/X, 2/2) ayrı ayrı tutulur.
+- İlk yarı sonucu + KG, ilk yarı sonucu (1/X/2) ile ilk yarı KG Var/Yok seçimini birlikte taşır.
+- Her iki yarıda KG, ilk yarı ve ikinci yarı için ayrı iki bileşenle tutulur: Var/Var, Var/Yok, Yok/Var, Yok/Yok. Kupona yalnızca Var/Var uygundur.
+- İlk yarı ev sahibi golü ve ilk yarı deplasman golü birbirinden ayrı pazarlardır; ev/deplasman yönü korunur.
+- İlk yarı doğru skor ile maç sonu doğru skor birbirinden ayrıdır.
+- Tanımı veya seçim biçimi doğrulanamayan sağlayıcı pazarı bot tahminlerine ve kupon adaylarına alınmaz.
+
+Bu sözlük, sağlayıcı pazarlarının adını değil, gerçek anlamını ve seçimlerinin nasıl sonuçlandırılacağını tanımlar. Yeni pazar eklenirken sağlayıcı örnekleri ve seçim sonuçları için regresyon testi eklenmelidir.
