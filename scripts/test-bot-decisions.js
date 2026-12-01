@@ -445,7 +445,7 @@ for (const [name, key, category] of [
 
 const oddsOnlyMarkets = Bot.joinModelAndOdds(
   [],
-  oddsData("provider_only_market", [
+  oddsData("alternate_totals", [
     { name: "Over", price: 1.80, point: 9.5 },
     { name: "Under", price: 2.00, point: 9.5 }
   ]),
@@ -477,8 +477,8 @@ const fourWayMarkets = Bot.joinModelAndOdds(
   ]),
   match
 );
-assert.ok(Bot.analyzeMarkets(fourWayMarkets)[0].pick,
-  "İkiden fazla sonuçlu sağlayıcı pazarları da oran olasılığıyla değerlendirilmelidir.");
+assert.equal(fourWayMarkets.length, 0,
+  "Tanımı doğrulanmayan dört sonuçlu pazar bot kararlarına alınmamalı.");
 
 const exactScoreOutcomes = [];
 for (let home = 0; home <= 8; home++) {
