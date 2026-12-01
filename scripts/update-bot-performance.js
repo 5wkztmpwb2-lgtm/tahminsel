@@ -109,16 +109,15 @@ function oddsPicksFor(match){
       if(/^(ust|over)/.test(normalizedName))selection="Var";
       else if(/^(alt|under)/.test(normalizedName))selection="Yok";
      }
-     if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(normalizedName))selection="Var";
-     else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(normalizedName))selection="Yok";
+     
      const sourceIdentity=[sourceProvider,sourceBookmaker,sourceMarketKey,marketName,point??"",clean(best.item.description||"")].join("|");
      const recognizedRule = betRules.identifyMarket({ key: sourceMarketKey, name: marketName });
      if (!recognizedRule) continue;
      const normalizedSelection = betRules.normalizeSelection(selection, recognizedRule.type, match);
      if (!normalizedSelection) continue;
      const outputRow = {
-      marketKey:"odds:"+sourceMarketKey,
-      settlementMarketKey:["first_half_result_btts","first_half_home_goal","first_half_away_goal"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey,
+      marketKey:"odds:"+(["both_halves_btts","first_half_home_goal","first_half_away_goal"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey),
+      settlementMarketKey:["first_half_result_btts","first_half_home_goal","first_half_away_goal","both_halves_btts"].includes(recognizedRule.key)?recognizedRule.key:sourceMarketKey,
       market:marketName,
       point,
       selection,
@@ -150,8 +149,7 @@ function oddsPicksFor(match){
        if(/^(ust|over)/.test(candidateName))candidateSelection="Var";
        else if(/^(alt|under)/.test(candidateName))candidateSelection="Yok";
       }
-      if(isBothHalvesBtts&&/^(evetevet|yesyes|varvar)$/.test(candidateName))candidateSelection="Var";
-      else if(isBothHalvesBtts&&/^(hayirhayir|nono|yokyok)$/.test(candidateName))candidateSelection="Yok";
+      
       const candidateType = couponEngine.classify({
        market:marketName, market_key:"odds:"+sourceMarketKey, point,
        pick:{selection:candidateSelection}
