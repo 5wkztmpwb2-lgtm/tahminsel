@@ -67,6 +67,10 @@ assert.equal(report.coverage.historicalMatches, rows.length);
 assert.ok(report.coverage.forecasts > 0);
 assert.ok(report.overall.totals.predictions > 0);
 assert.ok(report.byLeague["test-league"]);
+assert.ok(report.positiveSelectionValidation);
+assert.match(report.positiveSelectionValidation.method, /chronological holdout/);
+assert.ok(report.positiveSelectionValidation.markets.corners_over_85.walkForward);
+assert.ok(Array.isArray(report.positiveSelectionValidation.markets.corners_over_85.walkForward.folds));
 for (const key of [
   "btts_h1", "btts_h2", "both_halves_btts",
   "first_half_home_goal", "first_half_away_goal", "six_plus_goals",
