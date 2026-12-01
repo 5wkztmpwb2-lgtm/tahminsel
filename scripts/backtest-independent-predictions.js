@@ -48,6 +48,10 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
     const stats = {
       homeCorners: numeric(row.home_corners) ?? statValue(homeStats, "wonCorners"),
       awayCorners: numeric(row.away_corners) ?? statValue(awayStats, "wonCorners"),
+      homeCorners1H: numeric(row.home_corners_1h),
+      awayCorners1H: numeric(row.away_corners_1h),
+      homeCorners2H: numeric(row.home_corners_2h),
+      awayCorners2H: numeric(row.away_corners_2h),
       homeShots: numeric(row.home_shots) ?? statValue(homeStats, "totalShots"),
       awayShots: numeric(row.away_shots) ?? statValue(awayStats, "totalShots"),
       homeTarget: numeric(row.home_target) ?? statValue(homeStats, "shotsOnTarget"),
@@ -79,7 +83,8 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
       const preferred = quality(candidate) > quality(old) ? candidate : old;
       const fallback = preferred === candidate ? old : candidate;
       const statFields = [
-        "homeCorners","awayCorners","homeShots","awayShots","homeTarget","awayTarget",
+        "homeCorners","awayCorners","homeCorners1H","awayCorners1H","homeCorners2H","awayCorners2H",
+        "homeShots","awayShots","homeTarget","awayTarget",
         "homeFouls","awayFouls","homeYellow","awayYellow","homeRed","awayRed",
         "homeOffsides","awayOffsides","homeSaves","awaySaves","homeThrowIns","awayThrowIns"
       ];
@@ -118,6 +123,8 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
     htHomeGoals: row.htHomeGoals,
     htAwayGoals: row.htAwayGoals,
     homeCorners: row.homeCorners, awayCorners: row.awayCorners,
+    homeCorners1H: row.homeCorners1H, awayCorners1H: row.awayCorners1H,
+    homeCorners2H: row.homeCorners2H, awayCorners2H: row.awayCorners2H,
     homeShots: row.homeShots, awayShots: row.awayShots,
     homeTarget: row.homeTarget, awayTarget: row.awayTarget,
     homeFouls: row.homeFouls, awayFouls: row.awayFouls,
@@ -138,6 +145,8 @@ function eventActual(marketKey, result) {
   const secondAway = htAway === null ? null : result.awayGoals - htAway;
   const total = (a, b) => a === null || b === null ? null : a + b;
   const corners = total(result.homeCorners, result.awayCorners);
+  const corners1H = total(result.homeCorners1H, result.awayCorners1H);
+  const corners2H = total(result.homeCorners2H, result.awayCorners2H);
   const shots = total(result.homeShots, result.awayShots);
   const target = total(result.homeTarget, result.awayTarget);
   const fouls = total(result.homeFouls, result.awayFouls);
@@ -150,6 +159,10 @@ function eventActual(marketKey, result) {
   const lines = {
     corners_over_75: [corners, 7.5], corners_over_85: [corners, 8.5],
     corners_over_95: [corners, 9.5], corners_over_105: [corners, 10.5],
+    first_half_corners_over_45: [corners1H, 4.5], first_half_corners_over_55: [corners1H, 5.5],
+    first_half_corners_over_65: [corners1H, 6.5],
+    second_half_corners_over_45: [corners2H, 4.5], second_half_corners_over_55: [corners2H, 5.5],
+    second_half_corners_over_65: [corners2H, 6.5],
     home_corners_over_25: [result.homeCorners, 2.5], home_corners_over_35: [result.homeCorners, 3.5],
     home_corners_over_45: [result.homeCorners, 4.5], away_corners_over_25: [result.awayCorners, 2.5],
     away_corners_over_35: [result.awayCorners, 3.5], away_corners_over_45: [result.awayCorners, 4.5],
