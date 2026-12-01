@@ -7,6 +7,11 @@ function normalize(value) {
     .replace(/[^a-z0-9]/g, "");
 }
 
+function hasRealOdds(row) {
+  const odds = Number(row?.odds);
+  return Number.isFinite(odds) && odds > 1;
+}
+
 function matchKey(row) {
   const kickoff = Date.parse(row?.kickoff || "");
   const home = normalize(row?.home);
@@ -39,4 +44,4 @@ function uniqueRowsForMatch(rows) {
   });
 }
 
-module.exports = { matchKey, uniqueRowsForMatch };
+module.exports = { hasRealOdds, matchKey, uniqueRowsForMatch };
