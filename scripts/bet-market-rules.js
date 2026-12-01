@@ -57,7 +57,12 @@
       if(/^(esit|equal|tie|beraberlik|x)$/.test(raw))return "tie";
       return null;
     }
-    if(type==="bothHalvesBtts"){\n      const value=compact.replace(/[^a-z]/g,"");\n      const aliases={"evetevet":"yes_yes","yesyes":"yes_yes","varvar":"yes_yes","evethayir":"yes_no","yesno":"yes_no","varyok":"yes_no","hayirevet":"no_yes","noyes":"no_yes","yokevet":"no_yes","hayirhayir":"no_no","nono":"no_no","yokyok":"no_no"};\n      return aliases[value]||null;\n    }\n    if(type==="firstGoal"){
+    if(type==="bothHalvesBtts"){
+      const value=compact.replace(/[^a-z]/g,"");
+      const aliases={"evetevet":"yes_yes","yesyes":"yes_yes","varvar":"yes_yes","evethayir":"yes_no","yesno":"yes_no","varyok":"yes_no","hayirevet":"no_yes","noyes":"no_yes","yokevet":"no_yes","hayirhayir":"no_no","nono":"no_no","yokyok":"no_no"};
+      return aliases[value]||null;
+    }
+    if(type==="firstGoal"){
       if(["1","home","ev sahibi"].includes(raw)||normalize(match?.home)===raw)return "1";
       if(["2","away","deplasman"].includes(raw)||normalize(match?.away)===raw)return "2";
       if(["no goal","gol yok","gol olmaz","none"].includes(raw))return "none";
