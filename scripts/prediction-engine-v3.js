@@ -1,0 +1,256 @@
+"use strict";
+
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.TahminselPredictionV3 = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  const VERSION = "3.0.0";
+  const TABS = ["Genel", "Yeni", "Taraf", "Alt Üst", "Goller", "Korner/Kart", "Skor", "Oyuncu/Özel", "Takım"];
+  const FIELDS = {
+    goals: ["ft_home", "ft_away"],
+    firstGoals: ["ht_home", "ht_away"],
+    corners: ["home_corners", "away_corners"],
+    firstCorners: ["home_corners_1h", "away_corners_1h"],
+    secondCorners: ["home_corners_2h", "away_corners_2h"],
+    yellow: ["home_yellow", "away_yellow"],
+    red: ["home_red", "away_red"],
+    shots: ["home_shots", "away_shots"],
+    shotsOnTarget: ["home_target", "away_target"],
+    fouls: ["home_fouls", "away_fouls"],
+    offsides: ["home_offsides", "away_offsides"],
+    throwIns: ["home_throw_ins", "away_throw_ins"],
+    goalKicks: ["home_goal_kicks", "away_goal_kicks"]
+  };
+
+  function n(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const v = Number(value);
+    return Number.isFinite(v) ? v : null;
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function norm(v) {
+    return String(v || "").toLocaleLowerCase("tr").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i")
+      .replace(/[^a-z0-9+./-]+/g, " ").trim().replace(/\s+/g, " ");
+  }
+  function mean(xs) {
+    const a = xs.map(n).filter(v => v !== null);
+    return a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+  }
+  function weightedMean(xs) {
+    const a = xs.map(n).filter(v => v !== null);
+    if (!a.length) return null;
+    let sum = 0, weights = 0;
+    a.forEach((v, i) => { const w = 1 + i / Math.max(1, a.length - 1); sum += v * w; weights += w; });
+    return sum / weights;
+  }
+  function poisson(lambda, k) {
+    if (!Number.isFinite(lambda) || lambda < 0 || !Number.isInteger(k) || k < 0) return 0;
+    let p = Math.exp(-lambda);
+    for (let i = 1; i <= k; i++) p *= lambda / i;
+    return p;
+  }
+  function distribution(lambda, max = 18) {
+    if (!Number.isFinite(lambda) || lambda < 0) return null;
+    const out = Array.from({ length: max + 1 }, (_, k) => poisson(lambda, k));
+    const total = out.reduce((a, b) => a + b, 0);
+    return total > 0 ? out.map(v => v / total) : null;
+  }
+  function matrix(homeLambda, awayLambda, max = 12) {
+    const h = distribution(homeLambda, max), a = distribution(awayLambda, max);
+    if (!h || !a) return null;
+    return h.map((ph, hg) => a.map((pa, ag) => ph * pa));
+  }
+  function sumMatrix(m, test) {
+    if (!m) return null;
+    let sum = 0;
+    m.forEach((row, h) => row.forEach((p, a) => { if (test(h, a)) sum += p; }));
+    return clamp(sum, 0, 1);
+  }
+  function venueRows(rows, team, venue) {
+    const key = norm(team).replace(/\s/g, "");
+    return rows.filter(r => norm(venue === "home" ? r.home : r.away).replace(/\s/g, "") === key);
+  }
+  function estimatePair(rows, match, homeField, awayField) {
+    const hRows = venueRows(rows, match.home, "home");
+    const aRows = venueRows(rows, match.away, "away");
+    const hFor = weightedMean(hRows.map(r => n(r[homeField])));
+    const hAgainst = weightedMean(hRows.map(r => n(r[awayField])));
+    const aFor = weightedMean(aRows.map(r => n(r[awayField])));
+    const aAgainst = weightedMean(aRows.map(r => n(r[homeField])));
+    const leagueHome = mean(rows.map(r => n(r[homeField])));
+    const leagueAway = mean(rows.map(r => n(r[awayField])));
+    const shrink = (v, count, base) => v === null ? null : base === null ? v : (v * count + base * 4) / (count + 4);
+    if ([hFor, hAgainst, aFor, aAgainst].some(v => v === null)) return null;
+    const hf = shrink(hFor, hRows.length, leagueHome);
+    const ha = shrink(hAgainst, hRows.length, leagueAway);
+    const af = shrink(aFor, aRows.length, leagueAway);
+    const aa = shrink(aAgainst, aRows.length, leagueHome);
+    return {
+      home: clamp((hf + aa) / 2, 0.01, 8),
+      away: clamp((af + ha) / 2, 0.01, 8),
+      homeSamples: hRows.length, awaySamples: aRows.length
+    };
+  }
+  function categoryFor(market) {
+    const key = norm(market.market_key || market.marketKey || market.key);
+    const name = norm(market.name || market.category);
+    const source = key + " " + name;
+    if (/player|oyuncu|scorer|assist|gol atan oyuncu|kart gorur/.test(source)) return "Oyuncu/Özel";
+    if (/corner|korner|card|kart|booking/.test(source)) return "Korner/Kart";
+    if (/correct score|dogru skor|score|skor/.test(source)) return "Skor";
+    if (/team|takim|home team|away team|ev sahibi|deplasman/.test(source)) return "Takım";
+    if (/btts|both teams|karsilikli gol|gol/.test(source)) return "Goller";
+    if (/over|under|total|alt ust|alt/ .test(source)) return "Alt Üst";
+    if (/h2h|winner|match result|result|taraf|double chance|handicap|iy ms/.test(source)) return "Taraf";
+    return "Genel";
+  }
+  function eventProbability(market, outcome, context) {
+    const key = norm(market.market_key || market.marketKey || market.key);
+    const name = norm(market.name || market.category);
+    const pick = norm(outcome.name || outcome.description);
+    const line = n(market.point ?? market.line) ?? (pick.match(/\d+(?:[.,]\d+)?/) ? Number(pick.match(/\d+(?:[.,]\d+)?/)[0].replace(",", ".")) : null);
+    const { full, first, second, stats, scoreMatrix, firstMatrix } = context;
+    const isYes = /^(var|yes|evet|gol atar|olur|1)$/.test(pick);
+    const isNo = /^(yok|no|hayir|gol atmaz|olmaz|2)$/.test(pick);
+    const over = /^(ust|over)/.test(pick), under = /^(alt|under)/.test(pick);
+    const totalProb = (dist, threshold, side) => {
+      if (!dist || threshold === null) return null;
+      let p = 0;
+      dist.forEach((v, k) => { if (side === "over" ? k > threshold : k <= threshold) p += v; });
+      return p;
+    };
+    if (/halftime fulltime|iy ms|ilk yari mac sonucu.*mac sonucu/.test(key + " " + name)) {
+      if (!scoreMatrix || !firstMatrix) return null;
+      const aliases = { "1/1":"11","1/x":"1x","1/2":"12","x/1":"x1","x/x":"xx","x/2":"x2","2/1":"21","2/x":"2x","2/2":"22" };
+      const code = aliases[pick] || pick.replace(/\s/g, "");
+      let p = 0;
+      scoreMatrix.forEach((row, h) => row.forEach((v, a) => {
+        const half = h > a ? "1" : h < a ? "2" : "x";
+        const ft = h + (context.secondHome || 0) > a + (context.secondAway || 0) ? "1" :
+          h + (context.secondHome || 0) < a + (context.secondAway || 0) ? "2" : "x";
+        if (half + ft === code) p += v;
+      }));
+      return p || null;
+    }
+    if (/correct score|dogru skor/.test(key + " " + name)) {
+      const m = pick.match(/(\d+)\s*[-:]\s*(\d+)/);
+      if (!m || !scoreMatrix) return null;
+      return scoreMatrix[Number(m[1])]?.[Number(m[2])] ?? null;
+    }
+    if (/btts|karsilikli gol/.test(key + " " + name)) {
+      const p = key.includes("h1") || name.includes("ilk yari") ? context.bttsFirst :
+        key.includes("h2") || name.includes("ikinci yari") ? context.bttsSecond : context.btts;
+      return isYes ? p : isNo ? 1 - p : null;
+    }
+    if (/h2h|match result|mac sonucu|ilk yari sonucu/.test(key + " " + name)) {
+      const d = key.includes("h1") || name.includes("ilk yari") ? firstMatrix : scoreMatrix;
+      if (!d) return null;
+      const p1 = sumMatrix(d, (h,a)=>h>a), px = sumMatrix(d,(h,a)=>h===a), p2 = sumMatrix(d,(h,a)=>h<a);
+      if (/beraberlik|draw|^x$/.test(pick)) return px;
+      if (/ev sahibi|home|^1$/.test(pick)) return p1;
+      if (/deplasman|away|^2$/.test(pick)) return p2;
+      if (pick === "1x") return p1 + px;
+      if (pick === "12") return p1 + p2;
+      if (pick === "x2") return px + p2;
+    }
+    if (/corner|korner|card|kart|shot|sut|foul|faul|offside|ofsayt|throw|tac|goal kick|aut/.test(key + " " + name)) {
+      const metric = /corner|korner/.test(key + " " + name) ? stats.corners :
+        /card|kart/.test(key + " " + name) ? stats.cards :
+        /shot|sut/.test(key + " " + name) ? stats.shots :
+        /foul|faul/.test(key + " " + name) ? stats.fouls :
+        /offside|ofsayt/.test(key + " " + name) ? stats.offsides :
+        /throw|tac/.test(key + " " + name) ? stats.throwIns : stats.goalKicks;
+      if (!metric || line === null) return null;
+      const d = distribution(metric.total, 35);
+      return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
+    }
+    if (/total|totals|alt ust|gol/.test(key + " " + name)) {
+      const lambda = key.includes("h1") || name.includes("ilk yari") ? first.total :
+        key.includes("h2") || name.includes("ikinci yari") ? second.total : full.total;
+      if (line === null) return null;
+      const d = distribution(lambda, 18);
+      return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
+    }
+    if (/^1$|var|yes|gol atar/.test(pick) && /goal|gol|score/.test(key + " " + name)) {
+      const p = context.btts;
+      return isYes ? p : isNo ? 1 - p : null;
+    }
+    return null;
+  }
+
+  function buildContext(match, rows) {
+    const full = estimatePair(rows, match, "ft_home", "ft_away");
+    const first = estimatePair(rows, match, "ht_home", "ht_away");
+    const second = estimatePair(rows, match, "sh_home", "sh_away");
+    const metric = field => estimatePair(rows, match, field[0], field[1]);
+    const stats = {};
+    for (const [key, fields] of Object.entries(FIELDS)) {
+      if (key === "goals" || key === "firstGoals") continue;
+      const value = metric(fields);
+      if (value) stats[key] = { ...value, total: value.home + value.away };
+    }
+    if (full) {
+      const scoreMatrix = matrix(full.home, full.away, 12);
+      const firstMatrix = first ? matrix(first.home, first.away, 8) : null;
+      const secondMatrix = second ? matrix(second.home, second.away, 8) : null;
+      const btts = sumMatrix(scoreMatrix, (h,a)=>h>0 && a>0);
+      const bttsFirst = sumMatrix(firstMatrix, (h,a)=>h>0 && a>0);
+      const bttsSecond = sumMatrix(secondMatrix, (h,a)=>h>0 && a>0);
+      return { full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix, btts, bttsFirst, bttsSecond };
+    }
+    return { full, first, second, stats, scoreMatrix:null, firstMatrix:null, secondMatrix:null, btts:null, bttsFirst:null, bttsSecond:null };
+  }
+
+  function analyze(match, rows, markets, now) {
+    const history = (Array.isArray(rows) ? rows : []).filter(r => r && r.date && r.home && r.away &&
+      String(r.date) < String(match.date || "").slice(0,10) && n(r.ft_home) !== null && n(r.ft_away) !== null);
+    const context = buildContext(match, history);
+    const output = [];
+    for (const market of Array.isArray(markets) ? markets : []) {
+      const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
+      if (!outcomes.length) continue;
+      const rowsOut = outcomes.map(outcome => {
+        const p = eventProbability(market, outcome, context);
+        const odds = n(outcome.odds ?? outcome.price);
+        const implied = odds && odds > 1 ? 1 / odds : null;
+        const edge = p !== null && implied !== null ? (p - implied) * 100 : null;
+        const ev = p !== null && odds !== null && odds > 1 ? (p * odds - 1) * 100 : null;
+        return {
+          selection: outcome.name,
+          probability: p === null ? null : Number((p * 100).toFixed(2)),
+          odds, impliedProbability: implied === null ? null : Number((implied*100).toFixed(2)),
+          edge: edge === null ? null : Number(edge.toFixed(2)),
+          expectedValue: ev === null ? null : Number(ev.toFixed(2)),
+          status: p === null ? "insufficient_data" : "estimated"
+        };
+      });
+      output.push({
+        tab: categoryFor(market),
+        market: market.name || market.market_key || "Bahis",
+        marketKey: market.market_key || market.marketKey || market.key || null,
+        provider: market.sourceProvider || market.bookmaker || null,
+        line: n(market.point ?? market.line),
+        samples: Number(market.samples) || history.length,
+        outcomes: rowsOut
+      });
+    }
+    const tabs = TABS.map(tab => ({
+      name: tab,
+      markets: output.filter(item => item.tab === tab)
+    }));
+    return {
+      engine: "Tahminsel Prediction Engine",
+      version: VERSION,
+      generatedAt: new Date(now || Date.now()).toISOString(),
+      historyMatches: history.length,
+      status: history.length ? "estimated" : "insufficient_data",
+      tabs,
+      marketCount: output.length,
+      estimatedSelections: output.reduce((sum, m) => sum + m.outcomes.filter(o => o.probability !== null).length, 0)
+    };
+  }
+
+  return { VERSION, TABS, analyze, buildContext, estimatePair, eventProbability };
+});
