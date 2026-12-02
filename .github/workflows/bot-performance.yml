@@ -3,7 +3,8 @@ name: Tahminsel Bot Başarı Takibi
 on:
   workflow_dispatch:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "0 3 * * *" # Her gün 06:00 Türkiye saati (UTC+3)
+    - cron: "7,22,37,52 * * * *" # Performans ve sonuç güncellemesi
 
 permissions:
   contents: write
