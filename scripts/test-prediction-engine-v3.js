@@ -117,6 +117,11 @@ const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00
 assert.equal(result.version, "3.0.0");
 assert.equal(result.tabs.length, 9);
 assert.equal(result.historyMatches, 17, "Aynı gün maç öncesi biten kayıt dahil edilmeli, maçtan sonra biten kayıt dışarıda kalmalı.");
+const reversedResult = Engine.analyze(match, [...rows].reverse(), markets, Date.parse("2026-11-01T00:00:00Z"));
+const flattenProbabilities = value => value.tabs.flatMap(tab => tab.markets)
+  .map(market => [market.marketKey, ...market.outcomes.map(outcome => outcome.probability)]);
+assert.deepEqual(flattenProbabilities(reversedResult), flattenProbabilities(result),
+  "Geçmiş maçların geliş sırası tahmin olasılıklarını değiştirmemeli; en yeni maçlar tutarlı biçimde daha fazla ağırlık almalı.");
 assert.equal(result.marketCount, 22);
 const byTab = Object.fromEntries(result.tabs.map(tab => [tab.name, tab.markets]));
 assert.equal(byTab["Taraf"].length, 2);

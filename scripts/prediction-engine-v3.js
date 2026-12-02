@@ -423,6 +423,16 @@
         // Date-only history has no reliable same-day ordering: exclude that day to prevent leakage.
         return String(r.date).slice(0, 10) < cutoffDate;
       })
+      // weightedMean gives newer rows more weight; enforce chronological order because
+      // provider/archive retrieval order is not guaranteed to be chronological.
+      .sort((a, b) => {
+        const dateA = Date.parse(a.kickoff || a.matchDateTime || a.dateTime || a.date);
+        const dateB = Date.parse(b.kickoff || b.matchDateTime || b.dateTime || b.date);
+        const chronological = (Number.isFinite(dateA) ? dateA : 0) - (Number.isFinite(dateB) ? dateB : 0);
+        if (chronological !== 0) return chronological;
+        return String(a.home || "").localeCompare(String(b.home || "")) ||
+          String(a.away || "").localeCompare(String(b.away || ""));
+      })
       .map(r => ({
         ...r,
         sh_home: n(r.sh_home) ?? (n(r.ht_home) === null ? null : n(r.ft_home) - n(r.ht_home)),
