@@ -13,6 +13,7 @@ on:
       - "scripts/build-match-features.js"
       - "scripts/prediction-commentary.js"
       - "scripts/test-prediction-commentary.js"
+      - "scripts/run-prediction-commentary.js"
       - ".github/workflows/test-independent-prediction-engine.yml"
 
 permissions:
@@ -40,12 +41,20 @@ jobs:
           node --check scripts/build-match-features.js
           node --check scripts/prediction-commentary.js
           node --check scripts/test-prediction-commentary.js
+          node --check scripts/run-prediction-commentary.js
       - name: Shadow run on existing historical features
         run: |
           if [ -f data/match-features.json ]; then
             node scripts/run-new-prediction-engine.js
           else
             echo "SKIPPED: data/match-features.json is unavailable."
+          fi
+      - name: Generate future-match market commentary
+        run: |
+          if [ -f data/prediction-engine-shadow.json ] && [ -f data/market-odds.json ]; then
+            node scripts/run-prediction-commentary.js
+          else
+            echo "SKIPPED: shadow predictions or market odds are unavailable."
           fi
       - name: Walk-forward historical backtest
         run: |
