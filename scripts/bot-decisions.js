@@ -1277,7 +1277,8 @@
       const preferredMeaning = explainSelection(bestPreference?.selection);
       const invalidPickMeaning = Boolean(marketRule && finalPick && !pickMeaning?.selection);
       const invalidPreferredMeaning = Boolean(marketRule && bestPreference && !preferredMeaning?.selection);
-      const safePick = invalidPickMeaning ? null : (finalPick
+      const unrecognizedOddsMarket = rows.some(row => row.marketOddsFallback === true) && !marketRule;
+      const safePick = invalidPickMeaning || unrecognizedOddsMarket ? null : (finalPick
         ? (marketRule ? {
             ...finalPick,
             marketRule: marketRule.key,
@@ -1285,7 +1286,7 @@
             selectionMeaning: pickMeaning.meaning
           } : finalPick)
         : null);
-      const safePreferred = invalidPreferredMeaning ? null : (bestPreference
+      const safePreferred = invalidPreferredMeaning || unrecognizedOddsMarket ? null : (bestPreference
         ? (marketRule ? {
             ...bestPreference,
             marketRule: marketRule.key,
@@ -1309,11 +1310,13 @@
         point: rows[0].point ?? null,
         pick: safePick,
         preferred: safePreferred,
-        valueQualified: Boolean(bestValue && !invalidPickMeaning),
-        surpriseCandidate: Boolean(!bestValue && bestSurprise && !invalidPreferredMeaning),
-        reason: invalidPickMeaning || invalidPreferredMeaning
-          ? "Seçim, doğrulanmış bahis anlamıyla eşleşmedi; otomatik tercih engellendi."
-          : reason,
+        valueQualified: Boolean(bestValue && !invalidPickMeaning && !unrecognizedOddsMarket),
+        surpriseCandidate: Boolean(!bestValue && bestSurprise && !invalidPreferredMeaning && !unrecognizedOddsMarket),
+        reason: unrecognizedOddsMarket
+          ? "Sağlayıcı pazarı sözlükte tanımlı değil; otomatik seçim engellendi."
+          : invalidPickMeaning || invalidPreferredMeaning
+            ? "Seçim, doğrulanmış bahis anlamıyla eşleşmedi; otomatik tercih engellendi."
+            : reason,
         samples
       };
     });
