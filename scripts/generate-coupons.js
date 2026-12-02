@@ -2,7 +2,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const engine = require("./coupon-engine.js");
-const nesinePopularity = require("./nesine-popularity.js");
 const popularitySignals = require("./popularity-signals.js");
 const DATA = path.join(process.cwd(), "data");
 const { readJson } = require("./performance-storage.js");
