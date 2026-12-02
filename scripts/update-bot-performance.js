@@ -63,6 +63,7 @@ function oddsPicksFor(match){
      const sourceBookmaker=String(book.name||book.key||sourceProvider);
      const sourceMarketKey=String(market.key||market.name||"unknown");
      const point=best.item.point;
+     const marketName=String(market.name||market.key||"Bahis pazarı");
      const normalizedName=clean(best.item.name);
      let selection=best.item.name;
      if (/halftime_fulltime|iyms|1yari.*macsonucu/.test(clean(sourceMarketKey+" "+marketName))) selection = selection.replace(/(^|\/)0(?=\/|$)/g, "$1X");
@@ -73,7 +74,6 @@ function oddsPicksFor(match){
      else if(["draw","tie","beraberlik","x"].includes(normalizedName))selection="Beraberlik";
      else if(normalizedName===clean(match.home))selection="Ev Sahibi";
      else if(normalizedName===clean(match.away))selection="Deplasman";
-     const marketName=String(market.name||market.key||"Bahis pazarı");
      const normalizedMarketName=clean(marketName);
      const isHomeFirstHalfGoals=/evsahibi1yari|home1sthalf|ilkyarigolvar1/.test(normalizedMarketName);
      const isAwayFirstHalfGoals=/deplasman1yari|away1sthalf|ilkyarigolvar2/.test(normalizedMarketName);
