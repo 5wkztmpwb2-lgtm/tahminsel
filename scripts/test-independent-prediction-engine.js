@@ -161,6 +161,10 @@ assert.equal(result.markets.find(row => row.marketKey === "away_cards_over_25").
 assert.equal(result.markets.find(row => row.marketKey === "home_yellow_cards_over_25").positiveThreshold, 49.0);
 assert.equal(result.markets.find(row => row.marketKey === "away_yellow_cards_over_15").positiveThreshold, 77.2);
 assert.equal(result.markets.find(row => row.marketKey === "away_yellow_cards_over_05").positiveThreshold, null);
+for (const key of [
+  "fouls_over_215","cards_over_25","cards_over_35","cards_over_45",
+  "yellow_cards_over_25","yellow_cards_over_35","yellow_cards_over_45"
+]) assert.equal(result.markets.find(row => row.marketKey === key).positiveThreshold, null);
 for (const market of result.markets) {
   assert.ok(market.probability >= 0 && market.probability <= 100);
   assert.equal(market.eligible, true);
