@@ -1265,10 +1265,13 @@
           }
         : selectedPick;
 
-      const marketRule = betRules?.identifyMarket({
-        key: rows[0].market_key || rows[0].source_market_key,
-        name: rows[0].name || rows[0].marketName
-      }) || null;
+      const decisionMarketKey = String(rows[0].market_key || rows[0].source_market_key || "");
+      const marketRule = /^model[_-]/i.test(decisionMarketKey)
+        ? null
+        : (betRules?.identifyMarket({
+            key: decisionMarketKey,
+            name: rows[0].name || rows[0].marketName
+          }) || null);
       const matchContext = options?.match || null;
       const explainSelection = selection => marketRule && selection
         ? betRules.explainMarket({ key: marketRule.key, name: rows[0].name || marketRule.name }, selection, matchContext)
