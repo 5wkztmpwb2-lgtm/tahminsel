@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { outcome, addScore, summarizeScores, fitPlatt, evaluateCalibrated, temporalValidation } = require("./backtest-new-prediction-engine.js");
+const { outcome, addScore, summarizeScores, fitPlatt, evaluateCalibrated, temporalValidation, archiveRowsByLeague, mergeHistoryRows } = require("./backtest-new-prediction-engine.js");
 
 function accumulator() {
   return {
@@ -16,6 +16,30 @@ function accumulator() {
   };
 }
 
+
+
+const archiveFixture = {
+  matches: [
+    { leagueSlug: "eng.1", date: "2026-01-02", home: "Alpha FC", away: "Beta FC",
+      completed: true, status: "Full Time", homeScore: 2, awayScore: 1,
+      halfTimeHomeScore: 1, halfTimeAwayScore: 0,
+      statistics: { teamStatistics: [
+        { team: "Alpha FC", statistics: [{ name: "wonCorners", displayValue: "6" }, { name: "totalShots", displayValue: "12" }] },
+        { team: "Beta FC", statistics: [{ name: "wonCorners", displayValue: "4" }, { name: "totalShots", displayValue: "8" }] }
+      ] } },
+    { leagueSlug: "eng.1", date: "2026-01-03", home: "Gamma FC", away: "Delta FC",
+      completed: true, status: "Postponed", homeScore: 0, awayScore: 0 }
+  ]
+};
+const archiveRows = archiveRowsByLeague(archiveFixture);
+assert.equal(archiveRows["eng.1"].length, 1, "Ertelenen maçlar backtest'e alınmamalı.");
+assert.equal(archiveRows["eng.1"][0].home_corners, 6);
+assert.equal(archiveRows["eng.1"][0].away_shots, 8);
+const mergedRows = mergeHistoryRows({
+  "eng.1": [{ date: "2026-01-02T12:00:00Z", home: "Alpha", away: "Beta", ft_home: 2, ft_away: 1 }]
+}, archiveFixture);
+assert.equal(mergedRows["eng.1"].length, 1, "Aynı maç arşiv ve geçmişte iki kez sayılmamalı.");
+assert.equal(mergedRows["eng.1"][0].home_corners, 6, "Daha kapsamlı istatistik kaydı korunmalı.");
 
 const countOnlyRow = {
   homeGoals: 1, awayGoals: 1, homeHT: null, awayHT: null,
