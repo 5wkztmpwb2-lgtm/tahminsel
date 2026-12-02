@@ -45,6 +45,21 @@ function outcome(row, market) {
     const threshold = market === "total_fouls_23_plus" ? 23 : 25;
     return row.homeFouls + row.awayFouls >= threshold;
   }
+  if (market === "total_offsides_3_plus" || market === "total_offsides_4_plus") {
+    if (!Number.isFinite(row.homeOffsides) || !Number.isFinite(row.awayOffsides)) return null;
+    const threshold = market === "total_offsides_3_plus" ? 3 : 4;
+    return row.homeOffsides + row.awayOffsides >= threshold;
+  }
+  if (market === "total_throw_ins_35_plus" || market === "total_throw_ins_40_plus") {
+    if (!Number.isFinite(row.homeThrowIns) || !Number.isFinite(row.awayThrowIns)) return null;
+    const threshold = market === "total_throw_ins_35_plus" ? 35 : 40;
+    return row.homeThrowIns + row.awayThrowIns >= threshold;
+  }
+  if (market === "total_goal_kicks_20_plus" || market === "total_goal_kicks_22_plus") {
+    if (!Number.isFinite(row.homeGoalKicks) || !Number.isFinite(row.awayGoalKicks)) return null;
+    const threshold = market === "total_goal_kicks_20_plus" ? 20 : 22;
+    return row.homeGoalKicks + row.awayGoalKicks >= threshold;
+  }
   if (h1 === null || a1 === null) return null;
   const h2 = row.homeGoals === null ? null : row.homeGoals - h1;
   const a2 = row.awayGoals === null ? null : row.awayGoals - a1;
