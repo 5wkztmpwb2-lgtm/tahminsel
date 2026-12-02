@@ -111,7 +111,11 @@ function resolveLeague(match,leagues){
   "uefaeuropaleaguephase":"uefa.europa",
   "uefaeuropaconferenceleague":"uefa.europa.conf",
   "uefakonferansligi":"uefa.europa.conf",
-  "uefaeuropaconferenceleaguephase":"uefa.europa.conf"
+  "uefaeuropaconferenceleaguephase":"uefa.europa.conf",
+  "uefagenclikligi":"uefa.youth",
+  "afcsampiyonlarligielite":"afc.champions.elite",
+  "afcsampiyonlarligi2":"afc.champions2",
+  "dunyakupasiu17":"fifa.u17"
  })[rawCountry];
  if(competitionSlug){
   const competition=(leagues||[]).find(item=>item.slug===competitionSlug);
