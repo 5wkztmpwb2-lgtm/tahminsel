@@ -21,8 +21,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Bahis anlamlandırma ve bot seçim testleri
-        run: node scripts/test-bot-decisions.js
+      - name: V3 çoklu bahis motoru testleri
+        run: node scripts/test-prediction-engine-v3.js
+      - name: V3 ve arka plan tahmin sözdizimi
+        run: |
+          node --check scripts/prediction-engine-v3.js
+          node --check scripts/update-bot-performance.js
       - name: Arayüz, canlı veri ve performans testleri
         run: node scripts/test-index.js
       - name: Kupon motoru regresyon testleri
@@ -31,8 +35,6 @@ jobs:
         run: node scripts/test-nesine-popularity.js
       - name: Kupon üretim hattı testleri
         run: node scripts/test-generate-coupons.js
-      - name: Bot arayüz eşleştirme testleri
-        run: node scripts/test-bot-ui.js
       - name: Türkiye yerel günlük bot tahmin aralığı
         run: node scripts/test-istanbul-day-window.js
       - name: Maçkolik canlı fikstür ve yinelenen kimlik testleri
