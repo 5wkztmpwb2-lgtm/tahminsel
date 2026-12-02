@@ -46,6 +46,13 @@ jobs:
           node --check scripts/prediction-commentary.js
           node --check scripts/test-prediction-commentary.js
           node --check scripts/run-prediction-commentary.js
+      - name: Build current match features from source history
+        run: |
+          if [ -f data/latest.json ]; then
+            node scripts/build-match-features.js
+          else
+            echo "SKIPPED: data/latest.json is unavailable."
+          fi
       - name: Shadow run on existing historical features
         run: |
           if [ -f data/match-features.json ]; then
