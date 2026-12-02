@@ -32,4 +32,25 @@ assert.equal(annotated[1].nesinePopularity, undefined, "Popülerlik sinyali baş
 assert.equal(annotated[2].nesinePopularity.selection, "Var/Var", "Farklı sağlayıcı maç kimliğinde takım eşleşmesi kullanılmalı.");
 assert.equal(popularity.isVarVar({provider:"Nesine",market:"Her iki yarıda karşılıklı gol",selection:"Var/Var"}),true);
 assert.equal(popularity.isVarVar({provider:"iddaa",market:"Her iki yarıda karşılıklı gol",selection:"Var/Var"}),false);
-console.log("BAŞARILI: Nesine Var/Var popülerlik sinyali ayrıştırma ve maç eşleştirme testleri geçti.");
+
+const html = `
+<html><body>
+<section><h2>#1</h2><div>3.672 Kişi Oynadı</div><div>3 Maç</div>
+<div>Fransız Guyanası - Saint Vincent ve G.</div><div>3</div>
+<button>1. Yarı / 2. Yarı KG - Evet/Evet</button>
+<div>El Salvador - Saint Martin</div><div>3</div><button>Toplam Gol - 6+ Gol</button>
+</section>
+<section><h2>#2</h2><div>1.430 Kişi Oynadı</div><div>ABD - Haiti</div><div>1</div>
+<button>1. Yarı / 2. Yarı KG - Evet/Evet</button>
+</section>
+</body></html>`;
+const parsed = popularity.parsePopularCouponsHtml(html);
+assert.equal(parsed.matches.length, 2, "Nesine popüler kuponlarındaki Var/Var maçları ayrıştırılmalı.");
+assert.equal(parsed.matches[0].home, "Fransız Guyanası");
+assert.equal(parsed.matches[0].popularBets[0].playedCount, 3672);
+assert.equal(parsed.matches[1].popularBets[0].playedCount, 1430);
+const parsedIndex = popularity.buildIndex(parsed);
+assert.equal(parsedIndex.get("teams:fransizguyanas|saintvincentveg").selection, "Var/Var");
+assert.equal(parsedIndex.get("teams:abdhaiti").playedCount, 1430);
+
+console.log("BAŞARILI: Nesine Var/Var popülerlik sayfası ayrıştırma, sıralama ve maç eşleştirme testleri geçti.");
