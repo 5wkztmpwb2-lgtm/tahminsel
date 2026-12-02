@@ -109,3 +109,32 @@ Brier skill pozitif olduğunda model, karşılaştırılan lig tabanından daha 
 V2 artık 22 pazar anahtarını tanıyor: 6 gol/devre pazarı; korner, sarı/kırmızı kart, şut, isabetli şut ve faul; ayrıca ofsayt, taç ve kale vuruşu. Her pazar ayrı örneklem sayısı ve ayrı sonuçlandırma kuralıyla değerlendirilir. Maçın devre skoru yoksa korner/kart/şut/faul gibi bağımsız istatistik pazarları yine değerlendirilebilir; devre pazarları sonuçlandırılmaz.
 
 CI akışı her çalıştırmada önce güncel latest.json ve arşivden özellik dosyasını yeniden oluşturur, ardından gölge tahmini, pazar/oran yorumunu ve walk-forward raporunu üretir. Gölge tahmin, yorum ve geriye dönük test JSON dosyaları workflow artifact olarak saklanır. Motor hâlâ izole gölge modundadır; ana bot veya kupon motoruna bağlanmamıştır.
+
+
+## Çoklu pazar doğrulama ve seçim kapısı — 2026-12-02
+
+PR doğrulama koşusu: 46792292990 (başarılı). Kronolojik doğrulama: 138 eğitim günü / 798 maç ve 60 doğrulama günü / 2.054 maç. Pazar örneklemleri, ilgili istatistik kaydının gerçekten bulunduğu maçlardan hesaplanır.
+
+| Pazar | Örnek | Brier skill / lig tabanı | Geçici durum |
+|---|---:|---:|---|
+| İlk yarı KG | 1.367 | +0.0005 | Seçim kapalı |
+| İkinci yarı KG | 1.367 | -0.0025 | Seçim kapalı |
+| Her iki yarıda KG | 1.367 | +0.0123 | Doğrulandı |
+| İlk yarı ev sahibi golü | 1.367 | -0.0074 | Seçim kapalı |
+| İlk yarı deplasman golü | 1.367 | +0.0097 | Doğrulandı |
+| +6 gol | 1.367 | +0.0157 | Doğrulandı |
+| Korner 9+ | 2.713 | +0.0054 | Doğrulandı |
+| Korner 10+ | 2.713 | +0.0006 | Seçim kapalı |
+| Sarı kart 4+ | 2.793 | +0.0072 | Doğrulandı |
+| Sarı kart 5+ | 2.793 | +0.0004 | Seçim kapalı |
+| Kırmızı kart 1+ | 2.793 | -0.0181 | Seçim kapalı |
+| Şut 20+ | 2.713 | +0.0155 | Doğrulandı |
+| Şut 22+ | 2.713 | +0.0210 | Doğrulandı |
+| İsabetli şut 8+ | 2.713 | +0.0048 | Seçim kapalı |
+| Faul 23+ | 2.712 | +0.0449 | Doğrulandı |
+| Faul 25+ | 2.712 | +0.0462 | Doğrulandı |
+| Ofsayt 3+/4+, taç 35+/40+, kale vuruşu 20+/22+ | 0 | — | Tarihsel veri yok; tahmin/seçim kapalı |
+
+Geçici seçim politikası: en az 1.000 sonuçlanmış doğrulama örneği ve lig tabanına karşı en az +0.005 Brier skill. Eşik sağlanmayan pazarlar istatistiksel olarak gösterilebilir fakat oran avantajı olsa bile seçim üretmez. Bu tek holdout raporu kalıcı başarı garantisi değildir; sonraki tarih aralığında tekrar doğrulanmalıdır.
+
+Ofsayt, taç ve kale vuruşu alanları kaynak şemasında ve özellik üretiminde tanımlı; mevcut arşivde doğrulanmış örnek sayısı sıfır. Bu nedenle bot bu pazarlarda sayı uydurmaz. Veri sağlayıcısı geçmiş kayıtları doldurduğunda yeniden değerlendirilir.
