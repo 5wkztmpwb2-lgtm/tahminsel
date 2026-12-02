@@ -382,7 +382,7 @@ const statSettlementStart = performanceUpdaterSource.indexOf("function numericSt
 const statSettlementEnd = performanceUpdaterSource.indexOf("function outcome(", statSettlementStart);
 assert.ok(statSettlementStart >= 0 && statSettlementEnd > statSettlementStart, "İstatistik bahis sonuçlandırma fonksiyonları bulunmalı.");
 const settlementContext = {
-  norm: value => String(value || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, ""),
+  norm: value => String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, ""),
   betRules: require("./bet-market-rules.js")
 };
 vm.runInNewContext(performanceUpdaterSource.slice(statSettlementStart, statSettlementEnd) + "\nthis.settleStatMarket = settleStatMarket;", settlementContext);
@@ -409,4 +409,4 @@ const shotsOnlyMatch={home:"Home FC",away:"Away FC",statistics:{teamStatistics:[
 assert.equal(settleStat({market:"Toplam Şut",selection:"Üst",point:5.5},shotsOnlyMatch,1,0,1,0),null);
 const missingStatMatch={home:"Home FC",away:"Away FC",statistics:{teamStatistics:[]}};
 assert.equal(settleStat({market:"Toplam Taç",selection:"Üst",point:20.5},missingStatMatch,1,0,1,0),null);
-\nconsole.log("BAŞARILI: index.html JavaScript, sıralama, istatistik sonuçlandırma ve arşiv/tarih kontrolleri geçti.");
+console.log("BAŞARILI: index.html JavaScript, sıralama, istatistik sonuçlandırma ve arşiv/tarih kontrolleri geçti.");
