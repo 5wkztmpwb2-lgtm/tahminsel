@@ -132,8 +132,8 @@ function normalizeMarket(row, match) {
   const raw = languageKey(row.market || row.market_key || row.market_name || "");
   const period = languageKey(row.period || row.time_period || "");
   const combined = raw + " " + period;
-  const isFirst = /first|1st|half.?1|h1|primo tempo|primer tiempo|erste halbzeit|premiere mi.?temps/.test(combined);
-  const isSecond = /second|2nd|half.?2|h2|secondo tempo|zweite halbzeit|deuxieme mi.?temps/.test(combined);
+  const isFirst = /first|1st|half.?1|h1|primo tempo|primer tiempo|erste halbzeit|premiere mi.?temps|ilk yari|iy\b/.test(combined);
+  const isSecond = /second|2nd|half.?2|h2|secondo tempo|zweite halbzeit|deuxieme mi.?temps|ikinci yari|i?y\s*2/.test(combined);
   const suffix = isFirst ? "_h1" : isSecond ? "_h2" : "";
   const lineRaw = row.line ?? row.point ?? row.handicap ?? row.total ?? null;
   let key = null;
