@@ -20,7 +20,13 @@ const MARKETS = [
   "total_shots_22_plus",
   "total_shots_on_target_8_plus",
   "total_fouls_23_plus",
-  "total_fouls_25_plus"
+  "total_fouls_25_plus",
+  "total_offsides_3_plus",
+  "total_offsides_4_plus",
+  "total_throw_ins_35_plus",
+  "total_throw_ins_40_plus",
+  "total_goal_kicks_20_plus",
+  "total_goal_kicks_22_plus"
 ];
 
 function finite(value) {
@@ -281,6 +287,24 @@ function estimateMatch(features) {
       baseline: league.totalFouls,
       outputs: [["total_fouls_23_plus", 23], ["total_fouls_25_plus", 25]],
       stat: "fouls"
+    },
+    {
+      fields: ["offsidesFor", "offsidesAgainst", "offsidesFor", "offsidesAgainst"],
+      baseline: league.totalOffsides,
+      outputs: [["total_offsides_3_plus", 3], ["total_offsides_4_plus", 4]],
+      stat: "offsides"
+    },
+    {
+      fields: ["throwInsFor", "throwInsAgainst", "throwInsFor", "throwInsAgainst"],
+      baseline: league.totalThrowIns,
+      outputs: [["total_throw_ins_35_plus", 35], ["total_throw_ins_40_plus", 40]],
+      stat: "throwIns"
+    },
+    {
+      fields: ["goalKicksFor", "goalKicksAgainst", "goalKicksFor", "goalKicksAgainst"],
+      baseline: league.totalGoalKicks,
+      outputs: [["total_goal_kicks_20_plus", 20], ["total_goal_kicks_22_plus", 22]],
+      stat: "goalKicks"
     }
   ];
   for (const definition of countMarkets) {
