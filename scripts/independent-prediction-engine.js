@@ -9,6 +9,8 @@ const MODEL_VERSION = "independent-multimarket-engine-1.7.1-validated-goal-thres
 // training data; final 30% held out. Markets without positive lift stay disabled.
 const POSITIVE_THRESHOLDS = Object.freeze({
   btts: 70.3,
+  first_half_total_goals_over_05: null, first_half_total_goals_over_15: null, first_half_total_goals_over_25: null,
+  second_half_total_goals_over_05: null, second_half_total_goals_over_15: null, second_half_total_goals_over_25: null,
   total_goals_over_15: null, total_goals_over_25: 75.8, total_goals_over_35: 52.5,
   total_goals_over_45: 28.6, total_goals_over_55: 15.3,
   btts_h1: null,
@@ -66,6 +68,12 @@ const MARKET_DEFINITIONS = [
   { key: "total_goals_over_35", label: "Toplam Gol 3.5 Üst", signals: [["home", "over35"], ["away", "over35"]], prior: "over35" },
   { key: "total_goals_over_45", label: "Toplam Gol 4.5 Üst", signals: [["home", "over45"], ["away", "over45"]], prior: "over45" },
   { key: "total_goals_over_55", label: "Toplam Gol 5.5 Üst", signals: [["home", "over55"], ["away", "over55"]], prior: "over55" },
+  { key: "first_half_total_goals_over_05", label: "İlk Yarı Toplam Gol 0.5 Üst", signals: [["home", "firstHalfOver05"], ["away", "firstHalfOver05"]], prior: "firstHalfOver05" },
+  { key: "first_half_total_goals_over_15", label: "İlk Yarı Toplam Gol 1.5 Üst", signals: [["home", "firstHalfOver15"], ["away", "firstHalfOver15"]], prior: "firstHalfOver15" },
+  { key: "first_half_total_goals_over_25", label: "İlk Yarı Toplam Gol 2.5 Üst", signals: [["home", "firstHalfOver25"], ["away", "firstHalfOver25"]], prior: "firstHalfOver25" },
+  { key: "second_half_total_goals_over_05", label: "İkinci Yarı Toplam Gol 0.5 Üst", signals: [["home", "secondHalfOver05"], ["away", "secondHalfOver05"]], prior: "secondHalfOver05" },
+  { key: "second_half_total_goals_over_15", label: "İkinci Yarı Toplam Gol 1.5 Üst", signals: [["home", "secondHalfOver15"], ["away", "secondHalfOver15"]], prior: "secondHalfOver15" },
+  { key: "second_half_total_goals_over_25", label: "İkinci Yarı Toplam Gol 2.5 Üst", signals: [["home", "secondHalfOver25"], ["away", "secondHalfOver25"]], prior: "secondHalfOver25" },
   { key: "corners_over_75", label: "Toplam Korner 7.5 Üst", signals: [["home", "cornersOver75"], ["away", "cornersOver75"]], prior: "cornersOver75" },
   { key: "corners_over_85", label: "Toplam Korner 8.5 Üst", signals: [["home", "cornersOver85"], ["away", "cornersOver85"]], prior: "cornersOver85" },
   { key: "corners_over_95", label: "Toplam Korner 9.5 Üst", signals: [["home", "cornersOver95"], ["away", "cornersOver95"]], prior: "cornersOver95" },
