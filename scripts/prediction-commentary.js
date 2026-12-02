@@ -9,8 +9,21 @@ const MARKET_LABELS = {
   home_scores_h1: "İlk yarı ev sahibi golü",
   away_scores_h1: "İlk yarı deplasman golü",
   total_goals_6_plus: "+6 gol",
+  total_goals_h1_1_plus: "İlk yarı 1+ gol",
+  total_goals_h1_2_plus: "İlk yarı 2+ gol",
+  total_goals_h1_3_plus: "İlk yarı 3+ gol",
+  total_goals_h2_1_plus: "İkinci yarı 1+ gol",
+  total_goals_h2_2_plus: "İkinci yarı 2+ gol",
+  total_goals_h2_3_plus: "İkinci yarı 3+ gol",
+  home_scores_h2: "İkinci yarı ev sahibi golü",
+  away_scores_h2: "İkinci yarı deplasman golü",
   total_corners_9_plus: "Maç toplam korner 9+",
   total_corners_10_plus: "Maç toplam korner 10+",
+  total_corners_12_plus: "Maç toplam korner 12+",
+  total_corners_h1_5_plus: "İlk yarı korner 5+",
+  total_corners_h1_7_plus: "İlk yarı korner 7+",
+  total_corners_h2_5_plus: "İkinci yarı korner 5+",
+  total_corners_h2_7_plus: "İkinci yarı korner 7+",
   total_yellow_cards_4_plus: "Toplam sarı kart 4+",
   total_yellow_cards_5_plus: "Toplam sarı kart 5+",
   total_red_cards_1_plus: "Toplam kırmızı kart 1+",
@@ -33,8 +46,21 @@ const MARKET_MEANINGS = {
   home_scores_h1: "Ev sahibinin ilk yarıda en az bir gol atması",
   away_scores_h1: "Deplasmanın ilk yarıda en az bir gol atması",
   total_goals_6_plus: "Maçta toplam en az 6 gol olması",
+  total_goals_h1_1_plus: "İlk yarıda toplam en az 1 gol olması",
+  total_goals_h1_2_plus: "İlk yarıda toplam en az 2 gol olması",
+  total_goals_h1_3_plus: "İlk yarıda toplam en az 3 gol olması",
+  total_goals_h2_1_plus: "İkinci yarıda toplam en az 1 gol olması",
+  total_goals_h2_2_plus: "İkinci yarıda toplam en az 2 gol olması",
+  total_goals_h2_3_plus: "İkinci yarıda toplam en az 3 gol olması",
+  home_scores_h2: "Ev sahibinin ikinci yarıda en az bir gol atması",
+  away_scores_h2: "Deplasmanın ikinci yarıda en az bir gol atması",
   total_corners_9_plus: "İki takımın toplam en az 9 korner kullanması",
   total_corners_10_plus: "İki takımın toplam en az 10 korner kullanması",
+  total_corners_12_plus: "İki takımın toplam en az 12 korner kullanması",
+  total_corners_h1_5_plus: "İlk yarıda toplam en az 5 korner olması",
+  total_corners_h1_7_plus: "İlk yarıda toplam en az 7 korner olması",
+  total_corners_h2_5_plus: "İkinci yarıda toplam en az 5 korner olması",
+  total_corners_h2_7_plus: "İkinci yarıda toplam en az 7 korner olması",
   total_yellow_cards_4_plus: "Maçta toplam en az 4 sarı kart çıkması",
   total_yellow_cards_5_plus: "Maçta toplam en az 5 sarı kart çıkması",
   total_red_cards_1_plus: "Maçta en az bir kırmızı kart çıkması",
@@ -57,8 +83,21 @@ const ALIASES = {
   home_scores_h1: ["home_scores_h1", "first_half_home_goal", "first_half_home_total_goals", "ilk yari ev sahibi golu"],
   away_scores_h1: ["away_scores_h1", "first_half_away_goal", "first_half_away_total_goals", "ilk yari deplasman golu"],
   total_goals_6_plus: ["total_goals_6_plus", "over_5_5", "alternate_totals", "+6 gol", "6+ gol"],
+  total_goals_h1_1_plus: ["alternate_totals_h1", "first_half_total_goals"],
+  total_goals_h1_2_plus: ["alternate_totals_h1", "first_half_total_goals"],
+  total_goals_h1_3_plus: ["alternate_totals_h1", "first_half_total_goals"],
+  total_goals_h2_1_plus: ["alternate_totals_h2", "second_half_total_goals"],
+  total_goals_h2_2_plus: ["alternate_totals_h2", "second_half_total_goals"],
+  total_goals_h2_3_plus: ["alternate_totals_h2", "second_half_total_goals"],
+  home_scores_h2: [],
+  away_scores_h2: [],
   total_corners_9_plus: ["alternate_totals_corners", "total_corners"],
   total_corners_10_plus: ["alternate_totals_corners", "total_corners"],
+  total_corners_12_plus: ["alternate_totals_corners", "total_corners"],
+  total_corners_h1_5_plus: [],
+  total_corners_h1_7_plus: [],
+  total_corners_h2_5_plus: [],
+  total_corners_h2_7_plus: [],
   total_yellow_cards_4_plus: ["alternate_totals_cards", "total_cards"],
   total_yellow_cards_5_plus: ["alternate_totals_cards", "total_cards"],
   total_red_cards_1_plus: [],
@@ -76,8 +115,15 @@ const ALIASES = {
 };
 const MARKET_LINES = {
   total_goals_6_plus: 5.5,
+  total_goals_h1_1_plus: 0.5,
+  total_goals_h1_2_plus: 1.5,
+  total_goals_h1_3_plus: 2.5,
+  total_goals_h2_1_plus: 0.5,
+  total_goals_h2_2_plus: 1.5,
+  total_goals_h2_3_plus: 2.5,
   total_corners_9_plus: 8.5,
   total_corners_10_plus: 9.5,
+  total_corners_12_plus: 11.5,
   total_yellow_cards_4_plus: 3.5,
   total_yellow_cards_5_plus: 4.5
 };
@@ -144,7 +190,8 @@ function assessOne(prediction, key, markets) {
     key.startsWith("total_throw_ins_") ||
     key.startsWith("total_goal_kicks_") ||
     key === "total_red_cards_1_plus";
-  const selection = isOver || key === "home_scores_h1" || key === "away_scores_h1" ? "over" : "yes";
+  const selection = isOver || key === "home_scores_h1" || key === "away_scores_h1" ||
+    key === "home_scores_h2" || key === "away_scores_h2" ? "over" : "yes";
   const point = MARKET_LINES[key];
   const outcome = findOutcome(market, selection, point) ||
     (market?.outcomes || []).find(o => {
