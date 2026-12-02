@@ -45,3 +45,35 @@ Bu sonuçlar yeni motorun bahis seçimi üretime alınması için yeterli değil
 4. Modelin lig tabanı ve marjı temizlenmiş oran olasılığına karşı performansı gösterilmeli.
 5. Eşikler ve pazar seçimleri test dönemi sonuçlarına bakılarak ayarlanmamalı.
 6. Bu kabul şartları karşılanana kadar motor yalnızca gölge modda kalmalı; mevcut bot ve kupon akışına bağlanmamalı.
+
+
+## İkinci doğrulama — alan bazlı örneklem ve bağımsız kalibrasyon
+
+Tarih: 2026-12-02  
+Kod: alan bazlı istatistik kapsaması + takvim günü ayrımlı 70/30 kalibrasyon  
+CI: tüm birim testleri, gölge çalışma ve walk-forward raporu başarılı.
+
+İlk/ikinci yarı oranlarında toplam maç sayısının gerçek devre verisi yerine kullanılmasından doğabilecek sahte örneklem büyüklüğü giderildi. Her istatistik alanının kullanılabilir örnek sayısı ayrı tutuluyor; devre pazarları için en az 3 gerçek devre kaydı bulunmayan takım profili tahmin üretmiyor. İç/dış saha örneği zayıfsa yeterli kapsama sahip genel takım profiline geri dönülüyor.
+
+Kalibrasyon için veriler maç bazında değil takvim günü bazında ayrıldı. Aynı gün oynanan maçlar eğitim ve doğrulama kümelerine bölünmüyor. Bu çalıştırmada 105 eğitim günü (395 tahmin) ve 46 doğrulama günü (972 tahmin) kullanıldı. Platt kalibrasyonu yalnızca eğitim döneminde öğrenildi; doğrulama döneminde sabit tutuldu.
+
+| Pazar | Ham Brier | Kalibre Brier | Kalibre Brier skill / lig tabanı |
+|---|---:|---:|---:|
+| İlk yarı KG | 0.1753 | 0.1744 | +0.0035 |
+| İkinci yarı KG | 0.2053 | 0.2038 | +0.0007 |
+| Her iki yarıda KG | 0.0564 | 0.0565 | +0.0061 |
+| İlk yarı ev sahibi golü | 0.2536 | 0.2500 | +0.0117 |
+| İlk yarı deplasman golü | 0.2456 | 0.2452 | +0.0124 |
+| +6 gol | 0.0884 | 0.0883 | +0.0131 |
+
+Kalibrasyon özellikle ikinci yarı KG ve ilk yarı ev sahibi golünde ham modele göre iyileşme sağladı. Her iki yarıda KG'de kalibrasyon Brier skorunu çok az kötüleştirdi; bu pazarda ham model korunmalı veya daha fazla veriyle tekrar değerlendirilmelidir. Tüm altı pazar doğrulama döneminde lig tabanını az farkla geçti; farklar küçük olduğundan henüz bahis seçimi üretime alınması için yeterli kanıt sayılmaz.
+
+Ayrıca rapor artık lig bazlı pazar metriklerini içeriyor ve CI çalıştırmasında JSON raporu 30 gün saklanan bir workflow artifact olarak arşivleniyor.
+
+## Kalan kabul kapıları
+
+- Bağımsız bir sonraki tarih aralığında aynı kalibrasyon prosedürünü yeniden doğrulamak.
+- Lig bazlı örnek sayısı ve Brier skill dağılımını inceleyip zayıf liglerde seçim üretimini kapatmak.
+- Pazar eşiklerini doğrulama verisine bakarak ayarlamamak.
+- Köşe vuruşu, kart, şut, isabetli şut, faul ve veri kapsamı sağlandığında ofsayt/taç/kaleci vuruşu pazarlarını ayrı modeller olarak eklemek; geçmiş veri yoksa tahmin uydurmamak.
+- Mevcut bot ve kupon akışına bağlamadan önce gölge performansı ve gerçek oran eşleşmesini daha uzun süre izlemek.
