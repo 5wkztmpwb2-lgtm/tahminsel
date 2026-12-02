@@ -333,6 +333,12 @@ function buildLeagueBaseline(rows, kickoffMs) {
       firstHalfGoals: average(firstHalfGoals),
       secondHalfGoals: average(secondHalfGoals),
       totalCorners: average(totalCorners),
+      totalCornersFirstHalf: average(matches
+        .filter(row => row.homeCorners1H !== null && row.awayCorners1H !== null)
+        .map(row => row.homeCorners1H + row.awayCorners1H)),
+      totalCornersSecondHalf: average(matches
+        .filter(row => row.homeCorners2H !== null && row.awayCorners2H !== null)
+        .map(row => row.homeCorners2H + row.awayCorners2H)),
       totalShots: average(matches
         .filter(row => row.homeShots !== null && row.awayShots !== null)
         .map(row => row.homeShots + row.awayShots)),
