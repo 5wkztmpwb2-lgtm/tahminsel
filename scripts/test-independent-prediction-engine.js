@@ -156,6 +156,12 @@ assert.equal(result.markets.find(row => row.marketKey === "home_shots_over_85").
 assert.equal(result.markets.find(row => row.marketKey === "away_shots_over_125").positiveThreshold, 70.0);
 assert.equal(result.markets.find(row => row.marketKey === "home_shots_on_target_over_45").positiveThreshold, 66.7);
 assert.equal(result.markets.find(row => row.marketKey === "away_shots_on_target_over_45").positiveThreshold, 65.7);
+assert.equal(result.markets.find(row => row.marketKey === "btts").positiveThreshold, 70.3);
+assert.equal(result.markets.find(row => row.marketKey === "total_goals_over_15").positiveThreshold, null);
+assert.equal(result.markets.find(row => row.marketKey === "total_goals_over_25").positiveThreshold, 75.8);
+assert.equal(result.markets.find(row => row.marketKey === "total_goals_over_35").positiveThreshold, 52.5);
+assert.equal(result.markets.find(row => row.marketKey === "total_goals_over_45").positiveThreshold, 28.6);
+assert.equal(result.markets.find(row => row.marketKey === "total_goals_over_55").positiveThreshold, 15.3);
 assert.equal(result.markets.find(row => row.marketKey === "home_yellow_cards_over_15").positiveThreshold, 76.3);
 assert.equal(result.markets.find(row => row.marketKey === "home_cards_over_15").positiveThreshold, 77.6);
 assert.equal(result.markets.find(row => row.marketKey === "home_cards_over_25").positiveThreshold, 52.1);
@@ -191,7 +197,7 @@ assert.equal(result.markets.find(row => row.marketKey === "first_half_away_goal"
 assert.ok(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents);
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents.defensiveMatchupWeight, 0);
 assert.ok(result.markets.find(row => row.marketKey === "first_half_home_goal").modelComponents.attackVsDefenseProbability > 0);
-assert.equal(result.modelVersion, "independent-multimarket-engine-1.7.0-full-time-goals");
+assert.equal(result.modelVersion, "independent-multimarket-engine-1.7.1-validated-goal-thresholds");
 assert.equal(result.markets.find(row => row.marketKey === "six_plus_goals").positiveEligible, false);
 assert.equal(result.markets.find(row => row.marketKey === "both_halves_btts").evidence[0].metric, "bothHalvesBtts");
 assert.equal(result.markets.find(row => row.marketKey === "first_half_home_goal").evidence[0].teamSide, "home");
