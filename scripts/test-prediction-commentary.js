@@ -79,4 +79,30 @@ assert.equal(result.commentary.find(x => x.marketKey === "total_goal_kicks_20_pl
 assert.equal(result.commentary.find(x => x.marketKey === "total_goals_h1_2_plus").bookmakerOdds, null);
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h1_5_plus").bookmakerOdds, null);
 assert.equal(Commentary.explainMatch({ status: "insufficient_data" }).status, "insufficient_data");
-console.log("BAŞARILI: gelecek maç pazar açıklamaları, oran eşleştirme ve eksik veri testleri geçti.");
+
+ // Repeated provider market keys must be resolved by the requested line, not the first market.
+const repeatedTotals = [
+  { key: "alternate_totals", name: "over_under_15", outcomes: [{ name: "Üst", point: 1.5, price: 1.2 }] },
+  { key: "alternate_totals", name: "over_under_25", outcomes: [{ name: "Üst", point: 2.5, price: 1.8 }] },
+  { key: "alternate_totals", name: "over_under_55", outcomes: [{ name: "Üst", point: 5.5, price: 9.0 }] }
+];
+const sixPlus = Commentary.assessOne(prediction, "total_goals_6_plus", repeatedTotals);
+assert.equal(sixPlus.bookmakerOdds, 9.0, "6+ gol pazarı 5.5 çizgisini bulmalı; ilk alternate_totals pazarına takılmamalı.");
+
+const firstHalfBtts = Commentary.assessOne(prediction, "btts_h1", [
+  { key: "btts", name: "1. Yarı Karşılıklı Gol", outcomes: [{ name: "Var", price: 2.7 }] },
+  { key: "btts", name: "btts", outcomes: [{ name: "Var", price: 1.6 }] }
+]);
+assert.equal(firstHalfBtts.bookmakerOdds, 2.7, "İlk yarı KG, maç geneli KG oranıyla karıştırılmamalı.");
+
+const firstHalfGoals = Commentary.assessOne(prediction, "total_goals_h1_2_plus", [
+  { key: "iddaa_market_1yarialtust15", name: "1. Yarı Alt/Üst 1.5", outcomes: [{ name: "Üst", point: 1.5, price: 2.1 }] }
+]);
+assert.equal(firstHalfGoals.bookmakerOdds, 2.1, "İlk yarı gol çizgisi doğru eşleşmeli.");
+
+const firstHalfCorners = Commentary.assessOne(prediction, "total_corners_h1_5_plus", [
+  { key: "alternate_totals_corners", name: "1. Yarı Toplam Korner Sayısı Alt/Üst 4.5", outcomes: [{ name: "Over", point: 4.5, price: 1.9 }] }
+]);
+assert.equal(firstHalfCorners.bookmakerOdds, 1.9, "İlk yarı korner pazarı ayrı eşleşmeli.");
+
+console.log("BAŞARILI: gelecek maç pazar açıklamaları, çizgi bazlı oran eşleştirme ve eksik veri testleri geçti.");
