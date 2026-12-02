@@ -32,19 +32,19 @@ function numeric(value) {
 
 function parsePopularCouponsHtml(html) {
   const decoded = String(html || "")
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
-    .replace(/<\\/(?:div|p|li|article|section|button|h[1-6])\\s*>/gi, "\\n")
-    .replace(/<br\\s*\\/?\\s*>/gi, "\\n")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<\/(?:div|p|li|article|section|button|h[1-6])\s*>/gi, "\n")
+    .replace(/<br\s*\/?\s*>/gi, "\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&").replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">");
-  const lines = decoded.split(/\\r?\\n/).map(line => line.replace(/\\s+/g, " ").trim()).filter(Boolean);
+  const lines = decoded.split(/\r?\n/).map(line => line.replace(/\s+/g, " ").trim()).filter(Boolean);
   const blocks = [];
   let current = [];
   for (const line of lines) {
-    if (/^#\\s*\\d+\\b/.test(line) && current.length) {
+    if (/^#\s*\d+\b/.test(line) && current.length) {
       blocks.push(current);
       current = [];
     }
@@ -54,23 +54,23 @@ function parsePopularCouponsHtml(html) {
   const aggregate = new Map();
   for (const block of blocks) {
     const heading = block.join(" ");
-    const countMatch = heading.match(/([\\d.,]+)\\s*Kişi\\s*Oynadı/i);
+    const countMatch = heading.match(/([\d.,]+)\s*Kişi\s*Oynadı/i);
     if (!countMatch) continue;
-    const playedCount = Number(countMatch[1].replace(/\\./g, "").replace(",", "."));
+    const playedCount = Number(countMatch[1].replace(/\./g, "").replace(",", "."));
     if (!Number.isFinite(playedCount) || playedCount <= 0) continue;
     for (let i = 0; i < block.length; i++) {
       const line = block[i];
-      const isVarVarLine = /(?:1\\.?\\s*yari\\s*\\/\\s*2\\.?\\s*yari\\s*kg|her\\s*iki\\s*yari(?:da)?\\s*(?:karsilikli\\s*gol|kg)|both\\s*halves\\s*btts)/i.test(line) &&
-        /(?:evet\\s*\\/\\s*evet|var\\s*\\/\\s*var|yes\\s*\\/\\s*yes)/i.test(line);
+      const isVarVarLine = /(?:1\.?\s*yari\s*\/\s*2\.?\s*yari\s*kg|her\s*iki\s*yari(?:da)?\s*(?:karsilikli\s*gol|kg)|both\s*halves\s*btts)/i.test(line) &&
+        /(?:evet\s*\/\s*evet|var\s*\/\s*var|yes\s*\/\s*yes)/i.test(line);
       if (!isVarVarLine) continue;
       let fixture = "";
       for (let back = i - 1; back >= Math.max(0, i - 5); back--) {
-        if (/\\s[-–—]\\s/.test(block[back]) && !/oran|bugün|yarın|oynandı|kişi/i.test(block[back])) {
+        if (/\s[-–—]\s/.test(block[back]) && !/oran|bugün|yarın|oynandı|kişi/i.test(block[back])) {
           fixture = block[back];
           break;
         }
       }
-      const sides = fixture.split(/\\s[-–—]\\s/);
+      const sides = fixture.split(/\s[-–—]\s/);
       if (sides.length !== 2 || !sides[0].trim() || !sides[1].trim()) continue;
       const home = sides[0].trim();
       const away = sides.slice(1).join(" - ").trim();
