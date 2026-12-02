@@ -250,14 +250,17 @@
 
   const DEFAULT_COUPON_STAKE_TL = 1000;
 
-  function makeCoupon(picks, date, variant, batchId) {
+  function makeCoupon(picks, date, variant, batchId, systemOverride) {
     const chosen = picks.slice(0, MAX_MATCHES);
     if (chosen.length < 2) return null;
-    const system = suggestSystem(chosen.length, chosen);
+    const system = Array.isArray(systemOverride) && systemOverride.length
+      ? [...new Set(systemOverride)].sort((a,b)=>a-b)
+      : suggestSystem(chosen.length, chosen);
     const lines = buildLines(chosen, system);
     if (!lines.length) return null;
     const createdAt = new Date().toISOString();
-    const signature = chosen.map(item => [item.matchId, item.type, normalize(item.selection)].join(":")).sort().join("|");
+    const pickSignature = chosen.map(item => [item.matchId, item.type, normalize(item.selection)].join(":")).sort().join("|");
+    const signature = systemOverride ? pickSignature + "|system:" + system.join("-") : pickSignature;
     const stakePerLineAmount = DEFAULT_COUPON_STAKE_TL / lines.length;
     return {
       id: "ts-" + date.replace(/-/g, "") + "-" + variant + (batchId ? "-" + batchId : "") + "-" + stableHash(signature),
@@ -324,14 +327,39 @@
     ];
     const coupons = [];
     const signatures = new Set();
+    const MAX_DAILY_COUPONS = 5;
+    const addCoupon = (picks, variant, systemOverride) => {
+      if (!picks || picks.length < 2 || coupons.length >= MAX_DAILY_COUPONS) return;
+      const system = systemOverride || suggestSystem(picks.length, picks);
+      const signature = picks.map(item=>item.matchId+":"+item.type+":"+normalize(item.selection)).sort().join("|") + "|system:" + system.join("-");
+      if (signatures.has(signature)) return;
+      signatures.add(signature);
+      const coupon = makeCoupon(picks, date, variant, batchId, systemOverride);
+      if (coupon) coupons.push(coupon);
+    };
     for (let i=0;i<variants.length;i++) {
       const picks = variants[i];
       if (picks.length < 2) continue;
-      const signature = picks.map(item=>item.matchId+":"+item.type+":"+item.selection).sort().join("|");
-      if (signatures.has(signature)) continue;
-      signatures.add(signature);
-      const coupon = makeCoupon(picks, date, String(i+1), batchId);
-      if (coupon) coupons.push(coupon);
+      addCoupon(picks, String(i+1), null);
+    }
+    // Fill remaining slots with distinct system combinations over already-approved picks.
+    if (coupons.length < MAX_DAILY_COUPONS) {
+      for (const picks of variants) {
+        if (!picks || picks.length < 2) continue;
+        const preferred = suggestSystem(picks.length, picks);
+        const sizes = availableSystemSizes(picks.length);
+        const alternatives = [...sizes.map(size=>[size]), sizes.slice()]
+          .filter(system=>system.length && system.join("-")!==preferred.join("-"));
+        alternatives.sort((a,b)=>
+          (systemProfitProbability(picks,b)??-1)-(systemProfitProbability(picks,a)??-1) ||
+          buildLines(picks,a).length-buildLines(picks,b).length
+        );
+        for (const system of alternatives) {
+          addCoupon(picks, "system-"+system.join("-"), system);
+          if (coupons.length >= MAX_DAILY_COUPONS) break;
+        }
+        if (coupons.length >= MAX_DAILY_COUPONS) break;
+      }
     }
     return coupons;
   }
