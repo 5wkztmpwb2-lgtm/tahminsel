@@ -33,11 +33,14 @@ jobs:
         run: node scripts/test-new-prediction-engine.js
       - name: Market commentary tests
         run: node scripts/test-prediction-commentary.js
+      - name: Backtest metric tests
+        run: node scripts/test-backtest-new-prediction-engine.js
       - name: Syntax checks
         run: |
           node --check scripts/new-prediction-engine.js
           node --check scripts/run-new-prediction-engine.js
           node --check scripts/backtest-new-prediction-engine.js
+          node --check scripts/test-backtest-new-prediction-engine.js
           node --check scripts/build-match-features.js
           node --check scripts/prediction-commentary.js
           node --check scripts/test-prediction-commentary.js
