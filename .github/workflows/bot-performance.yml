@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - "scripts/coupon-engine.js"
+      - "scripts/nesine-popularity.js"
+      - "scripts/fetch-nesine-popularity.js"
+      - "scripts/test-nesine-popularity.js"
       - "scripts/generate-coupons.js"
       - "scripts/update-bot-performance.js"
       - "scripts/bet-market-rules.js"
@@ -35,6 +38,8 @@ jobs:
           node-version: 20
       - name: Günlük kupon zamanlama testleri
         run: node scripts/test-generate-coupons.js
+      - name: Nesine Var/Var popülerlik ayrıştırma testleri
+        run: node scripts/test-nesine-popularity.js
       - name: Nesine ana bahis pazarlarını 15 dakikada bir yenile
         run: node scripts/nesine-market-odds.js
         continue-on-error: true
@@ -42,6 +47,9 @@ jobs:
         run: node scripts/dedupe-latest-matches.js
       - name: Bot tercihlerini kaydet ve sonuçları işle
         run: node scripts/update-bot-performance.js
+      - name: Nesine popüler kuponlarından Var/Var maçlarını topla
+        run: node scripts/fetch-nesine-popularity.js
+        continue-on-error: true
       - name: Günlük sistem kuponlarını üret ve sonuçlandır
         run: node scripts/generate-coupons.js
       - name: Yayın öncesi veri bütünlüğü doğrulaması
