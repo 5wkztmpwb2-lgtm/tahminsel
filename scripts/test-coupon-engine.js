@@ -30,6 +30,8 @@ assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
 assert.match(performanceSource,/modelType === "iyms"/);
 assert.match(performanceSource,/Number\(row\.point\) === 0/);
 assert.match(performanceSource,/isBothHalvesBtts/);
+assert.match(performanceSource,/bothHalvesVarVar/,"Her iki yarı KG pazarında Var/Var olasılığı ayrı aday olarak değerlendirilmelidir.");
+assert.match(performanceSource,/model-outcome:both_halves_btts:var_var/,"Var/Var modeli ayrı seçim kimliğiyle saklanmalıdır.");
 assert.match(performanceSource,/write\("bot-picks\.json"/,"Yaklaşan maç tahminleri ayrı hafif JSON dosyasına yazılmalı.");
 assert.match(performanceSource,/upcomingPicksByMatch/,"Ana ekran tahminleri kickoff zamanına göre hazırlanmalı.");
 const bothHalvesRule = betRules.identifyMarket({name:"Her İki Yarı Karşılıklı Gol"});
