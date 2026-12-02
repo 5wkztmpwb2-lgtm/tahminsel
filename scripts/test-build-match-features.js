@@ -44,6 +44,9 @@ assert.equal(awayRecord.cornersAgainst, 7);
 
 const summary = summarize([homeRecord, awayRecord], 5);
 assert.equal(summary.matches, 2);
+assert.equal(summary.coverage.gf, 2);
+assert.equal(summary.coverage.htFor, 2);
+assert.equal(summary.coverage.secondFor, 2);
 assert.equal(summary.goalCoverage, 1);
 assert.equal(summary.averages.gf, 2);
 assert.equal(summary.rates.btts, 100);
