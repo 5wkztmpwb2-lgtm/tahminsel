@@ -256,8 +256,14 @@ function toTeamRecord(match, isHome) {
       ? htFor > 0 && htAgainst > 0 && gf - htFor > 0 && ga - htAgainst > 0 : null,
     firstHalfScored: htFor !== null ? htFor > 0 : null,
     firstHalfConceded: htAgainst !== null ? htAgainst > 0 : null,
+    firstHalfOver15: htFor !== null && htAgainst !== null ? htFor + htAgainst > 1.5 : null,
+    firstHalfOver25: htFor !== null && htAgainst !== null ? htFor + htAgainst > 2.5 : null,
     secondHalfScored: gf !== null && htFor !== null ? gf - htFor > 0 : null,
     secondHalfConceded: ga !== null && htAgainst !== null ? ga - htAgainst > 0 : null,
+    secondHalfOver15: gf !== null && ga !== null && htFor !== null && htAgainst !== null
+      ? (gf - htFor) + (ga - htAgainst) > 1.5 : null,
+    secondHalfOver25: gf !== null && ga !== null && htFor !== null && htAgainst !== null
+      ? (gf - htFor) + (ga - htAgainst) > 2.5 : null,
     scored: gf !== null ? gf > 0 : null,
     failedToScore: gf !== null ? gf === 0 : null,
     cleanSheet: ga !== null ? ga === 0 : null,
@@ -291,7 +297,8 @@ const AVERAGE_FIELDS = [
 ];
 const RATE_FIELDS = [
   "win", "draw", "loss", "btts", "btts1H", "btts2H", "bothHalvesBtts",
-  "firstHalfScored", "firstHalfConceded", "secondHalfScored", "secondHalfConceded",
+  "firstHalfScored", "firstHalfConceded", "firstHalfOver15", "firstHalfOver25",
+  "secondHalfScored", "secondHalfConceded", "secondHalfOver15", "secondHalfOver25",
   "scored", "failedToScore", "cleanSheet", "firstHalfOver05", "secondHalfOver05",
   "over15", "over25", "over35", "over45", "over55", "sixPlusGoals",
   "redCard", "cornersForOver25", "cornersForOver35", "cornersForOver45",
