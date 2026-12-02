@@ -103,29 +103,48 @@
     };
   }
 
+  function preferredOutcome(row) {
+    const outcomes = Array.isArray(row?.outcomes) ? row.outcomes : [];
+    const actionable = outcomes.filter(outcome => outcome.actionable);
+    if (actionable.length) return null;
+    return outcomes
+      .filter(outcome => finite(outcome.estimatedProbability ?? outcome.probability) !== null)
+      .sort((a, b) =>
+        finite(b.estimatedProbability ?? b.probability) -
+        finite(a.estimatedProbability ?? a.probability)
+      )[0] || null;
+  }
+
   function findPick(result, market, outcome) {
+    const row = findMarket(result, market);
     const item = findOutcome(result, market, outcome);
-    return item?.actionable ? item : null;
+    if (!row || !item) return null;
+    if (item.actionable) return item;
+    const preferred = preferredOutcome(row);
+    return preferred === item ? item : null;
   }
 
   function buildDecisionGroups(result) {
     return (Array.isArray(result?.tabs) ? result.tabs : [])
       .map(tab => ({
         category: tab.name,
-        decisions: (tab.markets || []).flatMap(market =>
-          (market.outcomes || [])
-            .filter(outcome => outcome.actionable)
-            .map(outcome => ({
-              category: tab.name,
-              market: market.market,
-              pick: { selection: outcome.selection },
-              point: market.line,
-              probability: outcome.estimatedProbability,
-              edge: outcome.edge,
-              expectedValue: outcome.expectedValue,
-              confidence: outcome.confidence
-            }))
-        )
+        decisions: (tab.markets || []).flatMap(market => {
+          const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
+          const actionable = outcomes.filter(outcome => outcome.actionable);
+          const selections = actionable.length ? actionable : [preferredOutcome(market)].filter(Boolean);
+          return selections.map(outcome => ({
+            category: tab.name,
+            market: market.market,
+            pick: { selection: outcome.selection },
+            point: market.line,
+            probability: outcome.estimatedProbability ?? outcome.probability,
+            edge: outcome.edge,
+            expectedValue: outcome.expectedValue,
+            confidence: outcome.confidence,
+            actionable: Boolean(outcome.actionable),
+            status: outcome.actionable ? "value_candidate" : "model_preference"
+          }));
+        })
       }))
       .filter(group => group.decisions.length > 0);
   }
