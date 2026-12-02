@@ -30,14 +30,13 @@ assert.equal(engine.classify(decision("Maç Sonucu","h2h_3_way","1")), null);
 const performanceSource = fs.readFileSync("scripts/update-bot-performance.js","utf8");
 assert.match(performanceSource,/isHomeFirstHalfGoals/);
 assert.match(performanceSource,/isAwayFirstHalfGoals/);
-assert.match(performanceSource,/sideMatches/);
 assert.match(performanceSource,/archiveHistoryByLeague/,"Arşiv geçmişi lig bazında indekslenmeli; her maç için tüm arşiv tekrar taranmamalı.");
-assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
-assert.match(performanceSource,/modelType === "iyms"/);
-assert.match(performanceSource,/Number\(row\.point\) === 0/);
 assert.match(performanceSource,/isBothHalvesBtts/);
-assert.match(performanceSource,/bothHalvesVarVar/,"Her iki yarı KG pazarında Var/Var olasılığı ayrı aday olarak değerlendirilmelidir.");
-assert.match(performanceSource,/model-outcome:both_halves_btts:var_var/,"Var/Var modeli ayrı seçim kimliğiyle saklanmalıdır.");
+assert.match(performanceSource,/predictionEngineV3\.analyze\(match, rows, groupList\.map/,
+  "Kupon ve performans girdileri yeni V3 motorundan üretilmeli.");
+assert.match(performanceSource,/probabilitySource: "Tahminsel istatistik modeli"/);
+assert.match(performanceSource,/legacySnapshots/,
+  "V1/V2 başarı kayıtları silinmeden eski motor arşivinde korunmalı.");
 assert.match(performanceSource,/write\("bot-picks\.json"/,"Yaklaşan maç tahminleri ayrı hafif JSON dosyasına yazılmalı.");
 assert.match(performanceSource,/upcomingPicksByMatch/,"Ana ekran tahminleri kickoff zamanına göre hazırlanmalı.");
 const bothHalvesRule = betRules.identifyMarket({name:"Her İki Yarı Karşılıklı Gol"});
