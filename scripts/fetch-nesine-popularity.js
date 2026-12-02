@@ -18,7 +18,14 @@ async function main() {
   });
   if (!response.ok) throw new Error("Nesine popüler kupon sayfası HTTP " + response.status);
   const html = await response.text();
-  console.log("Nesine popüler sayfa teşhisi:", JSON.stringify({ htmlLength: html.length, hasPlayedCount: html.includes("Kişi") && html.includes("Oynadı"), hasVarVar: html.includes("Evet/Evet") || html.includes("Var/Var"), preview: html.slice(0, 700) }));
+  const scriptSources = html.split("<script").slice(1).map(part => part.split(">")[0]).map(tag => {
+    const marker = 'src="';
+    const at = tag.indexOf(marker);
+    if (at < 0) return null;
+    const rest = tag.slice(at + marker.length);
+    return rest.slice(0, rest.indexOf('"'));
+  }).filter(Boolean);
+  console.log("Nesine popüler sayfa teşhisi:", JSON.stringify({ htmlLength: html.length, hasPlayedCount: html.includes("Kişi") && html.includes("Oynadı"), hasVarVar: html.includes("Evet/Evet") || html.includes("Var/Var"), scriptSources: scriptSources.slice(0, 30) }));
   const result = popularity.parsePopularCouponsHtml(html);
   result.fetchedAt = new Date().toISOString();
   result.page = URL;
