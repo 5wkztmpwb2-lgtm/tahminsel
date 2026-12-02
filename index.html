@@ -2848,11 +2848,15 @@ function renderMatch() {
   );
 
   // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
-  const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...botDecisionGroups.map(group => group.category), ...(playerInsight?.available ? ["Oyuncu"] : [])])];
-  const priorityCategories = ["Tümü", "Genel", "Yeni", "Taraf", "Alt Üst", "Goller", "Korner/Kart", "Skor", "Oyuncu/Özel", "Takım"];
-  const categories = [...priorityCategories, ...availableCategories.filter(category => !priorityCategories.includes(category)).sort((a,b) => a.localeCompare(b,"tr"))];
+  const categories = ["Tümü", ...TahminselPredictionV3.TABS];
+  const marketTabMap = new Map();
+  v3Result.tabs.forEach(tab => tab.markets.forEach(market => {
+    marketTabMap.set([market.marketKey || "", market.market].join("|"), tab.name);
+  }));
   if (!categories.includes(selectedCategory)) selectedCategory = "Tümü";
-  const filtered = selectedCategory === "Tümü" ? visibleMarkets : visibleMarkets.filter(market => (market.category || "Diğer") === selectedCategory);
+  const filtered = selectedCategory === "Tümü" ? visibleMarkets : visibleMarkets.filter(market =>
+    marketTabMap.get([market.market_key || market.marketKey || market.key || "", market.name || market.category || ""].join("|")) === selectedCategory
+  );
 
 
   const rows = getStatsRows(match);
