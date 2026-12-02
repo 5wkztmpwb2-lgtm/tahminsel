@@ -7,6 +7,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const VERSION = "3.0.0";
   const TABS = ["Genel", "Yeni", "Taraf", "Alt Üst", "Goller", "Korner/Kart", "Skor", "Oyuncu/Özel", "Takım"];
+  const BET_RULES = (typeof globalThis !== "undefined" && globalThis.TahminselBetRules) ||
+    (typeof require === "function" ? require("./bet-market-rules.js") : null);
   const DECISION_DEFAULTS = Object.freeze({
     minEdgePct: 2.5,
     minExpectedValuePct: 2,
@@ -144,16 +146,23 @@
     const name = norm(market.name || market.category);
     const rawPick = String(outcome.name || outcome.description || "").trim().toLocaleLowerCase("tr");
     const pick = norm(rawPick);
+    const rule = BET_RULES?.identifyMarket({
+      key: market.market_key || market.marketKey || market.key,
+      name: market.name || market.category
+    });
+    const canonicalPick = rule
+      ? BET_RULES.normalizeSelection(rawPick, rule.type, context.match)
+      : null;
     const line = n(market.point ?? market.line) ?? (pick.match(/\d+(?:[.,]\d+)?/) ? Number(pick.match(/\d+(?:[.,]\d+)?/)[0].replace(",", ".")) : null);
     const { full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix } = context;
-    const isYes = /^(var|yes|evet|gol atar|olur|1)$/.test(pick);
-    const isNo = /^(yok|no|hayir|gol atmaz|olmaz|2)$/.test(pick);
+    const isYes = canonicalPick === "yes" || /^(var|yes|evet|gol atar|olur|1)$/.test(pick);
+    const isNo = canonicalPick === "no" || /^(yok|no|hayir|gol atmaz|olmaz|2)$/.test(pick);
     if (/player|oyuncu|scorer|assist/.test(key + " " + name)) {
       const supplied = n(outcome.model_probability ?? outcome.probability);
       if (supplied === null) return null;
       return supplied > 1 ? supplied / 100 : supplied;
     }
-    const over = /^(ust|over)/.test(pick), under = /^(alt|under)/.test(pick);
+    const over = canonicalPick === "over" || /^(ust|over)/.test(pick), under = canonicalPick === "under" || /^(alt|under)/.test(pick);
     const totalProb = (dist, threshold, side) => {
       if (!dist || threshold === null) return null;
       let p = 0;
@@ -164,7 +173,7 @@
       if (!firstMatrix || !secondMatrix) return null;
       const aliases = { "1/1":"11", "1/x":"1x", "1/0":"1x", "1/2":"12", "x/1":"x1", "0/1":"x1", "x/x":"xx", "0/0":"xx", "x/2":"x2", "0/2":"x2", "2/1":"21", "2/x":"2x", "2/0":"2x", "2/2":"22" };
       const compactPick = rawPick.replace(/\s/g, "");
-      const code = aliases[compactPick] || compactPick.replace(/0/g, "x");
+      const code = canonicalPick || aliases[compactPick] || compactPick.replace(/0/g, "x");
       let p = 0;
       firstMatrix.forEach((firstRow, fh) => firstRow.forEach((firstP, fa) => {
         const half = fh > fa ? "1" : fh < fa ? "2" : "x";
@@ -184,7 +193,7 @@
       return scoreData[Number(m[1])]?.[Number(m[2])] ?? null;
     }
     if (/btts|karsilikli gol/.test(key + " " + name) && !/first_half_result_btts|first half result/.test(key + " " + name)) {
-      if (/both halves|her iki yari/.test(key + " " + name)) {
+      if (rule?.type === "bothHalvesBtts" || /both halves|her iki yari/.test(key + " " + name)) {
         const firstP = context.bttsFirst, secondP = context.bttsSecond;
         if (firstP === null || firstP === undefined || secondP === null || secondP === undefined) return null;
         const parts = rawPick.split(/[\/|]/);
@@ -204,7 +213,7 @@
         /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? context.bttsSecond : context.btts;
       return p === null ? null : isYes ? p : isNo ? 1 - p : null;
     }
-    if (/first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(key + " " + name)) {
+    if (rule?.type === "firstHalfCombo" || /first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(key + " " + name)) {
       if (!firstMatrix) return null;
       const resultCode = rawPick.match(/(^|\s)(1|x|2)(\s|$)/)?.[2] || null;
       const wantsYes = /var|yes|evet/.test(rawPick);
