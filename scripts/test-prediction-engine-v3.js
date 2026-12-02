@@ -50,18 +50,34 @@ const markets = [
   ]},
   { name: "Maç Toplam Korner", market_key: "alternate_totals_corners", point: 9.5, isOddsOnly: true, outcomes: [
     { name: "Üst 9.5", odds: 1.9 }, { name: "Alt 9.5", odds: 1.9 }
+  ]},
+  { name: "Ev Sahibi Gol Alt/Üst", market_key: "home_team_total_goals", point: 1.5, isOddsOnly: true, outcomes: [
+    { name: "Üst 1.5", odds: 2.0 }, { name: "Alt 1.5", odds: 1.8 }
+  ]},
+  { name: "Oyuncu Gol Atar", market_key: "player_goal", modelOnly: true, outcomes: [
+    { name: "Oyuncu Gol Atar", model_probability: 0.6 }, { name: "Gol Atmaz", model_probability: 0.4 }
+  ]},
+  { name: "Yeni Pazar", market_key: "new_market_x", isNew: true, outcomes: [
+    { name: "Var" }, { name: "Yok" }
+  ]},
+  { name: "Özel Pazar", market_key: "unmapped_special", outcomes: [
+    { name: "Seçenek A" }, { name: "Seçenek B" }
   ]}
 ];
 const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
 assert.equal(result.version, "3.0.0");
 assert.equal(result.tabs.length, 9);
 assert.equal(result.historyMatches, 16);
-assert.equal(result.marketCount, 4);
+assert.equal(result.marketCount, 8);
 const byTab = Object.fromEntries(result.tabs.map(tab => [tab.name, tab.markets]));
 assert.equal(byTab["Taraf"].length, 1);
 assert.equal(byTab["Alt Üst"].length, 1);
 assert.equal(byTab["Goller"].length, 1);
 assert.equal(byTab["Korner/Kart"].length, 1);
+assert.equal(byTab["Takım"].length, 1);
+assert.equal(byTab["Oyuncu/Özel"].length, 1);
+assert.equal(byTab["Yeni"].length, 1);
+assert.equal(byTab["Genel"].length, 1);
 for (const market of result.tabs.flatMap(tab => tab.markets)) {
   for (const outcome of market.outcomes) {
     assert.ok(outcome.probability === null || (outcome.probability >= 0 && outcome.probability <= 100));
