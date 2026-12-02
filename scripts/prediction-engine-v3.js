@@ -150,7 +150,8 @@
     if (/halftime fulltime|iy ms|ilk yari.*mac sonucu|1 yari.*mac sonucu|first half.*match result/.test(key + " " + name)) {
       if (!firstMatrix || !secondMatrix) return null;
       const aliases = { "1/1":"11", "1/x":"1x", "1/0":"1x", "1/2":"12", "x/1":"x1", "0/1":"x1", "x/x":"xx", "0/0":"xx", "x/2":"x2", "0/2":"x2", "2/1":"21", "2/x":"2x", "2/0":"2x", "2/2":"22" };
-      const code = aliases[pick] || pick.replace(/\s/g, "");
+      const compactPick = rawPick.replace(/\s/g, "");
+      const code = aliases[compactPick] || compactPick.replace(/0/g, "x");
       let p = 0;
       firstMatrix.forEach((firstRow, fh) => firstRow.forEach((firstP, fa) => {
         const half = fh > fa ? "1" : fh < fa ? "2" : "x";
@@ -165,7 +166,7 @@
     if (/correct score|dogru skor/.test(key + " " + name)) {
       const scoreData = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? firstMatrix :
         /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? secondMatrix : scoreMatrix;
-      const m = pick.match(/(\d+)\s*[-:]\s*(\d+)/) || pick.match(/:(\d+)\|[^:]+:(\d+)/);
+      const m = rawPick.match(/(\d+)\s*[-:]\s*(\d+)/) || rawPick.match(/:(\d+)\|[^:]+:(\d+)/);
       if (!m || !scoreData) return null;
       return scoreData[Number(m[1])]?.[Number(m[2])] ?? null;
     }
@@ -173,7 +174,7 @@
       if (/both halves|her iki yari/.test(key + " " + name)) {
         const firstP = context.bttsFirst, secondP = context.bttsSecond;
         if (firstP === null || firstP === undefined || secondP === null || secondP === undefined) return null;
-        const parts = pick.split(/[\/|]/);
+        const parts = rawPick.split(/[\/|]/);
         if (parts.length === 2) {
           const firstYes = /var|yes|evet/.test(parts[0]);
           const firstNo = /yok|no|hayir/.test(parts[0]);
@@ -192,9 +193,9 @@
     }
     if (/first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(key + " " + name)) {
       if (!firstMatrix) return null;
-      const resultCode = pick.match(/(^|\s)(1|x|2)(\s|$)/)?.[2] || null;
-      const wantsYes = /var|yes|evet/.test(pick);
-      const wantsNo = /yok|no|hayir/.test(pick);
+      const resultCode = rawPick.match(/(^|\s)(1|x|2)(\s|$)/)?.[2] || null;
+      const wantsYes = /var|yes|evet/.test(rawPick);
+      const wantsNo = /yok|no|hayir/.test(rawPick);
       if (!resultCode || (!wantsYes && !wantsNo)) return null;
       return sumMatrix(firstMatrix, (h,a) => {
         const side = h > a ? "1" : h < a ? "2" : "x";
