@@ -13,7 +13,10 @@ assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime","X/2
 const halftimeFulltimeSelections = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
 for (const selection of halftimeFulltimeSelections) assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime",selection)), "iyms", "Missing HT/FT: "+selection);
 assert.equal(engine.classify(decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var")), "first_half_btts");
-assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var/Var")), "both_halves_btts");
+assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var")), "both_halves_btts");
+assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Yok")), null);
+assert.equal(engine.allowedCouponSelection("both_halves_btts","Var/Var"), true);
+assert.equal(engine.allowedCouponSelection("both_halves_btts","Var"), false);
 assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1","Diğer")), "first_half_other");
 assert.equal(engine.classify(decision("İlk Yarı Gol Var 1","first_half_goal_yes_home","Var")), "first_half_goal_1_2");
 assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Üst 5.5"),point:5.5}), "over_six_goals");
@@ -61,6 +64,11 @@ assert.equal(betRules.identifyMarket({key:"both_halves_btts"}).key, "both_halves
 assert.equal(betRules.identifyMarket({name:"Her İki Yarı KG"}).key, "both_halves_btts");
 assert.equal(betRules.identifyMarket({key:"btts",name:"Both Teams To Score in Both Halves"}).key, "both_halves_btts");
 assert.equal(engine.classify({market:"Both Teams To Score in Both Halves",market_key:"odds:btts",pick:{selection:"Yes / Yes"}}), "both_halves_btts");
+assert.equal(engine.classify({market:"Her İki Yarı Karşılıklı Gol",market_key:"model_both_halves_btts",pick:{selection:"Var"}}), "both_halves_btts");
+const modelBothHalves = engine.collectCandidates([match], () => [decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var",.55,2.1)]);
+assert.equal(modelBothHalves.length, 1, "Modelin birleşik Var seçimi kupona alınmalı.");
+assert.equal(modelBothHalves[0].selection, "Var/Var", "Modelin birleşik Var seçimi açık Var/Var olarak gösterilmeli.");
+assert.equal(modelBothHalves[0].type, "both_halves_btts");
 assert.equal(betRules.identifyMarket({key:"first_half_home_goal"}).key, "first_half_home_goal");
 assert.equal(betRules.identifyMarket({key:"first_half_away_goal"}).key, "first_half_away_goal");
 assert.equal(betRules.identifyMarket({name:"İlk Yarı Gol Var 1"}).key, "first_half_home_goal");
