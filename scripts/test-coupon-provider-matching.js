@@ -18,20 +18,20 @@ const htf = ["1/1","1/0","1/2","0/1","0/0","0/2","2/1","2/0","2/2"];
 const markets = [
   { key:"btts", name:"1. Yarı Karşılıklı Gol", outcomes:[{name:"Var",price:2.2},{name:"Yok",price:1.6}] },
   { key:"btts", name:"1. Yarı ve 2. Yarıda Karşılıklı Gol Olur", outcomes:[
-    {name:"Evet / Evet",price:6},{name:"Evet / Hayır",price:3},{name:"Hayır / Evet",price:3},{name:"Hayır / Hayır",price:1.5}
+    {name:"Evet / Evet",price:20},{name:"Evet / Hayır",price:10},{name:"Hayır / Evet",price:10},{name:"Hayır / Hayır",price:1.5}
   ]},
   { key:"alternate_totals", name:"Ev Sahibi 1. Yarı Altı/Üstü 0.5", outcomes:[
-    {name:"Üst 0.5",price:2.2,point:.5},{name:"Alt 0.5",price:1.6,point:.5}
+    {name:"Üst 0.5",price:3,point:.5},{name:"Alt 0.5",price:1.6,point:.5}
   ]},
   { key:"alternate_totals", name:"Deplasman 1. Yarı Altı/Üstü 0.5", outcomes:[
-    {name:"Üst 0.5",price:2.4,point:.5},{name:"Alt 0.5",price:1.5,point:.5}
+    {name:"Üst 0.5",price:3,point:.5},{name:"Alt 0.5",price:1.5,point:.5}
   ]},
-  { key:"h2h_3_way", name:"1. Yarı / Maç Sonucu", outcomes:htf.map((name,index)=>({name,price:2+index*.2})) },
+  { key:"h2h_3_way", name:"1. Yarı / Maç Sonucu", outcomes:htf.map((name,index)=>({name,price:20+index})) },
   { key:"correct_score_h1", name:"İlk Yarı Doğru Skor", outcomes:[
     {name:"0:0",price:4},{name:"1:0",price:5},{name:"Diğer",price:3}
   ]},
   { key:"total_goals_5.5", name:"Toplam Gol", outcomes:[
-    {name:"Üst 5.5",price:5.5,point:5.5},{name:"Alt 5.5",price:1.1,point:5.5}
+    {name:"Üst 5.5",price:10,point:5.5},{name:"Alt 5.5",price:1.1,point:5.5}
   ]}
 ];
 const kickoff = new Date(Date.now()+3600000).toISOString();
