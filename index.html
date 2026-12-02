@@ -2819,6 +2819,7 @@ function selectMatch(id) {
   selectedCategory = "Tümü";
   selectedDetailSection = null;
   renderMatch();
+  refreshOddsData();
   loadMatchFeatureData().then(() => {
     if (selectedMatch === matchId) renderMatch();
   }).catch(error => console.warn("V2 maç özellikleri yüklenemedi; son veri korunuyor.", error));
