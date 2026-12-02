@@ -13,6 +13,12 @@ assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime","X/2
 const halftimeFulltimeSelections = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
 for (const selection of halftimeFulltimeSelections) assert.equal(engine.classify(decision("Model · İY/MS","halftime_fulltime",selection)), "iyms", "Missing HT/FT: "+selection);
 assert.equal(engine.classify(decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var")), "first_half_btts");
+assert.equal(engine.classify(decision("Model · İkinci Yarı Karşılıklı Gol","btts_h2","Var")), "second_half_btts");
+assert.equal(engine.allowedCouponSelection("second_half_btts","Var"), true);
+assert.equal(engine.allowedCouponSelection("second_half_btts","Yok"), false);
+const secondHalfBtts = engine.collectCandidates([match], () => [decision("Model · İkinci Yarı Karşılıklı Gol","btts_h2","Var",.72,1.9)]);
+assert.equal(secondHalfBtts.length, 1, "İkinci yarı KG Var seçimi kupon adayına dönüşmeli.");
+assert.equal(secondHalfBtts[0].type, "second_half_btts");
 assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Var")), "both_halves_btts");
 assert.equal(engine.classify(decision("Model · Her İki Yarı Karşılıklı Gol","model_both_halves_btts","Yok")), null);
 assert.equal(engine.allowedCouponSelection("both_halves_btts","Var/Var"), true);
