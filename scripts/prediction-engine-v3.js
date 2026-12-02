@@ -329,13 +329,18 @@
       const rowsOut = outcomes.map(outcome => {
         const p = eventProbability(market, outcome, context);
         const odds = n(outcome.odds ?? outcome.price);
-        const implied = odds && odds > 1 ? 1 / odds : null;
+        const stamp = market.updatedAt || market.updated_at || outcome.updatedAt || outcome.updated_at || null;
+        const stampMs = stamp ? Date.parse(stamp) : NaN;
+        const oddsAgeHours = Number.isFinite(stampMs) ? (Date.now() - stampMs) / 3600000 : null;
+        const oddsFresh = odds !== null && odds > 1 && oddsAgeHours !== null && oddsAgeHours >= 0 && oddsAgeHours <= 24;
+        const implied = oddsFresh ? 1 / odds : null;
         const edge = p !== null && implied !== null ? (p - implied) * 100 : null;
-        const ev = p !== null && odds !== null && odds > 1 ? (p * odds - 1) * 100 : null;
+        const ev = p !== null && oddsFresh ? (p * odds - 1) * 100 : null;
         return {
           selection: outcome.name,
           probability: p === null ? null : Number((p * 100).toFixed(2)),
-          odds, impliedProbability: implied === null ? null : Number((implied*100).toFixed(2)),
+          odds, oddsFresh, oddsAgeHours: oddsAgeHours === null ? null : Number(oddsAgeHours.toFixed(2)),
+          impliedProbability: implied === null ? null : Number((implied*100).toFixed(2)),
           edge: edge === null ? null : Number(edge.toFixed(2)),
           expectedValue: ev === null ? null : Number(ev.toFixed(2)),
           status: p === null ? "insufficient_data" : "estimated"
