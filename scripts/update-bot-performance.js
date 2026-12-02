@@ -5,7 +5,6 @@ const { readJson, writeJson } = require("./performance-storage.js");
 const read=(name,fallback)=>readJson(DATA,name,fallback);
 const write=(name,value)=>writeJson(DATA,name,value,{gzip:name==="bot-performance.json"});
 const latest=read("latest.json",{matches:[],stats_history:{}});
-const features=read("match-features.json",{features:{}});
 const archive=read("match-archive.json",{matches:[]});
 const oddsData=read("market-odds.json",{results:[]});
 const playerInsights=read("player-insights.json",{matches:{},teams:{}});
@@ -538,13 +537,12 @@ for(const m of candidateMatches){
  const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now())continue;
  // Başlamamış tüm maçlar için, başlama saatine bakılmaksızın tercih üretilir.
  if(kickoff-Date.now()<=PICK_CUTOFF_MS){skippedInsideCutoff++;continue;}
- const feature=features.features?.[String(m.id)]||null;
  const baseRows=latest.stats_history?.[m.leagueSlug]||[];
  const archiveRows=(archiveHistoryByLeague.get(m.leagueSlug)||[]).filter(x=>String(x.date)<String(m.date||"").slice(0,10));
  const historyMap=new Map();
  for(const row of [...baseRows,...archiveRows]){const k=[String(row.date||"").slice(0,10),norm(row.home),norm(row.away)].join("|");historyMap.set(k,{...(historyMap.get(k)||{}),...row});}
  const historyRows=[...historyMap.values()].filter(row=>String(row.date||"")<String(m.date||"").slice(0,10)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- for(const pick of picksFor(m,feature,historyRows,playerInsights)){
+ for(const pick of picksFor(m,null,historyRows,playerInsights)){
   const id=[m.id,pick.marketKey,pick.point??"",pick.sourceIdentity||"model"].join("|");
   const existing=byKey.get(id);
   if(existing){
