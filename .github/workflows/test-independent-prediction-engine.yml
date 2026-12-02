@@ -33,6 +33,8 @@ jobs:
           node-version: 20
       - name: Unit tests
         run: node scripts/test-new-prediction-engine.js
+      - name: Match feature tests
+        run: node scripts/test-build-match-features.js
       - name: Market commentary tests
         run: node scripts/test-prediction-commentary.js
       - name: Backtest metric tests
