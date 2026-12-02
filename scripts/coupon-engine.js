@@ -152,9 +152,11 @@
     if (type === "both_halves_btts") {
       return /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
     }
-    if (type === "second_half_btts") return /^(var|yes|evet)$/.test(selection);
+    if (type === "second_half_btts" || type === "second_half_team_goal") {
+      return /^(var|yes|evet)$/.test(selection);
+    }
     if ([
-      "second_half_team_goal", "first_half_total_goals", "second_half_total_goals",
+      "first_half_total_goals", "second_half_total_goals",
       "total_corners", "total_yellow_cards", "total_red_cards", "total_shots",
       "shots_on_target", "total_fouls", "total_offsides", "total_throw_ins", "total_goal_kicks"
     ].includes(type)) return /^(ust|over)(\s|$)/.test(selection);
@@ -193,7 +195,9 @@
           type,
           market: type === "first_half_goal_1_2"
             ? (/away|deplasman|gol var 2|ilkyarigolvar2/.test(normalize([decision.market_key,decision.marketKey,decision.market].filter(Boolean).join(" "))) ? "İlk yarı gol var 2" : "İlk yarı gol var 1")
-            : labelFor(type),
+            : type === "second_half_team_goal"
+              ? (/away|deplasman/.test(normalize([decision.market_key,decision.marketKey,decision.market].filter(Boolean).join(" "))) ? "İkinci yarı gol var 2" : "İkinci yarı gol var 1")
+              : labelFor(type),
           selection: String(decision.pick.selection),
           probability: p,
           odds,
