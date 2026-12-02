@@ -103,6 +103,8 @@ assert.equal(result.status, "ready");
 assert.equal(result.markets.length, MARKET_DEFINITIONS.length);
 assert.ok(result.markets.length >= 35);
 assert.ok(result.markets.some(row => row.marketKey === "corners_over_85"));
+for (const key of ["btts","total_goals_over_15","total_goals_over_25","total_goals_over_35","total_goals_over_45","total_goals_over_55"])
+  assert.ok(result.markets.some(row => row.marketKey === key));
 for (const key of [
   "home_fouls_over_85","home_fouls_over_105","home_fouls_over_125",
   "away_fouls_over_85","away_fouls_over_105","away_fouls_over_125"
