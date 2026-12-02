@@ -32,6 +32,7 @@ assert.equal(annotated[1].nesinePopularity, undefined, "Popülerlik sinyali baş
 assert.equal(annotated[2].nesinePopularity.selection, "Var/Var", "Farklı sağlayıcı maç kimliğinde takım eşleşmesi kullanılmalı.");
 assert.equal(popularity.isVarVar({provider:"Nesine",market:"Her iki yarıda karşılıklı gol",selection:"Var/Var"}),true);
 assert.equal(popularity.isVarVar({provider:"iddaa",market:"Her iki yarıda karşılıklı gol",selection:"Var/Var"}),false);
+assert.equal(popularity.isVarVar({provider:"Nesine",market:"1. Yarı / 2. Yarı KG",selection:"Evet/Evet"}),true);
 
 const html = `
 <html><body>
