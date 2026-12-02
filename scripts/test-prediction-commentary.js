@@ -55,6 +55,8 @@ assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h1_5_plu
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h2_5_plus").selectionAvailable, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h2_7_plus").validationSamples, 590);
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h2_7_plus").selectionValidated, false);
+assert.equal(Commentary.isSelectionValidated("total_corners_h2_7_plus"), false,
+  "Pozitif Brier skill tek başına yeterli değil; 590 örnek minimum 1000 sınırının altında.");
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_12_plus").selectionValidated, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_red_cards_1_plus").selectionAvailable, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_fouls_25_plus").selectionValidated, true);
