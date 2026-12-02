@@ -58,28 +58,44 @@ assert.ok(picks("first_half_other").some(row=>row.scoreOutcomes?.length>=2), "fi
 assert.ok(picks("over_six_goals").some(row=>row.selection.startsWith("Üst")), "over 5.5 must map to six-plus goals");
 assert.equal(couponEngine.allowedCouponSelection("first_half_btts","Yok"),false,"first-half BTTS Yok must not enter coupon candidates");
 
-const picksStart = source.indexOf("function picksFor(match,feature,rows,insights){");
-const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
-assert.ok(picksStart >= 0 && picksEnd > picksStart, "picksFor source block must exist");
-const dist = { n:10, cells:[{hh:2,ha:1,sh:2,sa:1,p:.7},{hh:0,ha:0,sh:1,sa:0,p:.3}] };
-const picksFor = new Function("require","distribution","playerPicksFor","oddsPicksFor","couponEngine","norm","riskLevelForProbability","couponMappingDiagnostics","betRules","return (" + source.slice(picksStart,picksEnd) + ");")(
-  require,
-  () => dist,
-  () => [],
-  oddsPicksFor,
-  couponEngine,
-  norm,
-  () => "Orta",
-  couponMappingDiagnostics,
-  betRules
+const picksStart = source.indexOf("function picksFor(match, feature, rows, insights) {");
+const picksEnd = source.indexOf("\\nfunction numericStat", picksStart);
+assert.ok(picksStart >= 0 && picksEnd > picksStart, "V3 picksFor source block must exist.");
+const v3 = require("./prediction-engine-v3.js");
+const diagnostics = { matches:0, modelPicks:{}, providerRows:{}, sameTypeRows:{}, matchedRows:{}, unmatchedExamples:[] };
+const picksFor = new Function("predictionEngineV3","oddsPicksFor","playerPicksFor","norm","couponEngine","betRules","riskLevelForProbability","couponMappingDiagnostics",
+  "return (" + source.slice(picksStart,picksEnd) + ");")(
+    v3, oddsPicksFor, () => [], norm, couponEngine, betRules, () => "Orta", diagnostics
 );
-const matchPicks = picksFor({id:"m1",home:"Home",away:"Away",date:kickoff},null,[],null);
+const historyRows = [];
+for (let i = 0; i < 8; i++) {
+  const day = String(i + 1).padStart(2, "0");
+  historyRows.push({
+    date:"2026-11-" + day, home:"Home", away:"Opponent-" + i,
+    ft_home:2 + (i % 2), ft_away:1, ht_home:1, ht_away:0,
+    home_corners:6, away_corners:4, home_yellow:2, away_yellow:2,
+    home_red:0, away_red:0, home_shots:12, away_shots:9,
+    home_target:5, away_target:3, home_fouls:10, away_fouls:12,
+    home_offsides:1, away_offsides:1, home_throw_ins:18, away_throw_ins:17,
+    home_goal_kicks:8, away_goal_kicks:9
+  });
+  historyRows.push({
+    date:"2026-11-" + day, home:"OpponentAway-" + i, away:"Away",
+    ft_home:1, ft_away:2 + (i % 2), ht_home:0, ht_away:1,
+    home_corners:4, away_corners:6, home_yellow:2, away_yellow:3,
+    home_red:0, away_red:0, home_shots:8, away_shots:13,
+    home_target:3, away_target:6, home_fouls:12, away_fouls:10,
+    home_offsides:1, away_offsides:2, home_throw_ins:17, away_throw_ins:19,
+    home_goal_kicks:9, away_goal_kicks:8
+  });
+}
+const matchPicks = picksFor({id:"m1",home:"Home",away:"Away",date:kickoff},null,historyRows,{});
 const modelProviderPicks = matchPicks.filter(row =>
   row.probabilitySource==="Tahminsel istatistik modeli" && row.sourceProvider==="Nesine"
 );
 const decisions = modelProviderPicks.map(row=>({
   market:row.market,
-  market_key:row.marketKey,
+  market_key:row.settlementMarketKey || row.marketKey,
   point:row.point,
   sourceProvider:row.sourceProvider,
   pick:{selection:row.selection,modelProbability:row.probability,odds:row.odds}
@@ -87,7 +103,8 @@ const decisions = modelProviderPicks.map(row=>({
 const couponCandidates = couponEngine.collectCandidates([{id:"m1",home:"Home",away:"Away",date:kickoff}],()=>decisions);
 const candidateTypes = new Set(couponCandidates.map(row=>row.type));
 for (const type of ["first_half_btts","both_halves_btts","first_half_goal_1_2","iyms","first_half_other","over_six_goals"]) {
-  assert.ok(candidateTypes.has(type),"real provider odds must map to model coupon market: "+type);
+  assert.ok(candidateTypes.has(type),"V3 model probabilities and real provider odds must map to coupon market: "+type);
 }
+assert.ok(diagnostics.matches === 1, "V3 background diagnostics must count processed matches.");
 
-console.log("BAŞARILI: altı kupon pazarında model-oran eşleşmesi ve dokuz İY/MS sonucu doğrulandı.");
+console.log("BAŞARILI: V3 motoru gerçek oranlı altı kupon pazarına eşleştirildi.");
