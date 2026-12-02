@@ -5,12 +5,14 @@ on:
     branches:
       - feature/tahminsel-v3-engine-clean-rebuild-20261203
       - feature/tahminsel-v3-ui-integration-20261203
+      - feature/tahminsel-v3-ui-main-integration-20261203
     paths:
       - "scripts/prediction-engine-v3.js"
       - "scripts/test-prediction-engine-v3.js"
       - "scripts/prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-integration.js"
+      - "scripts/test-index.js"
       - "index.html"
       - ".github/workflows/test-v3-engine.yml"
   pull_request:
