@@ -365,7 +365,9 @@
         tab: categoryFor(market),
         market: market.name || market.market_key || "Bahis",
         marketKey: market.market_key || market.marketKey || market.key || null,
-        provider: market.sourceProvider || market.bookmaker || null,
+        provider: market.sourceProvider || null,
+        bookmaker: market.bookmaker || null,
+        updatedAt: market.updatedAt || null,
         line: n(market.point ?? market.line),
         samples: sampleSizeForMarket(market, context, history.length),
         outcomes: rowsOut
