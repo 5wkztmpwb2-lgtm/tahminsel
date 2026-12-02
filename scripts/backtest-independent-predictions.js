@@ -887,4 +887,4 @@ function run() {
 
 if (require.main === module) run();
 
-module.exports = { fixtureKey, historicalDataset, runHistoricalBacktest };
+module.exports = { fixtureKey, historicalDataset, eventActual, runHistoricalBacktest };
