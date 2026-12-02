@@ -41,6 +41,9 @@ const statScore = {
 };
 assert.equal(settle("corners_over_85", "Üst", statScore), true);
 assert.equal(settle("home_shots_on_target_over_45", "Üst", statScore), true);
+assert.equal(settle("btts", "Var", statScore), true);
+assert.equal(settle("total_goals_over_25", "Üst", statScore), true);
+assert.equal(settle("total_goals_over_35", "Üst", statScore), false);
 assert.equal(settle("home_shots_over_105", "Üst", statScore), true);
 assert.equal(settle("away_shots_over_125", "Üst", statScore), false);
 assert.equal(settle("away_shots_on_target_over_45", "Üst", statScore), false);
