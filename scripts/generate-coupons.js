@@ -37,6 +37,23 @@ function leagueWithoutCountry(league, country) {
 }
 const today = dateInIstanbul(new Date());
 const now = Date.now();
+const COUPON_REFRESH_MS = 12 * 60 * 60 * 1000;
+function couponBatchId(timestamp) {
+  return "b" + Math.floor(Number(timestamp) / COUPON_REFRESH_MS);
+}
+const batchId = couponBatchId(now);
+const isNewBatch = store.activeBatchId !== batchId;
+if (isNewBatch) {
+  for (const coupon of store.coupons) {
+    if (coupon.status !== "settled" && coupon.status !== "expired") {
+      coupon.status = "expired";
+      coupon.outcome = "expired";
+      coupon.expiredAt = new Date(now).toISOString();
+    }
+  }
+  store.activeBatchId = batchId;
+}
+store.refreshEveryHours = 12;
 const horizon = now + 7 * 24 * 60 * 60 * 1000;
 const matchMap = new Map();
 for (const row of snapshots) {
@@ -117,7 +134,7 @@ const existingIds = new Set([
 ]);
 const created = [];
 for (const [day, dayCandidates] of candidatesByDate) {
-  for (const coupon of engine.generateDailyCoupons(dayCandidates, day)) {
+  for (const coupon of engine.generateDailyCoupons(dayCandidates, day, batchId)) {
     if (!existingIds.has(String(coupon.id))) {
       created.push(coupon);
       existingIds.add(String(coupon.id));
@@ -183,6 +200,9 @@ write("coupons.json", store);
 console.log("TAHMİNSEL KUPON ÜRETİMİ");
 console.log(JSON.stringify({
   date: today,
+  batchId,
+  refreshEveryHours: 12,
+  newBatch: isNewBatch,
   horizonDays: 7,
   candidateCount: candidates.length,
   createdCount: created.length,

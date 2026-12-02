@@ -5,6 +5,15 @@ const vm = require("node:vm");
 const engine = require("./coupon-engine.js");
 const source = fs.readFileSync("scripts/generate-coupons.js","utf8");
 assert.match(source,/Europe\/Istanbul/);
+assert.match(source,/const COUPON_REFRESH_MS = 12 \* 60 \* 60 \* 1000/,"Kupon yenileme aralığı 12 saat olmalı.");
+assert.match(source,/store\.activeBatchId !== batchId/,"Yeni 12 saatlik dilimde eski kuponlar yenilenmeli.");
+assert.match(source,/coupon\.status = "expired"/,"Eski hazır kuponlar geçmişe alınmalı.");
+assert.match(source,/refreshEveryHours = 12/);
+const batchFn = source.match(/function couponBatchId\(timestamp\) \{[\s\S]*?\n\}/)?.[0];
+assert.ok(batchFn,"12 saatlik parti kimliği fonksiyonu bulunmalı.");
+const getBatch = vm.runInNewContext("(" + batchFn + ")", {COUPON_REFRESH_MS:12*60*60*1000});
+assert.equal(getBatch(0),getBatch(12*60*60*1000-1));
+assert.notEqual(getBatch(0),getBatch(12*60*60*1000));
 assert.match(source,/performance-storage\.js/,"Kupon motoru sıkıştırılmış performans geçmişini okuyabilmeli.");
 assert.match(source,/const snapshotsByMatchId = new Map\(\)/,"Kupon adayları maç kimliği indeksinden okunmalı.");
 assert.match(source,/const settledSnapshotByPickKey = new Map\(\)/,"Kupon sonuçları tahmin anahtarı indeksinden okunmalı.");
@@ -22,7 +31,7 @@ assert.equal(vm.runInNewContext("(" + leagueFn + ")")("İspanya · La Liga", "İ
 assert.match(source,/for \(const collection of \[store\.coupons, store\.archive\]\)/,"Hazır ve arşiv kuponlarının eksik ülke metadatası seçimleri değiştirmeden tamamlanmalı.");
 assert.match(source,/7 \* 24 \* 60 \* 60 \* 1000/,"Kuponlar sadece bugüne değil, sonraki yedi günlük fikstür penceresine de hazırlanmalı.");
 assert.match(source,/candidatesByDate\.get\(day\)/,"Her kupon aynı günün maçlarından oluşturulmalı.");
-assert.match(source,/generateDailyCoupons\(dayCandidates, day\)/);
+assert.match(source,/generateDailyCoupons\(dayCandidates, day, batchId\)/);
 
 
 assert.match(source,/archivePreviousMonths/);

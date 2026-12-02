@@ -166,6 +166,11 @@ assert.ok(diversifiedCoupons.length>=2,"Kupon motoru farklı stratejilerle birde
 assert.ok(diversifiedCoupons.every(item=>item.played && item.stakeAmount===1000));
 
 assert.equal(engine.settleByReturn(coupon,200,200).outcome,"lost");
+const batchCoupon=engine.makeCoupon(coupon.picks,"2026-12-01","test","b-next");
+assert.equal(batchCoupon.batchId,"b-next");
+assert.notEqual(batchCoupon.id,coupon.id,"Yeni 12 saatlik parti yeni kupon kimliği üretmeli.");
+const batchDaily=engine.generateDailyCoupons(diversifiedCandidates,"2026-12-02","b-next");
+assert.ok(batchDaily.every(item=>item.batchId==="b-next"));
 const store={coupons:[{date:"2026-11-30",status:"settled"},{date:"2026-11-30",status:"ready"}],archive:[]};
 engine.archivePreviousMonths(store,new Date("2026-12-01T00:00:00Z"));
 assert.equal(store.archive.length,1);
