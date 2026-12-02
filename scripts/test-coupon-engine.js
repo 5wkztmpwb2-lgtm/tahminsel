@@ -178,7 +178,7 @@ const diversifiedCandidates = engine.collectCandidates([match,{...match,id:"m2",
   decision("Model · Her İki Yarı Karşılıklı Gol","both_halves_btts","Var/Var",.45,2.8)
 ]);
 const diversifiedCoupons=engine.generateDailyCoupons(diversifiedCandidates,"2026-12-02");
-assert.ok(diversifiedCoupons.length>=2,"Kupon motoru farklı stratejilerle birden fazla kupon üretmeli.");
+assert.equal(diversifiedCoupons.length,1,"Beş farklı maçtan az uygun aday varsa aynı maçları tekrarlayan kuponlar üretilmemeli.");
 assert.ok(diversifiedCoupons.every(item=>item.played && item.stakeAmount===1000));
 
 assert.equal(engine.settleByReturn(coupon,200,200).outcome,"lost");
