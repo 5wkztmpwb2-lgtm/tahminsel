@@ -149,3 +149,8 @@ PR doğrulama koşusu: 46792292990 (başarılı). Kronolojik doğrulama: 138 eğ
 Geçici seçim politikası: en az 1.000 sonuçlanmış doğrulama örneği ve lig tabanına karşı en az +0.005 Brier skill. Eşik sağlanmayan pazarlar istatistiksel olarak gösterilebilir fakat oran avantajı olsa bile seçim üretmez. Bu tek holdout raporu kalıcı başarı garantisi değildir; sonraki tarih aralığında tekrar doğrulanmalıdır.
 
 Ofsayt, taç ve kale vuruşu alanları kaynak şemasında ve özellik üretiminde tanımlı; mevcut arşivde doğrulanmış örnek sayısı sıfır. Bu nedenle bot bu pazarlarda sayı uydurmaz. Veri sağlayıcısı geçmiş kayıtları doldurduğunda yeniden değerlendirilir.
+
+## Oran getirisi (ROI) ölçümünün mevcut sınırı
+
+Geriye dönük arşivde sonuç ve istatistikler mevcut olsa da bu V2 backtest girdisinde her maç/pazar için tarihsel bookmaker oranı ve kapanış oranı bulunmuyor. Bu nedenle geçmiş ROI, yield, closing-line value veya gerçek kupon kârı hesaplanmış gibi gösterilmez. Şu an yalnızca gelecekteki maçlarda güncel oran eşleşmesi varsa olasılık-fiyat farkı yorumlanır; gölge çıktıda eşleşen oran bulunan maç sayısı ayrıca raporlanır. ROI ölçümü, zaman damgalı tarihsel oran arşivi bağlandıktan sonra ayrı bir walk-forward test olarak eklenmelidir.
+
