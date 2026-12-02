@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-01T22:34:01.493Z",
+  "updated_at": "2026-12-02T01:44:34.442Z",
   "source": "ESPN public soccer API",
   "description": "Uygulama için hafifletilmiş arşiv görünümü; tam arşiv ayrıca korunur.",
-  "total_matches": 1558,
-  "matches_with_statistics": 1367,
+  "total_matches": 1559,
+  "matches_with_statistics": 1368,
   "matches": [
     {
       "id": "gre.1-401896717",
@@ -1082,6 +1082,39 @@
         ]
       },
       "lastUpdatedAt": "2026-12-01T22:34:01.489Z"
+    },
+    {
+      "id": "mackolik-4481135",
+      "eventId": null,
+      "league": "İngiltere · Premier League",
+      "country": "İngiltere",
+      "leagueName": "Premier League",
+      "leagueSlug": "eng.1",
+      "home": "Coventry",
+      "away": "Ipswich Town",
+      "date": "2026-12-01T20:00:00.000Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "status": "FT",
+      "completed": true,
+      "homeScore": 1,
+      "awayScore": 0,
+      "winner": "home",
+      "statistics": {
+        "available": false,
+        "statisticsStatus": "missing",
+        "source": null,
+        "fetchedAt": null,
+        "teamStatistics": []
+      },
+      "lastUpdatedAt": null,
+      "mackolikId": "4481135",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
     },
     {
       "id": "eng.3-401880718",
@@ -8739,8 +8772,8 @@
       "homeTeamId": "265",
       "awayTeamId": "252",
       "date": "2026-12-01T19:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.288Z",
-      "archivedAt": "2026-12-01T22:33:59.288Z",
+      "completedAt": "2026-12-02T01:44:31.235Z",
+      "archivedAt": "2026-12-02T01:44:31.235Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -9145,7 +9178,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4480365",
       "halfTimeScore": {
         "home": 0,
@@ -9153,6 +9186,426 @@
         "source": "Maçkolik"
       },
       "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4480365",
+      "eventId": null,
+      "league": "İskoçya · Championship",
+      "country": "İskoçya",
+      "leagueName": "Championship",
+      "leagueSlug": "sco.2",
+      "home": "Dunfermline Athletic",
+      "away": "Arbroath",
+      "homeTeamId": "265",
+      "awayTeamId": "252",
+      "date": "2026-12-01T19:45:00.000Z",
+      "completedAt": "2026-12-01T22:33:59.288Z",
+      "archivedAt": "2026-12-01T22:33:59.288Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 1,
+      "awayScore": 0,
+      "winner": "home",
+      "archived": true,
+      "statistics": {
+        "available": true,
+        "statisticsStatus": "available",
+        "source": "ESPN public soccer summary API",
+        "fetchedAt": "2026-12-01T22:34:01.477Z",
+        "teamStatistics": [
+          {
+            "teamId": "265",
+            "team": "Dunfermline Athletic",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "12",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "7",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "65",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "17",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "accurateCrosses",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalCrosses",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalLongBalls",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "accurateLongBalls",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              }
+            ]
+          },
+          {
+            "teamId": "252",
+            "team": "Arbroath",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "13",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "4",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "35",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "accurateCrosses",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalCrosses",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalLongBalls",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "accurateLongBalls",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null,
+                "sourceProvider": null
+              }
+            ]
+          }
+        ]
+      },
+      "lastUpdatedAt": "2026-12-01T22:34:01.489Z"
     },
     {
       "id": "eng.3-401880712",
@@ -10398,8 +10851,8 @@
       "homeTeamId": "88",
       "awayTeamId": "2922",
       "date": "2026-11-30T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.287Z",
-      "archivedAt": "2026-12-01T22:33:59.287Z",
+      "completedAt": "2026-12-02T01:44:31.225Z",
+      "archivedAt": "2026-12-02T01:44:31.225Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -10818,7 +11271,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4492393",
       "halfTimeScore": {
         "home": 0,
@@ -13341,8 +13794,8 @@
       "homeTeamId": "1895",
       "awayTeamId": "432",
       "date": "2026-11-30T18:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.286Z",
-      "archivedAt": "2026-12-01T22:33:59.286Z",
+      "completedAt": "2026-12-02T01:44:31.224Z",
+      "archivedAt": "2026-12-02T01:44:31.224Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -13691,7 +14144,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4542768",
       "halfTimeScore": {
         "home": 0,
@@ -14234,8 +14687,8 @@
       "homeTeamId": "113",
       "awayTeamId": "105",
       "date": "2026-11-30T17:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.285Z",
-      "archivedAt": "2026-12-01T22:33:59.285Z",
+      "completedAt": "2026-12-02T01:44:31.223Z",
+      "archivedAt": "2026-12-02T01:44:31.223Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -14654,7 +15107,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4475166",
       "halfTimeScore": {
         "home": 0,
@@ -15473,8 +15926,8 @@
       "homeTeamId": "789",
       "awayTeamId": "997",
       "date": "2026-11-30T16:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.284Z",
-      "archivedAt": "2026-12-01T22:33:59.284Z",
+      "completedAt": "2026-12-02T01:44:31.223Z",
+      "archivedAt": "2026-12-02T01:44:31.223Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -15823,7 +16276,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4542765",
       "halfTimeScore": {
         "home": 0,
@@ -17977,8 +18430,8 @@
       "homeTeamId": "874",
       "awayTeamId": "6273",
       "date": "2026-11-29T21:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.284Z",
-      "archivedAt": "2026-12-01T22:33:59.284Z",
+      "completedAt": "2026-12-02T01:44:31.222Z",
+      "archivedAt": "2026-12-02T01:44:31.222Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 3,
@@ -18397,7 +18850,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4423392",
       "halfTimeScore": {
         "home": 0,
@@ -20150,8 +20603,8 @@
       "homeTeamId": "89",
       "awayTeamId": "243",
       "date": "2026-11-29T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.284Z",
-      "archivedAt": "2026-12-01T22:33:59.284Z",
+      "completedAt": "2026-12-02T01:44:31.222Z",
+      "archivedAt": "2026-12-02T01:44:31.222Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -20570,7 +21023,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4492397",
       "halfTimeScore": {
         "home": 0,
@@ -21459,8 +21912,8 @@
       "homeTeamId": "2572",
       "awayTeamId": "111",
       "date": "2026-11-29T19:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.283Z",
-      "archivedAt": "2026-12-01T22:33:59.283Z",
+      "completedAt": "2026-12-02T01:44:31.222Z",
+      "archivedAt": "2026-12-02T01:44:31.222Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -21879,7 +22332,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4475163",
       "halfTimeScore": {
         "home": 0,
@@ -23165,8 +23618,8 @@
       "homeTeamId": "3456",
       "awayTeamId": "819",
       "date": "2026-11-29T19:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.283Z",
-      "archivedAt": "2026-12-01T22:33:59.283Z",
+      "completedAt": "2026-12-02T01:44:31.222Z",
+      "archivedAt": "2026-12-02T01:44:31.222Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -23585,7 +24038,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4423396",
       "halfTimeScore": {
         "home": 0,
@@ -23606,8 +24059,8 @@
       "homeTeamId": "3457",
       "awayTeamId": "2674",
       "date": "2026-11-29T19:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.283Z",
-      "archivedAt": "2026-12-01T22:33:59.283Z",
+      "completedAt": "2026-12-02T01:44:31.222Z",
+      "archivedAt": "2026-12-02T01:44:31.222Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -24026,7 +24479,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4423397",
       "halfTimeScore": {
         "home": 0,
@@ -24948,8 +25401,8 @@
       "homeTeamId": "124",
       "awayTeamId": "131",
       "date": "2026-11-29T18:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.283Z",
-      "archivedAt": "2026-12-01T22:33:59.283Z",
+      "completedAt": "2026-12-02T01:44:31.221Z",
+      "archivedAt": "2026-12-02T01:44:31.221Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -25368,7 +25821,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4495521",
       "halfTimeScore": {
         "home": 0,
@@ -25389,8 +25842,8 @@
       "homeTeamId": "3345",
       "awayTeamId": "3956",
       "date": "2026-11-29T18:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.283Z",
-      "archivedAt": "2026-12-01T22:33:59.283Z",
+      "completedAt": "2026-12-02T01:44:31.221Z",
+      "archivedAt": "2026-12-02T01:44:31.221Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -25739,7 +26192,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534807",
       "halfTimeScore": {
         "home": 0,
@@ -28599,8 +29052,8 @@
       "homeTeamId": "85",
       "awayTeamId": "102",
       "date": "2026-11-29T17:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.283Z",
-      "archivedAt": "2026-12-01T22:33:59.283Z",
+      "completedAt": "2026-12-02T01:44:31.221Z",
+      "archivedAt": "2026-12-02T01:44:31.221Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -29019,7 +29472,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4492390",
       "halfTimeScore": {
         "home": 0,
@@ -31579,8 +32032,8 @@
       "homeTeamId": "359",
       "awayTeamId": "382",
       "date": "2026-11-29T16:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.282Z",
-      "archivedAt": "2026-12-01T22:33:59.282Z",
+      "completedAt": "2026-12-02T01:44:31.220Z",
+      "archivedAt": "2026-12-02T01:44:31.220Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -31999,7 +32452,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481121",
       "halfTimeScore": {
         "home": 0,
@@ -32921,8 +33374,8 @@
       "homeTeamId": "2734",
       "awayTeamId": "4050",
       "date": "2026-11-29T16:15:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.282Z",
-      "archivedAt": "2026-12-01T22:33:59.282Z",
+      "completedAt": "2026-12-02T01:44:31.220Z",
+      "archivedAt": "2026-12-02T01:44:31.220Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -33271,7 +33724,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534815",
       "halfTimeScore": {
         "home": 0,
@@ -35257,8 +35710,8 @@
       "homeTeamId": "3279",
       "awayTeamId": "5270",
       "date": "2026-11-29T16:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.281Z",
-      "archivedAt": "2026-12-01T22:33:59.281Z",
+      "completedAt": "2026-12-02T01:44:31.220Z",
+      "archivedAt": "2026-12-02T01:44:31.220Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -35731,7 +36184,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4428373",
       "halfTimeScore": {
         "home": 0,
@@ -36973,8 +37426,8 @@
       "homeTeamId": "2565",
       "awayTeamId": "140",
       "date": "2026-11-29T15:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.281Z",
-      "archivedAt": "2026-12-01T22:33:59.281Z",
+      "completedAt": "2026-12-02T01:44:31.219Z",
+      "archivedAt": "2026-12-02T01:44:31.220Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -37393,7 +37846,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481606",
       "halfTimeScore": {
         "home": 0,
@@ -42376,8 +42829,8 @@
       "homeTeamId": "331",
       "awayTeamId": "361",
       "date": "2026-11-29T14:05:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.280Z",
-      "archivedAt": "2026-12-01T22:33:59.280Z",
+      "completedAt": "2026-12-02T01:44:31.218Z",
+      "archivedAt": "2026-12-02T01:44:31.218Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -42796,7 +43249,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481122",
       "halfTimeScore": {
         "home": 0,
@@ -42817,8 +43270,8 @@
       "homeTeamId": "384",
       "awayTeamId": "306",
       "date": "2026-11-29T14:05:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.280Z",
-      "archivedAt": "2026-12-01T22:33:59.280Z",
+      "completedAt": "2026-12-02T01:44:31.218Z",
+      "archivedAt": "2026-12-02T01:44:31.218Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -43237,7 +43690,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481123",
       "halfTimeScore": {
         "home": 0,
@@ -47902,8 +48355,8 @@
       "homeTeamId": "3997",
       "awayTeamId": "114",
       "date": "2026-11-29T14:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.279Z",
-      "archivedAt": "2026-12-01T22:33:59.279Z",
+      "completedAt": "2026-12-02T01:44:31.217Z",
+      "archivedAt": "2026-12-02T01:44:31.217Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -48322,7 +48775,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4475168",
       "halfTimeScore": {
         "home": 0,
@@ -48343,8 +48796,8 @@
       "homeTeamId": "11139",
       "awayTeamId": "3991",
       "date": "2026-11-29T14:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.279Z",
-      "archivedAt": "2026-12-01T22:33:59.279Z",
+      "completedAt": "2026-12-02T01:44:31.217Z",
+      "archivedAt": "2026-12-02T01:44:31.217Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -48693,7 +49146,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534816",
       "halfTimeScore": {
         "home": 0,
@@ -51004,8 +51457,8 @@
       "homeTeamId": "143",
       "awayTeamId": "146",
       "date": "2026-11-29T13:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.279Z",
-      "archivedAt": "2026-12-01T22:33:59.279Z",
+      "completedAt": "2026-12-02T01:44:31.217Z",
+      "archivedAt": "2026-12-02T01:44:31.217Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -51424,7 +51877,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481604",
       "halfTimeScore": {
         "home": 0,
@@ -51445,8 +51898,8 @@
       "homeTeamId": "3039",
       "awayTeamId": "3278",
       "date": "2026-11-29T13:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.279Z",
-      "archivedAt": "2026-12-01T22:33:59.279Z",
+      "completedAt": "2026-12-02T01:44:31.217Z",
+      "archivedAt": "2026-12-02T01:44:31.217Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -51919,7 +52372,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4428370",
       "halfTimeScore": {
         "home": 0,
@@ -54647,8 +55100,8 @@
       "homeTeamId": "94",
       "awayTeamId": "97",
       "date": "2026-11-29T13:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.278Z",
-      "archivedAt": "2026-12-01T22:33:59.278Z",
+      "completedAt": "2026-12-02T01:44:31.216Z",
+      "archivedAt": "2026-12-02T01:44:31.216Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -55067,7 +55520,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4492398",
       "halfTimeScore": {
         "home": 0,
@@ -57474,8 +57927,8 @@
       "homeTeamId": "368",
       "awayTeamId": "364",
       "date": "2026-11-29T12:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.277Z",
-      "archivedAt": "2026-12-01T22:33:59.277Z",
+      "completedAt": "2026-12-02T01:44:31.216Z",
+      "archivedAt": "2026-12-02T01:44:31.216Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -57894,7 +58347,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481124",
       "halfTimeScore": {
         "home": 0,
@@ -57915,8 +58368,8 @@
       "homeTeamId": "318",
       "awayTeamId": "347",
       "date": "2026-11-29T12:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.277Z",
-      "archivedAt": "2026-12-01T22:33:59.277Z",
+      "completedAt": "2026-12-02T01:44:31.216Z",
+      "archivedAt": "2026-12-02T01:44:31.216Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -58335,7 +58788,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488893",
       "halfTimeScore": {
         "home": 0,
@@ -59224,8 +59677,8 @@
       "homeTeamId": "118",
       "awayTeamId": "109",
       "date": "2026-11-29T11:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.277Z",
-      "archivedAt": "2026-12-01T22:33:59.277Z",
+      "completedAt": "2026-12-02T01:44:31.216Z",
+      "archivedAt": "2026-12-02T01:44:31.216Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -59644,7 +60097,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4475170",
       "halfTimeScore": {
         "home": 0,
@@ -60930,8 +61383,8 @@
       "homeTeamId": "132334",
       "awayTeamId": "995",
       "date": "2026-11-29T10:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.277Z",
-      "archivedAt": "2026-12-01T22:33:59.277Z",
+      "completedAt": "2026-12-02T01:44:31.215Z",
+      "archivedAt": "2026-12-02T01:44:31.215Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -61280,7 +61733,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4542766",
       "halfTimeScore": {
         "home": 0,
@@ -63331,8 +63784,8 @@
       "homeTeamId": "6086",
       "awayTeamId": "9967",
       "date": "2026-11-29T00:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.277Z",
-      "archivedAt": "2026-12-01T22:33:59.277Z",
+      "completedAt": "2026-12-02T01:44:31.214Z",
+      "archivedAt": "2026-12-02T01:44:31.214Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -63751,7 +64204,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4423390",
       "halfTimeScore": {
         "home": 0,
@@ -70138,8 +70591,8 @@
       "homeTeamId": "2502",
       "awayTeamId": "170",
       "date": "2026-11-28T19:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.275Z",
-      "archivedAt": "2026-12-01T22:33:59.275Z",
+      "completedAt": "2026-12-02T01:44:31.213Z",
+      "archivedAt": "2026-12-02T01:44:31.213Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 2,
@@ -70558,7 +71011,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4476609",
       "halfTimeScore": {
         "home": 0,
@@ -72340,8 +72793,8 @@
       "homeTeamId": "2923",
       "awayTeamId": "4059",
       "date": "2026-11-28T18:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.275Z",
-      "archivedAt": "2026-12-01T22:33:59.275Z",
+      "completedAt": "2026-12-02T01:44:31.212Z",
+      "archivedAt": "2026-12-02T01:44:31.212Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 3,
@@ -72690,7 +73143,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534814",
       "halfTimeScore": {
         "home": 0,
@@ -73906,8 +74359,8 @@
       "homeTeamId": "148",
       "awayTeamId": "3706",
       "date": "2026-11-28T17:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.274Z",
-      "archivedAt": "2026-12-01T22:33:59.274Z",
+      "completedAt": "2026-12-02T01:44:31.212Z",
+      "archivedAt": "2026-12-02T01:44:31.212Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 2,
@@ -74326,7 +74779,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481607",
       "halfTimeScore": {
         "home": 0,
@@ -74347,8 +74800,8 @@
       "homeTeamId": "266",
       "awayTeamId": "258",
       "date": "2026-11-28T17:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.274Z",
-      "archivedAt": "2026-12-01T22:33:59.274Z",
+      "completedAt": "2026-12-02T01:44:31.212Z",
+      "archivedAt": "2026-12-02T01:44:31.212Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 2,
@@ -74697,7 +75150,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4480561",
       "halfTimeScore": {
         "home": 0,
@@ -77112,8 +77565,8 @@
       "homeTeamId": "373",
       "awayTeamId": "362",
       "date": "2026-11-28T17:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.274Z",
-      "archivedAt": "2026-12-01T22:33:59.274Z",
+      "completedAt": "2026-12-02T01:44:31.212Z",
+      "archivedAt": "2026-12-02T01:44:31.212Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -77532,7 +77985,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481126",
       "halfTimeScore": {
         "home": 0,
@@ -77553,8 +78006,8 @@
       "homeTeamId": "3751",
       "awayTeamId": "1068",
       "date": "2026-11-28T17:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.274Z",
-      "archivedAt": "2026-12-01T22:33:59.274Z",
+      "completedAt": "2026-12-02T01:44:31.212Z",
+      "archivedAt": "2026-12-02T01:44:31.212Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -77973,7 +78426,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4492392",
       "halfTimeScore": {
         "home": 0,
@@ -79259,8 +79712,8 @@
       "homeTeamId": "239",
       "awayTeamId": "112",
       "date": "2026-11-28T17:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.274Z",
-      "archivedAt": "2026-12-01T22:33:59.274Z",
+      "completedAt": "2026-12-02T01:44:31.212Z",
+      "archivedAt": "2026-12-02T01:44:31.212Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -79679,7 +80132,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4475169",
       "halfTimeScore": {
         "home": 0,
@@ -79700,8 +80153,8 @@
       "homeTeamId": "438",
       "awayTeamId": "2715",
       "date": "2026-11-28T17:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.274Z",
-      "archivedAt": "2026-12-01T22:33:59.274Z",
+      "completedAt": "2026-12-02T01:44:31.212Z",
+      "archivedAt": "2026-12-02T01:44:31.212Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -80174,7 +80627,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4428372",
       "halfTimeScore": {
         "home": 0,
@@ -81117,8 +81570,8 @@
       "homeTeamId": "120",
       "awayTeamId": "3337",
       "date": "2026-11-28T16:15:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.274Z",
-      "archivedAt": "2026-12-01T22:33:59.274Z",
+      "completedAt": "2026-12-02T01:44:31.212Z",
+      "archivedAt": "2026-12-02T01:44:31.212Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -81467,7 +81920,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534812",
       "halfTimeScore": {
         "home": 0,
@@ -81488,8 +81941,8 @@
       "homeTeamId": "7868",
       "awayTeamId": "175",
       "date": "2026-11-28T16:15:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.274Z",
-      "archivedAt": "2026-12-01T22:33:59.274Z",
+      "completedAt": "2026-12-02T01:44:31.212Z",
+      "archivedAt": "2026-12-02T01:44:31.212Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -81908,7 +82361,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4476603",
       "halfTimeScore": {
         "home": 0,
@@ -85117,8 +85570,8 @@
       "homeTeamId": "2566",
       "awayTeamId": "3735",
       "date": "2026-11-28T15:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.273Z",
-      "archivedAt": "2026-12-01T22:33:59.273Z",
+      "completedAt": "2026-12-02T01:44:31.211Z",
+      "archivedAt": "2026-12-02T01:44:31.211Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -85537,7 +85990,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481601",
       "halfTimeScore": {
         "home": 0,
@@ -98477,8 +98930,8 @@
       "homeTeamId": "360",
       "awayTeamId": "337",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.269Z",
-      "archivedAt": "2026-12-01T22:33:59.269Z",
+      "completedAt": "2026-12-02T01:44:31.207Z",
+      "archivedAt": "2026-12-02T01:44:31.207Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -98897,7 +99350,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481128",
       "halfTimeScore": {
         "home": 0,
@@ -98918,8 +99371,8 @@
       "homeTeamId": "374",
       "awayTeamId": "395",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.269Z",
-      "archivedAt": "2026-12-01T22:33:59.269Z",
+      "completedAt": "2026-12-02T01:44:31.207Z",
+      "archivedAt": "2026-12-02T01:44:31.207Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -99338,7 +99791,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488887",
       "halfTimeScore": {
         "home": 0,
@@ -99359,8 +99812,8 @@
       "homeTeamId": "391",
       "awayTeamId": "379",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.269Z",
-      "archivedAt": "2026-12-01T22:33:59.269Z",
+      "completedAt": "2026-12-02T01:44:31.207Z",
+      "archivedAt": "2026-12-02T01:44:31.207Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -99779,7 +100232,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488889",
       "halfTimeScore": {
         "home": 0,
@@ -99800,8 +100253,8 @@
       "homeTeamId": "334",
       "awayTeamId": "398",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.269Z",
-      "archivedAt": "2026-12-01T22:33:59.269Z",
+      "completedAt": "2026-12-02T01:44:31.207Z",
+      "archivedAt": "2026-12-02T01:44:31.207Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -100220,7 +100673,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488891",
       "halfTimeScore": {
         "home": 0,
@@ -100241,8 +100694,8 @@
       "homeTeamId": "371",
       "awayTeamId": "336",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.269Z",
-      "archivedAt": "2026-12-01T22:33:59.269Z",
+      "completedAt": "2026-12-02T01:44:31.207Z",
+      "archivedAt": "2026-12-02T01:44:31.207Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -100661,7 +101114,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488895",
       "halfTimeScore": {
         "home": 0,
@@ -100682,8 +101135,8 @@
       "homeTeamId": "352",
       "awayTeamId": "385",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.269Z",
-      "archivedAt": "2026-12-01T22:33:59.269Z",
+      "completedAt": "2026-12-02T01:44:31.207Z",
+      "archivedAt": "2026-12-02T01:44:31.207Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -101102,7 +101555,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488896",
       "halfTimeScore": {
         "home": 0,
@@ -101123,8 +101576,8 @@
       "homeTeamId": "2980",
       "awayTeamId": "22165",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.272Z",
-      "archivedAt": "2026-12-01T22:33:59.272Z",
+      "completedAt": "2026-12-02T01:44:31.210Z",
+      "archivedAt": "2026-12-02T01:44:31.210Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 3,
@@ -101585,7 +102038,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4428368",
       "halfTimeScore": {
         "home": 0,
@@ -101606,8 +102059,8 @@
       "homeTeamId": "264",
       "awayTeamId": "267",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.272Z",
-      "archivedAt": "2026-12-01T22:33:59.272Z",
+      "completedAt": "2026-12-02T01:44:31.210Z",
+      "archivedAt": "2026-12-02T01:44:31.210Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -101956,7 +102409,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4480559",
       "halfTimeScore": {
         "home": 0,
@@ -101977,8 +102430,8 @@
       "homeTeamId": "257",
       "awayTeamId": "254",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.272Z",
-      "archivedAt": "2026-12-01T22:33:59.272Z",
+      "completedAt": "2026-12-02T01:44:31.210Z",
+      "archivedAt": "2026-12-02T01:44:31.210Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -102327,7 +102780,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4480562",
       "halfTimeScore": {
         "home": 0,
@@ -102348,8 +102801,8 @@
       "homeTeamId": "250",
       "awayTeamId": "260",
       "date": "2026-11-28T15:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.272Z",
-      "archivedAt": "2026-12-01T22:33:59.272Z",
+      "completedAt": "2026-12-02T01:44:31.210Z",
+      "archivedAt": "2026-12-02T01:44:31.210Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -102698,7 +103151,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4480563",
       "halfTimeScore": {
         "home": 0,
@@ -108891,8 +109344,8 @@
       "homeTeamId": "4057",
       "awayTeamId": "115",
       "date": "2026-11-28T14:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.268Z",
-      "archivedAt": "2026-12-01T22:33:59.268Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -109311,7 +109764,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4475164",
       "halfTimeScore": {
         "home": 0,
@@ -109332,8 +109785,8 @@
       "homeTeamId": "3346",
       "awayTeamId": "11137",
       "date": "2026-11-28T14:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.268Z",
-      "archivedAt": "2026-12-01T22:33:59.268Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -109682,7 +110135,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534808",
       "halfTimeScore": {
         "home": 0,
@@ -109703,8 +110156,8 @@
       "homeTeamId": "3988",
       "awayTeamId": "3975",
       "date": "2026-11-28T14:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.268Z",
-      "archivedAt": "2026-12-01T22:33:59.268Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -110053,7 +110506,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534809",
       "halfTimeScore": {
         "home": 0,
@@ -110074,8 +110527,8 @@
       "homeTeamId": "2574",
       "awayTeamId": "119",
       "date": "2026-11-28T14:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.268Z",
-      "archivedAt": "2026-12-01T22:33:59.268Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -110424,7 +110877,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534811",
       "halfTimeScore": {
         "home": 0,
@@ -112864,8 +113317,8 @@
       "homeTeamId": "244",
       "awayTeamId": "101",
       "date": "2026-11-28T13:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.268Z",
-      "archivedAt": "2026-12-01T22:33:59.268Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -113284,7 +113737,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4492389",
       "halfTimeScore": {
         "home": 0,
@@ -113305,8 +113758,8 @@
       "homeTeamId": "11429",
       "awayTeamId": "996",
       "date": "2026-11-28T13:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.268Z",
-      "archivedAt": "2026-12-01T22:33:59.268Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 3,
@@ -113655,7 +114108,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4542769",
       "halfTimeScore": {
         "home": 0,
@@ -116444,8 +116897,8 @@
       "homeTeamId": "365",
       "awayTeamId": "372",
       "date": "2026-11-28T12:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.267Z",
-      "archivedAt": "2026-12-01T22:33:59.267Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -116864,7 +117317,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488886",
       "halfTimeScore": {
         "home": 0,
@@ -116885,8 +117338,8 @@
       "homeTeamId": "394",
       "awayTeamId": "381",
       "date": "2026-11-28T12:30:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.267Z",
-      "archivedAt": "2026-12-01T22:33:59.267Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -117305,7 +117758,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488890",
       "halfTimeScore": {
         "home": 0,
@@ -118227,8 +118680,8 @@
       "homeTeamId": "7017",
       "awayTeamId": "270",
       "date": "2026-11-28T12:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.267Z",
-      "archivedAt": "2026-12-01T22:33:59.267Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -118577,7 +119030,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4495849",
       "halfTimeScore": {
         "home": 0,
@@ -118598,8 +119051,8 @@
       "homeTeamId": "129",
       "awayTeamId": "4471",
       "date": "2026-11-28T12:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.267Z",
-      "archivedAt": "2026-12-01T22:33:59.267Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -118948,7 +119401,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4495847",
       "halfTimeScore": {
         "home": 0,
@@ -118969,8 +119422,8 @@
       "homeTeamId": "7884",
       "awayTeamId": "130",
       "date": "2026-11-28T12:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.267Z",
-      "archivedAt": "2026-12-01T22:33:59.267Z",
+      "completedAt": "2026-12-02T01:44:31.206Z",
+      "archivedAt": "2026-12-02T01:44:31.206Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -119319,7 +119772,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4495850",
       "halfTimeScore": {
         "home": 0,
@@ -122098,8 +122551,8 @@
       "homeTeamId": "3445",
       "awayTeamId": "2022",
       "date": "2026-11-27T23:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.267Z",
-      "archivedAt": "2026-12-01T22:33:59.267Z",
+      "completedAt": "2026-12-02T01:44:31.205Z",
+      "archivedAt": "2026-12-02T01:44:31.205Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -122518,7 +122971,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4423389",
       "halfTimeScore": {
         "home": 0,
@@ -123407,8 +123860,8 @@
       "homeTeamId": "393",
       "awayTeamId": "363",
       "date": "2026-11-27T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.266Z",
-      "archivedAt": "2026-12-01T22:33:59.266Z",
+      "completedAt": "2026-12-02T01:44:31.205Z",
+      "archivedAt": "2026-12-02T01:44:31.205Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -123827,7 +124280,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4481129",
       "halfTimeScore": {
         "home": 0,
@@ -123848,8 +124301,8 @@
       "homeTeamId": "376",
       "awayTeamId": "369",
       "date": "2026-11-27T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.266Z",
-      "archivedAt": "2026-12-01T22:33:59.266Z",
+      "completedAt": "2026-12-02T01:44:31.205Z",
+      "archivedAt": "2026-12-02T01:44:31.205Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -124268,7 +124721,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488892",
       "halfTimeScore": {
         "home": 0,
@@ -124289,8 +124742,8 @@
       "homeTeamId": "1538",
       "awayTeamId": "87",
       "date": "2026-11-27T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.266Z",
-      "archivedAt": "2026-12-01T22:33:59.266Z",
+      "completedAt": "2026-12-02T01:44:31.205Z",
+      "archivedAt": "2026-12-02T01:44:31.205Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -124709,7 +125162,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4492394",
       "halfTimeScore": {
         "home": 0,
@@ -126760,8 +127213,8 @@
       "homeTeamId": "17530",
       "awayTeamId": "107",
       "date": "2026-11-27T19:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.266Z",
-      "archivedAt": "2026-12-01T22:33:59.266Z",
+      "completedAt": "2026-12-02T01:44:31.205Z",
+      "archivedAt": "2026-12-02T01:44:31.205Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -127180,7 +127633,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4475171",
       "halfTimeScore": {
         "home": 0,
@@ -127201,8 +127654,8 @@
       "homeTeamId": "6997",
       "awayTeamId": "6851",
       "date": "2026-11-27T19:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.266Z",
-      "archivedAt": "2026-12-01T22:33:59.266Z",
+      "completedAt": "2026-12-02T01:44:31.205Z",
+      "archivedAt": "2026-12-02T01:44:31.205Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -127621,7 +128074,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4476605",
       "halfTimeScore": {
         "home": 0,
@@ -134464,8 +134917,8 @@
       "homeTeamId": "9078",
       "awayTeamId": "7648",
       "date": "2026-11-27T17:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.265Z",
-      "archivedAt": "2026-12-01T22:33:59.265Z",
+      "completedAt": "2026-12-02T01:44:31.203Z",
+      "archivedAt": "2026-12-02T01:44:31.203Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -134814,7 +135267,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4542763",
       "halfTimeScore": {
         "home": 0,
@@ -134835,8 +135288,8 @@
       "homeTeamId": "7656",
       "awayTeamId": "6870",
       "date": "2026-11-27T17:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.265Z",
-      "archivedAt": "2026-12-01T22:33:59.265Z",
+      "completedAt": "2026-12-02T01:44:31.203Z",
+      "archivedAt": "2026-12-02T01:44:31.203Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -135185,7 +135638,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4542764",
       "halfTimeScore": {
         "home": 0,
@@ -135934,8 +136387,8 @@
       "homeTeamId": "2026",
       "awayTeamId": "4936",
       "date": "2026-11-26T23:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.265Z",
-      "archivedAt": "2026-12-01T22:33:59.265Z",
+      "completedAt": "2026-12-02T01:44:31.203Z",
+      "archivedAt": "2026-12-02T01:44:31.203Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -136354,7 +136807,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4423391",
       "halfTimeScore": {
         "home": 0,
@@ -141947,8 +142400,8 @@
       "homeTeamId": "384",
       "awayTeamId": "89",
       "date": "2026-11-26T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.264Z",
-      "archivedAt": "2026-12-01T22:33:59.264Z",
+      "completedAt": "2026-12-02T01:44:31.202Z",
+      "archivedAt": "2026-12-02T01:44:31.202Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -142367,7 +142820,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549635",
       "halfTimeScore": {
         "home": 0,
@@ -142388,8 +142841,8 @@
       "homeTeamId": "111",
       "awayTeamId": "617",
       "date": "2026-11-26T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.264Z",
-      "archivedAt": "2026-12-01T22:33:59.264Z",
+      "completedAt": "2026-12-02T01:44:31.202Z",
+      "archivedAt": "2026-12-02T01:44:31.202Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 2,
@@ -142808,7 +143261,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549638",
       "halfTimeScore": {
         "home": 0,
@@ -142829,8 +143282,8 @@
       "homeTeamId": "167",
       "awayTeamId": "987",
       "date": "2026-11-26T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.264Z",
-      "archivedAt": "2026-12-01T22:33:59.264Z",
+      "completedAt": "2026-12-02T01:44:31.202Z",
+      "archivedAt": "2026-12-02T01:44:31.202Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -143249,7 +143702,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549633",
       "halfTimeScore": {
         "home": 0,
@@ -143270,8 +143723,8 @@
       "homeTeamId": "366",
       "awayTeamId": "11505",
       "date": "2026-11-26T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.264Z",
-      "archivedAt": "2026-12-01T22:33:59.264Z",
+      "completedAt": "2026-12-02T01:44:31.203Z",
+      "archivedAt": "2026-12-02T01:44:31.203Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -143690,7 +144143,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549636",
       "halfTimeScore": {
         "home": 0,
@@ -143711,8 +144164,8 @@
       "homeTeamId": "21615",
       "awayTeamId": "256",
       "date": "2026-11-26T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.264Z",
-      "archivedAt": "2026-12-01T22:33:59.264Z",
+      "completedAt": "2026-12-02T01:44:31.203Z",
+      "archivedAt": "2026-12-02T01:44:31.203Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -144131,7 +144584,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549637",
       "halfTimeScore": {
         "home": 0,
@@ -144152,8 +144605,8 @@
       "homeTeamId": "20710",
       "awayTeamId": "105",
       "date": "2026-11-26T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.264Z",
-      "archivedAt": "2026-12-01T22:33:59.264Z",
+      "completedAt": "2026-12-02T01:44:31.203Z",
+      "archivedAt": "2026-12-02T01:44:31.203Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 2,
@@ -144572,7 +145025,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549713",
       "halfTimeScore": {
         "home": 0,
@@ -144593,8 +145046,8 @@
       "homeTeamId": "10834",
       "awayTeamId": "997",
       "date": "2026-11-26T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.264Z",
-      "archivedAt": "2026-12-01T22:33:59.264Z",
+      "completedAt": "2026-12-02T01:44:31.203Z",
+      "archivedAt": "2026-12-02T01:44:31.203Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -145013,7 +145466,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549552",
       "halfTimeScore": {
         "home": 0,
@@ -154077,8 +154530,8 @@
       "homeTeamId": "597",
       "awayTeamId": "131",
       "date": "2026-11-26T17:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.262Z",
-      "archivedAt": "2026-12-01T22:33:59.262Z",
+      "completedAt": "2026-12-02T01:44:31.201Z",
+      "archivedAt": "2026-12-02T01:44:31.201Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -154497,7 +154950,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549628",
       "halfTimeScore": {
         "home": 0,
@@ -154518,8 +154971,8 @@
       "homeTeamId": "11706",
       "awayTeamId": "1929",
       "date": "2026-11-26T17:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.263Z",
-      "archivedAt": "2026-12-01T22:33:59.263Z",
+      "completedAt": "2026-12-02T01:44:31.201Z",
+      "archivedAt": "2026-12-02T01:44:31.201Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 3,
@@ -154938,7 +155391,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549624",
       "halfTimeScore": {
         "home": 0,
@@ -154959,8 +155412,8 @@
       "homeTeamId": "331",
       "awayTeamId": "8089",
       "date": "2026-11-26T17:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.263Z",
-      "archivedAt": "2026-12-01T22:33:59.263Z",
+      "completedAt": "2026-12-02T01:44:31.201Z",
+      "archivedAt": "2026-12-02T01:44:31.201Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 2,
@@ -155379,7 +155832,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549707",
       "halfTimeScore": {
         "home": 0,
@@ -155400,8 +155853,8 @@
       "homeTeamId": "20028",
       "awayTeamId": "19246",
       "date": "2026-11-26T17:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.263Z",
-      "archivedAt": "2026-12-01T22:33:59.263Z",
+      "completedAt": "2026-12-02T01:44:31.202Z",
+      "archivedAt": "2026-12-02T01:44:31.202Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -155820,7 +156273,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549712",
       "halfTimeScore": {
         "home": 0,
@@ -161110,8 +161563,8 @@
       "homeTeamId": "336",
       "awayTeamId": "391",
       "date": "2026-11-25T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.261Z",
-      "archivedAt": "2026-12-01T22:33:59.261Z",
+      "completedAt": "2026-12-02T01:44:31.199Z",
+      "archivedAt": "2026-12-02T01:44:31.199Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 2,
@@ -161530,7 +161983,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488883",
       "halfTimeScore": {
         "home": 0,
@@ -161551,8 +162004,8 @@
       "homeTeamId": "570",
       "awayTeamId": "364",
       "date": "2026-11-25T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.261Z",
-      "archivedAt": "2026-12-01T22:33:59.261Z",
+      "completedAt": "2026-12-02T01:44:31.199Z",
+      "archivedAt": "2026-12-02T01:44:31.199Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -161971,7 +162424,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549486",
       "halfTimeScore": {
         "home": 0,
@@ -161992,8 +162445,8 @@
       "homeTeamId": "493",
       "awayTeamId": "436",
       "date": "2026-11-25T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.261Z",
-      "archivedAt": "2026-12-01T22:33:59.261Z",
+      "completedAt": "2026-12-02T01:44:31.200Z",
+      "archivedAt": "2026-12-02T01:44:31.200Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -162412,7 +162865,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549405",
       "halfTimeScore": {
         "home": 0,
@@ -162433,8 +162886,8 @@
       "homeTeamId": "2250",
       "awayTeamId": "360",
       "date": "2026-11-25T20:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.261Z",
-      "archivedAt": "2026-12-01T22:33:59.261Z",
+      "completedAt": "2026-12-02T01:44:31.200Z",
+      "archivedAt": "2026-12-02T01:44:31.200Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -162853,7 +163306,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4549488",
       "halfTimeScore": {
         "home": 0,
@@ -165690,8 +166143,8 @@
       "homeTeamId": "395",
       "awayTeamId": "365",
       "date": "2026-11-25T19:45:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.261Z",
-      "archivedAt": "2026-12-01T22:33:59.261Z",
+      "completedAt": "2026-12-02T01:44:31.199Z",
+      "archivedAt": "2026-12-02T01:44:31.199Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -166110,7 +166563,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4488884",
       "halfTimeScore": {
         "home": 0,
@@ -167359,8 +167812,8 @@
       "homeTeamId": "3991",
       "awayTeamId": "3345",
       "date": "2026-11-25T19:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.260Z",
-      "archivedAt": "2026-12-01T22:33:59.260Z",
+      "completedAt": "2026-12-02T01:44:31.199Z",
+      "archivedAt": "2026-12-02T01:44:31.199Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 1,
@@ -167709,7 +168162,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534802",
       "halfTimeScore": {
         "home": 0,
@@ -167730,8 +168183,8 @@
       "homeTeamId": "3956",
       "awayTeamId": "2573",
       "date": "2026-11-25T19:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.260Z",
-      "archivedAt": "2026-12-01T22:33:59.260Z",
+      "completedAt": "2026-12-02T01:44:31.199Z",
+      "archivedAt": "2026-12-02T01:44:31.199Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 0,
@@ -168080,7 +168533,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4534805",
       "halfTimeScore": {
         "home": 0,
@@ -170627,8 +171080,8 @@
       "homeTeamId": "9318",
       "awayTeamId": "2029",
       "date": "2026-11-24T21:00:00.000Z",
-      "completedAt": "2026-12-01T22:33:59.260Z",
-      "archivedAt": "2026-12-01T22:33:59.260Z",
+      "completedAt": "2026-12-02T01:44:31.198Z",
+      "archivedAt": "2026-12-02T01:44:31.198Z",
       "status": "Full Time",
       "completed": true,
       "homeScore": 2,
@@ -171047,7 +171500,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.488Z",
+      "lastUpdatedAt": "2026-12-02T01:44:34.438Z",
       "mackolikId": "4423398",
       "halfTimeScore": {
         "home": 0,
@@ -562899,34 +563352,6 @@
       "archived": true,
       "statistics": null,
       "lastUpdatedAt": "2026-11-29T23:43:13.756Z"
-    },
-    {
-      "id": "mackolik-4481135",
-      "eventId": null,
-      "mackolikId": "4481135",
-      "league": "İngiltere · Premier League",
-      "country": "İngiltere",
-      "leagueName": "Premier League",
-      "leagueSlug": "eng.1",
-      "home": "Coventry",
-      "away": "Ipswich Town",
-      "date": "2026-12-01T20:00:00.000Z",
-      "completed": true,
-      "homeScore": 1,
-      "awayScore": 0,
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik",
-      "statistics": {
-        "available": false,
-        "statisticsStatus": "missing",
-        "source": null,
-        "fetchedAt": null,
-        "teamStatistics": []
-      }
     }
   ]
 }
