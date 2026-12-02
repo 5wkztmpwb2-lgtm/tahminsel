@@ -103,7 +103,7 @@ const sparseCoverageFixture = {
 };
 const sparseCoverage = Engine.estimateMatch(sparseCoverageFixture);
 assert.equal(sparseCoverage.status, "estimated");
-assert.equal(sparseCoverage.sampleCounts.homeFirstHalf, 1);
+assert.equal(sparseCoverage.metricCoverage.homeFirstHalfFor, 1);
 assert.equal(sparseCoverage.markets.btts_h1, undefined);
 assert.ok(sparseCoverage.markets.total_corners_9_plus !== undefined,
   "Devre verisi eksik olsa da bağımsız korner pazarı tahmin edilebilmeli.");
