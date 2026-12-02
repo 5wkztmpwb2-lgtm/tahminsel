@@ -1277,18 +1277,22 @@
       const preferredMeaning = explainSelection(bestPreference?.selection);
       const invalidPickMeaning = Boolean(marketRule && finalPick && !pickMeaning?.selection);
       const invalidPreferredMeaning = Boolean(marketRule && bestPreference && !preferredMeaning?.selection);
-      const safePick = invalidPickMeaning ? null : (finalPick ? {
-        ...finalPick,
-        marketRule: marketRule.key,
-        selectionKey: pickMeaning.selection,
-        selectionMeaning: pickMeaning.meaning
-      } : null);
-      const safePreferred = invalidPreferredMeaning ? null : (bestPreference ? {
-        ...bestPreference,
-        marketRule: marketRule.key,
-        selectionKey: preferredMeaning.selection,
-        selectionMeaning: preferredMeaning.meaning
-      } : null);
+      const safePick = invalidPickMeaning ? null : (finalPick
+        ? (marketRule ? {
+            ...finalPick,
+            marketRule: marketRule.key,
+            selectionKey: pickMeaning.selection,
+            selectionMeaning: pickMeaning.meaning
+          } : finalPick)
+        : null);
+      const safePreferred = invalidPreferredMeaning ? null : (bestPreference
+        ? (marketRule ? {
+            ...bestPreference,
+            marketRule: marketRule.key,
+            selectionKey: preferredMeaning.selection,
+            selectionMeaning: preferredMeaning.meaning
+          } : bestPreference)
+        : null);
 
       return {
         key,
