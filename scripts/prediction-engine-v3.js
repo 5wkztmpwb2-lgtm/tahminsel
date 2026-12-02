@@ -362,8 +362,11 @@
     const metric = /corner|korner/.test(source)
       ? (/h1|first half|ilk yari/.test(source) ? context.stats.firstCorners :
         /h2|second half|ikinci yari/.test(source) ? context.stats.secondCorners : context.stats.corners)
-      : /card|kart/.test(source) ? context.stats.cards :
-      /shot|sut/.test(source) ? context.stats.shots :
+      : /yellow card|sari kart/.test(source) ? context.stats.yellow
+      : /red card|kirmizi kart/.test(source) ? context.stats.red
+      : /card|kart/.test(source) ? context.stats.cards
+      : /target|isabetli/.test(source) ? context.stats.shotsOnTarget
+      : /shot|sut/.test(source) ? context.stats.shots :
       /foul|faul/.test(source) ? context.stats.fouls :
       /offside|ofsayt/.test(source) ? context.stats.offsides :
       /throw|tac/.test(source) ? context.stats.throwIns :
