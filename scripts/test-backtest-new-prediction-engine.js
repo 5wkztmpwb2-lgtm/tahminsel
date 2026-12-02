@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { addScore, summarizeScores, fitPlatt, evaluateCalibrated, temporalValidation } = require("./backtest-new-prediction-engine.js");
+const { outcome, addScore, summarizeScores, fitPlatt, evaluateCalibrated, temporalValidation } = require("./backtest-new-prediction-engine.js");
 
 function accumulator() {
   return {
@@ -15,6 +15,23 @@ function accumulator() {
     }))
   };
 }
+
+
+const countOnlyRow = {
+  homeGoals: 1, awayGoals: 1, homeHT: null, awayHT: null,
+  homeCorners: 5, awayCorners: 4,
+  homeYellow: 2, awayYellow: 2, homeRed: 0, awayRed: 0,
+  homeShots: 12, awayShots: 10, homeTarget: 5, awayTarget: 3,
+  homeFouls: 12, awayFouls: 11
+};
+assert.equal(outcome(countOnlyRow, "total_corners_9_plus"), true);
+assert.equal(outcome(countOnlyRow, "total_yellow_cards_4_plus"), true);
+assert.equal(outcome(countOnlyRow, "total_red_cards_1_plus"), false);
+assert.equal(outcome(countOnlyRow, "total_shots_20_plus"), true);
+assert.equal(outcome(countOnlyRow, "total_shots_on_target_8_plus"), true);
+assert.equal(outcome(countOnlyRow, "total_fouls_23_plus"), true);
+assert.equal(outcome(countOnlyRow, "btts_h1"), null,
+  "Devre skoru olmayan maçta devre pazarı sonuçlandırılmamalı.");
 
 const acc = accumulator();
 addScore(acc, 0.8, true, 0.5);
