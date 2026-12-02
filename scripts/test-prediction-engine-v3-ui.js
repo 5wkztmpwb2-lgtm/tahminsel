@@ -46,4 +46,37 @@ const wrongBook = { ...market, bookmaker: "Başka Kitap" };
 assert.equal(UI.findMarket(result, wrongBook), null);
 const wrongLine = { ...market, point: 2.5 };
 assert.equal(UI.findMarket(result, wrongLine), null);
+const insufficientResult = {
+  tabs: [{
+    name: "Genel",
+    markets: [{
+      market: "Özel Pazar",
+      marketKey: "unsupported_market",
+      provider: "nesine",
+      bookmaker: "Nesine",
+      line: null,
+      outcomes: [{
+        selection: "Var",
+        probability: null,
+        marketProbability: null,
+        estimatedProbability: null,
+        odds: 1.8,
+        oddsFresh: false,
+        edge: null,
+        expectedValue: null,
+        confidence: 0,
+        actionable: false,
+        status: "insufficient_data"
+      }]
+    }]
+  }]
+};
+const insufficientAnalysis = UI.getOutcomeAnalysis(
+  insufficientResult,
+  { market_key: "unsupported_market", name: "Özel Pazar", sourceProvider: "nesine", bookmaker: "Nesine", outcomes: [{ name: "Var" }] },
+  { name: "Var" }
+);
+assert.equal(insufficientAnalysis.label, "VERİ YETERSİZ");
+assert.equal(insufficientAnalysis.actionable, false);
+
 console.log("V3 UI adapter tests passed");
