@@ -1,39 +1,39 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T19:32:21.899Z",
-  "overallStatus": "success",
+  "generatedAt": "2026-12-02T21:18:51.220Z",
+  "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-02T13:57:52.069Z",
+      "updatedAt": "2026-12-02T19:49:22.948Z",
       "maxAgeHours": 12,
       "status": "success",
-      "ageMinutes": 334
+      "ageMinutes": 89
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-02T18:36:19.646Z",
+      "updatedAt": "2026-12-02T20:46:36.019Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 56
+      "ageMinutes": 32
     },
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-02T18:36:31.803Z",
+      "updatedAt": "2026-12-02T20:46:45.516Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 56
+      "ageMinutes": 32
     },
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-02T18:36:36.383Z",
+      "updatedAt": "2026-12-02T20:46:49.669Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 56
+      "ageMinutes": 32
     }
   ],
   "sources": [
@@ -41,102 +41,126 @@
       "id": "mackolik",
       "label": "Maçkolik ana maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-02T13:58:51.394Z",
+      "checkedAt": "2026-12-02T19:50:16.556Z",
       "detail": "1053 maç eşleştirildi."
     },
     {
       "id": "fallback",
       "label": "ESPN + BSD yedek kaynakları",
       "status": "success",
-      "checkedAt": "2026-12-02T13:57:52.069Z",
+      "checkedAt": "2026-12-02T19:49:22.948Z",
       "detail": "Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder."
     }
   ],
   "operations": [
     {
-      "id": 46952872055,
+      "id": 46972914177,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-02T21:18:31Z",
+      "updatedAt": "2026-12-02T21:18:35Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46972914177"
+    },
+    {
+      "id": 46972914132,
+      "name": "Tahminsel Bot Başarı Takibi",
+      "label": "Bot tahminleri ve sonuçları",
+      "branch": "main",
+      "event": "push",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-12-02T21:18:31Z",
+      "updatedAt": "2026-12-02T21:18:32Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46972914132"
+    },
+    {
+      "id": 46972914034,
       "name": "Tahminsel BSD Oranlarını Manuel Güncelle",
       "label": "Bahis oranları",
       "branch": "main",
-      "event": "schedule",
+      "event": "push",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-02T19:31:28Z",
-      "updatedAt": "2026-12-02T19:31:33Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46952872055"
+      "createdAt": "2026-12-02T21:18:31Z",
+      "updatedAt": "2026-12-02T21:18:35Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46972914034"
     },
     {
-      "id": 46943087985,
+      "id": 46972912051,
       "name": "pages build and deployment",
       "label": "pages build and deployment",
       "branch": "main",
       "event": "dynamic",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-02T18:41:38Z",
-      "updatedAt": "2026-12-02T18:43:14Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46943087985"
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-02T21:18:30Z",
+      "updatedAt": "2026-12-02T21:18:36Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46972912051"
     },
     {
-      "id": 46943020369,
+      "id": 46966680708,
       "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
       "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-02T18:41:11Z",
-      "updatedAt": "2026-12-02T18:41:41Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46943020369"
+      "createdAt": "2026-12-02T20:44:28Z",
+      "updatedAt": "2026-12-02T20:44:56Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46966680708"
     },
     {
-      "id": 46942077560,
-      "name": "Tahminsel Bot Başarı Takibi",
-      "label": "Bot tahminleri ve sonuçları",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-02T18:35:59Z",
-      "updatedAt": "2026-12-02T18:36:51Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46942077560"
-    },
-    {
-      "id": 46934290309,
-      "name": "Tahminsel BSD Oran ve Pazar Güncelleme",
-      "label": "Tahminsel BSD Oran ve Pazar Güncelleme",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-02T17:42:47Z",
-      "updatedAt": "2026-12-02T17:43:43Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46934290309"
-    },
-    {
-      "id": 46908272314,
+      "id": 46965766532,
       "name": "Tahminsel BSD API Bağlantı Testi",
       "label": "Tahminsel BSD API Bağlantı Testi",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-02T14:55:17Z",
-      "updatedAt": "2026-12-02T14:55:55Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46908272314"
+      "conclusion": "failure",
+      "createdAt": "2026-12-02T20:39:34Z",
+      "updatedAt": "2026-12-02T20:40:16Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46965766532"
     },
     {
-      "id": 46905547511,
+      "id": 46963065950,
       "name": "Tahminsel Harici Veri Kaynakları Bağlantı Denetimi",
       "label": "Veri sağlayıcı bağlantıları",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-02T14:41:32Z",
-      "updatedAt": "2026-12-02T14:41:56Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46905547511"
+      "createdAt": "2026-12-02T20:25:04Z",
+      "updatedAt": "2026-12-02T20:25:30Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46963065950"
+    },
+    {
+      "id": 46956896058,
+      "name": "Tahminsel BSD Oran ve Pazar Güncelleme",
+      "label": "Tahminsel BSD Oran ve Pazar Güncelleme",
+      "branch": "main",
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-02T19:52:15Z",
+      "updatedAt": "2026-12-02T19:53:13Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46956896058"
+    },
+    {
+      "id": 46956192282,
+      "name": "Tahminsel Otomatik Veri Güncelleme",
+      "label": "Maç verileri ve arşiv",
+      "branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-02T19:48:34Z",
+      "updatedAt": "2026-12-02T19:52:10Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46956192282"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T13:57:52.069Z\",\"success\"],[\"odds\",\"2026-12-02T18:36:19.646Z\",\"success\"],[\"bot\",\"2026-12-02T18:36:31.803Z\",\"success\"],[\"coupons\",\"2026-12-02T18:36:36.383Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T13:58:51.394Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T13:57:52.069Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46952872055,\"in_progress\",null,\"2026-12-02T19:31:33Z\"],[46943087985,\"completed\",\"success\",\"2026-12-02T18:43:14Z\"],[46943020369,\"completed\",\"success\",\"2026-12-02T18:41:41Z\"],[46942077560,\"completed\",\"success\",\"2026-12-02T18:36:51Z\"],[46934290309,\"completed\",\"success\",\"2026-12-02T17:43:43Z\"],[46908272314,\"completed\",\"success\",\"2026-12-02T14:55:55Z\"],[46905547511,\"completed\",\"success\",\"2026-12-02T14:41:56Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T19:49:22.948Z\",\"success\"],[\"odds\",\"2026-12-02T20:46:36.019Z\",\"success\"],[\"bot\",\"2026-12-02T20:46:45.516Z\",\"success\"],[\"coupons\",\"2026-12-02T20:46:49.669Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T19:50:16.556Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T19:49:22.948Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46972914177,\"in_progress\",null,\"2026-12-02T21:18:35Z\"],[46972914132,\"pending\",null,\"2026-12-02T21:18:32Z\"],[46972914034,\"in_progress\",null,\"2026-12-02T21:18:35Z\"],[46972912051,\"in_progress\",null,\"2026-12-02T21:18:36Z\"],[46966680708,\"completed\",\"success\",\"2026-12-02T20:44:56Z\"],[46965766532,\"completed\",\"failure\",\"2026-12-02T20:40:16Z\"],[46963065950,\"completed\",\"success\",\"2026-12-02T20:25:30Z\"],[46956896058,\"completed\",\"success\",\"2026-12-02T19:53:13Z\"],[46956192282,\"completed\",\"success\",\"2026-12-02T19:52:10Z\"]]}"
 }
