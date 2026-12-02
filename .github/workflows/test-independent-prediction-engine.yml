@@ -11,6 +11,8 @@ on:
       - "scripts/run-new-prediction-engine.js"
       - "scripts/backtest-new-prediction-engine.js"
       - "scripts/build-match-features.js"
+      - "scripts/prediction-commentary.js"
+      - "scripts/test-prediction-commentary.js"
       - ".github/workflows/test-independent-prediction-engine.yml"
 
 permissions:
@@ -28,12 +30,16 @@ jobs:
           node-version: 20
       - name: Unit tests
         run: node scripts/test-new-prediction-engine.js
+      - name: Market commentary tests
+        run: node scripts/test-prediction-commentary.js
       - name: Syntax checks
         run: |
           node --check scripts/new-prediction-engine.js
           node --check scripts/run-new-prediction-engine.js
           node --check scripts/backtest-new-prediction-engine.js
           node --check scripts/build-match-features.js
+          node --check scripts/prediction-commentary.js
+          node --check scripts/test-prediction-commentary.js
       - name: Shadow run on existing historical features
         run: |
           if [ -f data/match-features.json ]; then
