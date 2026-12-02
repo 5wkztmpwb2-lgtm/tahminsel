@@ -2094,7 +2094,7 @@ function getOddsMarkets(match, modelMarkets) {
     ].join("|");
     if (!providerMarkets.has(identity)) providerMarkets.set(identity, {
       key: entry.marketKey, name: entry.marketName,
-      bookmaker: entry.bookmaker, sourceProvider: entry.provider, outcomes: []
+      bookmaker: entry.bookmaker, sourceProvider: entry.provider, updatedAt: entry.updatedAt || null, outcomes: []
     });
     const prices = [...entry.prices.values()];
     providerMarkets.get(identity).outcomes.push({
