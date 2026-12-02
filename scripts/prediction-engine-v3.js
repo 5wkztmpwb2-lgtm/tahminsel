@@ -168,8 +168,23 @@
       return scoreMatrix[Number(m[1])]?.[Number(m[2])] ?? null;
     }
     if (/btts|karsilikli gol/.test(key + " " + name) && !/first_half_result_btts|first half result/.test(key + " " + name)) {
-      const p = /both halves|her iki yari/.test(key + " " + name) ? context.bttsBothHalves :
-        /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? context.bttsFirst :
+      if (/both halves|her iki yari/.test(key + " " + name)) {
+        const firstP = context.bttsFirst, secondP = context.bttsSecond;
+        if (firstP === null || firstP === undefined || secondP === null || secondP === undefined) return null;
+        const parts = pick.split(/[\\/|]/);
+        if (parts.length === 2) {
+          const firstYes = /var|yes|evet/.test(parts[0]);
+          const firstNo = /yok|no|hayir/.test(parts[0]);
+          const secondYes = /var|yes|evet/.test(parts[1]);
+          const secondNo = /yok|no|hayir/.test(parts[1]);
+          if ((firstYes || firstNo) && (secondYes || secondNo)) {
+            return (firstYes ? firstP : 1 - firstP) * (secondYes ? secondP : 1 - secondP);
+          }
+        }
+        const p = context.bttsBothHalves;
+        return p === null ? null : isYes ? p : isNo ? 1 - p : null;
+      }
+      const p = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? context.bttsFirst :
         /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? context.bttsSecond : context.btts;
       return p === null ? null : isYes ? p : isNo ? 1 - p : null;
     }
