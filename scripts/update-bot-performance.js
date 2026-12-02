@@ -65,7 +65,7 @@ function oddsPicksFor(match){
      const point=best.item.point;
      const normalizedName=clean(best.item.name);
      let selection=best.item.name;
-     if (/halftime_fulltime|iyms|1yari.*macsonucu/.test(clean(sourceMarketKey+" "+marketName))) selection = selection.replace(/(^|\\/)0(?=\\/|$)/g, "$1X");
+     if (/halftime_fulltime|iyms|1yari.*macsonucu/.test(clean(sourceMarketKey+" "+marketName))) selection = selection.replace(/(^|\/)0(?=\/|$)/g, "$1X");
      if(["yes","var","evet"].includes(normalizedName))selection="Var";
      else if(["no","yok","hayir"].includes(normalizedName))selection="Yok";
      else if(normalizedName.startsWith("over")||normalizedName.startsWith("ust"))selection=point===null?"Üst":"Üst "+point;
@@ -116,7 +116,7 @@ function oddsPicksFor(match){
       const candidateRaw = String(entry.item.name);
       const candidateName = clean(candidateRaw);
       let candidateSelection = candidateRaw;
-      if (/halftime_fulltime|iyms|1yari.*macsonucu/.test(clean(sourceMarketKey+" "+marketName))) candidateSelection = candidateSelection.replace(/(^|\\/)0(?=\\/|$)/g, "$1X");
+      if (/halftime_fulltime|iyms|1yari.*macsonucu/.test(clean(sourceMarketKey+" "+marketName))) candidateSelection = candidateSelection.replace(/(^|\/)0(?=\/|$)/g, "$1X");
       if (["yes","true","gg"].includes(candidateName)) candidateSelection = "Var";
       else if (["no","false","ng"].includes(candidateName)) candidateSelection = "Yok";
       else if (["over","up"].includes(candidateName)) candidateSelection = "Üst " + point;
