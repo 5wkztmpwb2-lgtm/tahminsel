@@ -79,4 +79,36 @@ const insufficientAnalysis = UI.getOutcomeAnalysis(
 assert.equal(insufficientAnalysis.label, "VERİ YETERSİZ");
 assert.equal(insufficientAnalysis.actionable, false);
 
+const preferenceResult = {
+  tabs: [{
+    name: "Goller",
+    markets: [{
+      market: "Karşılıklı Gol",
+      marketKey: "btts",
+      provider: "nesine",
+      bookmaker: "Nesine",
+      line: null,
+      outcomes: [
+        { selection: "Var", probability: 62, estimatedProbability: 60, marketProbability: null, oddsFresh: false, actionable: false, confidence: 58, status: "watch" },
+        { selection: "Yok", probability: 38, estimatedProbability: 40, marketProbability: null, oddsFresh: false, actionable: false, confidence: 42, status: "watch" }
+      ]
+    }]
+  }]
+};
+const preferenceMarket = {
+  market_key: "btts",
+  name: "Karşılıklı Gol",
+  sourceProvider: "nesine",
+  bookmaker: "Nesine",
+  outcomes: [{ name: "Var" }, { name: "Yok" }]
+};
+assert.ok(UI.findPick(preferenceResult, preferenceMarket, preferenceMarket.outcomes[0]),
+  "Değer eşiği oluşmasa da en yüksek model olasılığı market tercihi olarak işaretlenmeli.");
+assert.equal(UI.findPick(preferenceResult, preferenceMarket, preferenceMarket.outcomes[1]), null);
+const preferenceGroups = UI.buildDecisionGroups(preferenceResult);
+assert.equal(preferenceGroups.length, 1);
+assert.equal(preferenceGroups[0].decisions[0].pick.selection, "Var");
+assert.equal(preferenceGroups[0].decisions[0].actionable, false);
+assert.equal(preferenceGroups[0].decisions[0].status, "model_preference");
+
 console.log("V3 UI adapter tests passed");
