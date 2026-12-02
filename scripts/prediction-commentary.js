@@ -136,37 +136,38 @@ const MARKET_LINES = {
   total_corners_h2_7_plus: 6.5
 };
 const MARKET_VALIDATION = {
-  // Latest successful independent chronological holdout report (run 46793692407).
-  // Selection gate: at least 1000 resolved holdout outcomes and Brier skill >= 0.005.
-  btts_h1: { samples: 1367, brierSkill: 0.0005 },
-  btts_h2: { samples: 1367, brierSkill: -0.0025 },
-  both_halves_btts: { samples: 1367, brierSkill: 0.0123 },
-  home_scores_h1: { samples: 1367, brierSkill: -0.0074 },
-  away_scores_h1: { samples: 1367, brierSkill: 0.0097 },
-  total_goals_6_plus: { samples: 1367, brierSkill: 0.0157 },
-  total_goals_h1_1_plus: { samples: 1367, brierSkill: -0.0039 },
-  total_goals_h1_2_plus: { samples: 1367, brierSkill: -0.0066 },
-  total_goals_h1_3_plus: { samples: 1367, brierSkill: 0.0067 },
-  total_goals_h2_1_plus: { samples: 1367, brierSkill: -0.0030 },
-  total_goals_h2_2_plus: { samples: 1367, brierSkill: -0.0036 },
-  total_goals_h2_3_plus: { samples: 1367, brierSkill: 0.0029 },
-  home_scores_h2: { samples: 1367, brierSkill: 0.0096 },
-  away_scores_h2: { samples: 1367, brierSkill: 0.0106 },
-  total_corners_9_plus: { samples: 2713, brierSkill: 0.0054 },
-  total_corners_10_plus: { samples: 2713, brierSkill: 0.0006 },
-  total_corners_12_plus: { samples: 2713, brierSkill: 0.0029 },
-  total_corners_h1_5_plus: { samples: 590, brierSkill: -0.0013 },
-  total_corners_h1_7_plus: { samples: 590, brierSkill: 0.0102 },
-  total_corners_h2_5_plus: { samples: 590, brierSkill: 0.0158 },
-  total_corners_h2_7_plus: { samples: 590, brierSkill: 0.0166 },
-  total_yellow_cards_4_plus: { samples: 2793, brierSkill: 0.0072 },
-  total_yellow_cards_5_plus: { samples: 2793, brierSkill: 0.0004 },
-  total_red_cards_1_plus: { samples: 2793, brierSkill: -0.0181 },
-  total_shots_20_plus: { samples: 2713, brierSkill: 0.0155 },
-  total_shots_22_plus: { samples: 2713, brierSkill: 0.0210 },
-  total_shots_on_target_8_plus: { samples: 2713, brierSkill: 0.0048 },
-  total_fouls_23_plus: { samples: 2712, brierSkill: 0.0449 },
-  total_fouls_25_plus: { samples: 2712, brierSkill: 0.0462 }
+  // Latest chronological 70/30 validation (run 46794468775).
+  // Live engine currently uses raw probabilities, so this gate uses raw holdout Brier skill.
+  // Selection gate: at least 1000 resolved validation outcomes and Brier skill >= 0.005.
+  btts_h1: { samples: 1060, brierSkill: 0.0022 },
+  btts_h2: { samples: 1060, brierSkill: -0.0058 },
+  both_halves_btts: { samples: 1060, brierSkill: 0.0112 },
+  home_scores_h1: { samples: 1060, brierSkill: -0.0051 },
+  away_scores_h1: { samples: 1060, brierSkill: 0.0119 },
+  total_goals_6_plus: { samples: 1060, brierSkill: 0.0147 },
+  total_goals_h1_1_plus: { samples: 1060, brierSkill: -0.0033 },
+  total_goals_h1_2_plus: { samples: 1060, brierSkill: -0.0081 },
+  total_goals_h1_3_plus: { samples: 1060, brierSkill: 0.0119 },
+  total_goals_h2_1_plus: { samples: 1060, brierSkill: -0.0016 },
+  total_goals_h2_2_plus: { samples: 1060, brierSkill: 0.0002 },
+  total_goals_h2_3_plus: { samples: 1060, brierSkill: 0.0027 },
+  home_scores_h2: { samples: 1060, brierSkill: 0.0096 },
+  away_scores_h2: { samples: 1060, brierSkill: 0.0097 },
+  total_corners_9_plus: { samples: 1936, brierSkill: 0.0078 },
+  total_corners_10_plus: { samples: 1936, brierSkill: 0.0032 },
+  total_corners_12_plus: { samples: 1936, brierSkill: 0.0047 },
+  total_corners_h1_5_plus: { samples: 226, brierSkill: -0.0028 },
+  total_corners_h1_7_plus: { samples: 226, brierSkill: -0.0007 },
+  total_corners_h2_5_plus: { samples: 226, brierSkill: 0.0172 },
+  total_corners_h2_7_plus: { samples: 226, brierSkill: 0.0246 },
+  total_yellow_cards_4_plus: { samples: 1995, brierSkill: 0.0055 },
+  total_yellow_cards_5_plus: { samples: 1995, brierSkill: 0.0019 },
+  total_red_cards_1_plus: { samples: 1995, brierSkill: -0.0174 },
+  total_shots_20_plus: { samples: 1936, brierSkill: 0.0209 },
+  total_shots_22_plus: { samples: 1936, brierSkill: 0.0271 },
+  total_shots_on_target_8_plus: { samples: 1936, brierSkill: 0.0058 },
+  total_fouls_23_plus: { samples: 1936, brierSkill: 0.0469 },
+  total_fouls_25_plus: { samples: 1936, brierSkill: 0.0455 }
 };
 const MIN_VALIDATION_SAMPLES = 1000;
 const MIN_BRIER_SKILL = 0.005;
