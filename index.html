@@ -621,6 +621,8 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 <script src="scripts/bet-market-rules.js"></script>
 <script src="scripts/bot-decisions.js"></script>
 <script src="scripts/bot-engine-v2.js"></script>
+<script src="scripts/new-prediction-engine.js"></script>
+<script src="scripts/prediction-commentary.js"></script>
 <script src="scripts/bot-ui.js"></script>
 <script src="scripts/coupon-engine.js"></script>
 <script src="scripts/coupon-ui.js"></script>
@@ -2787,11 +2789,39 @@ function renderMatches() {
   `;
 
 }
+let matchFeatureDataLoadPromise = null;
+async function loadMatchFeatureData() {
+  if (matchFeatureDataLoadedAt && Date.now() - matchFeatureDataLoadedAt < 300000) {
+    return matchFeatureData;
+  }
+  if (matchFeatureDataLoadPromise) return matchFeatureDataLoadPromise;
+  matchFeatureDataLoadPromise = (async () => {
+    const response = await fetch("data/match-features.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("V2 maç özellikleri HTTP " + response.status);
+    const next = await response.json();
+    if (!next || !next.features || typeof next.features !== "object") {
+      throw new Error("V2 maç özellik dosyası beklenen yapıda değil.");
+    }
+    matchFeatureData = next;
+    matchFeatureDataLoadedAt = Date.now();
+    return matchFeatureData;
+  })();
+  try {
+    return await matchFeatureDataLoadPromise;
+  } finally {
+    matchFeatureDataLoadPromise = null;
+  }
+}
+
 function selectMatch(id) {
-  selectedMatch = String(id);
+  const matchId = String(id);
+  selectedMatch = matchId;
   selectedCategory = "Tümü";
   selectedDetailSection = null;
   renderMatch();
+  loadMatchFeatureData().then(() => {
+    if (selectedMatch === matchId) renderMatch();
+  }).catch(error => console.warn("V2 maç özellikleri yüklenemedi; son veri korunuyor.", error));
 }
 
 function selectDetailSection(section) {
@@ -2921,6 +2951,73 @@ function renderMatch() {
       '</div>' +
       '<div class="bot-overview-reason">Toplam doğrulanmış aday: ' + safe(v2ShadowResult.candidateCount) +
       ' · Eşiklerini geçen: ' + safe(v2ShadowResult.actionableCount) + ' · Sürüm: ' + safe(v2ShadowResult.engineVersion) + '</div>' +
+    '</section>';
+
+  const v2Feature = matchFeatureData?.features?.[String(match.id)] || null;
+  const v2Prediction = v2Feature && globalThis.TahminselPredictionEngine
+    ? TahminselPredictionEngine.estimateMatch(v2Feature)
+    : { status: "insufficient_data", reason: "Maç özellikleri henüz yüklenmedi.", markets: {} };
+  const v2OddsResult = (marketOddsData.results || []).find(row => {
+    if (normalizeTeam(row.home) !== normalizeTeam(match.home) ||
+        normalizeTeam(row.away) !== normalizeTeam(match.away)) return false;
+    const oddsKickoff = Date.parse(row.kickoff || "");
+    const matchKickoff = Date.parse(match.date || "");
+    return Number.isFinite(oddsKickoff) && Number.isFinite(matchKickoff) &&
+      Math.abs(oddsKickoff - matchKickoff) <= 4 * 60 * 60 * 1000;
+  }) || null;
+  const v2OddsMarkets = v2OddsResult
+    ? (v2OddsResult.bookmakers || []).flatMap(book =>
+        (book.markets || []).map(market => ({
+          ...market,
+          bookmaker: book.name || book.key || null,
+          updatedAt: market.updatedAt || book.updatedAt || v2OddsResult.updatedAt || null
+        }))
+      )
+    : [];
+  const v2Commentary = globalThis.TahminselPredictionCommentary
+    ? TahminselPredictionCommentary.explainMatch(v2Prediction, v2OddsMarkets)
+    : { commentary: [] };
+  const v2Rows = v2Commentary.commentary || [];
+  const v2Actionable = v2Rows.filter(row =>
+    row.selectionValidated && row.oddsAvailable &&
+    row.expectedValuePercent !== null && row.expectedValuePercent >= 2.5 &&
+    row.edgePercentagePoints !== null && row.edgePercentagePoints >= 2
+  ).sort((a, b) => b.expectedValuePercent - a.expectedValuePercent);
+  const v2PredictionHtml =
+    '<section class="bot-overview-category">' +
+      '<div class="bot-overview-category-title">TAHMİNSEL V2 · YENİ TAHMİN MOTORU</div>' +
+      '<div class="bot-overview-reason">Bağımsız çoklu pazar motoru. Eski botun kararlarını değiştirmez; yalnızca doğrulanmış geçmiş pazarları ve eşleşen gerçek oranları değer adayı olarak gösterir.</div>' +
+      (v2Prediction.status !== "estimated"
+        ? '<div class="bot-overview-empty">' + safe(v2Prediction.reason || "Yeterli maç öncesi veri bulunamadı.") + '</div>'
+        : '<div class="bot-overview-reason">Tahmin üretilen pazar: ' + safe(v2Rows.length) +
+          ' · Eşleşen oran seti: ' + (v2OddsResult ? "VAR" : "YOK") +
+          ' · Özellik verisi: ' + safe(v2Feature?.dataCutoff || "—") + '</div>' +
+          (v2Actionable.length
+            ? '<div class="bot-overview-grid">' + v2Actionable.slice(0, 8).map(row =>
+                '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(row.market) + '</div>' +
+                '<div class="bot-overview-final-label">V2 DEĞER ADAYI</div>' +
+                '<div class="bot-overview-pick">%'+ safe(row.modelProbability) + ' · ' + safe(row.bookmakerOdds) + ' oran</div>' +
+                '<div class="bot-overview-reason">EV +' + safe(row.expectedValuePercent) + '% · Fiyat farkı +' +
+                safe(row.edgePercentagePoints) + ' puan · ' + safe(row.validationSamples) + ' doğrulama</div></div>'
+              ).join("") + '</div>'
+            : '<div class="bot-overview-empty">Bu maçta şu an tüm eşikleri geçen doğrulanmış oranlı V2 seçimi yok. Bot zorla seçim üretmedi.</div>') +
+          '<details class="analysis-drawer"><summary>V2 tüm pazar analizleri (' + safe(v2Rows.length) + ')</summary>' +
+          '<div class="analysis-drawer-content"><div class="bot-overview-grid">' +
+          v2Rows.map(row => {
+            const state = !row.selectionValidated ? "DOĞRULAMA YOK" :
+              !row.oddsAvailable ? "ORAN YOK" :
+              v2Actionable.includes(row) ? "DEĞER ADAYI" : "İZLEME";
+            const odds = row.bookmakerOdds === null ? "—" : Number(row.bookmakerOdds).toFixed(2);
+            const ev = row.expectedValuePercent === null ? "—" :
+              (row.expectedValuePercent > 0 ? "+" : "") + row.expectedValuePercent + "%";
+            return '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(row.market) + '</div>' +
+              '<div class="bot-overview-final-label">' + state + '</div>' +
+              '<div class="bot-overview-pick">%'+ safe(row.modelProbability) + '</div>' +
+              '<div class="bot-overview-reason">Oran: ' + odds + ' · EV: ' + ev +
+              ' · Örnek: ' + safe(row.validationSamples) + '</div></div>';
+          }).join("") +
+          '</div></div></details>'
+      ) +
     '</section>';
 
   const playerInsightRef = playerInsightData.matches?.[String(match.id)] || null;
@@ -3196,6 +3293,7 @@ ${
 <section class="bot-overview">
   <!-- BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ: tüm tercihleri kategori çatısı altında tut -->
   <div class="bot-overview-heading"><span class="bot-spark">✦</span>BAHİS BOTU TERCİHLERİ</div>
+  ${v2PredictionHtml}
   ${v2ShadowHtml}
   ${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + '<div class="bot-overview-final-label">BOTUN SON SEÇİMİ</div><div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div>' + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
   ${playerInsightHtml}
