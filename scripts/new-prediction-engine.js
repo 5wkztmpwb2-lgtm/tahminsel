@@ -236,6 +236,20 @@ function estimateMatch(features) {
       awayVenue: sampleCount(awayVenue),
       league: Number.isFinite(baseline.matches) ? baseline.matches : 0
     },
+    metricCoverage: {
+      homeGoalsFor: homeGF.samples,
+      homeGoalsAgainst: homeGA.samples,
+      awayGoalsFor: awayGF.samples,
+      awayGoalsAgainst: awayGA.samples,
+      homeFirstHalfFor: homeHTFor.samples,
+      homeFirstHalfAgainst: homeHTAgainst.samples,
+      awayFirstHalfFor: awayHTFor.samples,
+      awayFirstHalfAgainst: awayHTAgainst.samples,
+      homeSecondHalfFor: homeSecondFor.samples,
+      homeSecondHalfAgainst: homeSecondAgainst.samples,
+      awaySecondHalfFor: awaySecondFor.samples,
+      awaySecondHalfAgainst: awaySecondAgainst.samples
+    },
     expectedGoals: {
       home: Number(homeFull.toFixed(4)),
       away: Number(awayFull.toFixed(4)),
