@@ -8,7 +8,7 @@ const prediction = {
 };
 const result = Commentary.explainMatch(prediction, [
   { key: "btts_h1", outcomes: [{ name: "Var", price: 1.8 }] },
-  { key: "total_goals_6_plus", outcomes: [{ name: "Over 5.5", price: 9 }] }
+  { key: "alternate_totals", point: 5.5, outcomes: [{ name: "Üst", price: 9 }] }
 ]);
 assert.equal(result.status, "commented");
 assert.equal(result.commentary.length, 6);
