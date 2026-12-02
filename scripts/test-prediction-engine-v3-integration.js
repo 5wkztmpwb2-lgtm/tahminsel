@@ -29,7 +29,7 @@ assert.ok(html.includes("TahminselPredictionV3UI.buildDecisionGroups(v3Result)")
 assert.ok(html.includes("TahminselPredictionV3UI.findPick(v3Result, market, outcome)"));
 assert.ok(html.includes("TahminselPredictionV3UI.getOutcomeAnalysis(v3Result, market, outcome)"));
 
-const inlineScripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1])
   .filter(source => source.trim());
 assert.ok(inlineScripts.length > 0, "No inline application script found.");
