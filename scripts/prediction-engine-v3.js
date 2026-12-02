@@ -130,7 +130,8 @@
   function eventProbability(market, outcome, context) {
     const key = norm(market.market_key || market.marketKey || market.key);
     const name = norm(market.name || market.category);
-    const pick = norm(outcome.name || outcome.description);
+    const rawPick = String(outcome.name || outcome.description || "").trim().toLocaleLowerCase("tr");
+    const pick = norm(rawPick);
     const line = n(market.point ?? market.line) ?? (pick.match(/\d+(?:[.,]\d+)?/) ? Number(pick.match(/\d+(?:[.,]\d+)?/)[0].replace(",", ".")) : null);
     const { full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix } = context;
     const isYes = /^(var|yes|evet|gol atar|olur|1)$/.test(pick);
