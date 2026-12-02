@@ -1,6 +1,8 @@
 "use strict";
 
-const BetRules = require("./bet-market-rules.js");
+const BetRules = (typeof globalThis !== "undefined" && globalThis.TahminselBetRules) ||
+  (typeof require === "function" ? require("./bet-market-rules.js") : null);
+if (!BetRules) throw new Error("Tahminsel bahis pazar sözlüğü yüklenemedi.");
 
 const DEFAULTS = Object.freeze({
   minEdgePct: 2.5,
@@ -218,7 +220,7 @@ function analyzeMatchV2(markets, options = {}) {
   };
 }
 
-module.exports = {
+const api = {
   DEFAULTS,
   probability,
   noVigProbabilities,
@@ -226,3 +228,6 @@ module.exports = {
   analyzeMarketV2,
   analyzeMatchV2
 };
+
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+if (typeof globalThis !== "undefined") globalThis.TahminselBotV2 = api;
