@@ -3,14 +3,14 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-multimarket-engine-1.7.0-full-time-goals";
+const MODEL_VERSION = "independent-multimarket-engine-1.7.1-validated-goal-thresholds";
 
 // Thresholds refitted from the blended-rate engine: first 70% chronological
 // training data; final 30% held out. Markets without positive lift stay disabled.
 const POSITIVE_THRESHOLDS = Object.freeze({
-  btts: null,
-  total_goals_over_15: null, total_goals_over_25: null, total_goals_over_35: null,
-  total_goals_over_45: null, total_goals_over_55: null,
+  btts: 70.3,
+  total_goals_over_15: null, total_goals_over_25: 75.8, total_goals_over_35: 52.5,
+  total_goals_over_45: 28.6, total_goals_over_55: 15.3,
   btts_h1: null,
   btts_h2: 42.1,
   both_halves_btts: 13.1,
