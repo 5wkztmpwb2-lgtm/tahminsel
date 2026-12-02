@@ -6,7 +6,7 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
 const normStart = source.indexOf("function norm(v)");
-const normEnd = source.indexOf("\nfunction avg", normStart);
+const normEnd = source.indexOf("\nfunction riskLevelForProbability", normStart);
 const start = source.indexOf("function playerPicksFor(match, insights)");
 const end = source.indexOf("\nfunction picksFor", start);
 const picksStart = end + 1;
@@ -53,8 +53,8 @@ assert.deepEqual(
   ]
 );
 assert.equal(new Set(picks.map(p => p.sourceIdentity)).size, 3, "Aynı pazardaki farklı oyuncular ayrı kayıt olmalı.");
-assert.match(source, /return \[\.\.\.modelRowsWithOdds,\.\.\.firstHalfOtherRows,\.\.\.providerRows,\.\.\.playerPicks\];/,
-  "Model tercihleri gerçek sağlayıcı oranlarıyla eşleştirilirken oyuncu bahisleri de korunmalı.");
+assert.match(source, /predictionEngineV3\.analyze\(match, rows, groupList\.map/,
+  "Oyuncu bahisleri de dahil tüm arka plan tahminleri V3 motorundan geçmeli.");
 
 const match = {
   statistics: {

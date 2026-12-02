@@ -5,58 +5,28 @@ const { readJson, writeJson } = require("./performance-storage.js");
 const read=(name,fallback)=>readJson(DATA,name,fallback);
 const write=(name,value)=>writeJson(DATA,name,value,{gzip:name==="bot-performance.json"});
 const latest=read("latest.json",{matches:[],stats_history:{}});
-const features=read("match-features.json",{features:{}});
 const archive=read("match-archive.json",{matches:[]});
 const oddsData=read("market-odds.json",{results:[]});
 const playerInsights=read("player-insights.json",{matches:{},teams:{}});
-const MODEL_VERSION="all-markets-v3";
+const MODEL_VERSION="prediction-engine-v3.0.0";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
 const { hasRealOdds, matchKey: botPickMatchKey, uniqueRowsForMatch } = require("./bot-pick-output.js");
 const { picksForMatchReview } = require("./match-review.js");
 const { isCompletedMatchForSettlement } = require("./match-settlement.js");
 const couponEngine = require("./coupon-engine.js");
 const betRules = require("./bet-market-rules.js");
+const predictionEngineV3 = require("./prediction-engine-v3.js");
 const {getIstanbulDayWindow}=require("./istanbul-day-window.js");
 const couponMappingDiagnostics = { matches: 0, modelPicks: {}, providerRows: {}, sameTypeRows: {}, matchedRows: {}, unmatchedExamples: [] };
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
-if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
-const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
-const clamp=(v,max)=>Math.max(.01,Math.min(max,v));
+if(file.modelVersion!==MODEL_VERSION){
+ file.legacySnapshots=[...(Array.isArray(file.legacySnapshots)?file.legacySnapshots:[]),...(Array.isArray(file.snapshots)?file.snapshots:[])];
+ file.snapshots=[];
+ file.modelVersion=MODEL_VERSION;
+ file.version=3;
+}
 function norm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");}
 function riskLevelForProbability(value){const n=Number(value);if(!Number.isFinite(n))return null;const p=n>1?n/100:n;if(p<=0||p>=1)return null;const risk=1-p;return risk>=.8?"Çok yüksek":risk>=.65?"Yüksek":risk>=.4?"Orta":"Düşük";}
-function avg(values){const v=values.filter(Number.isFinite);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;}
-function weighted(values){const v=values.filter(Number.isFinite);if(!v.length)return null;let s=0,w=0;v.forEach((x,i)=>{const k=1+i/Math.max(1,v.length-1)*.75;s+=x*k;w+=k;});return s/w;}
-function estimate(match,rows,hf,af){
- const team=(name,venue,forField,againstField)=>{const games=rows.filter(r=>venue==="home"?norm(r.home)===norm(name):norm(r.away)===norm(name));const own=games.map(r=>r[forField]).filter(Number.isFinite),against=games.map(r=>r[againstField]).filter(Number.isFinite);return {for:weighted(own),against:weighted(against),n:Math.min(own.length,against.length)};};
- const h=team(match.home,"home",hf,af),a=team(match.away,"away",af,hf);
- if(h.n<1||a.n<1||h.for===null||h.against===null||a.for===null||a.against===null)return null;
- const lh=avg(rows.map(r=>r[hf])),la=avg(rows.map(r=>r[af]));if(lh===null||la===null)return null;
- const shrink=(v,n,b)=>(v*n+b*5)/(n+5);
- const hfor=shrink(h.for,h.n,lh),hagainst=shrink(h.against,h.n,la),afor=shrink(a.for,a.n,la),aagainst=shrink(a.against,a.n,lh);
- return {home:(hfor+aagainst)/2,away:(afor+hagainst)/2,nHome:h.n,nAway:a.n};
-}
-function distribution(match,feature,sourceRows){
- const rows=(sourceRows||[]).map(r=>{const n=v=>v===null||v===undefined||v===""?null:Number(String(v).replace(",","."));return {...r,ft_home:n(r.ft_home),ft_away:n(r.ft_away),ht_home:n(r.ht_home),ht_away:n(r.ht_away),sh_home:n(r.ft_home)===null||n(r.ht_home)===null?null:n(r.ft_home)-n(r.ht_home),sh_away:n(r.ft_away)===null||n(r.ht_away)===null?null:n(r.ft_away)-n(r.ht_away)};});
- const first=estimate(match,rows,"ht_home","ht_away"),second=estimate(match,rows,"sh_home","sh_away"),full=estimate(match,rows,"ft_home","ft_away");
- const h=feature?.home?.venueLast10,a=feature?.away?.venueLast10,ha=h?.averages||{},aa=a?.averages||{};
- let vals=null,n=0;
- if(first&&second){vals={hf:first.home,af:first.away,hs:second.home,as:second.away};n=Math.min(first.nHome,first.nAway,second.nHome,second.nAway);}
- if(!vals){const candidate={hf:avg([ha.htFor,aa.htAgainst]),af:avg([aa.htFor,ha.htAgainst]),hs:avg([ha.secondFor,aa.secondAgainst]),as:avg([aa.secondFor,ha.secondAgainst])};const count=Math.min(Number(h?.matches)||0,Number(a?.matches)||0);if(count>0&&Object.values(candidate).every(Number.isFinite)){vals=candidate;n=count;}}
- if(!vals&&full){const firstAvg=avg(rows.map(r=>r.ht_home!==null&&r.ht_away!==null?r.ht_home+r.ht_away:null));const fullAvg=avg(rows.map(r=>r.ft_home!==null&&r.ft_away!==null?r.ft_home+r.ft_away:null));const share=firstAvg!==null&&fullAvg>0?Math.max(.3,Math.min(.65,firstAvg/fullAvg)):.45;vals={hf:full.home*share,af:full.away*share,hs:full.home*(1-share),as:full.away*(1-share)};n=Math.min(full.nHome,full.nAway);}
- if(!vals||n<1||!Object.values(vals).every(Number.isFinite))return null;
- const rates={hf:clamp(vals.hf,3.5),af:clamp(vals.af,3.5),hs:clamp(vals.hs,4.5),as:clamp(vals.as,4.5)};
- const cells=[];let total=0;
- for(let hh=0;hh<=8;hh++)for(let ha=0;ha<=8;ha++){
-  const first=poisson(rates.hf,hh)*poisson(rates.af,ha);
-  for(let sh=0;sh<=8;sh++)for(let sa=0;sa<=8;sa++){
-   const p=first*poisson(rates.hs,sh)*poisson(rates.as,sa);
-   if(p>0){cells.push({hh,ha,sh,sa,p});total+=p;}
-  }
- }
- if(!total)return null;
- for(const c of cells)c.p/=total;
- return {cells,n};
-}
 function oddsPicksFor(match){
  const output=[];
  const clean=norm;
@@ -93,8 +63,10 @@ function oddsPicksFor(match){
      const sourceBookmaker=String(book.name||book.key||sourceProvider);
      const sourceMarketKey=String(market.key||market.name||"unknown");
      const point=best.item.point;
+     const marketName=String(market.name||market.key||"Bahis pazarı");
      const normalizedName=clean(best.item.name);
      let selection=best.item.name;
+     if (/halftime_fulltime|iyms|1yari.*macsonucu/.test(clean(sourceMarketKey+" "+marketName))) selection = selection.replace(/(^|\/)0(?=\/|$)/g, "$1X");
      if(["yes","var","evet"].includes(normalizedName))selection="Var";
      else if(["no","yok","hayir"].includes(normalizedName))selection="Yok";
      else if(normalizedName.startsWith("over")||normalizedName.startsWith("ust"))selection=point===null?"Üst":"Üst "+point;
@@ -102,7 +74,6 @@ function oddsPicksFor(match){
      else if(["draw","tie","beraberlik","x"].includes(normalizedName))selection="Beraberlik";
      else if(normalizedName===clean(match.home))selection="Ev Sahibi";
      else if(normalizedName===clean(match.away))selection="Deplasman";
-     const marketName=String(market.name||market.key||"Bahis pazarı");
      const normalizedMarketName=clean(marketName);
      const isHomeFirstHalfGoals=/evsahibi1yari|home1sthalf|ilkyarigolvar1/.test(normalizedMarketName);
      const isAwayFirstHalfGoals=/deplasman1yari|away1sthalf|ilkyarigolvar2/.test(normalizedMarketName);
@@ -135,7 +106,8 @@ function oddsPicksFor(match){
       oneSidedMarket:items.length===1,
       sourceProvider,
       bookmaker:sourceBookmaker,
-      sourceIdentity:sourceIdentity+"|"+norm(selection)
+      sourceIdentity:sourceIdentity+"|"+norm(selection),
+      updatedAt:market.updatedAt||result.updatedAt||null
      };
      output.push(outputRow);
      // İzinli kupon pazarlarında yalnızca favori sonucu değil, modelin seçebileceği tüm gerçek oranlı sonuçları sakla.
@@ -144,6 +116,7 @@ function oddsPicksFor(match){
       const candidateRaw = String(entry.item.name);
       const candidateName = clean(candidateRaw);
       let candidateSelection = candidateRaw;
+      if (/halftime_fulltime|iyms|1yari.*macsonucu/.test(clean(sourceMarketKey+" "+marketName))) candidateSelection = candidateSelection.replace(/(^|\/)0(?=\/|$)/g, "$1X");
       if (["yes","true","gg"].includes(candidateName)) candidateSelection = "Var";
       else if (["no","false","ng"].includes(candidateName)) candidateSelection = "Yok";
       else if (["over","up"].includes(candidateName)) candidateSelection = "Üst " + point;
@@ -164,7 +137,6 @@ function oddsPicksFor(match){
        market:marketName, market_key:"odds:"+sourceMarketKey, point,
        pick:{selection:candidateSelection}
       });
-      if (!candidateType || candidateType === "first_half_other") continue;
       if (!betRules.normalizeSelection(candidateSelection, recognizedRule.type, match)) continue;
       output.push({
        ...outputRow,
@@ -261,162 +233,107 @@ function playerBetOutcome(snapshot, match) {
  if (!yes && !no) return null;
  return yes === actual;
 }
-function picksFor(match,feature,rows,insights){
- const playerPicks=playerPicksFor(match,insights);
- const dist=distribution(match,feature,rows);if(!dist||dist.n<1)return [...oddsPicksFor(match),...playerPicks];
- const cells=dist.cells, markets=[];
- const add=(key,name,outs,point=null)=>{const sorted=outs.filter(x=>Number.isFinite(x.p)).sort((a,b)=>b.p-a.p);if(sorted.length)markets.push({marketKey:key,market:name,point,selection:sorted[0].name,probability:+(sorted[0].p*100).toFixed(2)});};
- const sum=(pred)=>cells.reduce((s,c)=>s+(pred(c)?c.p:0),0);
- const binary=(key,name,p,yesLabel="Var",noLabel="Yok")=>add(key,name,[{name:yesLabel,p},{name:noLabel,p:1-p}]);
- for(const line of [0.5,1.5,2.5,3.5,4.5,5.5]){const p=sum(c=>c.hh+c.ha+c.sh+c.sa>line);add("total_goals_"+line,"Toplam Gol",[{name:"Üst "+line,p},{name:"Alt "+line,p:1-p}],line);}
- binary("btts","Karşılıklı Gol",sum(c=>c.hh+c.sh>0&&c.ha+c.sa>0));
- binary("btts_first_half","İlk Yarı Karşılıklı Gol",sum(c=>c.hh>0&&c.ha>0));
- binary("first_half_home_goal","İlk Yarı Gol Var 1",sum(c=>c.hh>0));
- binary("first_half_away_goal","İlk Yarı Gol Var 2",sum(c=>c.ha>0));
- binary("btts_second_half","İkinci Yarı Karşılıklı Gol",sum(c=>c.sh>0&&c.sa>0));
- const bothHalvesOutcomes = betRules.bothHalvesBttsOutcomes(cells);
- add("both_halves_btts","Her İki Yarı KG",bothHalvesOutcomes);
- // Dört sonuçlu pazarda en olası sonuç Yok/Yok olsa bile Var/Var olasılığını
- // ayrıca değerlendir; böylece bu seçim modelin aday havuzundan kaybolmaz.
- const bothHalvesVarVar = bothHalvesOutcomes.find(item =>
-  betRules.normalizeSelection(item.name,"bothHalvesBtts") === "yes_yes"
- );
- const topBothHalvesPick = markets.find(item => item.marketKey === "both_halves_btts");
- if (bothHalvesVarVar && norm(topBothHalvesPick?.selection) !== norm(bothHalvesVarVar.name)) {
-  markets.push({
-   marketKey:"both_halves_btts",
-   market:"Her İki Yarı KG",
-   point:null,
-   selection:bothHalvesVarVar.name,
-   probability:+(bothHalvesVarVar.p*100).toFixed(2),
-   sourceIdentity:"model-outcome:both_halves_btts:var_var"
-  });
- }
- binary("both_halves_over15","Her İki Yarı 1.5 Üst",sum(c=>c.hh+c.ha>=2&&c.sh+c.sa>=2));
- for(const [key,name,fn] of [
-  ["first_half_total_goals","İlk Yarı Toplam Gol",c=>c.hh+c.ha],
-  ["second_half_total_goals","İkinci Yarı Toplam Gol",c=>c.sh+c.sa]
- ]){
-  for(const line of [0.5,1.5,2.5]){const p=sum(c=>fn(c)>line);add(key,name,[{name:"Üst "+line,p},{name:"Alt "+line,p:1-p}],line);}
- }
- const halfResult=(half)=>{const p={home:0,draw:0,away:0};for(const c of cells){const h=half===1?c.hh:c.sh,a=half===1?c.ha:c.sa;p[h>a?"home":h<a?"away":"draw"]+=c.p;}return p;};
- for(const [half,key,name] of [[1,"first_half_result","İlk Yarı Sonucu"],[2,"second_half_result","İkinci Yarı Sonucu"]]){const p=halfResult(half);add(key,name,[{name:"Ev Sahibi",p:p.home},{name:"Beraberlik",p:p.draw},{name:"Deplasman",p:p.away}]);}
- const firstHalfCombo={"1_yes":0,"1_no":0,"x_yes":0,"x_no":0,"2_yes":0,"2_no":0};
- for(const c of cells){
-  const result=c.hh>c.ha?"1":c.hh<c.ha?"2":"x";
-  const both=c.hh>0&&c.ha>0;
-  firstHalfCombo[result+"_"+(both?"yes":"no")]+=c.p;
- }
- add("first_half_result_btts","İlk Yarı Sonucu ve Karşılıklı Gol",
-  Object.entries(firstHalfCombo).map(([key,p])=>({name:key.replace("_yes"," ve Var").replace("_no"," ve Yok").replace(/^x ve/,"X ve"),p})));
- const htf={"1/1":0,"1/X":0,"1/2":0,"X/1":0,"X/X":0,"X/2":0,"2/1":0,"2/X":0,"2/2":0};
- const side=(h,a)=>h>a?"1":h<a?"2":"X";
- for(const c of cells)htf[side(c.hh,c.ha)+"/"+side(c.hh+c.sh,c.ha+c.sa)]+=c.p;
- add("halftime_fulltime","İY/MS",Object.entries(htf).map(([name,p])=>({name,p})));
- for(const [half,label] of [[1,"İlk Yarı"],[0,"Maç Sonu"]]){
-  const scores=new Map();
-  for(const c of cells){const h=half?c.hh:c.hh+c.sh,a=half?c.ha:c.ha+c.sa,k=h+":"+a;scores.set(k,(scores.get(k)||0)+c.p);}
-  add(half?"correct_score_h1":"correct_score",label+" Doğru Skor",[...scores].map(([name,p])=>({name,p})));
- }
- const result={home:0,draw:0,away:0};
- for(const c of cells){const h=c.hh+c.sh,a=c.ha+c.sa;result[h>a?"home":h<a?"away":"draw"]+=c.p;}
- add("match_result","Maç Sonucu",[{name:"Ev Sahibi",p:result.home},{name:"Beraberlik",p:result.draw},{name:"Deplasman",p:result.away}]);
- const providerRows = oddsPicksFor(match);
+function picksFor(match, feature, rows, insights) {
  couponMappingDiagnostics.matches++;
- for (const row of providerRows) {
-  const type = couponEngine.classify({ market:row.market, market_key:row.marketKey, point:row.point, pick:{selection:row.selection} });
-  if (type) couponMappingDiagnostics.providerRows[type] = (couponMappingDiagnostics.providerRows[type] || 0) + 1;
- }
- const providerRank = value => {
-  const name = norm(value);
-  const index = couponEngine.PROVIDER_ORDER.findIndex(provider => name.includes(provider));
-  return index < 0 ? 999 : index;
- };
- const modelRowsWithOdds = markets.map(modelPick => {
-  const modelType = couponEngine.classify({
-   market: modelPick.market, market_key: modelPick.marketKey, point: modelPick.point,
-   pick: { selection: modelPick.selection }
+ const providerRows = oddsPicksFor(match);
+ const playerRows = playerPicksFor(match, insights);
+ const sourceRows = [...providerRows, ...playerRows];
+ const grouped = new Map();
+ for (const row of sourceRows) {
+  const groupKey = [
+   row.marketKey || "", row.settlementMarketKey || "", row.market || "",
+   row.point ?? "", row.sourceProvider || "", row.bookmaker || "", row.description || ""
+  ].join("|");
+  if (!grouped.has(groupKey)) grouped.set(groupKey, { sourceRows: [], market: {
+   market_key: row.marketKey || row.settlementMarketKey || "",
+   name: row.market || "Bahis pazarı",
+   point: row.point ?? null,
+   updatedAt: row.updatedAt || null,
+   sourceProvider: row.sourceProvider || "Tahminsel",
+   bookmaker: row.bookmaker || null,
+   outcomes: []
+  }});
+  const group = grouped.get(groupKey);
+  group.sourceRows.push(row);
+  group.market.outcomes.push({
+   name: row.selection,
+   odds: row.odds ?? null,
+   model_probability: row.probabilitySource === "Oyuncu geçmişi · ESPN" ? row.probability : null,
+   description: row.description || null,
+   updatedAt: row.updatedAt || null
   });
-  if (!modelType) return modelPick;
-  const matching = providerRows.filter(row => {
-   const rowType = couponEngine.classify({
-    market: row.market, market_key: row.marketKey, point: row.point,
-    pick: { selection: row.selection }
-   });
-   const samePoint = modelType === "first_half_goal_1_2"
-    ? Number(row.point) === 0.5
-    : modelType === "iyms"
-     ? row.point == null || Number(row.point) === 0
-     : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
-   const sideOf = (marketKey, marketName) => {
-    const value = norm(String(marketKey||"")+" "+String(marketName||""));
-    if(/firsthalfhomegoal|firsthalfgoalhome|evsahibigolvar1|ilkyarigolvar1|home1sthalf/.test(value))return "home";
-    if(/firsthalfawaygoal|firsthalfgoalaway|deplasman|ilkyarigolvar2|away1sthalf/.test(value))return "away";
-    return null;
-   };
-   const modelSide=sideOf(modelPick.marketKey,modelPick.market);
-   const sideMatches = modelType !== "first_half_goal_1_2" || Boolean(modelSide && sideOf(row.marketKey,row.market) === modelSide);
-   return !row.oneSidedMarket && rowType === modelType && norm(row.selection) === norm(modelPick.selection) && samePoint && sideMatches;
-  }).sort((a,b)=>providerRank(a.sourceProvider)-providerRank(b.sourceProvider));
-  if (modelType) {
-   couponMappingDiagnostics.modelPicks[modelType] = (couponMappingDiagnostics.modelPicks[modelType] || 0) + 1;
-   const sameTypeCount = providerRows.filter(row => couponEngine.classify({
-    market:row.market, market_key:row.marketKey, point:row.point, pick:{selection:row.selection}
-   }) === modelType).length;
-   couponMappingDiagnostics.sameTypeRows[modelType] = (couponMappingDiagnostics.sameTypeRows[modelType] || 0) + sameTypeCount;
-   couponMappingDiagnostics.matchedRows[modelType] = (couponMappingDiagnostics.matchedRows[modelType] || 0) + matching.length;
-   if (!matching.length && couponMappingDiagnostics.unmatchedExamples.length < 18) {
-    couponMappingDiagnostics.unmatchedExamples.push({
-     matchId:String(match.id), home:match.home, away:match.away,
-     type:modelType, marketKey:modelPick.marketKey, market:modelPick.market,
-     selection:modelPick.selection, point:modelPick.point ?? null,
-     providerRows:providerRows.length,
-     sameTypeExamples:providerRows.filter(row => couponEngine.classify({
-      market:row.market, market_key:row.marketKey, point:row.point, pick:{selection:row.selection}
-     }) === modelType).slice(0,3).map(row=>({market:row.market,selection:row.selection,point:row.point,provider:row.sourceProvider,oneSided:row.oneSidedMarket}))
+ }
+ const groupList = [...grouped.values()];
+ const analysis = predictionEngineV3.analyze(match, rows, groupList.map(item => item.market), Date.now());
+ const sourceByMarket = new Map(groupList.map(item => [
+  [item.market.market_key, item.market.name, item.market.point ?? "", item.market.sourceProvider, item.market.bookmaker || "", item.market.outcomes.map(x => norm(x.name)).join(",")].join("|"),
+  item.sourceRows
+ ]));
+ const picks = [];
+ for (const tab of analysis.tabs) {
+  for (const market of tab.markets) {
+   const groupKey = [
+    market.marketKey || "", market.market, market.line ?? "",
+    market.provider || "", market.bookmaker || "",
+    market.outcomes.map(x => norm(x.selection)).join(",")
+   ].join("|");
+   const sourceGroup = sourceByMarket.get(groupKey) || groupList.find(item =>
+    item.market.market_key === market.marketKey &&
+    item.market.name === market.market &&
+    (item.market.point ?? null) === (market.line ?? null) &&
+    (item.market.sourceProvider || null) === (market.provider || null)
+   )?.sourceRows || [];
+   for (const outcome of market.outcomes) {
+    if (outcome.probability === null) continue;
+    const source = sourceGroup.find(row => norm(row.selection) === norm(outcome.selection)) ||
+     sourceRows.find(row => row.marketKey === market.marketKey && row.market === market.market && norm(row.selection) === norm(outcome.selection));
+    if (!source) continue;
+    const rule = betRules.identifyMarket({
+     key: String(source.settlementMarketKey || source.marketKey || "").replace(/^odds:/, ""),
+     name: source.market
+    });
+    const normalized = rule ? betRules.normalizeSelection(source.selection, rule.type, match) : null;
+    const settlementMarketKey = source.settlementMarketKey || (rule?.key || source.marketKey);
+    const sourceIdentity = source.sourceIdentity ||
+     [market.marketKey, market.market, market.line ?? "", norm(outcome.selection), source.sourceProvider || ""].join("|");
+    const type = couponEngine.classify({
+     market: source.market,
+     market_key: settlementMarketKey,
+     point: source.point,
+     pick: { selection: source.selection }
+    });
+    if (type) {
+     couponMappingDiagnostics.modelPicks[type] = (couponMappingDiagnostics.modelPicks[type] || 0) + 1;
+     if (source.sourceProvider) couponMappingDiagnostics.providerRows[type] = (couponMappingDiagnostics.providerRows[type] || 0) + 1;
+     couponMappingDiagnostics.matchedRows[type] = (couponMappingDiagnostics.matchedRows[type] || 0) + 1;
+    }
+    picks.push({
+     marketKey: source.marketKey || market.marketKey,
+     settlementMarketKey,
+     market: source.market || market.market,
+     point: source.point ?? market.line ?? null,
+     selection: source.selection,
+     originalSelection: source.originalSelection || source.selection,
+     description: source.description || null,
+     probability: outcome.probability,
+     odds: outcome.odds ?? source.odds ?? null,
+     edge: outcome.edge,
+     expectedValue: outcome.expectedValue,
+     samples: market.samples,
+     riskLevel: riskLevelForProbability(outcome.probability),
+     probabilitySource: "Tahminsel istatistik modeli",
+     oneSidedMarket: source.oneSidedMarket === true,
+     sourceProvider: source.sourceProvider || "Tahminsel",
+     bookmaker: source.bookmaker || null,
+     sourceIdentity,
+     selectionNormalized: normalized || null
     });
    }
   }
-  const source = matching[0];
-  return source ? {
-   ...modelPick,
-   odds: source.odds,
-   sourceProvider: source.sourceProvider,
-   bookmaker: source.bookmaker,
-   providerProbability: source.probability,
-   probabilitySource: "Tahminsel istatistik modeli",
-   riskLevel: riskLevelForProbability(modelPick.probability),
-   sourceIdentity: modelPick.sourceIdentity || "model"
-  } : { ...modelPick, probabilitySource: "Tahminsel istatistik modeli", riskLevel: riskLevelForProbability(modelPick.probability) };
- });
- const firstHalfOtherRows = providerRows.filter(row =>
-  /correctscoreh1|ilkyaridogruskor|ilkyaridigerskor|firsthalfcorrectscore/.test(norm([row.marketKey,row.settlementMarketKey,row.market].join(" "))) &&
-  ["diger","other"].includes(norm(row.selection)) &&
-  Array.isArray(row.scoreOutcomes) && row.scoreOutcomes.length > 0
- ).map(row => {
-  const listed = new Set((row.scoreOutcomes || []).map(value => {
-   const match = String(value).match(/(\d+)\s*[-:–]\s*(\d+)/);
-   return match ? Number(match[1]) + ":" + Number(match[2]) : null;
-  }).filter(Boolean));
-  const otherProbability = sum(cell => !listed.has(Number(cell.hh) + ":" + Number(cell.ha)));
-  return {
-   marketKey:"correct_score_h1",
-   settlementMarketKey:"correct_score_h1",
-   market:"İlk Yarı Doğru Skor",
-   point:null,
-   selection:"Diğer",
-   probability:+(otherProbability*100).toFixed(2),
-   riskLevel:riskLevelForProbability(otherProbability),
-   odds:row.odds,
-   sourceProvider:row.sourceProvider,
-   bookmaker:row.bookmaker,
-   scoreOutcomes:row.scoreOutcomes || [],
-   probabilitySource:"Tahminsel istatistik modeli",
-   sourceIdentity:"model|other"
-  };
- });
- return [...modelRowsWithOdds,...firstHalfOtherRows,...providerRows,...playerPicks];
+ }
+ return picks;
 }
+
 function numericStat(stat){
  const raw=stat?.value??stat?.displayValue??stat?.display_value;
  if(raw===null||raw===undefined||raw==="")return null;
@@ -622,13 +539,12 @@ for(const m of candidateMatches){
  const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now())continue;
  // Başlamamış tüm maçlar için, başlama saatine bakılmaksızın tercih üretilir.
  if(kickoff-Date.now()<=PICK_CUTOFF_MS){skippedInsideCutoff++;continue;}
- const feature=features.features?.[String(m.id)]||null;
  const baseRows=latest.stats_history?.[m.leagueSlug]||[];
  const archiveRows=(archiveHistoryByLeague.get(m.leagueSlug)||[]).filter(x=>String(x.date)<String(m.date||"").slice(0,10));
  const historyMap=new Map();
  for(const row of [...baseRows,...archiveRows]){const k=[String(row.date||"").slice(0,10),norm(row.home),norm(row.away)].join("|");historyMap.set(k,{...(historyMap.get(k)||{}),...row});}
  const historyRows=[...historyMap.values()].filter(row=>String(row.date||"")<String(m.date||"").slice(0,10)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- for(const pick of picksFor(m,feature,historyRows,playerInsights)){
+ for(const pick of picksFor(m,null,historyRows,playerInsights)){
   const id=[m.id,pick.marketKey,pick.point??"",pick.sourceIdentity||"model"].join("|");
   const existing=byKey.get(id);
   if(existing){

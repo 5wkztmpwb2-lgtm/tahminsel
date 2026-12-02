@@ -12,9 +12,14 @@ const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)
 assert.ok(inlineScripts.length > 0, "index.html içinde uygulama JavaScript'i bulunamadı.");
 const navigationSource = fs.readFileSync("scripts/navigation.js", "utf8");
 const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
+const v3EngineSource = fs.readFileSync("scripts/prediction-engine-v3.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
-assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/bot-decisions.js"), "Bahis kuralları bot karar motorundan önce yüklenmeli.");
+assert.doesNotThrow(() => new vm.Script(v3EngineSource), "V3 tahmin motoru sözdizimi hatası içeriyor.");
+assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/prediction-engine-v3.js"), "Bahis kuralları V3 motorundan önce yüklenmeli.");
 assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
+assert.ok(v3EngineSource.includes('const TABS = ["Genel", "Yeni", "Taraf", "Alt Üst", "Goller", "Korner/Kart", "Skor", "Oyuncu/Özel", "Takım"]'), "V3 dokuz Nesine sekmesini tanımlamalı.");
+assert.ok(html.includes("scripts/prediction-engine-v3.js"), "Tahminsel maç ekranı V3 motorunu yüklemeli.");
+assert.doesNotMatch(html, /scripts\/(bot-decisions|bot-engine-v2|bot-ui)\.js/, "Eski V1/V2 motorları uygulama tarafından yüklenmemeli.");
 
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
 assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
@@ -130,11 +135,11 @@ assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı es
 assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v4/, "PWA eski kupon arayüzü önbelleğini yenilemeli.");
 assert.match(html, /marketStats/, "Bot başarı ekranında tüm pazar ve çizgilerin toplu performansı gösterilmeli.");
 assert.match(html, /row\.description\?" · "\+row\.description/, "Başarı kayıtlarında oyuncu isimleri pazar yanında görünmeli.");
-const botCategoryStart = html.indexOf("function botDecisionCategory");
-const botCategoryEnd = html.indexOf("const botCategoryOrder", botCategoryStart);
-const botCategorySource = html.slice(botCategoryStart, botCategoryEnd);
-assert.ok(botCategorySource.indexOf("player|oyuncu") < botCategorySource.indexOf("corner|korner"),
-  "Oyuncu gol ve kart bahisleri diğer pazar kategorilerinden önce tanınmalı.");
+const v3CategoryStart = v3EngineSource.indexOf("function categoryFor");
+const v3CategoryEnd = v3EngineSource.indexOf("function eventProbability", v3CategoryStart);
+const v3CategorySource = v3EngineSource.slice(v3CategoryStart, v3CategoryEnd);
+assert.ok(v3CategorySource.indexOf("player|oyuncu") < v3CategorySource.indexOf("corner|korner"),
+  "V3 oyuncu bahislerini korner/kart pazarlarından önce sınıflandırmalı.");
 assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /row\.selection\|\|""/, "Pazar performansı seçim yönüne göre ayrı hesaplanmalı.");
 assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /matchReviews/, "Son 24 saatte tamamlanan maçların bot tercihleri özet verisine eklenmeli.");
 const getMatchesStart = html.indexOf("function getMatches()");
@@ -173,26 +178,20 @@ assert.equal(oddsOnlyFixture.leagueName, "İngiltere Isthmian Ligi");
 
 assert.match(html, /item\.leagueSlug === match\.leagueSlug/, "Arşiv verileri hedef maçın ligine göre sınırlandırılmıyor.");
 assert.match(html, /merged\[field\] = existing\[field\] \?\? null/, "Eksik arşiv değerleri dolu geçmiş istatistikleri ezebilir.");
-assert.match(html, /const bookmakerMarkets = markets\.filter\(market => market\.isOddsOnly\)/, "Gerçek oranlı pazarlar ayrı tutulmuyor.");
-assert.match(html, /const modelMarkets = markets\.filter\(market => !market\.isOddsOnly\)/, "Model tahminleri gerçek oran verisinden ayrı tutulmuyor.");
-assert.match(navigationSource, /TahminselBetRules\.identifyMarket/, "Bot arayüzü yalnızca anlamı tanımlanmış bahis pazarlarını göstermeli.");
-assert.match(navigationSource, /TahminselBetRules\.normalizeSelection/, "Bot arayüzü bahis seçimini pazarın kuralına göre doğrulamalı.");
-assert.match(html, /getMarkets\(match\)\.filter\(market => market\.isOddsOnly\)\.reduce/, "Maç kartında pazar değil bahis seçeneği sayısı gösterilmeli.");
-assert.match(html, /realName\.startsWith\("over"\) \|\| realName\.startsWith\("ust"\)/, "Üst bahis seçenekleri Türkçe normalizasyonda Alt olarak gösterilmemeli.");
-
-const botOverviewStart = html.indexOf('<section class="bot-overview">');
-const botOverviewEnd = html.indexOf("${playerInsightHtml}", botOverviewStart);
-assert.ok(botOverviewStart >= 0 && botOverviewEnd > botOverviewStart, "Bot tercih alanı bulunamadı.");
-const botOverviewMarkup = html.slice(botOverviewStart, botOverviewEnd);
-assert.match(botOverviewMarkup, /BOTUN SON SEÇİMİ/, "Bot ekranında her pazar için son seçim etiketi gösterilmeli.");
-assert.doesNotMatch(html, /visibleMarkets\.forEach\(market =>/, "Bot sekmesi seçimsiz sağlayıcı pazarlarını listeye eklememeli.");
-assert.match(html, /\.filter\(decision => decision\.pick && decision\.pick\.selection\)/, "Bot yalnızca gerçek seçim ürettiği pazarları göstermeli.");
-assert.match(html, /decisions: botMarketRows\.filter/, "Bot sekmesinde yalnızca seçim üretilen pazarlar listelenmeli.");
-assert.doesNotMatch(botOverviewMarkup, /bot-overview-prob|bot-overview-risk|modelProbability|riskPercent/, "Bot tercih ekranında alt alta olasılık ve risk yüzdeleri gösterilmemeli.");
-assert.doesNotMatch(botOverviewMarkup, /SON SEÇİM YOK/, "Seçim üretilemeyen pazarlar bot ekranında gizlenmeli.");
-assert.match(html, /players\[0\]\.name/, "Oyuncu pazarında en üst sıradaki tek oyuncu gösterilmeli.");
-assert.match(html, /OYUNCU SON SEÇİMLERİ/, "Oyuncu seçimleri bot sekmesinde ayrı gösterilmeli.");
-assert.doesNotMatch(html, /Yüzdeler yalnızca yeterli kadro|probabilityLabel = hasProbability|Yüzde hesaplanmadı/, "Bot seçim ekranında oyuncu yüzdeleri ve açıklama metni bulunmamalı.");
+assert.match(html, /const analyzableMarkets = markets\.filter\(market => market\.isOddsOnly \|\| market\.modelOnly\)/,
+  "V3 yalnızca gerçek oranlı ve desteklenen oyuncu pazarlarını analiz etmeli.");
+assert.match(html, /const oddsMarkets = getOddsMarkets\(match, \[\]\)/,
+  "V3 pazar olasılıklarını eski model pazarlarından bağımsız üretmeli.");
+assert.match(html, /const v3Result = TahminselPredictionV3\.analyze\(match, rows, analyzableMarkets/,
+  "Maç ekranı doğrudan V3 tahmin motorunu kullanmalı.");
+assert.match(html, /const v3Html = v3Result\.tabs\.map/,
+  "Dokuz bahis sekmesi V3 analiz çıktısından oluşturulmalı.");
+assert.match(html, /Veri yetersiz/,
+  "Yetersiz geçmiş veride tahmin uydurulmamalı.");
+assert.doesNotMatch(html, /TahminselBotUI|TahminselBotV2|botDecisionGroups/,
+  "Eski karar motoru ve arayüz entegrasyonu kaldırılmış olmalı.");
+assert.match(html, /realName\.startsWith\("over"\) \|\| realName\.startsWith\("ust"\)/,
+  "Üst bahis seçenekleri Türkçe normalizasyonda Alt olarak gösterilmemeli.");
 
 assert.match(html, /class="app-header"/, "Yeni stadyum temalı uygulama başlığı yüklenmiyor.");
 assert.match(html, /class="main-nav"/, "Yeni sekmeli ana navigasyon yüklenmiyor.");
@@ -224,8 +223,8 @@ assert.match(html, /countryByLeagueCode/, "Yeni ligler ülke kodundan ülkeye e�
 assert.match(html, /"Polonya":"🇵🇱"/, "Yeni ülke bayrakları katalogda bulunmalı.");
 assert.match(html, /String\(match\.leagueSlug\) === String\(selectedLeague\)/, "Aynı isimli ligler slug üzerinden ayrıştırılmalı.");
 assert.match(html, /BAHİS BOTU TERCİHLERİ/, "Bot tercihleri ekranı bulunmuyor.");
-assert.match(html, /BOTUN SON SEÇİMİ/, "Bot her desteklenen pazar için son seçimini göstermeli.");
-assert.match(html, /const visibleBotDecisions = botDecisions/, "Bot yalnızca API pazarlarına eşleşen kararları göstermeli.");
+assert.match(html, /V3 TAHMİNİ/, "Bot her desteklenen pazar seçeneği için V3 tahminini göstermeli.");
+assert.match(html, /v3Result\.tabs/, "Bot tercihleri dokuz V3 bahis sekmesinden üretilmeli.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS \* 24 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 30 gün olmalı.");
 assert.match(html, /const averageBook =/, "Oranlar tek ortak piyasa oranına indirgenmiyor.");
