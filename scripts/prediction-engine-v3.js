@@ -146,9 +146,43 @@
       return scoreMatrix[Number(m[1])]?.[Number(m[2])] ?? null;
     }
     if (/btts|karsilikli gol/.test(key + " " + name)) {
-      const p = key.includes("h1") || name.includes("ilk yari") ? context.bttsFirst :
+      const p = /both halves|her iki yari/.test(key + " " + name) ? context.bttsBothHalves :
+        key.includes("h1") || name.includes("ilk yari") ? context.bttsFirst :
         key.includes("h2") || name.includes("ikinci yari") ? context.bttsSecond : context.btts;
       return isYes ? p : isNo ? 1 - p : null;
+    }
+    if (/first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(key + " " + name)) {
+      if (!firstMatrix) return null;
+      const resultCode = pick.match(/(^|\\s)(1|x|2)(\\s|$)/)?.[2] || null;
+      const wantsYes = /var|yes|evet/.test(pick);
+      const wantsNo = /yok|no|hayir/.test(pick);
+      if (!resultCode || (!wantsYes && !wantsNo)) return null;
+      return sumMatrix(firstMatrix, (h,a) => {
+        const side = h > a ? "1" : h < a ? "2" : "x";
+        const btts = h > 0 && a > 0;
+        return side === resultCode && (wantsYes ? btts : !btts);
+      });
+    }
+    if (/first half home goal|ilk yari ev sahibi gol/.test(key + " " + name)) {
+      return sumMatrix(firstMatrix, (h) => h > 0);
+    }
+    if (/first half away goal|ilk yari deplasman gol/.test(key + " " + name)) {
+      return sumMatrix(firstMatrix, (_,a) => a > 0);
+    }
+    if (/most goals half|hangi yari.*fazla gol|en cok gol atilan yari/.test(key + " " + name)) {
+      if (!firstMatrix || !secondMatrix) return null;
+      let firstP = 0, secondP = 0, equalP = 0;
+      firstMatrix.forEach((fr, fh) => fr.forEach((fp, fa) => {
+        secondMatrix.forEach((sr, sh) => sr.forEach((sp, sa) => {
+          const diff = fh + fa - sh - sa;
+          const p = fp * sp;
+          if (diff > 0) firstP += p; else if (diff < 0) secondP += p; else equalP += p;
+        }));
+      }));
+      if (/ilk yari|first/.test(pick)) return firstP;
+      if (/ikinci yari|second/.test(pick)) return secondP;
+      if (/berab|esit|equal/.test(pick)) return equalP;
+      return null;
     }
     if (/h2h|match result|mac sonucu|ilk yari sonucu/.test(key + " " + name)) {
       const d = key.includes("h1") || name.includes("ilk yari") ? firstMatrix :
@@ -229,7 +263,7 @@
       const bttsSecond = sumMatrix(secondMatrix, (h,a)=>h>0 && a>0);
       return { full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix, btts, bttsFirst, bttsSecond };
     }
-    return { full, first, second, stats, scoreMatrix:null, firstMatrix:null, secondMatrix:null, btts:null, bttsFirst:null, bttsSecond:null };
+    return { full, first, second, stats, scoreMatrix:null, firstMatrix:null, secondMatrix:null, btts:null, bttsFirst:null, bttsSecond:null, bttsBothHalves:null };
   }
 
   function analyze(match, rows, markets, now) {
