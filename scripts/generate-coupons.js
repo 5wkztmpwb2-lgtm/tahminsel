@@ -2,6 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const engine = require("./coupon-engine.js");
+const nesinePopularity = require("./nesine-popularity.js");
 const DATA = path.join(process.cwd(), "data");
 const { readJson } = require("./performance-storage.js");
 const read = (name, fallback) => readJson(DATA, name, fallback);
@@ -77,7 +78,8 @@ for (const row of snapshots) {
   }
 }
 
-const candidates = engine.collectCandidates([...matchMap.values()], match => {
+const popularityIndex = nesinePopularity.buildIndex(read("nesine-popularity.json", { matches: [] }));
+const rawCandidates = engine.collectCandidates([...matchMap.values()], match => {
   return (snapshotsByMatchId.get(String(match.id)) || []).filter(row =>
     row.status === "pending" &&
     row.probabilitySource === "Tahminsel istatistik modeli" &&
@@ -135,7 +137,7 @@ const diagnostic = {
     if (type) counts[type] = (counts[type] || 0) + 1;
     return counts;
   }, {}),
-  modelBothHalvesRows: modelRows.filter(row => /both.?halves.?btts|her iki yari/i.test(String(row.marketKey || "") + " " + String(row.market || ""))).map(row => ({
+  nesinePopularVarVarMatches: popularityIndex.size,\n  modelBothHalvesRows: modelRows.filter(row => /both.?halves.?btts|her iki yari/i.test(String(row.marketKey || "") + " " + String(row.market || ""))).map(row => ({
     match: String(row.home || "") + " - " + String(row.away || ""),
     market: row.market, marketKey: row.marketKey, selection: row.selection,
     probability: row.probability, odds: row.odds ?? null, provider: row.sourceProvider || null
