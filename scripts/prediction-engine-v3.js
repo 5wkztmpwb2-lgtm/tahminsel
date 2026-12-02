@@ -234,7 +234,8 @@
         key.includes("h2") || name.includes("ikinci yari") ? second.total : full.total;
       if (line === null) return null;
       const d = distribution(lambda, 18);
-      return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
+      const effectiveLine = key.includes("6 plus") || key.includes("6_plus") ? 5 : line;
+      return over ? totalProb(d, effectiveLine, "over") : under ? totalProb(d, effectiveLine, "under") : null;
     }
     if (/^1$|var|yes|gol atar/.test(pick) && /goal|gol|score/.test(key + " " + name)) {
       const p = context.btts;
