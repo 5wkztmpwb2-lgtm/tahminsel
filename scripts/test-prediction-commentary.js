@@ -61,10 +61,10 @@ assert.equal(result.commentary.find(x => x.marketKey === "total_corners_12_plus"
 assert.equal(result.commentary.find(x => x.marketKey === "total_red_cards_1_plus").selectionAvailable, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_fouls_25_plus").selectionValidated, true);
 assert.equal(result.commentary.find(x => x.marketKey === "total_goals_h1_1_plus").selectionValidated, false);
-assert.equal(result.commentary.find(x => x.marketKey === "total_goals_h1_3_plus").selectionValidated, false);
+assert.equal(result.commentary.find(x => x.marketKey === "total_goals_h1_3_plus").selectionValidated, true);
 assert.equal(result.commentary.find(x => x.marketKey === "total_goals_h2_3_plus").selectionValidated, false);
-assert.equal(result.commentary.find(x => x.marketKey === "home_scores_h2").selectionValidated, false);
-assert.equal(result.commentary.find(x => x.marketKey === "away_scores_h2").selectionValidated, false);
+assert.equal(result.commentary.find(x => x.marketKey === "home_scores_h2").selectionValidated, true);
+assert.equal(result.commentary.find(x => x.marketKey === "away_scores_h2").selectionValidated, true);
 assert.equal(result.commentary.find(x => x.marketKey === "total_offsides_3_plus").selectionValidated, false);
 assert.equal(result.commentary.find(x => x.marketKey === "btts_h2").bookmakerOdds, null);
 assert.equal(result.commentary.find(x => x.marketKey === "total_goals_6_plus").bookmakerOdds, 9);
