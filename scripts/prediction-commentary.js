@@ -285,4 +285,6 @@ function explainMatch(prediction, oddsMarkets = []) {
     note: "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez."
   };
 }
-module.exports = { MARKET_LABELS, MARKET_MEANINGS, MARKET_VALIDATION, isSelectionValidated, findOddsMarket, assessOne, explainMatch };
+const api = { MARKET_LABELS, MARKET_MEANINGS, MARKET_VALIDATION, isSelectionValidated, findOddsMarket, assessOne, explainMatch };
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+if (typeof globalThis !== "undefined") globalThis.TahminselPredictionCommentary = api;
