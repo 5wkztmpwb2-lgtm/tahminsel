@@ -37,12 +37,15 @@ function leagueWithoutCountry(league, country) {
 }
 const today = dateInIstanbul(new Date());
 const now = Date.now();
-const COUPON_REFRESH_MS = 12 * 60 * 60 * 1000;
-function couponBatchId(timestamp) {
-  return "b" + Math.floor(Number(timestamp) / COUPON_REFRESH_MS);
+const istanbulClock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+}).format(new Date(now));
+const isAfterDailyCreationTime = istanbulClock >= "06:00";
+function couponBatchId(date) {
+  return "d" + String(date);
 }
-const batchId = couponBatchId(now);
-const isNewBatch = store.activeBatchId !== batchId;
+const batchId = couponBatchId(today);
+const isNewBatch = isAfterDailyCreationTime && store.activeBatchId !== batchId;
 if (isNewBatch) {
   for (const coupon of store.coupons) {
     if (coupon.status !== "settled" && coupon.status !== "expired") {
@@ -51,9 +54,8 @@ if (isNewBatch) {
       coupon.expiredAt = new Date(now).toISOString();
     }
   }
-  store.activeBatchId = batchId;
 }
-store.refreshEveryHours = 12;
+store.dailyGenerationTime = "06:00 Europe/Istanbul";
 const horizon = now + 7 * 24 * 60 * 60 * 1000;
 const matchMap = new Map();
 for (const row of snapshots) {
@@ -133,15 +135,20 @@ const existingIds = new Set([
   ...store.archive.map(coupon => String(coupon.id))
 ]);
 const created = [];
-for (const [day, dayCandidates] of candidatesByDate) {
-  for (const coupon of engine.generateDailyCoupons(dayCandidates, day, batchId)) {
-    if (!existingIds.has(String(coupon.id))) {
-      created.push(coupon);
-      existingIds.add(String(coupon.id));
+if (isAfterDailyCreationTime) {
+  for (const [day, dayCandidates] of candidatesByDate) {
+    for (const coupon of engine.generateDailyCoupons(dayCandidates, day, batchId)) {
+      if (!existingIds.has(String(coupon.id))) {
+        created.push(coupon);
+        existingIds.add(String(coupon.id));
+      }
     }
   }
 }
 if (created.length) store.coupons.push(...created);
+if (isNewBatch && (created.length || store.coupons.some(coupon => String(coupon.date || "").slice(0, 10) === today))) {
+  store.activeBatchId = batchId;
+}
 
 // Seçimleri değiştirmeden eksik ülke etiketlerini lig bilgisinden tamamla.
 for (const collection of [store.coupons, store.archive]) {
@@ -201,7 +208,7 @@ console.log("TAHMİNSEL KUPON ÜRETİMİ");
 console.log(JSON.stringify({
   date: today,
   batchId,
-  refreshEveryHours: 12,
+  dailyGenerationTime: "06:00 Europe/Istanbul",
   newBatch: isNewBatch,
   horizonDays: 7,
   candidateCount: candidates.length,
