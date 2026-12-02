@@ -31,7 +31,7 @@
     {key:"alternate_totals_offsides",name:"Toplam Ofsayt",type:"total",meaning:"İki takımın toplam ofsayt sayısının belirtilen çizgiyle karşılaştırılması."},
     {key:"alternate_totals_throw_ins",name:"Toplam Taç Atışı",type:"total",meaning:"İki takımın toplam taç atışı sayısının belirtilen çizgiyle karşılaştırılması."},
     {key:"alternate_totals_goal_kicks",name:"Toplam Aut Atışı",type:"total",meaning:"İki takımın toplam kale vuruşu sayısının belirtilen çizgiyle karşılaştırılması."},
-    {key:"alternate_totals_saves",name:"Toplam Kaleci Kurtarışı",type:"total",meaning:"İki takım kalecilerinin toplam kurtarış sayısının belirtilen çizgiyle karşılaştırılması."}
+    {key:"alternate_totals_saves",name:"Toplam Kaleci Kurtarışı",type:"total",meaning:"İki takım kalecilerinin toplam kurtarış sayısının belirtilen çizgiyle karşılaştırılması."},
     {key:"correct_score",name:"Maç Sonu Doğru Skor",type:"score",meaning:"Normal süre sonunda iki takımın gol sayısının tam olarak tahmin edilmesi."},
     {key:"correct_score_h1",name:"İlk Yarı Doğru Skor",type:"score",meaning:"İlk yarı sonunda iki takımın gol sayısının tam olarak tahmin edilmesi."},
     {key:"first_half_result_btts",name:"İlk Yarı Sonucu ve Karşılıklı Gol",type:"firstHalfCombo",meaning:"İlk yarı sonucu ve ilk yarıda iki takımın da gol atması/atmaması birlikte değerlendirilir."},
