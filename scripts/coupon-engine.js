@@ -250,7 +250,7 @@
 
   const DEFAULT_COUPON_STAKE_TL = 1000;
 
-  function makeCoupon(picks, date, variant) {
+  function makeCoupon(picks, date, variant, batchId) {
     const chosen = picks.slice(0, MAX_MATCHES);
     if (chosen.length < 2) return null;
     const system = suggestSystem(chosen.length, chosen);
@@ -260,8 +260,9 @@
     const signature = chosen.map(item => [item.matchId, item.type, normalize(item.selection)].join(":")).sort().join("|");
     const stakePerLineAmount = DEFAULT_COUPON_STAKE_TL / lines.length;
     return {
-      id: "ts-" + date.replace(/-/g, "") + "-" + variant + "-" + stableHash(signature),
+      id: "ts-" + date.replace(/-/g, "") + "-" + variant + (batchId ? "-" + batchId : "") + "-" + stableHash(signature),
       date,
+      batchId: batchId || null,
       createdAt,
       status: "ready",
       played: true,
@@ -283,7 +284,7 @@
     };
   }
 
-  function generateDailyCoupons(candidates, date) {
+  function generateDailyCoupons(candidates, date, batchId) {
     const byMatch = new Map();
     for (const item of candidates) {
       if (!byMatch.has(item.matchId)) byMatch.set(item.matchId, []);
@@ -329,7 +330,7 @@
       const signature = picks.map(item=>item.matchId+":"+item.type+":"+item.selection).sort().join("|");
       if (signatures.has(signature)) continue;
       signatures.add(signature);
-      const coupon = makeCoupon(picks, date, String(i+1));
+      const coupon = makeCoupon(picks, date, String(i+1), batchId);
       if (coupon) coupons.push(coupon);
     }
     return coupons;
