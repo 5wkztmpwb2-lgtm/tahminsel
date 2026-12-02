@@ -143,6 +143,11 @@ for (const key of ["btts_h1", "both_halves_btts", "first_half_result_btts", "hal
   const market = result.tabs.flatMap(tab => tab.markets).find(item => item.marketKey === key);
   assert.ok(market, "missing market " + key);
   assert.ok(market.outcomes.some(outcome => outcome.probability !== null), "no V3 probabilities for " + key);
+  if (key === "total_goals_6_plus") {
+    assert.ok(market.outcomes.every(outcome => outcome.probability !== null),
+      "+6 gol pazarı, çizgi değeri olmadan da 6 veya daha fazla gol olasılığını hesaplamalı.");
+    assert.ok(market.outcomes.every(outcome => outcome.probability > 0 && outcome.probability < 100));
+  }
 }
 for (const market of result.tabs.flatMap(tab => tab.markets)) {
   for (const outcome of market.outcomes) {
