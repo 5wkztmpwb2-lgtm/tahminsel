@@ -12,9 +12,14 @@ const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)
 assert.ok(inlineScripts.length > 0, "index.html içinde uygulama JavaScript'i bulunamadı.");
 const navigationSource = fs.readFileSync("scripts/navigation.js", "utf8");
 const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
+const v3EngineSource = fs.readFileSync("scripts/prediction-engine-v3.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
-assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/bot-decisions.js"), "Bahis kuralları bot karar motorundan önce yüklenmeli.");
+assert.doesNotThrow(() => new vm.Script(v3EngineSource), "V3 tahmin motoru sözdizimi hatası içeriyor.");
+assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/prediction-engine-v3.js"), "Bahis kuralları V3 motorundan önce yüklenmeli.");
 assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
+assert.ok(v3EngineSource.includes('const TABS = ["Genel", "Yeni", "Taraf", "Alt Üst", "Goller", "Korner/Kart", "Skor", "Oyuncu/Özel", "Takım"]'), "V3 dokuz Nesine sekmesini tanımlamalı.");
+assert.ok(html.includes("scripts/prediction-engine-v3.js"), "Tahminsel maç ekranı V3 motorunu yüklemeli.");
+assert.doesNotMatch(html, /scripts\\/(bot-decisions|bot-engine-v2|bot-ui)\\.js/, "Eski V1/V2 motorları uygulama tarafından yüklenmemeli.");
 
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
 assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
