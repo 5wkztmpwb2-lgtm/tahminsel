@@ -196,12 +196,12 @@
       if (rule?.type === "bothHalvesBtts" || /both halves|her iki yari/.test(key + " " + name)) {
         const firstP = context.bttsFirst, secondP = context.bttsSecond;
         if (firstP === null || firstP === undefined || secondP === null || secondP === undefined) return null;
-        const parts = rawPick.split(/[\/|]/);
+        const parts = canonicalPick ? canonicalPick.split("_") : rawPick.split(/[\/|]/);
         if (parts.length === 2) {
-          const firstYes = /var|yes|evet/.test(parts[0]);
-          const firstNo = /yok|no|hayir/.test(parts[0]);
-          const secondYes = /var|yes|evet/.test(parts[1]);
-          const secondNo = /yok|no|hayir/.test(parts[1]);
+          const firstYes = parts[0] === "yes" || /var|yes|evet/.test(parts[0]);
+          const firstNo = parts[0] === "no" || /yok|no|hayir/.test(parts[0]);
+          const secondYes = parts[1] === "yes" || /var|yes|evet/.test(parts[1]);
+          const secondNo = parts[1] === "no" || /yok|no|hayir/.test(parts[1]);
           if ((firstYes || firstNo) && (secondYes || secondNo)) {
             return (firstYes ? firstP : 1 - firstP) * (secondYes ? secondP : 1 - secondP);
           }
