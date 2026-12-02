@@ -618,10 +618,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 <div id="content"><div class="empty">Maç verisi yükleniyor...</div></div>
 <div class="legacy-metrics"><span id="leagueCount">0</span><span id="fixtureCount">0</span><span id="archiveCount">0</span><span id="oddsCount">0</span><div id="sourceGrid"></div><div id="quotaAlert"></div><div id="loadStatus"></div></div>
 </main>
-<script src="scripts/bet-market-rules.js"></script>
-<script src="scripts/bot-decisions.js"></script>
-<script src="scripts/bot-engine-v2.js"></script>
-<script src="scripts/bot-ui.js"></script>
+<script src="scripts/prediction-engine-v3.js"></script>
 <script src="scripts/coupon-engine.js"></script>
 <script src="scripts/coupon-ui.js"></script>
 <script>
@@ -636,8 +633,6 @@ let archiveDatabase = { matches: [] };
 let archiveDatabaseLoadedAt = 0;
 let marketOddsData = { results: [] };
 let matchFeatureData = { features: {} };
-let v2PredictionData = { predictions: {} };
-let v2CommentaryData = { matches: [] };
 let playerInsightData = { matches: {} };
 let matchFeatureDataLoadedAt = 0;
 let bsdHealthData = null;
@@ -2518,7 +2513,6 @@ function getRecentTeamForm(rows, team, limit = 5) {
 }
 
 function diagnoseModel(match) {
-  const rows = getStatsRows(match);
   const model = calculateGoalModel(match, rows);
 
   if (model) {
@@ -2819,231 +2813,34 @@ function renderMatch() {
   if (!match) return;
 
   const markets = getMarkets(match);
-  const modelMarkets = markets.filter(market => !market.isOddsOnly);
   const bookmakerMarkets = markets.filter(market => market.isOddsOnly);
-
-  const coveredModelMarkets = new Map();
-  bookmakerMarkets.forEach(market => {
-    if (!market.model_name) return;
-    const key = normalizeTeam(market.model_name);
-    if (!coveredModelMarkets.has(key)) coveredModelMarkets.set(key, new Set());
-    coveredModelMarkets.get(key).add(market.point === null || market.point === undefined
-      ? "none"
-      : String(Number(market.point)));
-  });
-
-  const modelOnlyMarkets = modelMarkets.flatMap(market => {
-    if ((Number(market.samples) || 0) < 1) return [];
-    const identity = normalizeTeam(market.name);
-    const covered = coveredModelMarkets.get(identity) || new Set();
-    const isPlayerMarket = market.category === "Oyuncu Bahisleri" ||
-      /^player_/.test(String(market.market_key || market.marketKey || ""));
-    const isLineMarket = !isPlayerMarket &&
-      /toplam|corners?|korner|shots?|şut|cards?|kart|fouls?|faul|throw.?ins?|taç|offside|ofsayt|goal.?kicks?|kale vuruş|saves?|kurtarış/i.test(String(market.name || "")) &&
-      !/doğru skor/i.test(String(market.name || ""));
-
-    if (isLineMarket) {
-      const groups = new Map();
-      (market.outcomes || []).forEach(outcome => {
-        const matchLine = String(outcome.name || "").match(/\d+(?:[.,]\d+)?/);
-        if (!matchLine) return;
-        const point = Number(matchLine[0].replace(",", "."));
-        if (!groups.has(String(point))) groups.set(String(point), []);
-        groups.get(String(point)).push({ ...outcome, odds: null });
-      });
-      return [...groups.entries()]
-        .filter(([point]) => !covered.has(point))
-        .map(([point, outcomes]) => ({
-          ...market,
-          point: Number(point),
-          isModelOnly: true,
-          source: (market.source || "Geçmiş istatistik modeli") + " · Gerçek oran henüz yok",
-          outcomes
-        }));
-    }
-
-    if (covered.has("none")) return [];
-    let outcomes = (market.outcomes || []).map(outcome => ({ ...outcome, odds: null }));
-    if (/doğru skor/i.test(String(market.name || ""))) {
-      outcomes = [...outcomes]
-        .sort((a, b) => Number(b.model_probability || 0) - Number(a.model_probability || 0))
-        .slice(0, 12);
-    }
-    return [{
-      ...market,
-      isModelOnly: true,
-      source: (market.source || "Geçmiş istatistik modeli") + " · Gerçek oran henüz yok",
-      outcomes
-    }];
-  });
-
-  // Gerçek sağlayıcı pazarları aynen korunur; oranı bulunmayan tüm doğrulanmış model pazarları da gösterilir.
-  const visibleMarkets = [
-    ...bookmakerMarkets,
-    ...modelOnlyMarkets
-  ];
-
-  const botDecisions = TahminselBotUI.getDecisions(
-    match,
-    modelMarkets,
-    marketOddsData
-  );
-
-  // Bot kararları yalnızca API'nin sunduğu gerçek pazarların seçimlerini işaretlemek için kullanılır.
-  // Bot kararları, API pazarlarının veya seçeneklerinin ekranda görünmesini filtrelemez.
-  const visibleBotDecisions = botDecisions;
-
-  // V2 is evaluated beside the existing bot in shadow mode; it never changes live picks.
-  const v2ShadowMarkets = TahminselBot.joinModelAndOdds(modelMarkets, marketOddsData, match);
-  const v2ShadowResult = TahminselBotV2.analyzeMatchV2(v2ShadowMarkets, {
-    match,
-    now: Date.now()
-  });
-  const v2ShadowRows = v2ShadowResult.candidates.slice(0, 6);
-  const v2ShadowHtml =
-    '<section class="bot-overview-category">' +
-      '<div class="bot-overview-category-title">TAHMİNSEL V2 · GÖLGE TESTİ</div>' +
-      '<div class="bot-overview-reason">V2, mevcut botun kararlarını değiştirmeden aynı maç ve doğrulanmış oran seti üzerinde çalışır.</div>' +
-      '<div class="bot-overview-grid">' +
-        (v2ShadowRows.length
-          ? v2ShadowRows.map(row => {
-              const line = row.line === null ? "" : " · " + row.line;
-              const edge = row.edgePct === null ? "—" : (row.edgePct > 0 ? "+" : "") + row.edgePct + "%";
-              const ev = row.expectedValuePct === null ? "—" : (row.expectedValuePct > 0 ? "+" : "") + row.expectedValuePct + "%";
-              return '<div class="bot-overview-card">' +
-                '<div class="bot-overview-market">' + safe(row.marketName.replace(/^Model · /, "")) + safe(line) + '</div>' +
-                '<div class="bot-overview-final-label">' + (row.actionable ? "V2 DEĞER ADAYI" : "V2 İZLEME") + '</div>' +
-                '<div class="bot-overview-pick">' + safe(row.selection) + '</div>' +
-                '<div class="bot-overview-reason">Olasılık: %' + safe(row.estimatedProbability) +
-                ' · Avantaj: ' + safe(edge) + ' · Beklenen değer: ' + safe(ev) +
-                ' · Güven: ' + safe(row.confidence) + '/100</div>' +
-              '</div>';
-            }).join("")
-          : '<div class="bot-overview-empty">Bu maçta V2 için tam pazar ve yeterli doğrulanmış veri bulunamadı; seçim üretilmedi.</div>') +
-      '</div>' +
-      '<div class="bot-overview-reason">Toplam doğrulanmış aday: ' + safe(v2ShadowResult.candidateCount) +
-      ' · Eşiklerini geçen: ' + safe(v2ShadowResult.actionableCount) + ' · Sürüm: ' + safe(v2ShadowResult.engineVersion) + '</div>' +
-    '</section>';
-
-  const v2IndependentPrediction = v2PredictionData.predictions?.[String(match.id)] || null;
-  const v2IndependentCommentary = (v2CommentaryData.matches || []).find(item =>
-    String(item.matchId) === String(match.id)
-  ) || null;
-  const v2IndependentRows = Array.isArray(v2IndependentCommentary?.commentary)
-    ? v2IndependentCommentary.commentary : [];
-  const v2IndependentCandidates = v2IndependentRows.filter(item =>
-    item.selectionAvailable && Number(item.expectedValuePercent) > 0
-  );
-  const v2IndependentHtml =
-    '<section class="bot-overview-category">' +
-      '<div class="bot-overview-category-title">TAHMİNSEL V2 · BAĞIMSIZ ÇOKLU PAZAR MOTORU</div>' +
-      '<div class="bot-overview-reason">Sürüm: ' + safe(v2PredictionData.version || "—") +
-      ' · Veri: ' + safe(v2PredictionData.generatedAt || "henüz üretilmedi") +
-      ' · Doğrulanmış oranlı aday: ' + safe(v2IndependentCandidates.length) + '</div>' +
-      (v2IndependentPrediction?.status === "estimated"
-        ? '<details class="v2-independent-details"><summary>' +
-          safe(v2IndependentRows.length) + ' pazarın tamamını görüntüle</summary>' +
-          '<div class="bot-overview-grid">' +
-          v2IndependentRows.map(item => {
-            const status = item.selectionAvailable
-              ? "ORANLI ADAY"
-              : item.selectionValidated ? "DOĞRULANDI · ORAN YOK" : "SEÇİM KAPALI";
-            const selection = String(item.marketKey || "").startsWith("total_") ? "ÜST" : "VAR";
-            const odds = item.bookmakerOdds === null ? "Oran yok" : "Oran " + item.bookmakerOdds;
-            const ev = item.expectedValuePercent === null ? "EV —" :
-              "EV " + (item.expectedValuePercent > 0 ? "+" : "") + item.expectedValuePercent + "%";
-            const skill = item.brierSkillVsLeagueBaseline === null
-              ? "Brier skill —" : "Brier skill " + (item.brierSkillVsLeagueBaseline > 0 ? "+" : "") +
-                Number(item.brierSkillVsLeagueBaseline).toFixed(4);
-            return '<article class="bot-overview-card">' +
-              '<div class="bot-overview-market">' + safe(item.market) + '</div>' +
-              '<div class="bot-overview-final-label">' + status + '</div>' +
-              '<div class="bot-overview-pick">%' + safe(item.modelProbability) +
-              (item.selectionAvailable ? ' · ' + selection : '') + '</div>' +
-              '<div class="bot-overview-reason">' + safe(odds) + ' · ' + safe(ev) +
-              '<br>' + safe(item.validationSamples) + ' örnek · ' + safe(skill) + '</div>' +
-              '</article>';
-          }).join("") + '</div></details>'
-        : '<div class="bot-overview-empty">Bu maç için V2 tahmini henüz üretilemedi; yeterli geçmiş veri bekleniyor.</div>') +
-      '<div class="bot-overview-reason">Bu motor mevcut botun seçimlerini değiştirmez. Doğrulama eşiği veya gerçek oranı eksik pazarlar kupon adayı yapılmaz.</div>' +
-    '</section>';
-
-  const playerInsightRef = playerInsightData.matches?.[String(match.id)] || null;
-  const playerInsight = playerInsightRef ? {
-    home: playerInsightRef.homeKey ? playerInsightData.teams?.[playerInsightRef.homeKey] || null : null,
-    away: playerInsightRef.awayKey ? playerInsightData.teams?.[playerInsightRef.awayKey] || null : null,
-    available: playerInsightRef.available === true
-  } : null;
-  const savedMatchReview = (botPerformanceData?.matchReviews || []).find(item => String(item.matchId) === String(match.id));
-  const completedReviewHtml = savedMatchReview
-    ? '<section class="bot-overview-category"><div class="bot-overview-category-title">MAÇ SONU BOT KONTROLÜ · ' + safe(savedMatchReview.finalScore) + '</div>' +
-      (savedMatchReview.picks.length
-        ? '<div class="bot-overview-grid">' + savedMatchReview.picks.map(row => {
-            const state = row.result === "correct" ? "DOĞRU" : row.result === "wrong" ? "YANLIŞ" : "SONUÇ BEKLİYOR";
-            const line = row.point === null || row.point === undefined ? "" : " · " + row.point;
-            return '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(row.market || row.marketKey) + safe(line) + '</div><div class="bot-overview-pick">' + safe(row.selection) + '</div><div class="bot-overview-status">' + state + '</div><div class="bot-overview-reason">' + safe(row.sourceProvider) + (row.bookmaker ? " · " + safe(row.bookmaker) : "") + '</div></div>';
-          }).join("") + '</div>'
-        : '<div class="bot-overview-empty">Bu maç için kayıtlı bot tercihi bulunamadı.</div>') +
-      '</section>'
-    : "";
-  const showPlayerInsights = selectedCategory === "Tümü" || selectedCategory === "Oyuncu";
-  const playerInsightHtml = (() => {
-    if (!showPlayerInsights) return "";
-    if (!playerInsight?.available) {
-      return '<div class="player-insight-empty">OYUNCU SEÇİMİ YOK</div>';
-    }
-    const renderTeam = team => {
-      if (!team) return "";
-      const groups = [
-        ["Gol atabilir", team.goalCandidates || []],
-        ["Asist yapabilir", team.assistCandidates || []],
-        ["Kart görebilir", team.cardCandidates || []]
-      ];
-      return '<section class="player-insight-team"><div class="player-insight-team-title">' + safe(team.team) + '</div>' +
-        groups.map(([heading, players]) =>
-          '<div class="player-insight-group"><b>' + heading + '</b><div class="player-insight-candidates">' +
-          (players.length
-            ? '<div class="player-insight-candidate"><strong>' + safe(players[0].name) + '</strong><span>BOTUN SON SEÇİMİ</span></div>'
-            : '<div class="player-insight-candidate"><strong>SEÇİM YOK</strong></div>') +
-          '</div></div>'
-        ).join("") + '</section>';
-    };
-    return '<section class="player-insight-panel"><div class="player-insight-heading">OYUNCU SON SEÇİMLERİ</div>' +
-      renderTeam(playerInsight.home) + renderTeam(playerInsight.away) + '</section>';
-  })();
-  function botDecisionCategory(decision) {
-    const source = (String(decision.category || "") + " " + String(decision.market || "")).toLocaleLowerCase("tr");
-    if (/player|oyuncu|assists|scorer/.test(source)) return "Oyuncu";
-    if (/corner|korner/.test(source)) return "Korner";
-    if (/throw.?in|throwins|taç|taç atışı/.test(source)) return "Taç";
-    if (/shots?|shots.?on.?target|sot|şut|sut/.test(source)) return "Şut";
-    if (/card|kart|booking/.test(source)) return "Kart";
-    if (/foul|faul/.test(source)) return "Faul";
-    if (/offside|ofsayt/.test(source)) return "Ofsayt";
-    if (/goal.?kick|kale vuruş/.test(source)) return "Kale Vuruşu";
-    if (/save|kurtarış/.test(source)) return "Kurtarış";
-    if (/btts|both.?teams|karşılıklı.?gol|(^|\s)kg(\s|$)/.test(source)) return "KG";
-    if (/goal|gol|score|total|üst|alt/.test(source)) return "Gol";
-    return decision.category || "Diğer";
-  }
-  const botCategoryOrder = ["İY/MS", "Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
-  // Yalnızca modelin gerçek seçim ürettiği pazarlar listeye alınır.
-  const botMarketRows = botDecisions
-    .filter(decision => decision.pick && decision.pick.selection)
-    .map(decision => ({
-      category: botDecisionCategory(decision),
-      market: decision.market || "Bahis pazarı",
-      pick: { selection: decision.pick.selection },
-      point: decision.point ?? decision.pick?.point ?? null
-    }));
-  // Yalnızca bot karar motorunun seçim ürettiği pazarlar gösterilir.
-  const botDecisionGroups = [...new Set([
-    ...botCategoryOrder.filter(category => botMarketRows.some(item => item.category === category)),
-    ...botMarketRows.map(item => item.category).filter(category => !botCategoryOrder.includes(category))
-  ])].map(category => ({
-    category,
-    decisions: botMarketRows.filter(item => item.category === category)
+  const rows = getStatsRows(match);
+  const v3Result = TahminselPredictionV3.analyze(match, rows, bookmakerMarkets, Date.now());
+  const visibleMarkets = bookmakerMarkets;
+  const v3Lookup = new Map();
+  v3Result.tabs.forEach(tab => tab.markets.forEach(market => {
+    market.outcomes.forEach(outcome => {
+      v3Lookup.set([market.marketKey || "", market.market, outcome.selection].join("|"), outcome);
+    });
   }));
+  const v3Html = v3Result.tabs.map(tab => {
+    const tabMarkets = tab.markets;
+    if (!tabMarkets.length) return "";
+    return '<section class="bot-overview-category">' +
+      '<div class="bot-overview-category-title">' + safe(tab.name) + ' · ' + tabMarkets.length + ' PAZAR</div>' +
+      '<div class="bot-overview-grid">' +
+      tabMarkets.map(market => '<article class="bot-overview-card">' +
+        '<div class="bot-overview-market">' + safe(market.market) + '</div>' +
+        market.outcomes.map(outcome => '<div class="bot-overview-reason">' +
+          '<b>' + safe(outcome.selection) + '</b> · ' +
+          (outcome.probability === null ? 'Veri yetersiz' : 'Olasılık %' + safe(outcome.probability)) +
+          (outcome.odds === null ? ' · Oran yok' : ' · Oran ' + safe(outcome.odds)) +
+          (outcome.edge === null ? '' : ' · Avantaj ' + safe(outcome.edge) + '%') +
+          (outcome.expectedValue === null ? '' : ' · EV ' + safe(outcome.expectedValue) + '%') +
+        '</div>').join("") +
+      '</article>').join("") +
+      '</div></section>';
+  }).join("");
   const hasRealOdds = (marketOddsData.results || []).some(result =>
     result.league === match.leagueSlug &&
     normalizeTeam(result.home) === normalizeTeam(match.home) &&
@@ -3052,11 +2849,11 @@ function renderMatch() {
 
   // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
   const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...botDecisionGroups.map(group => group.category), ...(playerInsight?.available ? ["Oyuncu"] : [])])];
-  const priorityCategories = ["Tümü", "İY/MS", "Gol", "KG", "Skor", "Oyuncu", "Takım", "Korner", "Kart", "Şut"];
+  const priorityCategories = ["Tümü", "Genel", "Yeni", "Taraf", "Alt Üst", "Goller", "Korner/Kart", "Skor", "Oyuncu/Özel", "Takım"];
   const categories = [...priorityCategories, ...availableCategories.filter(category => !priorityCategories.includes(category)).sort((a,b) => a.localeCompare(b,"tr"))];
   if (!categories.includes(selectedCategory)) selectedCategory = "Tümü";
   const filtered = selectedCategory === "Tümü" ? visibleMarkets : visibleMarkets.filter(market => (market.category || "Diğer") === selectedCategory);
-  const filteredBotGroups = botDecisionGroups.filter(group => selectedCategory === "Tümü" || group.category === selectedCategory);
+
 
   const rows = getStatsRows(match);
   const model = calculateGoalModel(match, rows);
@@ -3202,25 +2999,20 @@ ${
               <div class="market">
                 <div class="selections">
                   ${(market.outcomes || []).map(outcome => {
-                    const botPick = TahminselBotUI.findPick(visibleBotDecisions, market, outcome);
-                    const analysis = TahminselBotUI.getOutcomeAnalysis(market, outcome);
+                    const analysis = v3Lookup.get([market.market_key || market.marketKey || "", market.name || market.category || "", outcome.name || ""].join("|"));
+                    const probability = analysis?.probability ?? null;
                     return `
-                      <div class="selection ${analysis.grade} ${botPick ? "bot-pick" : ""}">
+                      <div class="selection ${probability !== null ? "grade-green" : "grade-black"}">
                         <div class="selection-name">${safe(market.name || market.category || "Bahis")}${market.bookmaker ? " · " + safe(market.bookmaker) : ""} · ${safe(outcome.name)}</div>
                         <div class="bot-grade-line">
-                          <span class="bot-stars">${analysis.stars}</span>
-                          <b>${analysis.label}</b>
+                          <span class="bot-stars">${probability === null ? "★" : probability >= 70 ? "★★★★★" : probability >= 60 ? "★★★★" : probability >= 50 ? "★★★" : "★★"}</span>
+                          <b>${probability === null ? "VERİ YETERSİZ" : "V3 TAHMİNİ"}</b>
                         </div>
-                        <div class="bot-comment">${safe(analysis.comment)}</div>
-                        ${botPick ? '<div class="bot-pick-label">BOTUN ANA SEÇİMİ</div>' : ""}
+                        <div class="bot-comment">${probability === null ? "Bu bahis için doğrulanmış geçmiş istatistik bulunamadı; olasılık üretilmedi." : "V3 bağımsız geçmiş maç dağılımı: %" + safe(probability) + (analysis?.edge === null || analysis?.edge === undefined ? "" : " · Piyasa farkı " + safe(analysis.edge) + "%")}</div>
                         <div class="odds">
                           ${outcome.odds === null || outcome.odds === undefined ? "Oran yok" : "Oran: " + safe(outcome.odds)}
                         </div>
-                        <div class="prob">
-                          ${outcome.model_probability === null || outcome.model_probability === undefined
-                            ? "Model tahmini yok"
-                            : "Model: " + safe(outcome.model_probability) + "%"}
-                        </div>
+                        <div class="prob">${probability === null ? "Model tahmini yok" : "V3: " + safe(probability) + "%"}</div>
                       </div>
                     `;
                   }).join("")}
@@ -3241,9 +3033,8 @@ ${
 <section class="bot-overview">
   <!-- BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ: tüm tercihleri kategori çatısı altında tut -->
   <div class="bot-overview-heading"><span class="bot-spark">✦</span>BAHİS BOTU TERCİHLERİ</div>
-  ${v2ShadowHtml}
-  ${v2IndependentHtml}
-  ${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + '<div class="bot-overview-final-label">BOTUN SON SEÇİMİ</div><div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div>' + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
+  <div class="bot-overview-reason">Motor ${safe(v3Result.version)} · Geçmiş maç: ${safe(v3Result.historyMatches)} · Analiz edilen pazar: ${safe(v3Result.marketCount)}</div>
+  ${v3Html || '<div class="bot-overview-empty">Bu maçta analiz edilebilir bahis seçeneği bulunamadı.</div>'}
   ${playerInsightHtml}
   ${completedReviewHtml}
 </section>
@@ -3507,18 +3298,6 @@ async function loadData() {
     if (!response.ok) throw new Error("Veri dosyası HTTP " + response.status);
 
     const data = await response.json();
-    const [v2PredictionResponse, v2CommentaryResponse] = await Promise.all([
-      fetch("data/prediction-engine-shadow.json", { cache: "no-cache" }).catch(() => null),
-      fetch("data/prediction-engine-commentary.json", { cache: "no-cache" }).catch(() => null)
-    ]);
-    if (v2PredictionResponse?.ok) {
-      try { v2PredictionData = await v2PredictionResponse.json(); }
-      catch { v2PredictionData = { predictions: {} }; }
-    }
-    if (v2CommentaryResponse?.ok) {
-      try { v2CommentaryData = await v2CommentaryResponse.json(); }
-      catch { v2CommentaryData = { matches: [] }; }
-    }
     // Kupon, performans ve arşiv verileri yalnızca ilgili sekme/ekran açıldığında yüklenir.
 
     // Arşiv ana ekranda indirilmez; Veri Havuzu veya maç ayrıntısında gecikmeli yüklenir.
