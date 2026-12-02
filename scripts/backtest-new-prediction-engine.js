@@ -343,6 +343,8 @@ function run() {
     targetMatches: targetCount,
     estimatedMatches: estimatedCount,
     markets: summary,
+    temporalValidation: result.temporalValidation,
+    leagueCount: Object.keys(result.leagueBreakdown).length,
     output
   }, null, 2));
   return result;
