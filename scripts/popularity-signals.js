@@ -11,7 +11,7 @@ function normalize(value) {
 }
 function providerName(value) {
   const p = normalize(value);
-  for (const allowed of ALLOWED_PROVIDERS) if (p.includes(allowed)) return allowed;
+  for (const allowed of ALLOWED_PROVIDERS) if (p === allowed || p.startsWith(allowed)) return allowed;
   return null;
 }
 function isTargetMarket(market, selection) {

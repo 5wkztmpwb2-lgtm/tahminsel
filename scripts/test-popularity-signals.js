@@ -22,6 +22,7 @@ const index = signals.buildIndex({sources:[
 ]},now);
 const rows=index.get("arsenal|chelsea");
 assert.equal(rows.length,3,"Yalnızca izinli ve güncel kaynaklar alınmalı.");
+assert.equal(signals.providerName("NotNesineMirror"),null,"İsim içinde sağlayıcı adı geçen ilgisiz kaynak kabul edilmemeli.");
 assert.deepEqual(rows.map(x=>x.provider).sort(),["bilyoner","misli","nesine"]);
 const candidate={matchId:"a",home:"Arsenal",away:"Chelsea",type:"both_halves_btts",selection:"Var/Var",probability:.64,expectedValue:.08};
 const annotated=signals.annotateCandidates([candidate],index)[0];
