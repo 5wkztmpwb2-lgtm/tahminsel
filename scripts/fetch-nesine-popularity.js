@@ -40,5 +40,7 @@ async function main() {
 
 main().catch(error => {
   console.error("Nesine popülerlik verisi alınamadı:", error.message);
-  process.exitCode = 1;
+  fs.mkdirSync(DATA, { recursive: true });
+  fs.writeFileSync(OUTPUT, JSON.stringify({ source: "Nesine Popüler Kuponlar", updatedAt: new Date().toISOString(), fetchedAt: new Date().toISOString(), matches: [], error: error.message }, null, 2) + "\\n");
+  console.warn("Eski popülerlik verisi kullanılmaması için boş veri kaydedildi.");
 });
