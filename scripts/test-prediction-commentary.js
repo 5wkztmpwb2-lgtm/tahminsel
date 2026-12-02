@@ -80,6 +80,29 @@ assert.equal(result.commentary.find(x => x.marketKey === "total_goals_h1_2_plus"
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h1_5_plus").bookmakerOdds, null);
 assert.equal(Commentary.explainMatch({ status: "insufficient_data" }).status, "insufficient_data");
 
+const shotsOdds = Commentary.assessOne(prediction, "total_shots_20_plus", [
+  { key: "total_shots", name: "Toplam Şut", bookmaker: "Nesine",
+    outcomes: [{ name: "Üst", point: 19.5, price: 1.7, bookmaker: "Nesine" }] }
+]);
+assert.equal(shotsOdds.bookmakerOdds, 1.7);
+assert.equal(shotsOdds.selection, "over");
+assert.equal(shotsOdds.bookmaker, "Nesine");
+assert.equal(shotsOdds.valueCandidate, true);
+
+const homeHalfGoal = Commentary.assessOne(prediction, "home_scores_h1", [
+  { key: "alternate_totals", name: "Ev Sahibi 1. Yarı Altı/Üstü 0.5",
+    outcomes: [{ name: "Üst", point: 0.5, price: 1.5 }] }
+]);
+assert.equal(homeHalfGoal.bookmakerOdds, 1.5,
+  "Ev sahibinin ilk yarı gol pazarı Üst 0.5 çizgisiyle eşleşmeli.");
+assert.equal(homeHalfGoal.selection, "over");
+
+const staleOdds = Commentary.assessOne(prediction, "total_shots_20_plus", [
+  { key: "total_shots", name: "Toplam Şut", updatedAt: "2020-01-01T00:00:00.000Z",
+    outcomes: [{ name: "Üst", point: 19.5, price: 1.7 }] }
+]);
+assert.equal(staleOdds.bookmakerOdds, null, "24 saatten eski oran seçim için kullanılamamalı.");
+
  // Repeated provider market keys must be resolved by the requested line, not the first market.
 const repeatedTotals = [
   { key: "alternate_totals", name: "over_under_15", outcomes: [{ name: "Üst", point: 1.5, price: 1.2 }] },
