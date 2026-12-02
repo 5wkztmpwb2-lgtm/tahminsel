@@ -121,6 +121,10 @@ function audit(latestData, leagueData, now = Date.now()) {
       : /honduras/.test(sourceHint) ? "Honduras"
       : /guatemala|guastatoya|xelaju|deportivo.?mixco/.test(sourceHint) ? "Guatemala"
       : /costa.?rica|cartagines|alajuelense|saprissa|herediano|guanacasteca/.test(sourceHint) ? "Kosta Rika"
+      : /nikaragua|nicaragua|unan managua|real esteli|diriangen/.test(sourceHint) ? "Nikaragua"
+      : /myanmar|ispe|shan utd/.test(sourceHint) ? "Myanmar"
+      : /lubnan|lebanon|al ansar|jwaaya/.test(sourceHint) ? "Lübnan"
+      : /irak|iraq|al jawiya|zakho/.test(sourceHint) ? "Irak"
       : null;
     const rawCountry = meta?.country || match.country || match.countryName || expectedCountry;
     const actualCountry = /^futbol[- ]genel$/i.test(String(rawCountry || "").trim())
