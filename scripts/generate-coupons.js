@@ -137,7 +137,7 @@ const diagnostic = {
     if (type) counts[type] = (counts[type] || 0) + 1;
     return counts;
   }, {}),
-  nesinePopularVarVarMatches: popularityIndex.size,\n  modelBothHalvesRows: modelRows.filter(row => /both.?halves.?btts|her iki yari/i.test(String(row.marketKey || "") + " " + String(row.market || ""))).map(row => ({
+  nesinePopularityLookupKeys: popularityIndex.size,\n  modelBothHalvesRows: modelRows.filter(row => /both.?halves.?btts|her iki yari/i.test(String(row.marketKey || "") + " " + String(row.market || ""))).map(row => ({
     match: String(row.home || "") + " - " + String(row.away || ""),
     market: row.market, marketKey: row.marketKey, selection: row.selection,
     probability: row.probability, odds: row.odds ?? null, provider: row.sourceProvider || null
