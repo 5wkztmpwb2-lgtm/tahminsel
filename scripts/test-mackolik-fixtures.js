@@ -43,6 +43,23 @@ const uefaEuropa=resolveLeague({country:"UEFA Avrupa Ligi",mackolikLeague:"Lig A
  {slug:"uefa.europa",country:"Avrupa",name:"Avrupa Ligi"}
 ]);
 assert.equal(uefaEuropa.slug,"uefa.europa","UEFA Avrupa Ligi lig aşaması eşleşmeli.");
+const catalog=[
+ {slug:"uefa.youth",country:"Avrupa",name:"UEFA Gençlik Ligi"},
+ {slug:"afc.champions.elite",country:"Asya",name:"AFC Şampiyonlar Ligi Elite"},
+ {slug:"afc.champions2",country:"Asya",name:"AFC Şampiyonlar Ligi 2"},
+ {slug:"fifa.u17",country:"Uluslararası",name:"Dünya Kupası U17"},
+ {slug:"ukr.1",country:"Ukrayna",name:"Premier Lig"},
+ {slug:"srb.1",country:"Sırbistan",name:"Süper Lig"},
+ {slug:"eng.trophy",country:"İngiltere",name:"EFL Trophy"}
+];
+assert.equal(resolveLeague({country:"UEFA Gençlik Ligi",mackolikLeague:"3.Tur"},catalog).slug,"uefa.youth");
+assert.equal(resolveLeague({country:"UEFA Gençlik Ligi",mackolikLeague:"Lig Aşaması"},catalog).slug,"uefa.youth");
+assert.equal(resolveLeague({country:"AFC Şampiyonlar Ligi Elite",mackolikLeague:"Doğu Grubu"},catalog).slug,"afc.champions.elite");
+assert.equal(resolveLeague({country:"AFC Şampiyonlar Ligi 2",mackolikLeague:"Grup A"},catalog).slug,"afc.champions2");
+assert.equal(resolveLeague({country:"Dünya Kupası U17",mackolikLeague:"Grup B"},catalog).slug,"fifa.u17");
+assert.equal(resolveLeague({country:"Ukrayna",mackolikLeague:"Premier Lig"},catalog).slug,"ukr.1");
+assert.equal(resolveLeague({country:"Sırbistan",mackolikLeague:"Süper Lig"},catalog).slug,"srb.1");
+assert.equal(resolveLeague({country:"İngiltere",mackolikLeague:"EFL Trophy Kuzey Grup G"},catalog).slug,"eng.trophy");
 
 
 assert.equal(parseLivedata({m:[row(),["short"]]}).length,1);

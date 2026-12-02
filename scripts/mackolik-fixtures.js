@@ -98,7 +98,7 @@ const LEAGUE_ALIASES={
  "bel.1":["proleague","jupilerproleague"],
  "nor.1":["eliteserien"],"den.1":["superliga","danishsuperliga"],
  "sco.1":["premiership","scottishpremiership"],"sco.2":["championship"],
- "usa.1":["mls"],"chn.1":["chinasuperleague"]
+ "usa.1":["mls"],"chn.1":["chinasuperleague"],"eng.trophy":["efltrophy"]
 };
 function resolveLeague(match,leagues){
  const rawCountry=normalize(match.country),country=normalizeCountry(match.country),name=normalize(match.mackolikLeague);
@@ -111,7 +111,11 @@ function resolveLeague(match,leagues){
   "uefaeuropaleaguephase":"uefa.europa",
   "uefaeuropaconferenceleague":"uefa.europa.conf",
   "uefakonferansligi":"uefa.europa.conf",
-  "uefaeuropaconferenceleaguephase":"uefa.europa.conf"
+  "uefaeuropaconferenceleaguephase":"uefa.europa.conf",
+  "uefagenclikligi":"uefa.youth",
+  "afcsampiyonlarligielite":"afc.champions.elite",
+  "afcsampiyonlarligi2":"afc.champions2",
+  "dunyakupasiu17":"fifa.u17"
  })[rawCountry];
  if(competitionSlug){
   const competition=(leagues||[]).find(item=>item.slug===competitionSlug);
@@ -120,7 +124,7 @@ function resolveLeague(match,leagues){
  if(!name)return null;
  const exact=(leagues||[]).find(item=>normalizeCountry(item.country)===country&&(normalize(item.name)===name||normalize(item.league)===name));
  if(exact)return exact;
- return (leagues||[]).find(item=>normalize(item.country)===country&&(LEAGUE_ALIASES[item.slug]||[]).includes(name))||null;
+ return (leagues||[]).find(item=>normalizeCountry(item.country)===country&&(LEAGUE_ALIASES[item.slug]||[]).some(alias=>name===alias||(alias.length>=7&&name.includes(alias))))||null;
 }
 function deduplicateMatchesById(rows){
  const result=[],positions=new Map();
