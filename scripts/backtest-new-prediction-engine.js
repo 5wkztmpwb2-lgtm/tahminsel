@@ -352,4 +352,13 @@ function run() {
 
 if (require.main === module) run();
 
-module.exports = { outcome, addScore, summarizeScores, run };
+module.exports = {
+  outcome,
+  addScore,
+  summarizeScores,
+  fitPlatt,
+  evaluateCalibrated,
+  temporalValidation,
+  leagueBreakdown,
+  run
+};
