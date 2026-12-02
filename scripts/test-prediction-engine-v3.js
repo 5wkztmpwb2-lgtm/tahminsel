@@ -37,7 +37,10 @@ for (let i = 0; i < 8; i++) {
     home_goal_kicks: 9, away_goal_kicks: 8
   });
 }
-const match = { id: "test-1", home: "Alpha", away: "Beta", date: "2026-11-01" };
+const sameDayEarlier = { ...rows[0], date: "2026-11-01", kickoff: "2026-11-01T10:00:00Z" };
+const sameDayLater = { ...rows[1], date: "2026-11-01", kickoff: "2026-11-01T20:00:00Z" };
+rows.push(sameDayEarlier, sameDayLater);
+const match = { id: "test-1", home: "Alpha", away: "Beta", date: "2026-11-01", kickoff: "2026-11-01T18:00:00Z" };
 const markets = [
   { name: "Maç Sonucu", market_key: "h2h_3_way", isOddsOnly: true, outcomes: [
     { name: "Ev Sahibi", odds: 2.1 }, { name: "Beraberlik", odds: 3.2 }, { name: "Deplasman", odds: 3.5 }
@@ -86,18 +89,33 @@ const markets = [
   ]},
   { name: "İlk Yarı Doğru Skor", market_key: "correct_score_h1", outcomes: [
     { name: "1-0" }, { name: "0-0" }, { name: "Diğer" }
+  ]},
+  { name: "Maç Toplam Kart", market_key: "alternate_totals_cards", point: 3.5, outcomes: [
+    { name: "Üst 3.5" }, { name: "Alt 3.5" }
+  ]},
+  { name: "İlk Yarı Korner", market_key: "first_half_corners", point: 4.5, outcomes: [
+    { name: "Üst 4.5" }, { name: "Alt 4.5" }
+  ]},
+  { name: "İsabetli Şut", market_key: "shots_on_target", point: 7.5, outcomes: [
+    { name: "Üst 7.5" }, { name: "Alt 7.5" }
   ]}
 ];
 const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
 assert.equal(result.version, "3.0.0");
 assert.equal(result.tabs.length, 9);
-assert.equal(result.historyMatches, 16);
-assert.equal(result.marketCount, 16);
+assert.equal(result.historyMatches, 17, "Aynı gün maç öncesi biten kayıt dahil edilmeli, maçtan sonra biten kayıt dışarıda kalmalı.");
+assert.equal(result.marketCount, 19);
 const byTab = Object.fromEntries(result.tabs.map(tab => [tab.name, tab.markets]));
 assert.equal(byTab["Taraf"].length, 2);
 assert.equal(byTab["Alt Üst"].length, 2);
 assert.equal(byTab["Goller"].length, 6);
-assert.equal(byTab["Korner/Kart"].length, 1);
+assert.equal(byTab["Korner/Kart"].length, 3);
+assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_cards").outcomes.every(o => o.probability !== null),
+  "Toplam kart olasılığı sarı ve kırmızı kart bileşenlerinden hesaplanmalı.");
+assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "first_half_corners").outcomes.every(o => o.probability !== null),
+  "İlk yarı korner pazarı ilk yarı istatistiklerini kullanmalı.");
+assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "shots_on_target").outcomes.every(o => o.probability !== null),
+  "İsabetli şut pazarı toplam şutla karıştırılmamalı.");
 assert.equal(byTab["Takım"].length, 1);
 assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
