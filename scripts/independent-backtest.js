@@ -15,34 +15,38 @@ const normalize = value => String(value || "").trim().toLowerCase()
 function resultFor(marketKey, selection, score) {
   const fhHome = score.htHomeGoals;
   const fhAway = score.htAwayGoals;
-  const shHome = score.homeGoals - fhHome;
-  const shAway = score.awayGoals - fhAway;
+  const hasHalfTimeScore = Number.isInteger(fhHome) && Number.isInteger(fhAway);
+  const shHome = hasHalfTimeScore ? score.homeGoals - fhHome : null;
+  const shAway = hasHalfTimeScore ? score.awayGoals - fhAway : null;
   const key = String(marketKey || "");
   const pick = normalize(selection);
   const yes = ["var", "yes", "evet", "over", "üst", "ust"].includes(pick);
   const no = ["yok", "no", "hayır", "hayir", "under", "alt"].includes(pick);
 
-  const goalMarketKeys = new Set([
-    "btts", "btts_h1", "btts_h2", "both_halves_btts",
-    "total_goals_over_15", "total_goals_over_25", "total_goals_over_35",
-    "total_goals_over_45", "total_goals_over_55",
-    "first_half_total_goals_over_05","first_half_total_goals_over_15","first_half_total_goals_over_25",
-    "second_half_total_goals_over_05","second_half_total_goals_over_15","second_half_total_goals_over_25",
-    "first_half_home_goal", "first_half_away_goal", "totals",
-    "alternate_totals", "six_plus_goals", "total_goals_6_plus"
+  const fullTimeGoalMarketKeys = new Set([
+    "btts", "total_goals_over_15", "total_goals_over_25", "total_goals_over_35",
+    "total_goals_over_45", "total_goals_over_55", "totals", "alternate_totals",
+    "six_plus_goals", "total_goals_6_plus"
   ]);
-  if (goalMarketKeys.has(key)) {
-    if ([score.homeGoals, score.awayGoals, fhHome, fhAway].some(v => !Number.isInteger(v) || v < 0)) return null;
-    if (score.homeGoals < fhHome || score.awayGoals < fhAway) return null;
-  }
+  const halfTimeGoalMarketKeys = new Set([
+    "btts_h1", "btts_h2", "both_halves_btts", "first_half_home_goal", "first_half_away_goal",
+    "first_half_total_goals_over_05", "first_half_total_goals_over_15", "first_half_total_goals_over_25",
+    "second_half_total_goals_over_05", "second_half_total_goals_over_15", "second_half_total_goals_over_25"
+  ]);
+  if ((fullTimeGoalMarketKeys.has(key) || halfTimeGoalMarketKeys.has(key)) &&
+      (!Number.isInteger(score.homeGoals) || score.homeGoals < 0 ||
+       !Number.isInteger(score.awayGoals) || score.awayGoals < 0)) return null;
+  if (halfTimeGoalMarketKeys.has(key) && !hasHalfTimeScore) return null;
+  if (hasHalfTimeScore && (score.homeGoals < fhHome || score.awayGoals < fhAway)) return null;
 
   const actual = {
     btts: score.homeGoals > 0 && score.awayGoals > 0,
-    btts_h1: fhHome > 0 && fhAway > 0,
-    btts_h2: shHome > 0 && shAway > 0,
-    both_halves_btts: fhHome > 0 && fhAway > 0 && shHome > 0 && shAway > 0,
-    first_half_home_goal: fhHome > 0,
-    first_half_away_goal: fhAway > 0
+    btts_h1: hasHalfTimeScore ? fhHome > 0 && fhAway > 0 : null,
+    btts_h2: hasHalfTimeScore ? shHome > 0 && shAway > 0 : null,
+    both_halves_btts: hasHalfTimeScore
+      ? fhHome > 0 && fhAway > 0 && shHome > 0 && shAway > 0 : null,
+    first_half_home_goal: hasHalfTimeScore ? fhHome > 0 : null,
+    first_half_away_goal: hasHalfTimeScore ? fhAway > 0 : null
   };
 
   const totalCorners = score.homeCorners !== null && score.awayCorners !== null ? score.homeCorners + score.awayCorners : null;
@@ -60,8 +64,8 @@ function resultFor(marketKey, selection, score) {
   const totalThrowIns = score.homeThrowIns !== null && score.awayThrowIns !== null ? score.homeThrowIns + score.awayThrowIns : null;
   const totalCards = totalYellow !== null && totalRed !== null ? totalYellow + totalRed : null;
   const totalGoals = score.homeGoals + score.awayGoals;
-  const firstHalfGoals = score.htHomeGoals + score.htAwayGoals;
-  const secondHalfGoals = totalGoals - firstHalfGoals;
+  const firstHalfGoals = hasHalfTimeScore ? fhHome + fhAway : null;
+  const secondHalfGoals = hasHalfTimeScore ? totalGoals - firstHalfGoals : null;
   const statLines = {
     first_half_total_goals_over_05: [firstHalfGoals, 0.5], first_half_total_goals_over_15: [firstHalfGoals, 1.5],
     first_half_total_goals_over_25: [firstHalfGoals, 2.5],
