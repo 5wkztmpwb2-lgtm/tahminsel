@@ -18,7 +18,7 @@
       if(!Array.isArray(database.stats_history[match.leagueSlug])) tasks.push(fetch("data/stats-history/"+encodeURIComponent(slug)+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data && Array.isArray(data.rows))database.stats_history[match.leagueSlug]=data.rows;}));
     }
     if(!archiveDatabaseLoadedAt || Date.now()-archiveDatabaseLoadedAt>=15*60*1000) tasks.push(ensureArchive().catch(error=>console.warn("Arşiv ayrıntısı yüklenemedi.",error)));
-    if(!matchFeatureDataLoadedAt || Date.now()-matchFeatureDataLoadedAt>=6*60*60*1000) tasks.push(fetch("data/match-features.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){matchFeatureData=data;matchFeatureDataLoadedAt=Date.now();}}));
+    // V3 tahmin motoru doğrudan küçük lig geçmişi dosyalarını kullanır; 42 MB'lık eski özellik paketi indirilmez.
     if(!playerInsightData.loadedAt || Date.now()-playerInsightData.loadedAt>=6*60*60*1000) tasks.push(fetch("data/player-insights.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){playerInsightData=data;playerInsightData.loadedAt=Date.now();}}));
     await Promise.allSettled(tasks);
   }
