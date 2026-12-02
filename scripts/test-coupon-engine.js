@@ -150,6 +150,21 @@ assert.equal(simulated.status,"settled");
 const settled=engine.settleByReturn(coupon,200,1200);
 assert.equal(settled.outcome,"won");
 assert.equal(settled.net,1000);
+assert.equal(coupon.played,true,"Yeni kuponlar otomatik oynanmış kabul edilmeli.");
+assert.equal(coupon.stakeAmount,1000,"Her kuponun simülasyon bahsi 1.000 TL olmalı.");
+const autoSettled=engine.settleFromPickResults(coupon,{[coupon.picks[0].matchId]:"correct",m2:"correct"});
+assert.equal(autoSettled.stakeAmount,1000);
+assert.equal(autoSettled.played,true);
+assert.ok(Number.isFinite(autoSettled.returnAmount));
+const diversifiedCandidates = engine.collectCandidates([match,{...match,id:"m2",home:"Home 2",away:"Away 2"}], m => [
+  decision("Model · İY/MS","halftime_fulltime","1/1",.7,2.0),
+  decision("Model · İlk Yarı Karşılıklı Gol","btts_h1","Var",.68,2.1),
+  decision("Model · Her İki Yarı Karşılıklı Gol","both_halves_btts","Var/Var",.45,2.8)
+]);
+const diversifiedCoupons=engine.generateDailyCoupons(diversifiedCandidates,"2026-12-02");
+assert.ok(diversifiedCoupons.length>=2,"Kupon motoru farklı stratejilerle birden fazla kupon üretmeli.");
+assert.ok(diversifiedCoupons.every(item=>item.played && item.stakeAmount===1000));
+
 assert.equal(engine.settleByReturn(coupon,200,200).outcome,"lost");
 const store={coupons:[{date:"2026-11-30",status:"settled"},{date:"2026-11-30",status:"ready"}],archive:[]};
 engine.archivePreviousMonths(store,new Date("2026-12-01T00:00:00Z"));
