@@ -38,6 +38,42 @@
     const selection = normalize(decision?.pick?.selection || decision?.selection || "");
     const point = Number(decision?.point ?? decision?.pick?.point);
     const source = key + " " + market;
+    const compactKey = key.replace(/\s+/g, "_");
+    const v2Types = {
+      btts_h2: "second_half_btts",
+      home_scores_h1: "first_half_goal_1_2",
+      away_scores_h1: "first_half_goal_1_2",
+      home_scores_h2: "second_half_team_goal",
+      away_scores_h2: "second_half_team_goal",
+      total_goals_h1_1_plus: "first_half_total_goals",
+      total_goals_h1_2_plus: "first_half_total_goals",
+      total_goals_h1_3_plus: "first_half_total_goals",
+      total_goals_h2_1_plus: "second_half_total_goals",
+      total_goals_h2_2_plus: "second_half_total_goals",
+      total_goals_h2_3_plus: "second_half_total_goals",
+      total_corners_9_plus: "total_corners",
+      total_corners_10_plus: "total_corners",
+      total_corners_12_plus: "total_corners",
+      total_corners_h1_5_plus: "total_corners",
+      total_corners_h1_7_plus: "total_corners",
+      total_corners_h2_5_plus: "total_corners",
+      total_corners_h2_7_plus: "total_corners",
+      total_yellow_cards_4_plus: "total_yellow_cards",
+      total_yellow_cards_5_plus: "total_yellow_cards",
+      total_red_cards_1_plus: "total_red_cards",
+      total_shots_20_plus: "total_shots",
+      total_shots_22_plus: "total_shots",
+      total_shots_on_target_8_plus: "shots_on_target",
+      total_fouls_23_plus: "total_fouls",
+      total_fouls_25_plus: "total_fouls",
+      total_offsides_3_plus: "total_offsides",
+      total_offsides_4_plus: "total_offsides",
+      total_throw_ins_35_plus: "total_throw_ins",
+      total_throw_ins_40_plus: "total_throw_ins",
+      total_goal_kicks_20_plus: "total_goal_kicks",
+      total_goal_kicks_22_plus: "total_goal_kicks"
+    };
+    if (v2Types[compactKey]) return v2Types[compactKey];
 
     if (
       key === "halftime fulltime" ||
@@ -88,7 +124,20 @@
       first_half_other: "İlk yarı diğer (skor)",
       both_halves_btts: "Her iki yarıda KG var",
       first_half_goal_1_2: "İlk yarı gol var 1 & 2",
-      over_six_goals: "+6 gol"
+      over_six_goals: "+6 gol",
+      second_half_btts: "İkinci yarı KG var",
+      second_half_team_goal: "İkinci yarı takım golü",
+      first_half_total_goals: "İlk yarı toplam gol",
+      second_half_total_goals: "İkinci yarı toplam gol",
+      total_corners: "Toplam korner",
+      total_yellow_cards: "Toplam sarı kart",
+      total_red_cards: "Toplam kırmızı kart",
+      total_shots: "Toplam şut",
+      shots_on_target: "İsabetli şut",
+      total_fouls: "Toplam faul",
+      total_offsides: "Toplam ofsayt",
+      total_throw_ins: "Toplam taç",
+      total_goal_kicks: "Toplam kale vuruşu"
     })[type] || "Bahis";
   }
 
@@ -103,6 +152,12 @@
     if (type === "both_halves_btts") {
       return /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
     }
+    if (type === "second_half_btts") return /^(var|yes|evet)$/.test(selection);
+    if ([
+      "second_half_team_goal", "first_half_total_goals", "second_half_total_goals",
+      "total_corners", "total_yellow_cards", "total_red_cards", "total_shots",
+      "shots_on_target", "total_fouls", "total_offsides", "total_throw_ins", "total_goal_kicks"
+    ].includes(type)) return /^(ust|over)(\s|$)/.test(selection);
     if (type === "first_half_btts" || type === "first_half_goal_1_2") {
       return /^(var|yes|evet)$/.test(selection) || /^(ust|over)(\s|$)/.test(selection);
     }
