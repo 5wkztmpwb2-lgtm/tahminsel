@@ -1,6 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const { normalizeMarket, toBookmakers, getAllPaginatedRows } = require("./bsd-market-odds.js");
+const BetRules = require("./bet-market-rules.js");
 const match = { home: "Inter", away: "Milan" };
 
 const cases = [
@@ -53,6 +54,18 @@ for (const [row, expectedName, expectedKey] of expandedCases) {
   assert.ok(normalized, "Yeni pazar tanınmalı: " + JSON.stringify(row));
   assert.equal(normalized.name, expectedName);
   assert.equal(normalized.key, expectedKey);
+}
+
+// Every parser key must resolve to a semantic rule, except deliberately unsupported
+// markets whose names are preserved but must not be guessed by the prediction engine.
+for (const [row, , expectedKey] of expandedCases) {
+  const normalized = normalizeMarket(row, match);
+  const rule = BetRules.identifyMarket({ key: normalized.key, name: normalized.marketName });
+  if (["draw_no_bet", "clean_sheet", "win_to_nil"].includes(expectedKey)) {
+    assert.equal(rule, null, "Belirsiz özel pazar otomatik eşlenmemeli: " + expectedKey);
+  } else {
+    assert.ok(rule, "Ayrıştırıcı anahtarı anlam sözlüğünde tanımlı olmalı: " + expectedKey);
+  }
 }
 
 const zeroDrawHtft = normalizeMarket({market:"Half Time Full Time",outcome:"Home/0"},match);
