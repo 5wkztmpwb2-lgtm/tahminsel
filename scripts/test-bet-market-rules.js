@@ -34,3 +34,23 @@ assert.equal(
   "2"
 );
 console.log("bet-market-rules regression tests: PASS");
+
+const audit = rules.auditMarkets([
+  { key: "h2h_3_way", name: "Maç Sonucu", outcomes: [{name:"1"},{name:"X"},{name:"2"}] },
+  { key: "btts", name: "Karşılıklı Gol", outcomes: [{name:"Var"},{name:"Yok"}] },
+  { key: "alternate_totals_corners", name: "Toplam Korner", outcomes: [{name:"2.5 Üst"},{name:"2.5 Alt"}] },
+  { key: "provider_unknown_999", name: "Tanımsız özel pazar", outcomes: [{name:"Evet"}] }
+], match);
+assert.equal(audit.total, 4);
+assert.equal(audit.recognizedCount, 3);
+assert.equal(audit.unrecognizedCount, 1);
+assert.equal(audit.unrecognized[0].ruleKey, null);
+assert.equal(
+  rules.explainMarket({name:"Karşılıklı Gol"}, "Var", match).selection,
+  "yes"
+);
+assert.equal(
+  rules.explainMarket({name:"Tanımsız özel pazar"}, "Evet", match).recognized,
+  false
+);
+console.log("market audit and safe explanation tests: PASS");
