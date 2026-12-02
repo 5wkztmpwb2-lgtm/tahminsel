@@ -22,9 +22,9 @@ const ALIASES = {
   btts_h1: ["btts_h1", "first_half_btts", "ilk yari karsilikli gol"],
   btts_h2: ["btts_h2", "second_half_btts", "ikinci yari karsilikli gol"],
   both_halves_btts: ["both_halves_btts", "her iki yarida karsilikli gol"],
-  home_scores_h1: ["home_scores_h1", "first_half_home_goal", "ilk yari ev sahibi golu"],
-  away_scores_h1: ["away_scores_h1", "first_half_away_goal", "ilk yari deplasman golu"],
-  total_goals_6_plus: ["total_goals_6_plus", "over_5_5", "+6 gol", "6+ gol"]
+  home_scores_h1: ["home_scores_h1", "first_half_home_goal", "first_half_home_total_goals", "ilk yari ev sahibi golu"],
+  away_scores_h1: ["away_scores_h1", "first_half_away_goal", "first_half_away_total_goals", "ilk yari deplasman golu"],
+  total_goals_6_plus: ["total_goals_6_plus", "over_5_5", "alternate_totals", "+6 gol", "6+ gol"]
 };
 function norm(value) {
   return String(value || "").toLocaleLowerCase("tr").normalize("NFD")
@@ -49,7 +49,7 @@ function assessOne(prediction, key, markets) {
   if (!Number.isFinite(rawProbability)) return null;
   const probability = Math.max(0, Math.min(1, rawProbability > 1 ? rawProbability / 100 : rawProbability));
   const market = findOddsMarket(markets, key);
-  const selection = key === "total_goals_6_plus" ? "over" : "yes";
+  const selection = ["total_goals_6_plus", "home_scores_h1", "away_scores_h1"].includes(key) ? "over" : "yes";
   const outcome = findOutcome(market, selection) ||
     (market?.outcomes || []).find(o => {
       const n = norm(o.name || o.selection || o.label);
