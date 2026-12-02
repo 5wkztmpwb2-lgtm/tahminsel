@@ -11,8 +11,21 @@ const MARKETS = [
   "home_scores_h1",
   "away_scores_h1",
   "total_goals_6_plus",
+  "total_goals_h1_1_plus",
+  "total_goals_h1_2_plus",
+  "total_goals_h1_3_plus",
+  "total_goals_h2_1_plus",
+  "total_goals_h2_2_plus",
+  "total_goals_h2_3_plus",
+  "home_scores_h2",
+  "away_scores_h2",
   "total_corners_9_plus",
   "total_corners_10_plus",
+  "total_corners_12_plus",
+  "total_corners_h1_5_plus",
+  "total_corners_h1_7_plus",
+  "total_corners_h2_5_plus",
+  "total_corners_h2_7_plus",
   "total_yellow_cards_4_plus",
   "total_yellow_cards_5_plus",
   "total_red_cards_1_plus",
@@ -214,6 +227,14 @@ function estimateMatch(features) {
     const pAwayFirst = sumWhere(firstMatrix, (_, a) => a > 0);
     const pBttsFirst = sumWhere(firstMatrix, (h, a) => h > 0 && a > 0);
     const pBttsSecond = sumWhere(secondMatrix, (h, a) => h > 0 && a > 0);
+    markets.total_goals_h1_1_plus = sumWhere(firstMatrix, (h, a) => h + a >= 1);
+    markets.total_goals_h1_2_plus = sumWhere(firstMatrix, (h, a) => h + a >= 2);
+    markets.total_goals_h1_3_plus = sumWhere(firstMatrix, (h, a) => h + a >= 3);
+    markets.total_goals_h2_1_plus = sumWhere(secondMatrix, (h, a) => h + a >= 1);
+    markets.total_goals_h2_2_plus = sumWhere(secondMatrix, (h, a) => h + a >= 2);
+    markets.total_goals_h2_3_plus = sumWhere(secondMatrix, (h, a) => h + a >= 3);
+    markets.home_scores_h2 = sumWhere(secondMatrix, h => h > 0);
+    markets.away_scores_h2 = sumWhere(secondMatrix, (_, a) => a > 0);
     markets.btts_h1 = pBttsFirst;
     markets.btts_h2 = pBttsSecond;
     markets.both_halves_btts = pBttsFirst * pBttsSecond;
@@ -255,8 +276,20 @@ function estimateMatch(features) {
     {
       fields: ["cornersFor", "cornersAgainst", "cornersFor", "cornersAgainst"],
       baseline: league.totalCorners,
-      outputs: [["total_corners_9_plus", 9], ["total_corners_10_plus", 10]],
+      outputs: [["total_corners_9_plus", 9], ["total_corners_10_plus", 10], ["total_corners_12_plus", 12]],
       stat: "corners"
+    },
+    {
+      fields: ["corners1For", "corners1Against", "corners1For", "corners1Against"],
+      baseline: league.totalCornersFirstHalf,
+      outputs: [["total_corners_h1_5_plus", 5], ["total_corners_h1_7_plus", 7]],
+      stat: "firstHalfCorners"
+    },
+    {
+      fields: ["corners2For", "corners2Against", "corners2For", "corners2Against"],
+      baseline: league.totalCornersSecondHalf,
+      outputs: [["total_corners_h2_5_plus", 5], ["total_corners_h2_7_plus", 7]],
+      stat: "secondHalfCorners"
     },
     {
       fields: ["yellow", "yellowAgainst", "yellow", "yellowAgainst"],
