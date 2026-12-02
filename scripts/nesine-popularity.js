@@ -46,7 +46,7 @@ function buildIndex(payload) {
       (numeric(b.sharePercent ?? b.percentage ?? b.popularityPercent) ?? -1) -
       (numeric(a.sharePercent ?? a.percentage ?? a.popularityPercent) ?? -1)
     )[0];
-    index.set(key, {
+    const value = {
       source: "Nesine",
       market: "Her iki yarıda karşılıklı gol",
       selection: "Var/Var",
@@ -54,7 +54,10 @@ function buildIndex(payload) {
       playedCount: numeric(best.playedCount ?? best.count),
       sharePercent: numeric(best.sharePercent ?? best.percentage ?? best.popularityPercent),
       updatedAt: best.updatedAt || match.updatedAt || payload?.updatedAt || null
-    });
+    };
+    index.set(key, value);
+    const teamsKey = "teams:" + normalize(match.home || match.homeTeam) + "|" + normalize(match.away || match.awayTeam);
+    if (teamsKey !== "teams:|") index.set(teamsKey, value);
   }
   return index;
 }
