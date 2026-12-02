@@ -127,6 +127,8 @@ function toTeamRecord(match, isHome) {
     corners2For, corners2Against,
     shotsFor, shotsAgainst, targetFor, targetAgainst,
     foulsFor, foulsAgainst, yellow, red,
+    yellowAgainst: isHome ? match.awayYellow : match.homeYellow,
+    redAgainst: isHome ? match.awayRed : match.homeRed,
     points: gf === null || ga === null ? null : gf > ga ? 3 : gf === ga ? 1 : 0,
     win: gf !== null && ga !== null ? gf > ga : null,
     draw: gf !== null && ga !== null ? gf === ga : null,
@@ -157,7 +159,8 @@ const AVERAGE_FIELDS = [
   "gf", "ga", "htFor", "htAgainst", "secondFor", "secondAgainst",
   "cornersFor", "cornersAgainst", "corners1For", "corners1Against",
   "corners2For", "corners2Against", "shotsFor", "shotsAgainst",
-  "targetFor", "targetAgainst", "foulsFor", "foulsAgainst", "yellow", "red",
+  "targetFor", "targetAgainst", "foulsFor", "foulsAgainst",
+  "yellow", "red", "yellowAgainst", "redAgainst",
   "totalGoals", "totalCorners"
 ];
 const RATE_FIELDS = [
@@ -307,7 +310,19 @@ function buildLeagueBaseline(rows, kickoffMs) {
       totalGoals: average(totalGoals),
       firstHalfGoals: average(firstHalfGoals),
       secondHalfGoals: average(secondHalfGoals),
-      totalCorners: average(totalCorners)
+      totalCorners: average(totalCorners),
+      totalShots: average(matches
+        .filter(row => row.homeShots !== null && row.awayShots !== null)
+        .map(row => row.homeShots + row.awayShots)),
+      totalShotsOnTarget: average(matches
+        .filter(row => row.homeTarget !== null && row.awayTarget !== null)
+        .map(row => row.homeTarget + row.awayTarget)),
+      totalFouls: average(matches
+        .filter(row => row.homeFouls !== null && row.awayFouls !== null)
+        .map(row => row.homeFouls + row.awayFouls)),
+      totalYellowCards: average(matches
+        .filter(row => row.homeYellow !== null && row.awayYellow !== null)
+        .map(row => row.homeYellow + row.awayYellow))
     },
     rates: {
       btts: rateOf(matches.map(row => row.homeGoals > 0 && row.awayGoals > 0)),
