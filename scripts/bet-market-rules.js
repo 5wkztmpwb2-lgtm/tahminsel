@@ -207,6 +207,30 @@
     if(/toplam gol|alternatif toplam gol|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
     return null;
   }
+  // Provider-independent market audit: unknown markets stay visible to diagnostics and are never guessed.
+  function auditMarkets(markets,match){
+    const rows=Array.isArray(markets)?markets:[];
+    const recognized=[],unrecognized=[];
+    for(const market of rows){
+      const rule=identifyMarket(market);
+      const outcomes=Array.isArray(market?.outcomes)?market.outcomes:[];
+      const normalized=rule?outcomes.map(outcome=>({
+        sourceName:String(outcome?.name||outcome?.label||outcome?.selection||""),
+        canonical:normalizeSelection(outcome?.name||outcome?.label||outcome?.selection,rule.type,match),
+        odds:Number(outcome?.odds??outcome?.price)||null
+      })):[];
+      const invalid=rule?normalized.filter(x=>!x.canonical):[];
+      const row={sourceKey:String(market?.key||market?.market_key||market?.marketKey||""),sourceName:String(market?.name||market?.market||""),ruleKey:rule?.key||null,type:rule?.type||null,outcomeCount:outcomes.length,invalidOutcomeCount:invalid.length,valid:!!rule&&outcomes.length>0&&invalid.length===0};
+      (rule?recognized:unrecognized).push({...row,normalizedOutcomes:normalized});
+    }
+    return {total:rows.length,recognizedCount:recognized.length,unrecognizedCount:unrecognized.length,recognized,unrecognized};
+  }
+  function explainMarket(market,selection,match){
+    const rule=identifyMarket(market);
+    if(!rule)return {recognized:false,market:String(market?.name||market?.market||market?.key||""),meaning:null,selection:null,warning:"Pazar tanınmadı; seçim anlamı tahmin edilmedi."};
+    const canonical=normalizeSelection(selection,rule.type,match);
+    return {recognized:true,key:rule.key,type:rule.type,market:rule.name,meaning:canonical?selectionMeaning(rule,selection,match):null,selection:canonical,warning:canonical?null:"Seçim bu pazar türüyle eşleşmedi; otomatik yorum yapılmadı."};
+  }
   function validateOutcomes(rule,outcomes,match){
     const rows=Array.isArray(outcomes)?outcomes:[];
     const values=rows.map(row=>normalizeSelection(row.name,rule.type,match));
@@ -292,5 +316,5 @@
     const meaning=selectionMeaning(rule,selection,match);
     return rule.meaning+(meaning?" Seçim anlamı: "+meaning+".":" Seçim tanınmadı; otomatik tahmin üretilmemeli.");
   }
-  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,selectionMeaning,description};
+  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,auditMarkets,explainMarket,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,selectionMeaning,description};
 });
