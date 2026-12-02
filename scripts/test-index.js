@@ -304,10 +304,10 @@ const matchListSource = html.slice(
 );
 assert.match(matchListSource, /homeScore \?\? "—"/, "24 saatlik inceleme penceresindeki tamamlanmış maçın skoru ana kartta gösterilmeli.");
 
-assert.match(html, /\.filter\(decision => decision\.pick && decision\.pick\.selection\)/, "Bot yalnızca gerçek seçim üretilen pazarları göstermeli.");
-assert.match(html, /BOTUN SON SEÇİMİ/, "Bot tercih ekranında her pazar için son karar açıkça gösterilmeli.");
-assert.doesNotMatch(html, /%\\$\\{Number\(decision\.pick\.modelProbability\)/, "Bot tercih kartlarında model olasılığı yüzdesi gösterilmemeli.");
-assert.doesNotMatch(botOverviewMarkup, /model olasılığı|Gerçekleşmeme riski:/i, "Bot son seçim ekranında alt alta yüzde verisi bulunmamalı; risk analizi ayrı performans bölümünde tutulmalı.");
+assert.match(html, /V3 TAHMİNİ/, "Bot tercih ekranında her pazar için V3 olasılığı gösterilmeli.");
+assert.match(html, /Olasılık %/, "Her bahis seçeneğinin tahmin olasılığı ekranda gösterilmeli.");
+assert.match(html, /Veri yetersiz/, "Yeterli veri olmayan seçeneklerde olasılık uydurulmamalı.");
+assert.doesNotMatch(html, /bot-overview-reason">\\$\\{safe\\(decision\\.reason\\)\\}/, "V3 kartlarında eski karar açıklaması gösterilmemeli.");
 const leagueConfig = JSON.parse(fs.readFileSync("data/leagues.json", "utf8"));
 for (const slug of ["den.1", "nor.1", "ita.2", "fra.2", "ned.2", "por.2", "swe.1", "fin.1"]) {
   const league = leagueConfig.leagues.find(item => item.slug === slug);
