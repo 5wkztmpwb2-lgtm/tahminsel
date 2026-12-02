@@ -215,6 +215,8 @@ function assessOne(prediction, key, markets) {
   const point = MARKET_LINES[key];
   const market = findOddsMarket(markets, key, point);
   const isOver = key === "total_goals_6_plus" ||
+    key.startsWith("total_goals_h1_") ||
+    key.startsWith("total_goals_h2_") ||
     key.startsWith("total_corners_") ||
     key.startsWith("total_yellow_cards_") ||
     key.startsWith("total_shots_") ||
