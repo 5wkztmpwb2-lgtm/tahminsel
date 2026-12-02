@@ -22,7 +22,7 @@ const statusCounts = Object.values(result.predictions).reduce((counts, item) => 
   return counts;
 }, {});
 
-console.log("TAHMİNSEL BAĞIMSIZ GOL MOTORU — GÖLGE ÇALIŞMA");
+console.log("TAHMİNSEL V2 ÇOKLU PAZAR MOTORU — GÖLGE ÇALIŞMA");
 console.log(JSON.stringify({
   version: result.version,
   fixtures: result.fixtureCount,
