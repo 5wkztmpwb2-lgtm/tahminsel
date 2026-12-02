@@ -66,7 +66,7 @@ const report = runHistoricalBacktest({
   minSamplesPerSignal: 1,
   minLeaguePriorSamples: 2
 });
-assert.equal(report.modelVersion, "independent-multimarket-engine-1.6.2-stability-filter");
+assert.equal(report.modelVersion, "independent-multimarket-engine-1.7.0-full-time-goals");
 assert.equal(report.coverage.historicalMatches, rows.length);
 assert.ok(report.coverage.forecasts > 0);
 assert.ok(Array.isArray(report.marketCoverage));
