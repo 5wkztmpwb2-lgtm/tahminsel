@@ -344,7 +344,8 @@
     ];
     const coupons = [];
     const signatures = new Set();
-    const MAX_DAILY_COUPONS = 5;
+    // Küçük aday havuzunda aynı maçları farklı kuponlarda tekrar etmeyelim.
+    const MAX_DAILY_COUPONS = matches.length >= 5 ? 5 : 1;
     const addCoupon = (picks, variant, systemOverride) => {
       if (!picks || picks.length < 2 || coupons.length >= MAX_DAILY_COUPONS) return;
       const system = systemOverride || suggestSystem(picks.length, picks);
