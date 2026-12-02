@@ -196,7 +196,7 @@ const botOverviewStart = html.indexOf('<section class="bot-overview">');
 const botOverviewEnd = html.indexOf("${playerInsightHtml}", botOverviewStart);
 assert.ok(botOverviewStart >= 0 && botOverviewEnd > botOverviewStart, "Bot tercih alanı bulunamadı.");
 const botOverviewMarkup = html.slice(botOverviewStart, botOverviewEnd);
-assert.match(botOverviewMarkup, /BOTUN SON SEÇİMİ/, "Bot ekranında her pazar için son seçim etiketi gösterilmeli.");
+assert.match(botOverviewMarkup, /MODEL TERCİHİ|DEĞER ADAYI/, "V3 model tercihi ve değer adayını ayrı etiketlemeli.");
 assert.doesNotMatch(html, /visibleMarkets\.forEach\(market =>/, "Bot sekmesi seçimsiz sağlayıcı pazarlarını listeye eklememeli.");
 assert.match(html, /TahminselPredictionV3UI\.buildDecisionGroups\(v3Result\)/, "Bot tercih grupları V3 pazar kategorilerinden oluşturulmalı.");
 const v3UiSource = fs.readFileSync("scripts/prediction-engine-v3-ui.js", "utf8");
@@ -237,7 +237,7 @@ assert.match(html, /countryByLeagueCode/, "Yeni ligler ülke kodundan ülkeye e�
 assert.match(html, /"Polonya":"🇵🇱"/, "Yeni ülke bayrakları katalogda bulunmalı.");
 assert.match(html, /String\(match\.leagueSlug\) === String\(selectedLeague\)/, "Aynı isimli ligler slug üzerinden ayrıştırılmalı.");
 assert.match(html, /BAHİS BOTU TERCİHLERİ/, "Bot tercihleri ekranı bulunmuyor.");
-assert.match(html, /BOTUN SON SEÇİMİ/, "Bot her desteklenen pazar için son seçimini göstermeli.");
+assert.match(html, /MODEL TERCİHİ|DEĞER ADAYI/, "V3 her pazar tercihini değer adayından ayırmalı.");
 assert.match(html, /const botDecisionGroups = TahminselPredictionV3UI\.buildDecisionGroups\(v3Result\)/, "Bot tercihleri V3 motorunun pazar kategorilerine göre oluşturulmalı.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS \* 24 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 30 gün olmalı.");
@@ -324,8 +324,8 @@ const matchListSource = html.slice(
 );
 assert.match(matchListSource, /homeScore \?\? "—"/, "24 saatlik inceleme penceresindeki tamamlanmış maçın skoru ana kartta gösterilmeli.");
 
-assert.match(html, /\.filter\(decision => decision\.pick && decision\.pick\.selection\)/, "Bot yalnızca gerçek seçim üretilen pazarları göstermeli.");
-assert.match(html, /BOTUN SON SEÇİMİ/, "Bot tercih ekranında her pazar için son karar açıkça gösterilmeli.");
+assert.match(v3UiSource, /filter\(outcome => outcome\.actionable\)/, "V3 değer adayları model tercihlerinden ayrı hesaplanmalı.");
+assert.match(html, /decision\.actionable \? "DEĞER ADAYI" : "MODEL TERCİHİ"/, "Bot tercih kartı model tercihi ile değer adayını ayırmalı.");
 assert.doesNotMatch(html, /%\\$\\{Number\(decision\.pick\.modelProbability\)/, "Bot tercih kartlarında model olasılığı yüzdesi gösterilmemeli.");
 assert.doesNotMatch(botOverviewMarkup, /model olasılığı|Gerçekleşmeme riski:/i, "Bot son seçim ekranında alt alta yüzde verisi bulunmamalı; risk analizi ayrı performans bölümünde tutulmalı.");
 const leagueConfig = JSON.parse(fs.readFileSync("data/leagues.json", "utf8"));
