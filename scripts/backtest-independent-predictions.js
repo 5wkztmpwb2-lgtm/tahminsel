@@ -6,7 +6,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { buildFeatures, dateValue, normalizeTeam, loadMatchPoolRows } = require("./build-match-features.js");
-const { predictMarkets, MODEL_VERSION } = require("./independent-prediction-engine.js");
+const { predictMarkets, MARKET_DEFINITIONS, MODEL_VERSION } = require("./independent-prediction-engine.js");
 const { evaluate } = require("./independent-backtest.js");
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -816,6 +816,14 @@ function runHistoricalBacktest(options = {}) {
   const primaryKey = String(options.minSamplesPerSignal ?? sampleScenarios[0] ?? 3);
   const primary = scenarios[primaryKey] || Object.values(scenarios)[0];
   const leagues = [...new Set(dataset.results.map(row => row.leagueSlug))];
+  const marketCoverage = MARKET_DEFINITIONS.map(definition => {
+    const market = primary?.overall?.markets?.[definition.key] || null;
+    return {
+      marketKey: definition.key,
+      forecastCount: market?.predictions || 0,
+      status: market ? "active" : "no_eligible_historical_samples"
+    };
+  });
   return {
     generatedAt: new Date().toISOString(),
     modelVersion: MODEL_VERSION,
@@ -830,6 +838,7 @@ function runHistoricalBacktest(options = {}) {
     rejected: primary?.rejected || {},
     audit: primary?.audit || { forecastsCreatedBeforeKickoff: 0, postKickoffForecasts: 0 },
     overall: primary?.overall || evaluate([], []),
+    marketCoverage,
     byLeague: primary?.byLeague || {},
     positiveSelectionValidation: primary?.positiveSelectionValidation || null,
     probabilityCalibrationValidation: primary?.probabilityCalibrationValidation || null,
@@ -851,6 +860,7 @@ function run() {
     rejected: report.rejected,
     totals: report.overall.totals,
     markets: report.overall.markets,
+    marketCoverage: report.marketCoverage,
     positiveSelectionValidation: report.positiveSelectionValidation,
     probabilityCalibrationValidation: report.probabilityCalibrationValidation,
     output: "data/independent-bot-backtest-report.json"
