@@ -49,10 +49,15 @@
       const comboSelection=selection.replace(/^(?:ilk yari|1\.?\s*yari|1\.?\s*y|iy)\s*/,"").replace(/\b0\b/g,"x");
       return /^[1x2]\s+ve\s+(var|yok|yes|no)$/.test(comboSelection) ? "first_half_result_btts" : null;
     }
+    const modelBothHalvesMarket = /model both halves btts/.test(key);
+    if (modelBothHalvesMarket) {
+      // Tahminsel birleşik model pazarı tek Var/Yok olasılığı üretir.
+      return /^(var|yes|evet)$/.test(selection) ? "both_halves_btts" : null;
+    }
     if (
-      /model both halves btts|both halves btts|both teams to score in both halves|both halves both teams|her iki yarida karsilikli gol|her iki yari kg|1\.? yari ve 2\.? yari(da)? karsilikli gol|1\.? yari ve 2\.? yari da karsilikli gol olur/.test(source)
+      /both halves btts|both teams to score in both halves|both halves both teams|her iki yarida karsilikli gol|her iki yari kg|1\\.? yari ve 2\\.? yari(da)? karsilikli gol|1\\.? yari ve 2\\.? yari da karsilikli gol olur/.test(source)
     ) {
-      return /^(var|yes|evet|yok|no|hayir)\s*\/\s*(var|yes|evet|yok|no|hayir)$/.test(selection)
+      return /^(var|yes|evet)\\s*\\/\\s*(var|yes|evet)$/.test(selection)
         ? "both_halves_btts" : null;
     }
     if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(source)) {
@@ -139,7 +144,7 @@
           market: type === "first_half_goal_1_2"
             ? (/away|deplasman|gol var 2|ilkyarigolvar2/.test(normalize([decision.market_key,decision.marketKey,decision.market].filter(Boolean).join(" "))) ? "İlk yarı gol var 2" : "İlk yarı gol var 1")
             : labelFor(type),
-          selection: String(decision.pick.selection),
+          selection: type === "both_halves_btts" && modelBothHalvesMarket ? "Var/Var" : String(decision.pick.selection),
           probability: p,
           odds,
           provider: String(provider),
