@@ -231,8 +231,9 @@
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
     if (/total|totals|alt ust|gol/.test(key + " " + name)) {
-      const lambda = key.includes("h1") || name.includes("ilk yari") ? first.total :
-        key.includes("h2") || name.includes("ikinci yari") ? second.total : full.total;
+      const selectedPair = key.includes("h1") || name.includes("ilk yari") ? first :
+        key.includes("h2") || name.includes("ikinci yari") ? second : full;
+      const lambda = selectedPair ? selectedPair.home + selectedPair.away : null;
       if (line === null) return null;
       const d = distribution(lambda, 18);
       if (key.includes("6 plus") || key.includes("6_plus")) return totalProb(d, 5, "over");
