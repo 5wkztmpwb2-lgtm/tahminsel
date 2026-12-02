@@ -103,6 +103,12 @@ for (const workflow of ["provider-connectivity-audit.yml","test-bsd-api.yml","te
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /function couponMarketLabel/, "İlk yarı ev/deplasman gol kuponu doğru taraf adıyla gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /registration\.showNotification\(title, options\)/, "PWA kupon bildirimleri Service Worker üzerinden gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /önümüzdeki 7 günün maçlarında/, "Kupon arayüzü yedi günlük hazırlık penceresini açıklamalı.");
+const couponUiSource = fs.readFileSync("scripts/coupon-ui.js", "utf8");
+assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya geri dönüş girişi istememeli.");
+assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel kupon kayıt fonksiyonları kaldırılmalı.");
+assert.match(couponUiSource, /stakeAmount:1000/, "Eski yerel kayıtlar dahil her kupon 1.000 TL simülasyon olarak gösterilmeli.");
+assert.match(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı 12 saatlik yenileme kuralını belirtmeli.");
+assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v4/, "PWA eski kupon arayüzü önbelleğini yenilemeli.");
 assert.match(html, /marketStats/, "Bot başarı ekranında tüm pazar ve çizgilerin toplu performansı gösterilmeli.");
 assert.match(html, /row\.description\?" · "\+row\.description/, "Başarı kayıtlarında oyuncu isimleri pazar yanında görünmeli.");
 const botCategoryStart = html.indexOf("function botDecisionCategory");
