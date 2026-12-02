@@ -169,8 +169,8 @@
     }
     if (/btts|karsilikli gol/.test(key + " " + name) && !/first_half_result_btts|first half result/.test(key + " " + name)) {
       const p = /both halves|her iki yari/.test(key + " " + name) ? context.bttsBothHalves :
-        key.includes("h1") || name.includes("ilk yari") ? context.bttsFirst :
-        key.includes("h2") || name.includes("ikinci yari") ? context.bttsSecond : context.btts;
+        /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? context.bttsFirst :
+        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? context.bttsSecond : context.btts;
       return p === null ? null : isYes ? p : isNo ? 1 - p : null;
     }
     if (/first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(key + " " + name)) {
@@ -209,8 +209,8 @@
       return null;
     }
     if (/h2h|match result|mac sonucu|ilk yari sonucu/.test(key + " " + name)) {
-      const d = key.includes("h1") || name.includes("ilk yari") ? firstMatrix :
-        key.includes("h2") || name.includes("ikinci yari") ? secondMatrix : scoreMatrix;
+      const d = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? firstMatrix :
+        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? secondMatrix : scoreMatrix;
       if (!d) return null;
       const p1 = sumMatrix(d, (h,a)=>h>a), px = sumMatrix(d,(h,a)=>h===a), p2 = sumMatrix(d,(h,a)=>h<a);
       if (/beraberlik|draw|^x$/.test(pick)) return px;
@@ -254,8 +254,8 @@
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
     if (/total|totals|alt ust|gol/.test(key + " " + name)) {
-      const selectedPair = key.includes("h1") || name.includes("ilk yari") ? first :
-        key.includes("h2") || name.includes("ikinci yari") ? second : full;
+      const selectedPair = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? first :
+        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? second : full;
       const lambda = selectedPair ? selectedPair.home + selectedPair.away : null;
       if (line === null) return null;
       const d = distribution(lambda, 18);
