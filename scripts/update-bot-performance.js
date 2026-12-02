@@ -420,7 +420,8 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
  const label=norm([snapshot.market,snapshot.marketKey,snapshot.settlementMarketKey].join(" "));
  const selection=norm(snapshot.selection);
  const over=/^(over|ust)/.test(selection),under=/^(under|alt)/.test(selection);
- const line=Number(snapshot.point);
+ const hasLine=snapshot.point!==null&&snapshot.point!==undefined&&snapshot.point!=="";
+ const line=hasLine?Number(snapshot.point):NaN;
  const teams=match.statistics?.teamStatistics||match.statistics?.teams||[];
  const home=teams.find(t=>norm(t.team||t.name||"")===norm(match.home));
  const away=teams.find(t=>norm(t.team||t.name||"")===norm(match.away));
