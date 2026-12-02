@@ -74,6 +74,10 @@ assert.equal(report.marketCoverage.length, require("./independent-prediction-eng
 assert.ok(report.marketCoverage.some(item => item.marketKey === "home_yellow_cards_over_15"));
 assert.ok(report.marketCoverage.some(item => item.marketKey === "btts"));
 assert.ok(report.marketCoverage.some(item => item.marketKey === "total_goals_over_25"));
+for (const key of [
+  "first_half_total_goals_over_05","first_half_total_goals_over_15","first_half_total_goals_over_25",
+  "second_half_total_goals_over_05","second_half_total_goals_over_15","second_half_total_goals_over_25"
+]) assert.ok(report.marketCoverage.some(item => item.marketKey === key));
 assert.ok(report.marketCoverage.some(item => item.marketKey === "home_throw_ins_over_145"));
 assert.ok(report.marketCoverage.every(item =>
   ["active", "low_historical_coverage", "no_eligible_historical_samples"].includes(item.status)
