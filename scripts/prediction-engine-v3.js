@@ -342,9 +342,9 @@
       const bttsFirst = sumMatrix(firstMatrix, (h,a)=>h>0 && a>0);
       const bttsSecond = sumMatrix(secondMatrix, (h,a)=>h>0 && a>0);
       const bttsBothHalves = bttsFirst !== null && bttsSecond !== null ? bttsFirst * bttsSecond : null;
-      return { full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix, btts, bttsFirst, bttsSecond, bttsBothHalves };
+      return { match, full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix, btts, bttsFirst, bttsSecond, bttsBothHalves };
     }
-    return { full, first, second, stats, scoreMatrix:null, firstMatrix:null, secondMatrix:null, btts:null, bttsFirst:null, bttsSecond:null, bttsBothHalves:null };
+    return { match, full, first, second, stats, scoreMatrix:null, firstMatrix:null, secondMatrix:null, btts:null, bttsFirst:null, bttsSecond:null, bttsBothHalves:null };
   }
 
   function sampleSizeForMarket(market, context, fallback) {
