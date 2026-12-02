@@ -1,6 +1,8 @@
 name: Tahminsel PR Testleri
 
 on:
+  push:
+    branches: [feature/tahminsel-v3-clean-engine]
   pull_request:
     branches: [main]
   workflow_dispatch:
