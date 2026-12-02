@@ -248,30 +248,37 @@
     return (hash >>> 0).toString(36);
   }
 
+  const DEFAULT_COUPON_STAKE_TL = 1000;
+
   function makeCoupon(picks, date, variant) {
     const chosen = picks.slice(0, MAX_MATCHES);
     if (chosen.length < 2) return null;
     const system = suggestSystem(chosen.length, chosen);
     const lines = buildLines(chosen, system);
+    if (!lines.length) return null;
+    const createdAt = new Date().toISOString();
     const signature = chosen.map(item => [item.matchId, item.type, normalize(item.selection)].join(":")).sort().join("|");
+    const stakePerLineAmount = DEFAULT_COUPON_STAKE_TL / lines.length;
     return {
       id: "ts-" + date.replace(/-/g, "") + "-" + variant + "-" + stableHash(signature),
       date,
-      createdAt: new Date().toISOString(),
+      createdAt,
       status: "ready",
-      played: false,
+      played: true,
+      playedAt: createdAt,
+      simulatedPlay: true,
       variant,
       system,
       availableSystems: availableSystemSizes(chosen.length),
       systemSuccessProbability: systemProfitProbability(chosen, system),
       lineCount: lines.length,
-      stakePerLine: 1,
+      stakePerLine: stakePerLineAmount,
       totalStakeUnits: lines.length,
+      stakeAmount: DEFAULT_COUPON_STAKE_TL,
       picks: chosen.map(item => ({...item})),
       frozen: true,
       settledAt: null,
       returnAmount: null,
-      stakeAmount: null,
       outcome: "pending"
     };
   }
@@ -279,19 +286,46 @@
   function generateDailyCoupons(candidates, date) {
     const byMatch = new Map();
     for (const item of candidates) {
-      const current = byMatch.get(item.matchId);
-      if (!current || item.expectedValue > current.expectedValue) byMatch.set(item.matchId, item);
+      if (!byMatch.has(item.matchId)) byMatch.set(item.matchId, []);
+      byMatch.get(item.matchId).push(item);
     }
-    const unique = [...byMatch.values()];
-    if (unique.length < 2) return [];
-    const probabilityRank = [...unique].sort((a,b)=>b.probability-a.probability || b.expectedValue-a.expectedValue);
-    const valueRank = [...unique].sort((a,b)=>b.expectedValue-a.expectedValue || b.probability-a.probability);
-    const riskRank = [...unique].sort((a,b)=>b.odds-a.odds || b.expectedValue-a.expectedValue);
-    const variants = [probabilityRank.slice(0, MAX_MATCHES), valueRank.slice(0, Math.max(2, Math.min(MAX_MATCHES, unique.length - 2))), riskRank.slice(0, Math.max(2, Math.min(MAX_MATCHES, unique.length - 4)))];
+    const matches = [...byMatch.entries()].map(([matchId, options]) => ({
+      matchId,
+      options: options.sort((a,b)=>b.probability-a.probability || b.expectedValue-a.expectedValue)
+    }));
+    if (matches.length < 2) return [];
+
+    const preferredTypes = [
+      "first_half_btts", "first_half_result_btts", "both_halves_btts",
+      "first_half_goal_1_2", "first_half_other", "over_six_goals", "iyms"
+    ];
+    const selectPortfolio = (mode) => {
+      const rows = matches.map(match => {
+        let options = match.options.slice();
+        if (mode === "value") options.sort((a,b)=>b.expectedValue-a.expectedValue || b.probability-a.probability);
+        else if (mode === "odds") options.sort((a,b)=>b.odds-a.odds || b.expectedValue-a.expectedValue);
+        else if (mode === "markets") options.sort((a,b)=>preferredTypes.indexOf(a.type)-preferredTypes.indexOf(b.type) || b.probability-a.probability);
+        else if (mode === "alternate") options.sort((a,b)=>b.expectedValue-a.expectedValue || b.probability-a.probability);
+        else options.sort((a,b)=>b.probability-a.probability || b.expectedValue-a.expectedValue);
+        const chosen = mode === "alternate" ? (options[1] || options[0]) : options[0];
+        return chosen;
+      });
+      const score = item => mode === "value" ? item.expectedValue : mode === "odds" ? item.odds : mode === "markets" ? (preferredTypes.length-preferredTypes.indexOf(item.type))*0.03+item.probability : item.probability;
+      return rows.sort((a,b)=>score(b)-score(a) || b.expectedValue-a.expectedValue).slice(0,MAX_MATCHES);
+    };
+
+    const variants = [
+      selectPortfolio("safe"),
+      selectPortfolio("value"),
+      selectPortfolio("markets"),
+      selectPortfolio("odds"),
+      selectPortfolio("alternate")
+    ];
     const coupons = [];
     const signatures = new Set();
     for (let i=0;i<variants.length;i++) {
-      const picks = variants[i].slice(0,MAX_MATCHES);
+      const picks = variants[i];
+      if (picks.length < 2) continue;
       const signature = picks.map(item=>item.matchId+":"+item.type+":"+item.selection).sort().join("|");
       if (signatures.has(signature)) continue;
       signatures.add(signature);
@@ -331,12 +365,21 @@
     const picks = coupon.picks || [];
     if (!picks.length || picks.some(item => !resultsByMatchId || !resultsByMatchId[item.matchId])) return null;
     const lines = buildLines(picks, coupon.system || []);
-    const returned = lines.reduce((sum, line) => {
+    const stakeAmount = Number(coupon.stakeAmount) > 0 ? Number(coupon.stakeAmount) : DEFAULT_COUPON_STAKE_TL;
+    const stakePerLineAmount = stakeAmount / Math.max(1, lines.length);
+    const returnAmount = lines.reduce((sum, line) => {
       const won = line.matchIds.every(id => resultsByMatchId[id] === "correct");
-      return sum + (won ? line.odds : 0);
+      return sum + (won ? line.odds * stakePerLineAmount : 0);
     }, 0);
-    const stake = lines.length;
-    return { ...coupon, status: "settled", settledAt: new Date().toISOString(), simulatedStakeUnits: stake, simulatedReturnUnits: returned, simulatedNetUnits: returned - stake, outcome: returned > stake ? "won" : "lost" };
+    return {
+      ...coupon, played: true, simulatedPlay: true, stakeAmount,
+      returnAmount: Number(returnAmount.toFixed(2)),
+      net: Number((returnAmount - stakeAmount).toFixed(2)),
+      status: "settled", settledAt: new Date().toISOString(),
+      simulatedStakeUnits: lines.length, simulatedReturnUnits: returnAmount,
+      simulatedNetUnits: returnAmount - stakeAmount,
+      outcome: returnAmount > stakeAmount ? "won" : "lost"
+    };
   }
 
   function settleByReturn(coupon, stakeAmount, returnAmount) {
@@ -356,7 +399,7 @@
   }
 
   return {
-    STORAGE_KEY, MAX_MATCHES, PROVIDER_ORDER,
+    STORAGE_KEY, MAX_MATCHES, PROVIDER_ORDER, DEFAULT_COUPON_STAKE_TL,
     normalize, classify, allowedCouponSelection, labelFor, collectCandidates,
     combinations, availableSystemSizes, suggestSystem, buildLines,
     systemProfitProbability, makeCoupon, generateDailyCoupons, settleFromPickResults,
