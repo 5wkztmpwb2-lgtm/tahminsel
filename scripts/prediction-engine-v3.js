@@ -428,7 +428,10 @@
       .sort((a, b) => {
         const dateA = Date.parse(a.kickoff || a.matchDateTime || a.dateTime || a.date);
         const dateB = Date.parse(b.kickoff || b.matchDateTime || b.dateTime || b.date);
-        return (Number.isFinite(dateA) ? dateA : 0) - (Number.isFinite(dateB) ? dateB : 0);
+        const chronological = (Number.isFinite(dateA) ? dateA : 0) - (Number.isFinite(dateB) ? dateB : 0);
+        if (chronological !== 0) return chronological;
+        return String(a.home || "").localeCompare(String(b.home || "")) ||
+          String(a.away || "").localeCompare(String(b.away || ""));
       })
       .map(r => ({
         ...r,
