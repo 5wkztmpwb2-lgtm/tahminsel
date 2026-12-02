@@ -17,10 +17,21 @@ function outcome(row, market) {
     return row.homeGoals === null || row.awayGoals === null
       ? null : row.homeGoals + row.awayGoals >= 6;
   }
-  if (market === "total_corners_9_plus" || market === "total_corners_10_plus") {
+  if (market === "total_corners_9_plus" || market === "total_corners_10_plus" || market === "total_corners_12_plus") {
     if (!Number.isFinite(row.homeCorners) || !Number.isFinite(row.awayCorners)) return null;
-    const threshold = market === "total_corners_9_plus" ? 9 : 10;
+    const threshold = market === "total_corners_9_plus" ? 9 :
+      market === "total_corners_10_plus" ? 10 : 12;
     return row.homeCorners + row.awayCorners >= threshold;
+  }
+  if (market === "total_corners_h1_5_plus" || market === "total_corners_h1_7_plus") {
+    if (!Number.isFinite(row.homeCorners1H) || !Number.isFinite(row.awayCorners1H)) return null;
+    const threshold = market === "total_corners_h1_5_plus" ? 5 : 7;
+    return row.homeCorners1H + row.awayCorners1H >= threshold;
+  }
+  if (market === "total_corners_h2_5_plus" || market === "total_corners_h2_7_plus") {
+    if (!Number.isFinite(row.homeCorners2H) || !Number.isFinite(row.awayCorners2H)) return null;
+    const threshold = market === "total_corners_h2_5_plus" ? 5 : 7;
+    return row.homeCorners2H + row.awayCorners2H >= threshold;
   }
   if (market === "total_yellow_cards_4_plus" || market === "total_yellow_cards_5_plus") {
     if (!Number.isFinite(row.homeYellow) || !Number.isFinite(row.awayYellow)) return null;
@@ -63,6 +74,14 @@ function outcome(row, market) {
   if (h1 === null || a1 === null) return null;
   const h2 = row.homeGoals === null ? null : row.homeGoals - h1;
   const a2 = row.awayGoals === null ? null : row.awayGoals - a1;
+  if (market === "total_goals_h1_1_plus") return h1 + a1 >= 1;
+  if (market === "total_goals_h1_2_plus") return h1 + a1 >= 2;
+  if (market === "total_goals_h1_3_plus") return h1 + a1 >= 3;
+  if (market === "total_goals_h2_1_plus") return h2 > 0 || a2 > 0;
+  if (market === "total_goals_h2_2_plus") return h2 + a2 >= 2;
+  if (market === "total_goals_h2_3_plus") return h2 + a2 >= 3;
+  if (market === "home_scores_h2") return h2 > 0;
+  if (market === "away_scores_h2") return a2 > 0;
   if (market === "btts_h1") return h1 > 0 && a1 > 0;
   if (market === "btts_h2") return h2 > 0 && a2 > 0;
   if (market === "both_halves_btts") return h1 > 0 && a1 > 0 && h2 > 0 && a2 > 0;
