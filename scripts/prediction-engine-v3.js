@@ -73,24 +73,43 @@
     return rows.filter(r => norm(venue === "home" ? r.home : r.away).replace(/\s/g, "") === key);
   }
   function estimatePair(rows, match, homeField, awayField) {
-    const hRows = venueRows(rows, match.home, "home");
-    const aRows = venueRows(rows, match.away, "away");
-    const hFor = weightedMean(hRows.map(r => n(r[homeField])));
-    const hAgainst = weightedMean(hRows.map(r => n(r[awayField])));
-    const aFor = weightedMean(aRows.map(r => n(r[awayField])));
-    const aAgainst = weightedMean(aRows.map(r => n(r[homeField])));
+    const homeVenueRows = venueRows(rows, match.home, "home");
+    const awayVenueRows = venueRows(rows, match.away, "away");
+    const teamRows = team => {
+      const key = norm(team).replace(/\\s/g, "");
+      return rows.filter(row =>
+        norm(row.home).replace(/\\s/g, "") === key ||
+        norm(row.away).replace(/\\s/g, "") === key
+      );
+    };
+    const summarizeTeam = (games, team) => {
+      const key = norm(team).replace(/\\s/g, "");
+      const own = [], against = [];
+      games.forEach(row => {
+        const isHome = norm(row.home).replace(/\\s/g, "") === key;
+        const ownValue = n(row[isHome ? homeField : awayField]);
+        const againstValue = n(row[isHome ? awayField : homeField]);
+        if (ownValue !== null) own.push(ownValue);
+        if (againstValue !== null) against.push(againstValue);
+      });
+      return { for: weightedMean(own), against: weightedMean(against), n: Math.min(own.length, against.length) };
+    };
+    const homeGames = homeVenueRows.length >= 2 ? homeVenueRows : teamRows(match.home);
+    const awayGames = awayVenueRows.length >= 2 ? awayVenueRows : teamRows(match.away);
+    const home = summarizeTeam(homeGames, match.home);
+    const away = summarizeTeam(awayGames, match.away);
     const leagueHome = mean(rows.map(r => n(r[homeField])));
     const leagueAway = mean(rows.map(r => n(r[awayField])));
     const shrink = (v, count, base) => v === null ? null : base === null ? v : (v * count + base * 4) / (count + 4);
-    if ([hFor, hAgainst, aFor, aAgainst].some(v => v === null)) return null;
-    const hf = shrink(hFor, hRows.length, leagueHome);
-    const ha = shrink(hAgainst, hRows.length, leagueAway);
-    const af = shrink(aFor, aRows.length, leagueAway);
-    const aa = shrink(aAgainst, aRows.length, leagueHome);
+    if ([home.for, home.against, away.for, away.against].some(v => v === null)) return null;
+    const hf = shrink(home.for, home.n, leagueHome);
+    const ha = shrink(home.against, home.n, leagueAway);
+    const af = shrink(away.for, away.n, leagueAway);
+    const aa = shrink(away.against, away.n, leagueHome);
     return {
       home: clamp((hf + aa) / 2, 0.01, 8),
       away: clamp((af + ha) / 2, 0.01, 8),
-      homeSamples: hRows.length, awaySamples: aRows.length
+      homeSamples: home.n, awaySamples: away.n
     };
   }
   function categoryFor(market) {
@@ -152,7 +171,7 @@
       const p = /both halves|her iki yari/.test(key + " " + name) ? context.bttsBothHalves :
         key.includes("h1") || name.includes("ilk yari") ? context.bttsFirst :
         key.includes("h2") || name.includes("ikinci yari") ? context.bttsSecond : context.btts;
-      return isYes ? p : isNo ? 1 - p : null;
+      return p === null ? null : isYes ? p : isNo ? 1 - p : null;
     }
     if (/first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(key + " " + name)) {
       if (!firstMatrix) return null;
@@ -289,6 +308,7 @@
       /goal kick|aut/.test(source) ? context.stats.goalKicks : null;
     if (metric) return Math.min(metric.homeSamples, metric.awaySamples);
     if (pair) return Math.min(pair.homeSamples, pair.awaySamples);
+    if (/h2h|btts|goal|gol|total|totals|iy ms|halftime|score|skor/.test(source)) return 0;
     return Number(market.samples) || fallback || 0;
   }
 
@@ -329,15 +349,16 @@
       name: tab,
       markets: output.filter(item => item.tab === tab)
     }));
+    const estimatedSelections = output.reduce((sum, m) => sum + m.outcomes.filter(o => o.probability !== null).length, 0);
     return {
       engine: "Tahminsel Prediction Engine",
       version: VERSION,
       generatedAt: new Date(now || Date.now()).toISOString(),
       historyMatches: history.length,
-      status: history.length ? "estimated" : "insufficient_data",
+      status: estimatedSelections ? "estimated" : "insufficient_data",
       tabs,
       marketCount: output.length,
-      estimatedSelections: output.reduce((sum, m) => sum + m.outcomes.filter(o => o.probability !== null).length, 0)
+      estimatedSelections
     };
   }
 
