@@ -154,8 +154,10 @@
       return null;
     }
     if(type==="total"){
-      if(/^(over|more than|ust|over )/.test(raw)||/\b(ust|over)$/.test(raw))return "over";
-      if(/^(under|less than|alt|under )/.test(raw)||/\b(alt|under)$/.test(raw))return "under";
+      // Provider outcomes may include the line on either side: "2.5 Üst" or "Over 2.5".
+      const direction=raw.replace(/\d+(?:[.,]\d+)?/g," ").replace(/\s+/g," ").trim();
+      if(/(^|\s)(over|more than|ust)(\s|$)/.test(direction))return "over";
+      if(/(^|\s)(under|less than|alt)(\s|$)/.test(direction))return "under";
       return null;
     }
     return raw||null;
