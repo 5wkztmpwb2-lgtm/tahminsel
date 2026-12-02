@@ -8,6 +8,9 @@ const MODEL_VERSION = "independent-multimarket-engine-1.6.2-stability-filter";
 // Thresholds refitted from the blended-rate engine: first 70% chronological
 // training data; final 30% held out. Markets without positive lift stay disabled.
 const POSITIVE_THRESHOLDS = Object.freeze({
+  btts: null,
+  total_goals_over_15: null, total_goals_over_25: null, total_goals_over_35: null,
+  total_goals_over_45: null, total_goals_over_55: null,
   btts_h1: null,
   btts_h2: 42.1,
   both_halves_btts: 13.1,
@@ -57,6 +60,12 @@ const MARKET_DEFINITIONS = [
   { key: "first_half_home_goal", label: "İlk Yarı Gol Var 1", signals: [["home", "firstHalfScored"], ["away", "firstHalfConceded"]], prior: "firstHalfHomeGoal" },
   { key: "first_half_away_goal", label: "İlk Yarı Gol Var 2", signals: [["away", "firstHalfScored"], ["home", "firstHalfConceded"]], prior: "firstHalfAwayGoal" },
   { key: "six_plus_goals", label: "+6 Gol", signals: [["home", "over55"], ["away", "over55"]], prior: "over55" },
+  { key: "btts", label: "Maç Sonu KG", signals: [["home", "btts"], ["away", "btts"]], prior: "btts" },
+  { key: "total_goals_over_15", label: "Toplam Gol 1.5 Üst", signals: [["home", "over15"], ["away", "over15"]], prior: "over15" },
+  { key: "total_goals_over_25", label: "Toplam Gol 2.5 Üst", signals: [["home", "over25"], ["away", "over25"]], prior: "over25" },
+  { key: "total_goals_over_35", label: "Toplam Gol 3.5 Üst", signals: [["home", "over35"], ["away", "over35"]], prior: "over35" },
+  { key: "total_goals_over_45", label: "Toplam Gol 4.5 Üst", signals: [["home", "over45"], ["away", "over45"]], prior: "over45" },
+  { key: "total_goals_over_55", label: "Toplam Gol 5.5 Üst", signals: [["home", "over55"], ["away", "over55"]], prior: "over55" },
   { key: "corners_over_75", label: "Toplam Korner 7.5 Üst", signals: [["home", "cornersOver75"], ["away", "cornersOver75"]], prior: "cornersOver75" },
   { key: "corners_over_85", label: "Toplam Korner 8.5 Üst", signals: [["home", "cornersOver85"], ["away", "cornersOver85"]], prior: "cornersOver85" },
   { key: "corners_over_95", label: "Toplam Korner 9.5 Üst", signals: [["home", "cornersOver95"], ["away", "cornersOver95"]], prior: "cornersOver95" },
