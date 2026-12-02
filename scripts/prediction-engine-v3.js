@@ -94,6 +94,7 @@
     };
   }
   function categoryFor(market) {
+    if (market?.isNew === true || market?.is_new === true) return "Yeni";
     const key = norm(market.market_key || market.marketKey || market.key);
     const name = norm(market.name || market.category);
     const source = key + " " + name;
@@ -111,7 +112,7 @@
     const name = norm(market.name || market.category);
     const pick = norm(outcome.name || outcome.description);
     const line = n(market.point ?? market.line) ?? (pick.match(/\d+(?:[.,]\d+)?/) ? Number(pick.match(/\d+(?:[.,]\d+)?/)[0].replace(",", ".")) : null);
-    const { full, first, second, stats, scoreMatrix, firstMatrix } = context;
+    const { full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix } = context;
     const isYes = /^(var|yes|evet|gol atar|olur|1)$/.test(pick);
     const isNo = /^(yok|no|hayir|gol atmaz|olmaz|2)$/.test(pick);
     const over = /^(ust|over)/.test(pick), under = /^(alt|under)/.test(pick);
@@ -145,7 +146,8 @@
       return isYes ? p : isNo ? 1 - p : null;
     }
     if (/h2h|match result|mac sonucu|ilk yari sonucu/.test(key + " " + name)) {
-      const d = key.includes("h1") || name.includes("ilk yari") ? firstMatrix : scoreMatrix;
+      const d = key.includes("h1") || name.includes("ilk yari") ? firstMatrix :
+        key.includes("h2") || name.includes("ikinci yari") ? secondMatrix : scoreMatrix;
       if (!d) return null;
       const p1 = sumMatrix(d, (h,a)=>h>a), px = sumMatrix(d,(h,a)=>h===a), p2 = sumMatrix(d,(h,a)=>h<a);
       if (/beraberlik|draw|^x$/.test(pick)) return px;
