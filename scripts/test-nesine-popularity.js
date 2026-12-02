@@ -16,7 +16,8 @@ const feed = {
 };
 const index = popularity.buildIndex(feed);
 assert.equal(index.size, 2, "Yalnızca Nesine Var/Var satırı hem ID hem takım anahtarıyla indekslenmeli.");
-assert.equal(index.get("id:nesine-1").selection, "Var/Var");\nassert.equal(index.get("teams:evsahibi|deplasman").selection, "Var/Var", "Takım adıyla da eşleşmeli.");
+assert.equal(index.get("id:nesine-1").selection, "Var/Var");
+assert.equal(index.get("teams:evsahibi|deplasman").selection, "Var/Var", "Takım adıyla da eşleşmeli.");
 assert.equal(index.get("id:nesine-1").rank, 4, "Var/Var dışındaki daha popüler seçimler Var/Var sinyalini ezmemeli.");
 assert.equal(index.get("id:nesine-1").playedCount, 80);
 assert.equal(index.get("id:nesine-1").sharePercent, 12.5);
