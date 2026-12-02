@@ -51,7 +51,7 @@ assert.equal(parsed.matches[0].home, "Fransız Guyanası");
 assert.equal(parsed.matches[0].popularBets[0].playedCount, 3672);
 assert.equal(parsed.matches[1].popularBets[0].playedCount, 1430);
 const parsedIndex = popularity.buildIndex(parsed);
-assert.equal(parsedIndex.get("teams:fransizguyanas|saintvincentveg").selection, "Var/Var");
+assert.equal(parsedIndex.get("teams:fransizguyanasi|saintvincentveg").selection, "Var/Var");
 assert.equal(parsedIndex.get("teams:abd|haiti").playedCount, 1430);
 
 console.log("BAŞARILI: Nesine Var/Var popülerlik sayfası ayrıştırma, sıralama ve maç eşleştirme testleri geçti.");
