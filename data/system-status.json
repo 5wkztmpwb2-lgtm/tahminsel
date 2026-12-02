@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T03:45:16.380Z",
-  "overallStatus": "success",
+  "generatedAt": "2026-12-02T03:45:37.364Z",
+  "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
@@ -9,7 +9,7 @@
       "updatedAt": "2026-12-02T02:32:53.201Z",
       "maxAgeHours": 12,
       "status": "success",
-      "ageMinutes": 72
+      "ageMinutes": 73
     },
     {
       "id": "odds",
@@ -17,7 +17,7 @@
       "updatedAt": "2026-12-02T03:06:57.399Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 38
+      "ageMinutes": 39
     },
     {
       "id": "bot",
@@ -54,28 +54,28 @@
   ],
   "operations": [
     {
-      "id": 46804852035,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-02T03:45:04Z",
-      "updatedAt": "2026-12-02T03:45:08Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46804852035"
-    },
-    {
-      "id": 46804850923,
+      "id": 46804885886,
       "name": "pages build and deployment",
       "label": "pages build and deployment",
       "branch": "main",
       "event": "dynamic",
       "status": "in_progress",
       "conclusion": null,
+      "createdAt": "2026-12-02T03:45:19Z",
+      "updatedAt": "2026-12-02T03:45:27Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46804885886"
+    },
+    {
+      "id": 46804852035,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
       "createdAt": "2026-12-02T03:45:04Z",
-      "updatedAt": "2026-12-02T03:45:09Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46804850923"
+      "updatedAt": "2026-12-02T03:45:23Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46804852035"
     },
     {
       "id": 46804838799,
@@ -90,5 +90,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46804838799"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T02:32:53.201Z\",\"success\"],[\"odds\",\"2026-12-02T03:06:57.399Z\",\"success\"],[\"bot\",\"2026-12-02T03:07:11.977Z\",\"success\"],[\"coupons\",\"2026-12-02T03:07:14.764Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T02:33:46.014Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T02:32:53.201Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46804852035,\"in_progress\",null,\"2026-12-02T03:45:08Z\"],[46804850923,\"in_progress\",null,\"2026-12-02T03:45:09Z\"],[46804838799,\"in_progress\",null,\"2026-12-02T03:45:01Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T02:32:53.201Z\",\"success\"],[\"odds\",\"2026-12-02T03:06:57.399Z\",\"success\"],[\"bot\",\"2026-12-02T03:07:11.977Z\",\"success\"],[\"coupons\",\"2026-12-02T03:07:14.764Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T02:33:46.014Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T02:32:53.201Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46804885886,\"in_progress\",null,\"2026-12-02T03:45:27Z\"],[46804852035,\"completed\",\"failure\",\"2026-12-02T03:45:23Z\"],[46804838799,\"in_progress\",null,\"2026-12-02T03:45:01Z\"]]}"
 }
