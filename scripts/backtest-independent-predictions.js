@@ -156,7 +156,11 @@ function eventActual(marketKey, result) {
   const offsides = total(result.homeOffsides, result.awayOffsides);
   const saves = total(result.homeSaves, result.awaySaves);
   const throwIns = total(result.homeThrowIns, result.awayThrowIns);
+  const totalGoals = result.homeGoals + result.awayGoals;
   const lines = {
+    total_goals_over_15: [totalGoals, 1.5], total_goals_over_25: [totalGoals, 2.5],
+    total_goals_over_35: [totalGoals, 3.5], total_goals_over_45: [totalGoals, 4.5],
+    total_goals_over_55: [totalGoals, 5.5],
     corners_over_75: [corners, 7.5], corners_over_85: [corners, 8.5],
     corners_over_95: [corners, 9.5], corners_over_105: [corners, 10.5],
     first_half_corners_over_45: [corners1H, 4.5], first_half_corners_over_55: [corners1H, 5.5],
@@ -217,6 +221,7 @@ function eventActual(marketKey, result) {
   if (["btts_h1","btts_h2","both_halves_btts","first_half_home_goal","first_half_away_goal"].includes(marketKey) &&
       (htHome === null || htAway === null)) return null;
   switch (marketKey) {
+    case "btts": return result.homeGoals > 0 && result.awayGoals > 0;
     case "btts_h1": return htHome > 0 && htAway > 0;
     case "btts_h2": return secondHome > 0 && secondAway > 0;
     case "both_halves_btts":
