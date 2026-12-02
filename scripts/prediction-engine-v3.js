@@ -145,7 +145,7 @@
       if (!m || !scoreMatrix) return null;
       return scoreMatrix[Number(m[1])]?.[Number(m[2])] ?? null;
     }
-    if (/btts|karsilikli gol/.test(key + " " + name)) {
+    if (/btts|karsilikli gol/.test(key + " " + name) && !/first_half_result_btts|first half result/.test(key + " " + name)) {
       const p = /both halves|her iki yari/.test(key + " " + name) ? context.bttsBothHalves :
         key.includes("h1") || name.includes("ilk yari") ? context.bttsFirst :
         key.includes("h2") || name.includes("ikinci yari") ? context.bttsSecond : context.btts;
