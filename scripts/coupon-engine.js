@@ -321,18 +321,26 @@
       "first_half_goal_1_2", "first_half_other", "over_six_goals", "iyms"
     ];
     const selectPortfolio = (mode) => {
+      const popularityTieBreak = (a,b,metric,epsilon=0.01) => {
+        const primary = metric(b) - metric(a);
+        if (Math.abs(primary) > epsilon) return primary;
+        return (b.popularityBoost || 0) - (a.popularityBoost || 0) || primary;
+      };
       const rows = matches.map(match => {
         let options = match.options.slice();
-        if (mode === "value") options.sort((a,b)=>(b.expectedValue+(b.popularityBoost||0))-(a.expectedValue+(a.popularityBoost||0)) || b.probability-a.probability);
-        else if (mode === "odds") options.sort((a,b)=>(b.odds+(b.popularityBoost||0))-(a.odds+(a.popularityBoost||0)) || b.expectedValue-a.expectedValue);
-        else if (mode === "markets") options.sort((a,b)=>preferredTypes.indexOf(a.type)-preferredTypes.indexOf(b.type) || (b.probability+(b.popularityBoost||0))-(a.probability+(a.popularityBoost||0)));
-        else if (mode === "alternate") options.sort((a,b)=>(b.expectedValue+(b.popularityBoost||0))-(a.expectedValue+(a.popularityBoost||0)) || b.probability-a.probability);
-        else options.sort((a,b)=>(b.probability+(b.popularityBoost||0))-(a.probability+(a.popularityBoost||0)) || b.expectedValue-a.expectedValue);
+        if (mode === "value") options.sort((a,b)=>popularityTieBreak(a,b,item=>item.expectedValue,0.015) || b.probability-a.probability);
+        else if (mode === "odds") options.sort((a,b)=>b.odds-a.odds || b.expectedValue-a.expectedValue);
+        else if (mode === "markets") options.sort((a,b)=>preferredTypes.indexOf(a.type)-preferredTypes.indexOf(b.type) || popularityTieBreak(a,b,item=>item.probability,0.01) || b.expectedValue-a.expectedValue);
+        else if (mode === "alternate") options.sort((a,b)=>popularityTieBreak(a,b,item=>item.expectedValue,0.015) || b.probability-a.probability);
+        else options.sort((a,b)=>popularityTieBreak(a,b,item=>item.probability,0.01) || b.expectedValue-a.expectedValue);
         const chosen = mode === "alternate" ? (options[1] || options[0]) : options[0];
         return chosen;
       });
-      const score = item => (mode === "value" ? item.expectedValue : mode === "odds" ? item.odds : mode === "markets" ? (preferredTypes.length-preferredTypes.indexOf(item.type))*0.03+item.probability : item.probability) + (item.popularityBoost || 0);
-      return rows.sort((a,b)=>score(b)-score(a) || b.expectedValue-a.expectedValue).slice(0,MAX_MATCHES);
+      const score = item => mode === "value" ? item.expectedValue :
+        mode === "odds" ? item.odds :
+        mode === "markets" ? (preferredTypes.length-preferredTypes.indexOf(item.type))*0.03+item.probability :
+        item.probability;
+      return rows.sort((a,b)=>popularityTieBreak(a,b,score,0.015) || b.expectedValue-a.expectedValue).slice(0,MAX_MATCHES);
     };
 
     const variants = [

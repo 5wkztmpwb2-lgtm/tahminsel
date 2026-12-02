@@ -207,3 +207,13 @@ const homeFirstHalfGoal = engine.collectCandidates([match], () => [decision("İl
 const awayFirstHalfGoal = engine.collectCandidates([match], () => [decision("İlk Yarı Gol Var 2","first_half_away_goal","Var")]);
 assert.equal(homeFirstHalfGoal[0]?.market, "İlk yarı gol var 1");
 assert.equal(awayFirstHalfGoal[0]?.market, "İlk yarı gol var 2");
+
+const popularityTieBreakCandidates = ["p1","p2"].flatMap((id,index) => [
+  {matchId:id,home:"H"+id,away:"A"+id,kickoff:match.date,type:"both_halves_btts",market:"Her iki yarıda KG var",selection:"Var/Var",probability:.70,odds:2,provider:"Nesine",expectedValue:.40,popularityBoost:.012},
+  {matchId:id,home:"H"+id,away:"A"+id,kickoff:match.date,type:"first_half_btts",market:"İlk yarı KG var",selection:"Var",probability:.705,odds:2,provider:"Nesine",expectedValue:.41}
+]);
+const tieBreakCoupon=engine.generateDailyCoupons(popularityTieBreakCandidates,"2026-12-02")[0];
+assert.ok(tieBreakCoupon.picks.every(pick=>pick.type==="both_halves_btts"),"Popülerlik yalnızca yakın model olasılıklarında Var/Var lehine sınırlı eşitlik bozucu olmalı.");
+const strongModelCandidates=popularityTieBreakCandidates.map(pick=>pick.type==="first_half_btts"?{...pick,probability:.73}:{...pick,popularityBoost:.015});
+const strongModelCoupon=engine.generateDailyCoupons(strongModelCandidates,"2026-12-02")[0];
+assert.ok(strongModelCoupon.picks.every(pick=>pick.type==="first_half_btts"),"Popülerlik daha güçlü model olasılığının önüne geçmemeli.");
