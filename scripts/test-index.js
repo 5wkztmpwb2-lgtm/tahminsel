@@ -135,11 +135,11 @@ assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı es
 assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v4/, "PWA eski kupon arayüzü önbelleğini yenilemeli.");
 assert.match(html, /marketStats/, "Bot başarı ekranında tüm pazar ve çizgilerin toplu performansı gösterilmeli.");
 assert.match(html, /row\.description\?" · "\+row\.description/, "Başarı kayıtlarında oyuncu isimleri pazar yanında görünmeli.");
-const botCategoryStart = html.indexOf("function botDecisionCategory");
-const botCategoryEnd = html.indexOf("const botCategoryOrder", botCategoryStart);
-const botCategorySource = html.slice(botCategoryStart, botCategoryEnd);
-assert.ok(botCategorySource.indexOf("player|oyuncu") < botCategorySource.indexOf("corner|korner"),
-  "Oyuncu gol ve kart bahisleri diğer pazar kategorilerinden önce tanınmalı.");
+const v3CategoryStart = v3EngineSource.indexOf("function categoryFor");
+const v3CategoryEnd = v3EngineSource.indexOf("function eventProbability", v3CategoryStart);
+const v3CategorySource = v3EngineSource.slice(v3CategoryStart, v3CategoryEnd);
+assert.ok(v3CategorySource.indexOf("player|oyuncu") < v3CategorySource.indexOf("corner|korner"),
+  "V3 oyuncu bahislerini korner/kart pazarlarından önce sınıflandırmalı.");
 assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /row\.selection\|\|""/, "Pazar performansı seçim yönüne göre ayrı hesaplanmalı.");
 assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /matchReviews/, "Son 24 saatte tamamlanan maçların bot tercihleri özet verisine eklenmeli.");
 const getMatchesStart = html.indexOf("function getMatches()");
