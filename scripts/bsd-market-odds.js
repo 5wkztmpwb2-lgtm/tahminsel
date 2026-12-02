@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const BetRules = require("./bet-market-rules");
 
 const BASE = "https://sports.bzzoiro.com/api/v2";
 const API_KEY = process.env.BSD_API_KEY;
@@ -74,7 +75,7 @@ async function getAllPaginatedRows(requestPage, pageSize = 200, maxPages = 100) 
 
 function languageKey(value) {
   return String(value || "").trim().toLowerCase()
-    .replace(/[ø]/g, "o").replace(/[æ]/g, "ae").replace(/[å]/g, "aa").replace(/[ä]/g, "a").replace(/[ö]/g, "o").replace(/[ð]/g, "d").replace(/[þ]/g, "th").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[ı]/g, "i").replace(/[ø]/g, "o").replace(/[æ]/g, "ae").replace(/[å]/g, "aa").replace(/[ä]/g, "a").replace(/[ö]/g, "o").replace(/[ð]/g, "d").replace(/[þ]/g, "th").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 }
 
@@ -138,21 +139,40 @@ function normalizeMarket(row, match) {
   let key = null;
   let point = lineRaw == null ? null : Number(lineRaw);
 
-  if (/^(1x2|match result|match winner|match_result|1x2 result|risultato finale|esito finale|resultado del partido|spielausgang)(_|$)/.test(raw)) key = "h2h_3_way" + suffix;
+  // Canonicalize common Turkish and English provider market labels before
+  // falling back to a source-specific key. Keep unknown markets intact.
+  if (/^(1x2|match result|match winner|match_result|1x2 result|risultato finale|esito finale|resultado del partido|spielausgang|mac sonucu|mac sonucu 1x2)$/.test(raw)) key = "h2h_3_way" + suffix;
   else if (/draw.?no.?bet|dnb|empate no apuesta|rembours/.test(raw)) key = "draw_no_bet";
-  else if (/double.?chance|doppia.?chance|doble.?oportunidad/.test(raw)) key = "double_chance";
-  else if (/btts|both.?teams|entrambe.*segn|ambos.*marcan|beide.*treffen/.test(raw)) key = "btts" + suffix;
+  else if (/double.?chance|doppia.?chance|doble.?oportunidad|cifte sans/.test(raw)) key = "double_chance";
+  else if (/first.?half.*result.*btts|btts.*first.?half.*result|ilk yari.*sonuc.*karsilikli gol|iy.*sonuc.*kg/.test(raw)) key = "first_half_result_btts";
+  else if (/both.?halves.*btts|btts.*both.?halves|her iki yari.*karsilikli gol/.test(raw)) key = "both_halves_btts";
+  else if (/btts|both.?teams|entrambe.*segn|ambos.*marcan|beide.*treffen|karsilikli gol|^kg$|^kg var yok$/.test(raw)) key = "btts" + suffix;
+  else if (/correct.?score|dogru skor/.test(raw)) key = isFirst ? "correct_score_h1" : "correct_score";
   else if (/clean.?sheet|team.?to.?score.?no|keep.?a.?clean/.test(raw)) key = "clean_sheet";
   else if (/win.?to.?nil|win.?without.?conceding/.test(raw)) key = "win_to_nil";
-  else if (/total.?corners|corners_total|totale.*corner/.test(raw)) key = "alternate_totals_corners";
-  else if (/total.?cards|cards_total|total.?bookings|bookings_total|yellow.?cards|sari.?kart|toplam.?kart/.test(raw)) key = "alternate_totals_cards";
-  else if (/^(over under|overunder|total goals|goals total)$/.test(raw) || /over.?under|total.?goals|goals_total|totale.*gol|total.*goles|gesamt.*tore/.test(raw)) {
+  else if (/total.?corners|corners_total|totale.*corner|toplam korner|korner sayisi/.test(raw)) key = "alternate_totals_corners";
+  else if (/total.?yellow.?cards|yellow.?cards.?total|sari kart sayisi|toplam sari kart/.test(raw)) key = "alternate_totals_yellow_cards";
+  else if (/total.?red.?cards|red.?cards.?total|kirmizi kart sayisi|toplam kirmizi kart/.test(raw)) key = "alternate_totals_red_cards";
+  else if (/total.?cards|cards_total|total.?bookings|bookings_total|kart sayisi|toplam kart/.test(raw)) key = "alternate_totals_cards";
+  else if (/total.?shots.?on.?target|shots.?on.?target.?total|isabetli sut sayisi|toplam isabetli sut/.test(raw)) key = "alternate_totals_shots_on_target";
+  else if (/total.?shots|shots_total|sut sayisi|toplam sut/.test(raw)) key = "alternate_totals_shots";
+  else if (/total.?fouls|fouls_total|faul sayisi|toplam faul/.test(raw)) key = "alternate_totals_fouls";
+  else if (/total.?offsides|offsides_total|ofsayt sayisi|toplam ofsayt/.test(raw)) key = "alternate_totals_offsides";
+  else if (/throw.?ins|throw.?ins.?total|tac atisi|toplam tac/.test(raw)) key = "alternate_totals_throw_ins";
+  else if (/goal.?kicks|goal.?kicks.?total|aut atisi|toplam aut/.test(raw)) key = "alternate_totals_goal_kicks";
+  else if (/saves.?total|total.?saves|kaleci kurtaris|toplam kurtaris/.test(raw)) key = "alternate_totals_saves";
+  else if (/half.?time.?full.?time|ht.?ft|intervallo.?finale|descanso.?final|ilk yari.?mac sonucu|iy.?ms/.test(raw)) key = "halftime_fulltime";
+  else if (/first.?half.*home.*goal|ilk yari.*ev sahibi.*gol/.test(raw)) key = "first_half_home_goal";
+  else if (/first.?half.*away.*goal|ilk yari.*deplasman.*gol/.test(raw)) key = "first_half_away_goal";
+  else if (/home.?team.*total.?goals|ev sahibi.*toplam gol/.test(raw)) key = "home_team_total_goals";
+  else if (/away.?team.*total.?goals|deplasman.*toplam gol/.test(raw)) key = "away_team_total_goals";
+  else if (/^(over under|overunder|total goals|goals total|toplam gol|gol sayisi|gol alt ust)$/.test(raw) || /over.?under|total.?goals|goals_total|totale.*gol|total.*goles|gesamt.*tore|toplam gol|gol sayisi/.test(raw)) {
     key = suffix ? "alternate_totals" + suffix : "alternate_totals";
     if (point == null) {
-      const matchLine = raw.match(/(?:over.?under|total.?goals|goals_total|total.?goles)[ _-]?(\d)[ _.-]?(\d)?/);
+      const matchLine = raw.match(/(?:over.?under|total.?goals|goals_total|total.?goles|toplam.?gol|gol.?sayisi)[ _-]?(\d)[ _.-]?(\d)?/);
       if (matchLine) point = Number(matchLine[1]) + Number("0." + (matchLine[2] || "0"));
     }
-  } else if (/half.?time.?full.?time|ht.?ft|intervallo.?finale|descanso.?final/.test(raw)) key = "halftime_fulltime";
+  }
 
   // Preserve every additional provider market instead of dropping unknown market types.
   if (!key) key = "bsd_" + (raw || "unknown").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
@@ -291,6 +311,8 @@ async function main() {
           updatedAt: new Date().toISOString(),
           checkedAt: new Date().toISOString(),
           bookmakerCount: Math.max(0, ...rows.map(row => Number(row.bookmaker_count || 0))),
+          semanticAudit: BetRules.auditMarkets(bookmakers.flatMap(book => book.markets || []), match),
+          rawMarketNames,
           requestedMarkets: marketKeys,
           returnedMarkets: marketKeys,
           bookmakers
@@ -332,7 +354,24 @@ async function main() {
     }
   }
 
-  const retained = [...resultMap.values()];
+  // Re-audit cached records as well, so the semantic report updates without
+  // spending another provider API request for already-collected odds.
+  const retained = [...resultMap.values()].map(record => {
+    const match = { home: record.home, away: record.away };
+    const markets = (record.bookmakers || []).flatMap(book => book.markets || []);
+    return {
+      ...record,
+      semanticAudit: BetRules.auditMarkets(markets, match),
+      rawMarketNames: record.rawMarketNames || [...new Set(markets.map(market => market.name).filter(Boolean))]
+    };
+  });
+  const semanticTotals = retained.reduce((total, record) => {
+    const audit = record.semanticAudit || {};
+    total.markets += Number(audit.total || 0);
+    total.recognized += Number(audit.recognizedCount || 0);
+    total.unrecognized += Number(audit.unrecognizedCount || 0);
+    return total;
+  }, { markets: 0, recognized: 0, unrecognized: 0 });
   const outputOdds = {
     updatedAt: new Date().toISOString(),
     source: "Bzzoiro Sports Data",
@@ -343,6 +382,7 @@ async function main() {
     testedMatches: retained.length,
     attemptedMatches: fixtures.length,
     pendingMatches: failures.length,
+    semanticAudit: { ...semanticTotals, coveragePercent: semanticTotals.markets ? Number((semanticTotals.recognized / semanticTotals.markets * 100).toFixed(2)) : 0 },
     results: [...retained, ...otherProviderResults],
     failures
   };
@@ -363,6 +403,7 @@ async function main() {
   console.log("72 saat içindeki maç: " + fixtures.length);
   console.log("Bu çalışmada istek: " + requested);
   console.log("Oran bulunan maç: " + retained.length);
+  console.log("Bahis anlamlandırma: " + semanticTotals.recognized + "/" + semanticTotals.markets + " tanındı; " + semanticTotals.unrecognized + " tanınmayan pazar raporlandı.");
   console.log("Bekleyen maç: " + failures.length);
   console.log("BSD günlük kalan istek: " + (quotaRemaining ?? "Yanıtta bildirilmedi"));
 }
