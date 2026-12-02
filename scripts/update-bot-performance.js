@@ -274,7 +274,24 @@ function picksFor(match,feature,rows,insights){
  binary("first_half_home_goal","İlk Yarı Gol Var 1",sum(c=>c.hh>0));
  binary("first_half_away_goal","İlk Yarı Gol Var 2",sum(c=>c.ha>0));
  binary("btts_second_half","İkinci Yarı Karşılıklı Gol",sum(c=>c.sh>0&&c.sa>0));
- add("both_halves_btts","Her İki Yarı KG",betRules.bothHalvesBttsOutcomes(cells));
+ const bothHalvesOutcomes = betRules.bothHalvesBttsOutcomes(cells);
+ add("both_halves_btts","Her İki Yarı KG",bothHalvesOutcomes);
+ // Dört sonuçlu pazarda en olası sonuç Yok/Yok olsa bile Var/Var olasılığını
+ // ayrıca değerlendir; böylece bu seçim modelin aday havuzundan kaybolmaz.
+ const bothHalvesVarVar = bothHalvesOutcomes.find(item =>
+  betRules.normalizeSelection(item.name,"bothHalvesBtts") === "yes_yes"
+ );
+ const topBothHalvesPick = markets.find(item => item.marketKey === "both_halves_btts");
+ if (bothHalvesVarVar && norm(topBothHalvesPick?.selection) !== norm(bothHalvesVarVar.name)) {
+  markets.push({
+   marketKey:"both_halves_btts",
+   market:"Her İki Yarı KG",
+   point:null,
+   selection:bothHalvesVarVar.name,
+   probability:+(bothHalvesVarVar.p*100).toFixed(2),
+   sourceIdentity:"model-outcome:both_halves_btts:var_var"
+  });
+ }
  binary("both_halves_over15","Her İki Yarı 1.5 Üst",sum(c=>c.hh+c.ha>=2&&c.sh+c.sa>=2));
  for(const [key,name,fn] of [
   ["first_half_total_goals","İlk Yarı Toplam Gol",c=>c.hh+c.ha],
