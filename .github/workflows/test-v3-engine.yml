@@ -3,14 +3,21 @@ name: V3 Prediction Engine Tests
 on:
   push:
     branches:
-      - feature/tahminsel-v3-engine-clean-rebuild-20261203\n      - feature/tahminsel-v3-ui-integration-20261203
+      - feature/tahminsel-v3-engine-clean-rebuild-20261203
+      - feature/tahminsel-v3-ui-integration-20261203
+      - feature/tahminsel-v3-ui-integration-20261203
     paths:
       - "scripts/prediction-engine-v3.js"
-      - "scripts/test-prediction-engine-v3.js"\n      - "scripts/prediction-engine-v3-ui.js"\n      - "scripts/test-prediction-engine-v3-ui.js"
+      - "scripts/test-prediction-engine-v3.js"
+      - "scripts/prediction-engine-v3-ui.js"
+      - "scripts/test-prediction-engine-v3-ui.js"
+      - "scripts/prediction-engine-v3-ui.js"
+      - "scripts/test-prediction-engine-v3-ui.js"
       - ".github/workflows/test-v3-engine.yml"
   pull_request:
     branches:
       - main
+      - feature/tahminsel-v3-engine-clean-rebuild-20261203
     paths:
       - "scripts/prediction-engine-v3.js"
       - "scripts/test-prediction-engine-v3.js"
@@ -25,4 +32,6 @@ jobs:
         with:
           node-version: 22
       - run: node --check scripts/prediction-engine-v3.js
-      - run: node scripts/test-prediction-engine-v3.js\n      - run: node --check scripts/prediction-engine-v3-ui.js\n      - run: node scripts/test-prediction-engine-v3-ui.js
+      - run: node scripts/test-prediction-engine-v3.js
+      - run: node --check scripts/prediction-engine-v3-ui.js
+      - run: node scripts/test-prediction-engine-v3-ui.js
