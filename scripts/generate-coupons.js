@@ -162,7 +162,7 @@ if (isNewBatch) {
   }
 }
 if (created.length) store.coupons.push(...created);
-if (isNewBatch && (created.length || store.coupons.some(coupon => String(coupon.date || "").slice(0, 10) === today))) {
+if (isNewBatch && created.length) {
   store.activeBatchId = batchId;
 }
 
