@@ -8,6 +8,8 @@ const latest=read("latest.json",{matches:[],stats_history:{}});
 const features=read("match-features.json",{features:{}});
 const archive=read("match-archive.json",{matches:[]});
 const oddsData=read("market-odds.json",{results:[]});
+const v2CommentaryData=read("prediction-engine-commentary.json",{matches:[]});
+const v2CommentaryByMatch=new Map((v2CommentaryData.matches||[]).map(row=>[String(row.matchId),row]));
 const playerInsights=read("player-insights.json",{matches:{},teams:{}});
 const MODEL_VERSION="all-markets-v3";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
@@ -488,6 +490,40 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
  }
  return null;
 }
+function v2PicksFor(match){
+ const commentary=v2CommentaryByMatch.get(String(match.id));
+ if(!commentary||!Array.isArray(commentary.commentary))return [];
+ const settlementKeys={
+  btts_h1:"btts_first_half",
+  btts_h2:"btts_second_half",
+  home_scores_h1:"first_half_home_goal",
+  away_scores_h1:"first_half_away_goal",
+  home_scores_h2:"second_half_home_goal",
+  away_scores_h2:"second_half_away_goal"
+ };
+ return commentary.commentary.filter(item=>{
+  if(!item.selectionAvailable||!item.valueCandidate)return false;
+  if(!(Number(item.bookmakerOdds)>1)||!item.bookmaker)return false;
+  if(!["nesine","iddaa","bilyoner","oley","misli"].some(provider=>norm(item.bookmaker).includes(provider)))return false;
+  return true;
+ }).map(item=>{
+  const key=String(item.marketKey||"");
+  const selection=key==="both_halves_btts"?"Var/Var":
+   ["btts_h1","btts_h2","home_scores_h1","away_scores_h1","home_scores_h2","away_scores_h2"].includes(key)?"Var":
+   "Üst "+String(item.point);
+  const settlementMarketKey=settlementKeys[key] ||
+   (key.startsWith("total_goals_h1_")?"first_half_total_goals":
+    key.startsWith("total_goals_h2_")?"second_half_total_goals":key);
+  return {
+   marketKey:key,settlementMarketKey,market:item.market,point:item.point??null,
+   selection,probability:Number(item.modelProbability),odds:Number(item.bookmakerOdds),
+   sourceProvider:item.bookmaker,bookmaker:item.bookmaker,
+   probabilitySource:"Tahminsel istatistik modeli",
+   riskLevel:riskLevelForProbability(item.modelProbability),
+   sourceIdentity:"v2-"+key
+  };
+ });
+}
 function outcome(snapshot,match,historyRows=[]){
  const hg=Number(match.homeScore),ag=Number(match.awayScore);
  if(!isCompletedMatchForSettlement(match)||!Number.isFinite(hg)||!Number.isFinite(ag))return null;
@@ -517,6 +553,8 @@ function outcome(snapshot,match,historyRows=[]){
  if(key==="btts")return sel==="Var"?(hg>0&&ag>0):!(hg>0&&ag>0);
  if(key==="btts_first_half")return Number.isFinite(htH)&&Number.isFinite(htA)?(sel==="Var"?(htH>0&&htA>0):!(htH>0&&htA>0)):null;
  if(key==="first_half_goal_home"||key==="first_half_home_goal")return Number.isFinite(htH)?(sel==="Var"?htH>0:htH===0):null;
+ if(key==="second_half_home_goal")return Number.isFinite(htH)?(sel==="Var"?hg-htH>0:hg-htH===0):null;
+ if(key==="second_half_away_goal")return Number.isFinite(htA)?(sel==="Var"?ag-htA>0:ag-htA===0):null;
  if(key==="first_half_goal_away"||key==="first_half_away_goal")return Number.isFinite(htA)?(sel==="Var"?htA>0:htA===0):null;
  if(key==="btts_second_half"){if(!Number.isFinite(htH)||!Number.isFinite(htA))return null;const yes=hg-htH>0&&ag-htA>0;return sel==="Var"?yes:!yes;}
  if(key==="both_halves_btts"){const actual=betRules.settleBothHalvesBtts(htH,htA,hg,ag);return actual===null?null:betRules.normalizeSelection(sel,"bothHalvesBtts",match)===actual;}
@@ -610,7 +648,7 @@ for(const m of candidateMatches){
  const historyMap=new Map();
  for(const row of [...baseRows,...archiveRows]){const k=[String(row.date||"").slice(0,10),norm(row.home),norm(row.away)].join("|");historyMap.set(k,{...(historyMap.get(k)||{}),...row});}
  const historyRows=[...historyMap.values()].filter(row=>String(row.date||"")<String(m.date||"").slice(0,10)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- for(const pick of picksFor(m,feature,historyRows,playerInsights)){
+ for(const pick of [...picksFor(m,feature,historyRows,playerInsights),...v2PicksFor(m)]){
   const id=[m.id,pick.marketKey,pick.point??"",pick.sourceIdentity||"model"].join("|");
   const existing=byKey.get(id);
   if(existing){
