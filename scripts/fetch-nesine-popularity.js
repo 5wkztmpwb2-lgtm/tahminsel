@@ -18,6 +18,7 @@ async function main() {
   });
   if (!response.ok) throw new Error("Nesine popüler kupon sayfası HTTP " + response.status);
   const html = await response.text();
+  console.log("Nesine popüler sayfa teşhisi:", JSON.stringify({ htmlLength: html.length, hasPlayedCount: /Kişi\\s*Oynadı/i.test(html), hasVarVar: /Evet\\s*\\/\\s*Evet|Var\\s*\\/\\s*Var/i.test(html), preview: html.slice(0, 700) }));
   const result = popularity.parsePopularCouponsHtml(html);
   result.fetchedAt = new Date().toISOString();
   result.page = URL;
