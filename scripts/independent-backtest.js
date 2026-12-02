@@ -24,6 +24,8 @@ function resultFor(marketKey, selection, score) {
 
   const goalMarketKeys = new Set([
     "btts", "btts_h1", "btts_h2", "both_halves_btts",
+    "total_goals_over_15", "total_goals_over_25", "total_goals_over_35",
+    "total_goals_over_45", "total_goals_over_55",
     "first_half_home_goal", "first_half_away_goal", "totals",
     "alternate_totals", "six_plus_goals", "total_goals_6_plus"
   ]);
@@ -55,7 +57,11 @@ function resultFor(marketKey, selection, score) {
   const totalSaves = score.homeSaves !== null && score.awaySaves !== null ? score.homeSaves + score.awaySaves : null;
   const totalThrowIns = score.homeThrowIns !== null && score.awayThrowIns !== null ? score.homeThrowIns + score.awayThrowIns : null;
   const totalCards = totalYellow !== null && totalRed !== null ? totalYellow + totalRed : null;
+  const totalGoals = score.homeGoals + score.awayGoals;
   const statLines = {
+    total_goals_over_15: [totalGoals, 1.5], total_goals_over_25: [totalGoals, 2.5],
+    total_goals_over_35: [totalGoals, 3.5], total_goals_over_45: [totalGoals, 4.5],
+    total_goals_over_55: [totalGoals, 5.5],
     corners_over_75: [totalCorners, 7.5], corners_over_85: [totalCorners, 8.5],
     corners_over_95: [totalCorners, 9.5], corners_over_105: [totalCorners, 10.5],
     first_half_corners_over_45: [totalCorners1H, 4.5], first_half_corners_over_55: [totalCorners1H, 5.5],
