@@ -327,8 +327,10 @@
     let pair = context.full;
     if (/h1|first half|ilk yari/.test(source)) pair = context.first || context.full;
     else if (/h2|second half|ikinci yari/.test(source)) pair = context.second || context.full;
-    const metric = /corner|korner/.test(source) ? context.stats.corners :
-      /card|kart/.test(source) ? context.stats.cards :
+    const metric = /corner|korner/.test(source)
+      ? (/h1|first half|ilk yari/.test(source) ? context.stats.firstCorners :
+        /h2|second half|ikinci yari/.test(source) ? context.stats.secondCorners : context.stats.corners)
+      : /card|kart/.test(source) ? context.stats.cards :
       /shot|sut/.test(source) ? context.stats.shots :
       /foul|faul/.test(source) ? context.stats.fouls :
       /offside|ofsayt/.test(source) ? context.stats.offsides :
