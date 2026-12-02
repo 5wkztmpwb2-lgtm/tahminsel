@@ -73,13 +73,13 @@
     if (item.actionable) {
       label = "V3 DEĞER ADAYI";
       grade = "grade-green";
+    } else if (item.status === "insufficient_data") {
+      label = "VERİ YETERSİZ";
     } else if (item.edge !== null && item.edge < 0 && item.marketProbability !== null) {
       label = "ZAYIF TERCİH";
       grade = "grade-red";
     } else if (!item.oddsFresh) {
       label = "MODEL TAHMİNİ · ORAN YOK";
-    } else if (item.status === "insufficient_data") {
-      label = "VERİ YETERSİZ";
     }
     const comment = probability === null
       ? "Geçmiş veri veya pazar anlamı yeterli değil; olasılık uydurulmadı."
