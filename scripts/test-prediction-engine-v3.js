@@ -11,6 +11,8 @@ for (let i = 0; i < 8; i++) {
     ht_home: 1, ht_away: i % 2,
     sh_home: 1, sh_away: 1 - (i % 2),
     home_corners: 6, away_corners: 4,
+    home_corners_1h: 2, away_corners_1h: 1,
+    home_corners_2h: 4, away_corners_2h: 3,
     home_yellow: 2, away_yellow: 2,
     home_red: 0, away_red: 0,
     home_shots: 12, away_shots: 9,
@@ -27,6 +29,8 @@ for (let i = 0; i < 8; i++) {
     ht_home: i % 2, ht_away: 1,
     sh_home: 1 - (i % 2), sh_away: 1,
     home_corners: 4, away_corners: 6,
+    home_corners_1h: 1, away_corners_1h: 2,
+    home_corners_2h: 3, away_corners_2h: 4,
     home_yellow: 2, away_yellow: 3,
     home_red: 0, away_red: 0,
     home_shots: 8, away_shots: 13,
@@ -93,8 +97,17 @@ const markets = [
   { name: "Maç Toplam Kart", market_key: "alternate_totals_cards", point: 3.5, outcomes: [
     { name: "Üst 3.5" }, { name: "Alt 3.5" }
   ]},
-  { name: "İlk Yarı Korner", market_key: "first_half_corners", point: 4.5, outcomes: [
-    { name: "Üst 4.5" }, { name: "Alt 4.5" }
+  { name: "İlk Yarı Korner", market_key: "first_half_corners", point: 2.5, outcomes: [
+    { name: "Üst 2.5" }, { name: "Alt 2.5" }
+  ]},
+  { name: "İkinci Yarı Korner", market_key: "second_half_corners", point: 6.5, outcomes: [
+    { name: "Üst 6.5" }, { name: "Alt 6.5" }
+  ]},
+  { name: "Sarı Kart", market_key: "alternate_totals_yellow_cards", point: 3.5, outcomes: [
+    { name: "Üst 3.5" }, { name: "Alt 3.5" }
+  ]},
+  { name: "Kırmızı Kart", market_key: "alternate_totals_red_cards", point: 0.5, outcomes: [
+    { name: "Üst 0.5" }, { name: "Alt 0.5" }
   ]},
   { name: "İsabetli Şut", market_key: "shots_on_target", point: 7.5, outcomes: [
     { name: "Üst 7.5" }, { name: "Alt 7.5" }
@@ -104,18 +117,23 @@ const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00
 assert.equal(result.version, "3.0.0");
 assert.equal(result.tabs.length, 9);
 assert.equal(result.historyMatches, 17, "Aynı gün maç öncesi biten kayıt dahil edilmeli, maçtan sonra biten kayıt dışarıda kalmalı.");
-assert.equal(result.marketCount, 19);
+assert.equal(result.marketCount, 22);
 const byTab = Object.fromEntries(result.tabs.map(tab => [tab.name, tab.markets]));
 assert.equal(byTab["Taraf"].length, 2);
 assert.equal(byTab["Alt Üst"].length, 2);
 assert.equal(byTab["Goller"].length, 6);
-assert.equal(byTab["Korner/Kart"].length, 3);
+assert.equal(byTab["Korner/Kart"].length, 6);
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_cards").outcomes.every(o => o.probability !== null),
   "Toplam kart olasılığı sarı ve kırmızı kart bileşenlerinden hesaplanmalı.");
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "first_half_corners").outcomes.every(o => o.probability !== null),
   "İlk yarı korner pazarı ilk yarı istatistiklerini kullanmalı.");
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "shots_on_target").outcomes.every(o => o.probability !== null),
   "İsabetli şut pazarı toplam şutla karıştırılmamalı.");
+assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_yellow_cards").outcomes.every(o => o.probability !== null));
+assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_red_cards").outcomes.every(o => o.probability !== null));
+const firstCornerP = byTab["Korner/Kart"].find(m => m.marketKey === "first_half_corners").outcomes[0].probability;
+const secondCornerP = byTab["Korner/Kart"].find(m => m.marketKey === "second_half_corners").outcomes[0].probability;
+assert.notEqual(firstCornerP, secondCornerP, "İlk ve ikinci yarı kornerleri aynı tam maç verisine bağlanmamalı.");
 assert.equal(byTab["Takım"].length, 1);
 assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
