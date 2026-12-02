@@ -689,7 +689,7 @@ function buildFeatures(latest, archive, matchPoolRows = []) {
   }
   return {
     generatedAt: new Date().toISOString(),
-    engineVersion: "1.7.0-half-corners",
+    engineVersion: "1.8.0-half-goal-totals",
     fixtureCount: fixtures.length,
     leagues: Object.keys(coverage).length,
     fixturesByLeague: coverage,
