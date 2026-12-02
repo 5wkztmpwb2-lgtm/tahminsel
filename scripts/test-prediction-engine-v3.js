@@ -62,13 +62,34 @@ const markets = [
   ]},
   { name: "Özel Pazar", market_key: "unmapped_special", outcomes: [
     { name: "Seçenek A" }, { name: "Seçenek B" }
+  ]},
+  { name: "İlk Yarı Karşılıklı Gol", market_key: "btts_h1", outcomes: [
+    { name: "Var" }, { name: "Yok" }
+  ]},
+  { name: "Her İki Yarı Karşılıklı Gol", market_key: "both_halves_btts", outcomes: [
+    { name: "Var" }, { name: "Yok" }
+  ]},
+  { name: "İlk Yarı Sonucu ve Karşılıklı Gol", market_key: "first_half_result_btts", outcomes: [
+    { name: "1 Var" }, { name: "1 Yok" }, { name: "X Var" }, { name: "X Yok" }, { name: "2 Var" }, { name: "2 Yok" }
+  ]},
+  { name: "İlk Yarı / Maç Sonucu", market_key: "halftime_fulltime", outcomes: [
+    { name: "1/1" }, { name: "1/X" }, { name: "1/2" }, { name: "X/1" }, { name: "X/X" }, { name: "X/2" }, { name: "2/1" }, { name: "2/X" }, { name: "2/2" }
+  ]},
+  { name: "İlk Yarı Ev Sahibi Gol", market_key: "first_half_home_goal", outcomes: [
+    { name: "Var" }, { name: "Yok" }
+  ]},
+  { name: "İlk Yarı Deplasman Gol", market_key: "first_half_away_goal", outcomes: [
+    { name: "Var" }, { name: "Yok" }
+  ]},
+  { name: "6+ Gol", market_key: "total_goals_6_plus", outcomes: [
+    { name: "6+" }
   ]}
 ];
 const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
 assert.equal(result.version, "3.0.0");
 assert.equal(result.tabs.length, 9);
 assert.equal(result.historyMatches, 16);
-assert.equal(result.marketCount, 8);
+assert.equal(result.marketCount, 15);
 const byTab = Object.fromEntries(result.tabs.map(tab => [tab.name, tab.markets]));
 assert.equal(byTab["Taraf"].length, 1);
 assert.equal(byTab["Alt Üst"].length, 1);
@@ -78,6 +99,13 @@ assert.equal(byTab["Takım"].length, 1);
 assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
 assert.equal(byTab["Genel"].length, 1);
+assert.equal(byTab["İY/MS"].length, 1);
+assert.equal(byTab["İlk Yarı"].length, 0);
+for (const key of ["btts_h1", "both_halves_btts", "first_half_result_btts", "halftime_fulltime", "first_half_home_goal", "first_half_away_goal", "total_goals_6_plus"]) {
+  const market = result.tabs.flatMap(tab => tab.markets).find(item => item.marketKey === key);
+  assert.ok(market, "missing market " + key);
+  assert.ok(market.outcomes.some(outcome => outcome.probability !== null), "no V3 probabilities for " + key);
+}
 for (const market of result.tabs.flatMap(tab => tab.markets)) {
   for (const outcome of market.outcomes) {
     assert.ok(outcome.probability === null || (outcome.probability >= 0 && outcome.probability <= 100));
