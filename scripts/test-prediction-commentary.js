@@ -37,7 +37,7 @@ const result = Commentary.explainMatch(prediction, [
   ] }
 ]);
 assert.equal(result.status, "commented");
-assert.equal(result.commentary.length, 27);
+assert.equal(result.commentary.length, 35);
 assert.equal(result.commentary.find(x => x.marketKey === "btts_h1").bookmakerOdds, 1.8);
 assert.ok(result.commentary.find(x => x.marketKey === "btts_h1").expectedValuePercent > 0);
 assert.equal(result.commentary.find(x => x.marketKey === "btts_h1").selectionValidated, false);
