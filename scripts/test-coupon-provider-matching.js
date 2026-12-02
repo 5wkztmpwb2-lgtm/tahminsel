@@ -59,7 +59,7 @@ assert.ok(picks("over_six_goals").some(row=>row.selection.startsWith("Üst")), "
 assert.equal(couponEngine.allowedCouponSelection("first_half_btts","Yok"),false,"first-half BTTS Yok must not enter coupon candidates");
 
 const picksStart = source.indexOf("function picksFor(match, feature, rows, insights) {");
-const picksEnd = source.indexOf("\\nfunction numericStat", picksStart);
+const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
 assert.ok(picksStart >= 0 && picksEnd > picksStart, "V3 picksFor source block must exist.");
 const v3 = require("./prediction-engine-v3.js");
 const diagnostics = { matches:0, modelPicks:{}, providerRows:{}, sameTypeRows:{}, matchedRows:{}, unmatchedExamples:[] };
