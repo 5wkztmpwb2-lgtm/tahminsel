@@ -157,10 +157,16 @@ function eventActual(marketKey, result) {
   const saves = total(result.homeSaves, result.awaySaves);
   const throwIns = total(result.homeThrowIns, result.awayThrowIns);
   const totalGoals = result.homeGoals + result.awayGoals;
+  const firstHalfGoals = result.htHomeGoals + result.htAwayGoals;
+  const secondHalfGoals = totalGoals - firstHalfGoals;
   const lines = {
     total_goals_over_15: [totalGoals, 1.5], total_goals_over_25: [totalGoals, 2.5],
     total_goals_over_35: [totalGoals, 3.5], total_goals_over_45: [totalGoals, 4.5],
     total_goals_over_55: [totalGoals, 5.5],
+    first_half_total_goals_over_05: [firstHalfGoals, 0.5], first_half_total_goals_over_15: [firstHalfGoals, 1.5],
+    first_half_total_goals_over_25: [firstHalfGoals, 2.5],
+    second_half_total_goals_over_05: [secondHalfGoals, 0.5], second_half_total_goals_over_15: [secondHalfGoals, 1.5],
+    second_half_total_goals_over_25: [secondHalfGoals, 2.5],
     corners_over_75: [corners, 7.5], corners_over_85: [corners, 8.5],
     corners_over_95: [corners, 9.5], corners_over_105: [corners, 10.5],
     first_half_corners_over_45: [corners1H, 4.5], first_half_corners_over_55: [corners1H, 5.5],
