@@ -54,10 +54,13 @@ function metricObservation(team, venue, field) {
   const general = team?.last10;
   const specificSamples = fieldSampleCount(specific, field);
   const generalSamples = fieldSampleCount(general, field);
+  const specificValue = profileValue(specific, field);
+  const generalValue = profileValue(general, field);
   let selected;
-  if (specificSamples >= 3) selected = specific;
-  else if (generalSamples >= 3) selected = general;
-  else selected = specificSamples >= generalSamples ? specific : general;
+  if (specificSamples >= 3 && specificValue !== null) selected = specific;
+  else if (generalSamples >= 3 && generalValue !== null) selected = general;
+  else if (specificValue !== null && (generalValue === null || specificSamples >= generalSamples)) selected = specific;
+  else selected = general;
   return {
     value: profileValue(selected, field),
     samples: fieldSampleCount(selected, field),
