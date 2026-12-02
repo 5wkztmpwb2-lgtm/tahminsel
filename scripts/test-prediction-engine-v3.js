@@ -83,13 +83,16 @@ const markets = [
   ]},
   { name: "6+ Gol", market_key: "total_goals_6_plus", outcomes: [
     { name: "6+" }
+  ]},
+  { name: "İlk Yarı Doğru Skor", market_key: "correct_score_h1", outcomes: [
+    { name: "1-0" }, { name: "0-0" }, { name: "Diğer" }
   ]}
 ];
 const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
 assert.equal(result.version, "3.0.0");
 assert.equal(result.tabs.length, 9);
 assert.equal(result.historyMatches, 16);
-assert.equal(result.marketCount, 15);
+assert.equal(result.marketCount, 16);
 const byTab = Object.fromEntries(result.tabs.map(tab => [tab.name, tab.markets]));
 assert.equal(byTab["Taraf"].length, 2);
 assert.equal(byTab["Alt Üst"].length, 2);
@@ -99,6 +102,7 @@ assert.equal(byTab["Takım"].length, 1);
 assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
 assert.equal(byTab["Genel"].length, 1);
+assert.equal(byTab["Skor"].length, 1);
 for (const key of ["btts_h1", "both_halves_btts", "first_half_result_btts", "halftime_fulltime", "first_half_home_goal", "first_half_away_goal", "total_goals_6_plus"]) {
   const market = result.tabs.flatMap(tab => tab.markets).find(item => item.marketKey === key);
   assert.ok(market, "missing market " + key);
@@ -115,4 +119,5 @@ const sumFor = key => allMarkets.find(item => item.marketKey === key).outcomes.r
 assert.ok(Math.abs(sumFor("halftime_fulltime") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("first_half_result_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("both_halves_btts") - 100) < 0.1);
+assert.ok(Math.abs(sumFor("correct_score_h1") - 100) < 0.1);
 console.log("V3 engine tests passed");
