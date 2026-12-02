@@ -98,7 +98,7 @@ const LEAGUE_ALIASES={
  "bel.1":["proleague","jupilerproleague"],
  "nor.1":["eliteserien"],"den.1":["superliga","danishsuperliga"],
  "sco.1":["premiership","scottishpremiership"],"sco.2":["championship"],
- "usa.1":["mls"],"chn.1":["chinasuperleague"]
+ "usa.1":["mls"],"chn.1":["chinasuperleague"],"eng.trophy":["efltrophy"]
 };
 function resolveLeague(match,leagues){
  const rawCountry=normalize(match.country),country=normalizeCountry(match.country),name=normalize(match.mackolikLeague);
