@@ -391,8 +391,8 @@ function buildFeatures(latest, archive) {
       const teams = item.statistics?.teamStatistics || [];
       const homeStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.home));
       const awayStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.away));
-      const statValue = (team, name) => {
-        const stat = (team?.statistics || []).find(value => value.name === name);
+      const statValue = (team, ...names) => {
+        const stat = (team?.statistics || []).find(value => names.includes(value.name));
         return stat ? number(stat.displayValue ?? stat.value) : null;
       };
       return {
