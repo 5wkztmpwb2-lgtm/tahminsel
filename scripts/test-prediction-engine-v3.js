@@ -122,7 +122,7 @@ const byTab = Object.fromEntries(result.tabs.map(tab => [tab.name, tab.markets])
 assert.equal(byTab["Taraf"].length, 2);
 assert.equal(byTab["Alt Üst"].length, 2);
 assert.equal(byTab["Goller"].length, 6);
-assert.equal(byTab["Korner/Kart"].length, 6);
+assert.equal(byTab["Korner/Kart"].length, 7, "Korner, kart ve şut istatistik pazarları aynı analiz sekmesinde toplanmalı.");
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_cards").outcomes.every(o => o.probability !== null),
   "Toplam kart olasılığı sarı ve kırmızı kart bileşenlerinden hesaplanmalı.");
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "first_half_corners").outcomes.every(o => o.probability !== null),
