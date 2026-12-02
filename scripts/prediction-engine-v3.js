@@ -129,17 +129,19 @@
       return p;
     };
     if (/halftime fulltime|iy ms|ilk yari mac sonucu.*mac sonucu/.test(key + " " + name)) {
-      if (!scoreMatrix || !firstMatrix) return null;
-      const aliases = { "1/1":"11","1/x":"1x","1/2":"12","x/1":"x1","x/x":"xx","x/2":"x2","2/1":"21","2/x":"2x","2/2":"22" };
-      const code = aliases[pick] || pick.replace(/\s/g, "");
+      if (!firstMatrix || !secondMatrix) return null;
+      const aliases = { "1/1":"11", "1/x":"1x", "1/2":"12", "x/1":"x1", "x/x":"xx", "x/2":"x2", "2/1":"21", "2/x":"2x", "2/2":"22" };
+      const code = aliases[pick] || pick.replace(/\\s/g, "");
       let p = 0;
-      scoreMatrix.forEach((row, h) => row.forEach((v, a) => {
-        const half = h > a ? "1" : h < a ? "2" : "x";
-        const ft = h + (context.secondHome || 0) > a + (context.secondAway || 0) ? "1" :
-          h + (context.secondHome || 0) < a + (context.secondAway || 0) ? "2" : "x";
-        if (half + ft === code) p += v;
+      firstMatrix.forEach((firstRow, fh) => firstRow.forEach((firstP, fa) => {
+        const half = fh > fa ? "1" : fh < fa ? "2" : "x";
+        secondMatrix.forEach((secondRow, sh) => secondRow.forEach((secondP, sa) => {
+          const finalHome = fh + sh, finalAway = fa + sa;
+          const finalSide = finalHome > finalAway ? "1" : finalHome < finalAway ? "2" : "x";
+          if (half + finalSide === code) p += firstP * secondP;
+        }));
       }));
-      return p || null;
+      return p;
     }
     if (/correct score|dogru skor/.test(key + " " + name)) {
       const m = pick.match(/(\d+)\s*[-:]\s*(\d+)/);
@@ -165,10 +167,12 @@
       });
     }
     if (/first half home goal|ilk yari ev sahibi gol/.test(key + " " + name)) {
-      return sumMatrix(firstMatrix, (h) => h > 0);
+      const p = sumMatrix(firstMatrix, (h) => h > 0);
+      return isYes ? p : isNo && p !== null ? 1 - p : null;
     }
     if (/first half away goal|ilk yari deplasman gol/.test(key + " " + name)) {
-      return sumMatrix(firstMatrix, (_,a) => a > 0);
+      const p = sumMatrix(firstMatrix, (_,a) => a > 0);
+      return isYes ? p : isNo && p !== null ? 1 - p : null;
     }
     if (/most goals half|hangi yari.*fazla gol|en cok gol atilan yari/.test(key + " " + name)) {
       if (!firstMatrix || !secondMatrix) return null;
