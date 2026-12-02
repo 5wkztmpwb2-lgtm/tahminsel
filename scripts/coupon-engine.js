@@ -57,7 +57,7 @@
     if (
       /both halves btts|both teams to score in both halves|both halves both teams|her iki yarida karsilikli gol|her iki yari kg|1\\.? yari ve 2\\.? yari(da)? karsilikli gol|1\\.? yari ve 2\\.? yari da karsilikli gol olur/.test(source)
     ) {
-      return /^(var|yes|evet)\\s*\\/\\s*(var|yes|evet)$/.test(selection)
+      return /^(var|yes|evet|yok|no|hayir)\\s*\\/\\s*(var|yes|evet|yok|no|hayir)$/.test(selection)
         ? "both_halves_btts" : null;
     }
     if (/correct score h1|ilk yari dogru skor|ilk yari diger/.test(source)) {
