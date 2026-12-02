@@ -1,0 +1,71 @@
+"use strict";
+const assert = require("node:assert/strict");
+const Engine = require("./prediction-engine-v3.js");
+
+const rows = [];
+for (let i = 0; i < 8; i++) {
+  rows.push({
+    date: `2026-10-${String(i + 1).padStart(2, "0")}`,
+    home: "Alpha", away: "Rival" + i,
+    ft_home: 2 + (i % 2), ft_away: 1,
+    ht_home: 1, ht_away: i % 2,
+    sh_home: 1, sh_away: 1 - (i % 2),
+    home_corners: 6, away_corners: 4,
+    home_yellow: 2, away_yellow: 2,
+    home_red: 0, away_red: 0,
+    home_shots: 12, away_shots: 9,
+    home_target: 5, away_target: 3,
+    home_fouls: 10, away_fouls: 12,
+    home_offsides: 1, away_offsides: 1,
+    home_throw_ins: 18, away_throw_ins: 17,
+    home_goal_kicks: 8, away_goal_kicks: 9
+  });
+  rows.push({
+    date: `2026-10-${String(i + 1).padStart(2, "0")}`,
+    home: "Visitor" + i, away: "Beta",
+    ft_home: 1, ft_away: 2 + (i % 2),
+    ht_home: i % 2, ht_away: 1,
+    sh_home: 1 - (i % 2), sh_away: 1,
+    home_corners: 4, away_corners: 6,
+    home_yellow: 2, away_yellow: 3,
+    home_red: 0, away_red: 0,
+    home_shots: 8, away_shots: 13,
+    home_target: 3, away_target: 6,
+    home_fouls: 12, away_fouls: 10,
+    home_offsides: 1, away_offsides: 2,
+    home_throw_ins: 17, away_throw_ins: 19,
+    home_goal_kicks: 9, away_goal_kicks: 8
+  });
+}
+const match = { id: "test-1", home: "Alpha", away: "Beta", date: "2026-11-01" };
+const markets = [
+  { name: "Maç Sonucu", market_key: "h2h_3_way", isOddsOnly: true, outcomes: [
+    { name: "Ev Sahibi", odds: 2.1 }, { name: "Beraberlik", odds: 3.2 }, { name: "Deplasman", odds: 3.5 }
+  ]},
+  { name: "Toplam Gol", market_key: "totals", point: 2.5, isOddsOnly: true, outcomes: [
+    { name: "Üst 2.5", odds: 1.9 }, { name: "Alt 2.5", odds: 1.9 }
+  ]},
+  { name: "Karşılıklı Gol", market_key: "btts", isOddsOnly: true, outcomes: [
+    { name: "Var", odds: 1.8 }, { name: "Yok", odds: 2.0 }
+  ]},
+  { name: "Maç Toplam Korner", market_key: "alternate_totals_corners", point: 9.5, isOddsOnly: true, outcomes: [
+    { name: "Üst 9.5", odds: 1.9 }, { name: "Alt 9.5", odds: 1.9 }
+  ]}
+];
+const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
+assert.equal(result.version, "3.0.0");
+assert.equal(result.tabs.length, 9);
+assert.equal(result.historyMatches, 16);
+assert.equal(result.marketCount, 4);
+const byTab = Object.fromEntries(result.tabs.map(tab => [tab.name, tab.markets]));
+assert.equal(byTab["Taraf"].length, 1);
+assert.equal(byTab["Alt Üst"].length, 1);
+assert.equal(byTab["Goller"].length, 1);
+assert.equal(byTab["Korner/Kart"].length, 1);
+for (const market of result.tabs.flatMap(tab => tab.markets)) {
+  for (const outcome of market.outcomes) {
+    assert.ok(outcome.probability === null || (outcome.probability >= 0 && outcome.probability <= 100));
+  }
+}
+assert.equal(byTab["Taraf"][0].outcomes.filter(x => x.probability !== null).length, 3);
+console.log("V3 engine tests passed");
