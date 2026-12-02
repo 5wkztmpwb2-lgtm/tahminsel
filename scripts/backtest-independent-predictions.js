@@ -141,8 +141,9 @@ function historicalDataset(latest = {}, archive = { matches: [] }) {
 function eventActual(marketKey, result) {
   const htHome = result.htHomeGoals;
   const htAway = result.htAwayGoals;
-  const secondHome = htHome === null ? null : result.homeGoals - htHome;
-  const secondAway = htAway === null ? null : result.awayGoals - htAway;
+  const hasHalfTimeScore = Number.isInteger(htHome) && Number.isInteger(htAway);
+  const secondHome = hasHalfTimeScore ? result.homeGoals - htHome : null;
+  const secondAway = hasHalfTimeScore ? result.awayGoals - htAway : null;
   const total = (a, b) => a === null || b === null ? null : a + b;
   const corners = total(result.homeCorners, result.awayCorners);
   const corners1H = total(result.homeCorners1H, result.awayCorners1H);
@@ -229,12 +230,12 @@ function eventActual(marketKey, result) {
       (htHome === null || htAway === null)) return null;
   switch (marketKey) {
     case "btts": return result.homeGoals > 0 && result.awayGoals > 0;
-    case "btts_h1": return htHome > 0 && htAway > 0;
-    case "btts_h2": return secondHome > 0 && secondAway > 0;
+    case "btts_h1": return hasHalfTimeScore ? htHome > 0 && htAway > 0 : null;
+    case "btts_h2": return hasHalfTimeScore ? secondHome > 0 && secondAway > 0 : null;
     case "both_halves_btts":
-      return htHome > 0 && htAway > 0 && secondHome > 0 && secondAway > 0;
-    case "first_half_home_goal": return htHome > 0;
-    case "first_half_away_goal": return htAway > 0;
+      return hasHalfTimeScore ? htHome > 0 && htAway > 0 && secondHome > 0 && secondAway > 0 : null;
+    case "first_half_home_goal": return hasHalfTimeScore ? htHome > 0 : null;
+    case "first_half_away_goal": return hasHalfTimeScore ? htAway > 0 : null;
     case "six_plus_goals": return result.homeGoals + result.awayGoals >= 6;
     case "red_card_yes": return reds === null ? null : reds > 0;
     default: {
