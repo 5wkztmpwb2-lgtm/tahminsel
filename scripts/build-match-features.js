@@ -66,6 +66,12 @@ function metricRow(row) {
   const ac1 = number(row.away_corners_1h);
   const hc2 = number(row.home_corners_2h);
   const ac2 = number(row.away_corners_2h);
+  const ho = number(row.home_offsides);
+  const ao = number(row.away_offsides);
+  const hti = number(row.home_throw_ins);
+  const ati = number(row.away_throw_ins);
+  const hgk = number(row.home_goal_kicks);
+  const agk = number(row.away_goal_kicks);
   return {
     dateMs: dateValue(row.date),
     home: normalizeTeam(row.home),
@@ -91,7 +97,13 @@ function metricRow(row) {
     homeYellow: number(row.home_yellow),
     awayYellow: number(row.away_yellow),
     homeRed: number(row.home_red),
-    awayRed: number(row.away_red)
+    awayRed: number(row.away_red),
+    homeOffsides: ho,
+    awayOffsides: ao,
+    homeThrowIns: hti,
+    awayThrowIns: ati,
+    homeGoalKicks: hgk,
+    awayGoalKicks: agk
   };
 }
 
@@ -114,6 +126,12 @@ function toTeamRecord(match, isHome) {
   const foulsAgainst = isHome ? match.awayFouls : match.homeFouls;
   const yellow = isHome ? match.homeYellow : match.awayYellow;
   const red = isHome ? match.homeRed : match.awayRed;
+  const offsidesFor = isHome ? match.homeOffsides : match.awayOffsides;
+  const offsidesAgainst = isHome ? match.awayOffsides : match.homeOffsides;
+  const throwInsFor = isHome ? match.homeThrowIns : match.awayThrowIns;
+  const throwInsAgainst = isHome ? match.awayThrowIns : match.homeThrowIns;
+  const goalKicksFor = isHome ? match.homeGoalKicks : match.awayGoalKicks;
+  const goalKicksAgainst = isHome ? match.awayGoalKicks : match.homeGoalKicks;
 
   return {
     dateMs: match.dateMs,
@@ -127,6 +145,10 @@ function toTeamRecord(match, isHome) {
     corners2For, corners2Against,
     shotsFor, shotsAgainst, targetFor, targetAgainst,
     foulsFor, foulsAgainst, yellow, red,
+    yellowAgainst: isHome ? match.awayYellow : match.homeYellow,
+    redAgainst: isHome ? match.awayRed : match.homeRed,
+    offsidesFor, offsidesAgainst, throwInsFor, throwInsAgainst,
+    goalKicksFor, goalKicksAgainst,
     points: gf === null || ga === null ? null : gf > ga ? 3 : gf === ga ? 1 : 0,
     win: gf !== null && ga !== null ? gf > ga : null,
     draw: gf !== null && ga !== null ? gf === ga : null,
@@ -157,7 +179,10 @@ const AVERAGE_FIELDS = [
   "gf", "ga", "htFor", "htAgainst", "secondFor", "secondAgainst",
   "cornersFor", "cornersAgainst", "corners1For", "corners1Against",
   "corners2For", "corners2Against", "shotsFor", "shotsAgainst",
-  "targetFor", "targetAgainst", "foulsFor", "foulsAgainst", "yellow", "red",
+  "targetFor", "targetAgainst", "foulsFor", "foulsAgainst",
+  "yellow", "red", "yellowAgainst", "redAgainst",
+  "offsidesFor", "offsidesAgainst", "throwInsFor", "throwInsAgainst",
+  "goalKicksFor", "goalKicksAgainst",
   "totalGoals", "totalCorners"
 ];
 const RATE_FIELDS = [
@@ -185,11 +210,16 @@ function summarize(records, sampleSize) {
   for (const field of AVERAGE_FIELDS) averages[field] = average(selected.map(row => row[field]));
   for (const field of RATE_FIELDS) rates[field] = rate(selected.map(row => row[field]));
   const points = selected.map(row => row.points).filter(value => value !== null);
+  const coverage = Object.fromEntries(AVERAGE_FIELDS.map(field => [
+    field,
+    selected.filter(row => row[field] !== null).length
+  ]));
   return {
     matches: selected.length,
     averagePoints: average(points),
     averages,
     rates,
+    coverage,
     goalCoverage: selected.length ? Number((Math.min(
       ...["gf", "ga", "htFor", "htAgainst", "secondFor", "secondAgainst"]
         .map(field => selected.filter(row => row[field] !== null).length)
@@ -302,7 +332,37 @@ function buildLeagueBaseline(rows, kickoffMs) {
       totalGoals: average(totalGoals),
       firstHalfGoals: average(firstHalfGoals),
       secondHalfGoals: average(secondHalfGoals),
-      totalCorners: average(totalCorners)
+      totalCorners: average(totalCorners),
+      totalCornersFirstHalf: average(matches
+        .filter(row => row.homeCorners1H !== null && row.awayCorners1H !== null)
+        .map(row => row.homeCorners1H + row.awayCorners1H)),
+      totalCornersSecondHalf: average(matches
+        .filter(row => row.homeCorners2H !== null && row.awayCorners2H !== null)
+        .map(row => row.homeCorners2H + row.awayCorners2H)),
+      totalShots: average(matches
+        .filter(row => row.homeShots !== null && row.awayShots !== null)
+        .map(row => row.homeShots + row.awayShots)),
+      totalShotsOnTarget: average(matches
+        .filter(row => row.homeTarget !== null && row.awayTarget !== null)
+        .map(row => row.homeTarget + row.awayTarget)),
+      totalFouls: average(matches
+        .filter(row => row.homeFouls !== null && row.awayFouls !== null)
+        .map(row => row.homeFouls + row.awayFouls)),
+      totalYellowCards: average(matches
+        .filter(row => row.homeYellow !== null && row.awayYellow !== null)
+        .map(row => row.homeYellow + row.awayYellow)),
+      totalRedCards: average(matches
+        .filter(row => row.homeRed !== null && row.awayRed !== null)
+        .map(row => row.homeRed + row.awayRed)),
+      totalOffsides: average(matches
+        .filter(row => row.homeOffsides !== null && row.awayOffsides !== null)
+        .map(row => row.homeOffsides + row.awayOffsides)),
+      totalThrowIns: average(matches
+        .filter(row => row.homeThrowIns !== null && row.awayThrowIns !== null)
+        .map(row => row.homeThrowIns + row.awayThrowIns)),
+      totalGoalKicks: average(matches
+        .filter(row => row.homeGoalKicks !== null && row.awayGoalKicks !== null)
+        .map(row => row.homeGoalKicks + row.awayGoalKicks))
     },
     rates: {
       btts: rateOf(matches.map(row => row.homeGoals > 0 && row.awayGoals > 0)),
@@ -337,8 +397,8 @@ function buildFeatures(latest, archive) {
       const teams = item.statistics?.teamStatistics || [];
       const homeStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.home));
       const awayStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.away));
-      const statValue = (team, name) => {
-        const stat = (team?.statistics || []).find(value => value.name === name);
+      const statValue = (team, ...names) => {
+        const stat = (team?.statistics || []).find(value => names.includes(value.name));
         return stat ? number(stat.displayValue ?? stat.value) : null;
       };
       return {
@@ -360,7 +420,13 @@ function buildFeatures(latest, archive) {
         home_yellow: statValue(homeStats, "yellowCards"),
         away_yellow: statValue(awayStats, "yellowCards"),
         home_red: statValue(homeStats, "redCards"),
-        away_red: statValue(awayStats, "redCards")
+        away_red: statValue(awayStats, "redCards"),
+        home_offsides: statValue(homeStats, "offsides", "totalOffsides"),
+        away_offsides: statValue(awayStats, "offsides", "totalOffsides"),
+        home_throw_ins: statValue(homeStats, "throwIns", "totalThrowIns"),
+        away_throw_ins: statValue(awayStats, "throwIns", "totalThrowIns"),
+        home_goal_kicks: statValue(homeStats, "goalKicks", "totalGoalKicks"),
+        away_goal_kicks: statValue(awayStats, "goalKicks", "totalGoalKicks")
       };
     });
     const mergedHistory = [...leagueHistory, ...archiveRows];
@@ -455,6 +521,8 @@ module.exports = {
   metricRow,
   toTeamRecord,
   summarize,
+  buildTeamIndex,
+  teamProfile,
   buildLeagueBaseline,
   buildEloRating,
   buildFeatures

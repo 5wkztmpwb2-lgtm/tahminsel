@@ -24,7 +24,23 @@ const raw = {
   home_corners_1h: 3,
   away_corners_1h: 1,
   home_corners_2h: 4,
-  away_corners_2h: 3
+  away_corners_2h: 3,
+  home_shots: 13,
+  away_shots: 9,
+  home_target: 5,
+  away_target: 3,
+  home_fouls: 11,
+  away_fouls: 14,
+  home_yellow: 2,
+  away_yellow: 3,
+  home_red: 0,
+  away_red: 1,
+  home_offsides: 2,
+  away_offsides: 1,
+  home_throw_ins: 20,
+  away_throw_ins: 18,
+  home_goal_kicks: 10,
+  away_goal_kicks: 11
 };
 const row = metricRow(raw);
 const homeRecord = toTeamRecord(row, true);
@@ -34,6 +50,14 @@ assert.equal(homeRecord.btts, true);
 assert.equal(homeRecord.btts1H, false);
 assert.equal(homeRecord.btts2H, true);
 assert.equal(homeRecord.cornersFor, 7);
+assert.equal(homeRecord.shotsFor, 13);
+assert.equal(homeRecord.targetAgainst, 3);
+assert.equal(homeRecord.foulsFor, 11);
+assert.equal(homeRecord.yellowAgainst, 3);
+assert.equal(homeRecord.redAgainst, 1);
+assert.equal(homeRecord.offsidesFor, 2);
+assert.equal(homeRecord.throwInsAgainst, 18);
+assert.equal(homeRecord.goalKicksFor, 10);
 assert.equal(homeRecord.scored, true);
 assert.equal(homeRecord.cleanSheet, false);
 assert.equal(homeRecord.firstHalfOver05, true);
@@ -44,6 +68,9 @@ assert.equal(awayRecord.cornersAgainst, 7);
 
 const summary = summarize([homeRecord, awayRecord], 5);
 assert.equal(summary.matches, 2);
+assert.equal(summary.coverage.gf, 2);
+assert.equal(summary.coverage.htFor, 2);
+assert.equal(summary.coverage.secondFor, 2);
 assert.equal(summary.goalCoverage, 1);
 assert.equal(summary.averages.gf, 2);
 assert.equal(summary.rates.btts, 100);
@@ -76,12 +103,18 @@ const archive = {
         { team: "Home FC", statistics: [
           { name: "wonCorners", value: 6 },
           { name: "totalShots", value: 12 },
-          { name: "shotsOnTarget", value: 5 }
+          { name: "shotsOnTarget", value: 5 },
+          { name: "offsides", value: 2 },
+          { name: "throwIns", value: 20 },
+          { name: "goalKicks", value: 10 }
         ]},
         { team: "Archive FC", statistics: [
           { name: "wonCorners", value: 2 },
           { name: "totalShots", value: 4 },
-          { name: "shotsOnTarget", value: 1 }
+          { name: "shotsOnTarget", value: 1 },
+          { name: "offsides", value: 1 },
+          { name: "throwIns", value: 18 },
+          { name: "goalKicks", value: 11 }
         ]}
       ]
     }
@@ -90,6 +123,17 @@ const archive = {
 const baseline = buildLeagueBaseline(latest.stats_history["league-a"], dateValue("2026-11-20"));
 assert.equal(baseline.matches, 2);
 assert.equal(baseline.averages.totalGoals, 4);
+assert.equal(baseline.averages.totalCorners, 11);
+assert.equal(baseline.averages.totalCornersFirstHalf, 4);
+assert.equal(baseline.averages.totalCornersSecondHalf, 7);
+assert.equal(baseline.averages.totalShots, 22);
+assert.equal(baseline.averages.totalShotsOnTarget, 8);
+assert.equal(baseline.averages.totalFouls, 25);
+assert.equal(baseline.averages.totalYellowCards, 5);
+assert.equal(baseline.averages.totalRedCards, 1);
+assert.equal(baseline.averages.totalOffsides, 3);
+assert.equal(baseline.averages.totalThrowIns, 38);
+assert.equal(baseline.averages.totalGoalKicks, 21);
 assert.equal(baseline.rates.btts, 100);
 const elo = buildEloRating([raw], dateValue("2026-11-20"), "Home FC", "Away FC");
 assert.ok(elo.homeRating > elo.awayRating);
@@ -102,6 +146,9 @@ assert.ok(fixture);
 assert.equal(fixture.home.last5.matches, 2);
 assert.equal(fixture.home.last5.averages.gf, 2.5);
 assert.equal(fixture.home.venueLast10.averages.cornersFor, 6.5);
+assert.equal(fixture.home.venueLast10.averages.offsidesFor, 2);
+assert.equal(fixture.home.venueLast10.averages.throwInsFor, 20);
+assert.equal(fixture.home.venueLast10.averages.goalKicksFor, 10);
 assert.equal(fixture.away.last5.matches, 2);
 assert.equal(fixture.dataQuality.historicalDataAvailable, true);
 assert.equal(fixture.dataCutoff, "2026-11-20T18:00:00.000Z");
