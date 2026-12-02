@@ -298,13 +298,19 @@
       const d = distribution(lambda, 18);
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
+    if (/6\s*(?:\+|plus)|\+\s*6|6 gol/.test(key + " " + name)) {
+      const selectedPair = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? first :
+        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? second : full;
+      const lambda = selectedPair ? selectedPair.home + selectedPair.away : null;
+      if (lambda === null) return null;
+      return totalProb(distribution(lambda, 18), 5, "over");
+    }
     if (/total|totals|alt ust|gol/.test(key + " " + name)) {
       const selectedPair = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? first :
         /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? second : full;
       const lambda = selectedPair ? selectedPair.home + selectedPair.away : null;
-      if (line === null) return null;
+      if (line === null || lambda === null) return null;
       const d = distribution(lambda, 18);
-      if (key.includes("6 plus") || key.includes("6_plus")) return totalProb(d, 5, "over");
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
     if (/^1$|var|yes|gol atar/.test(pick) && /goal|gol|score/.test(key + " " + name)) {
