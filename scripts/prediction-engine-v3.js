@@ -204,7 +204,7 @@
     }
     if (/first half home goal|ilk yari ev sahibi gol/.test(key + " " + name)) {
       const p = sumMatrix(firstMatrix, (h) => h > 0);
-      return isYes ? p : isNo && p !== null ? 1 - p : null;
+      return (isYes || over) ? p : (isNo || under) && p !== null ? 1 - p : null;
     }
     if (/first half away goal|ilk yari deplasman gol/.test(key + " " + name)) {
       const p = sumMatrix(firstMatrix, (_,a) => a > 0);
