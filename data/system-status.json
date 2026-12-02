@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T04:53:28.991Z",
-  "overallStatus": "success",
+  "generatedAt": "2026-12-02T04:53:50.828Z",
+  "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
@@ -17,7 +17,7 @@
       "updatedAt": "2026-12-02T04:51:00.341Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 2
+      "ageMinutes": 3
     },
     {
       "id": "bot",
@@ -25,7 +25,7 @@
       "updatedAt": "2026-12-02T04:51:15.261Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 2
+      "ageMinutes": 3
     },
     {
       "id": "coupons",
@@ -33,7 +33,7 @@
       "updatedAt": "2026-12-02T04:51:18.665Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 2
+      "ageMinutes": 3
     }
   ],
   "sources": [
@@ -54,6 +54,18 @@
   ],
   "operations": [
     {
+      "id": 46813102340,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-02T04:53:32Z",
+      "updatedAt": "2026-12-02T04:53:39Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46813102340"
+    },
+    {
       "id": 46813085054,
       "name": "Tahminsel BSD Oranlarını Manuel Güncelle",
       "label": "Bahis oranları",
@@ -71,23 +83,11 @@
       "label": "Otomatik testler",
       "branch": "main",
       "event": "push",
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "createdAt": "2026-12-02T04:53:23Z",
-      "updatedAt": "2026-12-02T04:53:26Z",
+      "updatedAt": "2026-12-02T04:53:43Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46813084960"
-    },
-    {
-      "id": 46813084493,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "pending",
-      "conclusion": null,
-      "createdAt": "2026-12-02T04:53:23Z",
-      "updatedAt": "2026-12-02T04:53:25Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46813084493"
     },
     {
       "id": 46812762329,
@@ -126,5 +126,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46805938028"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T02:32:53.201Z\",\"success\"],[\"odds\",\"2026-12-02T04:51:00.341Z\",\"success\"],[\"bot\",\"2026-12-02T04:51:15.261Z\",\"success\"],[\"coupons\",\"2026-12-02T04:51:18.665Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T02:33:46.014Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T02:32:53.201Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46813085054,\"pending\",null,\"2026-12-02T04:53:24Z\"],[46813084960,\"queued\",null,\"2026-12-02T04:53:26Z\"],[46813084493,\"pending\",null,\"2026-12-02T04:53:25Z\"],[46812762329,\"completed\",\"success\",\"2026-12-02T04:51:34Z\"],[46806998739,\"completed\",\"success\",\"2026-12-02T04:03:29Z\"],[46805938028,\"completed\",\"success\",\"2026-12-02T03:54:30Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T02:32:53.201Z\",\"success\"],[\"odds\",\"2026-12-02T04:51:00.341Z\",\"success\"],[\"bot\",\"2026-12-02T04:51:15.261Z\",\"success\"],[\"coupons\",\"2026-12-02T04:51:18.665Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T02:33:46.014Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T02:32:53.201Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46813102340,\"in_progress\",null,\"2026-12-02T04:53:39Z\"],[46813085054,\"pending\",null,\"2026-12-02T04:53:24Z\"],[46813084960,\"completed\",\"failure\",\"2026-12-02T04:53:43Z\"],[46812762329,\"completed\",\"success\",\"2026-12-02T04:51:34Z\"],[46806998739,\"completed\",\"success\",\"2026-12-02T04:03:29Z\"],[46805938028,\"completed\",\"success\",\"2026-12-02T03:54:30Z\"]]}"
 }
