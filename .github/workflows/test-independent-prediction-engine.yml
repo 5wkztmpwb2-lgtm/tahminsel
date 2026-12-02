@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - experiment/new-prediction-engine-2026-12-02
+      - experiment/v2-archive-backed-backtest
     paths:
       - "scripts/new-prediction-engine.js"
       - "scripts/test-new-prediction-engine.js"
