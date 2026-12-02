@@ -195,6 +195,29 @@ assert.equal(byTab["Taraf"][0].outcomes.filter(x => x.probability !== null).leng
 const allMarkets = result.tabs.flatMap(tab => tab.markets);
 const sumFor = key => allMarkets.find(item => item.marketKey === key).outcomes.reduce((sum, item) => sum + item.probability, 0);
 assert.ok(Math.abs(sumFor("halftime_fulltime") - 100) < 0.1);
+
+// İY/MS güven skoru, tam maç verisi yerine ilk ve ikinci yarıların zayıf örneklemine dayanmalı.
+const sparseHalfRows = rows.filter(row => !row.kickoff).map((row, index) => {
+  const copy = { ...row };
+  if (index % 4 === 0 || index % 4 === 1) {
+    copy.ht_home = null;
+    copy.ht_away = null;
+    copy.sh_home = null;
+    copy.sh_away = null;
+  }
+  return copy;
+});
+const sparseHalfResult = Engine.analyze(match, sparseHalfRows, [{
+  name: "İlk Yarı / Maç Sonucu", market_key: "halftime_fulltime",
+  outcomes: ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"].map(name => ({ name }))
+}]);
+const sparseHalfMarket = sparseHalfResult.tabs.flatMap(tab => tab.markets)[0];
+assert.equal(sparseHalfMarket.samples, 4,
+  "İY/MS örnek sayısı ilk ve ikinci yarıların ortak en düşük kapsamasını kullanmalı.");
+assert.ok(sparseHalfMarket.outcomes.every(outcome => outcome.probability !== null),
+  "İY/MS dokuz kombinasyonunun her biri iki yarı verisi bulunduğunda hesaplanmalı.");
+assert.ok(Math.abs(sparseHalfMarket.outcomes.reduce((sum, outcome) => sum + outcome.probability, 0) - 100) < 0.1,
+  "İY/MS dokuz kombinasyonu yüzde 100'e tamamlanmalı.");
 assert.ok(Math.abs(sumFor("first_half_result_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("both_halves_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("correct_score_h1") - 100) < 0.1);
