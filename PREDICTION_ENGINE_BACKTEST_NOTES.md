@@ -18,16 +18,22 @@ Yöntem: Her hedef maç için yalnızca başlama zamanından önceki maçlar kul
 
 | Pazar | Model Brier | Lig tabanı Brier | İlk değerlendirme |
 |---|---:|---:|---|
-| İlk yarı KG | 0.1720 | 0.1720 | Eşit |
-| İkinci yarı KG | 0.2021 | 0.2016 | Model daha kötü |
-| Her iki yarı KG | 0.0574 | 0.0581 | Model az farkla daha iyi |
-| İlk yarı ev sahibi golü | 0.2540 | 0.2521 | Model daha kötü |
-| İlk yarı deplasman golü | 0.2462 | 0.2485 | Model az farkla daha iyi |
-| +6 gol | 0.0815 | 0.0828 | Model az farkla daha iyi |
+| İlk yarı KG | 0.1720 | 0.1720 | Neredeyse eşit (Brier skill +0.0002) |
+| İkinci yarı KG | 0.2021 | 0.2016 | Model daha kötü (Brier skill -0.0026) |
+| Her iki yarı KG | 0.0574 | 0.0581 | Model az farkla daha iyi (Brier skill +0.0120) |
+| İlk yarı ev sahibi golü | 0.2540 | 0.2521 | Model daha kötü (Brier skill -0.0075) |
+| İlk yarı deplasman golü | 0.2462 | 0.2485 | Model az farkla daha iyi (Brier skill +0.0093) |
+| +6 gol | 0.0815 | 0.0828 | Model az farkla daha iyi (Brier skill +0.0157) |
+
+## Kalibrasyon ve eşik bulgusu
+
+İlk yarı KG örneğinde 1.367 maçın olay oranı %21,8; modelin ortalama olasılığı %21,56'dır. Model hiçbir maça %50 veya üzeri olasılık vermediği için %50 eşikte precision hesaplanamamış ve recall %0 kalmıştır. Buna rağmen doğruluk %78,2 görünmektedir; bu, olayın çoğunlukla gerçekleşmemesinden kaynaklanan yanıltıcı bir doğruluk oranıdır.
+
+İkinci yarı KG'de modelin ortalama olasılığı %30,43 iken gözlenen oran %27,8'dir; bu pazar için modelin yukarı yönlü kalibrasyon hatası vardır. Her pazarın kalibrasyon dilimleri yeni raporda ayrı ayrı tutulmaktadır.
 
 ## Karar
 
-Bu sonuçlar yeni motorun bahis seçimi üretime alınması için yeterli değildir. Üç pazarda lig tabanına göre küçük iyileşme, iki pazarda kötüleşme, bir pazarda eşitlik görülmüştür. Küçük farklar bağımsız doğrulama dönemi, kalibrasyon ve örneklem/lig kırılımları olmadan genellenemez.
+Bu sonuçlar yeni motorun bahis seçimi üretime alınması için yeterli değildir. Üç pazarda lig tabanına göre küçük iyileşme, iki pazarda kötüleşme, bir pazarda neredeyse eşitlik görülmüştür. Küçük farklar bağımsız doğrulama dönemi, kalibrasyon ve örneklem/lig kırılımları olmadan genellenemez.
 
 Özellikle `accuracyAt50Percent` tek başına başarı ölçütü değildir. Nadir olay pazarlarında sürekli "olmaz" tahmini bile yüksek doğruluk yüzdesi üretebilir. Bu nedenle rapora Brier skill, gözlenen olay oranı, ortalama tahmin olasılığı, precision/recall ve olasılık kalibrasyon dilimleri eklenmiştir.
 
