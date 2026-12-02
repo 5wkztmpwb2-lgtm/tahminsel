@@ -1,0 +1,49 @@
+"use strict";
+const assert = require("node:assert/strict");
+const UI = require("./prediction-engine-v3-ui.js");
+
+const result = {
+  tabs: [{
+    name: "Taraf",
+    markets: [{
+      market: "Maç Sonucu",
+      marketKey: "h2h_3_way",
+      provider: "nesine",
+      bookmaker: "Nesine",
+      line: null,
+      outcomes: [
+        { selection: "Ev Sahibi", probability: 54, marketProbability: 42, estimatedProbability: 51, odds: 2.1, oddsFresh: true, edge: 9, expectedValue: 7.1, confidence: 71, actionable: true, status: "value_candidate" },
+        { selection: "Beraberlik", probability: 25, marketProbability: 30, estimatedProbability: 26, odds: 3.2, oddsFresh: true, edge: -4, expectedValue: -16.8, confidence: 32, actionable: false, status: "watch" },
+        { selection: "Deplasman", probability: 21, marketProbability: 28, estimatedProbability: 23, odds: 3.5, oddsFresh: true, edge: -5, expectedValue: -19.5, confidence: 28, actionable: false, status: "watch" }
+      ]
+    }]
+  }]
+};
+const market = {
+  market_key: "h2h_3_way",
+  name: "Maç Sonucu",
+  sourceProvider: "nesine",
+  bookmaker: "Nesine",
+  point: null,
+  outcomes: [{ name: "Ev Sahibi" }, { name: "Beraberlik" }, { name: "Deplasman" }]
+};
+const home = market.outcomes[0];
+assert.equal(UI.findMarket(result, market).market, "Maç Sonucu");
+assert.equal(UI.findOutcome(result, market, home).probability, 54);
+assert.equal(UI.findPick(result, market, home).actionable, true);
+assert.equal(UI.findPick(result, market, market.outcomes[1]), null);
+const analysis = UI.getOutcomeAnalysis(result, market, home);
+assert.equal(analysis.grade, "grade-green");
+assert.equal(analysis.label, "V3 DEĞER ADAYI");
+assert.ok(analysis.comment.includes("Avantaj +9.0 puan"));
+const groups = UI.buildDecisionGroups(result);
+assert.equal(groups.length, 1);
+assert.equal(groups[0].category, "Taraf");
+assert.equal(groups[0].decisions.length, 1);
+assert.equal(groups[0].decisions[0].pick.selection, "Ev Sahibi");
+
+const wrongBook = { ...market, bookmaker: "Başka Kitap" };
+assert.equal(UI.findMarket(result, wrongBook), null);
+const wrongLine = { ...market, point: 2.5 };
+assert.equal(UI.findMarket(result, wrongLine), null);
+console.log("V3 UI adapter tests passed");
