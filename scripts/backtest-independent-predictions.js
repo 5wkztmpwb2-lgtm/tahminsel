@@ -157,8 +157,9 @@ function eventActual(marketKey, result) {
   const saves = total(result.homeSaves, result.awaySaves);
   const throwIns = total(result.homeThrowIns, result.awayThrowIns);
   const totalGoals = result.homeGoals + result.awayGoals;
-  const firstHalfGoals = result.htHomeGoals + result.htAwayGoals;
-  const secondHalfGoals = totalGoals - firstHalfGoals;
+  const hasHalfTimeScore = Number.isInteger(result.htHomeGoals) && Number.isInteger(result.htAwayGoals);
+  const firstHalfGoals = hasHalfTimeScore ? result.htHomeGoals + result.htAwayGoals : null;
+  const secondHalfGoals = hasHalfTimeScore ? totalGoals - firstHalfGoals : null;
   const lines = {
     total_goals_over_15: [totalGoals, 1.5], total_goals_over_25: [totalGoals, 2.5],
     total_goals_over_35: [totalGoals, 3.5], total_goals_over_45: [totalGoals, 4.5],
