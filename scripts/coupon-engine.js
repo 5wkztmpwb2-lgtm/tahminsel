@@ -68,6 +68,12 @@
     ) {
       return /^(var|yes|evet|yok|no|hayir)$/.test(selection) ? "first_half_btts" : null;
     }
+    if (
+      /btts h2|btts second half|second half btts|ikinci yari karsilikli gol|ikinci yari kg|2\.? yari karsilikli gol/.test(source)
+    ) {
+      return /^(var|yes|evet|yok|no|hayir)$/.test(selection) ? "second_half_btts" : null;
+    }
+
     const teamFirstHalfGoal = /ev sahibi 1\.? yari|deplasman 1\.? yari|home 1st half|away 1st half|ilk yari gol var/.test(source);
     if (teamFirstHalfGoal || /first half goal yes/.test(source)) {
       return /^(var|yes|evet|yok|no|hayir)$/.test(selection) || /^(ust|over|alt|under)(\s|$)/.test(selection)
@@ -89,6 +95,7 @@
     return ({
       iyms: "İY/MS",
       first_half_btts: "İlk yarı KG var",
+      second_half_btts: "İkinci yarı KG var",
       first_half_result_btts: "İlk yarı sonucu + KG",
       first_half_other: "İlk yarı diğer (skor)",
       both_halves_btts: "Her iki yarıda KG var",
@@ -108,7 +115,7 @@
     if (type === "both_halves_btts") {
       return /^(var|yes|evet)\s*\/\s*(var|yes|evet)$/.test(selection);
     }
-    if (type === "first_half_btts" || type === "first_half_goal_1_2") {
+    if (type === "first_half_btts" || type === "second_half_btts" || type === "first_half_goal_1_2") {
       return /^(var|yes|evet)$/.test(selection) || /^(ust|over)(\s|$)/.test(selection);
     }
     if (type === "over_six_goals") {
@@ -310,7 +317,7 @@
     if (matches.length < 2) return [];
 
     const preferredTypes = [
-      "first_half_btts", "first_half_result_btts", "both_halves_btts",
+      "first_half_btts", "second_half_btts", "first_half_result_btts", "both_halves_btts",
       "first_half_goal_1_2", "first_half_other", "over_six_goals", "iyms"
     ];
     const selectPortfolio = (mode) => {
