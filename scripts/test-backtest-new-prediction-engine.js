@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { addScore, summarizeScores } = require("./backtest-new-prediction-engine.js");
+const { addScore, summarizeScores, fitPlatt, evaluateCalibrated, temporalValidation } = require("./backtest-new-prediction-engine.js");
 
 function accumulator() {
   return {
@@ -40,4 +40,28 @@ assert.equal(noBaselineReport.brierSkillVsLeagueBaseline, null);
 assert.equal(noBaselineReport.baselineSamples, 0);
 
 assert.deepEqual(summarizeScores(accumulator()), { samples: 0 });
+
+const synthetic = Array.from({ length: 200 }, (_, index) => ({
+  kickoff: new Date(Date.UTC(2026, 0, 1 + index)).toISOString(),
+  leagueSlug: "test-league",
+  markets: { sample_market: 80 },
+  actuals: { sample_market: index % 5 < 3 },
+  baselineProbabilities: { sample_market: 0.5 }
+}));
+const calibration = fitPlatt(synthetic.slice(0, 140), "sample_market");
+assert.equal(calibration.fitted, true);
+assert.equal(calibration.samples, 140);
+const rawHoldout = evaluateCalibrated(synthetic.slice(140), "sample_market", {
+  slope: 1, intercept: 0
+});
+const calibratedHoldout = evaluateCalibrated(synthetic.slice(140), "sample_market", calibration);
+assert.ok(calibratedHoldout.meanCalibratedProbability < rawHoldout.meanCalibratedProbability);
+assert.ok(calibratedHoldout.brierScore < rawHoldout.brierScore);
+
+const temporal = temporalValidation(synthetic, ["sample_market"]);
+assert.equal(temporal.trainingFixtures, 140);
+assert.equal(temporal.validationFixtures, 60);
+assert.ok(temporal.trainingEnd < temporal.validationStart);
+assert.equal(temporal.markets.sample_market.calibration.samples, 140);
+
 console.log("BAŞARILI: walk-forward backtest metrikleri, kalibrasyon dilimleri ve baseline karşılaştırması testleri geçti.");
