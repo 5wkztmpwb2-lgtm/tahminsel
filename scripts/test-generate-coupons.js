@@ -41,6 +41,7 @@ assert.match(source,/kickoff > now && kickoff <= dayEnd/,"Gelecek günlerin maç
 assert.match(source,/candidatesByDate\.get\(day\)/,"Her kupon aynı günün maçlarından oluşturulmalı.");
 assert.match(source,/generateDailyCoupons\(dayCandidates, day, batchId\)/);
 assert.match(source,/if \(isNewBatch\) \{/,"Kuponlar 06:00 sonrasında günde yalnızca bir kez üretilmeli.");
+assert.match(source,/if \(isNewBatch && created\.length\)/,"Yeterli aday yoksa günlük parti kilitlenmemeli; sonraki veri yenilemesinde tekrar denenmeli.");
 assert.match(source,/dailyGenerationTime: "06:00 Europe\/Istanbul"/);
 assert.match(source,/horizonDays: 1/);
 
