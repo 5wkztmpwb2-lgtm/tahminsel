@@ -29,32 +29,74 @@ function outcome(row, market) {
 }
 
 function scoreAccumulator() {
-  return { n: 0, brier: 0, logLoss: 0, correct: 0, baselineBrier: 0, baselineN: 0 };
+  return {
+    n: 0, brier: 0, logLoss: 0, correct: 0,
+    positives: 0, truePositives: 0, falsePositives: 0, falseNegatives: 0,
+    probabilitySum: 0, baselineBrier: 0, baselineProbabilitySum: 0,
+    baselineN: 0,
+    calibration: Array.from({ length: 10 }, (_, index) => ({
+      lower: index / 10, upper: (index + 1) / 10,
+      samples: 0, probabilitySum: 0, positives: 0
+    }))
+  };
 }
 
 function addScore(acc, probability, actual, baselineProbability) {
   const p = Math.max(0.000001, Math.min(0.999999, probability));
   const y = actual ? 1 : 0;
+  const predicted = p >= 0.5;
   acc.n++;
   acc.brier += (p - y) ** 2;
   acc.logLoss += -(y * Math.log(p) + (1 - y) * Math.log(1 - p));
-  if ((p >= 0.5) === actual) acc.correct++;
+  acc.probabilitySum += p;
+  if (actual) acc.positives++;
+  if (predicted && actual) acc.truePositives++;
+  if (predicted && !actual) acc.falsePositives++;
+  if (!predicted && actual) acc.falseNegatives++;
+  if (predicted === actual) acc.correct++;
+
+  const binIndex = Math.min(9, Math.floor(p * 10));
+  const bin = acc.calibration[binIndex];
+  bin.samples++;
+  bin.probabilitySum += p;
+  bin.positives += y;
+
   if (Number.isFinite(baselineProbability)) {
     const bp = Math.max(0.000001, Math.min(0.999999, baselineProbability));
     acc.baselineBrier += (bp - y) ** 2;
+    acc.baselineProbabilitySum += bp;
     acc.baselineN++;
   }
 }
 
 function summarizeScores(acc) {
   if (!acc.n) return { samples: 0 };
+  const precisionDenominator = acc.truePositives + acc.falsePositives;
+  const recallDenominator = acc.truePositives + acc.falseNegatives;
+  const modelBrier = acc.brier / acc.n;
+  const baselineBrier = acc.baselineN ? acc.baselineBrier / acc.baselineN : null;
   return {
     samples: acc.n,
-    brierScore: Number((acc.brier / acc.n).toFixed(4)),
+    observedEventRate: Number((100 * acc.positives / acc.n).toFixed(2)),
+    meanModelProbability: Number((100 * acc.probabilitySum / acc.n).toFixed(2)),
+    meanLeagueBaselineProbability: acc.baselineN
+      ? Number((100 * acc.baselineProbabilitySum / acc.baselineN).toFixed(2)) : null,
+    brierScore: Number(modelBrier.toFixed(4)),
     logLoss: Number((acc.logLoss / acc.n).toFixed(4)),
+    brierSkillVsLeagueBaseline: baselineBrier !== null && baselineBrier > 0
+      ? Number((1 - modelBrier / baselineBrier).toFixed(4)) : null,
     accuracyAt50Percent: Number((100 * acc.correct / acc.n).toFixed(2)),
-    leagueBaselineBrier: acc.baselineN
-      ? Number((acc.baselineBrier / acc.baselineN).toFixed(4)) : null,
+    precisionAt50Percent: precisionDenominator
+      ? Number((100 * acc.truePositives / precisionDenominator).toFixed(2)) : null,
+    recallAt50Percent: recallDenominator
+      ? Number((100 * acc.truePositives / recallDenominator).toFixed(2)) : null,
+    calibrationBins: acc.calibration.filter(bin => bin.samples > 0).map(bin => ({
+      range: (bin.lower * 100) + "-" + (bin.upper * 100) + "%",
+      samples: bin.samples,
+      meanPredictedProbability: Number((100 * bin.probabilitySum / bin.samples).toFixed(2)),
+      observedEventRate: Number((100 * bin.positives / bin.samples).toFixed(2))
+    })),
+    leagueBaselineBrier: baselineBrier === null ? null : Number(baselineBrier.toFixed(4)),
     baselineSamples: acc.baselineN
   };
 }
