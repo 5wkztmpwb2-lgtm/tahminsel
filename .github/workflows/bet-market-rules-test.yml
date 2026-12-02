@@ -1,0 +1,24 @@
+name: Bet market rules regression
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/bet-market-rules.js'
+      - 'scripts/test-bet-market-rules.js'
+      - '.github/workflows/bet-market-rules-test.yml'
+  push:
+    branches:
+      - 'fix/bet-semantics-v2'
+
+jobs:
+  bet-market-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run bet market regression tests
+        run: node scripts/test-bet-market-rules.js
