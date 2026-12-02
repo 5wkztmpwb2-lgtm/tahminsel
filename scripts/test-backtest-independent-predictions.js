@@ -73,6 +73,11 @@ assert.ok(Array.isArray(report.marketCoverage));
 assert.equal(report.marketCoverage.length, require("./independent-prediction-engine.js").MARKET_DEFINITIONS.length);
 assert.ok(report.marketCoverage.some(item => item.marketKey === "home_yellow_cards_over_15"));
 assert.ok(report.marketCoverage.some(item => item.marketKey === "home_throw_ins_over_145"));
+assert.ok(report.marketCoverage.every(item =>
+  ["active", "low_historical_coverage", "no_eligible_historical_samples"].includes(item.status)
+));
+assert.ok(report.marketCoverage.every(item => item.forecastCount >= 0));
+assert.ok(report.marketCoverage.every(item => item.minimumForecastsForActive === 50));
 assert.ok(report.overall.totals.predictions > 0);
 assert.ok(report.byLeague["test-league"]);
 assert.ok(report.positiveSelectionValidation);
