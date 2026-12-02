@@ -620,6 +620,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 </main>
 <script src="scripts/bet-market-rules.js"></script>
 <script src="scripts/bot-decisions.js"></script>
+<script src="scripts/bot-engine-v2.js"></script>
 <script src="scripts/bot-ui.js"></script>
 <script src="scripts/coupon-engine.js"></script>
 <script src="scripts/coupon-ui.js"></script>
@@ -2889,6 +2890,39 @@ function renderMatch() {
   // Bot kararları yalnızca API'nin sunduğu gerçek pazarların seçimlerini işaretlemek için kullanılır.
   // Bot kararları, API pazarlarının veya seçeneklerinin ekranda görünmesini filtrelemez.
   const visibleBotDecisions = botDecisions;
+
+  // V2 is evaluated beside the existing bot in shadow mode; it never changes live picks.
+  const v2ShadowMarkets = TahminselBot.joinModelAndOdds(modelMarkets, marketOddsData, match);
+  const v2ShadowResult = TahminselBotV2.analyzeMatchV2(v2ShadowMarkets, {
+    match,
+    now: Date.now()
+  });
+  const v2ShadowRows = v2ShadowResult.candidates.slice(0, 6);
+  const v2ShadowHtml =
+    '<section class="bot-overview-category">' +
+      '<div class="bot-overview-category-title">TAHMİNSEL V2 · GÖLGE TESTİ</div>' +
+      '<div class="bot-overview-reason">V2, mevcut botun kararlarını değiştirmeden aynı maç ve doğrulanmış oran seti üzerinde çalışır.</div>' +
+      '<div class="bot-overview-grid">' +
+        (v2ShadowRows.length
+          ? v2ShadowRows.map(row => {
+              const line = row.line === null ? "" : " · " + row.line;
+              const edge = row.edgePct === null ? "—" : (row.edgePct > 0 ? "+" : "") + row.edgePct + "%";
+              const ev = row.expectedValuePct === null ? "—" : (row.expectedValuePct > 0 ? "+" : "") + row.expectedValuePct + "%";
+              return '<div class="bot-overview-card">' +
+                '<div class="bot-overview-market">' + safe(row.marketName.replace(/^Model · /, "")) + safe(line) + '</div>' +
+                '<div class="bot-overview-final-label">' + (row.actionable ? "V2 DEĞER ADAYI" : "V2 İZLEME") + '</div>' +
+                '<div class="bot-overview-pick">' + safe(row.selection) + '</div>' +
+                '<div class="bot-overview-reason">Olasılık: %' + safe(row.estimatedProbability) +
+                ' · Avantaj: ' + safe(edge) + ' · Beklenen değer: ' + safe(ev) +
+                ' · Güven: ' + safe(row.confidence) + '/100</div>' +
+              '</div>';
+            }).join("")
+          : '<div class="bot-overview-empty">Bu maçta V2 için tam pazar ve yeterli doğrulanmış veri bulunamadı; seçim üretilmedi.</div>') +
+      '</div>' +
+      '<div class="bot-overview-reason">Toplam doğrulanmış aday: ' + safe(v2ShadowResult.candidateCount) +
+      ' · Eşiklerini geçen: ' + safe(v2ShadowResult.actionableCount) + ' · Sürüm: ' + safe(v2ShadowResult.engineVersion) + '</div>' +
+    '</section>';
+
   const playerInsightRef = playerInsightData.matches?.[String(match.id)] || null;
   const playerInsight = playerInsightRef ? {
     home: playerInsightRef.homeKey ? playerInsightData.teams?.[playerInsightRef.homeKey] || null : null,
@@ -3162,6 +3196,7 @@ ${
 <section class="bot-overview">
   <!-- BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ: tüm tercihleri kategori çatısı altında tut -->
   <div class="bot-overview-heading"><span class="bot-spark">✦</span>BAHİS BOTU TERCİHLERİ</div>
+  ${v2ShadowHtml}
   ${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + '<div class="bot-overview-final-label">BOTUN SON SEÇİMİ</div><div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div>' + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
   ${playerInsightHtml}
   ${completedReviewHtml}
