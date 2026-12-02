@@ -64,4 +64,18 @@ assert.equal(temporal.validationFixtures, 60);
 assert.ok(temporal.trainingEnd < temporal.validationStart);
 assert.equal(temporal.markets.sample_market.calibration.samples, 140);
 
+// Fixtures on the same calendar day must never be split between train and holdout.
+const sameDayRows = Array.from({ length: 280 }, (_, index) => ({
+  kickoff: new Date(Date.UTC(2026, 0, 1 + Math.floor(index / 2))).toISOString(),
+  leagueSlug: "same-day-league",
+  markets: { sample_market: 70 },
+  actuals: { sample_market: index % 4 === 0 },
+  baselineProbabilities: { sample_market: 0.25 }
+}));
+const sameDayTemporal = temporalValidation(sameDayRows, ["sample_market"]);
+assert.notEqual(
+  sameDayTemporal.trainingEnd.slice(0, 10),
+  sameDayTemporal.validationStart.slice(0, 10)
+);
+
 console.log("BAŞARILI: walk-forward backtest metrikleri, kalibrasyon dilimleri ve baseline karşılaştırması testleri geçti.");
