@@ -2056,6 +2056,11 @@ function getOddsMarkets(match, modelMarkets) {
             prices: new Map()
           });
           const entry = aggregate.get(key);
+          const incomingUpdatedAt = result.updatedAt || marketOddsData.updatedAt || null;
+          if (incomingUpdatedAt && (!entry.updatedAt ||
+              Date.parse(incomingUpdatedAt) > Date.parse(entry.updatedAt))) {
+            entry.updatedAt = incomingUpdatedAt;
+          }
           const price = Number(sourceOutcome.price);
           if (Number.isFinite(price) && price > 1 && !entry.prices.has(bookKey)) {
             entry.prices.set(bookKey, price);
@@ -2076,8 +2081,13 @@ function getOddsMarkets(match, modelMarkets) {
       updatedAt: entry.updatedAt || marketOddsData.updatedAt || null,
       outcomes: []
     });
+    const targetMarket = providerMarkets.get(identity);
+    if (entry.updatedAt && (!targetMarket.updatedAt ||
+        Date.parse(entry.updatedAt) > Date.parse(targetMarket.updatedAt))) {
+      targetMarket.updatedAt = entry.updatedAt;
+    }
     const prices = [...entry.prices.values()];
-    providerMarkets.get(identity).outcomes.push({
+    targetMarket.outcomes.push({
       name: entry.name,
       price: prices.length ? prices.reduce((sum, price) => sum + price, 0) / prices.length : null,
       point: entry.point, description: entry.description
