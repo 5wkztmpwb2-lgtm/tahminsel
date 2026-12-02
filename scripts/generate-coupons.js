@@ -56,12 +56,12 @@ if (isNewBatch) {
   }
 }
 store.dailyGenerationTime = "06:00 Europe/Istanbul";
-const horizon = now + 7 * 24 * 60 * 60 * 1000;
+const dayEnd = Date.parse(today + "T23:59:59.999+03:00");
 const matchMap = new Map();
 for (const row of snapshots) {
   if (!row || !row.matchId || !row.kickoff) continue;
   const kickoff = Date.parse(row.kickoff);
-  if (!Number.isFinite(kickoff) || kickoff <= now || kickoff > horizon) continue;
+  if (!Number.isFinite(kickoff) || kickoff <= now || kickoff > dayEnd) continue;
   const id = String(row.matchId);
   const existing = matchMap.get(id);
   const isModelRow = row.probabilitySource === "Tahminsel istatistik modeli";
@@ -100,7 +100,7 @@ const candidates = engine.collectCandidates([...matchMap.values()], match => {
 
 const windowRows = snapshots.filter(row => {
   const kickoff = Date.parse(row?.kickoff || "");
-  return Number.isFinite(kickoff) && kickoff > now && kickoff <= horizon;
+  return Number.isFinite(kickoff) && kickoff > now && kickoff <= dayEnd;
 });
 const modelRows = windowRows.filter(row => row.status === "pending" && row.probabilitySource === "Tahminsel istatistik modeli");
 const modelRowsWithOdds = modelRows.filter(row => Number(row.odds) > 1);
@@ -119,7 +119,7 @@ for (const candidate of candidates) {
 }
 const diagnostic = {
   today,
-  horizonDays: 7,
+  horizonDays: 1,
   snapshotsInWindow: windowRows.length,
   futureMatchesInWindow: matchMap.size,
   modelPending: modelRows.length,
@@ -210,7 +210,7 @@ console.log(JSON.stringify({
   batchId,
   dailyGenerationTime: "06:00 Europe/Istanbul",
   newBatch: isNewBatch,
-  horizonDays: 7,
+  horizonDays: 1,
   candidateCount: candidates.length,
   createdCount: created.length,
   settledCount: settled,
