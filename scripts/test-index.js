@@ -244,8 +244,8 @@ assert.match(html, /selectedDetailSection === "markets" \? "block" : "none"/, "B
 assert.match(html, /selectedDetailSection === "bot" \? "block" : "none"/, "Bot tercihleri yalnızca kendi sekmesinde görünmeli.");
 assert.match(html, /selectedDetailSection === "analysis" \? "block" : "none"/, "Tahminsel analiz yalnızca kendi sekmesinde görünmeli.");
 assert.match(html, /\.detail-section-tabs\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, "Ana bölümler mobilde de yan yana üç sütun olmalı.");
-assert.match(html, /const visibleMarkets = \[\s*\.\.\.bookmakerMarkets,\s*\.\.\.modelOnlyMarkets\s*\]/, "Gerçek sağlayıcı pazarları ve tüm doğrulanmış model pazarları görünmelidir.");
-assert.doesNotMatch(html, /modelOnlyMarkets\.filter\(market =>/, "Model pazarları kategori listesiyle kısıtlanmamalı.");
+assert.match(html, /const visibleMarkets = analyzableMarkets/, "Gerçek oranlı ve desteklenen oyuncu pazarları V3 arayüzünde görünmelidir.");
+assert.match(html, /const categories = \["Tümü", \.\.\.TahminselPredictionV3\.TABS\]/, "Dokuz Nesine sekmesi filtre olarak görünmelidir.");
 assert.match(html, /corners\?\|korner\|shots\?\|şut\|cards\?\|kart\|fouls\?\|faul\|throw\.\?ins\?\|taç\|offside\|ofsayt\|goal\.\?kicks\?\|kale vuruş\|saves\?\|kurtarış/, "Korner, kart, şut, faul, taç, ofsayt, kale vuruşu ve kurtarış çizgileri ayrı oran çizgileri olarak ele alınmalı.");
 assert.match(html, /const isLineMarket = !isPlayerMarket/, "Oyuncu kart bahisleri çizgi bahisleri gibi sayısal çizgi aramamalı.");
 assert.match(html, /corner\|korner/, "Korner pazarları ayrı kategoride olmalı.");
@@ -270,11 +270,10 @@ assert.ok(iddaaCollector.includes('hasExistingOddsForMatch(odds.results, match, 
 
 assert.match(iddaaCollector, /return "iddaa_market_" \+ slug\(n\)/, "İddaa bilinmeyen pazarları type\/subtype nedeniyle birleştirilmemeli.");
 assert.ok(html.includes("markets: [...providerMarkets.values()]"), "Sağlayıcı pazarları kendi kaynak kimliğiyle ayrı aktarılmalıdır.");
-assert.match(html, /getOutcomeAnalysis\(market, outcome\)/, "Her bahis seçeneğinde botun yıldızlı yorumu gösterilmeli.");
-assert.match(html, /bot-grade-line/, "Bahis seçeneklerinde yıldız ve karar seviyesi görünmeli.");
-assert.match(html, /grade-green/, "Güçlü seçimler yeşil renkle ayrılmalı.");
-assert.match(html, /grade-black/, "Dengeli seçimler siyah/altın renkle ayrılmalı.");
-assert.match(html, /grade-red/, "Zayıf seçimler kırmızı renkle ayrılmalı.");
+assert.match(html, /v3Lookup\.get\(/, "Her bahis seçeneği kendi V3 olasılık çıktısına bağlanmalı.");
+assert.match(html, /V3 TAHMİNİ/, "Bahis seçeneklerinde V3 tahmin seviyesi gösterilmeli.");
+assert.match(html, /Veri yetersiz/, "Verisi olmayan bahis için olasılık uydurulmamalı.");
+assert.match(html, /oddsFresh/, "Oran güncelliği V3 değer hesabında kontrol edilmeli.");
 assert.doesNotMatch(html, /setMatchView\(['"]played['"]\)/, "Oynanmış maçlar için ekran filtresi bulunmamalı.");
 assert.ok(html.includes("function isRecentlyCompleted(match)"), "Tamamlanan maçlar 24 saat incelemeye açık tutulmalı.");
 assert.ok(html.includes("COMPLETED_MATCH_VISIBLE_MS = 24 * 60 * 60 * 1000"), "Tamamlanan maçların ana ekranda kalma süresi 24 saat olmalı.");
