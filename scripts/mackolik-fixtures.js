@@ -124,7 +124,7 @@ function resolveLeague(match,leagues){
  if(!name)return null;
  const exact=(leagues||[]).find(item=>normalizeCountry(item.country)===country&&(normalize(item.name)===name||normalize(item.league)===name));
  if(exact)return exact;
- return (leagues||[]).find(item=>normalize(item.country)===country&&(LEAGUE_ALIASES[item.slug]||[]).includes(name))||null;
+ return (leagues||[]).find(item=>normalize(item.country)===country&&(LEAGUE_ALIASES[item.slug]||[]).some(alias=>name===alias||(alias.length>=7&&name.includes(alias))))||null;
 }
 function deduplicateMatchesById(rows){
  const result=[],positions=new Map();
