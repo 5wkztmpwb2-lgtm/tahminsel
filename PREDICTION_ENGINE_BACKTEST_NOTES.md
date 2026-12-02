@@ -125,12 +125,12 @@ PR doğrulama koşusu: 46792292990 (başarılı). Kronolojik doğrulama: 138 eğ
 | +6 gol | 1.367 | +0.0157 | Doğrulandı |
 | İlk yarı 1+ gol | 1.367 | -0.0039 | Seçim kapalı |
 | İlk yarı 2+ gol | 1.367 | -0.0066 | Seçim kapalı |
-| İlk yarı 3+ gol | 1.367 | +0.0067 | Doğrulandı |
+| İlk yarı 3+ gol | 1.367 | +0.0067 (önceki holdout) | Yeni holdout bekleniyor |
 | İkinci yarı 1+ gol | 1.367 | -0.0030 | Seçim kapalı |
 | İkinci yarı 2+ gol | 1.367 | -0.0036 | Seçim kapalı |
-| İkinci yarı 3+ gol | 1.367 | +0.0029 | Seçim kapalı |
-| İkinci yarı ev sahibi golü | 1.367 | +0.0096 | Doğrulandı |
-| İkinci yarı deplasman golü | 1.367 | +0.0106 | Doğrulandı |
+| İkinci yarı 3+ gol | 1.367 | +0.0029 (önceki holdout) | Yeni holdout bekleniyor |
+| İkinci yarı ev sahibi golü | 1.367 | +0.0096 (önceki holdout) | Yeni holdout bekleniyor |
+| İkinci yarı deplasman golü | 1.367 | +0.0106 (önceki holdout) | Yeni holdout bekleniyor |
 | Korner 12+ | 2.713 | +0.0029 | Seçim kapalı |
 | İlk yarı korner 5+ / 7+ | 590 | -0.0013 / +0.0102 | Örneklem yetersiz |
 | İkinci yarı korner 5+ / 7+ | 590 | +0.0158 / +0.0166 | Örneklem yetersiz |
