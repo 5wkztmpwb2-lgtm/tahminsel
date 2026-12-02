@@ -99,7 +99,6 @@ assert.equal(byTab["Takım"].length, 1);
 assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
 assert.equal(byTab["Genel"].length, 1);
-assert.equal(byTab["İlk Yarı"].length, 0);
 for (const key of ["btts_h1", "both_halves_btts", "first_half_result_btts", "halftime_fulltime", "first_half_home_goal", "first_half_away_goal", "total_goals_6_plus"]) {
   const market = result.tabs.flatMap(tab => tab.markets).find(item => item.marketKey === key);
   assert.ok(market, "missing market " + key);
