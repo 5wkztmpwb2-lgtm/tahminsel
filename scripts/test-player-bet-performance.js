@@ -53,7 +53,7 @@ assert.deepEqual(
   ]
 );
 assert.equal(new Set(picks.map(p => p.sourceIdentity)).size, 3, "Aynı pazardaki farklı oyuncular ayrı kayıt olmalı.");
-assert.match(source, /predictionEngineV3\\.analyze\\(match, rows, groupList\\.map/,
+assert.match(source, /predictionEngineV3\.analyze\(match, rows, groupList\.map/,
   "Oyuncu bahisleri de dahil tüm arka plan tahminleri V3 motorundan geçmeli.");
 
 const match = {
