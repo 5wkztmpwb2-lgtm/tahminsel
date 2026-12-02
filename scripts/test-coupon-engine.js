@@ -18,6 +18,16 @@ assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1
 assert.equal(engine.classify(decision("İlk Yarı Gol Var 1","first_half_goal_yes_home","Var")), "first_half_goal_1_2");
 assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Üst 5.5"),point:5.5}), "over_six_goals");
 assert.equal(engine.classify(decision("Maç Sonucu","h2h_3_way","1")), null);
+
+assert.equal(engine.classify(decision("İkinci Yarı Karşılıklı Gol","btts_h2","Var")), "second_half_btts");
+assert.equal(engine.allowedCouponSelection("second_half_btts","Var"), true);
+assert.equal(engine.classify(decision("İlk Yarı 2+ Gol","total_goals_h1_2_plus","Üst 1.5")), "first_half_total_goals");
+assert.equal(engine.allowedCouponSelection("first_half_total_goals","Üst 1.5"), true);
+assert.equal(engine.classify(decision("İkinci Yarı Ev Sahibi Golü","home_scores_h2","Var")), "second_half_team_goal");
+assert.equal(engine.allowedCouponSelection("second_half_team_goal","Var"), true);
+assert.equal(engine.classify(decision("Maç Toplam Korner 9+","total_corners_9_plus","Üst 8.5")), "total_corners");
+assert.equal(engine.classify(decision("Toplam Şut 20+","total_shots_20_plus","Üst 19.5")), "total_shots");
+assert.equal(engine.classify(decision("Toplam Faul 23+","total_fouls_23_plus","Üst 22.5")), "total_fouls");
 const performanceSource = fs.readFileSync("scripts/update-bot-performance.js","utf8");
 assert.match(performanceSource,/isHomeFirstHalfGoals/);
 assert.match(performanceSource,/isAwayFirstHalfGoals/);
@@ -81,6 +91,10 @@ const fourWayBtts = betRules.bothHalvesBttsOutcomes([
 assert.deepEqual(fourWayBtts.map(row=>row.name), ["Var/Var","Var/Yok","Yok/Var","Yok/Yok"]);
 assert.deepEqual(fourWayBtts.map(row=>row.p), [.1,.2,.3,.4]);
 assert.match(performanceSource,/candidateSelection="Yok"/);
+assert.match(performanceSource,/function v2PicksFor\(match\)/,
+  "Doğrulanmış V2 oranlı tahminleri performans ve kupon havuzuna aktarılmalı.");
+assert.match(performanceSource,/v2CommentaryByMatch/,
+  "V2 yorumları maç kimliğiyle eşleştirilmeli.");
 
 assert.equal(engine.classify({market:"İlk Yarı/Maç Sonucu",market_key:"odds:nesine_market_90",pick:{selection:"1/1"}}),"iyms");
 assert.equal(engine.classify({market:"1. Yarı Karşılıklı Gol",market_key:"odds:btts",pick:{selection:"Var"}}),"first_half_btts");
