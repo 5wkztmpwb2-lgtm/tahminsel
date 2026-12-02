@@ -1,10 +1,10 @@
 {
   "engine": "Tahminsel Independent Multi-Market Engine",
   "version": "0.1.0-shadow",
-  "generatedAt": "2026-12-02T06:33:18.769Z",
-  "sourceFeatureGeneratedAt": "2026-12-02T02:34:28.742Z",
-  "fixtureCount": 1826,
-  "estimatedCount": 969,
+  "generatedAt": "2026-12-02T08:13:02.235Z",
+  "sourceFeatureGeneratedAt": "2026-12-02T08:13:00.960Z",
+  "fixtureCount": 1829,
+  "estimatedCount": 972,
   "predictions": {
     "mackolik-4542346": {
       "status": "insufficient_data",
@@ -33100,17 +33100,6 @@
       },
       "markets": {}
     },
-    "arg.1-bsd-656569": {
-      "status": "insufficient_data",
-      "reason": "Tahmin üretilebilecek pazar için yeterli ve doğrulanmış geçmiş istatistik yok",
-      "sampleCounts": {
-        "homeLast10": 10,
-        "awayLast10": 0,
-        "homeVenue": 10,
-        "awayVenue": 0
-      },
-      "markets": {}
-    },
     "por.1-bsd-375420": {
       "status": "insufficient_data",
       "reason": "Tahmin üretilebilecek pazar için yeterli ve doğrulanmış geçmiş istatistik yok",
@@ -34945,6 +34934,17 @@
       },
       "markets": {}
     },
+    "arg.1-bsd-656569": {
+      "status": "insufficient_data",
+      "reason": "Tahmin üretilebilecek pazar için yeterli ve doğrulanmış geçmiş istatistik yok",
+      "sampleCounts": {
+        "homeLast10": 10,
+        "awayLast10": 0,
+        "homeVenue": 10,
+        "awayVenue": 0
+      },
+      "markets": {}
+    },
     "usa.1-401937447": {
       "status": "insufficient_data",
       "reason": "Tahmin üretilebilecek pazar için yeterli ve doğrulanmış geçmiş istatistik yok",
@@ -34955,6 +34955,125 @@
         "awayVenue": 0
       },
       "markets": {}
+    },
+    "arg.1-bsd-656568": {
+      "status": "estimated",
+      "matchId": "arg.1-bsd-656568",
+      "leagueSlug": "arg.1",
+      "kickoff": "2026-12-07T01:00:00+00:00",
+      "homeTeam": "Rosario Central",
+      "awayTeam": "Boca Juniors",
+      "dataCutoff": "2026-12-07T01:00:00.000Z",
+      "sampleCounts": {
+        "homeLast10": 10,
+        "awayLast10": 10,
+        "homeVenue": 10,
+        "awayVenue": 10,
+        "league": 501
+      },
+      "metricCoverage": {
+        "homeGoalsFor": 10,
+        "homeGoalsAgainst": 10,
+        "awayGoalsFor": 10,
+        "awayGoalsAgainst": 10,
+        "homeFirstHalfFor": 0,
+        "homeFirstHalfAgainst": 0,
+        "awayFirstHalfFor": 0,
+        "awayFirstHalfAgainst": 0,
+        "homeSecondHalfFor": 0,
+        "homeSecondHalfAgainst": 0,
+        "awaySecondHalfFor": 0,
+        "awaySecondHalfAgainst": 0
+      },
+      "expectedGoals": null,
+      "expectedStats": {
+        "corners": {
+          "home": 4.948,
+          "away": 5.362,
+          "coverage": [
+            3,
+            4,
+            4,
+            3
+          ]
+        },
+        "yellowCards": {
+          "home": 2.145,
+          "away": 2.567,
+          "coverage": [
+            3,
+            4,
+            4,
+            3
+          ]
+        },
+        "redCards": {
+          "home": 0.296,
+          "away": 0.125,
+          "coverage": [
+            3,
+            4,
+            4,
+            3
+          ]
+        },
+        "shots": {
+          "home": 12.95,
+          "away": 14.366,
+          "coverage": [
+            3,
+            4,
+            4,
+            3
+          ]
+        },
+        "shotsOnTarget": {
+          "home": 3.91,
+          "away": 4.952,
+          "coverage": [
+            3,
+            4,
+            4,
+            3
+          ]
+        },
+        "fouls": {
+          "home": 12.43,
+          "away": 13.43,
+          "coverage": [
+            3,
+            4,
+            4,
+            3
+          ]
+        },
+        "offsides": {
+          "home": 1.623,
+          "away": 1.863,
+          "coverage": [
+            3,
+            4,
+            4,
+            3
+          ]
+        }
+      },
+      "markets": {
+        "total_corners_9_plus": 70.09,
+        "total_corners_10_plus": 58.01,
+        "total_corners_12_plus": 33.89,
+        "total_yellow_cards_4_plus": 69.22,
+        "total_yellow_cards_5_plus": 50.77,
+        "total_red_cards_1_plus": 34.38,
+        "total_shots_20_plus": 93.86,
+        "total_shots_22_plus": 86.93,
+        "total_shots_on_target_8_plus": 65.97,
+        "total_fouls_23_plus": 73.96,
+        "total_fouls_25_plus": 59.35,
+        "total_offsides_3_plus": 67.66,
+        "total_offsides_4_plus": 46.03
+      },
+      "note": "Model olasılıklarıdır; kalibrasyon ve geriye dönük test tamamlanmadan bahis seçimi değildir."
     },
     "mackolik-4508230": {
       "status": "insufficient_data",
@@ -36679,6 +36798,310 @@
         "awayVenue": 0
       },
       "markets": {}
+    },
+    "ned.2-bsd-656621": {
+      "status": "estimated",
+      "matchId": "ned.2-bsd-656621",
+      "leagueSlug": "ned.2",
+      "kickoff": "2026-12-07T19:00:00+00:00",
+      "homeTeam": "Jong FC Utrecht",
+      "awayTeam": "Almere City FC",
+      "dataCutoff": "2026-12-07T19:00:00.000Z",
+      "sampleCounts": {
+        "homeLast10": 10,
+        "awayLast10": 10,
+        "homeVenue": 9,
+        "awayVenue": 9,
+        "league": 174
+      },
+      "metricCoverage": {
+        "homeGoalsFor": 9,
+        "homeGoalsAgainst": 9,
+        "awayGoalsFor": 9,
+        "awayGoalsAgainst": 9,
+        "homeFirstHalfFor": 8,
+        "homeFirstHalfAgainst": 8,
+        "awayFirstHalfFor": 8,
+        "awayFirstHalfAgainst": 8,
+        "homeSecondHalfFor": 8,
+        "homeSecondHalfAgainst": 8,
+        "awaySecondHalfFor": 8,
+        "awaySecondHalfAgainst": 8
+      },
+      "expectedGoals": {
+        "home": 1.4841,
+        "away": 1.8726,
+        "firstHalfHome": 0.7765,
+        "firstHalfAway": 0.7765,
+        "secondHalfHome": 0.7692,
+        "secondHalfAway": 1.271
+      },
+      "expectedStats": {
+        "corners": {
+          "home": 5.104,
+          "away": 4.712,
+          "coverage": [
+            9,
+            9,
+            9,
+            9
+          ]
+        },
+        "firstHalfCorners": {
+          "home": 2.819,
+          "away": 2.354,
+          "coverage": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "secondHalfCorners": {
+          "home": 2.747,
+          "away": 2.782,
+          "coverage": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "yellowCards": {
+          "home": 1.029,
+          "away": 1.457,
+          "coverage": [
+            9,
+            9,
+            9,
+            9
+          ]
+        },
+        "redCards": {
+          "home": 0.059,
+          "away": 0.044,
+          "coverage": [
+            9,
+            9,
+            9,
+            9
+          ]
+        },
+        "shots": {
+          "home": 14.342,
+          "away": 14.401,
+          "coverage": [
+            9,
+            9,
+            9,
+            9
+          ]
+        },
+        "shotsOnTarget": {
+          "home": 4.507,
+          "away": 5.406,
+          "coverage": [
+            9,
+            9,
+            9,
+            9
+          ]
+        },
+        "fouls": {
+          "home": 10.595,
+          "away": 11.209,
+          "coverage": [
+            9,
+            9,
+            9,
+            9
+          ]
+        }
+      },
+      "markets": {
+        "total_goals_h1_1_plus": 78.84,
+        "total_goals_h1_2_plus": 45.98,
+        "total_goals_h1_3_plus": 20.46,
+        "total_goals_h2_1_plus": 87,
+        "total_goals_h2_2_plus": 60.48,
+        "total_goals_h2_3_plus": 33.42,
+        "home_scores_h2": 53.66,
+        "away_scores_h2": 71.94,
+        "btts_h1": 29.16,
+        "btts_h2": 38.61,
+        "both_halves_btts": 11.26,
+        "home_scores_h1": 54,
+        "away_scores_h1": 54,
+        "total_goals_6_plus": 12.4,
+        "total_corners_9_plus": 64.6,
+        "total_corners_10_plus": 51.88,
+        "total_corners_12_plus": 28.25,
+        "total_corners_h1_5_plus": 58.93,
+        "total_corners_h1_7_plus": 26.35,
+        "total_corners_h2_5_plus": 64.69,
+        "total_corners_h2_7_plus": 31.84,
+        "total_yellow_cards_4_plus": 23.95,
+        "total_yellow_cards_5_plus": 10.7,
+        "total_red_cards_1_plus": 9.78,
+        "total_shots_20_plus": 96.39,
+        "total_shots_22_plus": 91.65,
+        "total_shots_on_target_8_plus": 77.18,
+        "total_fouls_23_plus": 42.7,
+        "total_fouls_25_plus": 27.38
+      },
+      "note": "Model olasılıklarıdır; kalibrasyon ve geriye dönük test tamamlanmadan bahis seçimi değildir."
+    },
+    "ned.2-bsd-656620": {
+      "status": "estimated",
+      "matchId": "ned.2-bsd-656620",
+      "leagueSlug": "ned.2",
+      "kickoff": "2026-12-07T19:00:00+00:00",
+      "homeTeam": "Jong AZ Alkmaar",
+      "awayTeam": "TOP Oss",
+      "dataCutoff": "2026-12-07T19:00:00.000Z",
+      "sampleCounts": {
+        "homeLast10": 10,
+        "awayLast10": 10,
+        "homeVenue": 8,
+        "awayVenue": 9,
+        "league": 174
+      },
+      "metricCoverage": {
+        "homeGoalsFor": 8,
+        "homeGoalsAgainst": 8,
+        "awayGoalsFor": 9,
+        "awayGoalsAgainst": 9,
+        "homeFirstHalfFor": 7,
+        "homeFirstHalfAgainst": 7,
+        "awayFirstHalfFor": 8,
+        "awayFirstHalfAgainst": 8,
+        "homeSecondHalfFor": 7,
+        "homeSecondHalfAgainst": 7,
+        "awaySecondHalfFor": 8,
+        "awaySecondHalfAgainst": 8
+      },
+      "expectedGoals": {
+        "home": 1.7349,
+        "away": 1.2066,
+        "firstHalfHome": 0.8239,
+        "firstHalfAway": 0.6119,
+        "secondHalfHome": 1,
+        "secondHalfAway": 0.7845
+      },
+      "expectedStats": {
+        "corners": {
+          "home": 6.271,
+          "away": 4.522,
+          "coverage": [
+            8,
+            9,
+            9,
+            8
+          ]
+        },
+        "firstHalfCorners": {
+          "home": 3.036,
+          "away": 2.45,
+          "coverage": [
+            7,
+            8,
+            8,
+            7
+          ]
+        },
+        "secondHalfCorners": {
+          "home": 3.809,
+          "away": 2.508,
+          "coverage": [
+            7,
+            8,
+            8,
+            7
+          ]
+        },
+        "yellowCards": {
+          "home": 1.029,
+          "away": 1.294,
+          "coverage": [
+            8,
+            9,
+            9,
+            8
+          ]
+        },
+        "redCards": {
+          "home": 0.03,
+          "away": 0.03,
+          "coverage": [
+            8,
+            9,
+            9,
+            8
+          ]
+        },
+        "shots": {
+          "home": 14.963,
+          "away": 11.721,
+          "coverage": [
+            8,
+            9,
+            9,
+            8
+          ]
+        },
+        "shotsOnTarget": {
+          "home": 5.315,
+          "away": 3.793,
+          "coverage": [
+            8,
+            9,
+            9,
+            8
+          ]
+        },
+        "fouls": {
+          "home": 10.443,
+          "away": 10.675,
+          "coverage": [
+            8,
+            9,
+            9,
+            8
+          ]
+        }
+      },
+      "markets": {
+        "total_goals_h1_1_plus": 76.21,
+        "total_goals_h1_2_plus": 42.04,
+        "total_goals_h1_3_plus": 17.52,
+        "total_goals_h2_1_plus": 83.21,
+        "total_goals_h2_2_plus": 53.25,
+        "total_goals_h2_3_plus": 26.52,
+        "home_scores_h2": 63.21,
+        "away_scores_h2": 54.36,
+        "btts_h1": 25.69,
+        "btts_h2": 34.37,
+        "both_halves_btts": 8.83,
+        "home_scores_h1": 56.13,
+        "away_scores_h1": 45.77,
+        "total_goals_6_plus": 7.81,
+        "total_corners_9_plus": 74.91,
+        "total_corners_10_plus": 63.66,
+        "total_corners_12_plus": 39.6,
+        "total_corners_h1_5_plus": 64.04,
+        "total_corners_h1_7_plus": 31.18,
+        "total_corners_h2_5_plus": 75.52,
+        "total_corners_h2_7_plus": 44.46,
+        "total_yellow_cards_4_plus": 20.53,
+        "total_yellow_cards_5_plus": 8.65,
+        "total_red_cards_1_plus": 5.82,
+        "total_shots_20_plus": 92.32,
+        "total_shots_22_plus": 84.26,
+        "total_shots_on_target_8_plus": 68.86,
+        "total_fouls_23_plus": 36.93,
+        "total_fouls_25_plus": 22.57
+      },
+      "note": "Model olasılıklarıdır; kalibrasyon ve geriye dönük test tamamlanmadan bahis seçimi değildir."
     },
     "ned.2-bsd-649548": {
       "status": "insufficient_data",
