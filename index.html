@@ -2893,6 +2893,49 @@ function renderMatch() {
     ...modelOnlyMarkets
   ];
 
+  const playerInsightRef = playerInsightData.matches?.[String(match.id)] || null;
+  const playerInsight = playerInsightRef ? {
+    home: playerInsightRef.homeKey ? playerInsightData.teams?.[playerInsightRef.homeKey] || null : null,
+    away: playerInsightRef.awayKey ? playerInsightData.teams?.[playerInsightRef.awayKey] || null : null,
+    available: playerInsightRef.available === true
+  } : null;
+  const savedMatchReview = (botPerformanceData?.matchReviews || []).find(item => String(item.matchId) === String(match.id));
+  const completedReviewHtml = savedMatchReview
+    ? '<section class="bot-overview-category"><div class="bot-overview-category-title">MAÇ SONU BOT KONTROLÜ · ' + safe(savedMatchReview.finalScore) + '</div>' +
+      (savedMatchReview.picks.length
+        ? '<div class="bot-overview-grid">' + savedMatchReview.picks.map(row => {
+            const state = row.result === "correct" ? "DOĞRU" : row.result === "wrong" ? "YANLIŞ" : "SONUÇ BEKLİYOR";
+            const line = row.point === null || row.point === undefined ? "" : " · " + row.point;
+            return '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(row.market || row.marketKey) + safe(line) + '</div><div class="bot-overview-pick">' + safe(row.selection) + '</div><div class="bot-overview-status">' + state + '</div><div class="bot-overview-reason">' + safe(row.sourceProvider) + (row.bookmaker ? " · " + safe(row.bookmaker) : "") + '</div></div>';
+          }).join("") + '</div>'
+        : '<div class="bot-overview-empty">Bu maç için kayıtlı bot tercihi bulunamadı.</div>') +
+      '</section>'
+    : "";
+  const showPlayerInsights = selectedCategory === "Tümü" || selectedCategory === "Oyuncu";
+  const playerInsightHtml = (() => {
+    if (!showPlayerInsights) return "";
+    if (!playerInsight?.available) {
+      return '<div class="player-insight-empty">OYUNCU SEÇİMİ YOK</div>';
+    }
+    const renderTeam = team => {
+      if (!team) return "";
+      const groups = [
+        ["Gol atabilir", team.goalCandidates || []],
+        ["Asist yapabilir", team.assistCandidates || []],
+        ["Kart görebilir", team.cardCandidates || []]
+      ];
+      return '<section class="player-insight-team"><div class="player-insight-team-title">' + safe(team.team) + '</div>' +
+        groups.map(([heading, players]) =>
+          '<div class="player-insight-group"><b>' + heading + '</b><div class="player-insight-candidates">' +
+          (players.length
+            ? '<div class="player-insight-candidate"><strong>' + safe(players[0].name) + '</strong><span>BOTUN SON SEÇİMİ</span></div>'
+            : '<div class="player-insight-candidate"><strong>SEÇİM YOK</strong></div>') +
+          '</div></div>'
+        ).join("") + '</section>';
+    };
+    return '<section class="player-insight-panel"><div class="player-insight-heading">OYUNCU SON SEÇİMLERİ</div>' +
+      renderTeam(playerInsight.home) + renderTeam(playerInsight.away) + '</section>';
+  })();
   const rows = getStatsRows(match);
   const v3Result = TahminselPredictionV3.analyze(match, rows, visibleMarkets, Date.now());
   const botDecisionGroups = TahminselPredictionV3UI.buildDecisionGroups(v3Result);
