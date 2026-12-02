@@ -208,9 +208,19 @@ function temporalValidation(predictions, markets) {
   const ordered = predictions.slice().sort((a, b) =>
     Date.parse(a.kickoff) - Date.parse(b.kickoff)
   );
-  const splitIndex = Math.floor(ordered.length * 0.7);
-  const training = ordered.slice(0, splitIndex);
-  const validation = ordered.slice(splitIndex);
+  // Keep every fixture from the same calendar day on the same side of the
+  // calibration boundary; splitting individual matches can leak same-day results.
+  const days = [...new Set(ordered.map(row => String(row.kickoff || "").slice(0, 10)))]
+    .filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day))
+    .sort();
+  const splitDayIndex = Math.max(1, Math.min(days.length - 1, Math.floor(days.length * 0.7)));
+  const validationStartDay = days[splitDayIndex] || null;
+  const training = validationStartDay
+    ? ordered.filter(row => String(row.kickoff || "").slice(0, 10) < validationStartDay)
+    : [];
+  const validation = validationStartDay
+    ? ordered.filter(row => String(row.kickoff || "").slice(0, 10) >= validationStartDay)
+    : [];
   const results = {};
   for (const market of markets) {
     const calibration = fitPlatt(training, market);
@@ -222,6 +232,8 @@ function temporalValidation(predictions, markets) {
   }
   return {
     method: "Chronological 70/30 split; Platt calibration is fit only on the first 70%",
+    trainingDays: training.length ? new Set(training.map(row => String(row.kickoff).slice(0, 10))).size : 0,
+    validationDays: validation.length ? new Set(validation.map(row => String(row.kickoff).slice(0, 10))).size : 0,
     trainingFixtures: training.length,
     validationFixtures: validation.length,
     trainingEnd: training.length ? training[training.length - 1].kickoff : null,
