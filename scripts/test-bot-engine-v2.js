@@ -84,9 +84,9 @@ const threeWay = Engine.analyzeMarketV2({
   ]
 }, { now, match });
 assert.equal(threeWay.length, 3);
-assert.equal(threeWay[0].selectionKey, "home");
-assert.equal(threeWay[1].selectionKey, "draw");
-assert.equal(threeWay[2].selectionKey, "away");
+assert.equal(threeWay[0].selectionKey, "1");
+assert.equal(threeWay[1].selectionKey, "x");
+assert.equal(threeWay[2].selectionKey, "2");
 
 // Probability conversion accepts percent or fraction but rejects out-of-range values.
 assert.equal(Engine.probability(62), 0.62);
