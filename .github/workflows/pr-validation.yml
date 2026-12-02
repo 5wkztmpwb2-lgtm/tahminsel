@@ -21,8 +21,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Bahis anlamlandırma ve bot seçim testleri
-        run: node scripts/test-bot-decisions.js
+      - name: V3 bahis anlamlandırma kuralları
+        run: node scripts/test-bet-market-rules.js
+      - name: V3 tahmin motoru testleri
+        run: node scripts/test-prediction-engine-v3.js
+      - name: V3 arayüz bağdaştırıcısı testleri
+        run: node scripts/test-prediction-engine-v3-ui.js
+      - name: V3 ana uygulama entegrasyon testleri
+        run: node scripts/test-v3-app-integration.js
       - name: Arayüz, canlı veri ve performans testleri
         run: node scripts/test-index.js
       - name: Kupon motoru regresyon testleri
