@@ -90,6 +90,24 @@ jobs:
             echo "Oran arşivi bulunamadı; V2 tahminleri üretildi, oran yorumu atlandı."
           fi
 
+      - name: Tahminsel V2 çıktı bütünlüğünü doğrula
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const predictions = JSON.parse(fs.readFileSync("data/prediction-engine-shadow.json", "utf8"));
+          if (!predictions || !predictions.predictions || !Number.isFinite(predictions.fixtureCount)) throw new Error("V2 tahmin çıktısı bozuk.");
+          const estimated = Object.values(predictions.predictions).filter(item => item.status === "estimated");
+          if (estimated.length !== predictions.estimatedCount) throw new Error("V2 tahmin sayısı tutarsız.");
+          if (fs.existsSync("data/prediction-engine-commentary.json")) {
+            const commentary = JSON.parse(fs.readFileSync("data/prediction-engine-commentary.json", "utf8"));
+            if (!Array.isArray(commentary.matches)) throw new Error("V2 pazar yorum çıktısı bozuk.");
+            for (const match of commentary.matches) for (const market of match.commentary || []) {
+              if (market.selectionAvailable && (!market.selectionValidated || !(market.bookmakerOdds > 1))) throw new Error("Doğrulama/oran kapısı ihlali: " + market.marketKey);
+            }
+          }
+          console.log("V2 çıktı doğrulandı:", predictions.fixtureCount, "fikstür,", estimated.length, "tahmin.");
+          NODE
+
       - name: Güncel lig ve istatistik kapsama raporu
         run: node scripts/report-data-health.js
 
