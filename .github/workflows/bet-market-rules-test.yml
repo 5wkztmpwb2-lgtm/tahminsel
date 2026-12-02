@@ -4,14 +4,13 @@ on:
   pull_request:
     paths:
       - 'scripts/bet-market-rules.js'
-      - 'scripts/bot-decisions.js'
       - 'scripts/test-bet-market-rules.js'
       - 'scripts/bsd-market-odds.js'
       - 'scripts/test-bsd-market-odds.js'
       - '.github/workflows/bet-market-rules-test.yml'
   push:
     branches:
-      - 'fix/bet-semantics-v2'
+      - 'main'
 
 jobs:
   bet-market-rules:
