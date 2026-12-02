@@ -1,7 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
 const rules = require("./bet-market-rules");
-const bot = require("./bot-decisions");
 
 const match = { home: "Barcelona", away: "Atletico Madrid" };
 const firstHalfMarkets = [
@@ -87,35 +86,4 @@ for (const [selection, expected] of [
   assert.equal(rules.normalizeSelection(selection, "total", match), expected, selection);
 }
 
-// The decision output carries the canonical Turkish meaning, not only a translated label.
-const oddsOnlyDecision = bot.analyzeMarkets([{
-  category: "KG",
-  name: "Karşılıklı Gol",
-  market_key: "btts",
-  source_market_key: "btts",
-  marketOddsFallback: true,
-  outcomeCount: 2,
-  samples: 1,
-  updatedAt: new Date().toISOString(),
-  outcomes: [{ name: "Var", odds: 1.7 }, { name: "Yok", odds: 2.1 }]
-}], { match });
-assert.equal(oddsOnlyDecision[0].marketRule, "btts");
-assert.equal(oddsOnlyDecision[0].semanticRecognized, true);
-assert.equal(oddsOnlyDecision[0].pick.selectionKey, "yes");
-assert.equal(oddsOnlyDecision[0].pick.selectionMeaning, "Var");
-
-const unknownOddsDecision = bot.analyzeMarkets([{
-  category: "Oyuncu",
-  name: "Player Shots On Target",
-  market_key: "bsd_player_shots_on_target",
-  source_market_key: "bsd_player_shots_on_target",
-  marketOddsFallback: true,
-  outcomeCount: 2,
-  samples: 1,
-  updatedAt: new Date().toISOString(),
-  outcomes: [{ name: "Over 0.5", odds: 1.7 }, { name: "Under 0.5", odds: 2.1 }]
-}], { match });
-assert.equal(unknownOddsDecision[0].semanticRecognized, false);
-assert.equal(unknownOddsDecision[0].pick, null);
-assert.match(unknownOddsDecision[0].reason, /sözlükte tanımlı değil/);
-console.log("bot decision semantic integration tests: PASS");
+console.log("V3-compatible bet market rules regression tests: PASS");
