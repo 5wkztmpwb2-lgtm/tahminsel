@@ -28,7 +28,7 @@ assert.match(navigationSource, /matches:sortMatchesByDate\(group\.matches\)/, "L
 assert.ok(navigationSource.includes('a.country.localeCompare(b.country,"tr")'), "Aynı başlangıç zamanındaki lig grupları kararlı sırada gösterilmeli.");
 assert.match(navigationSource, /botPicksLoading=false;\s*if\(data&&activeMainView==="bot"/, "Bot tahmin isteği başarısız olsa da yükleme kilidi kapatılmalı.");
 const sortingHelpersStart = navigationSource.indexOf("  function matchTimestamp(match){");
-const sortingHelpersEnd = navigationSource.indexOf("  function renderLeagueGroups(rows){", sortingHelpersStart);
+const sortingHelpersEnd = navigationSource.indexOf("  root.filterBotMatches=function(value){", sortingHelpersStart);
 const sortingContext = {Map,Date,Number,String,getMatchCountry:match=>match.country,getLeague:match=>match.league,renderRows:rows=>rows.map(match=>match.id).join(","),safe:value=>String(value)};
 vm.runInNewContext(navigationSource.slice(sortingHelpersStart, sortingHelpersEnd), sortingContext);
 const sortableMatches=[{id:"invalid",date:"not-a-date"},{id:"later",date:"2026-12-03T12:00:00Z"},{id:"same-b",date:"2026-12-02T12:00:00Z"},{id:"same-a",date:"2026-12-02T12:00:00Z"}];
