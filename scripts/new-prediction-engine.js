@@ -34,6 +34,27 @@ function sampleCount(profile) {
   return Number.isFinite(profile?.matches) ? profile.matches : 0;
 }
 
+function fieldSampleCount(profile, field) {
+  const coverage = finite(profile?.coverage?.[field]);
+  return coverage === null ? sampleCount(profile) : coverage;
+}
+
+function metricObservation(team, venue, field) {
+  const specific = team?.venueLast10;
+  const general = team?.last10;
+  const specificSamples = fieldSampleCount(specific, field);
+  const generalSamples = fieldSampleCount(general, field);
+  let selected;
+  if (specificSamples >= 3) selected = specific;
+  else if (generalSamples >= 3) selected = general;
+  else selected = specificSamples >= generalSamples ? specific : general;
+  return {
+    value: profileValue(selected, field),
+    samples: fieldSampleCount(selected, field),
+    source: selected === specific ? venue : "overall"
+  };
+}
+
 function poisson(lambda, maxGoals = 10) {
   if (!Number.isFinite(lambda) || lambda < 0) throw new Error("Geçersiz gol beklentisi");
   const values = [Math.exp(-lambda)];
@@ -105,53 +126,53 @@ function estimateMatch(features) {
   const leagueFirst = finite(league.firstHalfGoals);
   const leagueSecond = finite(league.secondHalfGoals);
 
+  // Each statistic carries its own effective sample count. A team may have
+  // ten completed matches but only two usable half-time records.
+  const homeGF = metricObservation(features.home, "home", "gf");
+  const awayGA = metricObservation(features.away, "away", "ga");
+  const awayGF = metricObservation(features.away, "away", "gf");
+  const homeGA = metricObservation(features.home, "home", "ga");
+  const homeHTFor = metricObservation(features.home, "home", "htFor");
+  const awayHTAgainst = metricObservation(features.away, "away", "htAgainst");
+  const awayHTFor = metricObservation(features.away, "away", "htFor");
+  const homeHTAgainst = metricObservation(features.home, "home", "htAgainst");
+  const homeSecondFor = metricObservation(features.home, "home", "secondFor");
+  const awaySecondAgainst = metricObservation(features.away, "away", "secondAgainst");
+  const awaySecondFor = metricObservation(features.away, "away", "secondFor");
+  const homeSecondAgainst = metricObservation(features.home, "home", "secondAgainst");
+
   const homeFull = expectedRate(
-    profileValue(homeVenue, "gf"),
-    profileValue(awayVenue, "ga"),
-    leagueHome,
-    sampleCount(homeVenue),
-    sampleCount(awayVenue)
+    homeGF.value, awayGA.value, leagueHome, homeGF.samples, awayGA.samples
   );
   const awayFull = expectedRate(
-    profileValue(awayVenue, "gf"),
-    profileValue(homeVenue, "ga"),
-    leagueAway,
-    sampleCount(awayVenue),
-    sampleCount(homeVenue)
+    awayGF.value, homeGA.value, leagueAway, awayGF.samples, homeGA.samples
   );
 
   const halfBaseline = leagueFirst === null ? null : leagueFirst / 2;
   const secondBaseline = leagueSecond === null ? null : leagueSecond / 2;
 
   const homeFirst = expectedRate(
-    profileValue(homeVenue, "htFor"),
-    profileValue(awayVenue, "htAgainst"),
-    halfBaseline,
-    sampleCount(homeVenue),
-    sampleCount(awayVenue)
+    homeHTFor.value, awayHTAgainst.value, halfBaseline,
+    homeHTFor.samples, awayHTAgainst.samples
   );
   const awayFirst = expectedRate(
-    profileValue(awayVenue, "htFor"),
-    profileValue(homeVenue, "htAgainst"),
-    halfBaseline,
-    sampleCount(awayVenue),
-    sampleCount(homeVenue)
+    awayHTFor.value, homeHTAgainst.value, halfBaseline,
+    awayHTFor.samples, homeHTAgainst.samples
   );
   const homeSecond = expectedRate(
-    profileValue(homeVenue, "secondFor"),
-    profileValue(awayVenue, "secondAgainst"),
-    secondBaseline,
-    sampleCount(homeVenue),
-    sampleCount(awayVenue)
+    homeSecondFor.value, awaySecondAgainst.value, secondBaseline,
+    homeSecondFor.samples, awaySecondAgainst.samples
   );
   const awaySecond = expectedRate(
-    profileValue(awayVenue, "secondFor"),
-    profileValue(homeVenue, "secondAgainst"),
-    secondBaseline,
-    sampleCount(awayVenue),
-    sampleCount(homeVenue)
+    awaySecondFor.value, homeSecondAgainst.value, secondBaseline,
+    awaySecondFor.samples, homeSecondAgainst.samples
   );
 
+  const observations = [
+    homeGF, awayGA, awayGF, homeGA,
+    homeHTFor, awayHTAgainst, awayHTFor, homeHTAgainst,
+    homeSecondFor, awaySecondAgainst, awaySecondFor, homeSecondAgainst
+  ];
   const required = [homeFull, awayFull, homeFirst, awayFirst, homeSecond, awaySecond];
   const minSamples = Math.min(
     sampleCount(homeAll),
@@ -159,15 +180,23 @@ function estimateMatch(features) {
     sampleCount(homeVenue),
     sampleCount(awayVenue)
   );
-  if (required.some(value => value === null) || !Number.isFinite(minSamples) || minSamples < 5) {
+  if (
+    required.some(value => value === null) ||
+    observations.some(item => item.value === null || item.samples < 3) ||
+    !Number.isFinite(minSamples) || minSamples < 5
+  ) {
     return {
       status: "insufficient_data",
-      reason: "Gol ve devre profilleri için yeterli tarihsel örnek yok",
+      reason: "Gol ve devre istatistikleri için yeterli ve doğrulanmış örnek yok",
       sampleCounts: {
         homeLast10: sampleCount(homeAll),
         awayLast10: sampleCount(awayAll),
         homeVenue: sampleCount(homeVenue),
-        awayVenue: sampleCount(awayVenue)
+        awayVenue: sampleCount(awayVenue),
+        homeFirstHalf: Math.min(homeHTFor.samples, homeHTAgainst.samples),
+        awayFirstHalf: Math.min(awayHTFor.samples, awayHTAgainst.samples),
+        homeSecondHalf: Math.min(homeSecondFor.samples, homeSecondAgainst.samples),
+        awaySecondHalf: Math.min(awaySecondFor.samples, awaySecondAgainst.samples)
       },
       markets: {}
     };
