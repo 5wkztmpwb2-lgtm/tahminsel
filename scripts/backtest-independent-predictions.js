@@ -816,12 +816,17 @@ function runHistoricalBacktest(options = {}) {
   const primaryKey = String(options.minSamplesPerSignal ?? sampleScenarios[0] ?? 3);
   const primary = scenarios[primaryKey] || Object.values(scenarios)[0];
   const leagues = [...new Set(dataset.results.map(row => row.leagueSlug))];
+  const minimumForecastsForActive = 50;
   const marketCoverage = MARKET_DEFINITIONS.map(definition => {
     const market = primary?.overall?.markets?.[definition.key] || null;
+    const forecastCount = market?.predictions || 0;
     return {
       marketKey: definition.key,
-      forecastCount: market?.predictions || 0,
-      status: market ? "active" : "no_eligible_historical_samples"
+      forecastCount,
+      minimumForecastsForActive,
+      status: forecastCount >= minimumForecastsForActive
+        ? "active"
+        : forecastCount > 0 ? "low_historical_coverage" : "no_eligible_historical_samples"
     };
   });
   return {
