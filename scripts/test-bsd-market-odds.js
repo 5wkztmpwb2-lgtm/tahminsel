@@ -42,7 +42,11 @@ const expandedCases = [
   [{ market: "Toplam Aut Atışı", line: 14.5, outcome: "Under", price: 1.9 }, "Alt", "alternate_totals_goal_kicks"],
   [{ market: "İlk Yarı Doğru Skor", outcome: "1-0", price: 6.5 }, "1-0", "correct_score_h1"],
   [{ market: "Ev Sahibi Toplam Gol", line: 1.5, outcome: "Over", price: 1.9 }, "Üst", "home_team_total_goals"],
-  [{ market: "Deplasman Toplam Gol", line: 0.5, outcome: "Under", price: 1.9 }, "Alt", "away_team_total_goals"]
+  [{ market: "Deplasman Toplam Gol", line: 0.5, outcome: "Under", price: 1.9 }, "Alt", "away_team_total_goals"],
+  [{ market: "İlk Yarı Toplam Gol", line: 0.5, outcome: "Over", price: 1.8 }, "Üst", "alternate_totals_h1"],
+  [{ market: "İkinci Yarı Toplam Gol", line: 1.5, outcome: "Under", price: 1.8 }, "Alt", "alternate_totals_h2"],
+  [{ market: "İlk Yarı Ev Sahibi Gol Var/Yok", outcome: "Yes", price: 1.8 }, "Var", "first_half_home_goal"],
+  [{ market: "Toplam Kaleci Kurtarışı", line: 5.5, outcome: "Over", price: 1.8 }, "Üst", "alternate_totals_saves"]
 ];
 for (const [row, expectedName, expectedKey] of expandedCases) {
   const normalized = normalizeMarket(row, match);
