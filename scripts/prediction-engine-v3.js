@@ -154,7 +154,7 @@
     }
     if (/first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(key + " " + name)) {
       if (!firstMatrix) return null;
-      const resultCode = pick.match(/(^|\\s)(1|x|2)(\\s|$)/)?.[2] || null;
+      const resultCode = pick.match(/(^|\s)(1|x|2)(\s|$)/)?.[2] || null;
       const wantsYes = /var|yes|evet/.test(pick);
       const wantsNo = /yok|no|hayir/.test(pick);
       if (!resultCode || (!wantsYes && !wantsNo)) return null;
