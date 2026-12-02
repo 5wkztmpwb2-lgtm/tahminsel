@@ -223,8 +223,8 @@ assert.match(html, /countryByLeagueCode/, "Yeni ligler ülke kodundan ülkeye e�
 assert.match(html, /"Polonya":"🇵🇱"/, "Yeni ülke bayrakları katalogda bulunmalı.");
 assert.match(html, /String\(match\.leagueSlug\) === String\(selectedLeague\)/, "Aynı isimli ligler slug üzerinden ayrıştırılmalı.");
 assert.match(html, /BAHİS BOTU TERCİHLERİ/, "Bot tercihleri ekranı bulunmuyor.");
-assert.match(html, /BOTUN SON SEÇİMİ/, "Bot her desteklenen pazar için son seçimini göstermeli.");
-assert.match(html, /const visibleBotDecisions = botDecisions/, "Bot yalnızca API pazarlarına eşleşen kararları göstermeli.");
+assert.match(html, /V3 TAHMİNİ/, "Bot her desteklenen pazar seçeneği için V3 tahminini göstermeli.");
+assert.match(html, /v3Result\.tabs/, "Bot tercihleri dokuz V3 bahis sekmesinden üretilmeli.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS \* 24 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 30 gün olmalı.");
 assert.match(html, /const averageBook =/, "Oranlar tek ortak piyasa oranına indirgenmiyor.");
