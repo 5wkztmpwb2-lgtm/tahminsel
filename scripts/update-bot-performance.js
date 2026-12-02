@@ -135,7 +135,7 @@ function oddsPicksFor(match){
        market:marketName, market_key:"odds:"+sourceMarketKey, point,
        pick:{selection:candidateSelection}
       });
-      if (!candidateType || candidateType === "first_half_other") continue;
+      if (candidateType === "first_half_other") continue;
       if (!betRules.normalizeSelection(candidateSelection, recognizedRule.type, match)) continue;
       output.push({
        ...outputRow,
