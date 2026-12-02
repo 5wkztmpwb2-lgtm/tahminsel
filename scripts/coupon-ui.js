@@ -178,7 +178,7 @@
           metaHtml+picksHtml+actionHtml+'</article>';
       }).join("");
     } else {
-      html += '<div class="coupon-empty">'+(activeCouponTab==="ready"?"Henüz hazır sistem kuponu yok. Bot, önümüzdeki 7 günün maçlarında yeterli ve doğrulanmış seçim bulduğunda kuponları otomatik oluşturacak.":"Henüz sonuçlanmış kupon bulunmuyor.")+'</div>';
+      html += '<div class="coupon-empty">'+(activeCouponTab==="ready"?"Henüz hazır sistem kuponu yok. Bot, bugünün maçlarında yeterli ve doğrulanmış seçim bulduğunda kuponları otomatik oluşturacak.":"Henüz sonuçlanmış kupon bulunmuyor.")+'</div>';
     }
     html += '<div class="market-browser-heading" style="margin-top:24px"><span>SİMÜLASYON KÂR / ZARAR GRAFİĞİ</span><b>'+finance.length+' oynanmış kupon</b></div>';
     html += '<div class="coupon-summary"><div class="coupon-stat"><small>TOPLAM YATIRILAN</small><strong>'+totalStake.toLocaleString("tr-TR",{maximumFractionDigits:2})+' ₺</strong></div>';
