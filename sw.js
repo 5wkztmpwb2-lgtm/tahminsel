@@ -1,13 +1,14 @@
 "use strict";
-const VERSION = "tahminsel-shell-v4";
+const VERSION = "tahminsel-shell-v5";
 const BASE = new URL("./", self.registration.scope);
 const SHELL = [
   new URL("./", BASE).href,
   new URL("./index.html", BASE).href,
   new URL("./manifest.webmanifest", BASE).href,
   new URL("./assets/tahminsel-icon.svg", BASE).href,
-  new URL("./scripts/bot-decisions.js", BASE).href,
-  new URL("./scripts/bot-ui.js", BASE).href,
+  new URL("./scripts/bet-market-rules.js", BASE).href,
+  new URL("./scripts/prediction-engine-v3.js", BASE).href,
+  new URL("./scripts/prediction-engine-v3-ui.js", BASE).href,
   new URL("./scripts/coupon-engine.js", BASE).href,
   new URL("./scripts/coupon-ui.js", BASE).href
 ];
