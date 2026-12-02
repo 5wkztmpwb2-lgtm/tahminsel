@@ -10,6 +10,8 @@ on:
       - "scripts/test-prediction-engine-v3.js"
       - "scripts/prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-ui.js"
+      - "scripts/test-prediction-engine-v3-integration.js"
+      - "index.html"
       - ".github/workflows/test-v3-engine.yml"
   pull_request:
     branches:
@@ -34,3 +36,4 @@ jobs:
       - run: node scripts/test-prediction-engine-v3.js
       - run: node --check scripts/prediction-engine-v3-ui.js
       - run: node scripts/test-prediction-engine-v3-ui.js
+      - run: node scripts/test-prediction-engine-v3-integration.js
