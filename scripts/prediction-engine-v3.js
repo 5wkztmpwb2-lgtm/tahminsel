@@ -163,9 +163,11 @@
       return p;
     }
     if (/correct score|dogru skor/.test(key + " " + name)) {
-      const m = pick.match(/(\d+)\s*[-:]\s*(\d+)/);
-      if (!m || !scoreMatrix) return null;
-      return scoreMatrix[Number(m[1])]?.[Number(m[2])] ?? null;
+      const scoreData = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? firstMatrix :
+        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? secondMatrix : scoreMatrix;
+      const m = pick.match(/(\\d+)\\s*[-:]\\s*(\\d+)/) || pick.match(/:(\\d+)\\|[^:]+:(\\d+)/);
+      if (!m || !scoreData) return null;
+      return scoreData[Number(m[1])]?.[Number(m[2])] ?? null;
     }
     if (/btts|karsilikli gol/.test(key + " " + name) && !/first_half_result_btts|first half result/.test(key + " " + name)) {
       if (/both halves|her iki yari/.test(key + " " + name)) {
@@ -361,6 +363,14 @@
           status: p === null ? "insufficient_data" : "estimated"
         };
       });
+      const sourceKey = norm(market.market_key || market.marketKey || market.key) + " " + norm(market.name || market.category);
+      const otherIndex = outcomes.findIndex(outcome => /^(diger|other)$/.test(norm(outcome.name || outcome.description)));
+      if (otherIndex >= 0 && /correct score|dogru skor/.test(sourceKey)) {
+        const listedProbability = rowsOut.reduce((sum, item, index) =>
+          index === otherIndex || item.probability === null ? sum : sum + item.probability, 0);
+        rowsOut[otherIndex].probability = Number((clamp((100 - listedProbability) / 100, 0, 1) * 100).toFixed(2));
+        rowsOut[otherIndex].status = "estimated";
+      }
       output.push({
         tab: categoryFor(market),
         market: market.name || market.market_key || "Bahis",
