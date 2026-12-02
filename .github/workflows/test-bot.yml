@@ -190,6 +190,8 @@ jobs:
 
       - name: Kupon motoru testleri
         run: node scripts/test-coupon-engine.js
+      - name: Nesine Var/Var popülerlik testleri
+        run: node scripts/test-nesine-popularity.js
 
       - name: Kupon üretim hattı testleri
         run: node scripts/test-generate-coupons.js
