@@ -127,15 +127,17 @@
       for (const decision of decisions) {
         if (!decision?.pick?.selection) continue;
         const type = classify(decision);
-        if (!type || !allowedCouponSelection(type, decision.pick.selection)) continue;
+        const modelBothHalvesMarket = /model both halves btts/.test(normalize(
+          decision.market_key || decision.marketKey || decision.pick?.market_key || ""
+        ));
+        const couponSelection = type === "both_halves_btts" && modelBothHalvesMarket
+          ? "Var/Var" : String(decision.pick.selection);
+        if (!type || !allowedCouponSelection(type, couponSelection)) continue;
         const p = probability(decision.pick.modelProbability ?? decision.pick.probability);
         const odds = Number(decision.pick.odds ?? decision.pick.price);
         if (p === null || !Number.isFinite(odds) || odds <= 1 || p * odds <= 1) continue;
         const provider = decision.sourceProvider || decision.bookmaker || "";
         if (!PROVIDER_ORDER.some(name => normalize(provider).includes(name))) continue;
-        const modelBothHalvesMarket = /model both halves btts/.test(normalize(
-          decision.market_key || decision.marketKey || decision.pick?.market_key || ""
-        ));
         candidates.push({
           matchId: String(match.id),
           home: String(match.home),
@@ -147,7 +149,7 @@
           market: type === "first_half_goal_1_2"
             ? (/away|deplasman|gol var 2|ilkyarigolvar2/.test(normalize([decision.market_key,decision.marketKey,decision.market].filter(Boolean).join(" "))) ? "İlk yarı gol var 2" : "İlk yarı gol var 1")
             : labelFor(type),
-          selection: type === "both_halves_btts" && modelBothHalvesMarket ? "Var/Var" : String(decision.pick.selection),
+          selection: couponSelection,
           probability: p,
           odds,
           provider: String(provider),
