@@ -112,6 +112,12 @@ assert.equal(duplicateSourceRows.length,1,
  "Farklı sağlayıcı kimlikleri aynı Maçkolik maç kimliğine bağlanıyorsa tek kayıt kalmalı.");
 assert.equal(duplicateSourceRows[0].id,"mackolik-90001",
  "Maçkolik eşleşmesi sonrası kanonik kaynak kimliği korunmalı.");
+const mixedIdentityDuplicates=deduplicateMatchesById([
+ {...baseMatch,id:"mackolik-90002",mackolikId:"90002",sourceProvider:"Maçkolik",completed:true,status:"FT"},
+ {...baseMatch,id:"mackolik-90002",sourceProvider:"ESPN",completed:true,status:"FT"}
+]);
+assert.equal(mixedIdentityDuplicates.length,1,
+ "Aynı Maçkolik kimliğinin bir kayıtta mackolikId, diğerinde yalnızca id olarak bulunması yinelenen kayıt üretmemeli.");
 
 const duplicateLatest=applyFixtures({
  latest:{matches:[
