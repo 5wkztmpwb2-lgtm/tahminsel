@@ -6,7 +6,7 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
 const normStart = source.indexOf("function norm(v)");
-const normEnd = source.indexOf("\nfunction avg", normStart);
+const normEnd = source.indexOf("\nfunction riskLevelForProbability", normStart);
 const start = source.indexOf("function playerPicksFor(match, insights)");
 const end = source.indexOf("\nfunction picksFor", start);
 const picksStart = end + 1;
