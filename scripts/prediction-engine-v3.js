@@ -7,6 +7,18 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const VERSION = "3.0.0";
   const TABS = ["Genel", "Yeni", "Taraf", "Alt Üst", "Goller", "Korner/Kart", "Skor", "Oyuncu/Özel", "Takım"];
+  const DECISION_DEFAULTS = Object.freeze({
+    minEdgePct: 2.5,
+    minExpectedValuePct: 2,
+    minOdds: 1.2,
+    maxOdds: 20,
+    minModelProbability: 0.03,
+    maxModelProbability: 0.97,
+    maxOddsAgeHours: 24,
+    minSamplesForFullWeight: 80,
+    maxModelWeight: 0.72,
+    minConfidence: 48
+  });
   const FIELDS = {
     goals: ["ft_home", "ft_away"],
     firstGoals: ["ht_home", "ht_away"],
@@ -347,7 +359,38 @@
     return Number(market.samples) || fallback || 0;
   }
 
-  function analyze(match, rows, markets, now) {
+  function noVigProbabilities(market, outcomes, nowMs, config) {
+    const odds = outcomes.map(outcome => n(outcome.odds ?? outcome.price));
+    const ages = outcomes.map(outcome => {
+      const stamp = market.updatedAt || market.updated_at || outcome.updatedAt || outcome.updated_at || null;
+      const stampMs = stamp ? Date.parse(stamp) : NaN;
+      return Number.isFinite(stampMs) ? (nowMs - stampMs) / 3600000 : null;
+    });
+    const complete = odds.length > 0 && odds.every((price, index) =>
+      price !== null && price > 1 &&
+      ages[index] !== null && ages[index] >= 0 && ages[index] <= config.maxOddsAgeHours
+    );
+    if (!complete) return { probabilities: outcomes.map(() => null), ages, odds, complete: false };
+    const implied = odds.map(price => 1 / price);
+    const total = implied.reduce((sum, value) => sum + value, 0);
+    return {
+      probabilities: total > 0 ? implied.map(value => value / total) : outcomes.map(() => null),
+      ages, odds, complete: total > 0
+    };
+  }
+
+  function confidenceScore(probabilityValue, edgePct, samples, ageHours, hasMarket) {
+    const probabilityStrength = clamp((probabilityValue - 0.35) / 0.45, 0, 1) * 26;
+    const edgeStrength = clamp((edgePct || 0) / 10, 0, 1) * 28;
+    const sampleStrength = clamp(Math.log1p(samples) / Math.log1p(100), 0, 1) * 24;
+    const freshnessStrength = ageHours === null
+      ? (hasMarket ? 0 : 8)
+      : clamp(1 - ageHours / DECISION_DEFAULTS.maxOddsAgeHours, 0, 1) * 14;
+    return Math.round(clamp(probabilityStrength + edgeStrength + sampleStrength +
+      freshnessStrength + (hasMarket ? 8 : 0), 0, 100));
+  }
+
+  function analyze(match, rows, markets, now, configOverrides = {}) {
     const nowMs = Number.isFinite(Number(now)) ? Number(now) : (Date.parse(now) || Date.now());
     const cutoffDate = String(match.date || match.kickoff || "").slice(0, 10);
     const cutoffMs = Date.parse(match.kickoff || match.date || "");
@@ -372,24 +415,65 @@
     for (const market of Array.isArray(markets) ? markets : []) {
       const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
       if (!outcomes.length) continue;
-      const rowsOut = outcomes.map(outcome => {
-        const p = eventProbability(market, outcome, context);
-        const odds = n(outcome.odds ?? outcome.price);
-        const stamp = market.updatedAt || market.updated_at || outcome.updatedAt || outcome.updated_at || null;
-        const stampMs = stamp ? Date.parse(stamp) : NaN;
-        const oddsAgeHours = Number.isFinite(stampMs) ? (nowMs - stampMs) / 3600000 : null;
-        const oddsFresh = odds !== null && odds > 1 && oddsAgeHours !== null && oddsAgeHours >= 0 && oddsAgeHours <= 24;
-        const implied = oddsFresh ? 1 / odds : null;
-        const edge = p !== null && implied !== null ? (p - implied) * 100 : null;
-        const ev = p !== null && oddsFresh ? (p * odds - 1) * 100 : null;
+      const config = { ...DECISION_DEFAULTS, ...(configOverrides || {}) };
+      const oddsInfo = noVigProbabilities(market, outcomes, nowMs, config);
+      const modelProbabilities = outcomes.map(outcome => eventProbability(market, outcome, context));
+      const modelTotal = modelProbabilities.reduce((sum, value) => sum + (value === null ? 0 : value), 0);
+      const modelComplete = modelProbabilities.every(value => value !== null) &&
+        modelTotal >= 0.98 && modelTotal <= 1.02;
+      const samples = sampleSizeForMarket(market, context, history.length);
+      const modelWeight = samples > 0
+        ? Math.min(config.maxModelWeight,
+            samples / (samples + config.minSamplesForFullWeight) * config.maxModelWeight)
+        : 0;
+      const rowsOut = outcomes.map((outcome, index) => {
+        const p = modelProbabilities[index];
+        const odds = oddsInfo.odds[index];
+        const oddsAgeHours = oddsInfo.ages[index];
+        const oddsFresh = oddsInfo.complete;
+        const marketP = oddsInfo.probabilities[index];
+        const estimatedP = p === null || !modelComplete
+          ? null
+          : marketP === null
+            ? p
+            : p * modelWeight + marketP * (1 - modelWeight);
+        const edge = estimatedP !== null && marketP !== null
+          ? (estimatedP - marketP) * 100 : null;
+        const ev = estimatedP !== null && odds !== null && odds > 1
+          ? (estimatedP * odds - 1) * 100 : null;
+        const confidence = estimatedP === null ? 0 :
+          confidenceScore(estimatedP, edge, samples, oddsAgeHours, oddsInfo.complete);
+        const actionable = Boolean(
+          oddsInfo.complete && modelComplete &&
+          odds !== null && odds >= config.minOdds && odds <= config.maxOdds &&
+          estimatedP !== null &&
+          estimatedP >= config.minModelProbability &&
+          estimatedP <= config.maxModelProbability &&
+          edge !== null && edge >= config.minEdgePct &&
+          ev !== null && ev >= config.minExpectedValuePct &&
+          confidence >= config.minConfidence
+        );
+        const reasons = [];
+        if (p === null || !modelComplete) reasons.push("Tam ve doğrulanmış model olasılık seti yok.");
+        if (!oddsInfo.complete) reasons.push("Tüm seçenekler için güncel ve eşleşmiş oran yok.");
+        if (samples < 10) reasons.push("Geçmiş örnek sayısı düşük.");
+        if (edge === null || edge < config.minEdgePct) reasons.push("Piyasa karşısında yeterli olasılık avantajı yok.");
+        if (ev === null || ev < config.minExpectedValuePct) reasons.push("Beklenen değer eşiği karşılanmıyor.");
+        if (confidence < config.minConfidence) reasons.push("Güven eşiği karşılanmıyor.");
         return {
           selection: outcome.name,
           probability: p === null ? null : Number((p * 100).toFixed(2)),
-          odds, oddsFresh, oddsAgeHours: oddsAgeHours === null ? null : Number(oddsAgeHours.toFixed(2)),
-          impliedProbability: implied === null ? null : Number((implied*100).toFixed(2)),
+          marketProbability: marketP === null ? null : Number((marketP * 100).toFixed(2)),
+          estimatedProbability: estimatedP === null ? null : Number((estimatedP * 100).toFixed(2)),
+          odds, oddsFresh,
+          oddsAgeHours: oddsAgeHours === null ? null : Number(oddsAgeHours.toFixed(2)),
+          impliedProbability: odds !== null && odds > 1 ? Number(((1 / odds) * 100).toFixed(2)) : null,
           edge: edge === null ? null : Number(edge.toFixed(2)),
           expectedValue: ev === null ? null : Number(ev.toFixed(2)),
-          status: p === null ? "insufficient_data" : "estimated"
+          confidence,
+          actionable,
+          status: actionable ? "value_candidate" : p === null ? "insufficient_data" : "watch",
+          reasons
         };
       });
       const sourceKey = norm(market.market_key || market.marketKey || market.key) + " " + norm(market.name || market.category);
@@ -408,7 +492,8 @@
         bookmaker: market.bookmaker || null,
         updatedAt: market.updatedAt || null,
         line: n(market.point ?? market.line),
-        samples: sampleSizeForMarket(market, context, history.length),
+        samples,
+        actionableCount: rowsOut.filter(item => item.actionable).length,
         outcomes: rowsOut
       });
     }
@@ -429,5 +514,5 @@
     };
   }
 
-  return { VERSION, TABS, analyze, buildContext, estimatePair, eventProbability };
+  return { VERSION, TABS, DECISION_DEFAULTS, analyze, buildContext, estimatePair, eventProbability };
 });
