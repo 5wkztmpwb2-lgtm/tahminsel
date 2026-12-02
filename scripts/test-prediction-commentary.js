@@ -11,7 +11,10 @@ const prediction = {
     total_yellow_cards_4_plus: 60, total_yellow_cards_5_plus: 35,
     total_red_cards_1_plus: 12, total_shots_20_plus: 70,
     total_shots_22_plus: 55, total_shots_on_target_8_plus: 60,
-    total_fouls_23_plus: 58, total_fouls_25_plus: 42
+    total_fouls_23_plus: 58, total_fouls_25_plus: 42,
+    total_offsides_3_plus: 70, total_offsides_4_plus: 50,
+    total_throw_ins_35_plus: 65, total_throw_ins_40_plus: 45,
+    total_goal_kicks_20_plus: 72, total_goal_kicks_22_plus: 54
   }
 };
 const result = Commentary.explainMatch(prediction, [
@@ -27,7 +30,7 @@ const result = Commentary.explainMatch(prediction, [
   ] }
 ]);
 assert.equal(result.status, "commented");
-assert.equal(result.commentary.length, 16);
+assert.equal(result.commentary.length, 22);
 assert.equal(result.commentary.find(x => x.marketKey === "btts_h1").bookmakerOdds, 1.8);
 assert.ok(result.commentary.find(x => x.marketKey === "btts_h1").expectedValuePercent > 0);
 assert.equal(result.commentary.find(x => x.marketKey === "btts_h2").bookmakerOdds, null);
@@ -37,5 +40,8 @@ assert.equal(result.commentary.find(x => x.marketKey === "total_corners_10_plus"
 assert.equal(result.commentary.find(x => x.marketKey === "total_yellow_cards_4_plus").bookmakerOdds, 1.7);
 assert.equal(result.commentary.find(x => x.marketKey === "total_yellow_cards_5_plus").bookmakerOdds, 2.4);
 assert.equal(result.commentary.find(x => x.marketKey === "total_shots_20_plus").bookmakerOdds, null);
+assert.equal(result.commentary.find(x => x.marketKey === "total_offsides_3_plus").bookmakerOdds, null);
+assert.equal(result.commentary.find(x => x.marketKey === "total_throw_ins_35_plus").bookmakerOdds, null);
+assert.equal(result.commentary.find(x => x.marketKey === "total_goal_kicks_20_plus").bookmakerOdds, null);
 assert.equal(Commentary.explainMatch({ status: "insufficient_data" }).status, "insufficient_data");
 console.log("BAŞARILI: gelecek maç pazar açıklamaları, oran eşleştirme ve eksik veri testleri geçti.");
