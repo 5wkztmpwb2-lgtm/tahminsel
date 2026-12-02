@@ -110,4 +110,9 @@ for (const market of result.tabs.flatMap(tab => tab.markets)) {
   }
 }
 assert.equal(byTab["Taraf"][0].outcomes.filter(x => x.probability !== null).length, 3);
+const allMarkets = result.tabs.flatMap(tab => tab.markets);
+const sumFor = key => allMarkets.find(item => item.marketKey === key).outcomes.reduce((sum, item) => sum + item.probability, 0);
+assert.ok(Math.abs(sumFor("halftime_fulltime") - 100) < 0.1);
+assert.ok(Math.abs(sumFor("first_half_result_btts") - 100) < 0.1);
+assert.ok(Math.abs(sumFor("both_halves_btts") - 100) < 0.1);
 console.log("V3 engine tests passed");
