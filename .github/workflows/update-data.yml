@@ -13,6 +13,10 @@ on:
       - "scripts/merge-bsd-fixtures.js"
       - "scripts/enrich-bsd-league-stats.js"
       - "scripts/build-match-features.js"
+      - "scripts/new-prediction-engine.js"
+      - "scripts/run-new-prediction-engine.js"
+      - "scripts/prediction-commentary.js"
+      - "scripts/run-prediction-commentary.js"
       - "scripts/sofascore-player-data.js"
       - "scripts/build-player-insights.js"
       - ".github/workflows/update-data.yml"
@@ -74,6 +78,17 @@ jobs:
 
       - name: İstatistik motoru testleri
         run: node scripts/test-build-match-features.js
+
+      - name: Tahminsel V2 çoklu pazar tahminlerini üret
+        run: node scripts/run-new-prediction-engine.js
+
+      - name: Tahminsel V2 gerçek oran eşleşmelerini ve pazar yorumlarını üret
+        run: |
+          if [ -f data/market-odds.json ]; then
+            node scripts/run-prediction-commentary.js
+          else
+            echo "Oran arşivi bulunamadı; V2 tahminleri üretildi, oran yorumu atlandı."
+          fi
 
       - name: Güncel lig ve istatistik kapsama raporu
         run: node scripts/report-data-health.js
