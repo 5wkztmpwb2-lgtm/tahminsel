@@ -15,6 +15,7 @@ function profile(values, samples = 8) {
 }
 
 const statMetrics = {
+  btts: 55, over15: 80, over25: 65, over35: 45, over45: 30, over55: 15,
   cornersOver75: 80,
   cornersOver85: 70,
   cornersOver95: 60,
