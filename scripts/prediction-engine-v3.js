@@ -104,7 +104,7 @@
     if (/team|takim|home team|away team|ev sahibi|deplasman/.test(source)) return "Takım";
     if (/over|under|total|totals|alt ust|alt/.test(source)) return "Alt Üst";
     if (/btts|both teams|karsilikli gol|first goal|ilk gol|gol/.test(source)) return "Goller";
-    if (/h2h|winner|match result|result|taraf|double chance|handicap|iy ms/.test(source)) return "Taraf";
+    if (/h2h|winner|match result|result|taraf|double chance|handicap|iy ms|halftime fulltime/.test(source)) return "Taraf";
     return "Genel";
   }
   function eventProbability(market, outcome, context) {
