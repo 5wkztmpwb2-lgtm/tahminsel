@@ -322,7 +322,10 @@ function buildLeagueBaseline(rows, kickoffMs) {
         .map(row => row.homeFouls + row.awayFouls)),
       totalYellowCards: average(matches
         .filter(row => row.homeYellow !== null && row.awayYellow !== null)
-        .map(row => row.homeYellow + row.awayYellow))
+        .map(row => row.homeYellow + row.awayYellow)),
+      totalRedCards: average(matches
+        .filter(row => row.homeRed !== null && row.awayRed !== null)
+        .map(row => row.homeRed + row.awayRed))
     },
     rates: {
       btts: rateOf(matches.map(row => row.homeGoals > 0 && row.awayGoals > 0)),
