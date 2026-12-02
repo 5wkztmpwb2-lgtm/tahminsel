@@ -10,13 +10,13 @@ assert.match(source,/istanbulClock >= "06:00"/,"Günlük kupon 06:00'dan önce �
 assert.match(source,/store\.activeBatchId !== batchId/,"Aynı gün ikinci kez yeni kupon partisi oluşturulmamalı.");
 assert.match(source,/coupon\.status = "expired"/,"Önceki günün hazır kuponları geçmişe alınmalı.");
 assert.match(source,/dailyGenerationTime = "06:00 Europe\/Istanbul"/);
-assert.match(source,/COUPON_RULES_VERSION = 2/,"Kural düzeltmesi aynı günün eski kupon partisini yenilemeli.");
+assert.match(source,/COUPON_RULES_VERSION = 3/,"Kural düzeltmesi aynı günün eski kupon partisini yenilemeli.");
 assert.match(source,/couponRulesVersion = COUPON_RULES_VERSION/);
 assert.doesNotMatch(source,/COUPON_REFRESH_MS|refreshEveryHours = 12/,"12 saatlik yenileme kaldırılmalı.");
 const batchFn = source.match(/function couponBatchId\(date\) \{[\s\S]*?\n\}/)?.[0];
 assert.ok(batchFn,"Günlük parti kimliği fonksiyonu bulunmalı.");
-const getBatch = vm.runInNewContext("(" + batchFn + ")", { COUPON_RULES_VERSION: 2 });
-assert.equal(getBatch("2026-12-02"),"d2026-12-02-r2");
+const getBatch = vm.runInNewContext("(" + batchFn + ")", { COUPON_RULES_VERSION: 3 });
+assert.equal(getBatch("2026-12-02"),"d2026-12-02-r3");
 assert.notEqual(getBatch("2026-12-02"),getBatch("2026-12-03"));
 assert.match(source,/performance-storage\.js/,"Kupon motoru sıkıştırılmış performans geçmişini okuyabilmeli.");
 assert.match(source,/const snapshotsByMatchId = new Map\(\)/,"Kupon adayları maç kimliği indeksinden okunmalı.");
