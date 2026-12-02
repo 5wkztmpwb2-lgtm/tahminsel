@@ -173,6 +173,28 @@
       const d = distribution(metric.total, 35);
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
+    if (/first goal|ilk gol/.test(key + " " + name)) {
+      if (!full) return null;
+      const total = full.home + full.away;
+      if (total <= 0) return null;
+      const noGoal = Math.exp(-total);
+      if (/gol yok|no goal|olmaz/.test(pick)) return noGoal;
+      if (/ev sahibi|home|^1$/.test(pick)) return (1 - noGoal) * full.home / total;
+      if (/deplasman|away|^2$/.test(pick)) return (1 - noGoal) * full.away / total;
+      return null;
+    }
+    if (/home team|ev sahibi takim|home total|home_team/.test(key + " " + name)) {
+      const lambda = key.includes("h1") || name.includes("ilk yari") ? first?.home : full?.home;
+      if (lambda === null || lambda === undefined || line === null) return null;
+      const d = distribution(lambda, 18);
+      return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
+    }
+    if (/away team|deplasman takim|away total|away_team/.test(key + " " + name)) {
+      const lambda = key.includes("h1") || name.includes("ilk yari") ? first?.away : full?.away;
+      if (lambda === null || lambda === undefined || line === null) return null;
+      const d = distribution(lambda, 18);
+      return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
+    }
     if (/total|totals|alt ust|gol/.test(key + " " + name)) {
       const lambda = key.includes("h1") || name.includes("ilk yari") ? first.total :
         key.includes("h2") || name.includes("ikinci yari") ? second.total : full.total;
