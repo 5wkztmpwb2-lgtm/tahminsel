@@ -420,7 +420,8 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
  const label=norm([snapshot.market,snapshot.marketKey,snapshot.settlementMarketKey].join(" "));
  const selection=norm(snapshot.selection);
  const over=/^(over|ust)/.test(selection),under=/^(under|alt)/.test(selection);
- const line=Number(snapshot.point);
+ const hasLine=snapshot.point!==null&&snapshot.point!==undefined&&snapshot.point!=="";
+ const line=hasLine?Number(snapshot.point):NaN;
  const teams=match.statistics?.teamStatistics||match.statistics?.teams||[];
  const home=teams.find(t=>norm(t.team||t.name||"")===norm(match.home));
  const away=teams.find(t=>norm(t.team||t.name||"")===norm(match.away));
@@ -450,14 +451,14 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
  const statDefinitions=[
   {test:/corner|korner/,patterns:[/cornerkick/,/corners/],name:"corners"},
   {test:/shotsontarget|shotsongoal|isabetlisut/,patterns:[/shotsontarget/,/shotsongoal/,/ontarget/],name:"shotsOnTarget"},
-  {test:/shot|sut/,patterns:[/totalshots/,/^shots$/, /shots/],name:"shots"},
+  {test:/shot|sut/,patterns:[/totalshots/,/^shots$/],name:"shots"},
   {test:/foul|faul/,patterns:[/fouls/],name:"fouls"},
   {test:/yellowcard|sarikart/,patterns:[/yellowcard/],name:"yellow"},
   {test:/redcard|kirmizikart/,patterns:[/redcard/],name:"red"},
-  {test:/card|kart/,patterns:[/totalcards/,/^cards$/,/yellowcard/],name:"cards"},
+  {test:/card|kart/,patterns:[/totalcards/,/^cards$/],name:"cards"},
   {test:/offside|ofsayt/,patterns:[/offsides/],name:"offsides"},
   {test:/throwin|tac/,patterns:[/throwins/],name:"throwIns"},
-  {test:/goalkick/,patterns:[/goalkicks/],name:"goalKicks"},
+  {test:/goalkick|kalevurus/,patterns:[/goalkicks/],name:"goalKicks"},
   {test:/save|kurtaris/,patterns:[/saves/],name:"saves"}
  ];
  const definition=statDefinitions.find(item=>item.test.test(label));
