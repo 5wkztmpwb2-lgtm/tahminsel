@@ -16,6 +16,8 @@ function profile(values, samples = 8) {
 
 const statMetrics = {
   btts: 55, over15: 80, over25: 65, over35: 45, over45: 30, over55: 15,
+  firstHalfOver05: 75, firstHalfOver15: 55, firstHalfOver25: 25,
+  secondHalfOver05: 70, secondHalfOver15: 50, secondHalfOver25: 20,
   cornersOver75: 80,
   cornersOver85: 70,
   cornersOver95: 60,
@@ -104,6 +106,10 @@ assert.equal(result.status, "ready");
 assert.equal(result.markets.length, MARKET_DEFINITIONS.length);
 assert.ok(result.markets.length >= 35);
 assert.ok(result.markets.some(row => row.marketKey === "corners_over_85"));
+for (const key of [
+  "first_half_total_goals_over_05","first_half_total_goals_over_15","first_half_total_goals_over_25",
+  "second_half_total_goals_over_05","second_half_total_goals_over_15","second_half_total_goals_over_25"
+]) assert.ok(result.markets.some(row => row.marketKey === key));
 for (const key of ["btts","total_goals_over_15","total_goals_over_25","total_goals_over_35","total_goals_over_45","total_goals_over_55"])
   assert.ok(result.markets.some(row => row.marketKey === key));
 for (const key of [
