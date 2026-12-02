@@ -106,7 +106,9 @@ function analyzeMarketV2(market, options = {}) {
   const samples = Math.max(0, finite(market.samples) || 0);
   const ageHours = oddsAgeHours(market.updatedAt || market.updated_at, now);
   const oddsAreFresh = ageHours !== null && ageHours <= config.maxOddsAgeHours;
-  const rawMarketProbabilities = noVigProbabilities(outcomes);
+  const rawMarketProbabilities = oddsAreFresh
+    ? noVigProbabilities(outcomes)
+    : outcomes.map(() => null);
   const validModel = outcomes.map(item => probability(
     item.model_probability ?? item.modelProbability ?? item.probability
   ));
