@@ -208,6 +208,8 @@ const markets = Object.fromEntries(Object.entries(aggregate).map(([key, s]) => {
     brierSkill: modelBrier !== null && baselineBrier > 0 ? Number((1 - modelBrier / baselineBrier).toFixed(5)) : null,
     observedRate: s.samples && definitions.find(d => d.key === key).outcomes.length <= 2
       ? Number((s.observed / s.samples).toFixed(4)) : null,
+    averagePredictedRate: s.samples && definitions.find(d => d.key === key).outcomes.length <= 2
+      ? Number((s.predicted / s.samples).toFixed(4)) : null,
     averageModelHistory: s.samples ? Number((s.modelSamples / s.samples).toFixed(1)) : null,
     averageLeagueBaselineHistory: s.samples ? Number((s.leagueBaselineSamples / s.samples).toFixed(1)) : null
   }];
