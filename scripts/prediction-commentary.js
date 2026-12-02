@@ -81,7 +81,7 @@ function findOutcome(market, selection, point) {
   return (market.outcomes || []).find(o => {
     if (norm(o.name || o.selection || o.label) !== wanted) return false;
     if (point === undefined) return true;
-    const actualPoint = Number(o.point ?? o.line);
+    const actualPoint = Number(o.point ?? o.line ?? market.point ?? market.line);
     return Number.isFinite(actualPoint) && Math.abs(actualPoint - point) < 0.000001;
   }) || null;
 }
