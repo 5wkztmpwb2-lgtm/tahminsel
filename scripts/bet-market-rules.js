@@ -154,8 +154,10 @@
       return null;
     }
     if(type==="total"){
-      if(/^(over|more than|ust|over )/.test(raw)||/\b(ust|over)$/.test(raw))return "over";
-      if(/^(under|less than|alt|under )/.test(raw)||/\b(alt|under)$/.test(raw))return "under";
+      // Provider outcomes may include the line on either side: "2.5 Üst" or "Over 2.5".
+      const direction=raw.replace(/\d+(?:[.,]\d+)?/g," ").replace(/\s+/g," ").trim();
+      if(/(^|\s)(over|more than|ust)(\s|$)/.test(direction))return "over";
+      if(/(^|\s)(under|less than|alt)(\s|$)/.test(direction))return "under";
       return null;
     }
     return raw||null;
@@ -164,10 +166,13 @@
     const key=String(market?.key||market?.market_key||market?.marketKey||"").toLowerCase();
     const name=normalize(market?.name||market?.market||"");
     if(name&&(/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name)))return null;
+    // Player props are supporting data only; never reinterpret an individual player's shots/goals as team markets.
+    const category=normalize(market?.category||market?.group||"");
+    if(/(^| )oyuncu( |$)|player/.test(category)||/^(bsd_)?player[_-]/.test(key)||/player (shots|goals|assists|cards|to score)/.test(name))return null;
     // Explicit half-specific names override generic provider keys such as h2h_3_way or alternate_totals.
     if(/iy\s*\/?\s*ms|halftime fulltime|1\. yari\s*\/\s*mac sonucu|ilk yari\s*\/\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
     if(/1\. yari.*2\. yari.*karsilikli gol|both halves btts|both teams.*score.*both halves|both halves.*both teams|her iki yari.*karsilikli gol|her iki yari(da)? kg/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_btts");
-    if(/ilk yari.*(sonuc.*gol|sonuc.*kg|karsilikli gol)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
+    if(/^(iy|1y|1 yari|ilk yari).*(sonuc|mac sonucu).*(kg|karsilikli gol)|^(iy|1y|1 yari|ilk yari).*(kg|karsilikli gol).*(sonuc|mac sonucu)|first half.*(result|outcome).*(btts|both teams)|first half.*(btts|both teams).*(result|outcome)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
     if(/ilk yari dogru skor|1\. yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
     if(/ikinci yari mac sonucu|2\.y sonucu|2\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
     if(/ilk yari mac sonucu|1\.y sonucu|1\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
@@ -206,6 +211,30 @@
     if(/kart/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_cards");
     if(/toplam gol|alternatif toplam gol|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
     return null;
+  }
+  // Provider-independent market audit: unknown markets stay visible to diagnostics and are never guessed.
+  function auditMarkets(markets,match){
+    const rows=Array.isArray(markets)?markets:[];
+    const recognized=[],unrecognized=[];
+    for(const market of rows){
+      const rule=identifyMarket(market);
+      const outcomes=Array.isArray(market?.outcomes)?market.outcomes:[];
+      const normalized=rule?outcomes.map(outcome=>({
+        sourceName:String(outcome?.name||outcome?.label||outcome?.selection||""),
+        canonical:normalizeSelection(outcome?.name||outcome?.label||outcome?.selection,rule.type,match),
+        odds:Number(outcome?.odds??outcome?.price)||null
+      })):[];
+      const invalid=rule?normalized.filter(x=>!x.canonical):[];
+      const row={sourceKey:String(market?.key||market?.market_key||market?.marketKey||""),sourceName:String(market?.name||market?.market||""),ruleKey:rule?.key||null,type:rule?.type||null,outcomeCount:outcomes.length,invalidOutcomeCount:invalid.length,valid:!!rule&&outcomes.length>0&&invalid.length===0};
+      (rule?recognized:unrecognized).push({...row,normalizedOutcomes:normalized});
+    }
+    return {total:rows.length,recognizedCount:recognized.length,unrecognizedCount:unrecognized.length,recognized,unrecognized};
+  }
+  function explainMarket(market,selection,match){
+    const rule=identifyMarket(market);
+    if(!rule)return {recognized:false,market:String(market?.name||market?.market||market?.key||""),meaning:null,selection:null,warning:"Pazar tanınmadı; seçim anlamı tahmin edilmedi."};
+    const canonical=normalizeSelection(selection,rule.type,match);
+    return {recognized:true,key:rule.key,type:rule.type,market:rule.name,meaning:canonical?selectionMeaning(rule,selection,match):null,selection:canonical,warning:canonical?null:"Seçim bu pazar türüyle eşleşmedi; otomatik yorum yapılmadı."};
   }
   function validateOutcomes(rule,outcomes,match){
     const rows=Array.isArray(outcomes)?outcomes:[];
@@ -292,5 +321,5 @@
     const meaning=selectionMeaning(rule,selection,match);
     return rule.meaning+(meaning?" Seçim anlamı: "+meaning+".":" Seçim tanınmadı; otomatik tahmin üretilmemeli.");
   }
-  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,selectionMeaning,description};
+  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,auditMarkets,explainMarket,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,selectionMeaning,description};
 });

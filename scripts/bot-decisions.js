@@ -1265,20 +1265,61 @@
           }
         : selectedPick;
 
+      const decisionMarketKey = String(rows[0].market_key || rows[0].source_market_key || "");
+      const marketRule = /^model[_-]/i.test(decisionMarketKey)
+        ? null
+        : (betRules?.identifyMarket({
+            key: decisionMarketKey,
+            name: rows[0].name || rows[0].marketName
+          }) || null);
+      const matchContext = options?.match || null;
+      const explainSelection = selection => marketRule && selection
+        ? betRules.explainMarket({ key: marketRule.key, name: rows[0].name || marketRule.name }, selection, matchContext)
+        : null;
+      const pickMeaning = explainSelection(finalPick?.selection);
+      const preferredMeaning = explainSelection(bestPreference?.selection);
+      const invalidPickMeaning = Boolean(marketRule && finalPick && !pickMeaning?.selection);
+      const invalidPreferredMeaning = Boolean(marketRule && bestPreference && !preferredMeaning?.selection);
+      const unrecognizedOddsMarket = rows.some(row => row.marketOddsFallback === true) && !marketRule;
+      const safePick = invalidPickMeaning || unrecognizedOddsMarket ? null : (finalPick
+        ? (marketRule ? {
+            ...finalPick,
+            marketRule: marketRule.key,
+            selectionKey: pickMeaning.selection,
+            selectionMeaning: pickMeaning.meaning
+          } : finalPick)
+        : null);
+      const safePreferred = invalidPreferredMeaning || unrecognizedOddsMarket ? null : (bestPreference
+        ? (marketRule ? {
+            ...bestPreference,
+            marketRule: marketRule.key,
+            selectionKey: preferredMeaning.selection,
+            selectionMeaning: preferredMeaning.meaning
+          } : bestPreference)
+        : null);
+
       return {
         key,
         category: rows[0].category || "Diğer",
         market: rows[0].name || "Bahis pazarı",
-        market_key: rows[0].source_market_key || rows[0].market_key || null,
+        market_key: rows[0].market_key || null,
+        source_market_key: rows[0].source_market_key || null,
+        marketRule: marketRule?.key || null,
+        marketMeaning: marketRule?.meaning || null,
+        semanticRecognized: Boolean(marketRule),
         sourceProvider: rows[0].sourceProvider || null,
         bookmaker: rows[0].bookmaker || null,
         description: rows[0].description || null,
         point: rows[0].point ?? null,
-        pick: finalPick,
-        preferred: bestPreference,
-        valueQualified: Boolean(bestValue),
-        surpriseCandidate: Boolean(!bestValue && bestSurprise),
-        reason,
+        pick: safePick,
+        preferred: safePreferred,
+        valueQualified: Boolean(bestValue && !invalidPickMeaning && !unrecognizedOddsMarket),
+        surpriseCandidate: Boolean(!bestValue && bestSurprise && !invalidPreferredMeaning && !unrecognizedOddsMarket),
+        reason: unrecognizedOddsMarket
+          ? "Sağlayıcı pazarı sözlükte tanımlı değil; otomatik seçim engellendi."
+          : invalidPickMeaning || invalidPreferredMeaning
+            ? "Seçim, doğrulanmış bahis anlamıyla eşleşmedi; otomatik tercih engellendi."
+            : reason,
         samples
       };
     });
