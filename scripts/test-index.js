@@ -15,6 +15,14 @@ const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
 assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/prediction-engine-v3.js"), "Bahis kuralları V3 tahmin motorundan önce yüklenmeli.");
 assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
+const oddsMarketStart = html.indexOf("function getOddsMarkets");
+const oddsMarketEnd = html.indexOf("function buildPlayerBetMarkets", oddsMarketStart);
+const oddsMarketSource = html.slice(oddsMarketStart, oddsMarketEnd);
+assert.ok(oddsMarketSource.includes("updatedAt: result.updatedAt || marketOddsData.updatedAt || null"),
+  "Gerçek oranların güncelleme zamanı V3 değer motoruna aktarılmalı.");
+assert.ok(oddsMarketSource.includes("updatedAt: entry.updatedAt || marketOddsData.updatedAt || null"),
+  "Sağlayıcı pazarlarında güncel oran zaman damgası korunmalı.");
+
 
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
 assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
