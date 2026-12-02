@@ -124,7 +124,7 @@ function baseline(rows, def) {
   const eligible = rows.filter(def.valid);
   if (!eligible.length) return null;
   if (def.outcomes.length === 1) {
-    return eligible.filter(row => def.truth(row) === 1).length / eligible.length;
+    return [eligible.filter(row => def.truth(row) === 1).length / eligible.length];
   }
   if (def.outcomes.length === 2) {
     const yes = eligible.filter(row => def.truth(row) === true).length / eligible.length;
