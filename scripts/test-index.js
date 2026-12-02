@@ -92,8 +92,8 @@ assert.match(updater, /Date\.now\(\) - lastAttempt >= ARCHIVE_STATS_RETRY_DAYS/,
 assert.match(updater, /lastStatisticsAttemptAt:\s*result\.statistics\?\.fetchedAt/, "Başarılı ama boş ESPN yanıtlarının deneme zamanı kaydedilmiyor.");
 assert.match(updater, /writeJSONFile\(ARCHIVE_FILE, archive\)/, "Tam kalıcı arşiv korunmuyor.");
 assert.match(updater, /writeJSONFile\(ARCHIVE_PUBLIC_FILE, publicArchive\)/, "Hafif arşiv üretilmiyor.");
-assert.ok((updater.match(/country: match\\.country \\|\\| null/g) || []).length >= 2, "Hafif arşiv ve maç havuzu indeksinde ülke bilgisi korunmalı.");
-assert.ok((updater.match(/leagueName: match\\.leagueName \\|\\| null/g) || []).length >= 2, "Hafif arşiv ve maç havuzu indeksinde lig adı korunmalı.");
+assert.ok((updater.match(/country: match\.country \\|\\| null/g) || []).length >= 2, "Hafif arşiv ve maç havuzu indeksinde ülke bilgisi korunmalı.");
+assert.ok((updater.match(/leagueName: match\.leagueName \\|\\| null/g) || []).length >= 2, "Hafif arşiv ve maç havuzu indeksinde lig adı korunmalı.");
 assert.match(updater, /MATCH_POOL_DIR/, "Bağımsız maç veri havuzu klasörü oluşturulmuyor.");
 assert.match(updater, /relativePath/, "Her biten maç için ayrı JSON kayıt yolu oluşturulmuyor.");
 assert.match(updater, /matchPoolIndex/, "Bağımsız maç kayıtları için dizin manifestosu oluşturulmuyor.");
@@ -128,9 +128,9 @@ assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel 
 assert.match(couponUiSource, /stakeAmount:1000/, "Eski yerel kayıtlar dahil her kupon 1.000 TL simülasyon olarak gösterilmeli.");
 assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı eski 12 saatlik yenileme kuralını göstermemeli.");
 assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v5/, "PWA eski kupon arayüzü önbelleğini yenilemeli.");
-assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3\\.js/);
-assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3-ui\\.js/);
-assert.doesNotMatch(fs.readFileSync("sw.js", "utf8"), /bot-decisions\\.js|bot-ui\\.js/);
+assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3\.js/);
+assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3-ui\.js/);
+assert.doesNotMatch(fs.readFileSync("sw.js", "utf8"), /bot-decisions\.js|bot-ui\.js/);
 assert.match(html, /marketStats/, "Bot başarı ekranında tüm pazar ve çizgilerin toplu performansı gösterilmeli.");
 assert.match(html, /row\.description\?" · "\+row\.description/, "Başarı kayıtlarında oyuncu isimleri pazar yanında görünmeli.");
 const v3EngineSource = fs.readFileSync("scripts/prediction-engine-v3.js", "utf8");
