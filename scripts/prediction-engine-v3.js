@@ -274,6 +274,24 @@
     return { full, first, second, stats, scoreMatrix:null, firstMatrix:null, secondMatrix:null, btts:null, bttsFirst:null, bttsSecond:null, bttsBothHalves:null };
   }
 
+  function sampleSizeForMarket(market, context, fallback) {
+    const source = norm(market.market_key || market.marketKey || market.key) + " " + norm(market.name);
+    if (/player|oyuncu|scorer|assist/.test(source)) return Number(market.samples) || 0;
+    let pair = context.full;
+    if (/h1|first half|ilk yari/.test(source)) pair = context.first || context.full;
+    else if (/h2|second half|ikinci yari/.test(source)) pair = context.second || context.full;
+    const metric = /corner|korner/.test(source) ? context.stats.corners :
+      /card|kart/.test(source) ? context.stats.cards :
+      /shot|sut/.test(source) ? context.stats.shots :
+      /foul|faul/.test(source) ? context.stats.fouls :
+      /offside|ofsayt/.test(source) ? context.stats.offsides :
+      /throw|tac/.test(source) ? context.stats.throwIns :
+      /goal kick|aut/.test(source) ? context.stats.goalKicks : null;
+    if (metric) return Math.min(metric.homeSamples, metric.awaySamples);
+    if (pair) return Math.min(pair.homeSamples, pair.awaySamples);
+    return Number(market.samples) || fallback || 0;
+  }
+
   function analyze(match, rows, markets, now) {
     const history = (Array.isArray(rows) ? rows : []).filter(r => r && r.date && r.home && r.away &&
       String(r.date) < String(match.date || "").slice(0,10) && n(r.ft_home) !== null && n(r.ft_away) !== null);
@@ -303,7 +321,7 @@
         marketKey: market.market_key || market.marketKey || market.key || null,
         provider: market.sourceProvider || market.bookmaker || null,
         line: n(market.point ?? market.line),
-        samples: Number(market.samples) || history.length,
+        samples: sampleSizeForMarket(market, context, history.length),
         outcomes: rowsOut
       });
     }
