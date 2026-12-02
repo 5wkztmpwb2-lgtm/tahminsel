@@ -35,6 +35,7 @@ function leagueWithoutCountry(league, country) {
   const prefix = String(country || "").trim() + " · ";
   return country && label.startsWith(prefix) ? label.slice(prefix.length).trim() : label;
 }
+const COUPON_RULES_VERSION = 2;
 const today = dateInIstanbul(new Date());
 const now = Date.now();
 const istanbulClock = new Intl.DateTimeFormat("en-GB", {
@@ -42,7 +43,7 @@ const istanbulClock = new Intl.DateTimeFormat("en-GB", {
 }).format(new Date(now));
 const isAfterDailyCreationTime = istanbulClock >= "06:00";
 function couponBatchId(date) {
-  return "d" + String(date);
+  return "d" + String(date) + "-r" + COUPON_RULES_VERSION;
 }
 const batchId = couponBatchId(today);
 const isNewBatch = isAfterDailyCreationTime && store.activeBatchId !== batchId;
@@ -56,6 +57,7 @@ if (isNewBatch) {
   }
 }
 store.dailyGenerationTime = "06:00 Europe/Istanbul";
+store.couponRulesVersion = COUPON_RULES_VERSION;
 const dayEnd = Date.parse(today + "T23:59:59.999+03:00");
 const matchMap = new Map();
 for (const row of snapshots) {
@@ -127,8 +129,22 @@ const diagnostic = {
   allowedMarket: classifiedModelRows.length,
   allowedProvider: providerModelRows.length,
   candidatesAfterProbabilityAndSelectionRules: candidates.length,
-  candidateDates: Object.fromEntries([...candidatesByDate].map(([day, rows]) => [day, rows.length]))
+  candidateDates: Object.fromEntries([...candidatesByDate].map(([day, rows]) => [day, rows.length])),
+  classifiedMarketTypes: classifiedModelRows.reduce((counts, row) => {
+    const type = engine.classify({market:row.market,market_key:row.marketKey || row.settlementMarketKey,point:row.point,pick:{selection:row.selection}});
+    if (type) counts[type] = (counts[type] || 0) + 1;
+    return counts;
+  }, {}),
+  modelBothHalvesRows: modelRows.filter(row => /both.?halves.?btts|her iki yari/i.test(String(row.marketKey || "") + " " + String(row.market || ""))).map(row => ({
+    match: String(row.home || "") + " - " + String(row.away || ""),
+    market: row.market, marketKey: row.marketKey, selection: row.selection,
+    probability: row.probability, odds: row.odds ?? null, provider: row.sourceProvider || null
+  })).slice(0, 30)
 };
+diagnostic.candidateDetails = candidates.map(row => ({
+  match: row.home + " - " + row.away, market: row.market, selection: row.selection,
+  probability: row.probability, odds: row.odds, expectedValue: row.expectedValue, provider: row.provider
+}));
 console.log("TAHMİNSEL KUPON ADAY TEŞHİSİ", JSON.stringify(diagnostic));
 const existingIds = new Set([
   ...store.coupons.map(coupon => String(coupon.id)),
