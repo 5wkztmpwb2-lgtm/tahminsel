@@ -629,6 +629,8 @@ let database = {
   history: [],
   stats_history: {}
 };
+const statsHistoryLoadedLeagues = new Set();
+const statsHistoryLoadingLeagues = new Map();
 let archiveDatabase = { matches: [] };
 let archiveDatabaseLoadedAt = 0;
 let marketOddsData = { results: [] };
@@ -1253,6 +1255,30 @@ function getCrossLeagueArchiveRows(match) {
     ...(archiveTeamHistoryIndex.home.get(homeKey) || []).filter(row => row.date < targetDate),
     ...(archiveTeamHistoryIndex.away.get(awayKey) || []).filter(row => row.date < targetDate)
   ];
+}
+
+async function ensureLeagueStatsHistory(match) {
+  const slug = String(match?.leagueSlug || "").trim();
+  if (!/^[a-z0-9.]+$/i.test(slug) || statsHistoryLoadedLeagues.has(slug)) return;
+  if (statsHistoryLoadingLeagues.has(slug)) return statsHistoryLoadingLeagues.get(slug);
+  const task = (async () => {
+    try {
+      const response = await fetch("data/stats-history/" + encodeURIComponent(slug) + ".json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Lig geçmişi HTTP " + response.status);
+      const payload = await response.json();
+      database.stats_history = database.stats_history || {};
+      database.stats_history[slug] = Array.isArray(payload.rows) ? payload.rows : [];
+    } catch (error) {
+      database.stats_history = database.stats_history || {};
+      database.stats_history[slug] = [];
+      console.warn("V3 lig geçmişi yüklenemedi: " + slug, error);
+    } finally {
+      statsHistoryLoadedLeagues.add(slug);
+      statsHistoryLoadingLeagues.delete(slug);
+    }
+  })();
+  statsHistoryLoadingLeagues.set(slug, task);
+  return task;
 }
 
 function getStatsRows(match) {
@@ -2696,6 +2722,15 @@ function renderMatch() {
   );
 
   if (!match) return;
+
+  const historySlug = String(match.leagueSlug || "");
+  if (historySlug && !statsHistoryLoadedLeagues.has(historySlug)) {
+    $("content").innerHTML = '<div class="empty">V3 maç geçmişi yükleniyor...</div>';
+    ensureLeagueStatsHistory(match).then(() => {
+      if (String(selectedMatch) === String(match.id)) renderMatch();
+    });
+    return;
+  }
 
   const markets = getMarkets(match);
   const analyzableMarkets = markets.filter(market => market.isOddsOnly || market.modelOnly);
