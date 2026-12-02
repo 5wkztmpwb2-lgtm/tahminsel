@@ -2699,6 +2699,7 @@ function selectMatch(id) {
   selectedCategory = "Tümü";
   selectedDetailSection = null;
   renderMatch();
+  refreshOddsData(true);
 }
 
 function selectDetailSection(section) {
@@ -3167,13 +3168,16 @@ function render() {
 }
 
 let oddsRefreshInProgress = false;
-async function refreshOddsData() {
+let lastOddsRefreshAt = 0;
+async function refreshOddsData(force = false) {
   if (oddsRefreshInProgress || document.visibilityState === "hidden") return;
+  if (!force && lastOddsRefreshAt && Date.now() - lastOddsRefreshAt < 15 * 60 * 1000) return;
   oddsRefreshInProgress = true;
   try {
     const response = await fetch("data/market-odds.json", { cache: "no-store" });
     if (!response.ok) return;
     const fresh = await response.json();
+    lastOddsRefreshAt = Date.now();
     const previousUpdatedAt = marketOddsData?.updatedAt || "";
     const nextUpdatedAt = fresh?.updatedAt || "";
     if (nextUpdatedAt && nextUpdatedAt !== previousUpdatedAt) {
