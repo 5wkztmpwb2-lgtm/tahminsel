@@ -91,15 +91,14 @@ assert.equal(result.tabs.length, 9);
 assert.equal(result.historyMatches, 16);
 assert.equal(result.marketCount, 15);
 const byTab = Object.fromEntries(result.tabs.map(tab => [tab.name, tab.markets]));
-assert.equal(byTab["Taraf"].length, 1);
-assert.equal(byTab["Alt Üst"].length, 1);
-assert.equal(byTab["Goller"].length, 1);
+assert.equal(byTab["Taraf"].length, 2);
+assert.equal(byTab["Alt Üst"].length, 2);
+assert.equal(byTab["Goller"].length, 6);
 assert.equal(byTab["Korner/Kart"].length, 1);
 assert.equal(byTab["Takım"].length, 1);
 assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
 assert.equal(byTab["Genel"].length, 1);
-assert.equal(byTab["Taraf"].length, 2);
 assert.equal(byTab["İlk Yarı"].length, 0);
 for (const key of ["btts_h1", "both_halves_btts", "first_half_result_btts", "halftime_fulltime", "first_half_home_goal", "first_half_away_goal", "total_goals_6_plus"]) {
   const market = result.tabs.flatMap(tab => tab.markets).find(item => item.marketKey === key);
