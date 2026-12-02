@@ -298,7 +298,7 @@
       const d = distribution(lambda, 18);
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
-    if (/6\\s*(?:\\+|plus)|\\+\\s*6|6 gol/.test(key + " " + name)) {
+    if (/6\s*(?:\+|plus)|\+\s*6|6 gol/.test(key + " " + name)) {
       const selectedPair = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? first :
         /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? second : full;
       const lambda = selectedPair ? selectedPair.home + selectedPair.away : null;
