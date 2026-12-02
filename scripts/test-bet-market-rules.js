@@ -54,3 +54,23 @@ assert.equal(
   false
 );
 console.log("market audit and safe explanation tests: PASS");
+
+const allHtFt = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"];
+for (const selection of allHtFt) {
+  assert.ok(rules.normalizeSelection(selection, "combo", match), "İY/MS seçeneği tanınmalı: " + selection);
+}
+const htftRule = rules.identifyMarket({ key: "halftime_fulltime", name: "İY/MS" });
+assert.equal(htftRule.key, "halftime_fulltime");
+const htftAudit = rules.auditMarkets([{
+  key: "halftime_fulltime", name: "İY/MS",
+  outcomes: allHtFt.map(name => ({ name }))
+}], match);
+assert.equal(htftAudit.recognizedCount, 1);
+assert.equal(htftAudit.recognized[0].invalidOutcomeCount, 0);
+
+const bothHalves = ["Var/Var","Var/Yok","Yok/Var","Yok/Yok"];
+for (const selection of bothHalves) {
+  assert.ok(rules.normalizeSelection(selection, "bothHalvesBtts", match),
+    "Her iki yarı KG kombinasyonu tanınmalı: " + selection);
+}
+
