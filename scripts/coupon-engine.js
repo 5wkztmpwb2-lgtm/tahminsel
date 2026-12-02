@@ -314,10 +314,10 @@
     const selectPortfolio = (mode) => {
       const rows = matches.map(match => {
         let options = match.options.slice();
-        if (mode === "value") options.sort((a,b)=>b.expectedValue-a.expectedValue || b.probability-a.probability);
-        else if (mode === "odds") options.sort((a,b)=>b.odds-a.odds || b.expectedValue-a.expectedValue);
-        else if (mode === "markets") options.sort((a,b)=>preferredTypes.indexOf(a.type)-preferredTypes.indexOf(b.type) || b.probability-a.probability);
-        else if (mode === "alternate") options.sort((a,b)=>b.expectedValue-a.expectedValue || b.probability-a.probability);
+        if (mode === "value") options.sort((a,b)=>(b.expectedValue+(b.popularityBoost||0))-(a.expectedValue+(a.popularityBoost||0)) || b.probability-a.probability);
+        else if (mode === "odds") options.sort((a,b)=>(b.odds+(b.popularityBoost||0))-(a.odds+(a.popularityBoost||0)) || b.expectedValue-a.expectedValue);
+        else if (mode === "markets") options.sort((a,b)=>preferredTypes.indexOf(a.type)-preferredTypes.indexOf(b.type) || (b.probability+(b.popularityBoost||0))-(a.probability+(a.popularityBoost||0)));
+        else if (mode === "alternate") options.sort((a,b)=>(b.expectedValue+(b.popularityBoost||0))-(a.expectedValue+(a.popularityBoost||0)) || b.probability-a.probability);
         else options.sort((a,b)=>(b.probability+(b.popularityBoost||0))-(a.probability+(a.popularityBoost||0)) || b.expectedValue-a.expectedValue);
         const chosen = mode === "alternate" ? (options[1] || options[0]) : options[0];
         return chosen;
