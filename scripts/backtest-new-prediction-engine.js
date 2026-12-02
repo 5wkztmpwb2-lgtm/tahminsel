@@ -334,7 +334,7 @@ function run() {
       const baselineProbabilities = {};
       for (const market of Engine.MARKETS) {
         const actual = outcome(target, market);
-        if (actual === null) continue;
+        if (actual === null || !Number.isFinite(prediction.markets[market])) continue;
         const priorOutcomes = priorRows.map(row => outcome(row, market))
           .filter(value => typeof value === "boolean");
         const baselineProbability = priorOutcomes.length
