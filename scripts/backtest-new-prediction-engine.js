@@ -101,6 +101,154 @@ function summarizeScores(acc) {
   };
 }
 
+function sigmoid(value) {
+  if (value >= 0) {
+    const z = Math.exp(-value);
+    return 1 / (1 + z);
+  }
+  const z = Math.exp(value);
+  return z / (1 + z);
+}
+
+function probabilityLogit(value) {
+  const p = Math.max(0.0001, Math.min(0.9999, value));
+  return Math.log(p / (1 - p));
+}
+
+// Fit only on the earlier chronological slice; the later slice remains untouched.
+function fitPlatt(rows, market) {
+  const usable = rows.filter(row =>
+    Number.isFinite(row.markets?.[market]) &&
+    typeof row.actuals?.[market] === "boolean"
+  );
+  if (usable.length < 100) {
+    return { slope: 1, intercept: 0, samples: usable.length, fitted: false };
+  }
+  let slope = 1;
+  let intercept = 0;
+  for (let iteration = 0; iteration < 1200; iteration++) {
+    let gradientSlope = 0;
+    let gradientIntercept = 0;
+    for (const row of usable) {
+      const x = probabilityLogit(row.markets[market] / 100);
+      const y = row.actuals[market] ? 1 : 0;
+      const error = sigmoid(slope * x + intercept) - y;
+      gradientSlope += error * x;
+      gradientIntercept += error;
+    }
+    gradientSlope = gradientSlope / usable.length + 0.02 * (slope - 1);
+    gradientIntercept /= usable.length;
+    slope = Math.max(0, Math.min(3, slope - 0.04 * gradientSlope));
+    intercept = Math.max(-4, Math.min(4, intercept - 0.04 * gradientIntercept));
+  }
+  return {
+    slope: Number(slope.toFixed(5)),
+    intercept: Number(intercept.toFixed(5)),
+    samples: usable.length,
+    fitted: true
+  };
+}
+
+function evaluateCalibrated(rows, market, calibration) {
+  const usable = rows.filter(row =>
+    Number.isFinite(row.markets?.[market]) &&
+    typeof row.actuals?.[market] === "boolean"
+  );
+  if (!usable.length) return { samples: 0 };
+  let brier = 0;
+  let logLoss = 0;
+  let probabilitySum = 0;
+  let positives = 0;
+  let baselineBrier = 0;
+  let baselineN = 0;
+  const bins = Array.from({ length: 10 }, (_, index) => ({
+    lower: index / 10, upper: (index + 1) / 10,
+    samples: 0, probabilitySum: 0, positives: 0
+  }));
+  for (const row of usable) {
+    const raw = Math.max(0.000001, Math.min(0.999999, row.markets[market] / 100));
+    const p = Math.max(0.000001, Math.min(0.999999,
+      sigmoid(calibration.slope * probabilityLogit(raw) + calibration.intercept)));
+    const y = row.actuals[market] ? 1 : 0;
+    brier += (p - y) ** 2;
+    logLoss += -(y * Math.log(p) + (1 - y) * Math.log(1 - p));
+    probabilitySum += p;
+    if (y) positives++;
+    const bin = bins[Math.min(9, Math.floor(p * 10))];
+    bin.samples++;
+    bin.probabilitySum += p;
+    bin.positives += y;
+    const baseline = row.baselineProbabilities?.[market];
+    if (Number.isFinite(baseline)) {
+      baselineBrier += (Math.max(0.000001, Math.min(0.999999, baseline)) - y) ** 2;
+      baselineN++;
+    }
+  }
+  const meanBrier = brier / usable.length;
+  const baselineMean = baselineN ? baselineBrier / baselineN : null;
+  return {
+    samples: usable.length,
+    observedEventRate: Number((100 * positives / usable.length).toFixed(2)),
+    meanCalibratedProbability: Number((100 * probabilitySum / usable.length).toFixed(2)),
+    brierScore: Number(meanBrier.toFixed(4)),
+    logLoss: Number((logLoss / usable.length).toFixed(4)),
+    leagueBaselineBrier: baselineMean === null ? null : Number(baselineMean.toFixed(4)),
+    brierSkillVsLeagueBaseline: baselineMean !== null && baselineMean > 0
+      ? Number((1 - meanBrier / baselineMean).toFixed(4)) : null,
+    calibrationBins: bins.filter(bin => bin.samples > 0).map(bin => ({
+      range: (bin.lower * 100) + "-" + (bin.upper * 100) + "%",
+      samples: bin.samples,
+      meanPredictedProbability: Number((100 * bin.probabilitySum / bin.samples).toFixed(2)),
+      observedEventRate: Number((100 * bin.positives / bin.samples).toFixed(2))
+    }))
+  };
+}
+
+function temporalValidation(predictions, markets) {
+  const ordered = predictions.slice().sort((a, b) =>
+    Date.parse(a.kickoff) - Date.parse(b.kickoff)
+  );
+  const splitIndex = Math.floor(ordered.length * 0.7);
+  const training = ordered.slice(0, splitIndex);
+  const validation = ordered.slice(splitIndex);
+  const results = {};
+  for (const market of markets) {
+    const calibration = fitPlatt(training, market);
+    results[market] = {
+      calibration,
+      raw: evaluateCalibrated(validation, market, { slope: 1, intercept: 0 }),
+      calibrated: evaluateCalibrated(validation, market, calibration)
+    };
+  }
+  return {
+    method: "Chronological 70/30 split; Platt calibration is fit only on the first 70%",
+    trainingFixtures: training.length,
+    validationFixtures: validation.length,
+    trainingEnd: training.length ? training[training.length - 1].kickoff : null,
+    validationStart: validation.length ? validation[0].kickoff : null,
+    markets: results
+  };
+}
+
+function leagueBreakdown(predictions, markets) {
+  const leagues = [...new Set(predictions.map(row => row.leagueSlug))].sort();
+  return Object.fromEntries(leagues.map(league => {
+    const rows = predictions.filter(row => row.leagueSlug === league);
+    const marketSummary = {};
+    for (const market of markets) {
+      const acc = scoreAccumulator();
+      for (const row of rows) {
+        if (typeof row.actuals?.[market] !== "boolean" ||
+            !Number.isFinite(row.markets?.[market])) continue;
+        addScore(acc, row.markets[market] / 100, row.actuals[market],
+          row.baselineProbabilities?.[market]);
+      }
+      marketSummary[market] = summarizeScores(acc);
+    }
+    return [league, { fixtures: rows.length, markets: marketSummary }];
+  }));
+}
+
 function run() {
   if (!fs.existsSync(input)) {
     throw new Error("Girdi bulunamadı: data/latest.json");
@@ -142,6 +290,8 @@ function run() {
       if (prediction.status !== "estimated") continue;
       estimatedCount++;
 
+      const actuals = {};
+      const baselineProbabilities = {};
       for (const market of Engine.MARKETS) {
         const actual = outcome(target, market);
         if (actual === null) continue;
@@ -155,13 +305,17 @@ function run() {
           actual,
           baselineProbability
         );
+        actuals[market] = actual;
+        baselineProbabilities[market] = baselineProbability;
       }
       evaluated.push({
         leagueSlug,
         kickoff: new Date(target.dateMs).toISOString(),
         homeTeam: target.homeName,
         awayTeam: target.awayName,
-        markets: prediction.markets
+        markets: prediction.markets,
+        actuals,
+        baselineProbabilities
       });
     }
   }
@@ -178,6 +332,8 @@ function run() {
     estimatedMatches: estimatedCount,
     evaluatedPredictions: evaluated.length,
     markets: summary,
+    temporalValidation: temporalValidation(evaluated, Engine.MARKETS),
+    leagueBreakdown: leagueBreakdown(evaluated, Engine.MARKETS),
     predictions: evaluated
   };
   fs.writeFileSync(output, JSON.stringify(result, null, 2), "utf8");
