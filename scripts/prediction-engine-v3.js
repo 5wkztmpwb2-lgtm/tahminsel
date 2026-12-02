@@ -313,8 +313,14 @@
   }
 
   function analyze(match, rows, markets, now) {
-    const history = (Array.isArray(rows) ? rows : []).filter(r => r && r.date && r.home && r.away &&
-      String(r.date) < String(match.date || "").slice(0,10) && n(r.ft_home) !== null && n(r.ft_away) !== null);
+    const history = (Array.isArray(rows) ? rows : [])
+      .filter(r => r && r.date && r.home && r.away &&
+        String(r.date) < String(match.date || "").slice(0,10) && n(r.ft_home) !== null && n(r.ft_away) !== null)
+      .map(r => ({
+        ...r,
+        sh_home: n(r.sh_home) ?? (n(r.ht_home) === null ? null : n(r.ft_home) - n(r.ht_home)),
+        sh_away: n(r.sh_away) ?? (n(r.ht_away) === null ? null : n(r.ft_away) - n(r.ht_away))
+      }));
     const context = buildContext(match, history);
     const output = [];
     for (const market of Array.isArray(markets) ? markets : []) {
