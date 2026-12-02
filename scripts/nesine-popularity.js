@@ -60,8 +60,9 @@ function parsePopularCouponsHtml(html) {
     if (!Number.isFinite(playedCount) || playedCount <= 0) continue;
     for (let i = 0; i < block.length; i++) {
       const line = block[i];
-      const isVarVarLine = /(?:1\.?\s*yari\s*\/\s*2\.?\s*yari\s*kg|her\s*iki\s*yari(?:da)?\s*(?:karsilikli\s*gol|kg)|both\s*halves\s*btts)/i.test(line) &&
-        /(?:evet\s*\/\s*evet|var\s*\/\s*var|yes\s*\/\s*yes)/i.test(line);
+      const normalizedLine = normalize(line);
+      const isVarVarLine = /(?:1yari2yarikg|herikiyari(?:da)?(?:karsilikligol|kg)|bothhalvesbtts)/.test(normalizedLine) &&
+        /(?:evetevet|varvar|yesyes)/.test(normalizedLine);
       if (!isVarVarLine) continue;
       let fixture = "";
       for (let back = i - 1; back >= Math.max(0, i - 5); back--) {
