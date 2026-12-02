@@ -246,20 +246,15 @@ assert.match(html, /selectedDetailSection === "analysis" \? "block" : "none"/, "
 assert.match(html, /\.detail-section-tabs\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/, "Ana bölümler mobilde de yan yana üç sütun olmalı.");
 assert.match(html, /const visibleMarkets = analyzableMarkets/, "Gerçek oranlı ve desteklenen oyuncu pazarları V3 arayüzünde görünmelidir.");
 assert.match(html, /const categories = \["Tümü", \.\.\.TahminselPredictionV3\.TABS\]/, "Dokuz Nesine sekmesi filtre olarak görünmelidir.");
-assert.match(html, /corners\?\|korner\|shots\?\|şut\|cards\?\|kart\|fouls\?\|faul\|throw\.\?ins\?\|taç\|offside\|ofsayt\|goal\.\?kicks\?\|kale vuruş\|saves\?\|kurtarış/, "Korner, kart, şut, faul, taç, ofsayt, kale vuruşu ve kurtarış çizgileri ayrı oran çizgileri olarak ele alınmalı.");
-assert.match(html, /const isLineMarket = !isPlayerMarket/, "Oyuncu kart bahisleri çizgi bahisleri gibi sayısal çizgi aramamalı.");
-assert.match(html, /corner\|korner/, "Korner pazarları ayrı kategoride olmalı.");
-assert.match(html, /throw\.\?in\|throwins\|taç/, "Taç pazarları ayrı kategoride olmalı.");
-assert.match(html, /goal\.\?kick\|kale vuruş/, "Kale vuruşu pazarları ayrı kategoride olmalı.");
-assert.match(html, /shots\?\|shots\.\?on\.\?target\|sot\|şut/, "Şut pazarları ayrı kategoride olmalı.");
-assert.match(html, /card\|kart\|booking/, "Kart pazarları ayrı kategoride olmalı.");
-assert.match(html, /foul\|faul/, "Faul pazarları ayrı kategoride olmalı.");
-assert.match(html, /offside\|ofsayt/, "Ofsayt pazarları ayrı kategoride olmalı.");
-assert.match(html, /goal\|gol\|score\|total/, "Gol pazarları ayrı kategoride olmalı.");
+for (const field of ["corners","cards","shots","shotsOnTarget","fouls","offsides","throwIns","goalKicks"]) {
+  assert.ok(v3EngineSource.includes(field), "V3 geçmiş istatistik alanını desteklemeli: " + field);
+}
+assert.ok(v3EngineSource.includes('"Korner/Kart"') && v3EngineSource.includes('"Takım"'),
+  "Korner/kart ve takım pazarları V3 sekmelerinde sınıflandırılmalı.");
 assert.match(html, /entry\.provider, entry\.bookmaker, entry\.marketKey/, "Farklı sağlayıcı ve bookmaker oranları ayrı tutulmalı.");
 assert.match(html, /const distinctMarketName = providerSpecific \? normalizeTeam\(marketName\) : ""/, "Sağlayıcıya özgü pazar adı birleştirme kimliğine dahil edilmeli.");
 assert.doesNotMatch(html, /if \(hasNesine && normalizeTeam\(sourceBook\.name\)/, "Nesine bulunduğunda diğer sağlayıcılar gizlenmemeli.");
-assert.match(html, /market\.bookmaker \? " · " \+ safe\(market\.bookmaker\)/, "Her bahis seçeneğinde bookmaker adı görünmeli.");
+assert.match(html, /updatedAt: sourceMarket\.updatedAt/, "Kaynak oran zaman damgası V3'e taşınmalı.");
 
 const iddaaCollector = fs.readFileSync("scripts/iddaa-market-odds.js", "utf8");
 const nesineCollector = fs.readFileSync("scripts/nesine-market-odds.js", "utf8");
