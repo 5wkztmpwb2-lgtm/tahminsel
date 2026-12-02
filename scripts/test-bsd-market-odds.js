@@ -28,7 +28,21 @@ const expandedCases = [
   [{ market: "Win To Nil", outcome: "Home", price: 2.4 }, "Inter", "win_to_nil"],
   [{ market: "Over/Under 15", period: "First Half", outcome: "Over", price: 1.9 }, "Üst", "alternate_totals_h1"],
   [{ market: "Total Corners", line: 9.5, outcome: "Under", price: 1.9 }, "Alt", "alternate_totals_corners"],
-  [{ market: "Total Cards", line: 3.5, outcome: "Over", price: 1.85 }, "Üst", "alternate_totals_cards"]
+  [{ market: "Total Cards", line: 3.5, outcome: "Over", price: 1.85 }, "Üst", "alternate_totals_cards"],
+  [{ market: "Maç Sonucu", outcome: "Home", price: 1.9 }, "Inter", "h2h_3_way"],
+  [{ market: "Çifte Şans", outcome: "1X", price: 1.3 }, "1X", "double_chance"],
+  [{ market: "Karşılıklı Gol", outcome: "Var", price: 1.7 }, "Var", "btts"],
+  [{ market: "İlk Yarı Karşılıklı Gol", outcome: "Yok", price: 1.8 }, "Yok", "btts_h1"],
+  [{ market: "Her İki Yarı Karşılıklı Gol", outcome: "Var/Var", price: 3.2 }, "Var/Var", "both_halves_btts"],
+  [{ market: "İlk Yarı Sonucu ve Karşılıklı Gol", outcome: "İY 2 ve VAR", price: 4.5 }, "İY 2 ve VAR", "first_half_result_btts"],
+  [{ market: "İY/MS", outcome: "Home/Draw", price: 8.0 }, "1/X", "halftime_fulltime"],
+  [{ market: "Toplam Sarı Kart", line: 3.5, outcome: "Over", price: 1.9 }, "Üst", "alternate_totals_yellow_cards"],
+  [{ market: "Toplam İsabetli Şut", line: 7.5, outcome: "Under", price: 1.9 }, "Alt", "alternate_totals_shots_on_target"],
+  [{ market: "Toplam Taç Atışı", line: 34.5, outcome: "Over", price: 1.9 }, "Üst", "alternate_totals_throw_ins"],
+  [{ market: "Toplam Aut Atışı", line: 14.5, outcome: "Under", price: 1.9 }, "Alt", "alternate_totals_goal_kicks"],
+  [{ market: "İlk Yarı Doğru Skor", outcome: "1-0", price: 6.5 }, "1-0", "correct_score_h1"],
+  [{ market: "Ev Sahibi Toplam Gol", line: 1.5, outcome: "Over", price: 1.9 }, "Üst", "home_team_total_goals"],
+  [{ market: "Deplasman Toplam Gol", line: 0.5, outcome: "Under", price: 1.9 }, "Alt", "away_team_total_goals"]
 ];
 for (const [row, expectedName, expectedKey] of expandedCases) {
   const normalized = normalizeMarket(row, match);
