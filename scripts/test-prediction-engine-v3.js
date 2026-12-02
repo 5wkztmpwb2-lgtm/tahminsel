@@ -199,4 +199,35 @@ assert.ok(valueOutcomes.find(item => item.selection === "Ev Sahibi").actionable,
 assert.equal(Engine.DECISION_DEFAULTS.minEdgePct, 2.5);
 assert.equal(Engine.DECISION_DEFAULTS.minExpectedValuePct, 2);
 
+const semanticCombo = {
+  name: "İlk Yarı / Maç Sonucu",
+  market_key: "halftime_fulltime",
+  outcomes: [
+    "Ev Sahibi / Ev Sahibi", "Ev Sahibi / Beraberlik", "Ev Sahibi / Deplasman",
+    "Beraberlik / Ev Sahibi", "Beraberlik / Beraberlik", "Beraberlik / Deplasman",
+    "Deplasman / Ev Sahibi", "Deplasman / Beraberlik", "Deplasman / Deplasman"
+  ].map(name => ({ name }))
+};
+const semanticComboResult = Engine.analyze(match, rows, [semanticCombo], Date.parse("2026-11-01T18:00:00Z"));
+const semanticComboOutcomes = semanticComboResult.tabs.flatMap(tab => tab.markets)[0].outcomes;
+assert.ok(semanticComboOutcomes.every(item => item.probability !== null),
+  "İY/MS takım adı ve beraberlik ifadeleri ortak bahis sözlüğüyle anlaşılmalı.");
+assert.ok(Math.abs(semanticComboOutcomes.reduce((sum, item) => sum + item.probability, 0) - 100) < 0.1,
+  "Takım adıyla yazılan dokuz İY/MS seçeneğinin olasılıkları yüzde 100 olmalı.");
+
+const semanticFirstHalfCombo = {
+  name: "İlk Yarı Sonucu ve Karşılıklı Gol",
+  market_key: "first_half_result_btts",
+  outcomes: [
+    "Ev Sahibi ve Var", "Ev Sahibi ve Yok",
+    "Beraberlik ve Var", "Beraberlik ve Yok",
+    "Deplasman ve Var", "Deplasman ve Yok"
+  ].map(name => ({ name }))
+};
+const semanticFirstHalfResult = Engine.analyze(match, rows, [semanticFirstHalfCombo], Date.parse("2026-11-01T18:00:00Z"));
+const semanticFirstHalfOutcomes = semanticFirstHalfResult.tabs.flatMap(tab => tab.markets)[0].outcomes;
+assert.ok(semanticFirstHalfOutcomes.every(item => item.probability !== null),
+  "İlk yarı sonucu + KG seçenekleri ortak sözlükle anlamlandırılmalı.");
+assert.ok(Math.abs(semanticFirstHalfOutcomes.reduce((sum, item) => sum + item.probability, 0) - 100) < 0.1);
+
 console.log("V3 engine tests passed");
