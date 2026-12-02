@@ -34,7 +34,13 @@ const raw = {
   home_yellow: 2,
   away_yellow: 3,
   home_red: 0,
-  away_red: 1
+  away_red: 1,
+  home_offsides: 2,
+  away_offsides: 1,
+  home_throw_ins: 20,
+  away_throw_ins: 18,
+  home_goal_kicks: 10,
+  away_goal_kicks: 11
 };
 const row = metricRow(raw);
 const homeRecord = toTeamRecord(row, true);
@@ -49,6 +55,9 @@ assert.equal(homeRecord.targetAgainst, 3);
 assert.equal(homeRecord.foulsFor, 11);
 assert.equal(homeRecord.yellowAgainst, 3);
 assert.equal(homeRecord.redAgainst, 1);
+assert.equal(homeRecord.offsidesFor, 2);
+assert.equal(homeRecord.throwInsAgainst, 18);
+assert.equal(homeRecord.goalKicksFor, 10);
 assert.equal(homeRecord.scored, true);
 assert.equal(homeRecord.cleanSheet, false);
 assert.equal(homeRecord.firstHalfOver05, true);
@@ -114,6 +123,9 @@ assert.equal(baseline.averages.totalShotsOnTarget, 8);
 assert.equal(baseline.averages.totalFouls, 25);
 assert.equal(baseline.averages.totalYellowCards, 5);
 assert.equal(baseline.averages.totalRedCards, 1);
+assert.equal(baseline.averages.totalOffsides, 3);
+assert.equal(baseline.averages.totalThrowIns, 38);
+assert.equal(baseline.averages.totalGoalKicks, 21);
 assert.equal(baseline.rates.btts, 100);
 const elo = buildEloRating([raw], dateValue("2026-11-20"), "Home FC", "Away FC");
 assert.ok(elo.homeRating > elo.awayRating);
