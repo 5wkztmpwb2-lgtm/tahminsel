@@ -18,7 +18,13 @@ const MARKET_LABELS = {
   total_shots_22_plus: "Toplam şut 22+",
   total_shots_on_target_8_plus: "İsabetli şut 8+",
   total_fouls_23_plus: "Toplam faul 23+",
-  total_fouls_25_plus: "Toplam faul 25+"
+  total_fouls_25_plus: "Toplam faul 25+",
+  total_offsides_3_plus: "Toplam ofsayt 3+",
+  total_offsides_4_plus: "Toplam ofsayt 4+",
+  total_throw_ins_35_plus: "Toplam taç 35+",
+  total_throw_ins_40_plus: "Toplam taç 40+",
+  total_goal_kicks_20_plus: "Toplam kale vuruşu 20+",
+  total_goal_kicks_22_plus: "Toplam kale vuruşu 22+"
 };
 const MARKET_MEANINGS = {
   btts_h1: "İlk yarıda iki takımın da gol atması",
@@ -36,7 +42,13 @@ const MARKET_MEANINGS = {
   total_shots_22_plus: "İki takımın toplam en az 22 şut çekmesi",
   total_shots_on_target_8_plus: "İki takımın toplam en az 8 isabetli şut çekmesi",
   total_fouls_23_plus: "İki takımın toplam en az 23 faul yapması",
-  total_fouls_25_plus: "İki takımın toplam en az 25 faul yapması"
+  total_fouls_25_plus: "İki takımın toplam en az 25 faul yapması",
+  total_offsides_3_plus: "Maçta toplam en az 3 ofsayt olması",
+  total_offsides_4_plus: "Maçta toplam en az 4 ofsayt olması",
+  total_throw_ins_35_plus: "Maçta toplam en az 35 taç atışı olması",
+  total_throw_ins_40_plus: "Maçta toplam en az 40 taç atışı olması",
+  total_goal_kicks_20_plus: "Maçta toplam en az 20 kale vuruşu olması",
+  total_goal_kicks_22_plus: "Maçta toplam en az 22 kale vuruşu olması"
 };
 const ALIASES = {
   btts_h1: ["btts_h1", "first_half_btts", "ilk yari karsilikli gol"],
@@ -54,7 +66,13 @@ const ALIASES = {
   total_shots_22_plus: [],
   total_shots_on_target_8_plus: [],
   total_fouls_23_plus: [],
-  total_fouls_25_plus: []
+  total_fouls_25_plus: [],
+  total_offsides_3_plus: [],
+  total_offsides_4_plus: [],
+  total_throw_ins_35_plus: [],
+  total_throw_ins_40_plus: [],
+  total_goal_kicks_20_plus: [],
+  total_goal_kicks_22_plus: []
 };
 const MARKET_LINES = {
   total_goals_6_plus: 5.5,
@@ -95,6 +113,9 @@ function assessOne(prediction, key, markets) {
     key.startsWith("total_yellow_cards_") ||
     key.startsWith("total_shots_") ||
     key.startsWith("total_fouls_") ||
+    key.startsWith("total_offsides_") ||
+    key.startsWith("total_throw_ins_") ||
+    key.startsWith("total_goal_kicks_") ||
     key === "total_red_cards_1_plus";
   const selection = isOver || key === "home_scores_h1" || key === "away_scores_h1" ? "over" : "yes";
   const point = MARKET_LINES[key];
