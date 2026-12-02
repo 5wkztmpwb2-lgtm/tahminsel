@@ -2698,10 +2698,10 @@ function renderMatch() {
   if (!match) return;
 
   const markets = getMarkets(match);
-  const bookmakerMarkets = markets.filter(market => market.isOddsOnly);
+  const analyzableMarkets = markets.filter(market => market.isOddsOnly || market.modelOnly);
   const rows = getStatsRows(match);
-  const v3Result = TahminselPredictionV3.analyze(match, rows, bookmakerMarkets, Date.now());
-  const visibleMarkets = bookmakerMarkets;
+  const v3Result = TahminselPredictionV3.analyze(match, rows, analyzableMarkets, Date.now());
+  const visibleMarkets = analyzableMarkets;
   const v3Lookup = new Map();
   v3Result.tabs.forEach(tab => tab.markets.forEach(market => {
     market.outcomes.forEach(outcome => {
