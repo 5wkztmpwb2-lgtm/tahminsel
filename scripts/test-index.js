@@ -273,7 +273,7 @@ assert.ok(html.includes("markets: [...providerMarkets.values()]"), "Sağlayıcı
 assert.match(html, /v3Lookup\.get\(/, "Her bahis seçeneği kendi V3 olasılık çıktısına bağlanmalı.");
 assert.match(html, /V3 TAHMİNİ/, "Bahis seçeneklerinde V3 tahmin seviyesi gösterilmeli.");
 assert.match(html, /Veri yetersiz/, "Verisi olmayan bahis için olasılık uydurulmamalı.");
-assert.match(html, /oddsFresh/, "Oran güncelliği V3 değer hesabında kontrol edilmeli.");
+assert.ok(v3EngineSource.includes("oddsFresh"), "Oran güncelliği V3 değer hesabında kontrol edilmeli.");
 assert.doesNotMatch(html, /setMatchView\(['"]played['"]\)/, "Oynanmış maçlar için ekran filtresi bulunmamalı.");
 assert.ok(html.includes("function isRecentlyCompleted(match)"), "Tamamlanan maçlar 24 saat incelemeye açık tutulmalı.");
 assert.ok(html.includes("COMPLETED_MATCH_VISIBLE_MS = 24 * 60 * 60 * 1000"), "Tamamlanan maçların ana ekranda kalma süresi 24 saat olmalı.");
