@@ -2,6 +2,14 @@ name: Tahminsel Bot Başarı Takibi
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/coupon-engine.js"
+      - "scripts/generate-coupons.js"
+      - "scripts/update-bot-performance.js"
+      - "scripts/bet-market-rules.js"
+      - ".github/workflows/bot-performance.yml"
   schedule:
     - cron: "0 3 * * *" # Her gün 06:00 Türkiye saati (UTC+3)
     - cron: "7,22,37,52 * * * *" # Performans ve sonuç güncellemesi
