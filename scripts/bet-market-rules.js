@@ -166,6 +166,9 @@
     const key=String(market?.key||market?.market_key||market?.marketKey||"").toLowerCase();
     const name=normalize(market?.name||market?.market||"");
     if(name&&(/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name)))return null;
+    // Player props are supporting data only; never reinterpret an individual player's shots/goals as team markets.
+    const category=normalize(market?.category||market?.group||"");
+    if(/(^| )oyuncu( |$)|player/.test(category)||/^(bsd_)?player[_-]/.test(key)||/player (shots|goals|assists|cards|to score)/.test(name))return null;
     // Explicit half-specific names override generic provider keys such as h2h_3_way or alternate_totals.
     if(/iy\s*\/?\s*ms|halftime fulltime|1\. yari\s*\/\s*mac sonucu|ilk yari\s*\/\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
     if(/1\. yari.*2\. yari.*karsilikli gol|both halves btts|both teams.*score.*both halves|both halves.*both teams|her iki yari.*karsilikli gol|her iki yari(da)? kg/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_btts");
