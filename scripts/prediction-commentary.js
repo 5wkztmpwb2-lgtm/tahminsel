@@ -8,7 +8,17 @@ const MARKET_LABELS = {
   both_halves_btts: "Her iki yarıda karşılıklı gol",
   home_scores_h1: "İlk yarı ev sahibi golü",
   away_scores_h1: "İlk yarı deplasman golü",
-  total_goals_6_plus: "+6 gol"
+  total_goals_6_plus: "+6 gol",
+  total_corners_9_plus: "Maç toplam korner 9+",
+  total_corners_10_plus: "Maç toplam korner 10+",
+  total_yellow_cards_4_plus: "Toplam sarı kart 4+",
+  total_yellow_cards_5_plus: "Toplam sarı kart 5+",
+  total_red_cards_1_plus: "Toplam kırmızı kart 1+",
+  total_shots_20_plus: "Toplam şut 20+",
+  total_shots_22_plus: "Toplam şut 22+",
+  total_shots_on_target_8_plus: "İsabetli şut 8+",
+  total_fouls_23_plus: "Toplam faul 23+",
+  total_fouls_25_plus: "Toplam faul 25+"
 };
 const MARKET_MEANINGS = {
   btts_h1: "İlk yarıda iki takımın da gol atması",
@@ -16,7 +26,17 @@ const MARKET_MEANINGS = {
   both_halves_btts: "İki takımın hem ilk hem ikinci yarıda gol atması",
   home_scores_h1: "Ev sahibinin ilk yarıda en az bir gol atması",
   away_scores_h1: "Deplasmanın ilk yarıda en az bir gol atması",
-  total_goals_6_plus: "Maçta toplam en az 6 gol olması"
+  total_goals_6_plus: "Maçta toplam en az 6 gol olması",
+  total_corners_9_plus: "İki takımın toplam en az 9 korner kullanması",
+  total_corners_10_plus: "İki takımın toplam en az 10 korner kullanması",
+  total_yellow_cards_4_plus: "Maçta toplam en az 4 sarı kart çıkması",
+  total_yellow_cards_5_plus: "Maçta toplam en az 5 sarı kart çıkması",
+  total_red_cards_1_plus: "Maçta en az bir kırmızı kart çıkması",
+  total_shots_20_plus: "İki takımın toplam en az 20 şut çekmesi",
+  total_shots_22_plus: "İki takımın toplam en az 22 şut çekmesi",
+  total_shots_on_target_8_plus: "İki takımın toplam en az 8 isabetli şut çekmesi",
+  total_fouls_23_plus: "İki takımın toplam en az 23 faul yapması",
+  total_fouls_25_plus: "İki takımın toplam en az 25 faul yapması"
 };
 const ALIASES = {
   btts_h1: ["btts_h1", "first_half_btts", "ilk yari karsilikli gol"],
@@ -24,7 +44,24 @@ const ALIASES = {
   both_halves_btts: ["both_halves_btts", "her iki yarida karsilikli gol"],
   home_scores_h1: ["home_scores_h1", "first_half_home_goal", "first_half_home_total_goals", "ilk yari ev sahibi golu"],
   away_scores_h1: ["away_scores_h1", "first_half_away_goal", "first_half_away_total_goals", "ilk yari deplasman golu"],
-  total_goals_6_plus: ["total_goals_6_plus", "over_5_5", "alternate_totals", "+6 gol", "6+ gol"]
+  total_goals_6_plus: ["total_goals_6_plus", "over_5_5", "alternate_totals", "+6 gol", "6+ gol"],
+  total_corners_9_plus: ["alternate_totals_corners", "total_corners"],
+  total_corners_10_plus: ["alternate_totals_corners", "total_corners"],
+  total_yellow_cards_4_plus: ["alternate_totals_cards", "total_cards"],
+  total_yellow_cards_5_plus: ["alternate_totals_cards", "total_cards"],
+  total_red_cards_1_plus: [],
+  total_shots_20_plus: [],
+  total_shots_22_plus: [],
+  total_shots_on_target_8_plus: [],
+  total_fouls_23_plus: [],
+  total_fouls_25_plus: []
+};
+const MARKET_LINES = {
+  total_goals_6_plus: 5.5,
+  total_corners_9_plus: 8.5,
+  total_corners_10_plus: 9.5,
+  total_yellow_cards_4_plus: 3.5,
+  total_yellow_cards_5_plus: 4.5
 };
 function norm(value) {
   return String(value || "").toLocaleLowerCase("tr").normalize("NFD")
@@ -32,28 +69,43 @@ function norm(value) {
     .replace(/[^a-z0-9+]+/g, " ").trim().replace(/\s+/g, " ");
 }
 function findOddsMarket(markets, key) {
-  const accepted = new Set(ALIASES[key].map(norm));
+  const accepted = new Set((ALIASES[key] || []).map(norm));
+  if (!accepted.size) return null;
   return (Array.isArray(markets) ? markets : []).find(m =>
     accepted.has(norm(m.key || m.marketKey || m.name))
   ) || null;
 }
-function findOutcome(market, selection) {
+function findOutcome(market, selection, point) {
   if (!market) return null;
   const wanted = norm(selection);
-  return (market.outcomes || []).find(o =>
-    norm(o.name || o.selection || o.label) === wanted
-  ) || null;
+  return (market.outcomes || []).find(o => {
+    if (norm(o.name || o.selection || o.label) !== wanted) return false;
+    if (point === undefined) return true;
+    const actualPoint = Number(o.point ?? o.line);
+    return Number.isFinite(actualPoint) && Math.abs(actualPoint - point) < 0.000001;
+  }) || null;
 }
 function assessOne(prediction, key, markets) {
   const rawProbability = prediction?.markets?.[key];
   if (!Number.isFinite(rawProbability)) return null;
   const probability = Math.max(0, Math.min(1, rawProbability > 1 ? rawProbability / 100 : rawProbability));
   const market = findOddsMarket(markets, key);
-  const selection = ["total_goals_6_plus", "home_scores_h1", "away_scores_h1"].includes(key) ? "over" : "yes";
-  const outcome = findOutcome(market, selection) ||
+  const isOver = key === "total_goals_6_plus" ||
+    key.startsWith("total_corners_") ||
+    key.startsWith("total_yellow_cards_") ||
+    key.startsWith("total_shots_") ||
+    key.startsWith("total_fouls_") ||
+    key === "total_red_cards_1_plus";
+  const selection = isOver || key === "home_scores_h1" || key === "away_scores_h1" ? "over" : "yes";
+  const point = MARKET_LINES[key];
+  const outcome = findOutcome(market, selection, point) ||
     (market?.outcomes || []).find(o => {
       const n = norm(o.name || o.selection || o.label);
-      return key === "total_goals_6_plus" ? /over|ust|5 5|6+/.test(n) : /yes|var|evet/.test(n);
+      if (point !== undefined) {
+        const actualPoint = Number(o.point ?? o.line);
+        if (!Number.isFinite(actualPoint) || Math.abs(actualPoint - point) >= 0.000001) return false;
+      }
+      return isOver ? /over|ust|5 5|6\+/.test(n) : /yes|var|evet/.test(n);
     });
   const odds = Number(outcome?.price ?? outcome?.odds);
   const validOdds = Number.isFinite(odds) && odds > 1;
