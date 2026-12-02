@@ -20,7 +20,7 @@ const COUNTRY_BY_PREFIX = {
   sau:"Suudi Arabistan", uae:"BAE", qat:"Katar", mar:"Fas", alg:"Cezayir",
   egy:"Mısır", rsa:"Güney Afrika", ind:"Hindistan", irn:"İran", col:"Kolombiya",
   chi:"Şili", ecu:"Ekvador", per:"Peru", uru:"Uruguay", par:"Paraguay",
-  uefa:"Avrupa"
+  uefa:"Avrupa", afc:"Asya", fifa:"Uluslararası"
 };
 
 function clean(value) {
