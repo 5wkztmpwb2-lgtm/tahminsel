@@ -120,4 +120,10 @@ assert.ok(Math.abs(sumFor("halftime_fulltime") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("first_half_result_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("both_halves_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("correct_score_h1") - 100) < 0.1);
+const noHistory = Engine.analyze(match, [], [{ name: "Her İki Yarı KG", market_key: "both_halves_btts", outcomes: [
+  { name: "Var" }, { name: "Yok" }
+]}]);
+assert.equal(noHistory.status, "insufficient_data");
+assert.equal(noHistory.tabs.flatMap(tab => tab.markets)[0].outcomes[0].probability, null);
+assert.equal(noHistory.tabs.flatMap(tab => tab.markets)[0].outcomes[1].probability, null);
 console.log("V3 engine tests passed");
