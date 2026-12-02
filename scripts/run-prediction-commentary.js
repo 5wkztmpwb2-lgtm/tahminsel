@@ -11,7 +11,18 @@ function norm(value) {
     .replace(/[^a-z0-9]/g, "");
 }
 function flattenMarkets(result) {
-  return (result.bookmakers || []).flatMap(book =>
+  const priority = ["nesine", "bilyoner", "iddaa"];
+  const books = (result.bookmakers || [])
+    .filter(book => !/bsd.*ortalama|consensus/i.test(String(book.name || "") + " " + String(book.key || "")))
+    .slice()
+    .sort((a, b) => {
+      const nameA = String(a.name || a.key || "").toLocaleLowerCase("tr");
+      const nameB = String(b.name || b.key || "").toLocaleLowerCase("tr");
+      const rankA = priority.findIndex(provider => nameA.includes(provider));
+      const rankB = priority.findIndex(provider => nameB.includes(provider));
+      return (rankA < 0 ? 999 : rankA) - (rankB < 0 ? 999 : rankB);
+    });
+  return books.flatMap(book =>
     (book.markets || []).map(market => ({
       ...market,
       bookmaker: book.name || book.key || null,
