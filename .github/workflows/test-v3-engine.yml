@@ -9,6 +9,8 @@ on:
     paths:
       - "scripts/prediction-engine-v3.js"
       - "scripts/test-prediction-engine-v3.js"
+      - "scripts/backtest-prediction-engine-v3.js"
+      - "data/latest.json"
       - "scripts/prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-integration.js"
@@ -38,6 +40,13 @@ jobs:
           node-version: 22
       - run: node --check scripts/prediction-engine-v3.js
       - run: node scripts/test-prediction-engine-v3.js
+      - name: V3 tarihsel walk-forward performans testi
+        run: node scripts/backtest-prediction-engine-v3.js > v3-backtest-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3-historical-backtest-${{ github.run_id }}
+          path: v3-backtest-report.json
+          retention-days: 30
       - run: node --check scripts/prediction-engine-v3-ui.js
       - run: node scripts/test-prediction-engine-v3-ui.js
       - run: node scripts/test-prediction-engine-v3-integration.js

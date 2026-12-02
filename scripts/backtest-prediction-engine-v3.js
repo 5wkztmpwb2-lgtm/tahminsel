@@ -1,0 +1,230 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const Engine = require("./prediction-engine-v3.js");
+
+const DATA_PATH = path.join(process.cwd(), "data", "latest.json");
+const source = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
+const leagueHistory = source.stats_history || {};
+
+const definitions = [
+  {
+    key: "full_time_over_2_5",
+    market: { name: "Toplam Gol", market_key: "totals", point: 2.5, outcomes: [{ name: "Üst 2.5" }, { name: "Alt 2.5" }] },
+    outcomes: ["Üst 2.5", "Alt 2.5"],
+    truth: r => Number(r.ft_home) + Number(r.ft_away) > 2.5,
+    valid: r => Number.isFinite(Number(r.ft_home)) && Number.isFinite(Number(r.ft_away))
+  },
+  {
+    key: "btts",
+    market: { name: "Karşılıklı Gol", market_key: "btts", outcomes: [{ name: "Var" }, { name: "Yok" }] },
+    outcomes: ["Var", "Yok"],
+    truth: r => Number(r.ft_home) > 0 && Number(r.ft_away) > 0,
+    valid: r => Number.isFinite(Number(r.ft_home)) && Number.isFinite(Number(r.ft_away))
+  },
+  {
+    key: "first_half_btts",
+    market: { name: "İlk Yarı Karşılıklı Gol", market_key: "btts_h1", outcomes: [{ name: "Var" }, { name: "Yok" }] },
+    outcomes: ["Var", "Yok"],
+    truth: r => Number(r.ht_home) > 0 && Number(r.ht_away) > 0,
+    valid: r => Number.isFinite(Number(r.ht_home)) && Number.isFinite(Number(r.ht_away))
+  },
+  {
+    key: "both_halves_btts",
+    market: { name: "Her İki Yarı Karşılıklı Gol", market_key: "both_halves_btts", outcomes: [{ name: "Var/Var" }, { name: "Var/Yok" }, { name: "Yok/Var" }, { name: "Yok/Yok" }] },
+    outcomes: ["Var/Var", "Var/Yok", "Yok/Var", "Yok/Yok"],
+    truth: r => {
+      const first = Number(r.ht_home) > 0 && Number(r.ht_away) > 0;
+      const second = Number(r.ft_home) - Number(r.ht_home) > 0 && Number(r.ft_away) - Number(r.ht_away) > 0;
+      return first ? (second ? 0 : 1) : (second ? 2 : 3);
+    },
+    valid: r => ["ft_home", "ft_away", "ht_home", "ht_away"].every(k => Number.isFinite(Number(r[k])))
+  },
+  {
+    key: "six_plus_goals",
+    market: { name: "6+ Gol", market_key: "total_goals_6_plus", outcomes: [{ name: "6+" }] },
+    outcomes: ["6+"],
+    truth: r => Number(r.ft_home) + Number(r.ft_away) >= 6 ? 1 : 0,
+    valid: r => Number.isFinite(Number(r.ft_home)) && Number.isFinite(Number(r.ft_away))
+  },
+  {
+    key: "first_half_home_goal",
+    market: { name: "İlk Yarı Ev Sahibi Gol", market_key: "first_half_home_goal", outcomes: [{ name: "Var" }, { name: "Yok" }] },
+    outcomes: ["Var", "Yok"],
+    truth: r => Number(r.ht_home) > 0,
+    valid: r => Number.isFinite(Number(r.ht_home))
+  },
+  {
+    key: "first_half_away_goal",
+    market: { name: "İlk Yarı Deplasman Gol", market_key: "first_half_away_goal", outcomes: [{ name: "Var" }, { name: "Yok" }] },
+    outcomes: ["Var", "Yok"],
+    truth: r => Number(r.ht_away) > 0,
+    valid: r => Number.isFinite(Number(r.ht_away))
+  },
+  {
+    key: "half_time_full_time",
+    market: {
+      name: "İlk Yarı / Maç Sonucu", market_key: "halftime_fulltime",
+      outcomes: ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"].map(name => ({ name }))
+    },
+    outcomes: ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"],
+    truth: r => {
+      const side = (h, a) => h > a ? "1" : h < a ? "2" : "X";
+      return ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"].indexOf(
+        side(Number(r.ht_home), Number(r.ht_away)) + "/" + side(Number(r.ft_home), Number(r.ft_away))
+      );
+    },
+    valid: r => ["ft_home", "ft_away", "ht_home", "ht_away"].every(k => Number.isFinite(Number(r[k])))
+  },
+  {
+    key: "corners_over_9_5",
+    market: { name: "Toplam Korner", market_key: "alternate_totals_corners", point: 9.5, outcomes: [{ name: "Üst 9.5" }, { name: "Alt 9.5" }] },
+    outcomes: ["Üst 9.5", "Alt 9.5"],
+    truth: r => Number(r.home_corners) + Number(r.away_corners) > 9.5,
+    valid: r => Number.isFinite(Number(r.home_corners)) && Number.isFinite(Number(r.away_corners))
+  },
+  {
+    key: "yellow_cards_over_3_5",
+    market: { name: "Toplam Sarı Kart", market_key: "alternate_totals_yellow_cards", point: 3.5, outcomes: [{ name: "Üst 3.5" }, { name: "Alt 3.5" }] },
+    outcomes: ["Üst 3.5", "Alt 3.5"],
+    truth: r => Number(r.home_yellow) + Number(r.away_yellow) > 3.5,
+    valid: r => Number.isFinite(Number(r.home_yellow)) && Number.isFinite(Number(r.away_yellow))
+  },
+  {
+    key: "shots_over_20_5",
+    market: { name: "Toplam Şut", market_key: "alternate_totals_shots", point: 20.5, outcomes: [{ name: "Üst 20.5" }, { name: "Alt 20.5" }] },
+    outcomes: ["Üst 20.5", "Alt 20.5"],
+    truth: r => Number(r.home_shots) + Number(r.away_shots) > 20.5,
+    valid: r => Number.isFinite(Number(r.home_shots)) && Number.isFinite(Number(r.away_shots))
+  },
+  {
+    key: "shots_on_target_over_7_5",
+    market: { name: "İsabetli Şut", market_key: "alternate_totals_shots_on_target", point: 7.5, outcomes: [{ name: "Üst 7.5" }, { name: "Alt 7.5" }] },
+    outcomes: ["Üst 7.5", "Alt 7.5"],
+    truth: r => Number(r.home_target) + Number(r.away_target) > 7.5,
+    valid: r => Number.isFinite(Number(r.home_target)) && Number.isFinite(Number(r.away_target))
+  },
+  {
+    key: "fouls_over_24_5",
+    market: { name: "Toplam Faul", market_key: "alternate_totals_fouls", point: 24.5, outcomes: [{ name: "Üst 24.5" }, { name: "Alt 24.5" }] },
+    outcomes: ["Üst 24.5", "Alt 24.5"],
+    truth: r => Number(r.home_fouls) + Number(r.away_fouls) > 24.5,
+    valid: r => Number.isFinite(Number(r.home_fouls)) && Number.isFinite(Number(r.away_fouls))
+  }
+];
+
+function dateOf(row) { return String(row.date || "").slice(0, 10); }
+function cleanRows(rows) {
+  return rows.filter(row => row && row.home && row.away && dateOf(row) &&
+    Number.isFinite(Date.parse(dateOf(row))) &&
+    Number.isFinite(Number(row.ft_home)) && Number.isFinite(Number(row.ft_away)));
+}
+function baseline(rows, def) {
+  const eligible = rows.filter(def.valid);
+  if (!eligible.length) return null;
+  if (def.outcomes.length === 1) {
+    return [eligible.filter(row => def.truth(row) === 1).length / eligible.length];
+  }
+  if (def.outcomes.length === 2) {
+    const yes = eligible.filter(row => def.truth(row) === true).length / eligible.length;
+    return [yes, 1 - yes];
+  }
+  const counts = Array(def.outcomes.length).fill(0);
+  eligible.forEach(row => { const value = def.truth(row); if (Number.isInteger(value) && value >= 0) counts[value]++; });
+  const total = counts.reduce((a, b) => a + b, 0);
+  return total ? counts.map(v => v / total) : null;
+}
+function brier(probabilities, truth) {
+  if (!probabilities || probabilities.some(p => !Number.isFinite(p))) return null;
+  if (probabilities.length === 1) return (probabilities[0] - truth) ** 2;
+  if (probabilities.length === 2) return (probabilities[0] - (truth ? 1 : 0)) ** 2;
+  return probabilities.reduce((sum, p, i) => sum + (p - (i === truth ? 1 : 0)) ** 2, 0);
+}
+function readProbabilities(result, def) {
+  const market = result.tabs.flatMap(tab => tab.markets).find(item => item.marketKey === def.market.market_key);
+  if (!market) return null;
+  const values = def.outcomes.map(name => {
+    const item = market.outcomes.find(outcome => outcome.selection === name);
+    return item && item.probability !== null ? item.probability / 100 : null;
+  });
+  if (values.some(value => value === null)) return null;
+  return values;
+}
+
+const aggregate = Object.fromEntries(definitions.map(def => [def.key, {
+  samples: 0, skipped: 0, brierSum: 0, baselineBrierSum: 0,
+  observed: 0, predicted: 0, modelSamples: 0, leagueBaselineSamples: 0
+}]));
+let targetMatches = 0;
+let evaluatedMatches = 0;
+const leagueSummaries = {};
+
+for (const [league, rawRows] of Object.entries(leagueHistory)) {
+  const rows = cleanRows(rawRows).sort((a, b) => dateOf(a).localeCompare(dateOf(b)));
+  if (rows.length < 10) continue;
+  leagueSummaries[league] = { historicalRows: rows.length, evaluatedTargets: 0 };
+  for (const target of rows) {
+    targetMatches++;
+    const targetDate = dateOf(target);
+    const prior = rows.filter(row => dateOf(row) < targetDate);
+    if (prior.length < 4) continue;
+    const match = { id: league + ":" + targetDate + ":" + target.home + ":" + target.away, home: target.home, away: target.away, date: targetDate };
+    const markets = definitions.map(def => def.market);
+    const result = Engine.analyze(match, prior, markets, Date.parse(targetDate + "T23:59:59Z"));
+    evaluatedMatches++;
+    leagueSummaries[league].evaluatedTargets++;
+    for (const def of definitions) {
+      const stat = aggregate[def.key];
+      if (!def.valid(target)) { stat.skipped++; continue; }
+      const probabilities = readProbabilities(result, def);
+      const truth = def.truth(target);
+      if (!probabilities || (probabilities.length > 2 && (!Number.isInteger(truth) || truth < 0))) {
+        stat.skipped++;
+        continue;
+      }
+      const modelScore = brier(probabilities, truth);
+      const base = baseline(prior, def);
+      const baseScore = base ? brier(base, truth) : null;
+      if (modelScore === null || baseScore === null) { stat.skipped++; continue; }
+      stat.samples++;
+      stat.brierSum += modelScore;
+      stat.baselineBrierSum += baseScore;
+      stat.observed += def.outcomes.length === 1 ? truth : (def.outcomes.length === 2 ? Number(truth) : 0);
+      stat.predicted += def.outcomes.length === 1 ? probabilities[0] : (def.outcomes.length === 2 ? probabilities[0] : 0);
+      stat.modelSamples += result.historyMatches;
+      stat.leagueBaselineSamples += prior.length;
+    }
+  }
+}
+const markets = Object.fromEntries(Object.entries(aggregate).map(([key, s]) => {
+  const modelBrier = s.samples ? s.brierSum / s.samples : null;
+  const baselineBrier = s.samples ? s.baselineBrierSum / s.samples : null;
+  return [key, {
+    samples: s.samples,
+    skipped: s.skipped,
+    modelBrier: modelBrier === null ? null : Number(modelBrier.toFixed(5)),
+    leagueBaselineBrier: baselineBrier === null ? null : Number(baselineBrier.toFixed(5)),
+    brierSkill: modelBrier !== null && baselineBrier > 0 ? Number((1 - modelBrier / baselineBrier).toFixed(5)) : null,
+    observedRate: s.samples && definitions.find(d => d.key === key).outcomes.length <= 2
+      ? Number((s.observed / s.samples).toFixed(4)) : null,
+    averagePredictedRate: s.samples && definitions.find(d => d.key === key).outcomes.length <= 2
+      ? Number((s.predicted / s.samples).toFixed(4)) : null,
+    averageModelHistory: s.samples ? Number((s.modelSamples / s.samples).toFixed(1)) : null,
+    averageLeagueBaselineHistory: s.samples ? Number((s.leagueBaselineSamples / s.samples).toFixed(1)) : null
+  }];
+}));
+const report = {
+  engine: "Tahminsel Prediction Engine V3",
+  engineVersion: Engine.VERSION,
+  generatedAt: new Date().toISOString(),
+  source: "data/latest.json -> stats_history",
+  methodology: "Chronological walk-forward. For each target match, only earlier calendar dates in the same league are passed to V3. Same-day and future rows are excluded because the source has date-only timestamps.",
+  sourceLeagues: Object.keys(leagueHistory).length,
+  sourceRows: Object.values(leagueHistory).reduce((sum, rows) => sum + rows.length, 0),
+  targetMatches,
+  evaluatedMatches,
+  markets,
+  leagues: leagueSummaries
+};
+console.log(JSON.stringify(report, null, 2));
