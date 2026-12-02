@@ -215,9 +215,9 @@
     }
     if (rule?.type === "firstHalfCombo" || /first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(key + " " + name)) {
       if (!firstMatrix) return null;
-      const resultCode = rawPick.match(/(^|\s)(1|x|2)(\s|$)/)?.[2] || null;
-      const wantsYes = /var|yes|evet/.test(rawPick);
-      const wantsNo = /yok|no|hayir/.test(rawPick);
+      const resultCode = canonicalPick?.split("_")[0] || rawPick.match(/(^|\s)(1|x|2)(\s|$)/)?.[2] || null;
+      const wantsYes = canonicalPick?.endsWith("_yes") || /var|yes|evet/.test(rawPick);
+      const wantsNo = canonicalPick?.endsWith("_no") || /yok|no|hayir/.test(rawPick);
       if (!resultCode || (!wantsYes && !wantsNo)) return null;
       return sumMatrix(firstMatrix, (h,a) => {
         const side = h > a ? "1" : h < a ? "2" : "x";
