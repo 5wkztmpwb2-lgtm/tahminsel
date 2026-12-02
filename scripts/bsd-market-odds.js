@@ -160,7 +160,7 @@ function normalizeMarket(row, match) {
   else if (/total.?offsides|offsides_total|ofsayt sayisi|toplam ofsayt/.test(raw)) key = "alternate_totals_offsides";
   else if (/throw.?ins|throw.?ins.?total|tac atisi|toplam tac/.test(raw)) key = "alternate_totals_throw_ins";
   else if (/goal.?kicks|goal.?kicks.?total|aut atisi|toplam aut/.test(raw)) key = "alternate_totals_goal_kicks";
-  else if (/saves.?total|total.?saves|kaleci kurtaris|toplam kurtaris/.test(raw)) key = "alternate_totals_saves";
+  else if (/saves.?total|total.?saves|kaleci kurtaris|toplam.*kaleci kurtaris|toplam kurtaris/.test(raw)) key = "alternate_totals_saves";
   else if (/half.?time.?full.?time|ht.?ft|intervallo.?finale|descanso.?final|ilk yari.?mac sonucu|iy.?ms/.test(raw)) key = "halftime_fulltime";
   else if (/first.?half.*home.*goal|ilk yari.*ev sahibi.*gol/.test(raw)) key = "first_half_home_goal";
   else if (/first.?half.*away.*goal|ilk yari.*deplasman.*gol/.test(raw)) key = "first_half_away_goal";
