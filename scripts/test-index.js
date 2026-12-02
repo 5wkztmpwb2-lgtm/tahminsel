@@ -20,7 +20,26 @@ assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu s�
 assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
 assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
-assert.match(navigationSource, /upcoming=.*sort\(\(a,b\)=>Date\.parse\(a\.date\)-Date\.parse\(b\.date\)\)/, "Yaklaşan maçlar başlama saatine göre sıralanmalı.");
+assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
+assert.ok(navigationSource.includes("Number.MAX_SAFE_INTEGER"), "Geçersiz maç tarihleri sıralamada listenin sonuna alınmalı.");
+assert.match(navigationSource, /const upcoming=sortMatchesByDate\(all\.filter\(/, "Yaklaşan maçlar başlama saatine göre sıralanmalı.");
+assert.match(navigationSource, /const live=sortMatchesByDate\(all\.filter\(liveMatch\)\)/, "Canlı maçlar da başlangıç zamanına göre sıralanmalı.");
+assert.match(navigationSource, /matches:sortMatchesByDate\(group\.matches\)/, "Lig gruplarındaki maçlar kendi içinde başlangıç saatine göre sıralanmalı.");
+assert.ok(navigationSource.includes('a.country.localeCompare(b.country,"tr")'), "Aynı başlangıç zamanındaki lig grupları kararlı sırada gösterilmeli.");
+assert.match(navigationSource, /botPicksLoading=false;\s*if\(data&&activeMainView==="bot"/, "Bot tahmin isteği başarısız olsa da yükleme kilidi kapatılmalı.");
+const sortingHelpersStart = navigationSource.indexOf("  function matchTimestamp(match){");
+const sortingHelpersEnd = navigationSource.indexOf("  function renderLeagueGroups(rows){", sortingHelpersStart);
+const sortingContext = {Map,Date,Number,String,getMatchCountry:match=>match.country,getLeague:match=>match.league,renderRows:rows=>rows.map(match=>match.id).join(","),safe:value=>String(value)};
+vm.runInNewContext(navigationSource.slice(sortingHelpersStart, sortingHelpersEnd), sortingContext);
+const sortableMatches=[{id:"invalid",date:"not-a-date"},{id:"later",date:"2026-12-03T12:00:00Z"},{id:"same-b",date:"2026-12-02T12:00:00Z"},{id:"same-a",date:"2026-12-02T12:00:00Z"}];
+assert.deepEqual(sortingContext.sortMatchesByDate(sortableMatches).map(match=>match.id),["same-a","same-b","later","invalid"]);
+const groupedHtml=sortingContext.renderLeagueGroups([
+{id:"late-home",date:"2026-12-03T12:00:00Z",country:"Türkiye",league:"Süper Lig"},
+{id:"early-away",date:"2026-12-02T10:00:00Z",country:"İngiltere",league:"Championship"},
+{id:"early-home-b",date:"2026-12-02T10:00:00Z",country:"Türkiye",league:"Süper Lig"},
+{id:"early-home-a",date:"2026-12-02T09:00:00Z",country:"Türkiye",league:"Süper Lig"}]);
+assert.ok(groupedHtml.indexOf("Türkiye · Süper Lig")<groupedHtml.indexOf("İngiltere · Championship"));
+assert.ok(groupedHtml.indexOf("early-home-a")<groupedHtml.indexOf("early-home-b")&&groupedHtml.indexOf("early-home-b")<groupedHtml.indexOf("late-home"));
 for (const view of ["systemStatus","bot","coupons","dataPool"]) assert.ok(html.includes("data-view=\"" + view + "\""), "Ana sekme eksik: " + view);
 assert.equal([...html.matchAll(/data-view="([^"]+)"/g)].map(match=>match[1]).join(","), "systemStatus,bot,coupons,dataPool", "Ana sekmeler istenen sırada olmalı.");
 assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
@@ -358,4 +377,36 @@ assert.ok(html.includes('<details class="upcoming-league">'), "Yaklaşan maçlar
 assert.ok(html.includes("<summary>") && html.includes("group.name") && html.includes("group.matches.length"), "Lig adı ve maç sayısı sekme başlığında görünmeli.");
 assert.ok(html.includes("matches: group.matches.slice().sort((a,b) => Date.parse(a.date)-Date.parse(b.date))"), "Her lig sekmesindeki maçlar başlama saatine göre sıralanmalı.");
 assert.ok(html.includes('<div class="match-list">') && html.includes("group.matches.map(match =>"), "Maçlar yalnızca ilgili lig sekmesinin içinde listelenmeli.");
-console.log("BAŞARILI: index.html JavaScript sözdizimi ve arşiv/tarih kontrolleri geçti.");
+
+const statSettlementStart = performanceUpdaterSource.indexOf("function numericStat(stat){");
+const statSettlementEnd = performanceUpdaterSource.indexOf("function outcome(", statSettlementStart);
+assert.ok(statSettlementStart >= 0 && statSettlementEnd > statSettlementStart, "İstatistik bahis sonuçlandırma fonksiyonları bulunmalı.");
+const settlementContext = {
+  norm: value => String(value || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, ""),
+  betRules: require("./bet-market-rules.js")
+};
+vm.runInNewContext(performanceUpdaterSource.slice(statSettlementStart, statSettlementEnd) + "\nthis.settleStatMarket = settleStatMarket;", settlementContext);
+const statMatch = {home:"Home FC",away:"Away FC",statistics:{teamStatistics:[
+ {team:"Home FC",statistics:[{name:"Corner Kicks",value:"4"},{name:"Yellow Cards",value:"2"},{name:"Red Cards",value:"1"},{name:"Offsides",value:"1"},{name:"Total Shots",value:"9"},{name:"Shots on Target",value:"4"},{name:"Fouls",value:"11"},{name:"Throw-ins",value:"15"},{name:"Goal Kicks",value:"6"},{name:"Saves",value:"3"}]},
+ {team:"Away FC",statistics:[{name:"Corner Kicks",value:"3"},{name:"Yellow Cards",value:"1"},{name:"Red Cards",value:"0"},{name:"Offsides",value:"2"},{name:"Total Shots",value:"7"},{name:"Shots on Target",value:"2"},{name:"Fouls",value:"9"},{name:"Throw-ins",value:"12"},{name:"Goal Kicks",value:"8"},{name:"Saves",value:"5"}]}
+]}};
+const settleStat=settlementContext.settleStatMarket;
+assert.equal(settleStat({market:"Toplam Korner",selection:"Üst",point:null},statMatch,1,0,1,0),null);
+assert.equal(settleStat({market:"Toplam Korner",selection:"Üst",point:6.5},statMatch,1,0,1,0),true);
+assert.equal(settleStat({market:"Toplam Kart",selection:"Üst",point:3.5},statMatch,1,0,1,0),true);
+assert.equal(settleStat({market:"Toplam Ofsayt",selection:"Üst",point:2.5},statMatch,1,0,1,0),true);
+assert.equal(settleStat({market:"Toplam Şut",selection:"Üst",point:15.5},statMatch,1,0,1,0),true);
+assert.equal(settleStat({market:"Ev Sahibi Korner",description:"Home FC",selection:"Üst",point:3.5},statMatch,1,0,1,0),true);
+assert.equal(settleStat({market:"Toplam İsabetli Şut",selection:"Üst",point:5.5},statMatch,1,0,1,0),true);
+assert.equal(settleStat({market:"Toplam Faul",selection:"Üst",point:19.5},statMatch,1,0,1,0),true);
+assert.equal(settleStat({market:"Toplam Taç",selection:"Üst",point:26.5},statMatch,1,0,1,0),true);
+assert.equal(settleStat({market:"Toplam Kale Vuruşu",selection:"Üst",point:13.5},statMatch,1,0,1,0),true);
+assert.equal(settleStat({market:"Toplam Kurtarış",selection:"Üst",point:7.5},statMatch,1,0,1,0),true);
+const shotsOnlyMatch={home:"Home FC",away:"Away FC",statistics:{teamStatistics:[
+ {team:"Home FC",statistics:[{name:"Shots on Target",value:"4"}]},
+ {team:"Away FC",statistics:[{name:"Shots on Target",value:"2"}]}
+]}};
+assert.equal(settleStat({market:"Toplam Şut",selection:"Üst",point:5.5},shotsOnlyMatch,1,0,1,0),null);
+const missingStatMatch={home:"Home FC",away:"Away FC",statistics:{teamStatistics:[]}};
+assert.equal(settleStat({market:"Toplam Taç",selection:"Üst",point:20.5},missingStatMatch,1,0,1,0),null);
+\nconsole.log("BAŞARILI: index.html JavaScript, sıralama, istatistik sonuçlandırma ve arşiv/tarih kontrolleri geçti.");
