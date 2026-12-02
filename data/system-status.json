@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T05:04:49.727Z",
+  "generatedAt": "2026-12-02T05:06:05.876Z",
   "overallStatus": "success",
   "freshness": [
     {
@@ -9,12 +9,12 @@
       "updatedAt": "2026-12-02T02:32:53.201Z",
       "maxAgeHours": 12,
       "status": "success",
-      "ageMinutes": 152
+      "ageMinutes": 153
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-02T05:04:00.635Z",
+      "updatedAt": "2026-12-02T05:04:47.480Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 1
@@ -22,7 +22,7 @@
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-02T05:04:13.019Z",
+      "updatedAt": "2026-12-02T05:04:58.281Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 1
@@ -30,7 +30,7 @@
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-02T05:04:15.447Z",
+      "updatedAt": "2026-12-02T05:05:00.767Z",
       "maxAgeHours": 26,
       "status": "success",
       "ageMinutes": 1
@@ -54,53 +54,53 @@
   ],
   "operations": [
     {
-      "id": 46814424807,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-02T05:04:31Z",
-      "updatedAt": "2026-12-02T05:04:38Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46814424807"
-    },
-    {
-      "id": 46814397722,
+      "id": 46814595012,
       "name": "Tahminsel Otomatik Testler",
       "label": "Otomatik testler",
       "branch": "main",
       "event": "push",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-02T05:04:18Z",
-      "updatedAt": "2026-12-02T05:04:22Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46814397722"
+      "createdAt": "2026-12-02T05:05:55Z",
+      "updatedAt": "2026-12-02T05:05:59Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46814595012"
     },
     {
-      "id": 46814392469,
+      "id": 46814594162,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-02T05:05:55Z",
+      "updatedAt": "2026-12-02T05:06:00Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46814594162"
+    },
+    {
+      "id": 46814590503,
       "name": "Tahminsel Bot Başarı Takibi",
       "label": "Bot tahminleri ve sonuçları",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
+      "status": "pending",
       "conclusion": null,
-      "createdAt": "2026-12-02T05:04:15Z",
-      "updatedAt": "2026-12-02T05:04:28Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46814392469"
+      "createdAt": "2026-12-02T05:05:53Z",
+      "updatedAt": "2026-12-02T05:05:54Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46814590503"
     },
     {
-      "id": 46814220620,
+      "id": 46814572953,
       "name": "Tahminsel BSD Oranlarını Manuel Güncelle",
       "label": "Bahis oranları",
       "branch": "main",
       "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-02T05:02:46Z",
-      "updatedAt": "2026-12-02T05:04:25Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46814220620"
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-02T05:05:44Z",
+      "updatedAt": "2026-12-02T05:05:47Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46814572953"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T02:32:53.201Z\",\"success\"],[\"odds\",\"2026-12-02T05:04:00.635Z\",\"success\"],[\"bot\",\"2026-12-02T05:04:13.019Z\",\"success\"],[\"coupons\",\"2026-12-02T05:04:15.447Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T02:33:46.014Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T02:32:53.201Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46814424807,\"in_progress\",null,\"2026-12-02T05:04:38Z\"],[46814397722,\"in_progress\",null,\"2026-12-02T05:04:22Z\"],[46814392469,\"in_progress\",null,\"2026-12-02T05:04:28Z\"],[46814220620,\"completed\",\"success\",\"2026-12-02T05:04:25Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T02:32:53.201Z\",\"success\"],[\"odds\",\"2026-12-02T05:04:47.480Z\",\"success\"],[\"bot\",\"2026-12-02T05:04:58.281Z\",\"success\"],[\"coupons\",\"2026-12-02T05:05:00.767Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T02:33:46.014Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T02:32:53.201Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46814595012,\"in_progress\",null,\"2026-12-02T05:05:59Z\"],[46814594162,\"in_progress\",null,\"2026-12-02T05:06:00Z\"],[46814590503,\"pending\",null,\"2026-12-02T05:05:54Z\"],[46814572953,\"in_progress\",null,\"2026-12-02T05:05:47Z\"]]}"
 }
