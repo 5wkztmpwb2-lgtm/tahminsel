@@ -19,7 +19,9 @@ function accumulator() {
 
 const countOnlyRow = {
   homeGoals: 1, awayGoals: 1, homeHT: null, awayHT: null,
-  homeCorners: 5, awayCorners: 4,
+  homeCorners: 7, awayCorners: 6,
+  homeCorners1H: 3, awayCorners1H: 2,
+  homeCorners2H: 4, awayCorners2H: 3,
   homeYellow: 2, awayYellow: 2, homeRed: 0, awayRed: 0,
   homeShots: 12, awayShots: 10, homeTarget: 5, awayTarget: 3,
   homeFouls: 12, awayFouls: 11,
@@ -28,6 +30,11 @@ const countOnlyRow = {
   homeGoalKicks: 10, awayGoalKicks: 11
 };
 assert.equal(outcome(countOnlyRow, "total_corners_9_plus"), true);
+assert.equal(outcome(countOnlyRow, "total_corners_12_plus"), true);
+assert.equal(outcome(countOnlyRow, "total_corners_h1_5_plus"), true);
+assert.equal(outcome(countOnlyRow, "total_corners_h1_7_plus"), false);
+assert.equal(outcome(countOnlyRow, "total_corners_h2_5_plus"), true);
+assert.equal(outcome(countOnlyRow, "total_corners_h2_7_plus"), true);
 assert.equal(outcome(countOnlyRow, "total_yellow_cards_4_plus"), true);
 assert.equal(outcome(countOnlyRow, "total_red_cards_1_plus"), false);
 assert.equal(outcome(countOnlyRow, "total_shots_20_plus"), true);
@@ -38,6 +45,15 @@ assert.equal(outcome(countOnlyRow, "total_throw_ins_35_plus"), true);
 assert.equal(outcome(countOnlyRow, "total_goal_kicks_20_plus"), true);
 assert.equal(outcome(countOnlyRow, "btts_h1"), null,
   "Devre skoru olmayan maçta devre pazarı sonuçlandırılmamalı.");
+const halfGoalRow = {
+  homeGoals: 3, awayGoals: 2, homeHT: 1, awayHT: 1,
+  homeCorners: 7, awayCorners: 6, homeCorners1H: 3, awayCorners1H: 2,
+  homeCorners2H: 4, awayCorners2H: 3
+};
+assert.equal(outcome(halfGoalRow, "total_goals_h1_2_plus"), true);
+assert.equal(outcome(halfGoalRow, "total_goals_h2_3_plus"), true);
+assert.equal(outcome(halfGoalRow, "home_scores_h2"), true);
+assert.equal(outcome(halfGoalRow, "away_scores_h2"), true);
 
 const acc = accumulator();
 addScore(acc, 0.8, true, 0.5);
