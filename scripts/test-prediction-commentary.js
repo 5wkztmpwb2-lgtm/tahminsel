@@ -7,7 +7,9 @@ const prediction = {
   markets: {
     btts_h1: 70, btts_h2: 45, both_halves_btts: 20,
     home_scores_h1: 80, away_scores_h1: 55, total_goals_6_plus: 12,
-    total_corners_9_plus: 65, total_corners_10_plus: 50,
+    total_corners_9_plus: 65, total_corners_10_plus: 50, total_corners_12_plus: 30,
+    total_corners_h1_5_plus: 55, total_corners_h1_7_plus: 32,
+    total_corners_h2_5_plus: 52, total_corners_h2_7_plus: 30,
     total_yellow_cards_4_plus: 60, total_yellow_cards_5_plus: 35,
     total_red_cards_1_plus: 12, total_shots_20_plus: 70,
     total_shots_22_plus: 55, total_shots_on_target_8_plus: 60,
@@ -30,7 +32,7 @@ const result = Commentary.explainMatch(prediction, [
   ] }
 ]);
 assert.equal(result.status, "commented");
-assert.equal(result.commentary.length, 22);
+assert.equal(result.commentary.length, 27);
 assert.equal(result.commentary.find(x => x.marketKey === "btts_h1").bookmakerOdds, 1.8);
 assert.ok(result.commentary.find(x => x.marketKey === "btts_h1").expectedValuePercent > 0);
 assert.equal(result.commentary.find(x => x.marketKey === "btts_h1").selectionValidated, false);
@@ -38,6 +40,9 @@ assert.equal(result.commentary.find(x => x.marketKey === "btts_h1").selectionAva
 assert.match(result.commentary.find(x => x.marketKey === "btts_h1").verdict, /seçim üretimi kapalı/);
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_9_plus").selectionAvailable, true);
 assert.equal(result.commentary.find(x => x.marketKey === "total_yellow_cards_4_plus").selectionAvailable, true);
+assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h1_5_plus").selectionValidated, false);
+assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h2_5_plus").selectionAvailable, false);
+assert.equal(result.commentary.find(x => x.marketKey === "total_corners_12_plus").selectionValidated, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_red_cards_1_plus").selectionAvailable, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_fouls_25_plus").selectionValidated, true);
 assert.equal(result.commentary.find(x => x.marketKey === "total_offsides_3_plus").selectionValidated, false);
