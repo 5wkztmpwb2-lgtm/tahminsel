@@ -428,7 +428,7 @@ function run(featuresDocument) {
   };
 }
 
-module.exports = {
+const api = {
   VERSION,
   MARKETS,
   poisson,
@@ -438,3 +438,6 @@ module.exports = {
   estimateMatch,
   run
 };
+
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+if (typeof globalThis !== "undefined") globalThis.TahminselPredictionEngine = api;
