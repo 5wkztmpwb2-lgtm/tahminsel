@@ -106,7 +106,8 @@ function oddsPicksFor(match){
       oneSidedMarket:items.length===1,
       sourceProvider,
       bookmaker:sourceBookmaker,
-      sourceIdentity:sourceIdentity+"|"+norm(selection)
+      sourceIdentity:sourceIdentity+"|"+norm(selection),
+      updatedAt:market.updatedAt||result.updatedAt||null
      };
      output.push(outputRow);
      // İzinli kupon pazarlarında yalnızca favori sonucu değil, modelin seçebileceği tüm gerçek oranlı sonuçları sakla.
