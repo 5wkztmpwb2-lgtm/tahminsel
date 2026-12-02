@@ -129,6 +129,38 @@ assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "first_half_corners").o
   "İlk yarı korner pazarı ilk yarı istatistiklerini kullanmalı.");
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "shots_on_target").outcomes.every(o => o.probability !== null),
   "İsabetli şut pazarı toplam şutla karıştırılmamalı.");
+
+// Her pazarın örnek sayısı yalnızca kendi istatistik alanının kapsamasını izlemeli.
+const sparseStatsRows = rows.filter(row => !row.kickoff).map((row, index) => {
+  const copy = { ...row };
+  if (index % 2 === 0) {
+    copy.home_target = null;
+    copy.away_target = null;
+    copy.home_red = null;
+    copy.away_red = null;
+  }
+  return copy;
+});
+const sparseStatsMarkets = [
+  { name: "Toplam Şut", market_key: "alternate_totals_shots", point: 20.5,
+    outcomes: [{ name: "Üst 20.5" }, { name: "Alt 20.5" }] },
+  { name: "İsabetli Şut", market_key: "shots_on_target", point: 7.5,
+    outcomes: [{ name: "Üst 7.5" }, { name: "Alt 7.5" }] },
+  { name: "Sarı Kart", market_key: "alternate_totals_yellow_cards", point: 3.5,
+    outcomes: [{ name: "Üst 3.5" }, { name: "Alt 3.5" }] },
+  { name: "Kırmızı Kart", market_key: "alternate_totals_red_cards", point: 0.5,
+    outcomes: [{ name: "Üst 0.5" }, { name: "Alt 0.5" }] }
+];
+const sparseStatsResult = Engine.analyze(match, sparseStatsRows, sparseStatsMarkets);
+const sparseStatsOut = sparseStatsResult.tabs.flatMap(tab => tab.markets);
+assert.equal(sparseStatsOut.find(m => m.marketKey === "alternate_totals_shots").samples, 8,
+  "Toplam şut örnek sayısı kendi veri kapsamasını kullanmalı.");
+assert.equal(sparseStatsOut.find(m => m.marketKey === "shots_on_target").samples, 4,
+  "İsabetli şut örnek sayısı yalnızca isabetli şut kaydı olan maçları saymalı.");
+assert.equal(sparseStatsOut.find(m => m.marketKey === "alternate_totals_yellow_cards").samples, 8,
+  "Sarı kart örnek sayısı kırmızı kart verisine bağlı olmamalı.");
+assert.equal(sparseStatsOut.find(m => m.marketKey === "alternate_totals_red_cards").samples, 4,
+  "Kırmızı kart örnek sayısı sarı kart verisine veya tam maç geçmişine bağlanmamalı.");
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_yellow_cards").outcomes.every(o => o.probability !== null));
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_red_cards").outcomes.every(o => o.probability !== null));
 const firstCornerP = byTab["Korner/Kart"].find(m => m.marketKey === "first_half_corners").outcomes[0].probability;
