@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-02T13:59:30.963Z",
+  "generatedAt": "2026-12-02T15:39:12.807Z",
   "engineVersion": "0.1.0-shadow",
-  "sourceOddsUpdatedAt": "2026-12-02T13:26:38.577Z",
+  "sourceOddsUpdatedAt": "2026-12-02T15:39:09.340Z",
   "fixtureCount": 973,
-  "fixturesWithMatchedOdds": 55,
+  "fixturesWithMatchedOdds": 86,
   "matches": [
     {
       "status": "commented",
@@ -1491,7 +1491,7 @@
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
       "oddsSource": "Nesine",
-      "oddsUpdatedAt": "2026-12-02T13:26:34.279Z"
+      "oddsUpdatedAt": "2026-12-02T15:38:56.508Z"
     },
     {
       "status": "commented",
@@ -2535,7 +2535,7 @@
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
       "oddsSource": "Nesine",
-      "oddsUpdatedAt": "2026-12-02T13:26:34.318Z"
+      "oddsUpdatedAt": "2026-12-02T15:38:56.553Z"
     },
     {
       "status": "commented",
@@ -2947,7 +2947,7 @@
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
       "oddsSource": "Nesine",
-      "oddsUpdatedAt": "2026-12-02T13:26:34.242Z"
+      "oddsUpdatedAt": "2026-12-02T15:38:56.469Z"
     },
     {
       "status": "commented",
@@ -27145,31 +27145,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 63.69,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.64,
+          "rawImpliedProbability": 60.98,
+          "edgePercentagePoints": 2.71,
+          "expectedValuePercent": 4.45,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Model lehine fiyat farkı var; yine de canlı doğrulama gerekli.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 50.88,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.065,
+          "rawImpliedProbability": 48.43,
+          "edgePercentagePoints": 2.45,
+          "expectedValuePercent": 5.07,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -27177,15 +27177,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 27.38,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 3.8,
+          "rawImpliedProbability": 26.32,
+          "edgePercentagePoints": 1.06,
+          "expectedValuePercent": 4.04,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -27318,8 +27318,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T14:00:48.970Z"
     },
     {
       "status": "commented",
@@ -27349,15 +27349,15 @@
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 51.54,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.727,
+          "rawImpliedProbability": 57.9,
+          "edgePercentagePoints": -6.36,
+          "expectedValuePercent": -10.99,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -27538,8 +27538,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T14:00:49.164Z"
     },
     {
       "status": "commented",
@@ -27758,8 +27758,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T14:00:49.375Z"
     },
     {
       "status": "commented",
@@ -27978,8 +27978,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T14:00:49.554Z"
     },
     {
       "status": "commented",
@@ -28969,31 +28969,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 69.3,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.57,
+          "rawImpliedProbability": 63.69,
+          "edgePercentagePoints": 5.61,
+          "expectedValuePercent": 8.8,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Model lehine fiyat farkı var; yine de canlı doğrulama gerekli.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 57.1,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.965,
+          "rawImpliedProbability": 50.89,
+          "edgePercentagePoints": 6.21,
+          "expectedValuePercent": 12.2,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -29001,15 +29001,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 33.02,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 3.5,
+          "rawImpliedProbability": 28.57,
+          "edgePercentagePoints": 4.45,
+          "expectedValuePercent": 15.57,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -29142,8 +29142,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:25.399Z"
     },
     {
       "status": "commented",
@@ -29601,31 +29601,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 65.44,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.33,
+          "rawImpliedProbability": 75.19,
+          "edgePercentagePoints": -9.75,
+          "expectedValuePercent": -12.96,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Mevcut oran model olasılığına göre cazip görünmüyor.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 52.79,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.64,
+          "rawImpliedProbability": 60.98,
+          "edgePercentagePoints": -8.19,
+          "expectedValuePercent": -13.42,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -29633,15 +29633,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 29.05,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.6,
+          "rawImpliedProbability": 38.46,
+          "edgePercentagePoints": -9.41,
+          "expectedValuePercent": -24.47,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -29774,8 +29774,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:25.602Z"
     },
     {
       "status": "commented",
@@ -30013,31 +30013,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 64.77,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.38,
+          "rawImpliedProbability": 72.46,
+          "edgePercentagePoints": -7.69,
+          "expectedValuePercent": -10.62,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Mevcut oran model olasılığına göre cazip görünmüyor.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 52.06,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.675,
+          "rawImpliedProbability": 59.7,
+          "edgePercentagePoints": -7.64,
+          "expectedValuePercent": -12.8,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -30045,15 +30045,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 28.4,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.68,
+          "rawImpliedProbability": 37.31,
+          "edgePercentagePoints": -8.91,
+          "expectedValuePercent": -23.89,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -30186,8 +30186,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:25.802Z"
     },
     {
       "status": "commented",
@@ -30425,31 +30425,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 63.68,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.525,
+          "rawImpliedProbability": 65.57,
+          "edgePercentagePoints": -1.89,
+          "expectedValuePercent": -2.89,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Mevcut oran model olasılığına göre cazip görünmüyor.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 50.87,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.92,
+          "rawImpliedProbability": 52.08,
+          "edgePercentagePoints": -1.21,
+          "expectedValuePercent": -2.33,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -30457,15 +30457,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 27.37,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 3.28,
+          "rawImpliedProbability": 30.49,
+          "edgePercentagePoints": -3.12,
+          "expectedValuePercent": -10.23,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -30598,8 +30598,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:26.183Z"
     },
     {
       "status": "commented",
@@ -31057,31 +31057,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 62.6,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.37,
+          "rawImpliedProbability": 72.99,
+          "edgePercentagePoints": -10.39,
+          "expectedValuePercent": -14.24,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Mevcut oran model olasılığına göre cazip görünmüyor.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 49.71,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.65,
+          "rawImpliedProbability": 60.61,
+          "edgePercentagePoints": -10.9,
+          "expectedValuePercent": -17.98,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -31089,15 +31089,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 26.38,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.57,
+          "rawImpliedProbability": 38.91,
+          "edgePercentagePoints": -12.53,
+          "expectedValuePercent": -32.2,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -31230,8 +31230,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:26.562Z"
     },
     {
       "status": "commented",
@@ -31245,31 +31245,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 63.21,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.64,
+          "rawImpliedProbability": 60.98,
+          "edgePercentagePoints": 2.23,
+          "expectedValuePercent": 3.66,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Model lehine fiyat farkı var; yine de canlı doğrulama gerekli.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 50.37,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.06,
+          "rawImpliedProbability": 48.54,
+          "edgePercentagePoints": 1.83,
+          "expectedValuePercent": 3.76,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -31277,15 +31277,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 26.94,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 3.32,
+          "rawImpliedProbability": 30.12,
+          "edgePercentagePoints": -3.18,
+          "expectedValuePercent": -10.56,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -31450,8 +31450,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:26.801Z"
     },
     {
       "status": "commented",
@@ -31465,31 +31465,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 69.1,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.48,
+          "rawImpliedProbability": 67.57,
+          "edgePercentagePoints": 1.53,
+          "expectedValuePercent": 2.27,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Model ve piyasa birbirine yakın; belirgin avantaj yok.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 56.88,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.85,
+          "rawImpliedProbability": 54.05,
+          "edgePercentagePoints": 2.83,
+          "expectedValuePercent": 5.23,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -31497,15 +31497,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 32.8,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.85,
+          "rawImpliedProbability": 35.09,
+          "edgePercentagePoints": -2.29,
+          "expectedValuePercent": -6.52,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -31670,8 +31670,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:27.033Z"
     },
     {
       "status": "commented",
@@ -31909,31 +31909,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 80.18,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.37,
+          "rawImpliedProbability": 72.99,
+          "edgePercentagePoints": 7.19,
+          "expectedValuePercent": 9.85,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Model lehine fiyat farkı var; yine de canlı doğrulama gerekli.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 70.16,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.67,
+          "rawImpliedProbability": 59.88,
+          "edgePercentagePoints": 10.28,
+          "expectedValuePercent": 17.17,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -31941,15 +31941,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 46.87,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.66,
+          "rawImpliedProbability": 37.59,
+          "edgePercentagePoints": 9.28,
+          "expectedValuePercent": 24.67,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -32082,8 +32082,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:27.322Z"
     },
     {
       "status": "commented",
@@ -32321,31 +32321,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 74.94,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.53,
+          "rawImpliedProbability": 65.36,
+          "edgePercentagePoints": 9.58,
+          "expectedValuePercent": 14.66,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Model lehine fiyat farkı var; yine de canlı doğrulama gerekli.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 63.69,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.89,
+          "rawImpliedProbability": 52.91,
+          "edgePercentagePoints": 10.78,
+          "expectedValuePercent": 20.37,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -32353,15 +32353,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 39.64,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 3.28,
+          "rawImpliedProbability": 30.49,
+          "edgePercentagePoints": 9.15,
+          "expectedValuePercent": 30.02,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -32494,8 +32494,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:27.548Z"
     },
     {
       "status": "commented",
@@ -32733,31 +32733,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 64,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.51,
+          "rawImpliedProbability": 66.23,
+          "edgePercentagePoints": -2.23,
+          "expectedValuePercent": -3.36,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Mevcut oran model olasılığına göre cazip görünmüyor.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 51.23,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.86,
+          "rawImpliedProbability": 53.76,
+          "edgePercentagePoints": -2.53,
+          "expectedValuePercent": -4.71,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -32765,15 +32765,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 27.68,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 3.19,
+          "rawImpliedProbability": 31.35,
+          "edgePercentagePoints": -3.67,
+          "expectedValuePercent": -11.7,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -32906,8 +32906,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:27.770Z"
     },
     {
       "status": "commented",
@@ -33145,31 +33145,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 77.59,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.36,
+          "rawImpliedProbability": 73.53,
+          "edgePercentagePoints": 4.06,
+          "expectedValuePercent": 5.52,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Model lehine fiyat farkı var; yine de canlı doğrulama gerekli.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 66.92,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.66,
+          "rawImpliedProbability": 60.24,
+          "edgePercentagePoints": 6.68,
+          "expectedValuePercent": 11.09,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -33177,15 +33177,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 43.15,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.64,
+          "rawImpliedProbability": 37.88,
+          "edgePercentagePoints": 5.27,
+          "expectedValuePercent": 13.92,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -33318,8 +33318,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:27.998Z"
     },
     {
       "status": "commented",
@@ -33557,31 +33557,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 64.65,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.5,
+          "rawImpliedProbability": 66.67,
+          "edgePercentagePoints": -2.02,
+          "expectedValuePercent": -3.02,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Mevcut oran model olasılığına göre cazip görünmüyor.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 51.93,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.85,
+          "rawImpliedProbability": 54.05,
+          "edgePercentagePoints": -2.12,
+          "expectedValuePercent": -3.93,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -33589,15 +33589,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 28.29,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 3.16,
+          "rawImpliedProbability": 31.65,
+          "edgePercentagePoints": -3.36,
+          "expectedValuePercent": -10.6,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -33730,8 +33730,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:28.216Z"
     },
     {
       "status": "commented",
@@ -34554,8 +34554,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:28.439Z"
     },
     {
       "status": "commented",
@@ -34966,8 +34966,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:28.663Z"
     },
     {
       "status": "commented",
@@ -35237,15 +35237,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 33.98,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.1,
+          "rawImpliedProbability": 47.62,
+          "edgePercentagePoints": -13.64,
+          "expectedValuePercent": -28.64,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -35378,8 +35378,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:28.875Z"
     },
     {
       "status": "commented",
@@ -36093,31 +36093,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 79.9,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.15,
+          "rawImpliedProbability": 86.96,
+          "edgePercentagePoints": -7.06,
+          "expectedValuePercent": -8.12,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Mevcut oran model olasılığına göre cazip görünmüyor.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 69.8,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.28,
+          "rawImpliedProbability": 78.13,
+          "edgePercentagePoints": -8.33,
+          "expectedValuePercent": -10.66,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -36125,15 +36125,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 46.45,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.85,
+          "rawImpliedProbability": 54.05,
+          "edgePercentagePoints": -7.6,
+          "expectedValuePercent": -14.07,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -36266,8 +36266,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:29.084Z"
     },
     {
       "status": "commented",
@@ -36678,8 +36678,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:29.291Z"
     },
     {
       "status": "commented",
@@ -37502,8 +37502,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:29.492Z"
     },
     {
       "status": "commented",
@@ -37757,15 +37757,15 @@
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 70.05,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.61,
+          "rawImpliedProbability": 62.11,
+          "edgePercentagePoints": 7.94,
+          "expectedValuePercent": 12.78,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -37914,8 +37914,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:29.878Z"
     },
     {
       "status": "commented",
@@ -38169,15 +38169,15 @@
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 48.46,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.67,
+          "rawImpliedProbability": 59.88,
+          "edgePercentagePoints": -11.42,
+          "expectedValuePercent": -19.07,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -38326,8 +38326,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:30.085Z"
     },
     {
       "status": "commented",
@@ -38581,15 +38581,15 @@
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 49.92,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.71,
+          "rawImpliedProbability": 58.48,
+          "edgePercentagePoints": -8.56,
+          "expectedValuePercent": -14.64,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -38738,8 +38738,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:30.322Z"
     },
     {
       "status": "commented",
@@ -39801,31 +39801,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 71.04,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.45,
+          "rawImpliedProbability": 68.97,
+          "edgePercentagePoints": 2.07,
+          "expectedValuePercent": 3.01,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Model lehine fiyat farkı var; yine de canlı doğrulama gerekli.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 59.1,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.82,
+          "rawImpliedProbability": 54.95,
+          "edgePercentagePoints": 4.15,
+          "expectedValuePercent": 7.56,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -39974,8 +39974,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:30.520Z"
     },
     {
       "status": "commented",
@@ -41637,31 +41637,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 58.3,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.29,
+          "rawImpliedProbability": 77.52,
+          "edgePercentagePoints": -19.22,
+          "expectedValuePercent": -24.79,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Mevcut oran model olasılığına göre cazip görünmüyor.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 45.19,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.52,
+          "rawImpliedProbability": 65.79,
+          "edgePercentagePoints": -20.6,
+          "expectedValuePercent": -31.31,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -41669,15 +41669,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 22.69,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.33,
+          "rawImpliedProbability": 42.92,
+          "edgePercentagePoints": -20.23,
+          "expectedValuePercent": -47.13,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -41810,8 +41810,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:30.742Z"
     },
     {
       "status": "commented",
@@ -44058,8 +44058,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:32.690Z"
     },
     {
       "status": "commented",
@@ -44534,8 +44534,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:08:32.902Z"
     },
     {
       "status": "commented",
@@ -45181,31 +45181,31 @@
           "market": "Maç toplam korner 9+",
           "meaning": "İki takımın toplam en az 9 korner kullanması",
           "modelProbability": 58.39,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.37,
+          "rawImpliedProbability": 72.99,
+          "edgePercentagePoints": -14.6,
+          "expectedValuePercent": -20.01,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0078,
           "selectionValidated": true,
-          "verdict": "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.",
-          "oddsAvailable": false,
-          "selectionAvailable": false
+          "verdict": "Mevcut oran model olasılığına göre cazip görünmüyor.",
+          "oddsAvailable": true,
+          "selectionAvailable": true
         },
         {
           "marketKey": "total_corners_10_plus",
           "market": "Maç toplam korner 10+",
           "meaning": "İki takımın toplam en az 10 korner kullanması",
           "modelProbability": 45.28,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 1.68,
+          "rawImpliedProbability": 59.52,
+          "edgePercentagePoints": -14.24,
+          "expectedValuePercent": -23.93,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0032,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -45213,15 +45213,15 @@
           "market": "Maç toplam korner 12+",
           "meaning": "İki takımın toplam en az 12 korner kullanması",
           "modelProbability": 22.76,
-          "bookmakerOdds": null,
-          "rawImpliedProbability": null,
-          "edgePercentagePoints": null,
-          "expectedValuePercent": null,
+          "bookmakerOdds": 2.79,
+          "rawImpliedProbability": 35.84,
+          "edgePercentagePoints": -13.08,
+          "expectedValuePercent": -36.5,
           "validationSamples": 1936,
           "brierSkillVsLeagueBaseline": 0.0047,
           "selectionValidated": false,
           "verdict": "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.",
-          "oddsAvailable": false,
+          "oddsAvailable": true,
           "selectionAvailable": false
         },
         {
@@ -45354,8 +45354,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:38:58.036Z"
     },
     {
       "status": "commented",
@@ -45762,8 +45762,8 @@
         }
       ],
       "note": "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez.",
-      "oddsSource": null,
-      "oddsUpdatedAt": null
+      "oddsSource": "BSD",
+      "oddsUpdatedAt": "2026-12-02T15:38:59.821Z"
     },
     {
       "status": "commented",
