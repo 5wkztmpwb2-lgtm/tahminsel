@@ -81,6 +81,33 @@ const MARKET_LINES = {
   total_yellow_cards_4_plus: 3.5,
   total_yellow_cards_5_plus: 4.5
 };
+const MARKET_VALIDATION = {
+  // One chronological holdout snapshot (2026-12-02); only positive skill with >=1000
+  // resolved outcomes is eligible even for a provisional odds comparison.
+  btts_h1: { samples: 1367, brierSkill: 0.0005 },
+  btts_h2: { samples: 1367, brierSkill: -0.0025 },
+  both_halves_btts: { samples: 1367, brierSkill: 0.0123 },
+  home_scores_h1: { samples: 1367, brierSkill: -0.0074 },
+  away_scores_h1: { samples: 1367, brierSkill: 0.0097 },
+  total_goals_6_plus: { samples: 1367, brierSkill: 0.0157 },
+  total_corners_9_plus: { samples: 2713, brierSkill: 0.0054 },
+  total_corners_10_plus: { samples: 2713, brierSkill: 0.0006 },
+  total_yellow_cards_4_plus: { samples: 2793, brierSkill: 0.0072 },
+  total_yellow_cards_5_plus: { samples: 2793, brierSkill: 0.0004 },
+  total_red_cards_1_plus: { samples: 2793, brierSkill: -0.0181 },
+  total_shots_20_plus: { samples: 2713, brierSkill: 0.0155 },
+  total_shots_22_plus: { samples: 2713, brierSkill: 0.0210 },
+  total_shots_on_target_8_plus: { samples: 2713, brierSkill: 0.0048 },
+  total_fouls_23_plus: { samples: 2712, brierSkill: 0.0449 },
+  total_fouls_25_plus: { samples: 2712, brierSkill: 0.0462 }
+};
+const MIN_VALIDATION_SAMPLES = 1000;
+const MIN_BRIER_SKILL = 0.005;
+function isSelectionValidated(key) {
+  const result = MARKET_VALIDATION[key];
+  return Boolean(result && result.samples >= MIN_VALIDATION_SAMPLES &&
+    result.brierSkill >= MIN_BRIER_SKILL);
+}
 function norm(value) {
   return String(value || "").toLocaleLowerCase("tr").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i")
@@ -133,9 +160,13 @@ function assessOne(prediction, key, markets) {
   const implied = validOdds ? 1 / odds : null;
   const edge = implied === null ? null : (probability - implied) * 100;
   const ev = validOdds ? (probability * odds - 1) * 100 : null;
+  const validation = MARKET_VALIDATION[key] || null;
+  const selectionValidated = isSelectionValidated(key);
   let verdict = "Oran veya pazar eşleşmesi yok; yorum yalnızca istatistiksel.";
-  if (validOdds) {
-    verdict = ev > 2.5 && edge > 2 ? "Model lehine fiyat farkı var; doğrulama gerekli." :
+  if (!selectionValidated) {
+    verdict = "Geçmiş doğrulama eşiği karşılanmadı; bu pazarda seçim üretimi kapalı.";
+  } else if (validOdds) {
+    verdict = ev > 2.5 && edge > 2 ? "Model lehine fiyat farkı var; yine de canlı doğrulama gerekli." :
       ev < 0 ? "Mevcut oran model olasılığına göre cazip görünmüyor." :
       "Model ve piyasa birbirine yakın; belirgin avantaj yok.";
   }
@@ -148,8 +179,12 @@ function assessOne(prediction, key, markets) {
     rawImpliedProbability: implied === null ? null : Number((implied * 100).toFixed(2)),
     edgePercentagePoints: edge === null ? null : Number(edge.toFixed(2)),
     expectedValuePercent: ev === null ? null : Number(ev.toFixed(2)),
+    validationSamples: validation?.samples ?? 0,
+    brierSkillVsLeagueBaseline: validation?.brierSkill ?? null,
+    selectionValidated,
     verdict,
-    selectionAvailable: Boolean(validOdds)
+    oddsAvailable: Boolean(validOdds),
+    selectionAvailable: Boolean(validOdds && selectionValidated)
   };
 }
 function explainMatch(prediction, oddsMarkets = []) {
@@ -168,4 +203,4 @@ function explainMatch(prediction, oddsMarkets = []) {
     note: "Olasılıklar model tahminidir. Ham oran olasılığı marjdan arındırılmamıştır; eşleşmeyen veya eksik oran için bahis önerisi üretilmez."
   };
 }
-module.exports = { MARKET_LABELS, MARKET_MEANINGS, findOddsMarket, assessOne, explainMatch };
+module.exports = { MARKET_LABELS, MARKET_MEANINGS, MARKET_VALIDATION, isSelectionValidated, findOddsMarket, assessOne, explainMatch };
