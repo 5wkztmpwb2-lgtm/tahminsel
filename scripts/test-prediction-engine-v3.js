@@ -162,4 +162,41 @@ const noHistory = Engine.analyze(match, [], [{ name: "Her İki Yarı KG", market
 assert.equal(noHistory.status, "insufficient_data");
 assert.equal(noHistory.tabs.flatMap(tab => tab.markets)[0].outcomes[0].probability, null);
 assert.equal(noHistory.tabs.flatMap(tab => tab.markets)[0].outcomes[1].probability, null);
+const valueMarket = {
+  name: "Maç Sonucu",
+  market_key: "h2h_3_way",
+  updatedAt: "2026-11-01T17:30:00Z",
+  outcomes: [
+    { name: "Ev Sahibi", odds: 20 },
+    { name: "Beraberlik", odds: 1.2 },
+    { name: "Deplasman", odds: 1.2 }
+  ]
+};
+const valueResult = Engine.analyze(
+  match,
+  rows,
+  [valueMarket],
+  Date.parse("2026-11-01T18:00:00Z"),
+  {
+    minEdgePct: 0,
+    minExpectedValuePct: 0,
+    minOdds: 1.01,
+    maxOdds: 20,
+    minModelProbability: 0.01,
+    maxModelProbability: 0.99,
+    minSamplesForFullWeight: 1,
+    maxModelWeight: 0.95,
+    minConfidence: 0
+  }
+);
+const valueOutcomes = valueResult.tabs.flatMap(tab => tab.markets)[0].outcomes;
+assert.ok(valueOutcomes.every(item => item.marketProbability !== null),
+  "Tam oran setinde marjı temizlenmiş piyasa olasılıkları hesaplanmalı.");
+assert.ok(Math.abs(valueOutcomes.reduce((sum, item) => sum + item.marketProbability, 0) - 100) < 0.1,
+  "Marjı temizlenmiş olasılıklar yüzde 100'e tamamlanmalı.");
+assert.ok(valueOutcomes.find(item => item.selection === "Ev Sahibi").actionable,
+  "Eşikler karşılandığında V3 değer adayı üretebilmeli.");
+assert.equal(Engine.DECISION_DEFAULTS.minEdgePct, 2.5);
+assert.equal(Engine.DECISION_DEFAULTS.minExpectedValuePct, 2);
+
 console.log("V3 engine tests passed");
