@@ -5,15 +5,17 @@ const vm = require("node:vm");
 const engine = require("./coupon-engine.js");
 const source = fs.readFileSync("scripts/generate-coupons.js","utf8");
 assert.match(source,/Europe\/Istanbul/);
-assert.match(source,/const COUPON_REFRESH_MS = 12 \* 60 \* 60 \* 1000/,"Kupon yenileme aralığı 12 saat olmalı.");
-assert.match(source,/store\.activeBatchId !== batchId/,"Yeni 12 saatlik dilimde eski kuponlar yenilenmeli.");
-assert.match(source,/coupon\.status = "expired"/,"Eski hazır kuponlar geçmişe alınmalı.");
-assert.match(source,/refreshEveryHours = 12/);
-const batchFn = source.match(/function couponBatchId\(timestamp\) \{[\s\S]*?\n\}/)?.[0];
-assert.ok(batchFn,"12 saatlik parti kimliği fonksiyonu bulunmalı.");
-const getBatch = vm.runInNewContext("(" + batchFn + ")", {COUPON_REFRESH_MS:12*60*60*1000});
-assert.equal(getBatch(0),getBatch(12*60*60*1000-1));
-assert.notEqual(getBatch(0),getBatch(12*60*60*1000));
+assert.match(source,/timeZone: "Europe\/Istanbul"/,"Günlük kupon saati İstanbul saat dilimine göre hesaplanmalı.");
+assert.match(source,/istanbulClock >= "06:00"/,"Günlük kupon 06:00'dan önce üretilmemeli.");
+assert.match(source,/store\.activeBatchId !== batchId/,"Aynı gün ikinci kez yeni kupon partisi oluşturulmamalı.");
+assert.match(source,/coupon\.status = "expired"/,"Önceki günün hazır kuponları geçmişe alınmalı.");
+assert.match(source,/dailyGenerationTime = "06:00 Europe\/Istanbul"/);
+assert.doesNotMatch(source,/COUPON_REFRESH_MS|refreshEveryHours = 12/,"12 saatlik yenileme kaldırılmalı.");
+const batchFn = source.match(/function couponBatchId\(date\) \{[\s\S]*?\n\}/)?.[0];
+assert.ok(batchFn,"Günlük parti kimliği fonksiyonu bulunmalı.");
+const getBatch = vm.runInNewContext("(" + batchFn + ")");
+assert.equal(getBatch("2026-12-02"),"d2026-12-02");
+assert.notEqual(getBatch("2026-12-02"),getBatch("2026-12-03"));
 assert.match(source,/performance-storage\.js/,"Kupon motoru sıkıştırılmış performans geçmişini okuyabilmeli.");
 assert.match(source,/const snapshotsByMatchId = new Map\(\)/,"Kupon adayları maç kimliği indeksinden okunmalı.");
 assert.match(source,/const settledSnapshotByPickKey = new Map\(\)/,"Kupon sonuçları tahmin anahtarı indeksinden okunmalı.");
@@ -32,6 +34,8 @@ assert.match(source,/for \(const collection of \[store\.coupons, store\.archive\
 assert.match(source,/7 \* 24 \* 60 \* 60 \* 1000/,"Kuponlar sadece bugüne değil, sonraki yedi günlük fikstür penceresine de hazırlanmalı.");
 assert.match(source,/candidatesByDate\.get\(day\)/,"Her kupon aynı günün maçlarından oluşturulmalı.");
 assert.match(source,/generateDailyCoupons\(dayCandidates, day, batchId\)/);
+assert.match(source,/if \(isAfterDailyCreationTime\) \{/,"06:00 öncesinde kupon üretim döngüsü çalışmamalı.");
+assert.match(source,/dailyGenerationTime: "06:00 Europe\/Istanbul"/);
 
 
 assert.match(source,/archivePreviousMonths/);
