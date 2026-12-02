@@ -71,6 +71,7 @@ jobs:
           node --check scripts/bot-decisions.js
           node --check scripts/bot-engine-v2.js
           node --check scripts/test-bot-engine-v2.js
+          node --check scripts/test-bot-v2-integration.js
           node --check scripts/bot-ui.js
           node --check scripts/provider-registry.js
           node --check scripts/mackolik-fixtures.js
@@ -201,6 +202,9 @@ jobs:
 
       - name: Bot V2 karar motoru testleri
         run: node scripts/test-bot-engine-v2.js
+
+      - name: Bot V2 ana uygulama gölge entegrasyon testleri
+        run: node scripts/test-bot-v2-integration.js
 
       - name: Bot karar testleri
         run: node scripts/test-bot-decisions.js
