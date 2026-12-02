@@ -51,6 +51,8 @@ assert.equal(result.commentary.find(x => x.marketKey === "total_corners_9_plus")
 assert.equal(result.commentary.find(x => x.marketKey === "total_yellow_cards_4_plus").selectionAvailable, true);
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h1_5_plus").selectionValidated, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h2_5_plus").selectionAvailable, false);
+assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h2_7_plus").validationSamples, 590);
+assert.equal(result.commentary.find(x => x.marketKey === "total_corners_h2_7_plus").selectionValidated, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_corners_12_plus").selectionValidated, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_red_cards_1_plus").selectionAvailable, false);
 assert.equal(result.commentary.find(x => x.marketKey === "total_fouls_25_plus").selectionValidated, true);
