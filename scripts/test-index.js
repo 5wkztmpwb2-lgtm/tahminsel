@@ -434,6 +434,12 @@ assert.equal(settleStat({ market: "Toplam Kale Vuruşu", selection: "Üst", poin
   "Kale vuruşu toplamı 14 olduğunda 13.5 üst kazanmalı.");
 assert.equal(settleStat({ market: "Toplam Kurtarış", selection: "Üst", point: 7.5 }, statMatch, 1, 0, 1, 0), true,
   "Kurtarış toplamı 8 olduğunda 7.5 üst kazanmalı.");
+const shotsOnlyMatch = { home: "Home FC", away: "Away FC", statistics: { teamStatistics: [
+  { team: "Home FC", statistics: [{ name: "Shots on Target", value: "4" }] },
+  { team: "Away FC", statistics: [{ name: "Shots on Target", value: "2" }] }
+]}};
+assert.equal(settleStat({ market: "Toplam Şut", selection: "Üst", point: 5.5 }, shotsOnlyMatch, 1, 0, 1, 0), null,
+  "Toplam şut verisi yoksa isabetli şutlar toplam şut yerine kullanılmamalı.");
 const missingStatMatch = { home: "Home FC", away: "Away FC", statistics: { teamStatistics: [] } };
 assert.equal(settleStat({ market: "Toplam Taç", selection: "Üst", point: 20.5 }, missingStatMatch, 1, 0, 1, 0), null,
   "İstatistik verisi bulunmayan taç pazarı yanlış sonuçlandırılmamalı.");
