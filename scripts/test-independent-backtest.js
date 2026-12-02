@@ -32,7 +32,7 @@ assert.equal(settle("totals", "Üst 4.5", score), true);
 assert.equal(settle("six_plus_goals", "6+", score), false);
 assert.equal(settle("six_plus_goals", "Alt 5.5", score), true);
 const statScore = {
-  ...score, homeCorners: 5, awayCorners: 4, homeCorners1H: 4, awayCorners1H: 2,
+  ...score, homeGoals: 2, awayGoals: 1, homeCorners: 5, awayCorners: 4, homeCorners1H: 4, awayCorners1H: 2,
   homeCorners2H: 3, awayCorners2H: 2, homeShots: 15, awayShots: 12,
   homeTarget: 5, awayTarget: 4, homeFouls: 12, awayFouls: 13,
   homeYellow: 2, awayYellow: 2, homeRed: 0, awayRed: 0,
