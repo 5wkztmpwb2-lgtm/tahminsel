@@ -135,7 +135,6 @@ function oddsPicksFor(match){
        market:marketName, market_key:"odds:"+sourceMarketKey, point,
        pick:{selection:candidateSelection}
       });
-      if (candidateType === "first_half_other") continue;
       if (!betRules.normalizeSelection(candidateSelection, recognizedRule.type, match)) continue;
       output.push({
        ...outputRow,
@@ -233,6 +232,7 @@ function playerBetOutcome(snapshot, match) {
  return yes === actual;
 }
 function picksFor(match, feature, rows, insights) {
+ couponMappingDiagnostics.matches++;
  const providerRows = oddsPicksFor(match);
  const playerRows = playerPicksFor(match, insights);
  const sourceRows = [...providerRows, ...playerRows];
