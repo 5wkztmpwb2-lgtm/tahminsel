@@ -226,7 +226,7 @@ async function main(){
   const result=applyFixtures({latest,archive,publicArchive,rawMatches:uniqueMatches,leagues});
   Object.assign(health,{status:result.mapped?"healthy":"reachable_no_mapped_matches",httpStatus,datesRequested:requestedDates.length,matchesFetched:uniqueMatches.length,matchesMapped:result.mapped,matchesMerged:result.merged,matchesAdded:result.added,archiveAdded:result.archivedAdded,unmappedLeagues:result.unmapped,fallbackActive:result.added===0&&result.merged===0});
   writeJson(FILES.latest,result.latest);writeJson(FILES.archive,result.archive);writeJson(FILES.publicArchive,result.publicArchive);
-  writeJson(FILES.feed,{version:1,updatedAt:new Date().toISOString(),datesRequested:requestedDates,matchesFetched:uniqueMatches.length,matchesMapped:result.mapped,matchesMerged:result.merged,matchesAdded:result.added,unmappedLeagues:result.unmapped});
+  writeJson(FILES.feed,{version:1,updatedAt:new Date().toISOString(),datesRequested:requestedDates,matchesFetched:uniqueMatches.length,matchesMapped:result.mapped,matchesMerged:result.merged,matchesAdded:result.added,matchesCompleted:uniqueMatches.filter(match=>match.completed).length,archiveAdded:result.archivedAdded,archiveTotal:result.archive.total_matches,unmappedLeagues:result.unmapped});
  }catch(error){
   health.status=error.httpStatus===403||error.httpStatus===429?"blocked":"error";
   health.httpStatus=error.httpStatus||null;health.error=String(error.message||error).slice(0,300);health.fallbackActive=true;
