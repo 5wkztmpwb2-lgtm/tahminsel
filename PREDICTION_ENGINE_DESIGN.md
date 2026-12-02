@@ -24,6 +24,8 @@ Tahminsel'in mevcut arayüzünü, veri toplama hatlarını, bot kararlarını ve
 
 Pazarların adları ve sonuçlandırma kuralları ortak `bet-market-rules.js` sözlüğüyle uyumlu olmalı; yeni motor mevcut sözlüğü değiştirmemelidir.
 
+Bu ilk altı gol pazarı nihai kapsam sınırı değildir. V2'nin çoklu-pazar mimarisi; tarihsel veri ve sonuçlandırma kuralı doğrulanabildiği ölçüde toplam/ takım korneri, sarı-kırmızı kart, şut, isabetli şut ve faul pazarlarına genişletilecektir. Ofsayt, taç ve kale vuruşu gibi pazarlar da kaynak verisi ve güvenilir sonuçlandırma kapsamı oluştuğunda eklenir. Her pazar kendi veri kapsaması, modeli, kalibrasyonu ve başarı raporuyla değerlendirilir; eksik istatistik sıfır veya tahmin olarak uydurulmaz.
+
 ## Model tasarımı
 - Girdi: kanonik fikstür, maç öncesi tarihsel takım kayıtları, iç/dış saha ayrımı, lig taban oranları, devre skorları ve kapsama/kalite metrikleri.
 - Temel gol dağılımı: ev sahibi ve deplasman için ayrı beklenen gol oranları; tarihsel son maçlar, iç/dış saha profili ve lig ortalaması arasında örneklem büyüklüğüne göre küçültme (shrinkage).
