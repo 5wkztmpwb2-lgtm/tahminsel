@@ -30,8 +30,10 @@ assert.match(source,/classifiedMarketTypes/,"Adayların pazar türü dağılım�
 assert.match(source,/candidateDetails/,"Kupona giren seçimlerin gerekçesi ve oranı denetlenebilmeli.");
 assert.match(source,/modelBothHalvesRows/,"Var/Var model pazarının odds eşleşmesi ayrıca raporlanmalı.");
 assert.match(source,/nesine-popularity\.json/,"Nesine popülerlik sinyali günlük kupon üretiminde okunmalı.");
-assert.match(source,/annotateCandidates\(rawCandidates, popularityIndex\)/,"Nesine Var/Var popülerlik verisi model adaylarına eşlenmeli.");
-assert.match(source,/nesinePopularityLookupKeys/,"Popülerlik verisi eşleşme teşhisinde raporlanmalı.");
+assert.match(source,/popularity-signals\\.json/,"Çoklu sağlayıcı popülerlik akışı okunmalı.");
+assert.match(source,/popularitySignals\\.buildIndex/,"Kaynaklar tek popülerlik indeksinde birleştirilmeli.");
+assert.match(source,/popularitySignals\\.annotateCandidates\\(rawCandidates, popularityIndex\\)/,"Popülerlik Var/Var model adaylarına sınırlı sinyal olarak eklenmeli.");
+assert.match(source,/popularityMatchKeys/,"Popülerlik verisi eşleşme teşhisinde raporlanmalı.");
 assert.match(source,/function countryFromLeague\(/,"Kupon ülke etiketi lig bilgisinden çözülebilmeli.");
 assert.match(source,/function leagueWithoutCountry\(/,"Kupon lig adı ülke önekinden ayrılmalı.");
 const countryFn = source.match(/function countryFromLeague\(league\) \{[\s\S]*?\n\}/)?.[0];

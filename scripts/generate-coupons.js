@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const engine = require("./coupon-engine.js");
 const nesinePopularity = require("./nesine-popularity.js");
+const popularitySignals = require("./popularity-signals.js");
 const DATA = path.join(process.cwd(), "data");
 const { readJson } = require("./performance-storage.js");
 const read = (name, fallback) => readJson(DATA, name, fallback);
@@ -78,7 +79,11 @@ for (const row of snapshots) {
   }
 }
 
-const popularityIndex = nesinePopularity.buildIndex(read("nesine-popularity.json", { matches: [] }));
+const legacyNesinePopularity = read("nesine-popularity.json", { matches: [] });
+const externalPopularity = read("popularity-signals.json", { sources: [] });
+const popularitySources = Array.isArray(externalPopularity.sources) ? externalPopularity.sources.slice() : [];
+popularitySources.push(popularitySignals.fromNesine(legacyNesinePopularity));
+const popularityIndex = popularitySignals.buildIndex({ sources: popularitySources });
 const rawCandidates = engine.collectCandidates([...matchMap.values()], match => {
   return (snapshotsByMatchId.get(String(match.id)) || []).filter(row =>
     row.status === "pending" &&
@@ -101,7 +106,7 @@ const rawCandidates = engine.collectCandidates([...matchMap.values()], match => 
     }
   }));
 });
-const candidates = nesinePopularity.annotateCandidates(rawCandidates, popularityIndex);
+const candidates = popularitySignals.annotateCandidates(rawCandidates, popularityIndex);
 
 const windowRows = snapshots.filter(row => {
   const kickoff = Date.parse(row?.kickoff || "");
@@ -138,7 +143,9 @@ const diagnostic = {
     if (type) counts[type] = (counts[type] || 0) + 1;
     return counts;
   }, {}),
-  nesinePopularityLookupKeys: popularityIndex.size,
+  popularityMatchKeys: popularityIndex.size,
+  popularitySources: popularitySources.map(source => ({ provider: source.provider, updatedAt: source.updatedAt || source.fetchedAt || null, matchCount: Array.isArray(source.matches) ? source.matches.length : 0 })),
+  popularityAnnotatedCandidates: candidates.filter(row => row.popularitySignals?.length).length,
   modelBothHalvesRows: modelRows.filter(row => /both.?halves.?btts|her iki yari/i.test(String(row.marketKey || "") + " " + String(row.market || ""))).map(row => ({
     match: String(row.home || "") + " - " + String(row.away || ""),
     market: row.market, marketKey: row.marketKey, selection: row.selection,
@@ -147,7 +154,8 @@ const diagnostic = {
 };
 diagnostic.candidateDetails = candidates.map(row => ({
   match: row.home + " - " + row.away, market: row.market, selection: row.selection,
-  probability: row.probability, odds: row.odds, expectedValue: row.expectedValue, provider: row.provider
+  probability: row.probability, odds: row.odds, expectedValue: row.expectedValue, provider: row.provider, popularityProviders: row.popularityProviders || 0,
+  popularityPlayedCount: row.popularityPlayedCount || 0, popularityScore: row.popularityScore || 0
 }));
 console.log("TAHMİNSEL KUPON ADAY TEŞHİSİ", JSON.stringify(diagnostic));
 const existingIds = new Set([
