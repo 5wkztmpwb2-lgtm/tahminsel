@@ -68,11 +68,6 @@ jobs:
           node --check scripts/test-bilyoner-market-odds.js
           node --check scripts/test-the-odds-api.js
           node --check scripts/test-nordic-team-normalization.js
-          node --check scripts/bot-decisions.js
-          node --check scripts/bot-engine-v2.js
-          node --check scripts/test-bot-engine-v2.js
-          node --check scripts/test-bot-v2-integration.js
-          node --check scripts/bot-ui.js
           node --check scripts/provider-registry.js
           node --check scripts/mackolik-fixtures.js
           node --check scripts/test-mackolik-fixtures.js
@@ -202,20 +197,20 @@ jobs:
       - name: Mevcut veri havuzunda kupon üretim denemesi
         run: node scripts/generate-coupons.js
 
-      - name: Bot V2 karar motoru testleri
-        run: node scripts/test-bot-engine-v2.js
+      - name: V3 bahis anlamlandırma kuralları
+        run: node scripts/test-bet-market-rules.js
 
-      - name: Bot V2 ana uygulama gölge entegrasyon testleri
-        run: node scripts/test-bot-v2-integration.js
+      - name: V3 tahmin motoru testleri
+        run: node scripts/test-prediction-engine-v3.js
 
-      - name: Bot karar testleri
-        run: node scripts/test-bot-decisions.js
+      - name: V3 arayüz bağdaştırıcısı testleri
+        run: node scripts/test-prediction-engine-v3-ui.js
+
+      - name: V3 ana uygulama entegrasyon testleri
+        run: node scripts/test-v3-app-integration.js
 
       - name: Bot tahmin tekilleştirme testleri
         run: node scripts/test-bot-pick-output.js
-
-      - name: Bot arayüz testleri
-        run: node scripts/test-bot-ui.js
 
       - name: Kupon motoru testleri
         run: node scripts/test-coupon-engine.js
