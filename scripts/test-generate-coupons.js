@@ -35,7 +35,7 @@ assert.match(source,/const dayEnd = Date\.parse\(today \+ "T23:59:59\.999\+03:00
 assert.match(source,/kickoff > now && kickoff <= dayEnd/,"Gelecek günlerin maçları bugünkü kupona eklenmemeli.");
 assert.match(source,/candidatesByDate\.get\(day\)/,"Her kupon aynı günün maçlarından oluşturulmalı.");
 assert.match(source,/generateDailyCoupons\(dayCandidates, day, batchId\)/);
-assert.match(source,/if \(isAfterDailyCreationTime\) \{/,"06:00 öncesinde kupon üretim döngüsü çalışmamalı.");
+assert.match(source,/if \(isNewBatch\) \{/,"Kuponlar 06:00 sonrasında günde yalnızca bir kez üretilmeli.");
 assert.match(source,/dailyGenerationTime: "06:00 Europe\/Istanbul"/);
 assert.match(source,/horizonDays: 1/);
 
