@@ -303,9 +303,9 @@ function evaluate(forecasts, results, options = {}) {
       selectionBreakdown[side] = {
         selection: side === "positive"
           ? (["six_plus_goals", "total_goals_6_plus"].includes(key) ? "6+" :
-            /(?:^|_)(?:corners|shots|fouls|cards|yellow_cards|offsides|saves|throw_ins)_/.test(key) ? "Üst" : "Var")
+            /(?:^|_)(?:goals|corners|shots|fouls|cards|yellow_cards|offsides|saves|throw_ins)_/.test(key) ? "Üst" : "Var")
           : (["six_plus_goals", "total_goals_6_plus"].includes(key) ? "Alt 5.5" :
-            /(?:^|_)(?:corners|shots|fouls|cards|yellow_cards|offsides|saves|throw_ins)_/.test(key) ? "Alt" : "Yok"),
+            /(?:^|_)(?:goals|corners|shots|fouls|cards|yellow_cards|offsides|saves|throw_ins)_/.test(key) ? "Alt" : "Yok"),
         predictions: selected.length,
         correct: selectedHits,
         incorrect: selected.length - selectedHits,
