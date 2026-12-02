@@ -284,7 +284,7 @@ assert.ok(iddaaCollector.includes('hasExistingOddsForMatch(odds.results, match, 
 
 assert.match(iddaaCollector, /return "iddaa_market_" \+ slug\(n\)/, "İddaa bilinmeyen pazarları type\/subtype nedeniyle birleştirilmemeli.");
 assert.ok(html.includes("markets: [...providerMarkets.values()]"), "Sağlayıcı pazarları kendi kaynak kimliğiyle ayrı aktarılmalıdır.");
-assert.match(html, /getOutcomeAnalysis\(market, outcome\)/, "Her bahis seçeneğinde botun yıldızlı yorumu gösterilmeli.");
+assert.match(html, /TahminselPredictionV3UI\.getOutcomeAnalysis\(v3Result, market, outcome\)/, "Her bahis seçeneğinde V3 motorunun yıldızlı yorumu gösterilmeli.");
 assert.match(html, /bot-grade-line/, "Bahis seçeneklerinde yıldız ve karar seviyesi görünmeli.");
 assert.match(html, /grade-green/, "Güçlü seçimler yeşil renkle ayrılmalı.");
 assert.match(html, /grade-black/, "Dengeli seçimler siyah/altın renkle ayrılmalı.");
