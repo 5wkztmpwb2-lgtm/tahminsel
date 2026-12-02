@@ -65,6 +65,45 @@ const lowSample = Engine.estimateMatch({
 assert.equal(lowSample.status, "insufficient_data");
 assert.deepEqual(lowSample.markets, {});
 
+// Ten completed matches are not ten usable half-time samples.
+// The engine must reject a profile with only one recorded half-time result.
+const sparseHalfCoverage = { gf: 10, ga: 10, htFor: 1, htAgainst: 1, secondFor: 1, secondAgainst: 1 };
+const sparseCoverageFixture = {
+  ...fixture,
+  home: {
+    ...fixture.home,
+    last10: { ...fixture.home.last10, coverage: sparseHalfCoverage },
+    venueLast10: { ...fixture.home.venueLast10, coverage: sparseHalfCoverage }
+  },
+  away: {
+    ...fixture.away,
+    last10: { ...fixture.away.last10, coverage: sparseHalfCoverage },
+    venueLast10: { ...fixture.away.venueLast10, coverage: sparseHalfCoverage }
+  }
+};
+const sparseCoverage = Engine.estimateMatch(sparseCoverageFixture);
+assert.equal(sparseCoverage.status, "insufficient_data");
+assert.equal(sparseCoverage.sampleCounts.homeFirstHalf, 1);
+
+// A thin venue sample may fall back to a sufficiently covered overall profile.
+const coveredOverall = { gf: 10, ga: 10, htFor: 8, htAgainst: 8, secondFor: 8, secondAgainst: 8 };
+const thinVenue = { gf: 2, ga: 2, htFor: 2, htAgainst: 2, secondFor: 2, secondAgainst: 2 };
+const coverageFallback = Engine.estimateMatch({
+  ...fixture,
+  home: {
+    ...fixture.home,
+    last10: { ...fixture.home.last10, coverage: coveredOverall },
+    venueLast10: { ...fixture.home.venueLast10, coverage: thinVenue }
+  },
+  away: {
+    ...fixture.away,
+    last10: { ...fixture.away.last10, coverage: coveredOverall },
+    venueLast10: { ...fixture.away.venueLast10, coverage: thinVenue }
+  }
+});
+assert.equal(coverageFallback.status, "estimated");
+assert.equal(coverageFallback.metricCoverage.homeFirstHalfFor, 8);
+
 const noData = Engine.estimateMatch({ homeTeam: "A", awayTeam: "B" });
 assert.equal(noData.status, "insufficient_data");
 
