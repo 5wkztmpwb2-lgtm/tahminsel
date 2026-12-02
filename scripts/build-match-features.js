@@ -185,11 +185,16 @@ function summarize(records, sampleSize) {
   for (const field of AVERAGE_FIELDS) averages[field] = average(selected.map(row => row[field]));
   for (const field of RATE_FIELDS) rates[field] = rate(selected.map(row => row[field]));
   const points = selected.map(row => row.points).filter(value => value !== null);
+  const coverage = Object.fromEntries(AVERAGE_FIELDS.map(field => [
+    field,
+    selected.filter(row => row[field] !== null).length
+  ]));
   return {
     matches: selected.length,
     averagePoints: average(points),
     averages,
     rates,
+    coverage,
     goalCoverage: selected.length ? Number((Math.min(
       ...["gf", "ga", "htFor", "htAgainst", "secondFor", "secondAgainst"]
         .map(field => selected.filter(row => row[field] !== null).length)
