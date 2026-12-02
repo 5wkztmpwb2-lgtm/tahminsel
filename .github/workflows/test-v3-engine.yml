@@ -1,0 +1,23 @@
+name: V3 Prediction Engine Tests
+
+on:
+  push:
+    branches:
+      - feature/tahminsel-v3-clean-engine
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "scripts/prediction-engine-v3.js"
+      - "scripts/test-prediction-engine-v3.js"
+      - ".github/workflows/test-v3-engine.yml"
+
+jobs:
+  v3-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/test-prediction-engine-v3.js
