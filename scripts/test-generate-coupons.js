@@ -31,11 +31,13 @@ const leagueFn = source.match(/function leagueWithoutCountry\(league, country\) 
 assert.equal(vm.runInNewContext("(" + countryFn + ")")("İspanya · La Liga"), "İspanya");
 assert.equal(vm.runInNewContext("(" + leagueFn + ")")("İspanya · La Liga", "İspanya"), "La Liga");
 assert.match(source,/for \(const collection of \[store\.coupons, store\.archive\]\)/,"Hazır ve arşiv kuponlarının eksik ülke metadatası seçimleri değiştirmeden tamamlanmalı.");
-assert.match(source,/7 \* 24 \* 60 \* 60 \* 1000/,"Kuponlar sadece bugüne değil, sonraki yedi günlük fikstür penceresine de hazırlanmalı.");
+assert.match(source,/const dayEnd = Date\.parse\(today \+ "T23:59:59\.999\+03:00"\)/,"Günlük kupon yalnızca Türkiye saatine göre bugünün maçlarından hazırlanmalı.");
+assert.match(source,/kickoff > now && kickoff <= dayEnd/,"Gelecek günlerin maçları bugünkü kupona eklenmemeli.");
 assert.match(source,/candidatesByDate\.get\(day\)/,"Her kupon aynı günün maçlarından oluşturulmalı.");
 assert.match(source,/generateDailyCoupons\(dayCandidates, day, batchId\)/);
 assert.match(source,/if \(isAfterDailyCreationTime\) \{/,"06:00 öncesinde kupon üretim döngüsü çalışmamalı.");
 assert.match(source,/dailyGenerationTime: "06:00 Europe\/Istanbul"/);
+assert.match(source,/horizonDays: 1/);
 
 
 assert.match(source,/archivePreviousMonths/);
