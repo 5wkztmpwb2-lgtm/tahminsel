@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T21:18:51.220Z",
+  "generatedAt": "2026-12-02T21:21:18.720Z",
   "overallStatus": "warning",
   "freshness": [
     {
@@ -9,31 +9,31 @@
       "updatedAt": "2026-12-02T19:49:22.948Z",
       "maxAgeHours": 12,
       "status": "success",
-      "ageMinutes": 89
+      "ageMinutes": 92
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-02T20:46:36.019Z",
+      "updatedAt": "2026-12-02T21:19:23.914Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 32
+      "ageMinutes": 2
     },
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-02T20:46:45.516Z",
+      "updatedAt": "2026-12-02T21:19:43.037Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 32
+      "ageMinutes": 2
     },
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-02T20:46:49.669Z",
+      "updatedAt": "2026-12-02T21:19:46.924Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 32
+      "ageMinutes": 2
     }
   ],
   "sources": [
@@ -54,16 +54,40 @@
   ],
   "operations": [
     {
-      "id": 46972914177,
+      "id": 46973373365,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-02T21:21:03Z",
+      "updatedAt": "2026-12-02T21:21:11Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46973373365"
+    },
+    {
+      "id": 46973301728,
+      "name": "Tahminsel Otomatik Veri Güncelleme",
+      "label": "Maç verileri ve arşiv",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-02T21:20:40Z",
+      "updatedAt": "2026-12-02T21:21:08Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46973301728"
+    },
+    {
+      "id": 46973300346,
       "name": "Tahminsel Otomatik Testler",
       "label": "Otomatik testler",
       "branch": "main",
       "event": "push",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-02T21:18:31Z",
-      "updatedAt": "2026-12-02T21:18:35Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46972914177"
+      "createdAt": "2026-12-02T21:20:39Z",
+      "updatedAt": "2026-12-02T21:20:43Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46973300346"
     },
     {
       "id": 46972914132,
@@ -71,10 +95,10 @@
       "label": "Bot tahminleri ve sonuçları",
       "branch": "main",
       "event": "push",
-      "status": "pending",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-12-02T21:18:31Z",
-      "updatedAt": "2026-12-02T21:18:32Z",
+      "updatedAt": "2026-12-02T21:21:05Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46972914132"
     },
     {
@@ -83,23 +107,11 @@
       "label": "Bahis oranları",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-12-02T21:18:31Z",
-      "updatedAt": "2026-12-02T21:18:35Z",
+      "updatedAt": "2026-12-02T21:20:08Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46972914034"
-    },
-    {
-      "id": 46972912051,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-02T21:18:30Z",
-      "updatedAt": "2026-12-02T21:18:36Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46972912051"
     },
     {
       "id": 46966680708,
@@ -148,19 +160,7 @@
       "createdAt": "2026-12-02T19:52:15Z",
       "updatedAt": "2026-12-02T19:53:13Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46956896058"
-    },
-    {
-      "id": 46956192282,
-      "name": "Tahminsel Otomatik Veri Güncelleme",
-      "label": "Maç verileri ve arşiv",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-02T19:48:34Z",
-      "updatedAt": "2026-12-02T19:52:10Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/46956192282"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T19:49:22.948Z\",\"success\"],[\"odds\",\"2026-12-02T20:46:36.019Z\",\"success\"],[\"bot\",\"2026-12-02T20:46:45.516Z\",\"success\"],[\"coupons\",\"2026-12-02T20:46:49.669Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T19:50:16.556Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T19:49:22.948Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46972914177,\"in_progress\",null,\"2026-12-02T21:18:35Z\"],[46972914132,\"pending\",null,\"2026-12-02T21:18:32Z\"],[46972914034,\"in_progress\",null,\"2026-12-02T21:18:35Z\"],[46972912051,\"in_progress\",null,\"2026-12-02T21:18:36Z\"],[46966680708,\"completed\",\"success\",\"2026-12-02T20:44:56Z\"],[46965766532,\"completed\",\"failure\",\"2026-12-02T20:40:16Z\"],[46963065950,\"completed\",\"success\",\"2026-12-02T20:25:30Z\"],[46956896058,\"completed\",\"success\",\"2026-12-02T19:53:13Z\"],[46956192282,\"completed\",\"success\",\"2026-12-02T19:52:10Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T19:49:22.948Z\",\"success\"],[\"odds\",\"2026-12-02T21:19:23.914Z\",\"success\"],[\"bot\",\"2026-12-02T21:19:43.037Z\",\"success\"],[\"coupons\",\"2026-12-02T21:19:46.924Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T19:50:16.556Z\",\"1053 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T19:49:22.948Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[46973373365,\"in_progress\",null,\"2026-12-02T21:21:11Z\"],[46973301728,\"in_progress\",null,\"2026-12-02T21:21:08Z\"],[46973300346,\"in_progress\",null,\"2026-12-02T21:20:43Z\"],[46972914132,\"completed\",\"success\",\"2026-12-02T21:21:05Z\"],[46972914034,\"completed\",\"success\",\"2026-12-02T21:20:08Z\"],[46966680708,\"completed\",\"success\",\"2026-12-02T20:44:56Z\"],[46965766532,\"completed\",\"failure\",\"2026-12-02T20:40:16Z\"],[46963065950,\"completed\",\"success\",\"2026-12-02T20:25:30Z\"],[46956896058,\"completed\",\"success\",\"2026-12-02T19:53:13Z\"]]}"
 }
