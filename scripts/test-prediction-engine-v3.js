@@ -133,7 +133,7 @@ assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "shots_on_target").outc
 // Her pazarın örnek sayısı yalnızca kendi istatistik alanının kapsamasını izlemeli.
 const sparseStatsRows = rows.filter(row => !row.kickoff).map((row, index) => {
   const copy = { ...row };
-  if (index % 2 === 0) {
+  if (index % 4 === 0 || index % 4 === 1) {
     copy.home_target = null;
     copy.away_target = null;
     copy.home_red = null;
