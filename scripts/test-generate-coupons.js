@@ -48,6 +48,11 @@ const dailyCandidates = Array.from({length:5},(_,i)=>({
   sourceProvider:"Nesine"
 }));
 const dayOneCoupons=engine.generateDailyCoupons(dailyCandidates,"2026-12-01");
+const expandedSystemCoupons=engine.generateDailyCoupons(dailyCandidates,"2026-12-01","b-five");
+assert.equal(expandedSystemCoupons.length,5,"Yeterli maç ve sistem seçeneği varsa günlük kupon sayısı beşe tamamlanmalı.");
+assert.ok(new Set(expandedSystemCoupons.map(item=>item.system.join("-"))).size>=3,"Ek kuponlar farklı sistem kombinasyonları içermeli.");
+assert.ok(expandedSystemCoupons.every(item=>item.stakeAmount===1000&&item.played),"Ek sistem kuponları da 1.000 TL simülasyonla oynanmış sayılmalı.");
+
 const dayTwoCoupons=engine.generateDailyCoupons(dailyCandidates.map(item=>({...item,matchId:item.matchId.replace("day-one","day-two")})),"2026-12-02");
 assert.ok(dayOneCoupons.length>0);
 assert.ok(dayTwoCoupons.length>0);
