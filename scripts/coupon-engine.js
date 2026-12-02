@@ -133,6 +133,9 @@
         if (p === null || !Number.isFinite(odds) || odds <= 1 || p * odds <= 1) continue;
         const provider = decision.sourceProvider || decision.bookmaker || "";
         if (!PROVIDER_ORDER.some(name => normalize(provider).includes(name))) continue;
+        const modelBothHalvesMarket = /model both halves btts/.test(normalize(
+          decision.market_key || decision.marketKey || decision.pick?.market_key || ""
+        ));
         candidates.push({
           matchId: String(match.id),
           home: String(match.home),
