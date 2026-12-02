@@ -124,6 +124,8 @@ const baseline = buildLeagueBaseline(latest.stats_history["league-a"], dateValue
 assert.equal(baseline.matches, 2);
 assert.equal(baseline.averages.totalGoals, 4);
 assert.equal(baseline.averages.totalCorners, 11);
+assert.equal(baseline.averages.totalCornersFirstHalf, 7);
+assert.equal(baseline.averages.totalCornersSecondHalf, 6);
 assert.equal(baseline.averages.totalShots, 22);
 assert.equal(baseline.averages.totalShotsOnTarget, 8);
 assert.equal(baseline.averages.totalFouls, 25);
