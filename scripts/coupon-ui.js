@@ -140,7 +140,7 @@
     const maxBar = Math.max(1,...chartRows.map(item=>Math.abs(item.net)));
     $("rightTitle").textContent = "KUPON MERKEZİ";
     let html = '<section class="detail"><button class="back" onclick="closeCoupons()">← Maçlara dön</button>';
-    html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kuponları yalnızca Tahminsel botu oluşturur. Günlük kuponlar her sabah 06:00'da (Türkiye saati) hazırlanır; önceki günün hazır kuponları geçmişe alınır. Her kupon otomatik 1.000 TL simülasyon bahsiyle kaydedilir. Manuel para veya geri dönüş girişi gerekmez.</div>';
+    html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kuponları yalnızca Tahminsel botu oluşturur. Günlük kuponlar her sabah 06:00 itibarıyla (Türkiye saati) hazırlanır; önceki günün hazır kuponları geçmişe alınır. Her kupon otomatik 1.000 TL simülasyon bahsiyle kaydedilir. Manuel para veya geri dönüş girişi gerekmez.</div>';
     html += '<div class="coupon-summary">';
     html += '<div class="coupon-stat"><small>HAZIR KUPON</small><strong>'+ready.length+'</strong></div>';
     html += '<div class="coupon-stat"><small>SONUÇLANAN</small><strong>'+settled.length+'</strong></div>';
