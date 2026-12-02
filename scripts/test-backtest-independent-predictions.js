@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { historicalDataset, runHistoricalBacktest } = require("./backtest-independent-predictions.js");
+const { historicalDataset, eventActual, runHistoricalBacktest } = require("./backtest-independent-predictions.js");
 const { buildFeatures } = require("./build-match-features.js");
 
 const rows = [
@@ -33,6 +33,11 @@ const latest = { stats_history: { "test-league": rows } };
 const dataset = historicalDataset(latest, { matches: [] });
 assert.equal(dataset.fixtures.length, rows.length);
 assert.ok(dataset.results.every(row => row.status === "finished"));
+const missingHalfResult = { homeGoals: 2, awayGoals: 1, htHomeGoals: null, htAwayGoals: null };
+assert.equal(eventActual("btts", missingHalfResult), true);
+assert.equal(eventActual("total_goals_over_25", missingHalfResult), true);
+assert.equal(eventActual("first_half_total_goals_over_05", missingHalfResult), null);
+assert.equal(eventActual("second_half_total_goals_over_05", missingHalfResult), null);
 assert.equal(dataset.results[0].homeCorners1H, 4);
 assert.equal(dataset.results[0].awayCorners1H, 2);
 const cornerFeatures = buildFeatures({
