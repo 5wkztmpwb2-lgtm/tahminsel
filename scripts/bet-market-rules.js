@@ -23,6 +23,15 @@
     {key:"alternate_totals_h2",name:"Alternatif İkinci Yarı Gol",type:"total",meaning:"İkinci yarı toplam golünün seçilen çizgiyle karşılaştırılması."},
     {key:"alternate_totals_corners",name:"Toplam Korner",type:"total",meaning:"Maç boyunca kullanılan toplam korner sayısının çizgiyle karşılaştırılması."},
     {key:"alternate_totals_cards",name:"Toplam Kart",type:"total",meaning:"Bahis sağlayıcısının kart puanlama kuralına göre maç kart toplamının çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_yellow_cards",name:"Toplam Sarı Kart",type:"total",meaning:"Maç boyunca gösterilen sarı kart sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_red_cards",name:"Toplam Kırmızı Kart",type:"total",meaning:"Maç boyunca gösterilen kırmızı kart sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_shots",name:"Toplam Şut",type:"total",meaning:"İki takımın toplam şut sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_shots_on_target",name:"Toplam İsabetli Şut",type:"total",meaning:"İki takımın toplam isabetli şut sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_fouls",name:"Toplam Faul",type:"total",meaning:"İki takımın toplam faul sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_offsides",name:"Toplam Ofsayt",type:"total",meaning:"İki takımın toplam ofsayt sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_throw_ins",name:"Toplam Taç Atışı",type:"total",meaning:"İki takımın toplam taç atışı sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_goal_kicks",name:"Toplam Aut Atışı",type:"total",meaning:"İki takımın toplam kale vuruşu sayısının belirtilen çizgiyle karşılaştırılması."},
+    {key:"alternate_totals_saves",name:"Toplam Kaleci Kurtarışı",type:"total",meaning:"İki takım kalecilerinin toplam kurtarış sayısının belirtilen çizgiyle karşılaştırılması."},
     {key:"correct_score",name:"Maç Sonu Doğru Skor",type:"score",meaning:"Normal süre sonunda iki takımın gol sayısının tam olarak tahmin edilmesi."},
     {key:"correct_score_h1",name:"İlk Yarı Doğru Skor",type:"score",meaning:"İlk yarı sonunda iki takımın gol sayısının tam olarak tahmin edilmesi."},
     {key:"first_half_result_btts",name:"İlk Yarı Sonucu ve Karşılıklı Gol",type:"firstHalfCombo",meaning:"İlk yarı sonucu ve ilk yarıda iki takımın da gol atması/atmaması birlikte değerlendirilir."},
@@ -43,6 +52,11 @@
     "totals_h2":["totals_h2","alternate_totals_h2"],"alternate_totals":["alternate_totals"],
     "alternate_totals_h1":["alternate_totals_h1"],"alternate_totals_h2":["alternate_totals_h2"],
     "alternate_totals_corners":["alternate_totals_corners"],"alternate_totals_cards":["alternate_totals_cards"],
+    "alternate_totals_yellow_cards":["alternate_totals_yellow_cards"],"alternate_totals_red_cards":["alternate_totals_red_cards"],
+    "alternate_totals_shots":["alternate_totals_shots"],"alternate_totals_shots_on_target":["alternate_totals_shots_on_target"],
+    "alternate_totals_fouls":["alternate_totals_fouls"],"alternate_totals_offsides":["alternate_totals_offsides"],
+    "alternate_totals_throw_ins":["alternate_totals_throw_ins"],"alternate_totals_goal_kicks":["alternate_totals_goal_kicks"],
+    "alternate_totals_saves":["alternate_totals_saves"],
     "correct_score":["correct_score"],"correct_score_h1":["correct_score_h1"],
     "both_halves_btts":["both_halves_btts"],"first_half_result_btts":["first_half_result_btts"],
     "first_half_home_goal":["first_half_home_goal","first_half_goal_home","first_half_goal_yes_home"],
@@ -179,6 +193,15 @@
     if(/deplasman gol|dep\.? gol/.test(name))return DEFINITIONS.find(x=>x.key==="away_team_total_goals");
     if(/1\.y gol|1\. yari gol|ilk yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
     if(/2\.y gol|2\. yari gol|ikinci yari gol/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
+    if(/isabetli sut|shots on target|shots on goal/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_shots_on_target");
+    if(/sut|shots/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_shots");
+    if(/faul|foul/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_fouls");
+    if(/ofsayt|offside/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_offsides");
+    if(/tac atisi|tac|throw in/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_throw_ins");
+    if(/aut atisi|kale vurusu|goal kick/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_goal_kicks");
+    if(/kurtaris|save/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_saves");
+    if(/sari kart|yellow card/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_yellow_cards");
+    if(/kirmizi kart|red card/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_red_cards");
     if(/korner/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_corners");
     if(/kart/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_cards");
     if(/toplam gol|alternatif toplam gol|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");

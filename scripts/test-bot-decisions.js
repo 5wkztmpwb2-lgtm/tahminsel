@@ -767,6 +767,20 @@ assert.equal(BetRules.normalizeSelection("Manchester City ve Var", "firstHalfCom
 assert.equal(BetRules.normalizeSelection("Bilinmeyen Takım ve Var", "firstHalfCombo", match), null,
   "Eşleşmeyen takım adı tahmine dönüştürülmemeli.");
 assert.equal(BetRules.identifyMarket({key:"nesine_market_6",name:"En Çok Gol"})?.key, "most_goals_half");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals_offsides",name:"Toplam Ofsayt"})?.key,"alternate_totals_offsides");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals_throw_ins",name:"Toplam Taç Atışı"})?.key,"alternate_totals_throw_ins");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals_goal_kicks",name:"Aut Atışları"})?.key,"alternate_totals_goal_kicks");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals_shots_on_target",name:"İsabetli Şut"})?.key,"alternate_totals_shots_on_target");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals_shots",name:"Toplam Şut"})?.key,"alternate_totals_shots");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals_fouls",name:"Toplam Faul"})?.key,"alternate_totals_fouls");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals_saves",name:"Kaleci Kurtarışları"})?.key,"alternate_totals_saves");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals_yellow_cards",name:"Toplam Sarı Kart"})?.key,"alternate_totals_yellow_cards");
+assert.equal(BetRules.identifyMarket({key:"alternate_totals_red_cards",name:"Toplam Kırmızı Kart"})?.key,"alternate_totals_red_cards");
+for (const key of ["alternate_totals_offsides","alternate_totals_throw_ins","alternate_totals_goal_kicks","alternate_totals_shots_on_target","alternate_totals_shots","alternate_totals_fouls","alternate_totals_saves","alternate_totals_yellow_cards","alternate_totals_red_cards"]) {
+  const rule=BetRules.identifyMarket({key});
+  assert.equal(rule?.type,"total","İstatistik bahisleri alt/üst pazarı olarak tanımlanmalı: "+key);
+  assert.equal(BetRules.validateOutcomes(rule,[{name:"Over"},{name:"Under"}]),true,"Alt/üst seçimleri doğrulanmalı: "+key);
+}
 assert.equal(BetRules.normalizeSelection("1.Y", "halfComparison", match), "first");
 assert.equal(BetRules.normalizeSelection("2.Y", "halfComparison", match), "second");
 assert.equal(BetRules.normalizeSelection("Eşit", "halfComparison", match), "tie");
