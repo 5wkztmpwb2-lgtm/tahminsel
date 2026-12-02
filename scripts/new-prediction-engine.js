@@ -1,6 +1,6 @@
 "use strict";
 
-// Tahminsel bağımsız gol olasılığı motoru.
+// Tahminsel bağımsız çoklu-pazar olasılık motoru.
 // Salt-okunur girdi: data/match-features.json. Mevcut bot/veri hatlarına bağlanmaz.
 
 const VERSION = "0.1.0-shadow";
@@ -10,7 +10,17 @@ const MARKETS = [
   "both_halves_btts",
   "home_scores_h1",
   "away_scores_h1",
-  "total_goals_6_plus"
+  "total_goals_6_plus",
+  "total_corners_9_plus",
+  "total_corners_10_plus",
+  "total_yellow_cards_4_plus",
+  "total_yellow_cards_5_plus",
+  "total_red_cards_1_plus",
+  "total_shots_20_plus",
+  "total_shots_22_plus",
+  "total_shots_on_target_8_plus",
+  "total_fouls_23_plus",
+  "total_fouls_25_plus"
 ];
 
 function finite(value) {
@@ -94,7 +104,7 @@ function teamVenueProfile(team, venue) {
   return general || specific || null;
 }
 
-function expectedRate(forRate, againstRate, baseline, forSamples, againstSamples) {
+function expectedRate(forRate, againstRate, baseline, forSamples, againstSamples, maxRate = 4.5) {
   const attack = blendObserved(forRate, baseline, forSamples);
   const defense = blendObserved(againstRate, baseline, againstSamples);
   if (attack === null && defense === null) return null;
@@ -102,9 +112,9 @@ function expectedRate(forRate, againstRate, baseline, forSamples, againstSamples
   if (defense === null) return attack;
   // Baseline çevresindeki hücum ve savunma güçlerini birleştir.
   if (baseline !== null && baseline > 0) {
-    return clamp(Math.sqrt(attack * defense), 0.03, 4.5);
+    return clamp(Math.sqrt(attack * defense), 0.03, maxRate);
   }
-  return clamp((attack + defense) / 2, 0.03, 4.5);
+  return clamp((attack + defense) / 2, 0.03, maxRate);
 }
 
 function estimateMatch(features) {
@@ -180,46 +190,125 @@ function estimateMatch(features) {
     sampleCount(homeVenue),
     sampleCount(awayVenue)
   );
-  if (
-    required.some(value => value === null) ||
-    observations.some(item => item.value === null || item.samples < 3) ||
-    !Number.isFinite(minSamples) || minSamples < 5
-  ) {
+  const goalReady = !required.some(value => value === null) &&
+    !observations.some(item => item.value === null || item.samples < 3) &&
+    Number.isFinite(minSamples) && minSamples >= 5;
+
+  const markets = {};
+  let expectedGoals = null;
+  let expectedStats = {};
+  if (goalReady) {
+    const fullMatrix = jointMatrix(homeFull, awayFull, 12);
+    const firstMatrix = jointMatrix(homeFirst, awayFirst, 8);
+    const secondMatrix = jointMatrix(homeSecond, awaySecond, 8);
+    const pHomeFirst = sumWhere(firstMatrix, h => h > 0);
+    const pAwayFirst = sumWhere(firstMatrix, (_, a) => a > 0);
+    const pBttsFirst = sumWhere(firstMatrix, (h, a) => h > 0 && a > 0);
+    const pBttsSecond = sumWhere(secondMatrix, (h, a) => h > 0 && a > 0);
+    markets.btts_h1 = pBttsFirst;
+    markets.btts_h2 = pBttsSecond;
+    markets.both_halves_btts = pBttsFirst * pBttsSecond;
+    markets.home_scores_h1 = pHomeFirst;
+    markets.away_scores_h1 = pAwayFirst;
+    markets.total_goals_6_plus = sumWhere(fullMatrix, (h, a) => h + a >= 6);
+    expectedGoals = {
+      home: Number(homeFull.toFixed(4)),
+      away: Number(awayFull.toFixed(4)),
+      firstHalfHome: Number(homeFirst.toFixed(4)),
+      firstHalfAway: Number(awayFirst.toFixed(4)),
+      secondHalfHome: Number(homeSecond.toFixed(4)),
+      secondHalfAway: Number(awaySecond.toFixed(4))
+    };
+  }
+
+  function expectedCountPair(homeField, awayAgainstField, awayField, homeAgainstField, leagueTotal) {
+    const homeFor = metricObservation(features.home, "home", homeField);
+    const awayAgainst = metricObservation(features.away, "away", awayAgainstField);
+    const awayFor = metricObservation(features.away, "away", awayField);
+    const homeAgainst = metricObservation(features.home, "home", homeAgainstField);
+    const evidence = [homeFor, awayAgainst, awayFor, homeAgainst];
+    if (evidence.some(item => item.value === null || item.samples < 3)) return null;
+    const perTeamBaseline = finite(leagueTotal) === null ? null : finite(leagueTotal) / 2;
+    const homeExpected = expectedRate(
+      homeFor.value, awayAgainst.value, perTeamBaseline,
+      homeFor.samples, awayAgainst.samples, 50
+    );
+    const awayExpected = expectedRate(
+      awayFor.value, homeAgainst.value, perTeamBaseline,
+      awayFor.samples, homeAgainst.samples, 50
+    );
+    return homeExpected === null || awayExpected === null
+      ? null
+      : { home: homeExpected, away: awayExpected, coverage: evidence.map(item => item.samples) };
+  }
+
+  const countMarkets = [
+    {
+      fields: ["cornersFor", "cornersAgainst", "cornersFor", "cornersAgainst"],
+      baseline: league.totalCorners,
+      outputs: [["total_corners_9_plus", 9], ["total_corners_10_plus", 10]],
+      stat: "corners"
+    },
+    {
+      fields: ["yellow", "yellowAgainst", "yellow", "yellowAgainst"],
+      baseline: league.totalYellowCards,
+      outputs: [["total_yellow_cards_4_plus", 4], ["total_yellow_cards_5_plus", 5]],
+      stat: "yellowCards"
+    },
+    {
+      fields: ["red", "redAgainst", "red", "redAgainst"],
+      baseline: league.totalRedCards,
+      outputs: [["total_red_cards_1_plus", 1]],
+      stat: "redCards"
+    },
+    {
+      fields: ["shotsFor", "shotsAgainst", "shotsFor", "shotsAgainst"],
+      baseline: league.totalShots,
+      outputs: [["total_shots_20_plus", 20], ["total_shots_22_plus", 22]],
+      stat: "shots"
+    },
+    {
+      fields: ["targetFor", "targetAgainst", "targetFor", "targetAgainst"],
+      baseline: league.totalShotsOnTarget,
+      outputs: [["total_shots_on_target_8_plus", 8]],
+      stat: "shotsOnTarget"
+    },
+    {
+      fields: ["foulsFor", "foulsAgainst", "foulsFor", "foulsAgainst"],
+      baseline: league.totalFouls,
+      outputs: [["total_fouls_23_plus", 23], ["total_fouls_25_plus", 25]],
+      stat: "fouls"
+    }
+  ];
+  for (const definition of countMarkets) {
+    const pair = expectedCountPair(...definition.fields, definition.baseline);
+    if (!pair) continue;
+    const matrix = jointMatrix(pair.home, pair.away, 50);
+    expectedStats[definition.stat] = {
+      home: Number(pair.home.toFixed(3)),
+      away: Number(pair.away.toFixed(3)),
+      coverage: pair.coverage
+    };
+    for (const [key, threshold] of definition.outputs) {
+      markets[key] = sumWhere(matrix, (homeCount, awayCount) =>
+        homeCount + awayCount >= threshold
+      );
+    }
+  }
+
+  if (!Object.keys(markets).length) {
     return {
       status: "insufficient_data",
-      reason: "Gol ve devre istatistikleri için yeterli ve doğrulanmış örnek yok",
+      reason: "Tahmin üretilebilecek pazar için yeterli ve doğrulanmış geçmiş istatistik yok",
       sampleCounts: {
         homeLast10: sampleCount(homeAll),
         awayLast10: sampleCount(awayAll),
         homeVenue: sampleCount(homeVenue),
-        awayVenue: sampleCount(awayVenue),
-        homeFirstHalf: Math.min(homeHTFor.samples, homeHTAgainst.samples),
-        awayFirstHalf: Math.min(awayHTFor.samples, awayHTAgainst.samples),
-        homeSecondHalf: Math.min(homeSecondFor.samples, homeSecondAgainst.samples),
-        awaySecondHalf: Math.min(awaySecondFor.samples, awaySecondAgainst.samples)
+        awayVenue: sampleCount(awayVenue)
       },
       markets: {}
     };
   }
-
-  const fullMatrix = jointMatrix(homeFull, awayFull, 12);
-  const firstMatrix = jointMatrix(homeFirst, awayFirst, 8);
-  const secondMatrix = jointMatrix(homeSecond, awaySecond, 8);
-
-  const pHomeFirst = sumWhere(firstMatrix, (h) => h > 0);
-  const pAwayFirst = sumWhere(firstMatrix, (_, a) => a > 0);
-  const pBttsFirst = sumWhere(firstMatrix, (h, a) => h > 0 && a > 0);
-  const pBttsSecond = sumWhere(secondMatrix, (h, a) => h > 0 && a > 0);
-  const pSixPlus = sumWhere(fullMatrix, (h, a) => h + a >= 6);
-
-  const markets = {
-    btts_h1: pBttsFirst,
-    btts_h2: pBttsSecond,
-    both_halves_btts: pBttsFirst * pBttsSecond,
-    home_scores_h1: pHomeFirst,
-    away_scores_h1: pAwayFirst,
-    total_goals_6_plus: pSixPlus
-  };
 
   return {
     status: "estimated",
@@ -250,14 +339,8 @@ function estimateMatch(features) {
       awaySecondHalfFor: awaySecondFor.samples,
       awaySecondHalfAgainst: awaySecondAgainst.samples
     },
-    expectedGoals: {
-      home: Number(homeFull.toFixed(4)),
-      away: Number(awayFull.toFixed(4)),
-      firstHalfHome: Number(homeFirst.toFixed(4)),
-      firstHalfAway: Number(awayFirst.toFixed(4)),
-      secondHalfHome: Number(homeSecond.toFixed(4)),
-      secondHalfAway: Number(awaySecond.toFixed(4))
-    },
+    expectedGoals,
+    expectedStats,
     markets: Object.fromEntries(Object.entries(markets).map(([key, value]) => [
       key, Number((clamp(value, 0, 1) * 100).toFixed(2))
     ])),
@@ -275,7 +358,7 @@ function run(featuresDocument) {
     if (result.status === "estimated") estimated++;
   }
   return {
-    engine: "Tahminsel Independent Goal Engine",
+    engine: "Tahminsel Independent Multi-Market Engine",
     version: VERSION,
     generatedAt: new Date().toISOString(),
     sourceFeatureGeneratedAt: featuresDocument?.generatedAt || null,
