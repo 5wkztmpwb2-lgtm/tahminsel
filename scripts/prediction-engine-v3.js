@@ -118,7 +118,7 @@
     const name = norm(market.name || market.category);
     const source = key + " " + name;
     if (/player|oyuncu|scorer|assist|gol atan oyuncu|kart gorur/.test(source)) return "Oyuncu/Özel";
-    if (/corner|korner|card|kart|booking/.test(source)) return "Korner/Kart";
+    if (/corner|korner|card|kart|booking|shot|sut|foul|faul|offside|ofsayt|throw|tac|goal kick|aut/.test(source)) return "Korner/Kart";
     if (/correct score|dogru skor|score|skor/.test(source)) return "Skor";
     if (/first half home goal|first half away goal|ilk yari ev sahibi gol|ilk yari deplasman gol/.test(source)) return "Goller";
     if (/team|takim|home team|away team|ev sahibi|deplasman/.test(source)) return "Takım";
