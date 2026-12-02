@@ -70,9 +70,11 @@ function noVigProbabilities(outcomes) {
     const odds = finite(item.odds ?? item.price);
     return odds !== null && odds > 1 ? 1 / odds : null;
   });
-  const total = raw.reduce((sum, value) => sum + (value || 0), 0);
-  if (!total) return raw.map(() => null);
-  return raw.map(value => value === null ? null : value / total);
+  // A partial result set cannot be de-margined safely.
+  if (!raw.length || raw.some(value => value === null)) return raw.map(() => null);
+  const total = raw.reduce((sum, value) => sum + value, 0);
+  if (!Number.isFinite(total) || total <= 0) return raw.map(() => null);
+  return raw.map(value => value / total);
 }
 
 function confidenceScore({ probabilityValue, edgePct, samples, ageHours, hasMarket }) {
@@ -94,6 +96,13 @@ function analyzeMarketV2(market, options = {}) {
   const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
   if (!outcomes.length) return [];
 
+  // Unknown or incomplete markets are never eligible for automatic V2 decisions.
+  const rule = BetRules.identifyMarket({
+    key: market.market_key || market.marketKey || market.key,
+    name: market.name || market.market || market.category
+  });
+  if (!rule || !BetRules.validateOutcomes(rule, outcomes, match)) return [];
+
   const samples = Math.max(0, finite(market.samples) || 0);
   const ageHours = oddsAgeHours(market.updatedAt || market.updated_at, now);
   const oddsAreFresh = ageHours !== null && ageHours <= config.maxOddsAgeHours;
@@ -102,8 +111,11 @@ function analyzeMarketV2(market, options = {}) {
     item.model_probability ?? item.modelProbability ?? item.probability
   ));
   const validModelTotal = validModel.reduce((sum, value) => sum + (value || 0), 0);
+  // Do not normalize an incomplete/partial model distribution into false certainty.
+  const modelDistributionComplete = validModel.every(value => value !== null) &&
+    validModelTotal >= 0.98 && validModelTotal <= 1.02;
   const normalizedModel = validModel.map(value =>
-    value === null || validModelTotal <= 0 ? null : value / validModelTotal
+    value === null || !modelDistributionComplete ? null : value / validModelTotal
   );
   const modelWeight = validModelTotal > 0
     ? Math.min(config.maxModelWeight, samples / (samples + config.minSamplesForFullWeight) * config.maxModelWeight)
@@ -154,6 +166,7 @@ function analyzeMarketV2(market, options = {}) {
 
     return {
       marketKey: market.market_key || market.marketKey || market.key || null,
+      marketRule: rule.key,
       marketName: market.name || market.category || "Tanımsız pazar",
       category: market.category || "Diğer",
       line: finite(market.point ?? market.line),
