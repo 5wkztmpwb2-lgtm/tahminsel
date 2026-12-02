@@ -102,8 +102,8 @@
     if (/corner|korner|card|kart|booking/.test(source)) return "Korner/Kart";
     if (/correct score|dogru skor|score|skor/.test(source)) return "Skor";
     if (/team|takim|home team|away team|ev sahibi|deplasman/.test(source)) return "Takım";
-    if (/btts|both teams|karsilikli gol|gol/.test(source)) return "Goller";
-    if (/over|under|total|alt ust|alt/ .test(source)) return "Alt Üst";
+    if (/over|under|total|totals|alt ust|alt/.test(source)) return "Alt Üst";
+    if (/btts|both teams|karsilikli gol|first goal|ilk gol|gol/.test(source)) return "Goller";
     if (/h2h|winner|match result|result|taraf|double chance|handicap|iy ms/.test(source)) return "Taraf";
     return "Genel";
   }
