@@ -198,8 +198,9 @@ assert.ok(botOverviewStart >= 0 && botOverviewEnd > botOverviewStart, "Bot terci
 const botOverviewMarkup = html.slice(botOverviewStart, botOverviewEnd);
 assert.match(botOverviewMarkup, /BOTUN SON SEÇİMİ/, "Bot ekranında her pazar için son seçim etiketi gösterilmeli.");
 assert.doesNotMatch(html, /visibleMarkets\.forEach\(market =>/, "Bot sekmesi seçimsiz sağlayıcı pazarlarını listeye eklememeli.");
-assert.match(html, /\.filter\(decision => decision\.pick && decision\.pick\.selection\)/, "Bot yalnızca gerçek seçim ürettiği pazarları göstermeli.");
-assert.match(html, /decisions: botMarketRows\.filter/, "Bot sekmesinde yalnızca seçim üretilen pazarlar listelenmeli.");
+assert.match(html, /TahminselPredictionV3UI\.buildDecisionGroups\(v3Result\)/, "Bot tercih grupları V3 pazar kategorilerinden oluşturulmalı.");
+const v3UiSource = fs.readFileSync("scripts/prediction-engine-v3-ui.js", "utf8");
+assert.match(v3UiSource, /filter\(outcome => outcome\.actionable\)/, "Bot tercih ekranı yalnızca V3 değer adaylarını göstermeli.");
 assert.doesNotMatch(botOverviewMarkup, /bot-overview-prob|bot-overview-risk|modelProbability|riskPercent/, "Bot tercih ekranında alt alta olasılık ve risk yüzdeleri gösterilmemeli.");
 assert.doesNotMatch(botOverviewMarkup, /SON SEÇİM YOK/, "Seçim üretilemeyen pazarlar bot ekranında gizlenmeli.");
 assert.match(html, /players\[0\]\.name/, "Oyuncu pazarında en üst sıradaki tek oyuncu gösterilmeli.");
