@@ -1265,20 +1265,51 @@
           }
         : selectedPick;
 
+      const marketRule = betRules?.identifyMarket({
+        key: rows[0].market_key || rows[0].source_market_key,
+        name: rows[0].name || rows[0].marketName
+      }) || null;
+      const matchContext = options?.match || null;
+      const explainSelection = selection => marketRule && selection
+        ? betRules.explainMarket({ key: marketRule.key, name: rows[0].name || marketRule.name }, selection, matchContext)
+        : null;
+      const pickMeaning = explainSelection(finalPick?.selection);
+      const preferredMeaning = explainSelection(bestPreference?.selection);
+      const invalidPickMeaning = Boolean(marketRule && finalPick && !pickMeaning?.selection);
+      const invalidPreferredMeaning = Boolean(marketRule && bestPreference && !preferredMeaning?.selection);
+      const safePick = invalidPickMeaning ? null : (finalPick ? {
+        ...finalPick,
+        marketRule: marketRule.key,
+        selectionKey: pickMeaning.selection,
+        selectionMeaning: pickMeaning.meaning
+      } : null);
+      const safePreferred = invalidPreferredMeaning ? null : (bestPreference ? {
+        ...bestPreference,
+        marketRule: marketRule.key,
+        selectionKey: preferredMeaning.selection,
+        selectionMeaning: preferredMeaning.meaning
+      } : null);
+
       return {
         key,
         category: rows[0].category || "Diğer",
         market: rows[0].name || "Bahis pazarı",
-        market_key: rows[0].source_market_key || rows[0].market_key || null,
+        market_key: rows[0].market_key || null,
+        source_market_key: rows[0].source_market_key || null,
+        marketRule: marketRule?.key || null,
+        marketMeaning: marketRule?.meaning || null,
+        semanticRecognized: Boolean(marketRule),
         sourceProvider: rows[0].sourceProvider || null,
         bookmaker: rows[0].bookmaker || null,
         description: rows[0].description || null,
         point: rows[0].point ?? null,
-        pick: finalPick,
-        preferred: bestPreference,
-        valueQualified: Boolean(bestValue),
-        surpriseCandidate: Boolean(!bestValue && bestSurprise),
-        reason,
+        pick: safePick,
+        preferred: safePreferred,
+        valueQualified: Boolean(bestValue && !invalidPickMeaning),
+        surpriseCandidate: Boolean(!bestValue && bestSurprise && !invalidPreferredMeaning),
+        reason: invalidPickMeaning || invalidPreferredMeaning
+          ? "Seçim, doğrulanmış bahis anlamıyla eşleşmedi; otomatik tercih engellendi."
+          : reason,
         samples
       };
     });
