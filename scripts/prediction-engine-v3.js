@@ -115,6 +115,11 @@
     const { full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix } = context;
     const isYes = /^(var|yes|evet|gol atar|olur|1)$/.test(pick);
     const isNo = /^(yok|no|hayir|gol atmaz|olmaz|2)$/.test(pick);
+    if (/player|oyuncu|scorer|assist/.test(key + " " + name)) {
+      const supplied = n(outcome.model_probability ?? outcome.probability);
+      if (supplied === null) return null;
+      return supplied > 1 ? supplied / 100 : supplied;
+    }
     const over = /^(ust|over)/.test(pick), under = /^(alt|under)/.test(pick);
     const totalProb = (dist, threshold, side) => {
       if (!dist || threshold === null) return null;
