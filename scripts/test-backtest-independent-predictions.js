@@ -69,6 +69,10 @@ const report = runHistoricalBacktest({
 assert.equal(report.modelVersion, "independent-multimarket-engine-1.5.0-team-yellow");
 assert.equal(report.coverage.historicalMatches, rows.length);
 assert.ok(report.coverage.forecasts > 0);
+assert.ok(Array.isArray(report.marketCoverage));
+assert.equal(report.marketCoverage.length, require("./independent-prediction-engine.js").MARKET_DEFINITIONS.length);
+assert.ok(report.marketCoverage.some(item => item.marketKey === "home_yellow_cards_over_15"));
+assert.ok(report.marketCoverage.some(item => item.marketKey === "home_throw_ins_over_145"));
 assert.ok(report.overall.totals.predictions > 0);
 assert.ok(report.byLeague["test-league"]);
 assert.ok(report.positiveSelectionValidation);
