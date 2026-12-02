@@ -101,6 +101,7 @@ const rawCandidates = engine.collectCandidates([...matchMap.values()], match => 
     }
   }));
 });
+const candidates = nesinePopularity.annotateCandidates(rawCandidates, popularityIndex);
 
 const windowRows = snapshots.filter(row => {
   const kickoff = Date.parse(row?.kickoff || "");
