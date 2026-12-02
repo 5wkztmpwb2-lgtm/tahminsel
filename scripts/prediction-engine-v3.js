@@ -253,9 +253,9 @@
         /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? secondMatrix : scoreMatrix;
       if (!d) return null;
       const p1 = sumMatrix(d, (h,a)=>h>a), px = sumMatrix(d,(h,a)=>h===a), p2 = sumMatrix(d,(h,a)=>h<a);
-      if (/beraberlik|draw|^x$/.test(pick)) return px;
-      if (/ev sahibi|home|^1$/.test(pick)) return p1;
-      if (/deplasman|away|^2$/.test(pick)) return p2;
+      if (canonicalPick === "x" || /beraberlik|draw|^x$/.test(pick)) return px;
+      if (canonicalPick === "1" || /ev sahibi|home|^1$/.test(pick)) return p1;
+      if (canonicalPick === "2" || /deplasman|away|^2$/.test(pick)) return p2;
       if (pick === "1x") return p1 + px;
       if (pick === "12") return p1 + p2;
       if (pick === "x2") return px + p2;
