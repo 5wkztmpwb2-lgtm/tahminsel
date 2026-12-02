@@ -34,8 +34,9 @@ const POSITIVE_THRESHOLDS = Object.freeze({
   home_cards_over_05: null, home_cards_over_15: null, home_cards_over_25: null,
   away_cards_over_05: null, away_cards_over_15: null, away_cards_over_25: null,
   yellow_cards_over_25: 88.9, yellow_cards_over_35: 74.5, yellow_cards_over_45: 59.3,
-  home_yellow_cards_over_05: null, home_yellow_cards_over_15: null, home_yellow_cards_over_25: null,
-  away_yellow_cards_over_05: null, away_yellow_cards_over_15: null, away_yellow_cards_over_25: null,
+  // Only team-yellow lines with stable rolling-fold lift are activated.
+  home_yellow_cards_over_05: null, home_yellow_cards_over_15: 76.3, home_yellow_cards_over_25: 49.0,
+  away_yellow_cards_over_05: null, away_yellow_cards_over_15: 77.2, away_yellow_cards_over_25: null,
   red_card_yes: null,
   offsides_over_15: null, offsides_over_25: null, offsides_over_35: null,
   saves_over_45: null, saves_over_55: null, saves_over_65: null,
