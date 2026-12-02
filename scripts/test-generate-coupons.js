@@ -11,7 +11,7 @@ assert.match(source,/coupon\.status = "expired"/,"Eski hazır kuponlar geçmişe
 assert.match(source,/refreshEveryHours = 12/);
 const batchFn = source.match(/function couponBatchId\(timestamp\) \{[\s\S]*?\n\}/)?.[0];
 assert.ok(batchFn,"12 saatlik parti kimliği fonksiyonu bulunmalı.");
-const getBatch = vm.runInNewContext("(" + batchFn + ")");
+const getBatch = vm.runInNewContext("(" + batchFn + ")", {COUPON_REFRESH_MS:12*60*60*1000});
 assert.equal(getBatch(0),getBatch(12*60*60*1000-1));
 assert.notEqual(getBatch(0),getBatch(12*60*60*1000));
 assert.match(source,/performance-storage\.js/,"Kupon motoru sıkıştırılmış performans geçmişini okuyabilmeli.");
