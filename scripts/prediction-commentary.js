@@ -100,18 +100,18 @@ const ALIASES = {
   total_corners_h2_7_plus: ["second_half_corners", "2 yari toplam korner sayisi alt ust"],
   total_yellow_cards_4_plus: ["alternate_totals_cards", "total_cards"],
   total_yellow_cards_5_plus: ["alternate_totals_cards", "total_cards"],
-  total_red_cards_1_plus: [],
-  total_shots_20_plus: [],
-  total_shots_22_plus: [],
-  total_shots_on_target_8_plus: [],
-  total_fouls_23_plus: [],
-  total_fouls_25_plus: [],
-  total_offsides_3_plus: [],
-  total_offsides_4_plus: [],
-  total_throw_ins_35_plus: [],
-  total_throw_ins_40_plus: [],
-  total_goal_kicks_20_plus: [],
-  total_goal_kicks_22_plus: []
+  total_red_cards_1_plus: ["total_red_cards", "red_cards", "toplam kirmizi kart", "kirmizi kart sayisi alt ust"],
+  total_shots_20_plus: ["total_shots", "shots_total", "toplam sut sayisi alt ust"],
+  total_shots_22_plus: ["total_shots", "shots_total", "toplam sut sayisi alt ust"],
+  total_shots_on_target_8_plus: ["shots_on_target", "shotsontarget", "isabetli sut sayisi alt ust"],
+  total_fouls_23_plus: ["total_fouls", "fouls_total", "toplam faul sayisi alt ust"],
+  total_fouls_25_plus: ["total_fouls", "fouls_total", "toplam faul sayisi alt ust"],
+  total_offsides_3_plus: ["total_offsides", "offsides_total", "toplam ofsayt sayisi alt ust"],
+  total_offsides_4_plus: ["total_offsides", "offsides_total", "toplam ofsayt sayisi alt ust"],
+  total_throw_ins_35_plus: ["total_throw_ins", "throw_ins", "toplam tac sayisi alt ust"],
+  total_throw_ins_40_plus: ["total_throw_ins", "throw_ins", "toplam tac sayisi alt ust"],
+  total_goal_kicks_20_plus: ["total_goal_kicks", "goal_kicks", "toplam kale vurusu sayisi alt ust"],
+  total_goal_kicks_22_plus: ["total_goal_kicks", "goal_kicks", "toplam kale vurusu sayisi alt ust"]
 };
 const MARKET_LINES = {
   total_goals_6_plus: 5.5,
@@ -133,7 +133,19 @@ const MARKET_LINES = {
   total_corners_h1_5_plus: 4.5,
   total_corners_h1_7_plus: 6.5,
   total_corners_h2_5_plus: 4.5,
-  total_corners_h2_7_plus: 6.5
+  total_corners_h2_7_plus: 6.5,
+  total_red_cards_1_plus: 0.5,
+  total_shots_20_plus: 19.5,
+  total_shots_22_plus: 21.5,
+  total_shots_on_target_8_plus: 7.5,
+  total_fouls_23_plus: 22.5,
+  total_fouls_25_plus: 24.5,
+  total_offsides_3_plus: 2.5,
+  total_offsides_4_plus: 3.5,
+  total_throw_ins_35_plus: 34.5,
+  total_throw_ins_40_plus: 39.5,
+  total_goal_kicks_20_plus: 19.5,
+  total_goal_kicks_22_plus: 21.5
 };
 const MARKET_VALIDATION = {
   // Latest chronological 70/30 validation (run 46794468775).
@@ -225,7 +237,8 @@ function assessOne(prediction, key, markets) {
     key.startsWith("total_offsides_") ||
     key.startsWith("total_throw_ins_") ||
     key.startsWith("total_goal_kicks_") ||
-    key === "total_red_cards_1_plus";
+    key === "total_red_cards_1_plus" ||
+    ["home_scores_h1", "away_scores_h1", "home_scores_h2", "away_scores_h2"].includes(key);
   const selection = isOver || key === "home_scores_h1" || key === "away_scores_h1" ||
     key === "home_scores_h2" || key === "away_scores_h2" ? "over" : "yes";
   const outcome = findOutcome(market, selection, point) ||
@@ -238,7 +251,12 @@ function assessOne(prediction, key, markets) {
       return isOver ? /over|ust|5 5|6\+/.test(n) : /yes|var|evet/.test(n);
     });
   const odds = Number(outcome?.price ?? outcome?.odds);
-  const validOdds = Number.isFinite(odds) && odds > 1;
+  const oddsTimestamp = outcome?.updatedAt || market?.updatedAt || null;
+  const oddsTime = oddsTimestamp ? Date.parse(oddsTimestamp) : null;
+  const oddsFresh = oddsTime === null ||
+    (Number.isFinite(oddsTime) && Date.now() - oddsTime >= -5 * 60 * 1000 &&
+      Date.now() - oddsTime <= 24 * 60 * 60 * 1000);
+  const validOdds = Number.isFinite(odds) && odds > 1 && oddsFresh;
   const implied = validOdds ? 1 / odds : null;
   const edge = implied === null ? null : (probability - implied) * 100;
   const ev = validOdds ? (probability * odds - 1) * 100 : null;
@@ -256,6 +274,11 @@ function assessOne(prediction, key, markets) {
     marketKey: key,
     market: MARKET_LABELS[key],
     meaning: MARKET_MEANINGS[key],
+    point: point ?? null,
+    selection: isOver ? "over" : "yes",
+    selectionLabel: isOver ? "Üst" : "Var",
+    bookmaker: validOdds ? (outcome?.bookmaker || market?.bookmaker || null) : null,
+    sourceProvider: validOdds ? (outcome?.bookmaker || market?.bookmaker || null) : null,
     modelProbability: Number((probability * 100).toFixed(2)),
     bookmakerOdds: validOdds ? odds : null,
     rawImpliedProbability: implied === null ? null : Number((implied * 100).toFixed(2)),
@@ -266,7 +289,8 @@ function assessOne(prediction, key, markets) {
     selectionValidated,
     verdict,
     oddsAvailable: Boolean(validOdds),
-    selectionAvailable: Boolean(validOdds && selectionValidated)
+    selectionAvailable: Boolean(validOdds && selectionValidated),
+    valueCandidate: Boolean(validOdds && selectionValidated && ev !== null && ev >= 2.5 && edge !== null && edge >= 2)
   };
 }
 function explainMatch(prediction, oddsMarkets = []) {
