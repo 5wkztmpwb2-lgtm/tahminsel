@@ -24,11 +24,11 @@ const fixture = {
     averages: { homeGoals: 1.55, awayGoals: 1.2, firstHalfGoals: 1.15, secondHalfGoals: 1.6 }
   },
   home: {
-    last10: { matches: 10 },
+    last10: { matches: 10, averages: { gf: 1.9, ga: 0.8, htFor: 0.9, htAgainst: 0.3, secondFor: 1.0, secondAgainst: 0.5 } },
     venueLast10: { matches: 8, averages: { gf: 1.9, ga: 0.8, htFor: 0.9, htAgainst: 0.3, secondFor: 1.0, secondAgainst: 0.5 } }
   },
   away: {
-    last10: { matches: 10 },
+    last10: { matches: 10, averages: { gf: 1.4, ga: 1.5, htFor: 0.5, htAgainst: 0.7, secondFor: 0.9, secondAgainst: 0.8 } },
     venueLast10: { matches: 7, averages: { gf: 1.4, ga: 1.5, htFor: 0.5, htAgainst: 0.7, secondFor: 0.9, secondAgainst: 0.8 } }
   }
 };
