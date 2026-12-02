@@ -70,7 +70,12 @@ for (const key of [
   "total_shots_on_target_8_plus", "total_fouls_23_plus", "total_fouls_25_plus",
   "total_offsides_3_plus", "total_offsides_4_plus",
   "total_throw_ins_35_plus", "total_throw_ins_40_plus",
-  "total_goal_kicks_20_plus", "total_goal_kicks_22_plus"
+  "total_goal_kicks_20_plus", "total_goal_kicks_22_plus",
+  "total_goals_h1_1_plus", "total_goals_h1_2_plus", "total_goals_h1_3_plus",
+  "total_goals_h2_1_plus", "total_goals_h2_2_plus", "total_goals_h2_3_plus",
+  "home_scores_h2", "away_scores_h2",
+  "total_corners_12_plus", "total_corners_h1_5_plus", "total_corners_h1_7_plus",
+  "total_corners_h2_5_plus", "total_corners_h2_7_plus"
 ]) {
   assert.ok(result.markets[key] >= 0 && result.markets[key] <= 100, key + " yüzde aralığında olmalı");
 }
@@ -79,6 +84,10 @@ assert.ok(result.expectedStats.shotsOnTarget.away > 0);
 assert.ok(result.expectedStats.offsides.home > 0);
 assert.ok(result.expectedStats.throwIns.away > 0);
 assert.ok(result.expectedStats.goalKicks.home > 0);
+assert.ok(result.expectedStats.firstHalfCorners.home > 0);
+assert.ok(result.expectedStats.secondHalfCorners.away > 0);
+assert.ok(result.markets.total_goals_h1_2_plus > 0);
+assert.ok(result.markets.home_scores_h2 > 0);
 assert.ok(Math.abs(result.markets.both_halves_btts -
   (result.markets.btts_h1 * result.markets.btts_h2 / 100)) < 0.02);
 
