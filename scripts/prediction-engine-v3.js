@@ -357,6 +357,14 @@
     const source = norm(market.market_key || market.marketKey || market.key) + " " + norm(market.name);
     if (/player|oyuncu|scorer|assist/.test(source)) return Number(market.samples) || 0;
     let pair = context.full;
+    const isHalfTimeFullTime = /halftime_fulltime|iy ms|ilk yari \/ mac sonucu/.test(source);
+    if (isHalfTimeFullTime) {
+      // HT/FT is built from first-half and second-half goal distributions.
+      // Confidence must reflect the weaker half-specific sample, not full-time coverage.
+      if (!context.first || !context.second) return 0;
+      return Math.min(context.first.homeSamples, context.first.awaySamples,
+        context.second.homeSamples, context.second.awaySamples);
+    }
     if (/h1|first half|ilk yari/.test(source)) pair = context.first || context.full;
     else if (/h2|second half|ikinci yari/.test(source)) pair = context.second || context.full;
     const metric = /corner|korner/.test(source)
