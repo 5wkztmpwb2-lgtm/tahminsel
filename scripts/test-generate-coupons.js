@@ -15,7 +15,7 @@ assert.match(source,/couponRulesVersion = COUPON_RULES_VERSION/);
 assert.doesNotMatch(source,/COUPON_REFRESH_MS|refreshEveryHours = 12/,"12 saatlik yenileme kaldırılmalı.");
 const batchFn = source.match(/function couponBatchId\(date\) \{[\s\S]*?\n\}/)?.[0];
 assert.ok(batchFn,"Günlük parti kimliği fonksiyonu bulunmalı.");
-const getBatch = vm.runInNewContext("(" + batchFn + ")");
+const getBatch = vm.runInNewContext("(" + batchFn + ")", { COUPON_RULES_VERSION: 2 });
 assert.equal(getBatch("2026-12-02"),"d2026-12-02-r2");
 assert.notEqual(getBatch("2026-12-02"),getBatch("2026-12-03"));
 assert.match(source,/performance-storage\.js/,"Kupon motoru sıkıştırılmış performans geçmişini okuyabilmeli.");
