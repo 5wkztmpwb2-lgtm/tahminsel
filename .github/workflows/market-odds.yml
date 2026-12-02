@@ -14,10 +14,6 @@ on:
       - "scripts/coupon-engine.js"
       - "scripts/generate-coupons.js"
       - "scripts/the-odds-api.js"
-      - "scripts/new-prediction-engine.js"
-      - "scripts/run-new-prediction-engine.js"
-      - "scripts/prediction-commentary.js"
-      - "scripts/run-prediction-commentary.js"
       - ".github/workflows/market-odds.yml"
   schedule:
     - cron: "*/15 * * * *"
@@ -67,11 +63,6 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
       - name: Maç başına benzersiz bahis seçeneklerini raporla
         run: node scripts/report-market-counts.js
-
-      - name: Tahminsel V2 çoklu pazar tahminlerini üret
-        run: node scripts/run-new-prediction-engine.js
-      - name: Tahminsel V2 gerçek oran eşleşmelerini ve pazar yorumlarını üret
-        run: node scripts/run-prediction-commentary.js
 
       - name: Bot tercihlerini ve başarı sonuçlarını güncelle
         run: node scripts/update-bot-performance.js
