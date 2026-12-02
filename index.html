@@ -2075,7 +2075,7 @@ function getOddsMarkets(match, modelMarkets) {
             provider, bookmaker, marketKey: sourceMarket.key,
             marketIdentity: distinctMarketName, marketName,
             point, description: sourceOutcome.description || null,
-            name: sourceOutcome.name, prices: new Map()
+            name: sourceOutcome.name, updatedAt: sourceMarket.updatedAt || result.updatedAt || null, prices: new Map()
           });
           const entry = aggregate.get(key);
           const price = Number(sourceOutcome.price);
