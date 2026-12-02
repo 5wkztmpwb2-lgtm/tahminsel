@@ -67,7 +67,7 @@ const markets = [
     { name: "Var" }, { name: "Yok" }
   ]},
   { name: "Her İki Yarı Karşılıklı Gol", market_key: "both_halves_btts", outcomes: [
-    { name: "Var" }, { name: "Yok" }
+    { name: "Var/Var" }, { name: "Var/Yok" }, { name: "Yok/Var" }, { name: "Yok/Yok" }
   ]},
   { name: "İlk Yarı Sonucu ve Karşılıklı Gol", market_key: "first_half_result_btts", outcomes: [
     { name: "1 Var" }, { name: "1 Yok" }, { name: "X Var" }, { name: "X Yok" }, { name: "2 Var" }, { name: "2 Yok" }
