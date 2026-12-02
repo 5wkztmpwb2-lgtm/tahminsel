@@ -77,3 +77,35 @@ Ayrıca rapor artık lig bazlı pazar metriklerini içeriyor ve CI çalıştırm
 - Pazar eşiklerini doğrulama verisine bakarak ayarlamamak.
 - Köşe vuruşu, kart, şut, isabetli şut, faul ve veri kapsamı sağlandığında ofsayt/taç/kaleci vuruşu pazarlarını ayrı modeller olarak eklemek; geçmiş veri yoksa tahmin uydurmamak.
 - Mevcut bot ve kupon akışına bağlamadan önce gölge performansı ve gerçek oran eşleşmesini daha uzun süre izlemek.
+
+## Çoklu pazar genişlemesi — korner, kart, şut ve faul
+
+Tarih: 2026-12-02  
+Walk-forward tarihsel örnekler: korner/şut pazarlarında 2.713; kart pazarlarında 2.793; faul pazarlarında 2.712.  
+Bağımsız takvim-günü doğrulaması: 1.936–1.995 pazar örneği.
+
+| Pazar | Genel Brier skill / lig tabanı | Bağımsız doğrulama ham skill | Kalibrasyon sonrası skill |
+|---|---:|---:|---:|
+| Korner 9+ | +0.0054 | +0.0078 | +0.0159 |
+| Korner 10+ | +0.0006 | +0.0032 | +0.0129 |
+| Sarı kart 4+ | +0.0072 | +0.0055 | +0.0129 |
+| Sarı kart 5+ | +0.0004 | +0.0019 | +0.0094 |
+| Kırmızı kart 1+ | -0.0181 | -0.0174 | -0.0034 |
+| Şut 20+ | +0.0155 | +0.0209 | -0.0130 |
+| Şut 22+ | +0.0210 | +0.0271 | +0.0132 |
+| İsabetli şut 8+ | +0.0048 | +0.0058 | +0.0125 |
+| Faul 23+ | +0.0449 | +0.0469 | +0.0446 |
+| Faul 25+ | +0.0462 | +0.0455 | +0.0432 |
+
+Brier skill pozitif olduğunda model, karşılaştırılan lig tabanından daha iyi Brier skoru üretmiştir. Farkların çoğu küçük/orta düzeydedir; bunlar tek başına bahis tavsiyesi veya kârlılık kanıtı değildir.
+
+- Kırmızı kart pazarı iki dönemde de lig tabanının gerisinde; V2 bu pazarda seçim üretmemeli.
+- Şut 20+ pazarında ham olasılık bağımsız dönemde kalibre edilmiş olasılıktan daha iyi; kalibrasyon raporlanır fakat otomatik uygulanmaz.
+- Korner, sarı kart, şut, isabetli şut ve faul pazarlarında doğrulama skill'i pozitif.
+- Ofsayt, taç atışı ve kale vuruşu alanları için veri adaptörü ve tahmin pazarları eklendi; ancak mevcut arşivde bu istatistiklerin doğrulanabilir örnekleri bulunmadığından test raporunda örnek sayısı 0. Bu pazarlarda gerçek kaynak verisi oluşmadan tahmin üretilmez.
+
+## V2 kapsam ve güvenlik durumu
+
+V2 artık 22 pazar anahtarını tanıyor: 6 gol/devre pazarı; korner, sarı/kırmızı kart, şut, isabetli şut ve faul; ayrıca ofsayt, taç ve kale vuruşu. Her pazar ayrı örneklem sayısı ve ayrı sonuçlandırma kuralıyla değerlendirilir. Maçın devre skoru yoksa korner/kart/şut/faul gibi bağımsız istatistik pazarları yine değerlendirilebilir; devre pazarları sonuçlandırılmaz.
+
+CI akışı her çalıştırmada önce güncel latest.json ve arşivden özellik dosyasını yeniden oluşturur, ardından gölge tahmini, pazar/oran yorumunu ve walk-forward raporunu üretir. Gölge tahmin, yorum ve geriye dönük test JSON dosyaları workflow artifact olarak saklanır. Motor hâlâ izole gölge modundadır; ana bot veya kupon motoruna bağlanmamıştır.
