@@ -240,9 +240,14 @@
       if (pick === "x2") return px + p2;
     }
     if (/corner|korner|card|kart|shot|sut|foul|faul|offside|ofsayt|throw|tac|goal kick|aut/.test(key + " " + name)) {
-      const metric = /corner|korner/.test(key + " " + name) ? stats.corners :
-        /card|kart/.test(key + " " + name) ? stats.cards :
-        /shot|sut/.test(key + " " + name) ? stats.shots :
+      const metric = /corner|korner/.test(key + " " + name)
+        ? (/h1|first half|ilk yari/.test(key + " " + name) ? stats.firstCorners :
+          /h2|second half|ikinci yari/.test(key + " " + name) ? stats.secondCorners : stats.corners)
+        : /yellow card|sari kart/.test(key + " " + name) ? stats.yellow
+        : /red card|kirmizi kart/.test(key + " " + name) ? stats.red
+        : /card|kart/.test(key + " " + name) ? stats.cards
+        : /target|isabetli/.test(key + " " + name) ? stats.shotsOnTarget
+        : /shot|sut/.test(key + " " + name) ? stats.shots :
         /foul|faul/.test(key + " " + name) ? stats.fouls :
         /offside|ofsayt/.test(key + " " + name) ? stats.offsides :
         /throw|tac/.test(key + " " + name) ? stats.throwIns : stats.goalKicks;
