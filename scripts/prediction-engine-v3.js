@@ -299,6 +299,15 @@
       const value = metric(fields);
       if (value) stats[key] = { ...value, total: value.home + value.away };
     }
+    if (stats.yellow && stats.red) {
+      stats.cards = {
+        home: stats.yellow.home + stats.red.home,
+        away: stats.yellow.away + stats.red.away,
+        total: stats.yellow.home + stats.red.home + stats.yellow.away + stats.red.away,
+        homeSamples: Math.min(stats.yellow.homeSamples, stats.red.homeSamples),
+        awaySamples: Math.min(stats.yellow.awaySamples, stats.red.awaySamples)
+      };
+    }
     if (full) {
       const scoreMatrix = matrix(full.home, full.away, 12);
       const firstMatrix = first ? matrix(first.home, first.away, 8) : null;
@@ -332,9 +341,20 @@
   }
 
   function analyze(match, rows, markets, now) {
+    const nowMs = Number.isFinite(Number(now)) ? Number(now) : (Date.parse(now) || Date.now());
+    const cutoffDate = String(match.date || match.kickoff || "").slice(0, 10);
+    const cutoffMs = Date.parse(match.kickoff || match.date || "");
     const history = (Array.isArray(rows) ? rows : [])
-      .filter(r => r && r.date && r.home && r.away &&
-        String(r.date) < String(match.date || "").slice(0,10) && n(r.ft_home) !== null && n(r.ft_away) !== null)
+      .filter(r => {
+        if (!r || !r.date || !r.home || !r.away || n(r.ft_home) === null || n(r.ft_away) === null) return false;
+        const rowKickoff = r.kickoff || r.matchDateTime || r.dateTime;
+        if (rowKickoff) {
+          const rowMs = Date.parse(rowKickoff);
+          return Number.isFinite(rowMs) && Number.isFinite(cutoffMs) && rowMs < cutoffMs;
+        }
+        // Date-only history has no reliable same-day ordering: exclude that day to prevent leakage.
+        return String(r.date).slice(0, 10) < cutoffDate;
+      })
       .map(r => ({
         ...r,
         sh_home: n(r.sh_home) ?? (n(r.ht_home) === null ? null : n(r.ft_home) - n(r.ht_home)),
@@ -350,7 +370,7 @@
         const odds = n(outcome.odds ?? outcome.price);
         const stamp = market.updatedAt || market.updated_at || outcome.updatedAt || outcome.updated_at || null;
         const stampMs = stamp ? Date.parse(stamp) : NaN;
-        const oddsAgeHours = Number.isFinite(stampMs) ? (Date.now() - stampMs) / 3600000 : null;
+        const oddsAgeHours = Number.isFinite(stampMs) ? (nowMs - stampMs) / 3600000 : null;
         const oddsFresh = odds !== null && odds > 1 && oddsAgeHours !== null && oddsAgeHours >= 0 && oddsAgeHours <= 24;
         const implied = oddsFresh ? 1 / odds : null;
         const edge = p !== null && implied !== null ? (p - implied) * 100 : null;
@@ -391,7 +411,7 @@
     }));
     const estimatedSelections = output.reduce((sum, m) => sum + m.outcomes.filter(o => o.probability !== null).length, 0);
     return {
-      engine: "Tahminsel Prediction Engine",
+      engine: "Tahminsel Prediction Engine V3",
       version: VERSION,
       generatedAt: new Date(now || Date.now()).toISOString(),
       historyMatches: history.length,
