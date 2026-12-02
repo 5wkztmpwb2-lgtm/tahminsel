@@ -3,7 +3,7 @@
 // Tahminsel'in mevcut match-features.json çıktısını tüketen bağımsız tahmin zekâsı.
 // Bu modül ana botun karar akışına bağlanmaz; ayrı dalda ölçüm ve doğrulama içindir.
 
-const MODEL_VERSION = "independent-multimarket-engine-1.6.1-team-card-thresholds";
+const MODEL_VERSION = "independent-multimarket-engine-1.6.2-stability-filter";
 
 // Thresholds refitted from the blended-rate engine: first 70% chronological
 // training data; final 30% held out. Markets without positive lift stay disabled.
