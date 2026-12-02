@@ -386,7 +386,7 @@ function picksFor(match,feature,rows,insights){
    providerProbability: source.probability,
    probabilitySource: "Tahminsel istatistik modeli",
    riskLevel: riskLevelForProbability(modelPick.probability),
-   sourceIdentity: "model"
+   sourceIdentity: modelPick.sourceIdentity || "model"
   } : { ...modelPick, probabilitySource: "Tahminsel istatistik modeli", riskLevel: riskLevelForProbability(modelPick.probability) };
  });
  const firstHalfOtherRows = providerRows.filter(row =>
