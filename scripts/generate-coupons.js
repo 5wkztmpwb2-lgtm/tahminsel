@@ -36,7 +36,7 @@ function leagueWithoutCountry(league, country) {
   const prefix = String(country || "").trim() + " · ";
   return country && label.startsWith(prefix) ? label.slice(prefix.length).trim() : label;
 }
-const COUPON_RULES_VERSION = 3;
+const COUPON_RULES_VERSION = 4;
 const today = dateInIstanbul(new Date());
 const now = Date.now();
 const istanbulClock = new Intl.DateTimeFormat("en-GB", {
