@@ -47,6 +47,11 @@ jobs:
 
       - name: Veri hattı JavaScript sözdizimi
         run: |
+          node --check scripts/prediction-engine-v3.js
+          node --check scripts/prediction-engine-v3-ui.js
+          node --check scripts/test-prediction-engine-v3.js
+          node --check scripts/test-prediction-engine-v3-ui.js
+          node --check scripts/test-v3-app-integration.js
           node --check scripts/update-data.js
           node --check scripts/test-espn-league-config.js
           node --check scripts/test-archive-metadata.js
