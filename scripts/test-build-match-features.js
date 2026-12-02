@@ -103,12 +103,18 @@ const archive = {
         { team: "Home FC", statistics: [
           { name: "wonCorners", value: 6 },
           { name: "totalShots", value: 12 },
-          { name: "shotsOnTarget", value: 5 }
+          { name: "shotsOnTarget", value: 5 },
+          { name: "offsides", value: 2 },
+          { name: "throwIns", value: 20 },
+          { name: "goalKicks", value: 10 }
         ]},
         { team: "Archive FC", statistics: [
           { name: "wonCorners", value: 2 },
           { name: "totalShots", value: 4 },
-          { name: "shotsOnTarget", value: 1 }
+          { name: "shotsOnTarget", value: 1 },
+          { name: "offsides", value: 1 },
+          { name: "throwIns", value: 18 },
+          { name: "goalKicks", value: 11 }
         ]}
       ]
     }
@@ -138,6 +144,9 @@ assert.ok(fixture);
 assert.equal(fixture.home.last5.matches, 2);
 assert.equal(fixture.home.last5.averages.gf, 2.5);
 assert.equal(fixture.home.venueLast10.averages.cornersFor, 6.5);
+assert.equal(fixture.home.venueLast10.averages.offsidesFor, 2);
+assert.equal(fixture.home.venueLast10.averages.throwInsFor, 20);
+assert.equal(fixture.home.venueLast10.averages.goalKicksFor, 10);
 assert.equal(fixture.away.last5.matches, 2);
 assert.equal(fixture.dataQuality.historicalDataAvailable, true);
 assert.equal(fixture.dataCutoff, "2026-11-20T18:00:00.000Z");
