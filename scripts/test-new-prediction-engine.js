@@ -23,14 +23,16 @@ const fixture = {
     matches: 120,
     averages: {
       homeGoals: 1.55, awayGoals: 1.2, firstHalfGoals: 1.15, secondHalfGoals: 1.6,
-      totalCorners: 10, totalYellowCards: 4, totalRedCards: 0.2,
+      totalCorners: 10, totalCornersFirstHalf: 5, totalCornersSecondHalf: 5,
+      totalYellowCards: 4, totalRedCards: 0.2,
       totalShots: 24, totalShotsOnTarget: 9, totalFouls: 25,
       totalOffsides: 3, totalThrowIns: 38, totalGoalKicks: 21
     }
   },
   home: {
     last10: { matches: 10, averages: { gf: 1.9, ga: 0.8, htFor: 0.9, htAgainst: 0.3, secondFor: 1.0, secondAgainst: 0.5,
-      cornersFor: 6, cornersAgainst: 4, shotsFor: 13, shotsAgainst: 11,
+      cornersFor: 6, cornersAgainst: 4, corners1For: 3, corners1Against: 2,
+      corners2For: 3, corners2Against: 2, shotsFor: 13, shotsAgainst: 11,
       targetFor: 5, targetAgainst: 4, foulsFor: 12, foulsAgainst: 11,
       yellow: 2, yellowAgainst: 2, red: 0, redAgainst: 0,
       offsidesFor: 2, offsidesAgainst: 1, throwInsFor: 20, throwInsAgainst: 18,
@@ -39,7 +41,8 @@ const fixture = {
   },
   away: {
     last10: { matches: 10, averages: { gf: 1.4, ga: 1.5, htFor: 0.5, htAgainst: 0.7, secondFor: 0.9, secondAgainst: 0.8,
-      cornersFor: 5, cornersAgainst: 5, shotsFor: 11, shotsAgainst: 13,
+      cornersFor: 5, cornersAgainst: 5, corners1For: 2, corners1Against: 3,
+      corners2For: 3, corners2Against: 2, shotsFor: 11, shotsAgainst: 13,
       targetFor: 4, targetAgainst: 5, foulsFor: 13, foulsAgainst: 12,
       yellow: 2, yellowAgainst: 2, red: 0, redAgainst: 0,
       offsidesFor: 1, offsidesAgainst: 2, throwInsFor: 18, throwInsAgainst: 20,
@@ -59,7 +62,9 @@ for (const key of Engine.MARKETS) {
 assert.ok(result.markets.btts_h1 < 100);
 assert.ok(result.markets.total_goals_6_plus > 0);
 for (const key of [
-  "total_corners_9_plus", "total_corners_10_plus",
+  "total_corners_9_plus", "total_corners_10_plus", "total_corners_12_plus",
+  "total_corners_h1_5_plus", "total_corners_h1_7_plus",
+  "total_corners_h2_5_plus", "total_corners_h2_7_plus",
   "total_yellow_cards_4_plus", "total_yellow_cards_5_plus",
   "total_red_cards_1_plus", "total_shots_20_plus", "total_shots_22_plus",
   "total_shots_on_target_8_plus", "total_fouls_23_plus", "total_fouls_25_plus",
