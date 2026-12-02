@@ -135,7 +135,7 @@ const existingIds = new Set([
   ...store.archive.map(coupon => String(coupon.id))
 ]);
 const created = [];
-if (isAfterDailyCreationTime) {
+if (isNewBatch) {
   for (const [day, dayCandidates] of candidatesByDate) {
     for (const coupon of engine.generateDailyCoupons(dayCandidates, day, batchId)) {
       if (!existingIds.has(String(coupon.id))) {
