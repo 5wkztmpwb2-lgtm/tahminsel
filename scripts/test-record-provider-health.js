@@ -19,6 +19,10 @@ const odds = {
   failures: []
 };
 assert.deepEqual(providerCounts(odds, {source:"Nesine"}), {matches:1,markets:2,outcomes:6});
+assert.deepEqual(providerCounts({
+  results: [{ sourceProvider: "Nesine", bookmakers: [{ markets: [{ outcomes: [{ name: "Var", price: null }] }] }] }]
+}, {source:"Nesine"}), {matches:0,markets:0,outcomes:0},
+  "Oranı bulunmayan seçenekler gerçek veri kapsamı sayılmamalı.");
 
 const healthy = buildProviderHealth({
   odds,
