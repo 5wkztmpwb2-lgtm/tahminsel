@@ -127,6 +127,17 @@ assert.equal(periodMismatchMarket.marketAudit.periodMismatch, true);
 assert.ok(periodMismatchMarket.outcomes.every(outcome => outcome.probability === null),
   "İlk yarı pazarı MS dönemiyle etiketlendiyse V3 tahmini üretmemeli.");
 
+const genericFirstHalfResult = Engine.analyze(match, rows, [{
+  name: "Maç Sonucu",
+  market_key: "h2h_3_way",
+  period: "IY",
+  outcomes: [{name:"1"},{name:"X"},{name:"2"}]
+}], Date.parse("2026-11-01T00:00:00Z"));
+const genericFirstHalfMarket = genericFirstHalfResult.tabs.flatMap(tab => tab.markets)[0];
+assert.equal(genericFirstHalfMarket.marketAudit.ruleKey, "h2h_3_way_h1");
+assert.equal(genericFirstHalfMarket.marketAudit.valid, true);
+
+
 
 
 // Turkish Üst/Alt normalization must preserve the direction of total-stat markets.
