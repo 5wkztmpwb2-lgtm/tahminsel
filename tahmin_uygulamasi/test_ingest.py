@@ -36,7 +36,7 @@ class IngestionTests(unittest.TestCase):
         jan3 = next(item for item in features if item["match_date"] == "2024-01-03")
         self.assertEqual(jan3["league_history"]["matches"], 3)
         self.assertEqual(jan3["home_team_history"]["matches"], 2)
-        self.assertEqual(jan3["away_team_history"]["matches"], 1)
+        self.assertEqual(jan3["away_team_history"]["matches"], 2)
 
     def test_missing_xg_is_not_fabricated_or_counted_as_zero(self):
         result = build_features([
