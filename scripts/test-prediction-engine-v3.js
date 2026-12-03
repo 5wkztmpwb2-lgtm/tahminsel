@@ -159,6 +159,8 @@ const foulsDirection = directionMarkets.find(m => m.marketKey === "alternate_tot
 assert.ok(shotsDirection.outcomes[0].probability > shotsDirection.outcomes[1].probability,
   "Yüksek toplam şut ortalamasında Üst olasılığı Alt olasılığından yüksek olmalı: " +
   JSON.stringify(shotsDirection.outcomes));
+assert.ok(shotsDirection.outcomes[0].probability > 50,
+  "Şut tahmini 8 değerinde kırpılmamalı; 20.5 üst olasılığı yüksek toplam şut verisinde %50'yi geçmeli.");
 assert.ok(foulsDirection.outcomes[1].probability > foulsDirection.outcomes[0].probability,
   "Düşük toplam faul ortalamasında Alt olasılığı Üst olasılığından yüksek olmalı.");
 assert.equal(result.version, "3.0.0");
