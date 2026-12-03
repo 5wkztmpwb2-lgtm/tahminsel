@@ -291,7 +291,7 @@
       simulatedPlay: true,
       variant,
       system,
-      availableSystems: availableSystemSizes(chosen.length),
+      availableSystems: chosen.length === 1 ? [1] : availableSystemSizes(chosen.length),
       systemSuccessProbability: systemProfitProbability(chosen, system),
       lineCount: lines.length,
       stakePerLine: stakePerLineAmount,
