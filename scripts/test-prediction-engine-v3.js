@@ -221,6 +221,28 @@ assert.ok(Math.abs(sparseHalfMarket.outcomes.reduce((sum, outcome) => sum + outc
 assert.ok(Math.abs(sumFor("first_half_result_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("both_halves_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("correct_score_h1") - 100) < 0.1);
+// Skorları eksik olsa da takım/lig istatistikleri bulunan arşiv maçları
+// korner, kart ve şut tahminlerine katkı vermeli; gol tahminine katkı vermemeli.
+const statOnlyRows = rows.filter(row => !row.kickoff).map(row => ({
+  ...row, ft_home: null, ft_away: null, ht_home: null, ht_away: null,
+  sh_home: null, sh_away: null
+}));
+const statOnlyResult = Engine.analyze(match, statOnlyRows, [
+  { name: "Toplam Korner", market_key: "alternate_totals_corners", point: 9.5,
+    outcomes: [{ name: "Üst 9.5" }, { name: "Alt 9.5" }] },
+  { name: "Toplam Gol", market_key: "totals", point: 2.5,
+    outcomes: [{ name: "Üst 2.5" }, { name: "Alt 2.5" }] }
+]);
+assert.equal(statOnlyResult.historyMatches, statOnlyRows.length,
+  "Skoru eksik istatistik kayıtları V3 geçmişinden atılmamalı.");
+const statOnlyMarkets = statOnlyResult.tabs.flatMap(tab => tab.markets);
+assert.ok(statOnlyMarkets.find(m => m.marketKey === "alternate_totals_corners")
+  .outcomes.every(outcome => outcome.probability !== null),
+  "Skoru eksik ama korner istatistiği bulunan kayıtlar korner tahminini beslemeli.");
+assert.ok(statOnlyMarkets.find(m => m.marketKey === "totals")
+  .outcomes.every(outcome => outcome.probability === null),
+  "Skor verisi olmayan kayıtlarla gol tahmini üretilmemeli.");
+
 const noHistory = Engine.analyze(match, [], [{ name: "Her İki Yarı KG", market_key: "both_halves_btts", outcomes: [
   { name: "Var" }, { name: "Yok" }
 ]}]);
