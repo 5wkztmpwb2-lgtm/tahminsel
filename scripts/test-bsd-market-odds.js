@@ -61,7 +61,7 @@ for (const [row, expectedName, expectedKey] of expandedCases) {
 for (const [row, , expectedKey] of expandedCases) {
   const normalized = normalizeMarket(row, match);
   const rule = BetRules.identifyMarket({ key: normalized.key, name: normalized.marketName });
-  if (["draw_no_bet", "clean_sheet", "win_to_nil"].includes(expectedKey)) {
+  if (["clean_sheet", "win_to_nil"].includes(expectedKey)) {
     assert.equal(rule, null, "Belirsiz özel pazar otomatik eşlenmemeli: " + expectedKey);
   } else {
     assert.ok(rule, "Ayrıştırıcı anahtarı anlam sözlüğünde tanımlı olmalı: " + expectedKey);
