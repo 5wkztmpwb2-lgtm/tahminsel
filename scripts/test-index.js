@@ -35,7 +35,9 @@ assert.ok(oddsMarketSource.includes("updatedAt: entry.updatedAt || marketOddsDat
 const normalizeUiTeam = value => String(value || "").trim().toLocaleLowerCase("tr")
   .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i")
   .replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+const debugLogs = [];
 const oddsContext = {
+  console: { log: (...args) => debugLogs.push(args) },
   console,
   marketOddsData: {
     updatedAt: "2026-12-04T10:00:00Z",
@@ -122,6 +124,7 @@ oddsContext.marketOddsData.results = [
     }] }]
   }
 ];
+console.log("FIRST_HALF_SELECTION_DEBUG", JSON.stringify(debugLogs));
 const comboNames = ["1 Var", "1 Yok", "X Var", "X Yok", "2 Var", "2 Yok"];
 const comboOdds = oddsContext.getOddsMarkets(
   { home: "Barcelona", away: "Atletico Madrid", leagueSlug: "test" },
