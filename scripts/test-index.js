@@ -191,7 +191,7 @@ assert.match(html, /isWithinUpcomingWindow\(match\)/, "Yaklaşan maçlar tarih p
 assert.ok(navigationSource.includes("bot-performance-summary.json"), "Bot başarı ekranı ayrıntılı geçmiş yerine hafif özet dosyasını gecikmeli yüklemeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /BUGÜNÜN KUPON RAPORU/, "Kupon merkezinde günlük özet bulunmalı.");
 const centralDataWorkflow = fs.readFileSync(".github/workflows/update-data.yml", "utf8");
-assert.ok(centralDataWorkflow.includes('cron: "*/15 * * * *"'), "Fikstür, oran, bot ve arşiv ana veri hattı 15 dakikada bir çalışmalı.");
+assert.ok(centralDataWorkflow.includes('cron: "7,22,37,52 * * * *"'), "Fikstür, oran, bot ve arşiv ana veri hattı 15 dakikada bir çalışmalı.");
 for (const script of ["mackolik-fixtures.js","merge-bsd-fixtures.js","nesine-market-odds.js","bsd-market-odds.js","iddaa-market-odds.js","bilyoner-market-odds.js","the-odds-api.js","update-bot-performance.js","generate-coupons.js"]) {
   assert.ok(centralDataWorkflow.includes("node scripts/" + script), script + " otomatik merkezi veri hattında çalışmalı.");
 }
@@ -202,7 +202,10 @@ assert.ok(marketOddsWorkflow.includes("workflow_dispatch:") && !marketOddsWorkfl
 assert.ok(performanceWorkflow.includes("workflow_dispatch:") && !performanceWorkflow.includes("schedule:"), "Ayrı bot başarı yazıcısı otomatik çalışmamalı; çakışma önlenmeli.");
 assert.ok(discoveryWorkflow.includes("workflow_dispatch:") && !discoveryWorkflow.includes("schedule:"), "Eski keşif yazıcısı otomatik çalışmamalı.");
 const liveWorkflow = fs.readFileSync(".github/workflows/mackolik-live.yml", "utf8");
-assert.ok(liveWorkflow.includes('cron: "*/5 * * * *"'), "Canlı skorlar uygulama kapalıyken beş dakikada bir yenilenmeli.");
+const watchdogWorkflow = fs.readFileSync(".github/workflows/data-watchdog.yml", "utf8");
+assert.ok(watchdogWorkflow.includes('cron: "14,29,44,59 * * * *"'), "Veri güncellik gözcüsü 15 dakikada bir çalışmalı.");
+assert.ok(watchdogWorkflow.includes("gh workflow run update-data.yml"), "Veri güncellik gözcüsü gerektiğinde ana veri hattını başlatmalı.");
+assert.ok(liveWorkflow.includes('cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"'), "Canlı skorlar uygulama kapalıyken beş dakikada bir yenilenmeli.");
 assert.ok(liveWorkflow.includes("tahminsel-data-write-pipeline"), "Canlı skor yazımı ana veri hattıyla aynı sırayı kullanmalı.");
 for (const workflow of ["bot-performance.yml","market-odds.yml","update-data.yml"]) {
   const content = fs.readFileSync(".github/workflows/" + workflow, "utf8");
