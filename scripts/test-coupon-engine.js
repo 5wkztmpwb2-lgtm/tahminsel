@@ -26,6 +26,12 @@ assert.equal(engine.allowedCouponSelection("both_halves_btts","Var"), false);
 assert.equal(engine.classify(decision("İlk Yarı Doğru Skor","correct_score_h1","Diğer")), "first_half_other");
 assert.equal(engine.classify(decision("İlk Yarı Gol Var 1","first_half_goal_yes_home","Var")), "first_half_goal_1_2");
 assert.equal(engine.classify({...decision("Toplam Gol","alternate_totals","Üst 5.5"),point:5.5}), "over_six_goals");
+assert.equal(engine.equivalentSelection("over_six_goals","6+ Gol","Üst 5.5",5.5),true,
+  "+6 gol model tercihi gerçek 5.5 üst oranıyla eşleşmeli.");
+assert.equal(engine.equivalentSelection("over_six_goals","6+ Gol","Üst 6.5",6.5),false,
+  "6.5 üst, +6 gol ile aynı kazanma koşulu değildir.");
+assert.equal(engine.equivalentSelection("iyms","1/1","1/1",0),true);
+
 assert.equal(engine.classify(decision("Maç Sonucu","h2h_3_way","1")), null);
 const performanceSource = fs.readFileSync("scripts/update-bot-performance.js","utf8");
 assert.match(performanceSource,/isHomeFirstHalfGoals/);
