@@ -38,7 +38,10 @@ const healthy = buildProviderHealth({
   },
   now: new Date("2026-12-04T00:00:00Z")
 });
-assert.ok(Object.values(healthy.providers).every(provider => provider.status === "success"));
+assert.ok(["nesine","bsd","iddaa","bilyoner"].every(key => healthy.providers[key].status === "success"));
+assert.equal(healthy.providers.oley.status, "unknown");
+assert.equal(healthy.providers.misli.status, "unknown");
+assert.match(healthy.providers.oley.detail, /collector etkin değil/);
 assert.equal(healthy.providers.nesine.markets, 2);
 assert.equal(healthy.providers.bilyoner.outcomes, 4);
 
