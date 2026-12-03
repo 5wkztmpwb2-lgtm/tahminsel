@@ -211,8 +211,16 @@ assert.ok(tenCouponResult.coupon.picks.every(row=>["iyms","both_halves_btts","ov
 const shortCouponResult=engine.generateOnDemandCoupon(tenCouponMatches.slice(0,9),match=>[
   decision("Model · İY/MS","halftime_fulltime","1/1",.72,2.0,"Nesine")
 ],"2026-12-03");
-assert.equal(shortCouponResult.coupon,null,"10 uygun maçtan azsa eksik kupon oluşturulmamalı.");
+assert.ok(shortCouponResult.coupon,"10'dan az uygun maç olsa da kupon oluşturulmalı.");
 assert.equal(shortCouponResult.candidateCount,9);
+assert.equal(shortCouponResult.coupon.picks.length,9,"Bulunan 9 uygun maçın tamamı kupona alınmalı.");
+const oneCouponResult=engine.generateOnDemandCoupon(tenCouponMatches.slice(0,1),match=>[
+  decision("Model · İY/MS","halftime_fulltime","1/1",.72,2.0,"Nesine")
+],"2026-12-03");
+assert.ok(oneCouponResult.coupon,"Tek uygun maç bulunduğunda tek maçlık simülasyon kuponu oluşturulmalı.");
+assert.equal(oneCouponResult.coupon.picks.length,1);
+assert.equal(oneCouponResult.coupon.lineCount,1,"Tek maç kuponu tekli sistemle tek kolon oluşturmalı.");
+assert.deepEqual(oneCouponResult.coupon.system,[1]);
 
 console.log("Tahminsel kupon motoru testleri başarılı.");
 
