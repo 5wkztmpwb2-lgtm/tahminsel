@@ -189,6 +189,9 @@ function normalizeMarket(row, match) {
     : null;
 
   return {
+    sourceProvider: "BSD",
+    providerMarketId: row.market_id ?? row.marketId ?? row.market_type_id ?? null,
+    period: row.period ?? row.time_period ?? null,
     key, marketName: String(row.market || row.market_key || row.market_name || key).trim(), point: Number.isFinite(point) ? point : null, name, price,
     description: row.team || row.description || null,
     bookmakerCount: Number(row.bookmaker_count || 0),
@@ -203,6 +206,9 @@ function toBookmakers(rows, match) {
     if (!normalized) continue;
     const groupKey = normalized.key + "|" + (normalized.point ?? "none") + "|" + (normalized.description || "");
     if (!groups.has(groupKey)) groups.set(groupKey, {
+      sourceProvider: "BSD",
+      providerMarketId: normalized.providerMarketId,
+      period: normalized.period,
       key: normalized.key,
       name: normalized.marketName,
       point: normalized.point,
@@ -211,6 +217,7 @@ function toBookmakers(rows, match) {
     });
     const group = groups.get(groupKey);
     group.outcomes.push({
+      sourceProvider: "BSD",
       name: normalized.name,
       price: normalized.price,
       point: normalized.point,
@@ -220,6 +227,9 @@ function toBookmakers(rows, match) {
     });
   }
   const markets = [...groups.values()].map(group => ({
+    sourceProvider: group.sourceProvider,
+    providerMarketId: group.providerMarketId == null ? null : String(group.providerMarketId),
+    period: group.period,
     key: group.key,
     name: group.name,
     updatedAt: group.outcomes.map(x => x.updatedAt).filter(Boolean).sort().at(-1) || null,
@@ -376,6 +386,15 @@ async function main() {
     updatedAt: new Date().toISOString(),
     source: "Bzzoiro Sports Data",
     parserVersion: PARSER_VERSION,
+    bsd: {
+      fetchedAt: new Date().toISOString(),
+      testedMatches: retained.length,
+      attemptedMatches: fixtures.length,
+      pendingMatches: failures.length,
+      markets: semanticTotals.markets,
+      recognizedMarkets: semanticTotals.recognized,
+      unrecognizedMarkets: semanticTotals.unrecognized
+    },
     nesine: previousOdds.nesine || null,
     iddaa: previousOdds.iddaa || null,
     quota: { remaining: quotaRemaining },

@@ -115,6 +115,43 @@ const markets = [
 ];
 const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
 
+const periodMismatchResult = Engine.analyze(match, rows, [{
+  name: "İlk Yarı Maç Sonucu",
+  market_key: "h2h_3_way_h1",
+  period: "MS",
+  outcomes: [{ name: "1" }, { name: "X" }, { name: "2" }]
+}], Date.parse("2026-11-01T00:00:00Z"));
+const periodMismatchMarket = periodMismatchResult.tabs.flatMap(tab => tab.markets)[0];
+assert.equal(periodMismatchMarket.marketAudit.valid, false);
+assert.equal(periodMismatchMarket.marketAudit.periodMismatch, true);
+assert.ok(periodMismatchMarket.outcomes.every(outcome => outcome.probability === null),
+  "İlk yarı pazarı MS dönemiyle etiketlendiyse V3 tahmini üretmemeli.");
+
+const genericFirstHalfResult = Engine.analyze(match, rows, [{
+  name: "Maç Sonucu",
+  market_key: "h2h_3_way",
+  period: "IY",
+  outcomes: [{name:"1"},{name:"X"},{name:"2"}]
+}], Date.parse("2026-11-01T00:00:00Z"));
+const genericFirstHalfMarket = genericFirstHalfResult.tabs.flatMap(tab => tab.markets)[0];
+assert.equal(genericFirstHalfMarket.marketAudit.ruleKey, "h2h_3_way_h1");
+assert.equal(genericFirstHalfMarket.marketAudit.valid, true);
+const explicitFirstHalfResult = Engine.analyze(match, rows, [{
+  name: "İlk Yarı Maç Sonucu",
+  market_key: "h2h_3_way_h1",
+  period: "IY",
+  outcomes: [{name:"1"},{name:"X"},{name:"2"}]
+}], Date.parse("2026-11-01T00:00:00Z"));
+const explicitFirstHalfMarket = explicitFirstHalfResult.tabs.flatMap(tab => tab.markets)[0];
+assert.deepEqual(
+  genericFirstHalfMarket.outcomes.map(item => item.probability),
+  explicitFirstHalfMarket.outcomes.map(item => item.probability),
+  "Genel anahtar + açık IY dönemi, açık ilk yarı pazarının olasılıklarını üretmeli."
+);
+
+
+
+
 // Turkish Üst/Alt normalization must preserve the direction of total-stat markets.
 // Venue preference must count usable stat pairs, not fixtures with missing stats.
 const venueFallbackRows = [
@@ -216,7 +253,8 @@ assert.equal(sparseStatsOut.find(m => m.marketKey === "alternate_totals_yellow_c
 assert.equal(sparseStatsOut.find(m => m.marketKey === "alternate_totals_red_cards").samples, 4,
   "Kırmızı kart örnek sayısı sarı kart verisine veya tam maç geçmişine bağlanmamalı.");
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_yellow_cards").outcomes.every(o => o.probability !== null));
-assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_red_cards").outcomes.every(o => o.probability !== null));
+assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_red_cards").outcomes.every(o => o.probability === null),
+  "20 doğrulanmış kırmızı kart örneği yoksa model tahmin üretmemeli.");
 const firstCornerP = byTab["Korner/Kart"].find(m => m.marketKey === "first_half_corners").outcomes[0].probability;
 const secondCornerP = byTab["Korner/Kart"].find(m => m.marketKey === "second_half_corners").outcomes[0].probability;
 assert.notEqual(firstCornerP, secondCornerP, "İlk ve ikinci yarı kornerleri aynı tam maç verisine bağlanmamalı.");
@@ -225,6 +263,26 @@ assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
 assert.equal(byTab["Genel"].length, 1);
 assert.equal(byTab["Skor"].length, 1);
+
+const unknownMarket = byTab["Yeni"][0];
+assert.equal(unknownMarket.marketAudit.valid, false);
+assert.ok(unknownMarket.outcomes.every(outcome => outcome.probability === null),
+  "Tanımlanmamış sağlayıcı pazarı için model olasılığı üretilmemeli.");
+assert.equal(byTab["Goller"].find(m => m.marketKey === "first_half_result_btts").marketAudit.valid, true,
+  "Türkçe ilk yarı sonucu + KG pazarı denetimden geçmeli.");
+
+// Turkish provider market names may be recognized without a canonical provider key.
+const localizedCombo = Engine.analyze(match, rows, [{
+  name: "İlk Yarı Sonucu ve Karşılıklı Gol", market_key: "provider_custom_combo",
+  outcomes: ["1 Var", "1 Yok", "X Var", "X Yok", "2 Var", "2 Yok"].map(name => ({ name }))
+}]);
+const localizedComboMarket = localizedCombo.tabs.flatMap(tab => tab.markets)[0];
+assert.equal(localizedComboMarket.outcomes.length, 6);
+assert.ok(localizedComboMarket.outcomes.every(outcome => outcome.probability !== null),
+  "Türkçe İY sonucu + KG pazarı, genel KG dalında kaybolmadan birleşik olasılık üretmeli.");
+assert.ok(Math.abs(localizedComboMarket.outcomes.reduce((sum, outcome) => sum + outcome.probability, 0) - 100) < 0.1,
+  "Türkçe İY sonucu + KG altı seçeneği yüzde 100'e tamamlanmalı.");
+
 for (const key of ["btts_h1", "both_halves_btts", "first_half_result_btts", "halftime_fulltime", "first_half_home_goal", "first_half_away_goal", "total_goals_6_plus"]) {
   const market = result.tabs.flatMap(tab => tab.markets).find(item => item.marketKey === key);
   assert.ok(market, "missing market " + key);
@@ -270,6 +328,10 @@ assert.ok(Math.abs(sparseHalfMarket.outcomes.reduce((sum, outcome) => sum + outc
 assert.ok(Math.abs(sumFor("first_half_result_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("both_halves_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("correct_score_h1") - 100) < 0.1);
+const firstHalfScoreMarket = allMarkets.find(market => market.marketKey === "correct_score_h1");
+assert.ok(firstHalfScoreMarket.outcomes.every(outcome => outcome.probability !== null),
+  "İlk yarı Diğer seçeneği, listelenmeyen skorların toplam olasılığını hesaplamalı.");
+
 // Skorları eksik olsa da takım/lig istatistikleri bulunan arşiv maçları
 // korner, kart ve şut tahminlerine katkı vermeli; gol tahminine katkı vermemeli.
 const statOnlyRows = rows.filter(row => !row.kickoff).map(row => ({
@@ -382,27 +444,53 @@ const calibratedResult = Engine.analyze(match, highEventRows, [
     outcomes: [{ name: "Üst 9.5" }, { name: "Alt 9.5" }] }
 ]);
 const calibratedMarkets = calibratedResult.tabs.flatMap(tab => tab.markets);
-const redOver = calibratedMarkets.find(item => item.marketKey === "alternate_totals_red_cards").outcomes[0].probability;
-const cornersOver = calibratedMarkets.find(item => item.marketKey === "alternate_totals_corners").outcomes[0].probability;
-assert.ok(redOver > 75, "Kırmızı kart olasılığı yeterli geçmişteki yüksek lig olay sıklığına doğru kalibre edilmeli: " + redOver);
-
-const lowEventRows = highEventRows.map((row, index) => ({
-  ...row,
-  home_red: index < 6 ? 1 : 0,
-  away_red: 0
-}));
-const lowEventResult = Engine.analyze(match, lowEventRows, [{
-  name: "Kırmızı Kart", market_key: "alternate_totals_red_cards", point: 0.5,
-  outcomes: [{ name: "Üst 0.5" }, { name: "Alt 0.5" }]
-}]);
-const lowEventOver = lowEventResult.tabs.flatMap(tab => tab.markets)[0].outcomes[0].probability;
-assert.ok(Math.abs(lowEventOver - 25) < 0.1,
-  "Kırmızı kart tahmini yeterli geçmişte ligdeki gerçekleşen oranı esas almalı: " + lowEventOver);
+const redMarket = calibratedMarkets.find(item => item.marketKey === "alternate_totals_red_cards");
+const cornersMarket = calibratedMarkets.find(item => item.marketKey === "alternate_totals_corners");
+const cornersOver = cornersMarket.outcomes[0].probability;
+assert.ok(redMarket.outcomes.every(item => item.probability === null),
+  "Tarihsel testte lig tabanını geçemeyen kırmızı kart pazarı tahmin üretmemeli.");
+const offsideBlocked = Engine.eventProbability(
+  {name:"Toplam Ofsayt",market_key:"alternate_totals_offsides",point:3.5},
+  {name:"Üst 3.5"},
+  Engine.buildContext(match, highEventRows)
+);
+assert.equal(offsideBlocked,null,
+  "Arşivde doğrulanmış ofsayt örneği olmadığı için tahmin kapalı kalmalı.");
 
 assert.ok(cornersOver > 70, "Toplam korner olasılığı yeterli geçmişteki yüksek lig üst oranına doğru kalibre edilmeli.");
-for (const market of calibratedMarkets) {
+for (const market of calibratedMarkets.filter(item => item.marketKey !== "alternate_totals_red_cards")) {
   assert.ok(Math.abs(market.outcomes.reduce((sum, outcome) => sum + outcome.probability, 0) - 100) < 0.1,
     "Kalibrasyon sonrası iki sonuçlu pazarların olasılıkları yüzde 100 kalmalı.");
 }
+
+
+
+// Draw-no-bet outcomes are conditional on a decisive result; a draw is refunded.
+const dnbContext=Engine.buildContext(match,rows);
+const dnbHome=Engine.eventProbability(
+  {name:"Beraberlikte İade",market_key:"draw_no_bet"},
+  {name:"Ev Sahibi"},
+  dnbContext
+);
+const dnbAway=Engine.eventProbability(
+  {name:"Beraberlikte İade",market_key:"draw_no_bet"},
+  {name:"Deplasman"},
+  dnbContext
+);
+assert.ok(dnbHome!==null&&dnbAway!==null);
+assert.ok(Math.abs(dnbHome+dnbAway-1)<1e-9,"DNB home/away probabilities must sum to 100% excluding refunded draws.");
+
+// Unknown provider markets and unknown selection labels must never receive
+// a probability from generic fallback heuristics.
+assert.equal(Engine.eventProbability(
+  { name: "Mystery Provider Market", market_key: "bsd_unmapped_market" },
+  { name: "Over" },
+  { match }
+), null);
+assert.equal(Engine.eventProbability(
+  { name: "Maç Sonucu", market_key: "h2h_3_way" },
+  { name: "Home or maybe draw" },
+  { match }
+), null);
 
 console.log("V3 engine tests passed");

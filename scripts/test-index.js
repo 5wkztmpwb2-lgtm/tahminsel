@@ -21,7 +21,7 @@ assert.ok(diagnosisStart >= 0 && /const rows = getStatsRows\(match\)/.test(diagn
 const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
 const serviceWorkerSource = fs.readFileSync("sw.js", "utf8");
-assert.match(serviceWorkerSource, /tahminsel-shell-v14/, "Yeni arayüz ve maç detay düzeltmesi için istemci önbelleği yenilenmeli.");
+assert.match(serviceWorkerSource, /tahminsel-shell-v15/, "Yeni arayüz ve maç detay düzeltmesi için istemci önbelleği yenilenmeli.");
 assert.ok(serviceWorkerSource.includes('new URL("./scripts/navigation.js", BASE).href'), "Navigasyon katmanı yeni servis çalışanı önbelleğine alınmalı.");
 assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/prediction-engine-v3.js"), "Bahis kuralları V3 tahmin motorundan önce yüklenmeli.");
 assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
@@ -32,6 +32,113 @@ assert.ok(oddsMarketSource.includes("updatedAt: result.updatedAt || marketOddsDa
   "Gerçek oranların güncelleme zamanı V3 değer motoruna aktarılmalı.");
 assert.ok(oddsMarketSource.includes("updatedAt: entry.updatedAt || marketOddsData.updatedAt || null"),
   "Sağlayıcı pazarlarında güncel oran zaman damgası korunmalı.");
+const normalizeUiTeam = value => String(value || "")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[^a-z0-9]/g, "");
+
+const oddsContext = {
+  marketOddsData: {
+    updatedAt: "2026-12-04T10:00:00Z",
+    results: [
+      {
+        sourceProvider: "Nesine", match: "Barcelona - Atletico Madrid", league: "test",
+        updatedAt: "2026-12-04T09:00:00Z",
+        bookmakers: [{ name: "Nesine", key: "nesine", markets: [{
+          key: "nesine_market_100", providerMarketId: "nesine-market-100", name: "Toplam Gol", point: 2.5,
+          outcomes: [
+            { name: "Üst 2.5", price: 1.90, point: 2.5, providerSelectionId: "nesine-over-25" },
+            { name: "Alt 2.5", price: 1.95, point: 2.5, providerSelectionId: "nesine-under-25" }
+          ]
+        }, {
+          key: "nesine_market_101", name: "Toplam Gol", point: 3.5,
+          outcomes: [
+            { name: "Üst 3.5", price: 2.20, point: 3.5 },
+            { name: "Alt 3.5", price: 1.60, point: 3.5 }
+          ]
+        }] }]
+      },
+      {
+        sourceProvider: "iddaa", match: "Barcelona - Atletico Madrid", league: "test",
+        updatedAt: "2026-12-04T09:30:00Z",
+        bookmakers: [{ name: "iddaa.com", key: "iddaa", markets: [{
+          key: "iddaa_market_200", providerMarketId: "iddaa-market-200", name: "Toplam Gol", point: 2.5,
+          outcomes: [
+            { name: "Over 2.5", price: 2.05, point: 2.5, providerSelectionId: "iddaa-over-25" },
+            { name: "Over 2.5", price: 2.10, point: 2.5, providerSelectionId: "iddaa-over-25" },
+            { name: "Under 2.5", price: 1.80, point: 2.5, providerSelectionId: "iddaa-under-25" }
+          ]
+        }] }]
+      }
+    ]
+  },
+  normalizeTeam: normalizeUiTeam,
+  TahminselBetRules: require("./bet-market-rules.js")
+};
+vm.runInNewContext(oddsMarketSource, oddsContext);
+const consolidatedOdds = oddsContext.getOddsMarkets(
+  { home: "Barcelona", away: "Atletico Madrid", leagueSlug: "test" },
+  [{ name: "Model · Toplam Gol", outcomes: [
+    { name: "Üst 2.5", model_probability: 54 },
+    { name: "Alt 2.5", model_probability: 46 }
+  ] }]
+);
+assert.equal(consolidatedOdds.length, 2, "Aynı anlamdaki pazar farklı sağlayıcılarda tekrar kart oluşturmamalı; farklı çizgiler ayrı kalmalı.");
+const line25 = consolidatedOdds.find(market => market.point === 2.5);
+const line35 = consolidatedOdds.find(market => market.point === 3.5);
+assert.ok(line25 && line35, "Farklı Avrupa çizgileri ayrı pazar gruplarında korunmalı.");
+assert.equal(line25.outcomes.length, 2, "Aynı seçeneğin sağlayıcı kopyaları tek seçeneğe indirilmeli.");
+assert.equal(line25.market_key, "alternate_totals", "Sağlayıcıya özgü anahtarlar ortak pazar anahtarına çözülmeli.");
+assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").odds, 2.10,
+  "Aynı seçenekte en yüksek doğrulanmış oran gösterilmeli; sağlayıcı oranları ortalanmamalı.");
+assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").bookmaker, "iddaa.com");
+assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").odds, 1.95);
+assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").bookmaker, "Nesine");
+assert.equal(line25.bookmaker, null, "Birleşik pazarda bookmaker seviyesinde tekrar etiketi bulunmamalı.");
+assert.deepEqual(Array.from(line25.sourceProviders).sort(), ["iddaa", "nesine"]);
+assert.deepEqual(Array.from(line25.providerMarketIds).sort(), ["iddaa-market-200", "nesine-market-100"]);
+assert.deepEqual(Array.from(line25.outcomes.find(item => item.name === "Üst 2.5").providerSelectionIds).sort(),
+  ["iddaa-over-25", "nesine-over-25"], "Birleşik seçenek tüm sağlayıcı seçim kimliklerini korumalı.");
+oddsContext.marketOddsData.results = [
+  {
+    sourceProvider: "Nesine", match: "Barcelona - Atletico Madrid", league: "test",
+    bookmakers: [{ name: "Nesine", key: "nesine", markets: [{
+      key: "nesine_market_300", name: "İlk Yarı Sonucu ve Karşılıklı Gol", period: "IY",
+      outcomes: [
+        { name: "1 Var", price: 2.1 }, { name: "1 Yok", price: 1.7 },
+        { name: "X Var", price: 3.0 }, { name: "X Yok", price: 1.9 },
+        { name: "2 Var", price: 3.4 }, { name: "2 Yok", price: 1.8 }
+      ]
+    }] }]
+  },
+  {
+    sourceProvider: "iddaa", match: "Barcelona - Atletico Madrid", league: "test",
+    bookmakers: [{ name: "iddaa.com", key: "iddaa", markets: [{
+      key: "iddaa_market_300", name: "First Half Result & BTTS", period: "HT",
+      outcomes: [
+        { name: "1 Yes", price: 2.2 }, { name: "1 No", price: 1.6 },
+        { name: "X Yes", price: 3.1 }, { name: "X No", price: 1.95 },
+        { name: "2 Yes", price: 3.5 }, { name: "2 No", price: 1.85 }
+      ]
+    }] }]
+  }
+];
+const comboNames = ["1 Var", "1 Yok", "X Var", "X Yok", "2 Var", "2 Yok"];
+const comboOdds = oddsContext.getOddsMarkets(
+  { home: "Barcelona", away: "Atletico Madrid", leagueSlug: "test" },
+  [{ name: "Model · İlk Yarı Sonucu ve Karşılıklı Gol", outcomes: comboNames.map((name, index) => ({
+    name, model_probability: 10 + index
+  })) }]
+);
+assert.equal(comboOdds.length, 1, "İY sonucu + KG pazarı sağlayıcılar arasında tek kartta birleşmeli.");
+assert.equal(comboOdds[0].market_key, "first_half_result_btts");
+assert.deepEqual(Array.from(comboOdds[0].outcomes, item => item.name).sort(), comboNames.slice().sort(),
+  "İngilizce Yes/No seçimleri Türkçe 1/X/2 Var/Yok biçimine çevrilmeli.");
+assert.equal(comboOdds[0].outcomes.find(item => item.name === "1 Var").odds, 2.2);
+assert.equal(comboOdds[0].outcomes.find(item => item.name === "1 Var").bookmaker, "iddaa.com");
+assert.ok(comboOdds[0].outcomes.every(item => item.model_probability !== null),
+  "Birleşik pazar seçeneklerinin V3 model olasılığı korunmalı.");
 
 
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
@@ -70,7 +177,7 @@ const sortingHelpersEnd = navigationSource.indexOf("  root.filterBotMatches=func
 const sortingContext = {Map,Date,Number,String,getMatchCountry:match=>match.country,getLeague:match=>match.league,searchText:value=>String(value||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim().replace(/\\s+/g," "),renderRows:rows=>rows.map(match=>match.id).join(","),safe:value=>String(value)};
 vm.runInNewContext(navigationSource.slice(sortingHelpersStart, sortingHelpersEnd), sortingContext);
 const sortableMatches=[{id:"invalid",date:"not-a-date"},{id:"later",date:"2026-12-03T12:00:00Z"},{id:"same-b",date:"2026-12-02T12:00:00Z"},{id:"same-a",date:"2026-12-02T12:00:00Z"}];
-assert.deepEqual(sortingContext.sortMatchesByDate(sortableMatches).map(match=>match.id),["same-a","same-b","later","invalid"]);
+assert.deepEqual(Array.from(sortingContext.sortMatchesByDate(sortableMatches), match=>match.id),["same-a","same-b","later","invalid"]);
 const groupedHtml=sortingContext.renderLeagueGroups([
 {id:"late-home",date:"2026-12-03T12:00:00Z",country:"Türkiye",league:"Süper Lig"},
 {id:"early-away",date:"2026-12-02T10:00:00Z",country:"İngiltere",league:"Championship"},
@@ -143,7 +250,7 @@ const nesineOpenFixtures = buildNesineOpenFixtures({results:[
  {sourceProvider:"BSD",league:"tur.1",home:"Takım C",away:"Takım D",kickoff:futureKickoff,bookmakers:[{name:"BSD",markets:[{outcomes:[{price:1.8}]}]}]},
  {sourceProvider:"Nesine",league:"tur.1",home:"Takım E",away:"Takım F",kickoff:futureKickoff,bookmakers:[{name:"Nesine",markets:[{outcomes:[{price:null}]}]}]}
 ]});
-assert.deepEqual(nesineOpenFixtures.map(row=>row.home),["Takım A"], "Yalnızca Nesine’de gerçek oranı bulunan gelecek maçlar görünür fikstüre alınmalı.");
+assert.deepEqual(Array.from(nesineOpenFixtures, row=>row.home),["Takım A"], "Yalnızca Nesine’de gerçek oranı bulunan gelecek maçlar görünür fikstüre alınmalı.");
 
 for (const workflow of ["update-data.yml","market-odds.yml","mackolik-live.yml"]) {
   assert.ok(fs.readFileSync(".github/workflows/" + workflow, "utf8").includes("node scripts/build-client-data.js"), workflow + " hafif istemci veri paketlerini üretmeli.");
@@ -244,7 +351,7 @@ assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya 
 assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel kupon kayıt fonksiyonları kaldırılmalı.");
 assert.match(couponUiSource, /stakeAmount:1000/, "Eski yerel kayıtlar dahil her kupon 1.000 TL simülasyon olarak gösterilmeli.");
 assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı eski 12 saatlik yenileme kuralını göstermemeli.");
-assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v14/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
+assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v15/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3\.js/);
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3-ui\.js/);
 assert.doesNotMatch(fs.readFileSync("sw.js", "utf8"), /bot-decisions\.js|bot-ui\.js/);
@@ -350,7 +457,7 @@ assert.match(html, /MODEL TERCİHİ|DEĞER ADAYI/, "V3 her pazar tercihini değe
 assert.match(html, /const botDecisionGroups = TahminselPredictionV3UI\.buildDecisionGroups\(v3Result\)/, "Bot tercihleri V3 motorunun pazar kategorilerine göre oluşturulmalı.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS \* 24 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 30 gün olmalı.");
-assert.match(html, /const averageBook =/, "Oranlar tek ortak piyasa oranına indirgenmiyor.");
+assert.match(html, /const bestOddsBook =/, "Sağlayıcı oranları tek en iyi oran grubunda birleştirilmeli.");
 assert.match(html, /visibleSelectionName/, "Oyuncu bahislerinde oyuncu adı görünür olmalı.");
 assert.match(html, /const visibleSelectionName = selectionName/, "Türkçe bahis seçimi görüntüleme değişkenine aktarılmıyor.");
 assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana aktarılmıyor.");
@@ -379,7 +486,7 @@ assert.match(html, /card\|kart\|booking/, "Kart pazarları ayrı kategoride olma
 assert.match(html, /foul\|faul/, "Faul pazarları ayrı kategoride olmalı.");
 assert.match(html, /offside\|ofsayt/, "Ofsayt pazarları ayrı kategoride olmalı.");
 assert.match(html, /goal\|gol\|score\|total/, "Gol pazarları ayrı kategoride olmalı.");
-assert.match(html, /entry\.provider, entry\.bookmaker, entry\.marketKey/, "Farklı sağlayıcı ve bookmaker oranları ayrı tutulmalı.");
+assert.ok(oddsMarketSource.includes("targetMarket.sourceProviders.add(entry.provider)") && oddsMarketSource.includes("bookmaker: entry.bookmaker, sourceProvider: entry.provider"), "Birleştirilen en iyi oran kendi sağlayıcı ve bookmaker kaynağını korumalı.");
 assert.match(html, /const distinctMarketName = providerSpecific \? normalizeTeam\(marketName\) : ""/, "Sağlayıcıya özgü pazar adı birleştirme kimliğine dahil edilmeli.");
 assert.doesNotMatch(html, /if \(hasNesine && normalizeTeam\(sourceBook\.name\)/, "Nesine bulunduğunda diğer sağlayıcılar gizlenmemeli.");
 assert.match(html, /market\.bookmaker \? " · " \+ safe\(market\.bookmaker\)/, "Her bahis seçeneğinde bookmaker adı görünmeli.");

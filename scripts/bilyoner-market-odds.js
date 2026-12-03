@@ -54,6 +54,8 @@ function buildMarkets(event) {
   return (event.marketGroups || []).map((group, index) => {
     const name = marketName(group, index);
     const outcomes = (group.odds || []).map(item => ({
+      sourceProvider: "Bilyoner",
+      providerSelectionId: item.id ?? item.oid ?? item.outcomeId ?? item.code ?? null,
       name: String(item.n || item.name || item.value || "").trim(),
       price: toPrice(item.val ?? item.odd ?? item.price),
       point: item.point == null ? null : Number(item.point),
@@ -61,8 +63,11 @@ function buildMarkets(event) {
       sourceBookmakerCount: 1
     })).filter(item => item.name && item.price !== null);
     return {
+      sourceProvider: "Bilyoner",
+      providerMarketId: String(group.id ?? group.marketId ?? group.marketID ?? group.code ?? ""),
       key: "bilyoner_" + normalize(name || String(index + 1)),
       name,
+      period: group.period ?? group.periodName ?? group.periodType ?? group.periodCode ?? null,
       updatedAt: event.updatedAt || event.lastUpdate || null,
       outcomes
     };
@@ -143,13 +148,22 @@ async function main() {
   try {
     const payload = await fetchBilyoner();
     const collected = collectRows(payload, fixtures);
+    const fetchedAt = new Date().toISOString();
     if (collected.rows.length) {
       odds.results = (odds.results || []).filter(row => row.sourceProvider !== "Bilyoner").concat(collected.rows);
-      odds.failures = (odds.failures || []).filter(row => !(row.sourceProvider === "Bilyoner"));
-      odds.updatedAt = new Date().toISOString();
-      odds.source = "BSD + Nesine + iddaa.com + Bilyoner + The Odds API";
-      fs.writeFileSync(ODDS, JSON.stringify(odds, null, 2) + "\n");
     }
+    odds.failures = (odds.failures || []).filter(row => row.sourceProvider !== "Bilyoner");
+    odds.bilyoner = {
+      fetchedAt,
+      eventsSeen: collected.eventsSeen,
+      matchedFixtures: collected.matchedFixtures,
+      records: collected.rows.length,
+      markets: collected.rows.reduce((sum, row) => sum +
+        (row.bookmakers || []).reduce((bookSum, book) => bookSum + (book.markets || []).length, 0), 0)
+    };
+    odds.updatedAt = fetchedAt;
+    odds.source = "BSD + Nesine + iddaa.com + Bilyoner + The Odds API";
+    fs.writeFileSync(ODDS, JSON.stringify(odds, null, 2) + "\n");
     console.log("BILYONER: bültendeki maç", collected.eventsSeen, "| Tahminsel fikstürüyle eşleşen maç", collected.matchedFixtures, "| gerçek pazar satırı", collected.rows.length);
     if (!collected.rows.length) console.log("Bilyoner yeni eşleşen oran döndürmedi; önceki Bilyoner kayıtları korunuyor.");
   } catch (error) {
@@ -157,6 +171,7 @@ async function main() {
     odds.failures.push({ sourceProvider: "Bilyoner", attemptedAt: new Date().toISOString(), error: error.message });
     fs.writeFileSync(ODDS, JSON.stringify(odds, null, 2) + "\n");
     console.log("BILYONER ATLANDI:", error.message);
+    process.exitCode = 1;
   }
 }
 if (require.main === module) main().catch(error => {

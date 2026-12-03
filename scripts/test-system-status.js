@@ -80,6 +80,38 @@ const failedBsd = buildStatus({
 });
 assert.equal(failedBsd.sources[1].status, "warning", "BSD bağlantı kontrolü başarısızsa fallback uyarısı görünmeli.");
 
+const providerStatusData = {
+  ...healthyData,
+  providerHealth: {
+    providers: {
+      nesine: { label: "Nesine", status: "success", checkedAt: "2026-11-30T23:59:00Z", detail: "18 maç kaydı." },
+      bsd: { label: "BSD", status: "success", checkedAt: "2026-11-30T23:59:00Z", detail: "12 maç kaydı." },
+      iddaa: { label: "İddaa", status: "success", checkedAt: "2026-11-30T23:59:00Z", detail: "8 maç kaydı." },
+      bilyoner: { label: "Bilyoner", status: "success", checkedAt: "2026-11-30T23:59:00Z", detail: "5 maç kaydı." }
+    }
+  }
+};
+const providerStatus = buildStatus({ now, data: providerStatusData, runs: [] });
+assert.equal(providerStatus.overallStatus, "success");
+assert.equal(providerStatus.sources.find(item => item.id === "odds_nesine").status, "success");
+assert.equal(providerStatus.sources.find(item => item.id === "odds_bilyoner").detail, "5 maç kaydı.");
+const failedProviderStatus = buildStatus({
+  now,
+  data: {
+    ...providerStatusData,
+    providerHealth: {
+      providers: {
+        ...providerStatusData.providerHealth.providers,
+        iddaa: { label: "İddaa", status: "warning", checkedAt: "2026-11-30T23:59:00Z", detail: "HTTP 503" }
+      }
+    }
+  },
+  runs: []
+});
+assert.equal(failedProviderStatus.sources.find(item => item.id === "odds_iddaa").status, "warning");
+assert.equal(failedProviderStatus.overallStatus, "warning",
+  "Tek bir bahis sağlayıcısındaki hata sistem durumunda görünür kalmalı.");
+
 const staleFixtures = buildStatus({
   now,
   data: {

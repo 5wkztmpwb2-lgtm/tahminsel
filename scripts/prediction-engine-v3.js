@@ -162,16 +162,27 @@
     const pick = norm(rawPick);
     const rule = BET_RULES?.identifyMarket({
       key: market.market_key || market.marketKey || market.key,
-      name: market.name || market.category
+      name: market.name || market.category,
+      sourceProvider: market.sourceProvider || market.provider,
+      providerMarketId: market.providerMarketId,
+      period: market.period ?? market.periodName ?? market.period_name
     });
+    const semanticSource = norm(rule?.key || key) + " " + key + " " + name;
+    const semanticPeriod = BET_RULES?.expectedPeriod?.(rule) ||
+      BET_RULES?.canonicalPeriod?.(market.period ?? market.periodName ?? market.period_name) || null;
     const canonicalPick = rule
       ? BET_RULES.normalizeSelection(rawPick, rule.type, context.match)
       : null;
+    // Walk-forward report: red cards have no lift over the league baseline; offside history has no usable samples.
+    if (rule && ["alternate_totals_red_cards","alternate_totals_offsides"].includes(rule.key)) return null;
+    // Unknown markets and unparsed selections are audit-only: never let
+    // generic text heuristics manufacture a prediction for them.
+    if (!rule || canonicalPick === null) return null;
     const line = n(market.point ?? market.line) ?? (pick.match(/\d+(?:[.,]\d+)?/) ? Number(pick.match(/\d+(?:[.,]\d+)?/)[0].replace(",", ".")) : null);
     const { full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix } = context;
     const isYes = canonicalPick === "yes" || /^(var|yes|evet|gol atar|olur|1)$/.test(pick);
     const isNo = canonicalPick === "no" || /^(yok|no|hayir|gol atmaz|olmaz|2)$/.test(pick);
-    if (/player|oyuncu|scorer|assist/.test(key + " " + name)) {
+    if (/player|oyuncu|scorer|assist/.test(semanticSource)) {
       const supplied = n(outcome.model_probability ?? outcome.probability);
       if (supplied === null) return null;
       return supplied > 1 ? supplied / 100 : supplied;
@@ -183,7 +194,19 @@
       dist.forEach((v, k) => { if (side === "over" ? k > threshold : k <= threshold) p += v; });
       return p;
     };
-    if (/halftime fulltime|iy ms/.test(key + " " + name) || (/h2h 3 way/.test(key) && /^1\.? yari/.test(name)) || /ilk yari.*mac sonucu|first half.*match result/.test(name)) {
+    // Half-specific 1X2 markets must use that half's score distribution.
+    // If half-time history is missing, do not substitute full-time probabilities.
+    if (rule?.key === "h2h_3_way_h1" || rule?.key === "h2h_3_way_h2") {
+      const distribution = rule.key === "h2h_3_way_h1" ? firstMatrix : secondMatrix;
+      if (!distribution) return null;
+      const homeWin = sumMatrix(distribution, (home, away) => home > away);
+      const draw = sumMatrix(distribution, (home, away) => home === away);
+      const awayWin = sumMatrix(distribution, (home, away) => home < away);
+      return canonicalPick === "1" ? homeWin :
+        canonicalPick === "x" ? draw :
+        canonicalPick === "2" ? awayWin : null;
+    }
+    if (rule?.type === "combo" || /halftime fulltime|iy ms/.test(semanticSource)) {
       if (!firstMatrix || !secondMatrix) return null;
       const aliases = { "1/1":"11", "1/x":"1x", "1/0":"1x", "1/2":"12", "x/1":"x1", "0/1":"x1", "x/x":"xx", "0/0":"xx", "x/2":"x2", "0/2":"x2", "2/1":"21", "2/x":"2x", "2/0":"2x", "2/2":"22" };
       const compactPick = rawPick.replace(/\s/g, "");
@@ -207,15 +230,33 @@
       }
       return context.halfTimeFullTimeProbabilities[code] ?? null;
     }
-    if (/correct score|dogru skor/.test(key + " " + name)) {
-      const scoreData = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? firstMatrix :
-        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? secondMatrix : scoreMatrix;
+    if (/correct score|dogru skor/.test(semanticSource)) {
+      const scoreData = semanticPeriod === "IY" ? firstMatrix : semanticPeriod === "2Y" ? secondMatrix : scoreMatrix;
       const m = rawPick.match(/(\d+)\s*[-:]\s*(\d+)/) || rawPick.match(/:(\d+)\|[^:]+:(\d+)/);
-      if (!m || !scoreData) return null;
-      return scoreData[Number(m[1])]?.[Number(m[2])] ?? null;
+      if (!scoreData) return null;
+      if (m) return scoreData[Number(m[1])]?.[Number(m[2])] ?? null;
+      if (canonicalPick === "diger") {
+        const marketOutcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
+        const otherSelections = marketOutcomes.filter(item =>
+          BET_RULES.normalizeSelection(item.name || item.label || item.selection, rule.type, context.match) === "diger"
+        );
+        if (otherSelections.length !== 1) return null;
+        let listedProbability = 0;
+        for (const item of marketOutcomes) {
+          const selection = BET_RULES.normalizeSelection(item.name || item.label || item.selection, rule.type, context.match);
+          if (selection === "diger") continue;
+          const score = String(item.name || item.label || item.selection || "").match(/(\d+)\s*[-:]\s*(\d+)/);
+          if (!score) return null;
+          const probability = scoreData[Number(score[1])]?.[Number(score[2])];
+          if (probability === null || probability === undefined) return null;
+          listedProbability += probability;
+        }
+        return Math.max(0, 1 - listedProbability);
+      }
+      return null;
     }
-    if (/btts|karsilikli gol/.test(key + " " + name) && !/first_half_result_btts|first half result/.test(key + " " + name)) {
-      if (rule?.type === "bothHalvesBtts" || /both halves|her iki yari/.test(key + " " + name)) {
+    if (/btts|karsilikli gol/.test(semanticSource) && rule?.type !== "firstHalfCombo" && !/first_half_result_btts|first half result/.test(semanticSource)) {
+      if (rule?.type === "bothHalvesBtts" || /both halves|her iki yari/.test(semanticSource)) {
         const firstP = context.bttsFirst, secondP = context.bttsSecond;
         if (firstP === null || firstP === undefined || secondP === null || secondP === undefined) return null;
         const parts = canonicalPick ? canonicalPick.split("_") : rawPick.split(/[\/|]/);
@@ -231,11 +272,10 @@
         const p = context.bttsBothHalves;
         return p === null ? null : isYes ? p : isNo ? 1 - p : null;
       }
-      const p = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? context.bttsFirst :
-        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? context.bttsSecond : context.btts;
+      const p = semanticPeriod === "IY" ? context.bttsFirst : semanticPeriod === "2Y" ? context.bttsSecond : context.btts;
       return p === null ? null : isYes ? p : isNo ? 1 - p : null;
     }
-    if (rule?.type === "firstHalfCombo" || /first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(key + " " + name)) {
+    if (rule?.type === "firstHalfCombo" || /first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(semanticSource)) {
       if (!firstMatrix) return null;
       const resultCode = canonicalPick?.split("_")[0] || rawPick.match(/(^|\s)(1|x|2)(\s|$)/)?.[2] || null;
       const wantsYes = canonicalPick?.endsWith("_yes") || /var|yes|evet/.test(rawPick);
@@ -247,15 +287,15 @@
         return side === resultCode && (wantsYes ? btts : !btts);
       });
     }
-    if (/first half home goal|ilk yari ev sahibi gol/.test(key + " " + name)) {
+    if (/first half home goal|ilk yari ev sahibi gol/.test(semanticSource)) {
       const p = sumMatrix(firstMatrix, (h) => h > 0);
       return (isYes || over) ? p : (isNo || under) && p !== null ? 1 - p : null;
     }
-    if (/first half away goal|ilk yari deplasman gol/.test(key + " " + name)) {
+    if (/first half away goal|ilk yari deplasman gol/.test(semanticSource)) {
       const p = sumMatrix(firstMatrix, (_,a) => a > 0);
       return isYes ? p : isNo && p !== null ? 1 - p : null;
     }
-    if (/most goals half|hangi yari.*fazla gol|en cok gol atilan yari/.test(key + " " + name)) {
+    if (/most goals half|hangi yari.*fazla gol|en cok gol atilan yari/.test(semanticSource)) {
       if (!firstMatrix || !secondMatrix) return null;
       let firstP = 0, secondP = 0, equalP = 0;
       firstMatrix.forEach((fr, fh) => fr.forEach((fp, fa) => {
@@ -270,9 +310,18 @@
       if (/berab|esit|equal/.test(pick)) return equalP;
       return null;
     }
-    if (/h2h|match result|mac sonucu|ilk yari sonucu/.test(key + " " + name)) {
-      const d = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? firstMatrix :
-        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? secondMatrix : scoreMatrix;
+    if (rule?.type === "drawNoBet" || key === "draw_no_bet") {
+      if (!scoreMatrix) return null;
+      const homeWin = sumMatrix(scoreMatrix, (h,a) => h > a);
+      const awayWin = sumMatrix(scoreMatrix, (h,a) => h < a);
+      const decisive = homeWin + awayWin;
+      if (decisive <= 0) return null;
+      if (canonicalPick === "1") return homeWin / decisive;
+      if (canonicalPick === "2") return awayWin / decisive;
+      return null;
+    }
+    if (/h2h|match result|mac sonucu|ilk yari sonucu/.test(semanticSource)) {
+      const d = semanticPeriod === "IY" ? firstMatrix : semanticPeriod === "2Y" ? secondMatrix : scoreMatrix;
       if (!d) return null;
       const p1 = sumMatrix(d, (h,a)=>h>a), px = sumMatrix(d,(h,a)=>h===a), p2 = sumMatrix(d,(h,a)=>h<a);
       if (canonicalPick === "x" || /beraberlik|draw|^x$/.test(pick)) return px;
@@ -282,30 +331,27 @@
       if (pick === "12") return p1 + p2;
       if (pick === "x2") return px + p2;
     }
-    if (/corner|korner|card|kart|shot|sut|foul|faul|offside|ofsayt|throw|tac|goal kick|aut/.test(key + " " + name)) {
-      const metric = /corner|korner/.test(key + " " + name)
-        ? (/h1|first half|ilk yari/.test(key + " " + name) ? stats.firstCorners :
-          /h2|second half|ikinci yari/.test(key + " " + name) ? stats.secondCorners : stats.corners)
-        : /yellow card|sari kart/.test(key + " " + name) ? stats.yellow
-        : /red card|kirmizi kart/.test(key + " " + name) ? stats.red
-        : /card|kart/.test(key + " " + name) ? stats.cards
-        : /target|isabetli/.test(key + " " + name) ? stats.shotsOnTarget
-        : /shot|sut/.test(key + " " + name) ? stats.shots :
-        /foul|faul/.test(key + " " + name) ? stats.fouls :
-        /offside|ofsayt/.test(key + " " + name) ? stats.offsides :
-        /throw|tac/.test(key + " " + name) ? stats.throwIns : stats.goalKicks;
+    if (/corner|korner|card|kart|shot|sut|foul|faul|offside|ofsayt|throw|tac|goal kick|aut/.test(semanticSource)) {
+      const metric = /corner|korner/.test(semanticSource)
+        ? (/h1|first half|ilk yari/.test(semanticSource) ? stats.firstCorners :
+          /h2|second half|ikinci yari/.test(semanticSource) ? stats.secondCorners : stats.corners)
+        : /yellow card|sari kart/.test(semanticSource) ? stats.yellow
+        : /red card|kirmizi kart/.test(semanticSource) ? stats.red
+        : /card|kart/.test(semanticSource) ? stats.cards
+        : /target|isabetli/.test(semanticSource) ? stats.shotsOnTarget
+        : /shot|sut/.test(semanticSource) ? stats.shots :
+        /foul|faul/.test(semanticSource) ? stats.fouls :
+        /offside|ofsayt/.test(semanticSource) ? stats.offsides :
+        /throw|tac/.test(semanticSource) ? stats.throwIns : stats.goalKicks;
       if (!metric || line === null) return null;
       const d = distribution(metric.total, 35);
       let probability = over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
-      // Historical walk-forward validation found weak calibration in rare red-card
-      // events and a slight overconfidence in full-match corner totals. Pull only
-      // these two markets toward their same-league empirical rate; leave all other
-      // statistical markets on the original team-rate model.
-      const redCardMarket = /red card|kirmizi kart/.test(key + " " + name) && line === 0.5;
-      const fullMatchCorners = /corner|korner/.test(key + " " + name) &&
-        !/h1|first half|ilk yari|h2|second half|ikinci yari/.test(key + " " + name) && line === 9.5;
-      if (probability !== null && (redCardMarket || fullMatchCorners)) {
-        const fields = redCardMarket ? ["home_red", "away_red"] : ["home_corners", "away_corners"];
+      // Walk-forward validation found a small calibration issue in full-match corners.
+      // Red-card predictions are blocked above until they show a real edge.
+      const fullMatchCorners = /corner|korner/.test(semanticSource) &&
+        !/h1|first half|ilk yari|h2|second half|ikinci yari/.test(semanticSource) && line === 9.5;
+      if (probability !== null && fullMatchCorners) {
+        const fields = ["home_corners", "away_corners"];
         const history = context.history || [];
         const eligible = history.filter(row =>
           fields.every(field => n(row[field]) !== null)
@@ -315,13 +361,13 @@
             n(row[fields[0]]) + n(row[fields[1]]) > line
           ).length / eligible.length;
           const empirical = over ? empiricalOver : 1 - empiricalOver;
-          const historicalWeight = redCardMarket ? 1.0 : 0.5;
+          const historicalWeight = 0.5;
           probability = probability * (1 - historicalWeight) + empirical * historicalWeight;
         }
       }
       return probability;
     }
-    if (/first goal|ilk gol/.test(key + " " + name)) {
+    if (/first goal|ilk gol/.test(semanticSource)) {
       if (!full) return null;
       const total = full.home + full.away;
       if (total <= 0) return null;
@@ -331,34 +377,33 @@
       if (/deplasman|away|^2$/.test(pick)) return (1 - noGoal) * full.away / total;
       return null;
     }
-    if (/home team|ev sahibi takim|home total|home_team/.test(key + " " + name)) {
+    if (/home team|ev sahibi takim|home total|home_team/.test(semanticSource)) {
       const lambda = key.includes("h1") || name.includes("ilk yari") ? first?.home : full?.home;
       if (lambda === null || lambda === undefined || line === null) return null;
       const d = distribution(lambda, 18);
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
-    if (/away team|deplasman takim|away total|away_team/.test(key + " " + name)) {
+    if (/away team|deplasman takim|away total|away_team/.test(semanticSource)) {
       const lambda = key.includes("h1") || name.includes("ilk yari") ? first?.away : full?.away;
       if (lambda === null || lambda === undefined || line === null) return null;
       const d = distribution(lambda, 18);
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
-    if (/6\s*(?:\+|plus)|\+\s*6|6 gol/.test(key + " " + name)) {
-      const selectedPair = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? first :
-        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? second : full;
+    if (/6\s*(?:\+|plus)|\+\s*6|6 gol/.test(semanticSource)) {
+      const selectedPair = semanticPeriod === "IY" ? first : semanticPeriod === "2Y" ? second : full;
       const lambda = selectedPair ? selectedPair.home + selectedPair.away : null;
       if (lambda === null) return null;
       return totalProb(distribution(lambda, 18), 5, "over");
     }
-    if (/total|totals|alt ust|gol/.test(key + " " + name)) {
-      const selectedPair = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? first :
-        /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? second : full;
+    if (/total|totals|alt ust|gol/.test(semanticSource)) {
+      const selectedPair = /(^| )h1( |$)|first half|ilk yari/.test(semanticSource) ? first :
+        /(^| )h2( |$)|second half|ikinci yari/.test(semanticSource) ? second : full;
       const lambda = selectedPair ? selectedPair.home + selectedPair.away : null;
       if (line === null || lambda === null) return null;
       const d = distribution(lambda, 18);
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
-    if (/^1$|var|yes|gol atar/.test(pick) && /goal|gol|score/.test(key + " " + name)) {
+    if (/^1$|var|yes|gol atar/.test(pick) && /goal|gol|score/.test(semanticSource)) {
       const p = context.btts;
       return isYes ? p : isNo ? 1 - p : null;
     }
@@ -498,9 +543,14 @@
     for (const market of Array.isArray(markets) ? markets : []) {
       const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
       if (!outcomes.length) continue;
+      const auditResult = BET_RULES?.auditMarkets?.([market], match);
+      const auditRow = auditResult?.recognized?.[0] || null;
+      const marketSemanticsValid = Boolean(auditRow?.valid);
       const config = { ...DECISION_DEFAULTS, ...(configOverrides || {}) };
       const oddsInfo = noVigProbabilities(market, outcomes, nowMs, config);
-      const modelProbabilities = outcomes.map(outcome => eventProbability(market, outcome, context));
+      const modelProbabilities = outcomes.map(outcome =>
+        marketSemanticsValid ? eventProbability(market, outcome, context) : null
+      );
       const modelTotal = modelProbabilities.reduce((sum, value) => sum + (value === null ? 0 : value), 0);
       const modelComplete = modelProbabilities.every(value => value !== null) &&
         modelTotal >= 0.98 && modelTotal <= 1.02;
@@ -537,6 +587,15 @@
           confidence >= config.minConfidence
         );
         const reasons = [];
+        if (!marketSemanticsValid) {
+          reasons.push(!auditRow
+            ? "Pazar tanınmadı; tahmin üretilmedi."
+            : auditRow.periodMismatch
+              ? "Pazar dönemi seçilen bahis kuralıyla uyuşmuyor; tahmin üretilmedi."
+              : auditRow.periodUnknown
+                ? "Pazar dönemi doğrulanamadı; tahmin üretilmedi."
+                : "Pazar seçenekleri anlamlandırma denetiminden geçmedi; tahmin üretilmedi.");
+        }
         if (p === null || !modelComplete) reasons.push("Tam ve doğrulanmış model olasılık seti yok.");
         if (!oddsInfo.complete) reasons.push("Tüm seçenekler için güncel ve eşleşmiş oran yok.");
         if (samples < 10) reasons.push("Geçmiş örnek sayısı düşük.");
@@ -572,6 +631,13 @@
         tab: categoryFor(market),
         market: market.name || market.market_key || "Bahis",
         marketKey: market.market_key || market.marketKey || market.key || null,
+        marketAudit: {
+          valid: marketSemanticsValid,
+          ruleKey: auditRow?.ruleKey || null,
+          periodMismatch: Boolean(auditRow?.periodMismatch),
+          periodUnknown: Boolean(auditRow?.periodUnknown),
+          invalidOutcomeCount: auditRow?.invalidOutcomeCount ?? outcomes.length
+        },
         provider: market.sourceProvider || null,
         bookmaker: market.bookmaker || null,
         updatedAt: market.updatedAt || null,

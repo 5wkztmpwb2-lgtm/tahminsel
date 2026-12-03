@@ -61,7 +61,7 @@ for (const [row, expectedName, expectedKey] of expandedCases) {
 for (const [row, , expectedKey] of expandedCases) {
   const normalized = normalizeMarket(row, match);
   const rule = BetRules.identifyMarket({ key: normalized.key, name: normalized.marketName });
-  if (["draw_no_bet", "clean_sheet", "win_to_nil"].includes(expectedKey)) {
+  if (["clean_sheet", "win_to_nil"].includes(expectedKey)) {
     assert.equal(rule, null, "Belirsiz özel pazar otomatik eşlenmemeli: " + expectedKey);
   } else {
     assert.ok(rule, "Ayrıştırıcı anahtarı anlam sözlüğünde tanımlı olmalı: " + expectedKey);
@@ -79,6 +79,8 @@ const converted = toBookmakers([
   { market: "Both Teams To Score", outcome: "Sí", price: 1.75 },
   { market: "Both Teams To Score", outcome: "No", price: 2.05 }
 ], match);
+assert.equal(converted[0].markets[0].sourceProvider, "BSD");
+assert.equal(converted[0].markets[0].outcomes[0].sourceProvider, "BSD");
 const outcomes = converted[0].markets.flatMap(m => m.outcomes.map(o => o.name));
 assert.ok(outcomes.includes("Üst"));
 assert.ok(outcomes.includes("Alt"));

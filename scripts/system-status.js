@@ -90,6 +90,21 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
     detail: sourcesDetail
   });
 
+  const providerStatuses = data.providerHealth?.providers;
+  if (providerStatuses && typeof providerStatuses === "object") {
+    for (const [key, provider] of Object.entries(providerStatuses)) {
+      const status = provider?.status === "success" ? "success" :
+        provider?.status === "warning" ? "warning" : "unknown";
+      sources.push({
+        id: "odds_" + key,
+        label: String(provider?.label || key) + " bahis sağlayıcısı",
+        status,
+        checkedAt: provider?.checkedAt || null,
+        detail: String(provider?.detail || "Son sağlayıcı denetim sonucu bulunamadı.")
+      });
+    }
+  }
+
   const latestRunsByWorkflow = new Map();
   const orderedRuns = (Array.isArray(runs) ? runs : []).slice().sort((a, b) =>
     Date.parse(b?.created_at || "") - Date.parse(a?.created_at || "")
@@ -126,7 +141,8 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   const staleData = freshness.some(item => item.status === "stale");
   const unknownData = freshness.some(item => item.status === "unknown");
   const sourceFailure = sources.some(item => item.status === "warning");
-  const overallStatus = recentFailure || staleData || sourceFailure ? "warning" : unknownData ? "unknown" : "success";
+  const unknownSource = sources.some(item => item.status === "unknown");
+  const overallStatus = recentFailure || staleData || sourceFailure ? "warning" : unknownData || unknownSource ? "unknown" : "success";
   const signature = JSON.stringify({
     freshness: freshness.map(item => [item.id, item.updatedAt, item.status]),
     sources: sources.map(item => [item.id, item.status, item.checkedAt, item.detail]),
@@ -156,7 +172,8 @@ async function main() {
     coupons: readJson("coupons.json"),
     mackolik: readJson("mackolik-health.json"),
     mackolikFeed: readJson("mackolik-feed.json"),
-    bsd: readJson("bsd-api-health.json")
+    bsd: readJson("bsd-api-health.json"),
+    providerHealth: readJson("provider-health.json")
   };
   const next = buildStatus({ runs: payload.workflow_runs || [], data });
   const target = path.join(ROOT, "system-status.json");

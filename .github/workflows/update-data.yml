@@ -18,6 +18,7 @@ on:
       - "scripts/bsd-market-odds.js"
       - "scripts/iddaa-market-odds.js"
       - "scripts/bilyoner-market-odds.js"
+      - "scripts/record-provider-health.js"
       - "scripts/the-odds-api.js"
       - "scripts/report-market-counts.js"
       - "scripts/enrich-bsd-league-stats.js"
@@ -65,17 +66,21 @@ jobs:
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: Nesine futbol bahis pazarlarını ve oranlarını yenile
+        id: nesine_odds
         run: node scripts/nesine-market-odds.js
         continue-on-error: true
       - name: BSD gerçek oranlarını ve pazarları yenile
+        id: bsd_odds
         run: node scripts/bsd-market-odds.js
         continue-on-error: true
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: iddaa futbol pazarlarını ve oranlarını yenile
+        id: iddaa_odds
         run: node scripts/iddaa-market-odds.js
         continue-on-error: true
       - name: Bilyoner futbol pazarlarını ve oranlarını yenile
+        id: bilyoner_odds
         run: node scripts/bilyoner-market-odds.js
         continue-on-error: true
       - name: The Odds API Danimarka ve Norveç oranlarını tamamla
@@ -83,6 +88,14 @@ jobs:
         continue-on-error: true
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+      - name: Bahis sağlayıcı sonuçlarını kaydet
+        if: always()
+        env:
+          NESINE_OUTCOME: ${{ steps.nesine_odds.outcome }}
+          BSD_OUTCOME: ${{ steps.bsd_odds.outcome }}
+          IDDAA_OUTCOME: ${{ steps.iddaa_odds.outcome }}
+          BILYONER_OUTCOME: ${{ steps.bilyoner_odds.outcome }}
+        run: node scripts/record-provider-health.js
       - name: Maç başına benzersiz bahis seçeneklerini raporla
         run: node scripts/report-market-counts.js
       - name: Danimarka ve Norveç geçmiş maç istatistiklerini BSD ile tamamla
