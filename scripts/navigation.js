@@ -195,6 +195,10 @@
   };
   root.render=function(){
     setActive();
+    // Ana uygulamanın ülke bayraklı lig kataloğu da her veri yenilemesinde
+    // yeniden çizilmelidir. Aksi hâlde loadData/refreshOddsData yalnızca
+    // maç alanını render eder ve lig listesi ilk çizimden sonra kaybolabilir.
+    if(typeof root.renderLeagues==="function")root.renderLeagues();
     if(activeMainView==="performance"){renderPerformance();return;}
     if(activeMainView==="coupons"){TahminselCouponUI.render();return;}
     if(activeMainView==="systemStatus"){renderSystemStatus();return;}
