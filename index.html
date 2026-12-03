@@ -2059,10 +2059,11 @@ function getOddsMarkets(match, modelMarkets) {
       key: entry.marketKey, name: entry.marketName, period: entry.period
     }, match);
     const canonicalKey = rule?.key || entry.marketKey;
+    const canonicalPeriod = TahminselBetRules.canonicalPeriod(entry.period) || entry.period || "";
     const marketIdentity = rule ? "" : entry.marketIdentity || normalizeTeam(entry.marketName);
-    const identity = [canonicalKey, marketIdentity, entry.period || ""].join("|");
+    const identity = [canonicalKey, marketIdentity, canonicalPeriod].join("|");
     if (!providerMarkets.has(identity)) providerMarkets.set(identity, {
-      key: canonicalKey, name: entry.marketName, period: entry.period || null,
+      key: canonicalKey, name: entry.marketName, period: canonicalPeriod || null,
       sourceProviders: new Set(), updatedAt: entry.updatedAt || marketOddsData.updatedAt || null,
       outcomes: []
     });
