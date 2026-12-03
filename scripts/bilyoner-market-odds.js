@@ -170,6 +170,7 @@ async function main() {
     odds.failures.push({ sourceProvider: "Bilyoner", attemptedAt: new Date().toISOString(), error: error.message });
     fs.writeFileSync(ODDS, JSON.stringify(odds, null, 2) + "\n");
     console.log("BILYONER ATLANDI:", error.message);
+    process.exitCode = 1;
   }
 }
 if (require.main === module) main().catch(error => {
