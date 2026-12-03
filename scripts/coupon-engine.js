@@ -79,7 +79,7 @@
       return /^(var|yes|evet|yok|no|hayir)$/.test(selection) || /^(ust|over|alt|under)(\s|$)/.test(selection)
         ? "first_half_goal_1_2" : null;
     }
-    if (/6\s*\+\s*gol|\+\s*6\s*gol|6\s*gol ve ustu/.test(source)) {
+    if (/model over six goals|model_over_six_goals|6\s*\+\s*gol|\+\s*6\s*gol|6\s*gol ve ustu/.test(source)) {
       return /^(var|yes|evet|ust|over|6\+|6 gol ve ustu)$/.test(selection) ? "over_six_goals" : null;
     }
     const overSelection = /^(ust|over)(\s|$)/.test(selection);
