@@ -78,7 +78,7 @@
       return null;
     }
     if(type==="sixPlus"){
-      return /^(?:6\+|6plus|6 or more|6 veya fazla|6 ve ustu|6 gol ve uzeri)$/.test(raw) ? "6plus" : null;
+      return /^(?:6\+|6plus|6 or more|6 or more goals|at least 6|6 veya fazla|6 veya daha fazla|6 ve ustu|6 ve uzeri|6 gol ve uzeri|6 gol ve ustu)$/.test(raw) ? "6plus" : null;
     }
     if(type==="score"){const original=String(value||"").trim().toLowerCase().replace(/\s+/g,"");const normalized=normalize(value).replace(/\s+/g,"");if(/^(other|diger)$/.test(normalized))return "diger";return /^\d+[:\-]\d+$/.test(original)?original:null;}
     if(type==="halfComparison"){
@@ -197,7 +197,7 @@
     if(/iy\s*\/?\s*ms|halftime fulltime|1\. yari\s*\/\s*mac sonucu|ilk yari\s*\/\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
     if(/1\. yari.*2\. yari.*karsilikli gol|both halves btts|both teams.*score.*both halves|both halves.*both teams|her iki yari.*karsilikli gol|her iki yari(da)? kg/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_btts");
     if(/^(iy|1y|1 yari|ilk yari).*(sonuc|mac sonucu).*(kg|karsilikli gol)|^(iy|1y|1 yari|ilk yari).*(kg|karsilikli gol).*(sonuc|mac sonucu)|first half.*(result|outcome).*(btts|both teams)|first half.*(btts|both teams).*(result|outcome)/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_result_btts");
-    if(/ilk yari dogru skor|1\. yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
+    if(/ilk yari.*(dogru skor|kesin skor|skor)|1\. yari.*(dogru skor|kesin skor|skor)|first half.*score/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
     if(/ikinci yari mac sonucu|2\.y sonucu|2\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
     if(/ilk yari mac sonucu|1\.y sonucu|1\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
     // When the provider supplies a generic market key/name plus an explicit period,
