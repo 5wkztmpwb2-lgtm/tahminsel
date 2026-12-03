@@ -900,13 +900,50 @@ function isRecentlyCompleted(match) {
     Date.now() >= completedAt &&
     Date.now() - completedAt < COMPLETED_MATCH_VISIBLE_MS;
 }
+function hasPlayableOdds(match) {
+  if (!match || !Array.isArray(marketOddsData?.results)) return false;
+  const clean = value => normalizeTeam(value || "");
+  const home = clean(match.home);
+  const away = clean(match.away);
+  if (!home || !away) return false;
+
+  const supportedProviders = /^(nesine|ole(y)?|bilyoner|iddaa|misli)$/i;
+  return marketOddsData.results.some(result => {
+    const teamsMatch =
+      clean(result.home || result.match?.split(" - ")[0]) === home &&
+      clean(result.away || result.match?.split(" - ")[1]) === away;
+    const leagueMatch = !match.leagueSlug ||
+      String(result.league || "") === String(match.leagueSlug) ||
+      (Array.isArray(match.oddsSourceLeagues) &&
+        match.oddsSourceLeagues.includes(String(result.league || "")));
+    if (!teamsMatch || !leagueMatch) return false;
+
+    const provider = String(result.sourceProvider || "").toLowerCase();
+    const books = Array.isArray(result.bookmakers) ? result.bookmakers : [];
+    return books.some(book => {
+      const bookName = String(book.name || book.key || "").toLowerCase();
+      const isSupported = supportedProviders.test(provider) ||
+        supportedProviders.test(bookName);
+      if (!isSupported) return false;
+      return (book.markets || []).some(market =>
+        (market.outcomes || []).some(outcome => {
+          const price = Number(outcome.price);
+          return Number.isFinite(price) && price > 1;
+        })
+      );
+    });
+  });
+}
+
 function isVisibleInMainMatchList(match) {
-  // Ana ekranda yalnızca merkezi lig kataloğunda etkin olan ligleri göster.
-  // Nesine/İddaa kaynaklarından gelen çözümlenmemiş lig kodları fikstür
-  // havuzunda kalabilir; ancak kullanıcıya hatalı lig olarak sunulmaz.
-  if (!match || !LEAGUE_META[String(match.leagueSlug || "")]) return false;
-  return isRecentlyCompleted(match) ||
-    (!isArchivedMatch(match) && !isMatchCompleted(match) && isWithinUpcomingWindow(match));
+  // Yaklaşan maçlarda yalnızca gerçek, oynanabilir oranı olan ve lig kimliği
+  // çözümlenmiş karşılaşmaları göster. Tamamlanan maçların 24 saatlik görünümü korunur.
+  if (!match) return false;
+  if (isRecentlyCompleted(match)) return true;
+  if (!isKnownLeagueMatch(match) || !hasPlayableOdds(match)) return false;
+  return !isArchivedMatch(match) &&
+    !isMatchCompleted(match) &&
+    isWithinUpcomingWindow(match);
 }
 
 function getLeague(match) {
@@ -2757,7 +2794,8 @@ function renderMatches() {
   upcoming.forEach(match => {
     const country = String(getMatchCountry(match) || "Ülke bilgisi doğrulanıyor");
     const league = String(getLeague(match) || "Lig adı doğrulanıyor");
-    const leagueKey = String(match.leagueSlug || (country + "|" + league));
+    // Kaynaklar aynı ligi farklı slug'larla verse bile ülke + normalize lig adıyla birleştir.
+    const leagueKey = normalizeTeam(country) + "|" + normalizeTeam(league);
     if (!leagueGroups.has(leagueKey)) {
       leagueGroups.set(leagueKey, { name: league, country, matches: [] });
     }
