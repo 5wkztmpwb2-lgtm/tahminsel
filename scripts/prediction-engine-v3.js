@@ -214,8 +214,27 @@
       const scoreData = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? firstMatrix :
         /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? secondMatrix : scoreMatrix;
       const m = rawPick.match(/(\d+)\s*[-:]\s*(\d+)/) || rawPick.match(/:(\d+)\|[^:]+:(\d+)/);
-      if (!m || !scoreData) return null;
-      return scoreData[Number(m[1])]?.[Number(m[2])] ?? null;
+      if (!scoreData) return null;
+      if (m) return scoreData[Number(m[1])]?.[Number(m[2])] ?? null;
+      if (canonicalPick === "diger") {
+        const marketOutcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
+        const otherSelections = marketOutcomes.filter(item =>
+          BET_RULES.normalizeSelection(item.name || item.label || item.selection, rule.type, context.match) === "diger"
+        );
+        if (otherSelections.length !== 1) return null;
+        let listedProbability = 0;
+        for (const item of marketOutcomes) {
+          const selection = BET_RULES.normalizeSelection(item.name || item.label || item.selection, rule.type, context.match);
+          if (selection === "diger") continue;
+          const score = String(item.name || item.label || item.selection || "").match(/(\d+)\s*[-:]\s*(\d+)/);
+          if (!score) return null;
+          const probability = scoreData[Number(score[1])]?.[Number(score[2])];
+          if (probability === null || probability === undefined) return null;
+          listedProbability += probability;
+        }
+        return Math.max(0, 1 - listedProbability);
+      }
+      return null;
     }
     if (/btts|karsilikli gol/.test(key + " " + name) && rule?.type !== "firstHalfCombo" && !/first_half_result_btts|first half result/.test(key + " " + name)) {
       if (rule?.type === "bothHalvesBtts" || /both halves|her iki yari/.test(key + " " + name)) {
