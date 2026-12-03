@@ -86,7 +86,7 @@ assert.match(clientBuilder, /stats-history/, "Geçmiş istatistikler lig bazınd
 assert.match(clientBuilder, /buildNesineOpenFixtures/, "İstemci veri üreticisi Nesine açık fikstür paketi üretmeli.");
 assert.match(clientBuilder, /hasRealNesinePrice/, "Açık fikstür paketi yalnızca gerçek Nesine oranlarını kabul etmeli.");
 const nesineBuilderContext = {Date,Number,String,Map};
-vm.runInNewContext(clientBuilder + "\\nthis.buildNesineOpenFixtures=buildNesineOpenFixtures;", nesineBuilderContext);
+vm.runInNewContext(clientBuilder + "\nthis.buildNesineOpenFixtures=buildNesineOpenFixtures;", nesineBuilderContext);
 const futureKickoff = new Date(Date.now()+24*60*60*1000).toISOString();
 const nesineOpenFixtures = nesineBuilderContext.buildNesineOpenFixtures({results:[
  {sourceProvider:"Nesine",league:"tur.1",home:"Takım A",away:"Takım B",kickoff:futureKickoff,bookmakers:[{name:"Nesine",markets:[{outcomes:[{price:1.75}]}]}]},
