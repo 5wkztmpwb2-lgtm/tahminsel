@@ -21,14 +21,16 @@ on:
 permissions:
   contents: write
 
-# Fikstür/arşiv akışı canlı skor akışından bağımsız çalışır.
+# Tüm ana veri dosyalarını yazan işler tek sırada çalışır.
+# Canlı maç iş akışıyla aynı grup kullanılarak JSON dosyası çakışmaları önlenir.
 concurrency:
-  group: tahminsel-fixture-archive-pipeline
+  group: tahminsel-data-write-pipeline
   cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
