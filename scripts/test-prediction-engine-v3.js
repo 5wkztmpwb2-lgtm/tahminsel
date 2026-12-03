@@ -116,6 +116,37 @@ const markets = [
 const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
 
 // Turkish Üst/Alt normalization must preserve the direction of total-stat markets.
+// Venue preference must count usable stat pairs, not fixtures with missing stats.
+const venueFallbackRows = [
+  ...rows.filter(row => row.home === "Alpha").map(row => ({
+    ...row, home_shots: null, away_shots: null, home_fouls: null, away_fouls: null
+  })),
+  ...rows.filter(row => row.away === "Beta").map(row => ({
+    ...row, home_shots: null, away_shots: null, home_fouls: null, away_fouls: null
+  })),
+  ...Array.from({ length: 4 }, (_, i) => ({
+    date: `2026-09-${String(i + 1).padStart(2, "0")}`,
+    home: "RivalA" + i, away: "Alpha",
+    ft_home: 1, ft_away: 1, ht_home: 0, ht_away: 0, sh_home: 1, sh_away: 1,
+    home_shots: 10, away_shots: 15, home_fouls: 12, away_fouls: 11
+  })),
+  ...Array.from({ length: 4 }, (_, i) => ({
+    date: `2026-09-${String(i + 1).padStart(2, "0")}`,
+    home: "Beta", away: "RivalB" + i,
+    ft_home: 1, ft_away: 1, ht_home: 0, ht_away: 0, sh_home: 1, sh_away: 1,
+    home_shots: 14, away_shots: 10, home_fouls: 13, away_fouls: 12
+  }))
+];
+const venueFallbackResult = Engine.analyze(match, venueFallbackRows, [
+  { name: "Toplam Şut", market_key: "alternate_totals_shots", point: 20.5,
+    outcomes: [{ name: "Üst 20.5" }, { name: "Alt 20.5" }] },
+  { name: "Toplam Faul", market_key: "alternate_totals_fouls", point: 24.5,
+    outcomes: [{ name: "Üst 24.5" }, { name: "Alt 24.5" }] }
+]);
+const venueFallbackMarkets = venueFallbackResult.tabs.flatMap(tab => tab.markets);
+assert.ok(venueFallbackMarkets.every(market => market.outcomes.every(outcome => outcome.probability !== null)),
+  "Eksik ev/deplasman istatistikleri, takımın diğer sahadaki geçerli kayıtlarından geri dönüş yapmalı.");
+
 const directionResult = Engine.analyze(match, rows, [
   { name: "Toplam Şut", market_key: "alternate_totals_shots", point: 20.5,
     outcomes: [{ name: "Üst 20.5" }, { name: "Alt 20.5" }] },
