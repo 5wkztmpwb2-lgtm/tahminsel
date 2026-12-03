@@ -16,7 +16,7 @@ const event = {
   lgn: "Süper Lig",
   esd: "2026-11-30T18:00:00+03:00",
   marketGroups: [
-    { id: 901, n: "Maç Sonucu", odds: [
+    { id: 901, n: "Maç Sonucu", period: "HT", odds: [
       { id: 11, n: "MS 1", val: "2,10" },
       { n: "MS X", val: "3.40" },
       { n: "MS 2", val: "3.25" }
@@ -39,6 +39,7 @@ assert.equal(collected.rows[0].sourceProvider, "Bilyoner");
 assert.equal(collected.rows[0].bookmakers[0].name, "Bilyoner");
 assert.equal(collected.rows[0].bookmakers[0].markets.length, 2);
 assert.equal(collected.rows[0].bookmakers[0].markets[0].providerMarketId, "901");
+assert.equal(collected.rows[0].bookmakers[0].markets[0].period, "HT");
 assert.equal(collected.rows[0].bookmakers[0].markets[0].outcomes[0].providerSelectionId, 11);
 assert.equal(collected.rows[0].bookmakers[0].markets[0].outcomes[0].price, 2.10);
 assert.equal(collected.rows[0].bookmakers[0].markets[0].sourceProvider, "Bilyoner");
