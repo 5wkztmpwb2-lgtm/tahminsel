@@ -2344,6 +2344,7 @@ function getOddsMarkets(match, modelMarkets) {
               odds: real.price
             }]
           };
+          if (marketRule?.type === "firstHalfCombo") console.log("DEBUG İYKG", real.name, canonicalSelection, visibleSelectionName, selectionKey);
           const previous = bestOutcomes.get(selectionKey);
           const priceOf = value => Number.isFinite(Number(value)) && Number(value) > 1 ? Number(value) : -Infinity;
           const priority = value => ({ nesine: 0, bilyoner: 1, iddaa: 2, bsd: 3 }[String(value || "").toLowerCase()] ?? 9);
