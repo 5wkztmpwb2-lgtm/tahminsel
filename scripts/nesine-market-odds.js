@@ -381,6 +381,7 @@ function buildMarkets(event, marketGroups) {
       providerMarketGroupId: market.MTID ?? market.MSTID ?? market.GROUPID ?? null,
       key: marketKey(market, index),
       name: marketNameOf(market, group, market.MST ?? market.NO ?? index),
+      period: market.PERIOD ?? market.period ?? market.periodName ?? market.period_name ?? null,
       point,
       updatedAt: new Date().toISOString(),
       outcomes
