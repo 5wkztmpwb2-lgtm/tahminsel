@@ -177,7 +177,7 @@ const sortingHelpersEnd = navigationSource.indexOf("  root.filterBotMatches=func
 const sortingContext = {Map,Date,Number,String,getMatchCountry:match=>match.country,getLeague:match=>match.league,searchText:value=>String(value||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim().replace(/\\s+/g," "),renderRows:rows=>rows.map(match=>match.id).join(","),safe:value=>String(value)};
 vm.runInNewContext(navigationSource.slice(sortingHelpersStart, sortingHelpersEnd), sortingContext);
 const sortableMatches=[{id:"invalid",date:"not-a-date"},{id:"later",date:"2026-12-03T12:00:00Z"},{id:"same-b",date:"2026-12-02T12:00:00Z"},{id:"same-a",date:"2026-12-02T12:00:00Z"}];
-assert.deepEqual(sortingContext.sortMatchesByDate(sortableMatches).map(match=>match.id),["same-a","same-b","later","invalid"]);
+assert.deepEqual(Array.from(sortingContext.sortMatchesByDate(sortableMatches), match=>match.id),["same-a","same-b","later","invalid"]);
 const groupedHtml=sortingContext.renderLeagueGroups([
 {id:"late-home",date:"2026-12-03T12:00:00Z",country:"Türkiye",league:"Süper Lig"},
 {id:"early-away",date:"2026-12-02T10:00:00Z",country:"İngiltere",league:"Championship"},
@@ -250,7 +250,7 @@ const nesineOpenFixtures = buildNesineOpenFixtures({results:[
  {sourceProvider:"BSD",league:"tur.1",home:"Takım C",away:"Takım D",kickoff:futureKickoff,bookmakers:[{name:"BSD",markets:[{outcomes:[{price:1.8}]}]}]},
  {sourceProvider:"Nesine",league:"tur.1",home:"Takım E",away:"Takım F",kickoff:futureKickoff,bookmakers:[{name:"Nesine",markets:[{outcomes:[{price:null}]}]}]}
 ]});
-assert.deepEqual(nesineOpenFixtures.map(row=>row.home),["Takım A"], "Yalnızca Nesine’de gerçek oranı bulunan gelecek maçlar görünür fikstüre alınmalı.");
+assert.deepEqual(Array.from(nesineOpenFixtures, row=>row.home),["Takım A"], "Yalnızca Nesine’de gerçek oranı bulunan gelecek maçlar görünür fikstüre alınmalı.");
 
 for (const workflow of ["update-data.yml","market-odds.yml","mackolik-live.yml"]) {
   assert.ok(fs.readFileSync(".github/workflows/" + workflow, "utf8").includes("node scripts/build-client-data.js"), workflow + " hafif istemci veri paketlerini üretmeli.");
