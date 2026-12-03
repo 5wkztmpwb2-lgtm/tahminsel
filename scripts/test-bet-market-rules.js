@@ -87,3 +87,41 @@ for (const [selection, expected] of [
 }
 
 console.log("V3-compatible bet market rules regression tests: PASS");
+
+const providerOutcomeShapes = [
+  { hh: 1, ha: 0, probability: 0.2 },
+  { hh: 1, ha: 1, p: 0.3 },
+  { hh: 0, ha: 0, probability: 0.5 }
+];
+const firstHalfCells = rules.buildFirstHalfComboOutcomes(providerOutcomeShapes);
+assert.equal(firstHalfCells.length, 6);
+assert.ok(Math.abs(firstHalfCells.reduce((sum, item) => sum + item.p, 0) - 1) < 1e-12);
+assert.equal(firstHalfCells.find(item => item.name === "1 ve Yok").p, 0.2);
+assert.equal(firstHalfCells.find(item => item.name === "1 ve Var").p, 0.3);
+assert.equal(firstHalfCells.find(item => item.name === "X ve Yok").p, 0.5);
+
+const bothHalvesCells = rules.bothHalvesBttsOutcomes([
+  { hh: 1, ha: 1, sh: 1, sa: 1, probability: 0.4 },
+  { hh: 1, ha: 0, sh: 0, sa: 1, p: 0.6 }
+]);
+assert.equal(bothHalvesCells.length, 4);
+assert.ok(Math.abs(bothHalvesCells.reduce((sum, item) => sum + item.p, 0) - 1) < 1e-12);
+assert.equal(bothHalvesCells.find(item => item.name === "Var/Var").p, 0.4);
+assert.equal(bothHalvesCells.find(item => item.name === "Yok/Var").p, 0.6);
+
+assert.equal(rules.settleBothHalvesBtts(1, 1, 2, 2), "yes_yes");
+assert.equal(rules.settleBothHalvesBtts(1, 0, 1, 1), "no_yes");
+assert.equal(rules.settleBothHalvesBtts(1, 1, 1, 1), "yes_no");
+assert.equal(rules.settleBothHalvesBtts(0, 0, 0, 0), "no_no");
+assert.equal(rules.settleBothHalvesBtts(null, 0, 0, 0), null);
+
+for (const [name, expected] of [
+  ["İlk Yarı KG Var", "btts_h1"],
+  ["İkinci Yarı KG Var", "btts_h2"],
+  ["Her İki Yarıda KG Var", "both_halves_btts"],
+  ["İlk Yarı Maç Sonucu", "h2h_3_way_h1"],
+  ["İkinci Yarı Maç Sonucu", "h2h_3_way_h2"]
+]) {
+  assert.equal(rules.identifyMarket({ key: "btts", name })?.key || rules.identifyMarket({ key: "h2h_3_way", name })?.key,
+    expected, "Pazar doğru yarıyla eşleşmeli: " + name);
+}
