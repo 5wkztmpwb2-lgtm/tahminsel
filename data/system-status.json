@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T02:28:31.238Z",
+  "generatedAt": "2026-12-03T02:33:04.435Z",
   "overallStatus": "success",
   "freshness": [
     {
@@ -9,7 +9,7 @@
       "updatedAt": "2026-12-03T02:02:41.335Z",
       "maxAgeHours": 12,
       "status": "success",
-      "ageMinutes": 26
+      "ageMinutes": 30
     },
     {
       "id": "odds",
@@ -17,7 +17,7 @@
       "updatedAt": "2026-12-03T02:23:57.146Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 5
+      "ageMinutes": 9
     },
     {
       "id": "bot",
@@ -25,7 +25,7 @@
       "updatedAt": "2026-12-03T02:23:06.142Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 5
+      "ageMinutes": 10
     },
     {
       "id": "coupons",
@@ -33,7 +33,7 @@
       "updatedAt": "2026-12-03T02:23:08.359Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 5
+      "ageMinutes": 10
     }
   ],
   "sources": [
@@ -54,40 +54,64 @@
   ],
   "operations": [
     {
-      "id": 47019946105,
+      "id": 47020572301,
       "name": "Tahminsel Otomatik Testler",
       "label": "Otomatik testler",
       "branch": "main",
       "event": "push",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-03T02:28:15Z",
-      "updatedAt": "2026-12-03T02:28:18Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47019946105"
+      "createdAt": "2026-12-03T02:32:48Z",
+      "updatedAt": "2026-12-03T02:32:51Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47020572301"
     },
     {
-      "id": 47019945976,
+      "id": 47020572295,
       "name": "Bet market rules regression",
       "label": "Bet market rules regression",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-03T02:28:15Z",
-      "updatedAt": "2026-12-03T02:28:19Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47019945976"
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-03T02:32:48Z",
+      "updatedAt": "2026-12-03T02:33:01Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47020572295"
     },
     {
-      "id": 47019944698,
+      "id": 47020572283,
+      "name": "Tahminsel BSD Oranlarını Manuel Güncelle",
+      "label": "Bahis oranları",
+      "branch": "main",
+      "event": "push",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-12-03T02:32:48Z",
+      "updatedAt": "2026-12-03T02:32:49Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47020572283"
+    },
+    {
+      "id": 47020572261,
+      "name": "Tahminsel Bot Başarı Takibi",
+      "label": "Bot tahminleri ve sonuçları",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-03T02:32:48Z",
+      "updatedAt": "2026-12-03T02:32:51Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47020572261"
+    },
+    {
+      "id": 47020571039,
       "name": "pages build and deployment",
       "label": "pages build and deployment",
       "branch": "main",
       "event": "dynamic",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-03T02:28:15Z",
-      "updatedAt": "2026-12-03T02:28:19Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47019944698"
+      "createdAt": "2026-12-03T02:32:47Z",
+      "updatedAt": "2026-12-03T02:32:52Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47020571039"
     },
     {
       "id": 47019167550,
@@ -100,19 +124,7 @@
       "createdAt": "2026-12-03T02:22:27Z",
       "updatedAt": "2026-12-03T02:24:06Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47019167550"
-    },
-    {
-      "id": 47019167460,
-      "name": "Tahminsel BSD Oranlarını Manuel Güncelle",
-      "label": "Bahis oranları",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-03T02:22:27Z",
-      "updatedAt": "2026-12-03T02:23:20Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47019167460"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T02:02:41.335Z\",\"success\"],[\"odds\",\"2026-12-03T02:23:57.146Z\",\"success\"],[\"bot\",\"2026-12-03T02:23:06.142Z\",\"success\"],[\"coupons\",\"2026-12-03T02:23:08.359Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T02:03:38.713Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T02:02:41.335Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[47019946105,\"in_progress\",null,\"2026-12-03T02:28:18Z\"],[47019945976,\"in_progress\",null,\"2026-12-03T02:28:19Z\"],[47019944698,\"in_progress\",null,\"2026-12-03T02:28:19Z\"],[47019167550,\"completed\",\"success\",\"2026-12-03T02:24:06Z\"],[47019167460,\"completed\",\"success\",\"2026-12-03T02:23:20Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T02:02:41.335Z\",\"success\"],[\"odds\",\"2026-12-03T02:23:57.146Z\",\"success\"],[\"bot\",\"2026-12-03T02:23:06.142Z\",\"success\"],[\"coupons\",\"2026-12-03T02:23:08.359Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T02:03:38.713Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T02:02:41.335Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[47020572301,\"in_progress\",null,\"2026-12-03T02:32:51Z\"],[47020572295,\"completed\",\"success\",\"2026-12-03T02:33:01Z\"],[47020572283,\"pending\",null,\"2026-12-03T02:32:49Z\"],[47020572261,\"in_progress\",null,\"2026-12-03T02:32:51Z\"],[47020571039,\"in_progress\",null,\"2026-12-03T02:32:52Z\"],[47019167550,\"completed\",\"success\",\"2026-12-03T02:24:06Z\"]]}"
 }
