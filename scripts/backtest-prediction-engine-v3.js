@@ -218,7 +218,7 @@ const aggregate = Object.fromEntries(definitions.map(def => [def.key, {
   outcomeCalibration: def.outcomes.map(() =>
     Array.from({ length: 10 }, () => ({ samples: 0, predicted: 0, observed: 0 }))
   ),
-  shrinkageBrierSums: { "0.25": 0, "0.5": 0, "0.75": 0 }
+  shrinkageBrierSums: { "0.25": 0, "0.5": 0, "0.75": 0, "0.85": 0, "0.9": 0, "0.95": 0 }
 }]));
 let targetMatches = 0;
 let evaluatedMatches = 0;
@@ -258,15 +258,15 @@ for (const [league, rawRows] of Object.entries(leagueHistory)) {
       const modelScore = brier(probabilities, truth);
       const base = baseline(prior, def);
       const baseScore = base ? brier(base, truth) : null;
-      if (base) {
-        for (const weight of [0.25, 0.5, 0.75]) {
-          const blended = probabilities.map((p, index) => p * (1 - weight) + base[index] * weight);
-          const blendedScore = brier(blended, truth);
-          if (blendedScore !== null) stat.shrinkageBrierSums[String(weight)] += blendedScore;
-        }
-      }
       if (modelScore === null || baseScore === null) {
         stat.skipped++; leagueStat.skipped++; continue;
+      }
+      // Compare shrinkage weights on exactly the same scored targets as the
+      // model and league baseline. This avoids denominator drift from skipped rows.
+      for (const weight of [0.25, 0.5, 0.75, 0.85, 0.9, 0.95]) {
+        const blended = probabilities.map((p, index) => p * (1 - weight) + base[index] * weight);
+        const blendedScore = brier(blended, truth);
+        if (blendedScore !== null) stat.shrinkageBrierSums[String(weight)] += blendedScore;
       }
       leagueStat.samples++;
       leagueStat.modelBrierSum += modelScore;
