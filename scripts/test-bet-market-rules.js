@@ -286,6 +286,19 @@ for (const [name, expected] of [
 }
 
 
+const nesineFirstHalfComboRule = rules.identifyMarket({
+  key:"nesine_market_300",name:"İlk Yarı Sonucu ve Karşılıklı Gol",period:"IY"
+});
+const iddaaFirstHalfComboRule = rules.identifyMarket({
+  key:"iddaa_market_300",name:"First Half Result & BTTS",period:"HT"
+});
+assert.equal(nesineFirstHalfComboRule?.type,"firstHalfCombo");
+assert.equal(iddaaFirstHalfComboRule?.type,"firstHalfCombo");
+assert.equal(rules.normalizeSelection("2 Var",nesineFirstHalfComboRule.type,match),"2_yes");
+assert.equal(rules.normalizeSelection("2 Yok",nesineFirstHalfComboRule.type,match),"2_no");
+assert.equal(rules.normalizeSelection("2 Yes",iddaaFirstHalfComboRule.type,match),"2_yes");
+assert.equal(rules.normalizeSelection("2 No",iddaaFirstHalfComboRule.type,match),"2_no");
+
 const firstHalfComboOutcomes = [
   "İY 1 ve KG Var", "İY 1 ve KG Yok",
   "İY X ve KG Var", "İY X ve KG Yok",
