@@ -364,6 +364,7 @@ function buildMarkets(event, marketGroups) {
       const rawPrice = Number(selection.O);
       const mask = maskMap.get(String(selection.N));
       return {
+        providerSelectionId: selection.N ?? selection.ID ?? selection.OID ?? null,
         name: String(selection.ON ?? mask?.title ?? selection.N ?? "").trim(),
         price: Number.isFinite(rawPrice) && rawPrice > 1 ? rawPrice : null,
         point,
@@ -374,6 +375,7 @@ function buildMarkets(event, marketGroups) {
     }).filter(outcome => outcome.name);
     if (!outcomes.length) continue;
     markets.push({
+      providerMarketId: String(market.MST ?? market.MTID ?? market.MT ?? market.NO ?? market.ID ?? ""),
       key: marketKey(market, index),
       name: marketNameOf(market, group, market.MST ?? market.NO ?? index),
       point,
