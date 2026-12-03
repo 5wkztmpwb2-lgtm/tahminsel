@@ -2120,9 +2120,10 @@ function getOddsMarkets(match, modelMarkets) {
   for (const book of [bestOddsBook]) {
     for (const realMarket of book.markets || []) {
       const providerName = String(realMarket.name || realMarket.key || "");
-      const marketRule = TahminselBetRules.identifyMarket({
-        key: realMarket.key, name: providerName, period: realMarket.period
-      }, match);
+      const marketRule = TahminselBetRules.DEFINITIONS.find(rule => rule.key === realMarket.key) ||
+        TahminselBetRules.identifyMarket({
+          key: realMarket.key, name: providerName, period: realMarket.period
+        }, match);
       const canonicalMarketKey = marketRule?.key || realMarket.key;
       const categorySource = (canonicalMarketKey + " " + providerName).toLocaleLowerCase("tr");
       const definition = definitions[canonicalMarketKey] || [
