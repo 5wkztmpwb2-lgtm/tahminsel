@@ -16,6 +16,7 @@
     {key:"both_halves_btts",name:"Her İki Yarı Karşılıklı Gol",type:"bothHalvesBtts",meaning:"İlk yarıda da ikinci yarıda da iki takımın ayrı ayrı en az bir gol atması."},
     {key:"halftime_fulltime",name:"İlk Yarı / Maç Sonucu (İY/MS)",type:"combo",meaning:"İlk yarı sonucu ile normal süre maç sonucu sırasıyla değerlendirilir. Dokuz kombinasyon vardır."},
     {key:"totals",name:"Toplam Gol Alt/Üst",type:"total",meaning:"Maçın toplam gol sayısının belirtilen çizginin üstünde veya altında kalması."},
+    {key:"total_goals_6_plus",name:"+6 Gol",type:"sixPlus",meaning:"Normal süre içinde toplam en az 6 gol atılması; uzatma ve penaltı atışları sayılmaz."},
     {key:"totals_h1",name:"İlk Yarı Toplam Gol",type:"total",meaning:"Yalnızca ilk yarıda atılan toplam gol sayısının çizgiyle karşılaştırılması."},
     {key:"totals_h2",name:"İkinci Yarı Toplam Gol",type:"total",meaning:"Yalnızca ikinci yarıda atılan toplam gol sayısının çizgiyle karşılaştırılması."},
     {key:"alternate_totals",name:"Alternatif Toplam Gol",type:"total",meaning:"Maç toplam golünün seçilen alternatif gol çizgisiyle karşılaştırılması."},
@@ -48,7 +49,7 @@
   const KEY_ALIASES={
     "h2h_3_way":["h2h_3_way"],"h2h_3_way_h1":["h2h_3_way_h1"],"h2h_3_way_h2":["h2h_3_way_h2"],
     "double_chance":["double_chance"],"btts":["btts"],"btts_h1":["btts_h1"],"btts_h2":["btts_h2"],
-    "halftime_fulltime":["halftime_fulltime"],"totals":["totals"],"totals_h1":["totals_h1","alternate_totals_h1"],
+    "halftime_fulltime":["halftime_fulltime"],"total_goals_6_plus":["total_goals_6_plus"],"totals":["totals"],"totals_h1":["totals_h1","alternate_totals_h1"],
     "totals_h2":["totals_h2","alternate_totals_h2"],"alternate_totals":["alternate_totals"],
     "alternate_totals_h1":["alternate_totals_h1"],"alternate_totals_h2":["alternate_totals_h2"],
     "alternate_totals_corners":["alternate_totals_corners"],"alternate_totals_cards":["alternate_totals_cards"],
@@ -70,6 +71,9 @@
   }
   function normalizeSelection(value,type,match){
     const raw=normalize(value),compact=raw.replace(/\s+/g,"");
+    if(type==="sixPlus"){
+      return /^(?:6\+|6plus|6 or more|6 veya fazla|6 ve ustu|6 gol ve uzeri)$/.test(raw) ? "6plus" : null;
+    }
     if(type==="score"){const original=String(value||"").trim().toLowerCase().replace(/\s+/g,"");const normalized=normalize(value).replace(/\s+/g,"");if(/^(other|diger)$/.test(normalized))return "diger";return /^\d+[:\-]\d+$/.test(original)?original:null;}
     if(type==="halfComparison"){
       if(/^(1\.y|1y|ilk yari|first half|iy)$/.test(raw))return "first";
