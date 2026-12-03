@@ -55,6 +55,13 @@ const groupedHtml=sortingContext.renderLeagueGroups([
 {id:"early-home-a",date:"2026-12-02T09:00:00Z",country:"Türkiye",league:"Süper Lig"}]);
 assert.ok(groupedHtml.indexOf("Türkiye · Süper Lig")<groupedHtml.indexOf("İngiltere · Championship"));
 assert.ok(groupedHtml.indexOf("early-home-a")<groupedHtml.indexOf("early-home-b")&&groupedHtml.indexOf("early-home-b")<groupedHtml.indexOf("late-home"));
+const sameLabelGroups=sortingContext.renderLeagueGroups([
+{id:"league-one",date:"2026-12-03T09:00:00Z",country:"Diğer",league:"Lig adı doğrulanıyor",leagueSlug:"nesine-eng-premier"},
+{id:"league-two",date:"2026-12-03T10:00:00Z",country:"Diğer",league:"Lig adı doğrulanıyor",leagueSlug:"nesine-eng-championship"}
+]);
+assert.equal((sameLabelGroups.match(/class="bot-league-group"/g)||[]).length,2,"Farklı lig kimlikleri aynı çözümlenmemiş ülke/lig etiketinde birleştirilmemeli.");
+assert.ok(navigationSource.includes("hasResolvedLeague(match)"), "Nesine fikstüründe ülke/lig bilgisi çözülmeden maç gösterilmemeli.");
+assert.ok(navigationSource.includes('String(match.leagueSlug||"").trim()||country+"|"+league'), "Lig grupları kararlı lig kimliğiyle ayrılmalı.");
 for (const view of ["systemStatus","bot","coupons","dataPool"]) assert.ok(html.includes("data-view=\"" + view + "\""), "Ana sekme eksik: " + view);
 assert.equal([...html.matchAll(/data-view="([^"]+)"/g)].map(match=>match[1]).join(","), "systemStatus,bot,coupons,dataPool", "Ana sekmeler istenen sırada olmalı.");
 assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
