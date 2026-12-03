@@ -366,4 +366,27 @@ assert.ok(semanticFirstHalfOutcomes.every(item => item.probability !== null),
   "İlk yarı sonucu + KG seçenekleri ortak sözlükle anlamlandırılmalı.");
 assert.ok(Math.abs(semanticFirstHalfOutcomes.reduce((sum, item) => sum + item.probability, 0) - 100) < 0.1);
 
+// Red-card and full-match corner estimates must be pulled toward same-league
+// historical event frequencies when the history is sufficiently large.
+const highEventRows = rows.filter(row => !row.kickoff).map(row => ({
+  ...row,
+  home_red: 1, away_red: 0,
+  home_corners: 8, away_corners: 8
+}));
+const calibratedResult = Engine.analyze(match, highEventRows, [
+  { name: "Kırmızı Kart", market_key: "alternate_totals_red_cards", point: 0.5,
+    outcomes: [{ name: "Üst 0.5" }, { name: "Alt 0.5" }] },
+  { name: "Toplam Korner", market_key: "alternate_totals_corners", point: 9.5,
+    outcomes: [{ name: "Üst 9.5" }, { name: "Alt 9.5" }] }
+]);
+const calibratedMarkets = calibratedResult.tabs.flatMap(tab => tab.markets);
+const redOver = calibratedMarkets.find(item => item.marketKey === "alternate_totals_red_cards").outcomes[0].probability;
+const cornersOver = calibratedMarkets.find(item => item.marketKey === "alternate_totals_corners").outcomes[0].probability;
+assert.ok(redOver > 90, "Kırmızı kart olasılığı yeterli geçmişteki yüksek lig olay sıklığına doğru kalibre edilmeli.");
+assert.ok(cornersOver > 70, "Toplam korner olasılığı yeterli geçmişteki yüksek lig üst oranına doğru kalibre edilmeli.");
+for (const market of calibratedMarkets) {
+  assert.ok(Math.abs(market.outcomes.reduce((sum, outcome) => sum + outcome.probability, 0) - 100) < 0.1,
+    "Kalibrasyon sonrası iki sonuçlu pazarların olasılıkları yüzde 100 kalmalı.");
+}
+
 console.log("V3 engine tests passed");
