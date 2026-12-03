@@ -109,7 +109,7 @@ assert.equal(rules.normalizeSelection("5+","sixPlus",match),null);
 const dnbRule=rules.identifyMarket({key:"draw_no_bet"});
 assert.equal(dnbRule.type,"drawNoBet");
 assert.equal(rules.normalizeSelection("Home","drawNoBet",match),"1");
-assert.equal(rules.normalizeSelection("Milan","drawNoBet",match),"2");
+assert.equal(rules.normalizeSelection("Atletico Madrid","drawNoBet",match),"2");
 assert.equal(rules.normalizeSelection("Draw","drawNoBet",match),null);
 
 console.log("V3-compatible bet market rules regression tests: PASS");
