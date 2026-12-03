@@ -30,7 +30,7 @@ assert.ok(oddsMarketSource.includes("updatedAt: entry.updatedAt || marketOddsDat
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
 assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
-assert.ok(navigationSource.includes('document.addEventListener("click",function(event)'), "Dinamik maç kartı dokunmaları capture aşamasında yakalanmalı.");
+assert.ok(navigationSource.includes('document.addEventListener("pointerup",openMatchFromEvent,true)') && navigationSource.includes('document.addEventListener("touchend",openMatchFromEvent,true)') && navigationSource.includes('document.addEventListener("click",openMatchFromEvent,true)'), "Dinamik maç kartı dokunmaları pointer, touch ve click capture aşamalarında yakalanmalı.");
 assert.ok(navigationSource.includes("ensureDetailData(match).then"), "Maç detayında bahis ve istatistik verileri gecikmeli yüklenmeli.");
 assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
 assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
