@@ -63,6 +63,7 @@ const oddsContext = {
           key: "iddaa_market_200", name: "Toplam Gol", point: 2.5,
           outcomes: [
             { name: "Over 2.5", price: 2.05, point: 2.5 },
+            { name: "Over 2.5", price: 2.10, point: 2.5 },
             { name: "Under 2.5", price: 1.80, point: 2.5 }
           ]
         }] }]
@@ -86,7 +87,7 @@ const line35 = consolidatedOdds.find(market => market.point === 3.5);
 assert.ok(line25 && line35, "Farklı Avrupa çizgileri ayrı pazar gruplarında korunmalı.");
 assert.equal(line25.outcomes.length, 2, "Aynı seçeneğin sağlayıcı kopyaları tek seçeneğe indirilmeli.");
 assert.equal(line25.market_key, "alternate_totals", "Sağlayıcıya özgü anahtarlar ortak pazar anahtarına çözülmeli.");
-assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").odds, 2.05,
+assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").odds, 2.10,
   "Aynı seçenekte en yüksek doğrulanmış oran gösterilmeli; sağlayıcı oranları ortalanmamalı.");
 assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").bookmaker, "iddaa.com");
 assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").odds, 1.95);
