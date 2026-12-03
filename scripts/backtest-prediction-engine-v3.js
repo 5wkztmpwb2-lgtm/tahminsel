@@ -123,6 +123,34 @@ const definitions = [
     outcomes: ["Üst 24.5", "Alt 24.5"],
     truth: r => Number(r.home_fouls) + Number(r.away_fouls) > 24.5,
     valid: r => hasNumericFields(r, ["home_fouls", "away_fouls"])
+  },
+  {
+    key: "first_half_corners_over_2_5",
+    market: { name: "İlk Yarı Korner", market_key: "first_half_corners", point: 2.5, outcomes: [{ name: "Üst 2.5" }, { name: "Alt 2.5" }] },
+    outcomes: ["Üst 2.5", "Alt 2.5"],
+    truth: r => Number(r.home_corners_1h) + Number(r.away_corners_1h) > 2.5,
+    valid: r => hasNumericFields(r, ["home_corners_1h", "away_corners_1h"])
+  },
+  {
+    key: "second_half_corners_over_6_5",
+    market: { name: "İkinci Yarı Korner", market_key: "second_half_corners", point: 6.5, outcomes: [{ name: "Üst 6.5" }, { name: "Alt 6.5" }] },
+    outcomes: ["Üst 6.5", "Alt 6.5"],
+    truth: r => Number(r.home_corners_2h) + Number(r.away_corners_2h) > 6.5,
+    valid: r => hasNumericFields(r, ["home_corners_2h", "away_corners_2h"])
+  },
+  {
+    key: "offsides_over_3_5",
+    market: { name: "Toplam Ofsayt", market_key: "alternate_totals_offsides", point: 3.5, outcomes: [{ name: "Üst 3.5" }, { name: "Alt 3.5" }] },
+    outcomes: ["Üst 3.5", "Alt 3.5"],
+    truth: r => Number(r.home_offsides) + Number(r.away_offsides) > 3.5,
+    valid: r => hasNumericFields(r, ["home_offsides", "away_offsides"])
+  },
+  {
+    key: "red_cards_over_0_5",
+    market: { name: "Toplam Kırmızı Kart", market_key: "alternate_totals_red_cards", point: 0.5, outcomes: [{ name: "Üst 0.5" }, { name: "Alt 0.5" }] },
+    outcomes: ["Üst 0.5", "Alt 0.5"],
+    truth: r => Number(r.home_red) + Number(r.away_red) > 0.5,
+    valid: r => hasNumericFields(r, ["home_red", "away_red"])
   }
 ];
 
