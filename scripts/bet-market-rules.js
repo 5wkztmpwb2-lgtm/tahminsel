@@ -112,8 +112,8 @@
       if(parts.length!==2)return null;
       const result=parts[0].replace(/^(?:ilk yari|1\.?\s*yari|1\.?\s*y|iy)\s*/,"").replace(/\b0\b/g,"x").trim();
       const btts=parts[1].trim()
-        .replace(/^(?:kg|karsilikli gol|both teams to score)\\s*/,"")
-        .replace(/^(?:gol)\\s*/,"");
+        .replace(/^(?:kg|karsilikli gol|both teams to score)\s*/,"")
+        .replace(/^(?:gol)\s*/,"");
       const home=normalize(match?.home),away=normalize(match?.away);
       let selected=null;
       if(["1","home","ev sahibi"].includes(result)||home===result)selected="1";
