@@ -13,8 +13,9 @@ on:
 permissions:
   contents: write
 
+# Canlı skor akışı fikstür/arşiv hattını bloke etmez.
 concurrency:
-  group: tahminsel-market-pipeline
+  group: tahminsel-live-score-pipeline
   cancel-in-progress: false
 
 jobs:
@@ -48,7 +49,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
             if git push; then exit 0; fi
-            echo "Push çakışması; yeniden denenecek ($attempt/5)."
+            echo "Push çakışması; yeniden denenecek (${attempt}/5)."
             sleep $((attempt * 3))
           done
           exit 1
