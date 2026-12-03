@@ -2542,6 +2542,8 @@ function getRecentTeamForm(rows, team, limit = 5) {
 }
 
 function diagnoseModel(match) {
+  // Bu fonksiyon renderMatch dışında çalışır; geçmiş maç satırlarını kendi kapsamından almalı.
+  const rows = getStatsRows(match);
   const model = calculateGoalModel(match, rows);
 
   if (model) {
