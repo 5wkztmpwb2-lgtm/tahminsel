@@ -97,7 +97,9 @@
     if(type==="combo"){
       const tokens=raw.split(/\s*(?:\/|&|\+|-)\s*|\s+ve\s+/).filter(Boolean);
       const resultSide=token=>{
-        const value=token.replace(/0/g,"x").trim();
+        const value=token
+          .replace(/^(?:iy|ilk yari|ms|mac sonu|full time)\s*/,"")
+          .replace(/0/g,"x").trim();
         if(["1","home","ev sahibi"].includes(value)||normalize(match?.home)===value)return "1";
         if(["x","draw","tie","beraberlik"].includes(value))return "x";
         if(["2","away","deplasman"].includes(value)||normalize(match?.away)===value)return "2";
@@ -141,8 +143,9 @@
       return aliases[value]||null;
     }
     if(type==="binary"){
-      if(["var","yes","evet","y"].includes(raw))return "yes";
-      if(["yok","no","hayir","n"].includes(raw))return "no";
+      const value=raw.replace(/^(?:kg|btts|karsilikli gol)\s*/,"").trim();
+      if(["var","yes","evet","y"].includes(value))return "yes";
+      if(["yok","no","hayir","n"].includes(value))return "no";
       return null;
     }
     if(type==="total"){
