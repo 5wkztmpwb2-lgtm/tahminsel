@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T05:02:17.674Z",
+  "generatedAt": "2026-12-03T05:04:26.153Z",
   "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-03T04:24:16.383Z",
+      "updatedAt": "2026-12-03T05:01:45.044Z",
       "maxAgeHours": 0.5,
-      "status": "stale",
-      "ageMinutes": 38
+      "status": "success",
+      "ageMinutes": 3
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-03T05:00:19.981Z",
+      "updatedAt": "2026-12-03T05:01:52.921Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 2
+      "ageMinutes": 3
     },
     {
       "id": "bot",
@@ -25,7 +25,7 @@
       "updatedAt": "2026-12-03T05:00:39.588Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 2
+      "ageMinutes": 4
     },
     {
       "id": "coupons",
@@ -33,7 +33,7 @@
       "updatedAt": "2026-12-03T05:00:45.004Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 2
+      "ageMinutes": 4
     }
   ],
   "sources": [
@@ -54,52 +54,52 @@
   ],
   "operations": [
     {
-      "id": 47039609596,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-03T05:02:07Z",
-      "updatedAt": "2026-12-03T05:02:15Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039609596"
-    },
-    {
-      "id": 47039466774,
+      "id": 47039852080,
       "name": "Bet market rules regression",
       "label": "Bet market rules regression",
       "branch": "main",
       "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-03T05:00:59Z",
-      "updatedAt": "2026-12-03T05:01:16Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039466774"
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-03T05:04:08Z",
+      "updatedAt": "2026-12-03T05:04:11Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039852080"
     },
     {
-      "id": 47039466715,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "failure",
-      "createdAt": "2026-12-03T05:00:58Z",
-      "updatedAt": "2026-12-03T05:01:54Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039466715"
-    },
-    {
-      "id": 47039441972,
+      "id": 47039852002,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
+      "status": "pending",
       "conclusion": null,
-      "createdAt": "2026-12-03T05:00:48Z",
-      "updatedAt": "2026-12-03T05:01:37Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039441972"
+      "createdAt": "2026-12-03T05:04:08Z",
+      "updatedAt": "2026-12-03T05:04:09Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039852002"
+    },
+    {
+      "id": 47039851967,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-12-03T05:04:08Z",
+      "updatedAt": "2026-12-03T05:04:09Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039851967"
+    },
+    {
+      "id": 47039851687,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-12-03T05:04:08Z",
+      "updatedAt": "2026-12-03T05:04:10Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039851687"
     },
     {
       "id": 47039342899,
@@ -124,19 +124,7 @@
       "createdAt": "2026-12-03T05:00:00Z",
       "updatedAt": "2026-12-03T05:01:10Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039330503"
-    },
-    {
-      "id": 47039136680,
-      "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
-      "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-03T04:58:20Z",
-      "updatedAt": "2026-12-03T04:58:49Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039136680"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T04:24:16.383Z\",\"stale\"],[\"odds\",\"2026-12-03T05:00:19.981Z\",\"success\"],[\"bot\",\"2026-12-03T05:00:39.588Z\",\"success\"],[\"coupons\",\"2026-12-03T05:00:45.004Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-03T04:00:30.596Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"fallback\",\"warning\",\"2026-12-03T03:59:22.849Z\",\"ESPN: güncellik veya istek başarı kontrolü başarısız · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47039609596,\"in_progress\",null,\"2026-12-03T05:02:15Z\"],[47039466774,\"completed\",\"success\",\"2026-12-03T05:01:16Z\"],[47039466715,\"completed\",\"failure\",\"2026-12-03T05:01:54Z\"],[47039441972,\"in_progress\",null,\"2026-12-03T05:01:37Z\"],[47039342899,\"completed\",\"success\",\"2026-12-03T05:02:09Z\"],[47039330503,\"completed\",\"success\",\"2026-12-03T05:01:10Z\"],[47039136680,\"completed\",\"success\",\"2026-12-03T04:58:49Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T05:01:45.044Z\",\"success\"],[\"odds\",\"2026-12-03T05:01:52.921Z\",\"success\"],[\"bot\",\"2026-12-03T05:00:39.588Z\",\"success\"],[\"coupons\",\"2026-12-03T05:00:45.004Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-03T04:00:30.596Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"fallback\",\"warning\",\"2026-12-03T03:59:22.849Z\",\"ESPN: güncellik veya istek başarı kontrolü başarısız · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47039852080,\"in_progress\",null,\"2026-12-03T05:04:11Z\"],[47039852002,\"pending\",null,\"2026-12-03T05:04:09Z\"],[47039851967,\"pending\",null,\"2026-12-03T05:04:09Z\"],[47039851687,\"pending\",null,\"2026-12-03T05:04:10Z\"],[47039342899,\"completed\",\"success\",\"2026-12-03T05:02:09Z\"],[47039330503,\"completed\",\"success\",\"2026-12-03T05:01:10Z\"]]}"
 }
