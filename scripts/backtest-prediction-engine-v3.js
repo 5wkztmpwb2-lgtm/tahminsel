@@ -75,6 +75,17 @@ const definitions = [
     valid: r => hasNumericFields(r, ["ht_away"])
   },
   {
+    key: "first_half_other_score",
+    market: {
+      name: "İlk Yarı Doğru Skor", market_key: "correct_score_h1",
+      outcomes: [{ name: "1-0" }, { name: "0-0" }, { name: "Diğer" }]
+    },
+    outcomes: ["1-0", "0-0", "Diğer"],
+    truth: r => Number(r.ht_home) === 1 && Number(r.ht_away) === 0 ? 0 :
+      Number(r.ht_home) === 0 && Number(r.ht_away) === 0 ? 1 : 2,
+    valid: r => hasNumericFields(r, ["ht_home", "ht_away"])
+  },
+  {
     key: "half_time_full_time",
     market: {
       name: "İlk Yarı / Maç Sonucu", market_key: "halftime_fulltime",
