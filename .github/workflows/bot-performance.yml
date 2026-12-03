@@ -1,27 +1,15 @@
 name: Tahminsel Bot Başarı Takibi
 
+# Otomatik bot/kupon güncellemeleri ana veri hattında yürütülür.
+# Bu iş akışı yalnızca elle bakım ve teşhis için tutulur.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/coupon-engine.js"
-      - "scripts/nesine-popularity.js"
-      - "scripts/fetch-nesine-popularity.js"
-      - "scripts/test-nesine-popularity.js"
-      - "scripts/generate-coupons.js"
-      - "scripts/update-bot-performance.js"
-      - "scripts/bet-market-rules.js"
-      - ".github/workflows/bot-performance.yml"
-  schedule:
-    - cron: "0 3 * * *" # Her gün 06:00 Türkiye saati (UTC+3)
-    - cron: "7,22,37,52 * * * *" # Performans ve sonuç güncellemesi
 
 permissions:
   contents: write
 
 concurrency:
-  group: tahminsel-market-pipeline
+  group: tahminsel-data-write-pipeline
   cancel-in-progress: false
 
 jobs:
@@ -40,11 +28,6 @@ jobs:
         run: node scripts/test-generate-coupons.js
       - name: Nesine Var/Var popülerlik ayrıştırma testleri
         run: node scripts/test-nesine-popularity.js
-      - name: Nesine ana bahis pazarlarını 15 dakikada bir yenile
-        run: node scripts/nesine-market-odds.js
-        continue-on-error: true
-      - name: Yinelenen maç kimliklerini temizle
-        run: node scripts/dedupe-latest-matches.js
       - name: Bot tercihlerini kaydet ve sonuçları işle
         run: node scripts/update-bot-performance.js
       - name: Nesine popüler kuponlarından Var/Var maçlarını topla
@@ -54,7 +37,6 @@ jobs:
         run: node scripts/generate-coupons.js
       - name: Yayın öncesi veri bütünlüğü doğrulaması
         run: node scripts/validate-data.js data
-
       - name: Merkezi performans verisini kaydet
         run: |
           git config user.name "github-actions[bot]"
@@ -64,7 +46,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
             if git push; then exit 0; fi
-            echo "Push çakışması; yeniden denenecek ($attempt/5)."
+            echo "Push çakışması; yeniden denenecek (${attempt}/5)."
             sleep $((attempt * 3))
           done
           exit 1
