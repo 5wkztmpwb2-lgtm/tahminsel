@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T04:35:30.164Z",
+  "generatedAt": "2026-12-03T04:35:51.839Z",
   "overallStatus": "warning",
   "freshness": [
     {
@@ -33,7 +33,7 @@
       "updatedAt": "2026-12-03T03:58:09.774Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 37
+      "ageMinutes": 38
     }
   ],
   "sources": [
@@ -54,6 +54,18 @@
   ],
   "operations": [
     {
+      "id": 47036390506,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-12-03T04:35:33Z",
+      "updatedAt": "2026-12-03T04:35:35Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47036390506"
+    },
+    {
       "id": 47036351354,
       "name": "Bet market rules regression",
       "label": "Bet market rules regression",
@@ -64,18 +76,6 @@
       "createdAt": "2026-12-03T04:35:15Z",
       "updatedAt": "2026-12-03T04:35:28Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47036351354"
-    },
-    {
-      "id": 47036351333,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "pending",
-      "conclusion": null,
-      "createdAt": "2026-12-03T04:35:15Z",
-      "updatedAt": "2026-12-03T04:35:17Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47036351333"
     },
     {
       "id": 47036351323,
@@ -102,5 +102,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47034934733"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T03:59:22.849Z\",\"stale\"],[\"odds\",\"2026-12-03T04:24:22.448Z\",\"success\"],[\"bot\",\"2026-12-03T04:01:23.269Z\",\"success\"],[\"coupons\",\"2026-12-03T03:58:09.774Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T04:00:30.596Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"warning\",\"2026-12-03T03:59:22.849Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[47036351354,\"completed\",\"success\",\"2026-12-03T04:35:28Z\"],[47036351333,\"pending\",null,\"2026-12-03T04:35:17Z\"],[47036351323,\"in_progress\",null,\"2026-12-03T04:35:21Z\"],[47034934733,\"completed\",\"success\",\"2026-12-03T04:24:30Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T03:59:22.849Z\",\"stale\"],[\"odds\",\"2026-12-03T04:24:22.448Z\",\"success\"],[\"bot\",\"2026-12-03T04:01:23.269Z\",\"success\"],[\"coupons\",\"2026-12-03T03:58:09.774Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T04:00:30.596Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"warning\",\"2026-12-03T03:59:22.849Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[47036390506,\"pending\",null,\"2026-12-03T04:35:35Z\"],[47036351354,\"completed\",\"success\",\"2026-12-03T04:35:28Z\"],[47036351323,\"in_progress\",null,\"2026-12-03T04:35:21Z\"],[47034934733,\"completed\",\"success\",\"2026-12-03T04:24:30Z\"]]}"
 }
