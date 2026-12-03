@@ -174,16 +174,24 @@
       const aliases = { "1/1":"11", "1/x":"1x", "1/0":"1x", "1/2":"12", "x/1":"x1", "0/1":"x1", "x/x":"xx", "0/0":"xx", "x/2":"x2", "0/2":"x2", "2/1":"21", "2/x":"2x", "2/0":"2x", "2/2":"22" };
       const compactPick = rawPick.replace(/\s/g, "");
       const code = canonicalPick || aliases[compactPick] || compactPick.replace(/0/g, "x");
-      let p = 0;
-      firstMatrix.forEach((firstRow, fh) => firstRow.forEach((firstP, fa) => {
-        const half = fh > fa ? "1" : fh < fa ? "2" : "x";
-        secondMatrix.forEach((secondRow, sh) => secondRow.forEach((secondP, sa) => {
-          const finalHome = fh + sh, finalAway = fa + sa;
-          const finalSide = finalHome > finalAway ? "1" : finalHome < finalAway ? "2" : "x";
-          if (half + finalSide === code) p += firstP * secondP;
+      // Calculate all nine HT/FT outcomes once per match context, not once per selection.
+      // The same probability matrix is shared by every outcome in this market.
+      if (!context.halfTimeFullTimeProbabilities) {
+        const probabilities = {
+          "11": 0, "1x": 0, "12": 0, "x1": 0, "xx": 0,
+          "x2": 0, "21": 0, "2x": 0, "22": 0
+        };
+        firstMatrix.forEach((firstRow, fh) => firstRow.forEach((firstP, fa) => {
+          const half = fh > fa ? "1" : fh < fa ? "2" : "x";
+          secondMatrix.forEach((secondRow, sh) => secondRow.forEach((secondP, sa) => {
+            const finalHome = fh + sh, finalAway = fa + sa;
+            const finalSide = finalHome > finalAway ? "1" : finalHome < finalAway ? "2" : "x";
+            probabilities[half + finalSide] += firstP * secondP;
+          }));
         }));
-      }));
-      return p;
+        context.halfTimeFullTimeProbabilities = probabilities;
+      }
+      return context.halfTimeFullTimeProbabilities[code] ?? null;
     }
     if (/correct score|dogru skor/.test(key + " " + name)) {
       const scoreData = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? firstMatrix :
