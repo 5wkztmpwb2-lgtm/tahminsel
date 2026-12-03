@@ -19,6 +19,12 @@ const alias = {
   kickoff: "2026-12-01T19:45:00Z"
 };
 assert.equal(matchKey(first), matchKey(alias), "Aynı ev sahibi-deplasman ve başlama saati farklı sağlayıcı ID'lerinde tek maça bağlanmalı.");
+const { sameTeam } = require("./bot-pick-output.js");
+assert.equal(sameTeam("Houston Dynamo FC","Houston Dynamo"),true,
+  "Sağlayıcıların FC eki farklılığı aynı takımı eşleştirmeyi engellememeli.");
+assert.equal(sameTeam("Tottenham Hotspur","Tottenham Hotspur"),true);
+assert.equal(sameTeam("Arsenal","Chelsea"),false);
+
 
 const picks = uniqueRowsForMatch([
   { marketKey: "odds:alternate_totals_corners", point: 7.5, selection: "Üst 7.5", probability: 75, sourceProvider: "BSD" },
