@@ -38,6 +38,7 @@ const normalizeUiTeam = value => String(value || "")
   .replace(/[\u0300-\u036f]/g, "")
   .replace(/[^a-z0-9]/g, "");
 
+const debugLogs = [];
 const oddsContext = {
   console: { log: (...args) => debugLogs.push(args) },
   marketOddsData: {
@@ -126,6 +127,7 @@ oddsContext.marketOddsData.results = [
   }
 ];
 console.log("FIRST_HALF_SELECTION_DEBUG", JSON.stringify(debugLogs));
+console.log("PROVIDER_COMBO_DIAGNOSTICS", JSON.stringify(debugLogs));
 const comboNames = ["1 Var", "1 Yok", "X Var", "X Yok", "2 Var", "2 Yok"];
 const comboOdds = oddsContext.getOddsMarkets(
   { home: "Barcelona", away: "Atletico Madrid", leagueSlug: "test" },
