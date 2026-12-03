@@ -8,6 +8,10 @@ on:
       - "data/system-status.json"
   schedule:
     - cron: "*/15 * * * *"
+  workflow_run:
+    workflows: ["Tahminsel Otomatik Veri Güncelleme"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   actions: read
