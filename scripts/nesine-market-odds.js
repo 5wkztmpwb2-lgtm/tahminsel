@@ -634,12 +634,7 @@ async function main() {
   fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");
   fs.writeFileSync(ODDS_PATH, JSON.stringify(odds, null, 2) + "\n");
   const openFixtures = buildNesineOpenFixtures(odds.results);
-  fs.writeFileSync(path.join(ROOT, "nesine-open-fixtures.json"), JSON.stringify({
-    version: 1,
-    updated_at: new Date().toISOString(),
-    fixtures_count: openFixtures.length,
-    fixtures: openFixtures
-  }, null, 2) + "\n");
+  fs.writeFileSync(path.join(ROOT, "data", "nesine-open-fixtures.json"), JSON.stringify({version:1,updated_at:new Date().toISOString(),fixtures_count:openFixtures.length,fixtures:openFixtures}, null, 2) + "\n");
   console.log("NESİNE BAHSE AÇIK FİKSTÜRLER:", openFixtures.length);
   const nesineFixtures = matches.filter(match => match.sourceProvider === "Nesine" || match.nesineEventId);
   const missingNesineCountry = nesineFixtures.filter(match => !match.country).length;
@@ -677,4 +672,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets, buildNesineOpenFixtures, countryOf, leagueNameOf, countryFromLeagueName, countryFromTeams, buildMarketGroupIndex, buildObservedMarketNameIndex, marketGroupName, marketNameOf, fallbackMarketName, isGenericMarketName, backfillStoredMarketNames };
+module.exports = { normalize, kickoffOf, buildMarkets, buildNesineOpenFixtures, buildNesineOpenFixtures, countryOf, leagueNameOf, countryFromLeagueName, countryFromTeams, buildMarketGroupIndex, buildObservedMarketNameIndex, marketGroupName, marketNameOf, fallbackMarketName, isGenericMarketName, backfillStoredMarketNames };
