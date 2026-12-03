@@ -14,6 +14,8 @@ on:
       - "scripts/coupon-engine.js"
       - "scripts/generate-coupons.js"
       - "scripts/the-odds-api.js"
+      - "scripts/build-client-data.js"
+      - "scripts/nesine-fixture-visibility.js"
       - ".github/workflows/market-odds.yml"
   schedule:
     - cron: "*/15 * * * *"
