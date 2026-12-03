@@ -14,7 +14,7 @@ const navigationSource = fs.readFileSync("scripts/navigation.js", "utf8");
 const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
 const serviceWorkerSource = fs.readFileSync("sw.js", "utf8");
-assert.match(serviceWorkerSource, /tahminsel-shell-v9/, "Yeni arayüz ve maç detay düzeltmesi için istemci önbelleği yenilenmeli.");
+assert.match(serviceWorkerSource, /tahminsel-shell-v10/, "Yeni arayüz ve maç detay düzeltmesi için istemci önbelleği yenilenmeli.");
 assert.ok(serviceWorkerSource.includes('new URL("./scripts/navigation.js", BASE).href'), "Navigasyon katmanı yeni servis çalışanı önbelleğine alınmalı.");
 assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/prediction-engine-v3.js"), "Bahis kuralları V3 tahmin motorundan önce yüklenmeli.");
 assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
@@ -89,6 +89,11 @@ assert.ok(navigationSource.includes("function ensureDetailData"), "Maç detay ve
 assert.ok(navigationSource.includes('fetch("data/bot-picks.json"'), "Ana ekran performans özeti yerine hafif tahmin paketini yüklemeli.");
 assert.doesNotThrow(() => JSON.parse(fs.readFileSync("data/bot-picks.json","utf8")), "Hafif bot tahmin dosyası geçerli JSON olmalı.");
 assert.ok(navigationSource.includes("function picksForMatch"), "Yaklaşan maç kartlarında bot tahminleri gösterilmeli.");
+assert.match(navigationSource, /data-match-id=/, "Maç kartları detay açılışında kararlı maç kimliği taşımalı.");
+assert.match(navigationSource, /addEventListener\("click",event=>/, "Dinamik maç kartı tıklamaları olay delegasyonu ile yakalanmalı.");
+assert.match(html, /market-category-grid/, "Bahis kategorileri ikonlu, tıklanabilir kart düzeninde gösterilmeli.");
+assert.match(html, /categoryCards\.map/, "Gol, KG, İY/MS, korner, kart ve diğer kategoriler ikonlu kartlarla sunulmalı.");
+assert.match(html, /categoryForMarket\(market\) === selectedCategory/, "Kategori kartı seçimi ilgili pazarları doğru filtrelemeli.");
 const performanceUpdaterSource = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
 assert.match(performanceUpdaterSource, /write\("bot-picks\.json"/, "Ana ekran için hafif bot tahmin paketi üretilmeli.");
 assert.match(performanceUpdaterSource, /upcomingPicksWindowEnd=Date\.now\(\)\+30\*24\*60\*60\*1000/, "Bot tahmin paketi yalnızca bugünü değil, 30 günlük yaklaşan fikstürü kapsamalı.");
@@ -191,7 +196,7 @@ assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya 
 assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel kupon kayıt fonksiyonları kaldırılmalı.");
 assert.match(couponUiSource, /stakeAmount:1000/, "Eski yerel kayıtlar dahil her kupon 1.000 TL simülasyon olarak gösterilmeli.");
 assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı eski 12 saatlik yenileme kuralını göstermemeli.");
-assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v9/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
+assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v10/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3\.js/);
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3-ui\.js/);
 assert.doesNotMatch(fs.readFileSync("sw.js", "utf8"), /bot-decisions\.js|bot-ui\.js/);
@@ -370,7 +375,7 @@ assert.match(html, /function getLeagueCountryFromName\(value\)/, "Kaynak lig ad�
 assert.match(html, /Lig adı doğrulanıyor/, "Bilinmeyen ligler 'Diğer' diye etiketlenmemeli; doğrulama durumu gösterilmeli.");
 assert.match(html, /function getLeague\(match\)[\s\S]*LEAGUE_META\[match\?\.leagueSlug\]/, "Sayısal lig adları merkezi lig kataloğundaki gerçek adla değiştirilmeli.");
 assert.match(html, /BAHİS KATEGORİLERİ/, "Bahis kategorileri seçeneklerden önce gösterilmeli.");
-assert.match(html, /priorityCategories = \["Tümü", "Gol", "KG", "İY\/MS", "Korner", "Kart", "Şut", "Taç", "Faul", "Ofsayt"/, "Gol, KG, İY/MS, korner, kart, şut ve diğer temel bahis kategorileri öncelikli sırada bulunmalı.");
+assert.match(html, /categoryCards = \[/, "Gol, KG, İY/MS, korner, kart, şut ve diğer bahis kategorileri ikonlu kart listesinde bulunmalı.");
 assert.match(html, /filteredBotGroups/, "Bot tercihleri aktif bahis kategorisine göre gruplanmalı.");
 assert.match(html, /function isArchivedMatch\(match\)/, "Arşivlenmiş maçlar ana ekrandan ayrıca dışlanmalı.");
 assert.match(html, /!isArchivedMatch\(match\) && !isMatchCompleted\(match\) && isWithinUpcomingWindow\(match\)/, "24 saatlik inceleme süresi biten maçlar ana listeden çıkarılmalı; arşiv verisi korunmalı.");

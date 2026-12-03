@@ -180,6 +180,15 @@ h2{font-size:21px;margin:12px 0 5px}
 .bot-overview-no-pick{font-size:11px;color:#aab8c8;margin-top:8px;line-height:1.5}
 .bot-overview-empty{font-size:12px;color:#aab8c8;line-height:1.6}
 .detail-section-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 12px;padding:7px;border:1px solid rgba(232,189,104,.28);border-radius:14px;background:linear-gradient(135deg,rgba(23,31,39,.98),rgba(9,17,27,.98));box-shadow:0 9px 24px rgba(0,0,0,.2)}.detail-section-tab{min-width:0;min-height:54px;padding:9px 7px;border:1px solid rgba(174,190,208,.13);border-radius:10px;background:rgba(16,31,50,.72);color:#aebdd0;font-size:clamp(8px,2.25vw,10px);font-weight:900;line-height:1.35;letter-spacing:.35px;text-align:center;cursor:pointer;transition:.18s}.detail-section-tab.active{border-color:rgba(232,189,104,.75);background:linear-gradient(145deg,rgba(232,189,104,.22),rgba(132,94,37,.12));color:#ffe3a0;box-shadow:inset 0 0 0 1px rgba(232,189,104,.1),0 4px 14px rgba(0,0,0,.18)}.detail-section-content{min-width:0;animation:detailSectionIn .18s ease-out}@keyframes detailSectionIn{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.market-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 14px}
+.market-category-card{min-width:0;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 5px;border:1px solid rgba(149,177,211,.16);border-radius:13px;background:linear-gradient(150deg,rgba(19,34,52,.96),rgba(7,16,27,.98));color:#c4d0df;cursor:pointer;transition:transform .16s,border-color .16s,background .16s;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.market-category-card:active{transform:scale(.97)}
+.market-category-card.active{border-color:rgba(232,189,104,.82);background:linear-gradient(145deg,rgba(232,189,104,.2),rgba(24,34,42,.96));color:#ffe3a0;box-shadow:inset 0 0 0 1px rgba(232,189,104,.12),0 7px 20px rgba(0,0,0,.22)}
+.market-category-icon{font-size:22px;line-height:1.1}
+.market-category-name{font-size:10px;font-weight:900;letter-spacing:.15px;text-align:center;line-height:1.2}
+.market-category-count{font-size:9px;color:#8197ad;font-variant-numeric:tabular-nums}
+.market-category-card.active .market-category-count{color:#e3c985}
+@media(max-width:430px){.market-category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.market-category-card{min-height:78px}}
 .market-browser{margin:14px 0 12px;padding:13px 14px;border:1px solid rgba(232,189,104,.3);border-radius:14px;background:linear-gradient(135deg,rgba(35,29,18,.62),rgba(13,13,12,.92));box-shadow:0 10px 28px rgba(0,0,0,.2)}
 .market-browser-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#c7b78f;font-size:9px;font-weight:900;letter-spacing:1.6px}
 .market-browser-heading b{color:#f0d28b;font-size:11px;letter-spacing:.3px;text-align:right}
@@ -2950,11 +2959,33 @@ function renderMatch() {
   );
 
   // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
-  const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...(playerInsight?.available ? ["Oyuncu"] : [])])];
-  const priorityCategories = ["Tümü", "Gol", "KG", "İY/MS", "Korner", "Kart", "Şut", "Taç", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Skor", "Maç Sonucu", "Çifte Şans", "Takım", "Handikap", "Diğer", "Oyuncu"];
-  const categories = [...priorityCategories, ...availableCategories.filter(category => !priorityCategories.includes(category)).sort((a,b) => a.localeCompare(b,"tr"))];
+  const categoryForMarket = market => {
+    const raw = String(market.category || "Diğer").toLocaleLowerCase("tr");
+    const name = String(market.name || "").toLocaleLowerCase("tr");
+    if (/korner|corner/.test(raw+" "+name)) return "Korner";
+    if (/kart|card|booking/.test(raw+" "+name)) return "Kart";
+    if (/şut|sut|shot/.test(raw+" "+name)) return "Şut";
+    if (/taç|throw.?in/.test(raw+" "+name)) return "Taç";
+    if (/faul|foul/.test(raw+" "+name)) return "Faul";
+    if (/ofsayt|offside/.test(raw+" "+name)) return "Ofsayt";
+    if (/kale vuruş|goal.?kick/.test(raw+" "+name)) return "Kale Vuruşu";
+    if (/kurtarış|save/.test(raw+" "+name)) return "Kurtarış";
+    if (/karşılıklı gol|kg|btts/.test(raw+" "+name)) return "KG";
+    if (/iy\/ms|ilk yarı.*maç sonucu|devre.*maç sonucu|halftime.*fulltime/.test(raw+" "+name)) return "İY/MS";
+    if (/gol|goal|total|ilk yarı|ikinci yarı|takım/.test(raw+" "+name)) return "Gol";
+    if (/skor|score/.test(raw+" "+name)) return "Skor";
+    return "Diğer";
+  };
+  const categoryCards = [
+    ["Tümü","▦","Bütün bahisler"],["Gol","⚽","Toplam ve takım golleri"],["KG","🥅","Karşılıklı gol"],
+    ["İY/MS","⏱️","İlk yarı / maç sonucu"],["Korner","🚩","Korner çizgileri"],["Kart","🟨","Sarı ve kırmızı kart"],
+    ["Şut","🎯","Toplam ve isabetli şut"],["Taç","↗️","Taç atışları"],["Faul","🛡️","Faul çizgileri"],
+    ["Ofsayt","🚩","Ofsayt çizgileri"],["Kale Vuruşu","🥅","Kale vuruşları"],["Kurtarış","🧤","Kaleci kurtarışları"],
+    ["Skor","🔢","Doğru skor seçenekleri"],["Diğer","⋯","Diğer pazarlar"]
+  ];
+  const categories = categoryCards.map(item => item[0]);
   if (!categories.includes(selectedCategory)) selectedCategory = "Tümü";
-  const filtered = selectedCategory === "Tümü" ? visibleMarkets : visibleMarkets.filter(market => (market.category || "Diğer") === selectedCategory);
+  const filtered = selectedCategory === "Tümü" ? visibleMarkets : visibleMarkets.filter(market => categoryForMarket(market) === selectedCategory);
   const filteredBotGroups = botDecisionGroups;
 
   const model = calculateGoalModel(match, rows);
@@ -3091,7 +3122,10 @@ function renderMatch() {
       <section class="detail-section-content" style="display:${selectedDetailSection === "markets" ? "block" : "none"}">
       <div class="market-browser">
   <div class="market-browser-heading"><span>BAHİS KATEGORİLERİ</span><b>${visibleMarkets.reduce((n,m) => n + (m.outcomes || []).length,0)} gerçek seçenek</b></div>
-  <div class="tabs">${categories.map(category => '<button class="tab ' + (selectedCategory === category ? 'active' : '') + '" onclick="selectCategory(\'' + safe(category) + '\')">' + safe(category) + '</button>').join("")}</div>
+  <div class="market-category-grid" role="group" aria-label="Bahis kategorileri">${categoryCards.map(([category, icon, description]) => {
+    const count = category === "Tümü" ? visibleMarkets.length : visibleMarkets.filter(market => categoryForMarket(market) === category).length;
+    return '<button type="button" class="market-category-card ' + (selectedCategory === category ? 'active' : '') + '" aria-pressed="' + (selectedCategory === category) + '" title="' + safe(description) + '" onclick="selectCategory(\'' + safe(category) + '\')"><span class="market-category-icon" aria-hidden="true">' + icon + '</span><span class="market-category-name">' + safe(category) + '</span><span class="market-category-count">' + count + ' pazar</span></button>';
+  }).join("")}</div>
 </div>
 <div class="market-note">Gerçek oranlar sağlayıcıdan gelir. Ortak gol modelinden türetilen seçenekler ayrıca gösterilir; sağlayıcı oranı yoksa “Oran yok” olarak belirtilir.</div>
 ${
