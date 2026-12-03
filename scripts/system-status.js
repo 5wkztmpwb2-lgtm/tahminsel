@@ -28,41 +28,67 @@ function ageStatus(stamp, maxAgeHours, now) {
   return { status: ageMinutes <= maxAgeHours * 60 ? "success" : "stale", ageMinutes };
 }
 
+function newestTimestamp(...values) {
+  const valid = values.filter(Boolean).map(value => ({ value, time: Date.parse(value) }))
+    .filter(item => Number.isFinite(item.time)).sort((a, b) => b.time - a.time);
+  return valid[0]?.value || null;
+}
+
 function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
+  const latest = data.latest || {};
+  const mackolik = data.mackolik || {};
+  const bsd = data.bsd || {};
+  const feed = data.mackolikFeed || {};
+  const fixtureUpdatedAt = newestTimestamp(
+    latest.updated_at,
+    latest.fixture_sources?.primary_checked_at,
+    latest.fixture_sources?.fallback_checked_at,
+    mackolik.checkedAt,
+    feed.updatedAt
+  );
   const freshness = [
-    { id: "fixtures", label: "Fikstür ve maç arşivi", updatedAt: data.latest?.updated_at || data.latest?.generatedAt || null, maxAgeHours: 0.5 },
+    { id: "fixtures", label: "Fikstür ve maç arşivi", updatedAt: fixtureUpdatedAt, maxAgeHours: 0.5 },
     { id: "odds", label: "Gerçek bahis oranları", updatedAt: data.odds?.updatedAt || data.odds?.generatedAt || null, maxAgeHours: 2 },
     { id: "bot", label: "Bot tahmin ve başarı verisi", updatedAt: data.performance?.generatedAt || null, maxAgeHours: 2 },
-    { id: "coupons", label: "Sistem kupon havuzu", updatedAt: data.coupons?.generatedAt || null, maxAgeHours: 26 },
+    { id: "coupons", label: "Sistem kupon havuzu", updatedAt: data.coupons?.generatedAt || null, maxAgeHours: 26 }
   ].map(item => ({ ...item, ...ageStatus(item.updatedAt, item.maxAgeHours, now) }));
 
-  const mackolik = data.mackolik || {};
-  const mackolikStatus = mackolik.status === "healthy" ? "success" :
-    ["blocked", "error", "reachable_no_mapped_matches"].includes(mackolik.status) ? "warning" : "unknown";
+  const mackolikAge = ageStatus(mackolik.checkedAt, 0.5, now);
+  const mackolikHealthy = mackolik.status === "healthy" && mackolikAge.status === "success";
   const sources = [
     {
       id: "mackolik",
       label: "Maçkolik ana maç kaynağı",
-      status: mackolikStatus,
+      status: mackolikHealthy ? "success" : "warning",
       checkedAt: mackolik.checkedAt || null,
-      detail: mackolik.status === "healthy"
+      detail: mackolikHealthy
         ? String(mackolik.matchesMapped || 0) + " maç eşleştirildi."
-        : mackolik.status === "blocked"
-          ? "HTTP " + String(mackolik.httpStatus || "erişim engeli") + " · ESPN/BSD fallback aktif."
-          : mackolik.status === "error"
-            ? "Bağlantı hatası · ESPN/BSD fallback aktif."
-            : mackolik.status === "reachable_no_mapped_matches"
-              ? "Kaynağa ulaşıldı ancak lig eşleşmesi bulunamadı · fallback aktif."
-              : "Henüz kontrol edilmedi."
-    },
-    {
-      id: "fallback",
-      label: "ESPN + BSD yedek kaynakları",
-      status: freshness.find(item => item.id === "fixtures")?.status === "success" ? "success" : "warning",
-      checkedAt: data.latest?.updated_at || data.latest?.generatedAt || null,
-      detail: "Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder."
+        : "Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor."
     }
   ];
+
+  const espnAge = ageStatus(latest.updated_at, 0.75, now);
+  const espnTotal = Number(latest.requests_total || 0);
+  const espnFailed = Number(latest.requests_failed || 0);
+  const espnHealthy = espnAge.status === "success" && espnTotal > 0 &&
+    espnFailed >= 0 && espnFailed / espnTotal <= 0.05;
+
+  const bsdAge = ageStatus(bsd.checkedAt, 6, now);
+  const bsdHealthy = bsdAge.status === "success" && bsd.authenticated === true &&
+    bsd.eventsEndpoint?.success === true;
+
+  const fallbackHealthy = espnHealthy && bsdHealthy;
+  const sourcesDetail = [
+    "ESPN: " + (espnHealthy ? espnTotal + " istekte " + espnFailed + " hata" : "güncellik veya istek başarı kontrolü başarısız"),
+    "BSD: " + (bsdHealthy ? "kimlik doğrulama ve fikstür uç noktası başarılı" : "bağlantı veya fikstür kontrolü güncel değil")
+  ].join(" · ");
+  sources.push({
+    id: "fallback",
+    label: "ESPN + BSD yedek kaynakları",
+    status: fallbackHealthy ? "success" : "warning",
+    checkedAt: newestTimestamp(latest.updated_at, bsd.checkedAt),
+    detail: sourcesDetail
+  });
 
   const latestRunsByWorkflow = new Map();
   const orderedRuns = (Array.isArray(runs) ? runs : []).slice().sort((a, b) =>
@@ -95,22 +121,15 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   );
   const staleData = freshness.some(item => item.status === "stale");
   const unknownData = freshness.some(item => item.status === "unknown");
-  const overallStatus = recentFailure || staleData ? "warning" : unknownData ? "unknown" : "success";
+  const sourceFailure = sources.some(item => item.status === "warning");
+  const overallStatus = recentFailure || staleData || sourceFailure ? "warning" : unknownData ? "unknown" : "success";
   const signature = JSON.stringify({
     freshness: freshness.map(item => [item.id, item.updatedAt, item.status]),
     sources: sources.map(item => [item.id, item.status, item.checkedAt, item.detail]),
     operations: operations.map(item => [item.id, item.status, item.conclusion, item.updatedAt])
   });
 
-  return {
-    version: 1,
-    generatedAt: now.toISOString(),
-    overallStatus,
-    freshness,
-    sources,
-    operations,
-    signature
-  };
+  return { version: 1, generatedAt: now.toISOString(), overallStatus, freshness, sources, operations, signature };
 }
 
 async function main() {
@@ -132,6 +151,8 @@ async function main() {
     performance: readJson("bot-performance.json"),
     coupons: readJson("coupons.json"),
     mackolik: readJson("mackolik-health.json"),
+    mackolikFeed: readJson("mackolik-feed.json"),
+    bsd: readJson("bsd-api-health.json")
   };
   const next = buildStatus({ runs: payload.workflow_runs || [], data });
   const target = path.join(ROOT, "system-status.json");
@@ -145,8 +166,13 @@ async function main() {
   console.log("Sistem durum kaydı güncellendi:", JSON.stringify({
     overallStatus: next.overallStatus,
     operations: next.operations.length,
-    freshness: next.freshness.map(item => ({ id: item.id, status: item.status }))
+    freshness: freshnessSummary(next.freshness),
+    sources: next.sources.map(item => ({ id: item.id, status: item.status, detail: item.detail }))
   }, null, 2));
+}
+
+function freshnessSummary(items) {
+  return items.map(item => ({ id: item.id, status: item.status, ageMinutes: item.ageMinutes }));
 }
 
 if (require.main === module) main().catch(error => {
@@ -154,4 +180,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { buildStatus, ageStatus };
+module.exports = { buildStatus, ageStatus, newestTimestamp };
