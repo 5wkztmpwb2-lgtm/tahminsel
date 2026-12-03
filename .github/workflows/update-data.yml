@@ -22,6 +22,9 @@ on:
       - "scripts/sofascore-player-data.js"
       - "scripts/build-player-insights.js"
       - ".github/workflows/update-data.yml"
+      - ".github/workflows/bot-performance.yml"
+      - ".github/workflows/market-odds.yml"
+      - ".github/workflows/mackolik-live.yml"
   schedule:
     - cron: "*/15 * * * *"
 
@@ -52,32 +55,41 @@ jobs:
         run: node scripts/mackolik-fixtures.js
       - name: BSD alternatif fikstürlerini birleştir
         run: node scripts/merge-bsd-fixtures.js
+        continue-on-error: true
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: Maçkolik canlı maçlarını ve skorlarını yenile
         run: node scripts/mackolik-live.js
+        continue-on-error: true
       - name: Nesine futbol bahis pazarlarını ve oranlarını yenile
         run: node scripts/nesine-market-odds.js
+        continue-on-error: true
       - name: BSD gerçek oranlarını ve pazarları yenile
         run: node scripts/bsd-market-odds.js
+        continue-on-error: true
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: iddaa futbol pazarlarını ve oranlarını yenile
         run: node scripts/iddaa-market-odds.js
+        continue-on-error: true
       - name: Bilyoner futbol pazarlarını ve oranlarını yenile
         run: node scripts/bilyoner-market-odds.js
+        continue-on-error: true
       - name: The Odds API Danimarka ve Norveç oranlarını tamamla
         run: node scripts/the-odds-api.js
+        continue-on-error: true
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
       - name: Maç başına benzersiz bahis seçeneklerini raporla
         run: node scripts/report-market-counts.js
       - name: Danimarka ve Norveç geçmiş maç istatistiklerini BSD ile tamamla
         run: node scripts/enrich-bsd-league-stats.js
+        continue-on-error: true
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: SofaScore kadro ve oyuncu olay geçmişini tamamla
         run: node scripts/sofascore-player-data.js
+        continue-on-error: true
       - name: Oyuncu gol, asist ve kart tahminlerini hesapla
         run: node scripts/build-player-insights.js
       - name: Oyuncu veri kaynağı ve olay kapsamını kaydet
@@ -92,6 +104,11 @@ jobs:
         run: node scripts/dedupe-latest-matches.js
       - name: Bot tercihlerini ve başarı sonuçlarını oyuncu verileriyle yenile
         run: node scripts/update-bot-performance.js
+      - name: Nesine popüler kuponlarından Var/Var maçlarını topla
+        run: node scripts/fetch-nesine-popularity.js
+        continue-on-error: true
+      - name: Günlük sistem kuponlarını üret ve sonuçlandır
+        run: node scripts/generate-coupons.js
       - name: Yayın öncesi veri bütünlüğü doğrulaması
         run: node scripts/validate-data.js data
       - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
