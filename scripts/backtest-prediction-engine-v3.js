@@ -43,7 +43,7 @@ const definitions = [
       const second = Number(r.ft_home) - Number(r.ht_home) > 0 && Number(r.ft_away) - Number(r.ht_away) > 0;
       return first ? (second ? 0 : 1) : (second ? 2 : 3);
     },
-    valid: r => ["ft_home", "ft_away", "ht_home", "ht_away"].every(k => Number.isFinite(Number(r[k])))
+    valid: r => ["ft_home", "ft_away", "ht_home", "ht_away"].every(k => hasNumber(r[k]))
   },
   {
     key: "six_plus_goals",
@@ -79,7 +79,7 @@ const definitions = [
         side(Number(r.ht_home), Number(r.ht_away)) + "/" + side(Number(r.ft_home), Number(r.ft_away))
       );
     },
-    valid: r => ["ft_home", "ft_away", "ht_home", "ht_away"].every(k => Number.isFinite(Number(r[k])))
+    valid: r => ["ft_home", "ft_away", "ht_home", "ht_away"].every(k => hasNumber(r[k]))
   },
   {
     key: "corners_over_9_5",
