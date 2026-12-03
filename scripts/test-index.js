@@ -129,7 +129,9 @@ for (const workflow of ["provider-connectivity-audit.yml","test-bsd-api.yml","te
 }
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /function couponMarketLabel/, "İlk yarı ev/deplasman gol kuponu doğru taraf adıyla gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /registration\.showNotification\(title, options\)/, "PWA kupon bildirimleri Service Worker üzerinden gösterilmeli.");
-assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /Günlük kuponlar her sabah 06:00 itibarıyla/, "Kupon arayüzü günlük 06:00 hazırlık saatini açıklamalı.");
+assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /KUPON YAP · 10 MAÇ/, "Kupon merkezi V3 tek tıkla 10 maçlık kupon düğmesini göstermeli.");
+assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /generateOnDemandCoupon/, "Kupon düğmesi V3 analizlerinden kupon üretmeli.");
+assert.doesNotMatch(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /Günlük kuponlar her sabah 06:00 itibarıyla/, "Kupon ekranı artık günlük otomatik üretim anlatmamalı.");
 const couponUiSource = fs.readFileSync("scripts/coupon-ui.js", "utf8");
 assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya geri dönüş girişi istememeli.");
 assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel kupon kayıt fonksiyonları kaldırılmalı.");
