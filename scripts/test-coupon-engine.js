@@ -192,6 +192,28 @@ engine.archivePreviousMonths(store,new Date("2026-12-01T00:00:00Z"));
 assert.equal(store.archive.length,1);
 assert.equal(store.coupons.length,1);
 require("./test-coupon-provider-matching.js");
+
+const tenCouponMatches = Array.from({length:10},(_,i)=>({
+  id:"v3-match-"+i,home:"Home "+i,away:"Away "+i,
+  date:new Date(Date.now()+3600000*(i+1)).toISOString(),league:"Test League"
+}));
+const tenCouponResult = engine.generateOnDemandCoupon(tenCouponMatches,match=>[
+  decision("Model · İY/MS","halftime_fulltime","1/1",.72,.2+1.8,"Nesine"),
+  decision("Model · Her İki Yarı KG","model_both_halves_btts","Var",.61,2.0,"Nesine"),
+  decision("Model · +6 Gol","model_over_six_goals","+6",.25,5.0,"Nesine"),
+  decision("Model · İlk Yarı KG","btts_h1","Var",.8,2.0,"Nesine")
+],"2026-12-03");
+assert.ok(tenCouponResult.coupon,"10 uygun V3 maçı olduğunda Kupon Yap kupon üretmeli.");
+assert.equal(tenCouponResult.coupon.picks.length,10,"Kupon tam 10 farklı maç içermeli.");
+assert.equal(new Set(tenCouponResult.coupon.picks.map(row=>row.matchId)).size,10);
+assert.ok(tenCouponResult.coupon.played&&tenCouponResult.coupon.simulatedPlay,"Üretilen kupon otomatik oynanmış simülasyonu olmalı.");
+assert.ok(tenCouponResult.coupon.picks.every(row=>["iyms","both_halves_btts","over_six_goals"].includes(row.type)),"Kupon yalnızca izin verilen üç pazarı içermeli.");
+const shortCouponResult=engine.generateOnDemandCoupon(tenCouponMatches.slice(0,9),match=>[
+  decision("Model · İY/MS","halftime_fulltime","1/1",.72,2.0,"Nesine")
+],"2026-12-03");
+assert.equal(shortCouponResult.coupon,null,"10 uygun maçtan azsa eksik kupon oluşturulmamalı.");
+assert.equal(shortCouponResult.candidateCount,9);
+
 console.log("Tahminsel kupon motoru testleri başarılı.");
 
 
