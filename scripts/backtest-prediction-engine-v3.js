@@ -215,6 +215,9 @@ const aggregate = Object.fromEntries(definitions.map(def => [def.key, {
   samples: 0, skipped: 0, brierSum: 0, baselineBrierSum: 0,
   observed: 0, predicted: 0, modelSamples: 0, leagueBaselineSamples: 0,
   calibration: Array.from({ length: 10 }, () => ({ samples: 0, predicted: 0, observed: 0 })),
+  outcomeCalibration: definitions.find(def => def.key === key).outcomes.map(() =>
+    Array.from({ length: 10 }, () => ({ samples: 0, predicted: 0, observed: 0 }))
+  ),
   shrinkageBrierSums: { "0.25": 0, "0.5": 0, "0.75": 0 }
 }]));
 let targetMatches = 0;
@@ -286,6 +289,20 @@ for (const [league, rawRows] of Object.entries(leagueHistory)) {
       calibrationBin.samples++;
       calibrationBin.predicted += firstOutcomeProbability;
       calibrationBin.observed += firstOutcomeObserved;
+      def.outcomes.forEach((_, outcomeIndex) => {
+        const probability = probabilities[outcomeIndex];
+        const isPositive = truth === true || Number(truth) === 1;
+        const observed = def.outcomes.length === 1
+          ? Number(Boolean(truth))
+          : def.outcomes.length === 2
+            ? Number(outcomeIndex === 0 ? isPositive : !isPositive)
+            : Number(truth === outcomeIndex);
+        const binIndex = Math.min(9, Math.floor(probability * 10));
+        const bin = stat.outcomeCalibration[outcomeIndex][binIndex];
+        bin.samples++;
+        bin.predicted += probability;
+        bin.observed += observed;
+      });
     }
   }
 }
@@ -310,6 +327,15 @@ const markets = Object.fromEntries(Object.entries(aggregate).map(([key, s]) => {
       averagePredicted: bin.samples ? Number((bin.predicted / bin.samples).toFixed(4)) : null,
       observedFrequency: bin.samples ? Number((bin.observed / bin.samples).toFixed(4)) : null
     })).filter(bin => bin.samples > 0),
+    outcomeCalibration: s.outcomeCalibration.map((bins, outcomeIndex) => ({
+      outcome: definitions.find(def => def.key === key).outcomes[outcomeIndex],
+      bins: bins.map((bin, index) => ({
+        range: `${(index / 10).toFixed(1)}-${((index + 1) / 10).toFixed(1)}`,
+        samples: bin.samples,
+        averagePredicted: bin.samples ? Number((bin.predicted / bin.samples).toFixed(4)) : null,
+        observedFrequency: bin.samples ? Number((bin.observed / bin.samples).toFixed(4)) : null
+      })).filter(bin => bin.samples > 0)
+    })),
     shrinkageBrier: Object.fromEntries(Object.entries(s.shrinkageBrierSums).map(([weight, sum]) => [
       weight, s.samples ? Number((sum / s.samples).toFixed(5)) : null
     ]))
