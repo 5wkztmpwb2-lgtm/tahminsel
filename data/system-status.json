@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T04:59:08.211Z",
+  "generatedAt": "2026-12-03T04:59:31.121Z",
   "overallStatus": "warning",
   "freshness": [
     {
@@ -54,6 +54,18 @@
   ],
   "operations": [
     {
+      "id": 47039238986,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-03T04:59:11Z",
+      "updatedAt": "2026-12-03T04:59:18Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039238986"
+    },
+    {
       "id": 47039217959,
       "name": "Tahminsel Otomatik Testler",
       "label": "Otomatik testler",
@@ -71,10 +83,10 @@
       "label": "Bet market rules regression",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-12-03T04:59:00Z",
-      "updatedAt": "2026-12-03T04:59:04Z",
+      "updatedAt": "2026-12-03T04:59:17Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039217887"
     },
     {
@@ -90,18 +102,6 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039217885"
     },
     {
-      "id": 47039217645,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "queued",
-      "conclusion": null,
-      "createdAt": "2026-12-03T04:59:00Z",
-      "updatedAt": "2026-12-03T04:59:05Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039217645"
-    },
-    {
       "id": 47039195625,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
@@ -114,5 +114,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47039195625"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T04:24:16.383Z\",\"stale\"],[\"odds\",\"2026-12-03T04:24:22.448Z\",\"success\"],[\"bot\",\"2026-12-03T04:01:23.269Z\",\"success\"],[\"coupons\",\"2026-12-03T03:58:09.774Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-03T04:00:30.596Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"fallback\",\"warning\",\"2026-12-03T03:59:22.849Z\",\"ESPN: güncellik veya istek başarı kontrolü başarısız · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47039217959,\"pending\",null,\"2026-12-03T04:59:01Z\"],[47039217887,\"in_progress\",null,\"2026-12-03T04:59:04Z\"],[47039217885,\"pending\",null,\"2026-12-03T04:59:01Z\"],[47039217645,\"queued\",null,\"2026-12-03T04:59:05Z\"],[47039195625,\"in_progress\",null,\"2026-12-03T04:58:53Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T04:24:16.383Z\",\"stale\"],[\"odds\",\"2026-12-03T04:24:22.448Z\",\"success\"],[\"bot\",\"2026-12-03T04:01:23.269Z\",\"success\"],[\"coupons\",\"2026-12-03T03:58:09.774Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-03T04:00:30.596Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"fallback\",\"warning\",\"2026-12-03T03:59:22.849Z\",\"ESPN: güncellik veya istek başarı kontrolü başarısız · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47039238986,\"in_progress\",null,\"2026-12-03T04:59:18Z\"],[47039217959,\"pending\",null,\"2026-12-03T04:59:01Z\"],[47039217887,\"completed\",\"success\",\"2026-12-03T04:59:17Z\"],[47039217885,\"pending\",null,\"2026-12-03T04:59:01Z\"],[47039195625,\"in_progress\",null,\"2026-12-03T04:58:53Z\"]]}"
 }
