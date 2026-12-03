@@ -313,7 +313,7 @@
             n(row[fields[0]]) + n(row[fields[1]]) > line
           ).length / eligible.length;
           const empirical = over ? empiricalOver : 1 - empiricalOver;
-          const historicalWeight = redCardMarket ? 0.75 : 0.5;
+          const historicalWeight = redCardMarket ? 1.0 : 0.5;
           probability = probability * (1 - historicalWeight) + empirical * historicalWeight;
         }
       }
