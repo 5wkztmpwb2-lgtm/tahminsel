@@ -33,6 +33,9 @@ on:
       - "scripts/prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-integration.js"
+      - "scripts/bet-market-catalog-v2.js"
+      - "scripts/test-bet-market-catalog-v2.js"
+      - "scripts/test-v3-app-integration.js"
       - "index.html"
       - ".github/workflows/test-v3-engine.yml"
 
@@ -58,3 +61,4 @@ jobs:
       - run: node --check scripts/prediction-engine-v3-ui.js
       - run: node scripts/test-prediction-engine-v3-ui.js
       - run: node scripts/test-prediction-engine-v3-integration.js
+      - run: node scripts/test-v3-app-integration.js
