@@ -35,6 +35,20 @@ assert.equal(
 );
 console.log("bet-market-rules regression tests: PASS");
 
+for (const [selection, expected] of [
+  ["İY 2 & KG Var", "2_yes"],
+  ["HT 2 & BTTS Yes", "2_yes"],
+  ["İlk Yarı 1 + KG Yok", "1_no"],
+  ["1st Half X & BTTS No", "x_no"]
+]) {
+  assert.equal(rules.normalizeSelection(selection, "firstHalfCombo", match), expected, selection);
+}
+assert.equal(
+  rules.explainMarket({name:"İY Sonucu + KG"}, "İY 2 & KG Var", match).selection,
+  "2_yes"
+);
+
+
 const audit = rules.auditMarkets([
   { key: "h2h_3_way", name: "Maç Sonucu", outcomes: [{name:"1"},{name:"X"},{name:"2"}] },
   { key: "btts", name: "Karşılıklı Gol", outcomes: [{name:"Var"},{name:"Yok"}] },
