@@ -8,27 +8,39 @@ const DATA_PATH = path.join(process.cwd(), "data", "latest.json");
 const source = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
 const leagueHistory = source.stats_history || {};
 
+function hasNumericFields(row, fields) {
+  return fields.every(field => row[field] !== null && row[field] !== undefined &&
+    row[field] !== "" && Number.isFinite(Number(row[field])));
+}
+
+// Null and empty strings are missing observations, not numeric zero.
+// Keep this guard close to the backtest so every market uses the same rule.
+const assert = require("node:assert/strict");
+assert.equal(hasNumericFields({ a: null }, ["a"]), false);
+assert.equal(hasNumericFields({ a: "" }, ["a"]), false);
+assert.equal(hasNumericFields({ a: 0 }, ["a"]), true);
+
 const definitions = [
   {
     key: "full_time_over_2_5",
     market: { name: "Toplam Gol", market_key: "totals", point: 2.5, outcomes: [{ name: "Üst 2.5" }, { name: "Alt 2.5" }] },
     outcomes: ["Üst 2.5", "Alt 2.5"],
     truth: r => Number(r.ft_home) + Number(r.ft_away) > 2.5,
-    valid: r => Number.isFinite(Number(r.ft_home)) && Number.isFinite(Number(r.ft_away))
+    valid: r => hasNumericFields(r, ["ft_home", "ft_away"])
   },
   {
     key: "btts",
     market: { name: "Karşılıklı Gol", market_key: "btts", outcomes: [{ name: "Var" }, { name: "Yok" }] },
     outcomes: ["Var", "Yok"],
     truth: r => Number(r.ft_home) > 0 && Number(r.ft_away) > 0,
-    valid: r => Number.isFinite(Number(r.ft_home)) && Number.isFinite(Number(r.ft_away))
+    valid: r => hasNumericFields(r, ["ft_home", "ft_away"])
   },
   {
     key: "first_half_btts",
     market: { name: "İlk Yarı Karşılıklı Gol", market_key: "btts_h1", outcomes: [{ name: "Var" }, { name: "Yok" }] },
     outcomes: ["Var", "Yok"],
     truth: r => Number(r.ht_home) > 0 && Number(r.ht_away) > 0,
-    valid: r => Number.isFinite(Number(r.ht_home)) && Number.isFinite(Number(r.ht_away))
+    valid: r => hasNumericFields(r, ["ht_home", "ht_away"])
   },
   {
     key: "both_halves_btts",
@@ -39,28 +51,28 @@ const definitions = [
       const second = Number(r.ft_home) - Number(r.ht_home) > 0 && Number(r.ft_away) - Number(r.ht_away) > 0;
       return first ? (second ? 0 : 1) : (second ? 2 : 3);
     },
-    valid: r => ["ft_home", "ft_away", "ht_home", "ht_away"].every(k => Number.isFinite(Number(r[k])))
+    valid: r => hasNumericFields(r, ["ft_home", "ft_away", "ht_home", "ht_away"])
   },
   {
     key: "six_plus_goals",
     market: { name: "6+ Gol", market_key: "total_goals_6_plus", outcomes: [{ name: "6+" }] },
     outcomes: ["6+"],
     truth: r => Number(r.ft_home) + Number(r.ft_away) >= 6 ? 1 : 0,
-    valid: r => Number.isFinite(Number(r.ft_home)) && Number.isFinite(Number(r.ft_away))
+    valid: r => hasNumericFields(r, ["ft_home", "ft_away"])
   },
   {
     key: "first_half_home_goal",
     market: { name: "İlk Yarı Ev Sahibi Gol", market_key: "first_half_home_goal", outcomes: [{ name: "Var" }, { name: "Yok" }] },
     outcomes: ["Var", "Yok"],
     truth: r => Number(r.ht_home) > 0,
-    valid: r => Number.isFinite(Number(r.ht_home))
+    valid: r => hasNumericFields(r, ["ht_home"])
   },
   {
     key: "first_half_away_goal",
     market: { name: "İlk Yarı Deplasman Gol", market_key: "first_half_away_goal", outcomes: [{ name: "Var" }, { name: "Yok" }] },
     outcomes: ["Var", "Yok"],
     truth: r => Number(r.ht_away) > 0,
-    valid: r => Number.isFinite(Number(r.ht_away))
+    valid: r => hasNumericFields(r, ["ht_away"])
   },
   {
     key: "half_time_full_time",
@@ -75,42 +87,42 @@ const definitions = [
         side(Number(r.ht_home), Number(r.ht_away)) + "/" + side(Number(r.ft_home), Number(r.ft_away))
       );
     },
-    valid: r => ["ft_home", "ft_away", "ht_home", "ht_away"].every(k => Number.isFinite(Number(r[k])))
+    valid: r => hasNumericFields(r, ["ft_home", "ft_away", "ht_home", "ht_away"])
   },
   {
     key: "corners_over_9_5",
     market: { name: "Toplam Korner", market_key: "alternate_totals_corners", point: 9.5, outcomes: [{ name: "Üst 9.5" }, { name: "Alt 9.5" }] },
     outcomes: ["Üst 9.5", "Alt 9.5"],
     truth: r => Number(r.home_corners) + Number(r.away_corners) > 9.5,
-    valid: r => Number.isFinite(Number(r.home_corners)) && Number.isFinite(Number(r.away_corners))
+    valid: r => hasNumericFields(r, ["home_corners", "away_corners"])
   },
   {
     key: "yellow_cards_over_3_5",
     market: { name: "Toplam Sarı Kart", market_key: "alternate_totals_yellow_cards", point: 3.5, outcomes: [{ name: "Üst 3.5" }, { name: "Alt 3.5" }] },
     outcomes: ["Üst 3.5", "Alt 3.5"],
     truth: r => Number(r.home_yellow) + Number(r.away_yellow) > 3.5,
-    valid: r => Number.isFinite(Number(r.home_yellow)) && Number.isFinite(Number(r.away_yellow))
+    valid: r => hasNumericFields(r, ["home_yellow", "away_yellow"])
   },
   {
     key: "shots_over_20_5",
     market: { name: "Toplam Şut", market_key: "alternate_totals_shots", point: 20.5, outcomes: [{ name: "Üst 20.5" }, { name: "Alt 20.5" }] },
     outcomes: ["Üst 20.5", "Alt 20.5"],
     truth: r => Number(r.home_shots) + Number(r.away_shots) > 20.5,
-    valid: r => Number.isFinite(Number(r.home_shots)) && Number.isFinite(Number(r.away_shots))
+    valid: r => hasNumericFields(r, ["home_shots", "away_shots"])
   },
   {
     key: "shots_on_target_over_7_5",
     market: { name: "İsabetli Şut", market_key: "alternate_totals_shots_on_target", point: 7.5, outcomes: [{ name: "Üst 7.5" }, { name: "Alt 7.5" }] },
     outcomes: ["Üst 7.5", "Alt 7.5"],
     truth: r => Number(r.home_target) + Number(r.away_target) > 7.5,
-    valid: r => Number.isFinite(Number(r.home_target)) && Number.isFinite(Number(r.away_target))
+    valid: r => hasNumericFields(r, ["home_target", "away_target"])
   },
   {
     key: "fouls_over_24_5",
     market: { name: "Toplam Faul", market_key: "alternate_totals_fouls", point: 24.5, outcomes: [{ name: "Üst 24.5" }, { name: "Alt 24.5" }] },
     outcomes: ["Üst 24.5", "Alt 24.5"],
     truth: r => Number(r.home_fouls) + Number(r.away_fouls) > 24.5,
-    valid: r => Number.isFinite(Number(r.home_fouls)) && Number.isFinite(Number(r.away_fouls))
+    valid: r => hasNumericFields(r, ["home_fouls", "away_fouls"])
   }
 ];
 
@@ -118,7 +130,7 @@ function dateOf(row) { return String(row.date || "").slice(0, 10); }
 function cleanRows(rows) {
   return rows.filter(row => row && row.home && row.away && dateOf(row) &&
     Number.isFinite(Date.parse(dateOf(row))) &&
-    Number.isFinite(Number(row.ft_home)) && Number.isFinite(Number(row.ft_away)));
+    hasNumericFields(row, ["ft_home", "ft_away"]));
 }
 function baseline(rows, def) {
   const eligible = rows.filter(def.valid);
