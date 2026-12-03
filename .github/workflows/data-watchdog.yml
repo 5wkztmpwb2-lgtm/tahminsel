@@ -1,0 +1,82 @@
+name: Tahminsel Veri Güncellik Gözcüsü
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/data-watchdog.yml"
+  schedule:
+    - cron: "14,29,44,59 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: tahminsel-data-watchdog
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ana veri hattının güncelliğini denetle ve gerekiyorsa başlat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const { execFileSync } = require("node:child_process");
+
+          const health = JSON.parse(
+            fs.readFileSync("data/mackolik-health.json", "utf8")
+          );
+          const checkedAt = Date.parse(health.checkedAt || "");
+          const ageMinutes = Number.isFinite(checkedAt)
+            ? (Date.now() - checkedAt) / 60000
+            : Infinity;
+
+          const runs = JSON.parse(execFileSync("gh", [
+            "run", "list",
+            "--repo", process.env.GITHUB_REPOSITORY,
+            "--workflow", "update-data.yml",
+            "--branch", "main",
+            "--limit", "10",
+            "--json", "status"
+          ], { encoding: "utf8" }));
+
+          const active = runs.some(run =>
+            ["queued", "in_progress", "waiting", "requested", "pending"]
+              .includes(String(run.status || "").toLowerCase())
+          );
+
+          console.log(JSON.stringify({
+            checkedAt: health.checkedAt || null,
+            ageMinutes: Math.round(ageMinutes),
+            activeDataRun: active
+          }, null, 2));
+
+          if (ageMinutes <= 20 || active) {
+            console.log("Ana veri hattı güncel veya zaten çalışıyor; yeni tetikleme yapılmadı.");
+            process.exit(0);
+          }
+
+          console.log("Ana veri hattı 20 dakikadan eski; otomatik güncelleme başlatılıyor.");
+          execFileSync("gh", [
+            "workflow", "run", "update-data.yml",
+            "--repo", process.env.GITHUB_REPOSITORY,
+            "--ref", "main"
+          ], { stdio: "inherit" });
+          NODE
