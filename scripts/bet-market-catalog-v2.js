@@ -77,11 +77,17 @@
   }
   const ALL_FOOTBALL_MARKETS=generateAllFootballMarkets();
   const MARKET_BY_ID=Object.freeze(Object.fromEntries(ALL_FOOTBALL_MARKETS.map(m=>[m.market_id,m])));
+  // Reference catalog is not a provider feed. Match-facing reads require explicit
+  // provider market IDs so generated templates can never masquerade as live offers.
   function getMarketsForMatch(ids,category,period,includePlayer=true){
-    const allowed=ids==null?null:new Set(ids);
-    return ALL_FOOTBALL_MARKETS.filter(m=>(!allowed||allowed.has(m.market_id))&&(includePlayer||!m.requires_player)&&(!category||m.category.toLocaleLowerCase("tr").includes(category.toLocaleLowerCase("tr")))&&(!period||m.period.toLocaleLowerCase("tr").includes(period.toLocaleLowerCase("tr"))));
+    if(!Array.isArray(ids)||ids.length===0)return [];
+    const allowed=new Set(ids);
+    return ALL_FOOTBALL_MARKETS.filter(m=>allowed.has(m.market_id)&&(includePlayer||!m.requires_player)&&(!category||m.category.toLocaleLowerCase("tr").includes(category.toLocaleLowerCase("tr")))&&(!period||m.period.toLocaleLowerCase("tr").includes(period.toLocaleLowerCase("tr"))));
+  }
+  function getReferenceMarkets(category,period,includePlayer=true){
+    return ALL_FOOTBALL_MARKETS.filter(m=>(includePlayer||!m.requires_player)&&(!category||m.category.toLocaleLowerCase("tr").includes(category.toLocaleLowerCase("tr")))&&(!period||m.period.toLocaleLowerCase("tr").includes(period.toLocaleLowerCase("tr"))));
   }
   function getMarketById(id){return MARKET_BY_ID[id]||null;}
   function audit(){const ids=ALL_FOOTBALL_MARKETS.map(m=>m.market_id);return {count:ids.length,uniqueIds:new Set(ids).size,duplicates:ids.length-new Set(ids).size,playerCount:ALL_FOOTBALL_MARKETS.filter(m=>m.requires_player).length,periods:[...new Set(ALL_FOOTBALL_MARKETS.map(m=>m.period))]};}
-  return Object.freeze({VERSION:"2.0.0",PERIODS,TARGETS,ALL_FOOTBALL_MARKETS,MARKET_BY_ID,getMarketsForMatch,getMarketById,audit,generateAllFootballMarkets});
+  return Object.freeze({VERSION:"2.0.0",PERIODS,TARGETS,ALL_FOOTBALL_MARKETS,MARKET_BY_ID,getMarketsForMatch,getReferenceMarkets,getMarketById,audit,generateAllFootballMarkets});
 });
