@@ -192,7 +192,7 @@ assert.deepEqual(
   [0.5, 0.5],
   "Binary numeric 0/1 outcomes must be counted by the league baseline."
 );
-assert.equal(brier([0.8, 0.2], 1), 0.08,
+assert.ok(Math.abs(brier([0.8, 0.2], 1) - 0.08) < 1e-12,
   "Two-outcome Brier score must include both outcome probabilities.");
 
 function readProbabilities(result, def) {
