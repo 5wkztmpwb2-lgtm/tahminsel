@@ -303,6 +303,21 @@ const report = {
   methodology: "Chronological walk-forward. For each target match, only earlier calendar dates in the same league are passed to V3. Same-day and future rows are excluded because the source has date-only timestamps.",
   sourceLeagues: Object.keys(leagueHistory).length,
   sourceRows: Object.values(leagueHistory).reduce((sum, rows) => sum + rows.length, 0),
+  dataQuality: (() => {
+    const allRows = Object.values(leagueHistory).flat();
+    const statFields = ["home_corners", "away_corners", "home_shots", "away_shots",
+      "home_target", "away_target", "home_fouls", "away_fouls", "home_yellow",
+      "away_yellow", "home_red", "away_red", "home_offsides", "away_offsides"];
+    return {
+      scoredRows: allRows.filter(row => hasNumericFields(row, ["ft_home", "ft_away"])).length,
+      statOnlyRows: allRows.filter(row =>
+        !hasNumericFields(row, ["ft_home", "ft_away"]) && hasNumericFields(row, statFields)
+      ).length,
+      eligibleTargetsByMarket: Object.fromEntries(definitions.map(def => [
+        def.key, allRows.filter(def.valid).length
+      ]))
+    };
+  })(),
   targetMatches,
   evaluatedMatches,
   markets,
