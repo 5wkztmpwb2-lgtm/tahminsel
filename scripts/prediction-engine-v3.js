@@ -167,6 +167,9 @@
     const canonicalPick = rule
       ? BET_RULES.normalizeSelection(rawPick, rule.type, context.match)
       : null;
+    // Unknown markets and unparsed selections are audit-only: never let
+    // generic text heuristics manufacture a prediction for them.
+    if (!rule || canonicalPick === null) return null;
     const line = n(market.point ?? market.line) ?? (pick.match(/\d+(?:[.,]\d+)?/) ? Number(pick.match(/\d+(?:[.,]\d+)?/)[0].replace(",", ".")) : null);
     const { full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix } = context;
     const isYes = canonicalPick === "yes" || /^(var|yes|evet|gol atar|olur|1)$/.test(pick);
