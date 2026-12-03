@@ -54,6 +54,15 @@ assert.equal(failed.providers.bilyoner.status, "warning");
 assert.match(failed.providers.bilyoner.detail, /HTTP 503/);
 assert.equal(failed.providers.bilyoner.lastSuccessfulAt, healthy.providers.bilyoner.lastSuccessfulAt);
 
+const partialFailure = buildProviderHealth({
+  odds: {...odds, failures:[{sourceProvider:"Nesine",error:"Bir fikstürün oranları alınamadı"}]},
+  outcomes: {NESINE_OUTCOME:"success"},
+  now: new Date("2026-12-04T00:05:00Z")
+});
+assert.equal(partialFailure.providers.nesine.matches, 1);
+assert.equal(partialFailure.providers.nesine.status, "warning",
+  "Kısmi veri başarısı, aynı sağlayıcıdaki açık toplama hatasını gizlememeli.");
+
 const emptySuccess = buildProviderHealth({
   odds: {results:[],failures:[],nesine:{fetchedAt:"2026-12-04T00:30:00Z",footballEvents:4}},
   outcomes: {NESINE_OUTCOME:"success"},
