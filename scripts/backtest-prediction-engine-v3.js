@@ -215,7 +215,7 @@ const aggregate = Object.fromEntries(definitions.map(def => [def.key, {
   samples: 0, skipped: 0, brierSum: 0, baselineBrierSum: 0,
   observed: 0, predicted: 0, modelSamples: 0, leagueBaselineSamples: 0,
   calibration: Array.from({ length: 10 }, () => ({ samples: 0, predicted: 0, observed: 0 })),
-  outcomeCalibration: definitions.find(def => def.key === key).outcomes.map(() =>
+  outcomeCalibration: def.outcomes.map(() =>
     Array.from({ length: 10 }, () => ({ samples: 0, predicted: 0, observed: 0 }))
   ),
   shrinkageBrierSums: { "0.25": 0, "0.5": 0, "0.75": 0 }
