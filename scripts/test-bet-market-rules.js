@@ -176,6 +176,25 @@ assert.deepEqual(structuredAudit.recognized[0].normalizedOutcomes[0].conditions,
 assert.equal(structuredAudit.recognized[0].normalizedOutcomes[0].providerSelectionId,"101");
 assert.deepEqual(structuredAudit.recognized[1].normalizedOutcomes[1].conditions,
   {period:"MS",firstHalfBtts:true,secondHalfBtts:false});
+const consolidatedAudit = rules.auditMarkets([{
+  key: "first_half_result_btts",
+  name: "Model · İlk Yarı Sonucu ve Karşılıklı Gol",
+  period: "IY",
+  sourceProviders: ["Nesine", "iddaa"],
+  providerMarketIds: ["603", "300"],
+  outcomes: [
+    {name:"1 Var", providerSelectionId:"101", providerSelectionIds:["101","201"]},
+    {name:"1 Yok", providerSelectionId:"102", providerSelectionIds:["102","202"]},
+    {name:"X Var", providerSelectionId:"103", providerSelectionIds:["103","203"]},
+    {name:"X Yok", providerSelectionId:"104", providerSelectionIds:["104","204"]},
+    {name:"2 Var", providerSelectionId:"105", providerSelectionIds:["105","205"]},
+    {name:"2 Yok", providerSelectionId:"106", providerSelectionIds:["106","206"]}
+  ]
+}], match);
+assert.deepEqual(consolidatedAudit.recognized[0].sourceProviders, ["Nesine", "iddaa"]);
+assert.deepEqual(consolidatedAudit.recognized[0].providerMarketIds, ["603", "300"]);
+assert.deepEqual(consolidatedAudit.recognized[0].normalizedOutcomes[0].providerSelectionIds, ["101", "201"],
+  "Birleştirilmiş seçenek tüm sağlayıcı seçim kimliklerini korumalı.");
 
 const wrongPeriodAudit = rules.auditMarkets([{
   sourceProvider: "Bilyoner",
