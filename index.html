@@ -2283,6 +2283,17 @@ function getOddsMarkets(match, modelMarkets) {
           const selectionKey = marketRule
             ? TahminselBetRules.normalizeSelection(visibleSelectionName, marketRule.type, match) || normalizeTeam(visibleSelectionName)
             : normalizeTeam(visibleSelectionName);
+          if (modelProbability === null && modelMarket && marketRule) {
+            const normalizedModelOutcome = modelMarket.outcomes.find(item => {
+              const key = TahminselBetRules.normalizeSelection(item.name, marketRule.type, match) ||
+                normalizeTeam(item.name);
+              return key === selectionKey;
+            });
+            if (normalizedModelOutcome) {
+              modelProbability = normalizedModelOutcome.model_probability ??
+                normalizedModelOutcome.estimatedProbability ?? normalizedModelOutcome.probability ?? null;
+            }
+          }
           const candidate = {
             name: visibleSelectionName,
             odds: real.price,
@@ -3146,7 +3157,7 @@ ${
                     const analysis = TahminselPredictionV3UI.getOutcomeAnalysis(v3Result, market, outcome);
                     return `
                       <div class="selection ${analysis.grade} ${botPick ? "bot-pick" : ""}">
-                        <div class="selection-name">${safe(market.name || market.category || "Bahis")}${market.bookmaker ? " · " + safe(market.bookmaker) : ""} · ${safe(outcome.name)}</div>
+                        <div class="selection-name">${safe(market.name || market.category || "Bahis")}${outcome.bookmaker ? " · " + safe(outcome.bookmaker) : market.bookmaker ? " · " + safe(market.bookmaker) : ""} · ${safe(outcome.name)}</div>
                         <div class="bot-grade-line">
                           <span class="bot-stars">${analysis.stars}</span>
                           <b>${analysis.label}</b>
