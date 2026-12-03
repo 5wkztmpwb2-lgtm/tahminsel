@@ -101,6 +101,11 @@ for (const [selection, expected] of [
   assert.equal(rules.normalizeSelection(selection, "total", match), expected, selection);
 }
 
+assert.equal(rules.identifyMarket({key:"total_goals_6_plus"}).type,"sixPlus");
+assert.equal(rules.normalizeSelection("6+","sixPlus",match),"6plus");
+assert.equal(rules.normalizeSelection("6 or more","sixPlus",match),"6plus");
+assert.equal(rules.normalizeSelection("5+","sixPlus",match),null);
+
 console.log("V3-compatible bet market rules regression tests: PASS");
 
 const providerOutcomeShapes = [
