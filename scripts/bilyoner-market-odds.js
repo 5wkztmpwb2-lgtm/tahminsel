@@ -147,13 +147,22 @@ async function main() {
   try {
     const payload = await fetchBilyoner();
     const collected = collectRows(payload, fixtures);
+    const fetchedAt = new Date().toISOString();
     if (collected.rows.length) {
       odds.results = (odds.results || []).filter(row => row.sourceProvider !== "Bilyoner").concat(collected.rows);
-      odds.failures = (odds.failures || []).filter(row => !(row.sourceProvider === "Bilyoner"));
-      odds.updatedAt = new Date().toISOString();
-      odds.source = "BSD + Nesine + iddaa.com + Bilyoner + The Odds API";
-      fs.writeFileSync(ODDS, JSON.stringify(odds, null, 2) + "\n");
     }
+    odds.failures = (odds.failures || []).filter(row => row.sourceProvider !== "Bilyoner");
+    odds.bilyoner = {
+      fetchedAt,
+      eventsSeen: collected.eventsSeen,
+      matchedFixtures: collected.matchedFixtures,
+      records: collected.rows.length,
+      markets: collected.rows.reduce((sum, row) => sum +
+        (row.bookmakers || []).reduce((bookSum, book) => bookSum + (book.markets || []).length, 0), 0)
+    };
+    odds.updatedAt = fetchedAt;
+    odds.source = "BSD + Nesine + iddaa.com + Bilyoner + The Odds API";
+    fs.writeFileSync(ODDS, JSON.stringify(odds, null, 2) + "\n");
     console.log("BILYONER: bültendeki maç", collected.eventsSeen, "| Tahminsel fikstürüyle eşleşen maç", collected.matchedFixtures, "| gerçek pazar satırı", collected.rows.length);
     if (!collected.rows.length) console.log("Bilyoner yeni eşleşen oran döndürmedi; önceki Bilyoner kayıtları korunuyor.");
   } catch (error) {
