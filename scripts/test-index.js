@@ -32,10 +32,12 @@ assert.ok(oddsMarketSource.includes("updatedAt: result.updatedAt || marketOddsDa
   "Gerçek oranların güncelleme zamanı V3 değer motoruna aktarılmalı.");
 assert.ok(oddsMarketSource.includes("updatedAt: entry.updatedAt || marketOddsData.updatedAt || null"),
   "Sağlayıcı pazarlarında güncel oran zaman damgası korunmalı.");
-const normalizeUiTeam = value => String(value || "").trim().toLocaleLowerCase("tr")
-  .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i")
-  .replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
-const debugLogs = [];
+const normalizeUiTeam = value => String(value || "")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[^a-z0-9]/g, "");
+
 const oddsContext = {
   console: { log: (...args) => debugLogs.push(args) },
   console,
