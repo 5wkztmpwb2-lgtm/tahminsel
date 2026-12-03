@@ -151,8 +151,8 @@ assert.ok(updateWorkflowSource.includes('cron: "7,22,37,52 * * * *"'), "Ana veri
 const dataWriterWorkflows = ["bot-performance.yml", "discover-markets.yml", "mackolik-live.yml", "market-odds.yml", "restore-data-backup.yml", "system-status.yml", "test-bsd-api.yml", "update-data.yml"];
 for (const workflow of dataWriterWorkflows) {
   const source = fs.readFileSync(".github/workflows/" + workflow, "utf8");
-  assert.match(source, /group:\\s*tahminsel-data-write-pipeline/, workflow + " ortak veri yazma kilidini kullanmalı.");
-  assert.match(source, /queue:\\s*max/, workflow + " bekleyen veri güncellemelerini düşürmemeli.");
+  assert.ok(source.includes("group: tahminsel-data-write-pipeline"), workflow + " ortak veri yazma kilidini kullanmalı.");
+  assert.ok(source.includes("queue: max"), workflow + " bekleyen veri güncellemelerini düşürmemeli.");
 }
 
 for (const [index, source] of inlineScripts.entries()) {
