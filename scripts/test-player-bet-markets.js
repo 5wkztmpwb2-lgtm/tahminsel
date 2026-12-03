@@ -67,6 +67,9 @@ assert.equal(context.buildPlayerBetMarkets(fixture, { matches: {}, teams: {} }).
 assert.ok(html.includes('markets.push(...buildPlayerBetMarkets(match, playerInsightData))'));
 assert.ok(html.includes("...modelOnlyMarkets"), "Oyuncu model pazarları maç bahis listesine dahil edilmeli.");
 assert.ok(html.includes('category: "Oyuncu Bahisleri"'));
-assert.ok(html.includes('...(playerInsight?.available ? ["Oyuncu"] : [])'));
+assert.ok(html.includes('["Diğer","⋯","Diğer pazarlar"]'));
+assert.ok(html.includes('["Kale Vuruşu","🥅","Kale vuruşları"]'));
+assert.doesNotMatch(html.slice(html.indexOf("const categoryCards"), html.indexOf("const categories =")), /\["Oyuncu"/,
+  "Oyuncu bahisleri ana ikon kategorileri arasında gösterilmemeli; oyuncu istatistikleri destekleyici analiz olarak kalmalı.");
 
 console.log("BAŞARILI: Oyuncu isimli gol, asist ve kart bahis pazarları doğru olasılıklarla üretildi.");
