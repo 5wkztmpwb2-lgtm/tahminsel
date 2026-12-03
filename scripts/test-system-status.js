@@ -38,6 +38,17 @@ assert.equal(result.operations[0].url, "https://github.com/example/run/1");
 assert.equal(result.operations[1].conclusion, "failure");
 assert.equal(result.sources[0].status, "success");
 assert.equal(result.sources[1].status, "success", "ESPN ve BSD'nin gerçek sağlık kontrolleri yeşil olmalı.");
+const pagesStatus = buildStatus({
+  now,
+  data: healthyData,
+  runs: [
+    { id: 11, name: "pages build and deployment", head_branch: "main", status: "in_progress", conclusion: null, created_at: "2026-11-30T23:59:00Z" },
+    { id: 12, name: "pages build and deployment", head_branch: "main", status: "completed", conclusion: "success", created_at: "2026-11-30T23:30:00Z", updated_at: "2026-11-30T23:31:00Z" }
+  ]
+});
+assert.equal(pagesStatus.operations.length, 1);
+assert.equal(pagesStatus.operations[0].status, "completed", "Sistem durumu devam eden Pages işini değil son tamamlanan dağıtımı göstermeli.");
+assert.equal(pagesStatus.operations[0].conclusion, "success");
 
 const fallbackUnavailable = buildStatus({
   now,
