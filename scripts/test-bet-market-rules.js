@@ -124,6 +124,50 @@ assert.equal(rules.normalizeSelection("Home","drawNoBet",match),"1");
 assert.equal(rules.normalizeSelection("Atletico Madrid","drawNoBet",match),"2");
 assert.equal(rules.normalizeSelection("Draw","drawNoBet",match),null);
 
+const provenanceAudit = rules.auditMarkets([{
+  sourceProvider: "Nesine",
+  providerMarketId: "717",
+  key: "nesine_market_717",
+  name: "İlk Yarı Doğru Skor",
+  period: "İlk Yarı",
+  outcomes: [{name:"0-0"},{name:"1-0"},{name:"Diğer"}]
+}], match);
+assert.equal(provenanceAudit.recognized[0].sourceProvider, "Nesine");
+assert.equal(provenanceAudit.recognized[0].providerMarketId, "717");
+assert.equal(provenanceAudit.recognized[0].canonicalPeriod, "IY");
+assert.equal(provenanceAudit.recognized[0].expectedPeriod, "IY");
+assert.equal(provenanceAudit.recognized[0].valid, true);
+
+const wrongPeriodAudit = rules.auditMarkets([{
+  sourceProvider: "Bilyoner",
+  providerMarketId: "wrong-period",
+  key: "h2h_3_way_h1",
+  name: "İlk Yarı Maç Sonucu",
+  period: "MS",
+  outcomes: [{name:"1"},{name:"X"},{name:"2"}]
+}], match);
+assert.equal(wrongPeriodAudit.recognized[0].periodMismatch, true);
+assert.equal(wrongPeriodAudit.recognized[0].valid, false,
+  "İlk yarı pazarı maç sonu dönemiyle gelirse tahmine açılmamalı.");
+
+const unknownPeriodAudit = rules.auditMarkets([{
+  key: "btts_h1",
+  name: "İlk Yarı Karşılıklı Gol",
+  period: "period_unknown",
+  outcomes: [{name:"Var"},{name:"Yok"}]
+}], match);
+assert.equal(unknownPeriodAudit.recognized[0].periodUnknown, true);
+assert.equal(unknownPeriodAudit.recognized[0].valid, false,
+  "Anlaşılamayan açık dönem etiketi tahmine açılmamalı.");
+
+const missingPeriodAudit = rules.auditMarkets([{
+  key: "btts_h1",
+  name: "İlk Yarı Karşılıklı Gol",
+  outcomes: [{name:"Var"},{name:"Yok"}]
+}], match);
+assert.equal(missingPeriodAudit.recognized[0].valid, true,
+  "Sağlayıcının dönem alanı vermemesi tek başına geçerli pazar etiketini bozmamalı.");
+
 console.log("V3-compatible bet market rules regression tests: PASS");
 
 const providerOutcomeShapes = [
