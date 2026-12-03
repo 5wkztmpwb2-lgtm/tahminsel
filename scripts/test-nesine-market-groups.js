@@ -9,7 +9,8 @@ const {
   marketNameOf,
   fallbackMarketName,
   backfillStoredMarketNames,
-  countryFromLeagueName
+  countryFromLeagueName,
+  buildNesineOpenFixtures
 } = require("./nesine-market-odds.js");
 
 const index = buildMarketGroupIndex({
@@ -138,3 +139,12 @@ assert.equal(rows[0].bookmakers[0].markets[4].name, "Korunacak pazar",
   "Başka sağlayıcıların pazarları değiştirilmemeli.");
 
 console.log("BAŞARILI: Nesine pazar sözlüğü kimlik eşleştirmesi ve eski pazar adı onarımı geçti.");
+
+const openFixtures = buildNesineOpenFixtures([
+ {sourceProvider:"BSD",eventId:"other",home:"A",away:"B",kickoff:"2026-12-04T12:00:00Z",bookmakers:[{key:"nesine",markets:[{outcomes:[{price:1.8}]}]}]},
+ {sourceProvider:"Nesine",eventId:"closed",home:"C",away:"D",kickoff:"2026-12-04T12:00:00Z",bookmakers:[{key:"nesine",markets:[{outcomes:[]}]}]},
+ {sourceProvider:"Nesine",eventId:"open",league:"tur.1",leagueName:"Süper Lig",country:"Türkiye",home:"E",away:"F",kickoff:"2026-12-04T13:00:00Z",bookmakers:[{key:"nesine",markets:[{outcomes:[{name:"1",price:1.75}]}]}]}
+],Date.parse("2026-12-03T00:00:00Z"));
+assert.equal(openFixtures.length,1,"Yalnızca Nesine'de gerçek oranı açılan gelecek maçlar gösterilmeli.");
+assert.equal(openFixtures[0].eventId,"open");
+assert.equal(openFixtures[0].leagueName,"Süper Lig");
