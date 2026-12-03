@@ -44,7 +44,7 @@ assert.ok(navigationSource.includes('a.country.localeCompare(b.country,"tr")'), 
 assert.match(navigationSource, /botPicksLoading=false;\s*if\(data&&activeMainView==="bot"/, "Bot tahmin isteği başarısız olsa da yükleme kilidi kapatılmalı.");
 const sortingHelpersStart = navigationSource.indexOf("  function matchTimestamp(match){");
 const sortingHelpersEnd = navigationSource.indexOf("  root.filterBotMatches=function(value){", sortingHelpersStart);
-const sortingContext = {Map,Date,Number,String,getMatchCountry:match=>match.country,getLeague:match=>match.league,renderRows:rows=>rows.map(match=>match.id).join(","),safe:value=>String(value)};
+const sortingContext = {Map,Date,Number,String,getMatchCountry:match=>match.country,getLeague:match=>match.league,searchText:value=>String(value||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim().replace(/\\s+/g," "),renderRows:rows=>rows.map(match=>match.id).join(","),safe:value=>String(value)};
 vm.runInNewContext(navigationSource.slice(sortingHelpersStart, sortingHelpersEnd), sortingContext);
 const sortableMatches=[{id:"invalid",date:"not-a-date"},{id:"later",date:"2026-12-03T12:00:00Z"},{id:"same-b",date:"2026-12-02T12:00:00Z"},{id:"same-a",date:"2026-12-02T12:00:00Z"}];
 assert.deepEqual(sortingContext.sortMatchesByDate(sortableMatches).map(match=>match.id),["same-a","same-b","later","invalid"]);
