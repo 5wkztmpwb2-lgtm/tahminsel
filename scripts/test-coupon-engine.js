@@ -221,6 +221,7 @@ assert.ok(oneCouponResult.coupon,"Tek uygun maç bulunduğunda tek maçlık sim�
 assert.equal(oneCouponResult.coupon.picks.length,1);
 assert.equal(oneCouponResult.coupon.lineCount,1,"Tek maç kuponu tekli sistemle tek kolon oluşturmalı.");
 assert.deepEqual(oneCouponResult.coupon.system,[1]);
+assert.deepEqual(oneCouponResult.coupon.availableSystems,[1]);
 
 console.log("Tahminsel kupon motoru testleri başarılı.");
 
