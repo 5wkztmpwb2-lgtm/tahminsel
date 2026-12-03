@@ -136,6 +136,18 @@ const genericFirstHalfResult = Engine.analyze(match, rows, [{
 const genericFirstHalfMarket = genericFirstHalfResult.tabs.flatMap(tab => tab.markets)[0];
 assert.equal(genericFirstHalfMarket.marketAudit.ruleKey, "h2h_3_way_h1");
 assert.equal(genericFirstHalfMarket.marketAudit.valid, true);
+const explicitFirstHalfResult = Engine.analyze(match, rows, [{
+  name: "İlk Yarı Maç Sonucu",
+  market_key: "h2h_3_way_h1",
+  period: "IY",
+  outcomes: [{name:"1"},{name:"X"},{name:"2"}]
+}], Date.parse("2026-11-01T00:00:00Z"));
+const explicitFirstHalfMarket = explicitFirstHalfResult.tabs.flatMap(tab => tab.markets)[0];
+assert.deepEqual(
+  genericFirstHalfMarket.outcomes.map(item => item.probability),
+  explicitFirstHalfMarket.outcomes.map(item => item.probability),
+  "Genel anahtar + açık IY dönemi, açık ilk yarı pazarının olasılıklarını üretmeli."
+);
 
 
 
