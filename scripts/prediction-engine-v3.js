@@ -531,9 +531,14 @@
     for (const market of Array.isArray(markets) ? markets : []) {
       const outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
       if (!outcomes.length) continue;
+      const auditResult = BET_RULES?.auditMarkets?.([market], match);
+      const auditRow = auditResult?.recognized?.[0] || null;
+      const marketSemanticsValid = Boolean(auditRow?.valid);
       const config = { ...DECISION_DEFAULTS, ...(configOverrides || {}) };
       const oddsInfo = noVigProbabilities(market, outcomes, nowMs, config);
-      const modelProbabilities = outcomes.map(outcome => eventProbability(market, outcome, context));
+      const modelProbabilities = outcomes.map(outcome =>
+        marketSemanticsValid ? eventProbability(market, outcome, context) : null
+      );
       const modelTotal = modelProbabilities.reduce((sum, value) => sum + (value === null ? 0 : value), 0);
       const modelComplete = modelProbabilities.every(value => value !== null) &&
         modelTotal >= 0.98 && modelTotal <= 1.02;
@@ -570,6 +575,15 @@
           confidence >= config.minConfidence
         );
         const reasons = [];
+        if (!marketSemanticsValid) {
+          reasons.push(!auditRow
+            ? "Pazar tanınmadı; tahmin üretilmedi."
+            : auditRow.periodMismatch
+              ? "Pazar dönemi seçilen bahis kuralıyla uyuşmuyor; tahmin üretilmedi."
+              : auditRow.periodUnknown
+                ? "Pazar dönemi doğrulanamadı; tahmin üretilmedi."
+                : "Pazar seçenekleri anlamlandırma denetiminden geçmedi; tahmin üretilmedi.");
+        }
         if (p === null || !modelComplete) reasons.push("Tam ve doğrulanmış model olasılık seti yok.");
         if (!oddsInfo.complete) reasons.push("Tüm seçenekler için güncel ve eşleşmiş oran yok.");
         if (samples < 10) reasons.push("Geçmiş örnek sayısı düşük.");
@@ -605,6 +619,13 @@
         tab: categoryFor(market),
         market: market.name || market.market_key || "Bahis",
         marketKey: market.market_key || market.marketKey || market.key || null,
+        marketAudit: {
+          valid: marketSemanticsValid,
+          ruleKey: auditRow?.ruleKey || null,
+          periodMismatch: Boolean(auditRow?.periodMismatch),
+          periodUnknown: Boolean(auditRow?.periodUnknown),
+          invalidOutcomeCount: auditRow?.invalidOutcomeCount ?? outcomes.length
+        },
         provider: market.sourceProvider || null,
         bookmaker: market.bookmaker || null,
         updatedAt: market.updatedAt || null,
