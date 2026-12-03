@@ -257,7 +257,7 @@
   function buildFirstHalfComboOutcomes(cells){
     const totals={"1_yes":0,"1_no":0,"x_yes":0,"x_no":0,"2_yes":0,"2_no":0};
     for(const cell of Array.isArray(cells)?cells:[]){
-      const home=Number(cell.hh),away=Number(cell.ha),probability=Number(cell.probability);
+      const home=Number(cell.hh),away=Number(cell.ha),probability=Number(cell.p ?? cell.probability);
       if(!Number.isFinite(home)||!Number.isFinite(away)||!Number.isFinite(probability))continue;
       const result=home>away?"1":home<away?"2":"x";
       const btts=home>0&&away>0;
@@ -271,7 +271,7 @@
   function bothHalvesBttsOutcomes(cells){
     const totals={yes_yes:0,yes_no:0,no_yes:0,no_no:0};
     for(const cell of Array.isArray(cells)?cells:[]){
-      const hh=Number(cell.hh),ha=Number(cell.ha),sh=Number(cell.sh),sa=Number(cell.sa),p=Number(cell.p);
+      const hh=Number(cell.hh),ha=Number(cell.ha),sh=Number(cell.sh),sa=Number(cell.sa),p=Number(cell.p ?? cell.probability);
       if([hh,ha,sh,sa,p].some(value=>!Number.isFinite(value))||p<0)continue;
       const first=hh>0&&ha>0,second=sh>0&&sa>0;
       totals[(first?"yes":"no")+"_"+(second?"yes":"no")]+=p;
