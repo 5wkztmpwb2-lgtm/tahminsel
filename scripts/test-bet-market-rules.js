@@ -9,6 +9,7 @@ assert.equal(rule?.key, "first_half_result_btts");
 
 const valid = [
   ["1 & KG Var", "1_yes"],
+  ["İY 1 & KG Yok", "1_no"],
   ["İY 1 & KG Var", "1_yes"],
   ["İlk Yarı 1 / Karşılıklı Gol Var", "1_yes"],
   ["X + KG Yok", "x_no"],
