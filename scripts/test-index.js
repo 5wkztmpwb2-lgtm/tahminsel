@@ -96,6 +96,7 @@ assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").bookmaker, "
 assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").odds, 1.95);
 assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").bookmaker, "Nesine");
 assert.equal(line25.bookmaker, null, "Birleşik pazarda bookmaker seviyesinde tekrar etiketi bulunmamalı.");
+// Array.from normalizes VM-realm arrays before strict Node assertions.
 assert.deepEqual(Array.from(line25.sourceProviders).sort(), ["iddaa", "nesine"]);
 assert.deepEqual(Array.from(line25.providerMarketIds).sort(), ["iddaa-market-200", "nesine-market-100"]);
 assert.deepEqual(Array.from(line25.outcomes.find(item => item.name === "Üst 2.5").providerSelectionIds).sort(),
