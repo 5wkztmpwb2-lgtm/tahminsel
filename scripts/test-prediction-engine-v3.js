@@ -405,4 +405,18 @@ for (const market of calibratedMarkets) {
     "Kalibrasyon sonrası iki sonuçlu pazarların olasılıkları yüzde 100 kalmalı.");
 }
 
+
+// Unknown provider markets and unknown selection labels must never receive
+// a probability from generic fallback heuristics.
+assert.equal(Engine.eventProbability(
+  { name: "Mystery Provider Market", market_key: "bsd_unmapped_market" },
+  { name: "Over" },
+  { match }
+), null);
+assert.equal(Engine.eventProbability(
+  { name: "Maç Sonucu", market_key: "h2h_3_way" },
+  { name: "Home or maybe draw" },
+  { match }
+), null);
+
 console.log("V3 engine tests passed");
