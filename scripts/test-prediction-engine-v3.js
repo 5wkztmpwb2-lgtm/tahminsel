@@ -385,6 +385,20 @@ const calibratedMarkets = calibratedResult.tabs.flatMap(tab => tab.markets);
 const redOver = calibratedMarkets.find(item => item.marketKey === "alternate_totals_red_cards").outcomes[0].probability;
 const cornersOver = calibratedMarkets.find(item => item.marketKey === "alternate_totals_corners").outcomes[0].probability;
 assert.ok(redOver > 75, "Kırmızı kart olasılığı yeterli geçmişteki yüksek lig olay sıklığına doğru kalibre edilmeli: " + redOver);
+
+const lowEventRows = highEventRows.map((row, index) => ({
+  ...row,
+  home_red: index < 6 ? 1 : 0,
+  away_red: 0
+}));
+const lowEventResult = Engine.analyze(match, lowEventRows, [{
+  name: "Kırmızı Kart", market_key: "alternate_totals_red_cards", point: 0.5,
+  outcomes: [{ name: "Üst 0.5" }, { name: "Alt 0.5" }]
+}]);
+const lowEventOver = lowEventResult.tabs.flatMap(tab => tab.markets)[0].outcomes[0].probability;
+assert.ok(Math.abs(lowEventOver - 25) < 0.1,
+  "Kırmızı kart tahmini yeterli geçmişte ligdeki gerçekleşen oranı esas almalı: " + lowEventOver);
+
 assert.ok(cornersOver > 70, "Toplam korner olasılığı yeterli geçmişteki yüksek lig üst oranına doğru kalibre edilmeli.");
 for (const market of calibratedMarkets) {
   assert.ok(Math.abs(market.outcomes.reduce((sum, outcome) => sum + outcome.probability, 0) - 100) < 0.1,
