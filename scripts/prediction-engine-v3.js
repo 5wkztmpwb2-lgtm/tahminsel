@@ -168,6 +168,8 @@
       period: market.period ?? market.periodName ?? market.period_name
     });
     const semanticSource = norm(rule?.key || key) + " " + key + " " + name;
+    const semanticPeriod = BET_RULES?.expectedPeriod?.(rule) ||
+      BET_RULES?.canonicalPeriod?.(market.period ?? market.periodName ?? market.period_name) || null;
     const canonicalPick = rule
       ? BET_RULES.normalizeSelection(rawPick, rule.type, context.match)
       : null;
@@ -215,8 +217,7 @@
       return context.halfTimeFullTimeProbabilities[code] ?? null;
     }
     if (/correct score|dogru skor/.test(semanticSource)) {
-      const scoreData = /(^| )h1( |$)|first half|ilk yari/.test(semanticSource) ? firstMatrix :
-        /(^| )h2( |$)|second half|ikinci yari/.test(semanticSource) ? secondMatrix : scoreMatrix;
+      const scoreData = semanticPeriod === "IY" ? firstMatrix : semanticPeriod === "2Y" ? secondMatrix : scoreMatrix;
       const m = rawPick.match(/(\d+)\s*[-:]\s*(\d+)/) || rawPick.match(/:(\d+)\|[^:]+:(\d+)/);
       if (!scoreData) return null;
       if (m) return scoreData[Number(m[1])]?.[Number(m[2])] ?? null;
@@ -257,8 +258,7 @@
         const p = context.bttsBothHalves;
         return p === null ? null : isYes ? p : isNo ? 1 - p : null;
       }
-      const p = /(^| )h1( |$)|first half|ilk yari/.test(semanticSource) ? context.bttsFirst :
-        /(^| )h2( |$)|second half|ikinci yari/.test(semanticSource) ? context.bttsSecond : context.btts;
+      const p = semanticPeriod === "IY" ? context.bttsFirst : semanticPeriod === "2Y" ? context.bttsSecond : context.btts;
       return p === null ? null : isYes ? p : isNo ? 1 - p : null;
     }
     if (rule?.type === "firstHalfCombo" || /first half result.*btts|first_half_result_btts|ilk yari sonucu ve karsilikli gol/.test(semanticSource)) {
@@ -307,8 +307,7 @@
       return null;
     }
     if (/h2h|match result|mac sonucu|ilk yari sonucu/.test(semanticSource)) {
-      const d = /(^| )h1( |$)|first half|ilk yari/.test(semanticSource) ? firstMatrix :
-        /(^| )h2( |$)|second half|ikinci yari/.test(semanticSource) ? secondMatrix : scoreMatrix;
+      const d = semanticPeriod === "IY" ? firstMatrix : semanticPeriod === "2Y" ? secondMatrix : scoreMatrix;
       if (!d) return null;
       const p1 = sumMatrix(d, (h,a)=>h>a), px = sumMatrix(d,(h,a)=>h===a), p2 = sumMatrix(d,(h,a)=>h<a);
       if (canonicalPick === "x" || /beraberlik|draw|^x$/.test(pick)) return px;
@@ -381,8 +380,7 @@
       return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
     }
     if (/6\s*(?:\+|plus)|\+\s*6|6 gol/.test(semanticSource)) {
-      const selectedPair = /(^| )h1( |$)|first half|ilk yari/.test(semanticSource) ? first :
-        /(^| )h2( |$)|second half|ikinci yari/.test(semanticSource) ? second : full;
+      const selectedPair = semanticPeriod === "IY" ? first : semanticPeriod === "2Y" ? second : full;
       const lambda = selectedPair ? selectedPair.home + selectedPair.away : null;
       if (lambda === null) return null;
       return totalProb(distribution(lambda, 18), 5, "over");
