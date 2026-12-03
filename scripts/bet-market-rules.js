@@ -276,6 +276,34 @@
     if(["halftime_fulltime","both_halves_btts","total_goals_6_plus","correct_score","h2h_3_way","btts","totals","alternate_totals","alternate_totals_corners","alternate_totals_cards","alternate_totals_yellow_cards","alternate_totals_red_cards","alternate_totals_shots","alternate_totals_shots_on_target","alternate_totals_fouls","alternate_totals_offsides","alternate_totals_throw_ins","alternate_totals_goal_kicks","alternate_totals_saves","home_team_total_goals","away_team_total_goals"].includes(rule.key))return "MS";
     return null;
   }
+  function selectionConditions(rule,selection,match,market={}){
+    if(!rule)return null;
+    const canonical=normalizeSelection(selection,rule.type,match);
+    if(!canonical)return null;
+    const period=expectedPeriod(rule)||canonicalPeriod(market.period ?? market.periodName ?? market.period_name);
+    const rawLine=market.point ?? market.line;
+    const line=rawLine===null||rawLine===undefined||rawLine===""?null:Number(rawLine);
+    if(rule.type==="combo")return {period:"MS",firstHalfResult:canonical[0],fullTimeResult:canonical[1]};
+    if(rule.type==="firstHalfCombo"){
+      const [result,btts]=canonical.split("_");
+      return {period:"IY",firstHalfResult:result,firstHalfBtts:btts==="yes"};
+    }
+    if(rule.type==="bothHalvesBtts"){
+      const [first,second]=canonical.split("_");
+      return {period:"MS",firstHalfBtts:first==="yes",secondHalfBtts:second==="yes"};
+    }
+    if(rule.type==="sixPlus")return {period:"MS",metric:"goals",operator:"gte",threshold:6};
+    if(rule.type==="total")return {period,metric:rule.key,operator:canonical,line:Number.isFinite(line)?line:null};
+    if(rule.type==="score")return {period,exactScore:canonical==="diger"?null:canonical,other:canonical==="diger"};
+    if(rule.type==="threeway")return {period,result:canonical};
+    if(rule.type==="doublechance")return {period,coveredResults:canonical==="1x"?["1","x"]:canonical==="x2"?["x","2"]:["1","2"]};
+    if(rule.type==="drawNoBet")return {period:"MS",result:canonical,drawRefund:true};
+    if(rule.type==="binary")return {period,value:canonical==="yes"};
+    if(rule.type==="oddEven")return {period,parity:canonical};
+    if(rule.type==="halfComparison")return {period:"MS",winningHalf:canonical};
+    if(rule.type==="firstGoal")return {period:"MS",firstGoal:canonical};
+    return {period,canonical};
+  }
   // Provider-independent market audit: unknown markets stay visible to diagnostics and are never guessed.
   function auditMarkets(markets,match){
     const rows=Array.isArray(markets)?markets:[];
@@ -286,6 +314,8 @@
       const normalized=rule?outcomes.map(outcome=>({
         sourceName:String(outcome?.name||outcome?.label||outcome?.selection||""),
         canonical:normalizeSelection(outcome?.name||outcome?.label||outcome?.selection,rule.type,match),
+        providerSelectionId:outcome?.providerSelectionId==null?null:String(outcome.providerSelectionId),
+        conditions:selectionConditions(rule,outcome?.name||outcome?.label||outcome?.selection,match,market),
         odds:Number(outcome?.odds??outcome?.price)||null
       })):[];
       const invalid=rule?normalized.filter(x=>!x.canonical):[];
@@ -409,5 +439,5 @@
     const meaning=selectionMeaning(rule,selection,match);
     return rule.meaning+(meaning?" Seçim anlamı: "+meaning+".":" Seçim tanınmadı; otomatik tahmin üretilmemeli.");
   }
-  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,canonicalPeriod,expectedPeriod,validateOutcomes,auditMarkets,explainMarket,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,selectionMeaning,description};
+  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,canonicalPeriod,expectedPeriod,selectionConditions,validateOutcomes,auditMarkets,explainMarket,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,selectionMeaning,description};
 });
