@@ -32,6 +32,57 @@ assert.ok(oddsMarketSource.includes("updatedAt: result.updatedAt || marketOddsDa
   "Gerçek oranların güncelleme zamanı V3 değer motoruna aktarılmalı.");
 assert.ok(oddsMarketSource.includes("updatedAt: entry.updatedAt || marketOddsData.updatedAt || null"),
   "Sağlayıcı pazarlarında güncel oran zaman damgası korunmalı.");
+const normalizeUiTeam = value => String(value || "").trim().toLocaleLowerCase("tr")
+  .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i")
+  .replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+const oddsContext = {
+  marketOddsData: {
+    updatedAt: "2026-12-04T10:00:00Z",
+    results: [
+      {
+        sourceProvider: "Nesine", match: "Barcelona - Atletico Madrid", league: "test",
+        updatedAt: "2026-12-04T09:00:00Z",
+        bookmakers: [{ name: "Nesine", key: "nesine", markets: [{
+          key: "nesine_market_100", name: "Toplam Gol", point: 2.5,
+          outcomes: [
+            { name: "Üst 2.5", price: 1.90, point: 2.5 },
+            { name: "Alt 2.5", price: 1.95, point: 2.5 }
+          ]
+        }] }]
+      },
+      {
+        sourceProvider: "iddaa", match: "Barcelona - Atletico Madrid", league: "test",
+        updatedAt: "2026-12-04T09:30:00Z",
+        bookmakers: [{ name: "iddaa.com", key: "iddaa", markets: [{
+          key: "iddaa_market_200", name: "Toplam Gol", point: 2.5,
+          outcomes: [
+            { name: "Over 2.5", price: 2.05, point: 2.5 },
+            { name: "Under 2.5", price: 1.80, point: 2.5 }
+          ]
+        }] }]
+      }
+    ]
+  },
+  normalizeTeam: normalizeUiTeam,
+  TahminselBetRules: require("./bet-market-rules.js")
+};
+vm.runInNewContext(oddsMarketSource, oddsContext);
+const consolidatedOdds = oddsContext.getOddsMarkets(
+  { home: "Barcelona", away: "Atletico Madrid", leagueSlug: "test" },
+  [{ name: "Model · Toplam Gol", outcomes: [
+    { name: "Üst 2.5", model_probability: 54 },
+    { name: "Alt 2.5", model_probability: 46 }
+  ] }]
+);
+assert.equal(consolidatedOdds.length, 1, "Aynı anlamdaki pazar farklı sağlayıcılarda tekrar kart oluşturmamalı.");
+assert.equal(consolidatedOdds[0].outcomes.length, 2, "Aynı seçeneğin sağlayıcı kopyaları tek seçeneğe indirilmeli.");
+assert.equal(consolidatedOdds[0].market_key, "alternate_totals", "Sağlayıcıya özgü anahtarlar ortak pazar anahtarına çözülmeli.");
+assert.equal(consolidatedOdds[0].outcomes.find(item => item.name === "Üst 2.5").odds, 2.05,
+  "Aynı seçenekte en yüksek doğrulanmış oran gösterilmeli; sağlayıcı oranları ortalanmamalı.");
+assert.equal(consolidatedOdds[0].outcomes.find(item => item.name === "Üst 2.5").bookmaker, "iddaa.com");
+assert.equal(consolidatedOdds[0].outcomes.find(item => item.name === "Alt 2.5").odds, 1.95);
+assert.equal(consolidatedOdds[0].outcomes.find(item => item.name === "Alt 2.5").bookmaker, "Nesine");
+assert.equal(consolidatedOdds[0].bookmaker, null, "Birleşik pazarda bookmaker seviyesinde tekrar etiketi bulunmamalı.");
 
 
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
