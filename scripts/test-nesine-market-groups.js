@@ -39,6 +39,8 @@ const resolvedMarkets = buildMarkets({
   }]
 }, index);
 assert.equal(resolvedMarkets[0].key, "nesine_market_603");
+assert.equal(resolvedMarkets[0].providerMarketId, "603");
+assert.equal(resolvedMarkets[0].outcomes[0].providerSelectionId, 1);
 assert.equal(resolvedMarkets[0].name, "Maç Sonucu",
   "MST eşleşmezse MTID üzerinden doğru pazar adı bulunmalı.");
 
@@ -94,6 +96,8 @@ assert.equal(cardMarket[0].point, 2.5, "Kart puan çizgisi pazar adından ayrı 
 const builtMarkets = buildMarkets({
   MA: [{ MST: 91, MN: "Nesine Pazarı 91", OCA: [{ N: 1, ON: "1", O: "1.75" }] }]
 }, index);
+assert.equal(builtMarkets[0].providerMarketId, "91");
+assert.equal(builtMarkets[0].outcomes[0].providerSelectionId, 1);
 assert.equal(builtMarkets[0].name, "Maç Sonucu",
   "Yeni kaydedilen Nesine pazarları da genel etiket yerine gerçek adı kullanmalıdır.");
 
