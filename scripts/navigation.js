@@ -98,7 +98,9 @@
     rows.forEach(match=>{
       const country=String(match.country||match.countryName||getMatchCountry(match)||"Ülke bilgisi doğrulanıyor").trim();
       const league=String(match.leagueName||match.competition||getLeague(match)||match.league||match.leagueSlug||"Lig adı doğrulanıyor").trim();
-      const key=String(match.leagueSlug||"").trim()||country+"|"+league;
+      // Aynı ülke ve lig adı, sağlayıcıların farklı slug'ları olsa da tek başlıkta birleşir.
+      const leagueGroupPart=value=>String(value||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim().replace(/\\s+/g," ");
+      const key=leagueGroupPart(country)+"|"+leagueGroupPart(league);
       if(!groups.has(key))groups.set(key,{country,league,matches:[]});
       groups.get(key).matches.push(match);
     });
