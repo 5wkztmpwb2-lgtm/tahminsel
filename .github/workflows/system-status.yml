@@ -2,12 +2,6 @@ name: Tahminsel Sistem Durumu Güncellemesi
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "data/system-status.json"
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_run:
     workflows: ["Tahminsel Otomatik Veri Güncelleme"]
     types: [completed]
@@ -17,8 +11,9 @@ permissions:
   actions: read
   contents: write
 
+# Sistem durumu, veri hattı commitini tamamladıktan sonra aynı yazma kuyruğunda kaydedilir.
 concurrency:
-  group: tahminsel-system-status
+  group: tahminsel-data-write-pipeline
   cancel-in-progress: false
 
 jobs:
