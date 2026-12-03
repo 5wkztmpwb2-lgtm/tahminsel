@@ -195,7 +195,13 @@ function applyFixtures(args){
    const archiveIndex=archived.findIndex(item=>String(item.mackolikId||"")===String(source.mackolikId)||String(item.id||"")==="mackolik-"+String(source.mackolikId)||sameFixture(item,normalized));
    const halfTimeScore=source.halfTimeHomeScore===null||source.halfTimeAwayScore===null?null:{home:source.halfTimeHomeScore,away:source.halfTimeAwayScore,source:"Maçkolik"};
    const archiveRecord={id:"mackolik-"+source.mackolikId,eventId:null,mackolikId:source.mackolikId,mackolikUrl:source.mackolikUrl,sourceProvider:"Maçkolik",sourceProviders:["Maçkolik"],fixtureSource:"Maçkolik",league:normalized.league,country:league.country,leagueName:league.name,leagueSlug:league.slug,home:source.home,away:source.away,date:source.date,status:"FT",completed:true,homeScore:source.homeScore,awayScore:source.awayScore,winner:source.winner,halfTimeScore,statistics:{available:false,statisticsStatus:"missing",source:null,teamStatistics:[],playerStatistics:[],playerEvents:[]}};
-   if(archiveIndex>=0)archived[archiveIndex]={...archived[archiveIndex],...archiveRecord,statistics:archived[archiveIndex].statistics||archiveRecord.statistics};
+   if(archiveIndex>=0){
+    const previous=archived[archiveIndex];
+    archived[archiveIndex]={...previous,...archiveRecord,
+     sourceProviders:[...new Set([...(previous.sourceProviders||[]),previous.sourceProvider,...(archiveRecord.sourceProviders||[]),archiveRecord.sourceProvider].filter(Boolean))],
+     statistics:previous.statistics||archiveRecord.statistics
+    };
+   }
    else{archived.push(archiveRecord);archivedAdded++;}
    const publicIndex=publicRows.findIndex(item=>String(item.mackolikId||"")===String(source.mackolikId)||String(item.id||"")==="mackolik-"+String(source.mackolikId)||sameFixture(item,normalized));
    const publicRecord={id:archiveRecord.id,eventId:null,mackolikId:source.mackolikId,league:normalized.league,country:league.country,leagueName:league.name,leagueSlug:league.slug,home:source.home,away:source.away,date:source.date,completed:true,homeScore:source.homeScore,awayScore:source.awayScore,halfTimeScore,sourceProvider:"Maçkolik"};
