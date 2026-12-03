@@ -451,7 +451,7 @@ assert.match(html, /MODEL TERCİHİ|DEĞER ADAYI/, "V3 her pazar tercihini değe
 assert.match(html, /const botDecisionGroups = TahminselPredictionV3UI\.buildDecisionGroups\(v3Result\)/, "Bot tercihleri V3 motorunun pazar kategorilerine göre oluşturulmalı.");
 assert.match(html, /fixtureCount/, "Canlı üst panel maç sayacı bulunamadı.");
 assert.match(html, /UPCOMING_FIXTURE_DAYS \* 24 \* 60 \* 60 \* 1000/, "Yaklaşan maç penceresi 30 gün olmalı.");
-assert.match(html, /const averageBook =/, "Oranlar tek ortak piyasa oranına indirgenmiyor.");
+assert.match(html, /const bestOddsBook =/, "Sağlayıcı oranları tek en iyi oran grubunda birleştirilmeli.");
 assert.match(html, /visibleSelectionName/, "Oyuncu bahislerinde oyuncu adı görünür olmalı.");
 assert.match(html, /const visibleSelectionName = selectionName/, "Türkçe bahis seçimi görüntüleme değişkenine aktarılmıyor.");
 assert.match(html, /name: visibleSelectionName,/, "Türkçe bahis seçimi ekrana aktarılmıyor.");
