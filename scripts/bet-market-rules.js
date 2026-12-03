@@ -289,6 +289,7 @@
         odds:Number(outcome?.odds??outcome?.price)||null
       })):[];
       const invalid=rule?normalized.filter(x=>!x.canonical):[];
+      const outcomeSetValid=rule?validateOutcomes(rule,outcomes.map(outcome=>({name:outcome?.name||outcome?.label||outcome?.selection||""})),match):false;
       const suppliedPeriod=market?.period ?? market?.periodName ?? market?.period_name ?? null;
       const canonicalSuppliedPeriod=canonicalPeriod(suppliedPeriod);
       const requiredPeriod=expectedPeriod(rule);
@@ -308,7 +309,8 @@
         periodUnknown,
         outcomeCount:outcomes.length,
         invalidOutcomeCount:invalid.length,
-        valid:!!rule&&outcomes.length>0&&invalid.length===0&&!periodMismatch&&!periodUnknown
+        outcomeSetValid,
+        valid:!!rule&&outcomes.length>0&&invalid.length===0&&outcomeSetValid&&!periodMismatch&&!periodUnknown
       };
       (rule?recognized:unrecognized).push({...row,normalizedOutcomes:normalized});
     }
@@ -327,6 +329,8 @@
     const unique=new Set(values);
     if(rule.type==="threeway")return rows.length===3&&unique.size===3&&["1","x","2"].every(value=>unique.has(value));
     if(rule.type==="doublechance")return rows.length===3&&unique.size===3&&["1x","12","x2"].every(value=>unique.has(value));
+    if(rule.type==="drawNoBet")return rows.length===2&&unique.size===2&&["1","2"].every(value=>unique.has(value));
+    if(rule.type==="sixPlus")return rows.length===1&&unique.size===1&&unique.has("6plus");
     if(rule.type==="combo")return rows.length===9&&unique.size===9&&["11","1x","12","x1","xx","x2","21","2x","22"].every(value=>unique.has(value));
     if(rule.type==="binary")return rows.length===2&&unique.size===2&&unique.has("yes")&&unique.has("no");
     if(rule.type==="total")return rows.length===2&&unique.size===2&&unique.has("over")&&unique.has("under");
