@@ -264,9 +264,9 @@
   function canonicalPeriod(value){
     const period=normalize(value);
     if(!period)return null;
-    if(/^(iy|1y|1 yari|ilk yari|first half|1st half|1h|h1|half 1)$/.test(period))return "IY";
+    if(/^(iy|1y|1 yari|ilk yari|first half|1st half|1h|h1|ht|half time|half 1)$/.test(period))return "IY";
     if(/^(2y|2 yari|ikinci yari|second half|2nd half|2h|h2|half 2)$/.test(period))return "2Y";
-    if(/^(ms|mac sonu|mac sonu normal sure|full time|fulltime|match)$/.test(period))return "MS";
+    if(/^(ms|mac sonu|mac sonu normal sure|full time|fulltime|ft|ft90|match)$/.test(period))return "MS";
     return null;
   }
   function expectedPeriod(rule){
