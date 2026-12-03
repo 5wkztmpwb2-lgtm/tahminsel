@@ -37,6 +37,7 @@ console.log("bet-market-rules regression tests: PASS");
 
 for (const [selection, expected] of [
   ["İY 2 & KG Var", "2_yes"],
+  ["İY 2 ve VAR", "2_yes"],
   ["HT 2 & BTTS Yes", "2_yes"],
   ["İlk Yarı 1 + KG Yok", "1_no"],
   ["1st Half X & BTTS No", "x_no"]
