@@ -580,11 +580,11 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .bot-search-input:focus{border-color:rgba(231,199,121,.7);box-shadow:0 0 0 2px rgba(231,199,121,.1)}
 .bot-search-input::placeholder{color:#8295aa}
 .bot-search-clear{min-height:42px;padding:0 13px;border:1px solid rgba(149,177,211,.2);border-radius:10px;background:rgba(149,177,211,.08);color:#bdcad9;font-size:10px;font-weight:800;cursor:pointer}
-.bot-league-group{display:block;width:100%;margin:0 0 14px;padding:12px;border:1px solid rgba(117,169,255,.28);border-left:3px solid #d7b66e;border-radius:11px;background:rgba(4,12,21,.38)}
+.bot-league-group{margin:0 0 12px;padding:10px;border:1px solid rgba(117,169,255,.14);border-radius:11px;background:rgba(4,12,21,.25)}
 .bot-league-group:last-child{margin-bottom:0}
 .bot-league-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 9px;padding:2px 2px 8px;border-bottom:1px solid rgba(149,177,211,.12)}
-.bot-league-head strong{font-size:12px;letter-spacing:.55px;color:#f0d28b;font-weight:900}
-.bot-league-head span{font-size:10px;color:#c3d1e3;white-space:nowrap;font-weight:800}
+.bot-league-head strong{font-size:10px;letter-spacing:.4px;color:#a9c5ec}
+.bot-league-head span{font-size:9px;color:#91a4bd;white-space:nowrap}
 .bot-league-group .match-list{padding:0}
 .bot-search-empty,.bot-search-no-results{margin-top:10px}
 .bot-search-empty[hidden],.bot-search-no-results[hidden],.bot-league-group[hidden],.bot-match-section[hidden],.bot-match-card[hidden]{display:none!important}
@@ -906,7 +906,7 @@ function isVisibleInMainMatchList(match) {
   // havuzunda kalabilir; ancak kullanıcıya hatalı lig olarak sunulmaz.
   if (!match || !LEAGUE_META[String(match.leagueSlug || "")]) return false;
   return isRecentlyCompleted(match) ||
-    (!isArchivedMatch(match) && !isMatchCompleted(match) && isWithinUpcomingWindow(match));
+    (!isArchivedMatch(match) && !isMatchCompleted(match) && isWithinUpcomingWindow(match) && match.nesineOddsOpen === true);
 }
 
 function getLeague(match) {
@@ -2783,7 +2783,7 @@ function renderMatches() {
       <b>${upcoming.length} MAÇ</b>
     </div>
     ${sortedLeagues.length ? sortedLeagues.map(group => `
-      <details class="upcoming-league">
+      <details class="upcoming-league" open>
         <summary>
           <span>${countryFlag(group.country)} ${safe(group.name)} <small>${safe(group.country)}</small></span>
           <b>${group.matches.length} MAÇ</b>
