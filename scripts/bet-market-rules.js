@@ -200,6 +200,19 @@
     if(/ilk yari dogru skor|1\. yari dogru skor/.test(name))return DEFINITIONS.find(x=>x.key==="correct_score_h1");
     if(/ikinci yari mac sonucu|2\.y sonucu|2\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
     if(/ilk yari mac sonucu|1\.y sonucu|1\. yari sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
+    // When the provider supplies a generic market key/name plus an explicit period,
+    // the period metadata is authoritative and must resolve the correct half.
+    const suppliedPeriod=canonicalPeriod(market?.period ?? market?.periodName ?? market?.period_name);
+    if(suppliedPeriod==="IY"){
+      if(["h2h_3_way","h2h_3_way_h1"].includes(key)||/^(mac sonucu|1x2|full time result)$/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h1");
+      if(["btts","btts_h1"].includes(key)||/^(karsilikli gol|kg|both teams to score)$/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
+      if(["totals","alternate_totals","totals_h1","alternate_totals_h1"].includes(key)||/^(toplam gol|alternatif toplam gol|alt ust|over under)$/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h1");
+    }
+    if(suppliedPeriod==="2Y"){
+      if(["h2h_3_way","h2h_3_way_h2"].includes(key)||/^(mac sonucu|1x2|full time result)$/.test(name))return DEFINITIONS.find(x=>x.key==="h2h_3_way_h2");
+      if(["btts","btts_h2"].includes(key)||/^(karsilikli gol|kg|both teams to score)$/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
+      if(["totals","alternate_totals","totals_h2","alternate_totals_h2"].includes(key)||/^(toplam gol|alternatif toplam gol|alt ust|over under)$/.test(name))return DEFINITIONS.find(x=>x.key==="totals_h2");
+    }
     if(/ilk yari karsilikli gol|ilk yari kg|1\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h1");
     if(/ikinci yari karsilikli gol|ikinci yari kg|2\. yari karsilikli gol/.test(name))return DEFINITIONS.find(x=>x.key==="btts_h2");
     if(/ilk yari gol var 1|first half goal.*home|first half home goal/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
