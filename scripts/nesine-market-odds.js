@@ -634,7 +634,7 @@ async function main() {
   fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");
   fs.writeFileSync(ODDS_PATH, JSON.stringify(odds, null, 2) + "\n");
   const openFixtures = buildNesineOpenFixtures(odds.results);
-  fs.writeFileSync(path.join(ROOT, "nesine-open-fixtures.json"), JSON.stringify({
+  fs.writeFileSync(path.join(ROOT, "data", "nesine-open-fixtures.json"), JSON.stringify({
     version: 1,
     updated_at: new Date().toISOString(),
     fixtures_count: openFixtures.length,
