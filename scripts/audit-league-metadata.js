@@ -125,6 +125,12 @@ function audit(latestData, leagueData, now = Date.now()) {
       : /myanmar|ispe|shan utd/.test(sourceHint) ? "Myanmar"
       : /lubnan|lebanon|al ansar|jwaaya/.test(sourceHint) ? "Lübnan"
       : /irak|iraq|al jawiya|zakho/.test(sourceHint) ? "Irak"
+      : /tanzanya|tanzania|tabora utd|polisi tanzania|mbeya city|pamba sc/.test(sourceHint) ? "Tanzanya"
+      : /botsvana|botswana|township rollers|tonota|prisons xi/.test(sourceHint) ? "Botsvana"
+      : /malezya|malaysia|k red warrior|n sembilan|penang fa|imigresen|melaka|selangor fa|brunei dpmm/.test(sourceHint) ? "Malezya"
+      : /karadag|montenegro|fk jezero|otrant olympic/.test(sourceHint) ? "Karadağ"
+      : /malta|birzebbuga|balzan|marsaxlokk|valletta/.test(sourceHint) ? "Malta"
+      : /bahreyn|bahrain|al khalidiyah|malkiya|manama club|east riffa|al muharraq|aali|al rifaa|al hidd/.test(sourceHint) ? "Bahreyn"
       : null;
     const rawCountry = meta?.country || match.country || match.countryName || expectedCountry;
     const actualCountry = /^futbol[- ]genel$/i.test(String(rawCountry || "").trim())
