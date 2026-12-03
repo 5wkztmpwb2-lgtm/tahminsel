@@ -78,7 +78,7 @@
       const picks=picksForMatch(match);
       const picksHtml=picks.length?'<div class="match-prediction">'+picks.map(row=>safe(row.market)+': <b>'+safe(row.selection)+'</b>').join(' · ')+'</div>':'';
       const searchable=[match.home,match.away,getLeague(match),getMatchCountry(match)].join(" ");
-      return '<button type="button" class="match bot-match-card" data-match-id="'+safe(match.id)+'" data-search="'+safe(searchable)+'" onclick="window.selectMatch(this.getAttribute(\\'data-match-id\\'))"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
+      return '<button type="button" class="match bot-match-card" data-match-id="'+safe(match.id)+'" data-search="'+safe(searchable)+'" onclick="window.selectMatch(this.dataset.matchId)"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
     }).join("");
   }
   function matchTimestamp(match){
