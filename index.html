@@ -2045,7 +2045,7 @@ function getOddsMarkets(match, modelMarkets) {
             entry.updatedAt = incomingUpdatedAt;
           }
           const price = Number(sourceOutcome.price);
-          if (Number.isFinite(price) && price > 1 && !entry.prices.has(bookKey)) {
+          if (Number.isFinite(price) && price > 1 && (!entry.prices.has(bookKey) || price > entry.prices.get(bookKey))) {
             entry.prices.set(bookKey, price);
           }
         }
