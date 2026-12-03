@@ -165,23 +165,36 @@ function baseline(rows, def) {
   const eligible = rows.filter(def.valid);
   if (!eligible.length) return null;
   if (def.outcomes.length === 1) {
-    return [eligible.filter(row => def.truth(row) === 1).length / eligible.length];
+    return [eligible.filter(row => Number(def.truth(row)) === 1).length / eligible.length];
   }
   if (def.outcomes.length === 2) {
-    const yes = eligible.filter(row => def.truth(row) === true).length / eligible.length;
+    // Binary targets may be represented as booleans or numeric 0/1.
+    const yes = eligible.filter(row => def.truth(row) === true || Number(def.truth(row)) === 1).length / eligible.length;
     return [yes, 1 - yes];
   }
   const counts = Array(def.outcomes.length).fill(0);
-  eligible.forEach(row => { const value = def.truth(row); if (Number.isInteger(value) && value >= 0) counts[value]++; });
+  eligible.forEach(row => { const value = def.truth(row); if (Number.isInteger(value) && value >= 0 && value < counts.length) counts[value]++; });
   const total = counts.reduce((a, b) => a + b, 0);
   return total ? counts.map(v => v / total) : null;
 }
 function brier(probabilities, truth) {
   if (!probabilities || probabilities.some(p => !Number.isFinite(p))) return null;
-  if (probabilities.length === 1) return (probabilities[0] - truth) ** 2;
-  if (probabilities.length === 2) return (probabilities[0] - (truth ? 1 : 0)) ** 2;
-  return probabilities.reduce((sum, p, i) => sum + (p - (i === truth ? 1 : 0)) ** 2, 0);
+  if (probabilities.length === 1) return (probabilities[0] - Number(truth)) ** 2;
+  const observedIndex = probabilities.length === 2
+    ? ((truth === true || Number(truth) === 1) ? 0 : 1)
+    : truth;
+  return probabilities.reduce((sum, p, i) => sum + (p - (i === observedIndex ? 1 : 0)) ** 2, 0);
 }
+assert.deepEqual(
+  baseline([{ result: 1 }, { result: 0 }, { result: 1 }, { result: 0 }], {
+    outcomes: ["Var", "Yok"], valid: () => true, truth: row => row.result
+  }),
+  [0.5, 0.5],
+  "Binary numeric 0/1 outcomes must be counted by the league baseline."
+);
+assert.equal(brier([0.8, 0.2], 1), 0.08,
+  "Two-outcome Brier score must include both outcome probabilities.");
+
 function readProbabilities(result, def) {
   const market = result.tabs.flatMap(tab => tab.markets).find(item => item.marketKey === def.market.market_key);
   if (!market) return null;
