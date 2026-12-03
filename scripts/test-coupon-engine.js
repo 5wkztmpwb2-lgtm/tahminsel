@@ -40,6 +40,10 @@ assert.match(performanceSource,/sideMatches/);
 assert.match(performanceSource,/archiveHistoryByLeague/,"Arşiv geçmişi lig bazında indekslenmeli; her maç için tüm arşiv tekrar taranmamalı.");
 assert.match(performanceSource,/Number\(row\.point\) === 0\.5/);
 assert.match(performanceSource,/modelType === "iyms"/);
+assert.match(performanceSource,/sameTeam\(home,match\.home\)/,"Sağlayıcı takım adı ekleri gerçek oran eşleşmesini engellememeli.");
+assert.match(performanceSource,/equivalentSelection\(modelType, modelPick\.selection, row\.selection, row\.point\)/,
+  "V3 +6 gol tercihi gerçek 5.5 üst oranına bağlanmalı.");
+
 assert.match(performanceSource,/Number\(row\.point\) === 0/);
 assert.match(performanceSource,/isBothHalvesBtts/);
 assert.match(performanceSource,/bothHalvesVarVar/,"Her iki yarı KG pazarında Var/Var olasılığı ayrı aday olarak değerlendirilmelidir.");
