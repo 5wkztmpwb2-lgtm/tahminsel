@@ -30,7 +30,7 @@ function ageStatus(stamp, maxAgeHours, now) {
 
 function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   const freshness = [
-    { id: "fixtures", label: "Fikstür ve maç arşivi", updatedAt: data.latest?.updated_at || data.latest?.generatedAt || null, maxAgeHours: 12 },
+    { id: "fixtures", label: "Fikstür ve maç arşivi", updatedAt: data.latest?.updated_at || data.latest?.generatedAt || null, maxAgeHours: 0.5 },
     { id: "odds", label: "Gerçek bahis oranları", updatedAt: data.odds?.updatedAt || data.odds?.generatedAt || null, maxAgeHours: 2 },
     { id: "bot", label: "Bot tahmin ve başarı verisi", updatedAt: data.performance?.generatedAt || null, maxAgeHours: 2 },
     { id: "coupons", label: "Sistem kupon havuzu", updatedAt: data.coupons?.generatedAt || null, maxAgeHours: 26 },
