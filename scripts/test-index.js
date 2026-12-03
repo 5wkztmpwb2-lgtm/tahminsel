@@ -126,6 +126,7 @@ const comboOdds = oddsContext.getOddsMarkets(
 );
 assert.equal(comboOdds.length, 1, "İY sonucu + KG pazarı sağlayıcılar arasında tek kartta birleşmeli.");
 assert.equal(comboOdds[0].market_key, "first_half_result_btts");
+console.log("COMBO_DEBUG", JSON.stringify(comboOdds[0]));
 assert.deepEqual(comboOdds[0].outcomes.map(item => item.name).sort(), comboNames.slice().sort(),
   "İngilizce Yes/No seçimleri Türkçe 1/X/2 Var/Yok biçimine çevrilmeli.");
 assert.equal(comboOdds[0].outcomes.find(item => item.name === "1 Var").odds, 2.2);
