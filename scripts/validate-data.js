@@ -54,6 +54,7 @@ function validateDataDir(directory) {
   const summary = parsed.get("bot-performance-summary.json");
   const coupons = parsed.get("coupons.json");
   const systemStatus = parsed.get("system-status.json");
+  const providerHealth = parsed.get("provider-health.json");
 
   if (latest) {
     if (!Array.isArray(latest.matches)) errors.push("latest.json içinde matches dizisi bulunamadı.");
@@ -80,6 +81,17 @@ function validateDataDir(directory) {
   if (summary && typeof summary !== "object") errors.push("bot-performance-summary.json nesnesi geçersiz.");
   if (coupons && (!Array.isArray(coupons.coupons) || !Array.isArray(coupons.archive))) errors.push("coupons.json coupons/archive dizileri geçersiz.");
   if (systemStatus && typeof systemStatus !== "object") errors.push("system-status.json nesnesi geçersiz.");
+  if (providerHealth) {
+    if (!providerHealth.providers || typeof providerHealth.providers !== "object" || Array.isArray(providerHealth.providers)) {
+      errors.push("provider-health.json providers nesnesi geçersiz.");
+    } else {
+      for (const [provider, item] of Object.entries(providerHealth.providers)) {
+        if (!item || !["success", "warning", "unknown"].includes(item.status)) {
+          errors.push("Geçersiz sağlayıcı sağlık durumu: " + provider);
+        }
+      }
+    }
+  }
 
   if (archive && Array.isArray(archive.matches)) {
     const keys = archive.matches.map(match =>
@@ -95,6 +107,7 @@ function validateDataDir(directory) {
     latestMatches: Array.isArray(latest?.matches) ? latest.matches.length : 0,
     archiveMatches: Array.isArray(archive?.matches) ? archive.matches.length : 0,
     oddsRecords: Array.isArray(odds?.results) ? odds.results.length : 0,
+    providers: providerHealth?.providers ? Object.fromEntries(Object.entries(providerHealth.providers).map(([key, value]) => [key, value.status])) : {},
     leagues: Array.isArray(leagues?.leagues) ? leagues.leagues.length : 0,
     errors,
     warnings
