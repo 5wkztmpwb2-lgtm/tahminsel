@@ -360,7 +360,7 @@ const report = {
   engineVersion: Engine.VERSION,
   generatedAt: new Date().toISOString(),
   source: "data/latest.json -> stats_history",
-  methodology: "Chronological walk-forward. For each target match, only earlier calendar dates in the same league are passed to V3. Same-day and future rows are excluded because the source has date-only timestamps.",
+  methodology: "Chronological walk-forward. For each target match, only earlier calendar dates in the same league are passed to V3. Same-day and future rows are excluded because the source has date-only timestamps. Includes outcome-level probability calibration bins for every market outcome.",
   sourceLeagues: Object.keys(leagueHistory).length,
   sourceRows: Object.values(leagueHistory).reduce((sum, rows) => sum + rows.length, 0),
   dataQuality: (() => {
