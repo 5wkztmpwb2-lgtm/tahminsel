@@ -54,6 +54,7 @@ jobs:
         run: node scripts/update-data.js
       - name: Maçkolik ana fikstür ve yakın geçmiş kaynağını dene
         run: node scripts/mackolik-fixtures.js
+        continue-on-error: true
       - name: BSD alternatif fikstürlerini birleştir
         run: node scripts/merge-bsd-fixtures.js
         continue-on-error: true
