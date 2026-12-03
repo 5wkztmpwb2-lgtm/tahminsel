@@ -2352,6 +2352,7 @@ function getOddsMarkets(match, modelMarkets) {
           source: "En iyi doğrulanmış oran" + (sourceNames ? " · " + sourceNames : ""),
           bookmaker: null,
           market_key: canonicalMarketKey,
+          period: realMarket.period || null,
           sourceProvider: "",
           marketOddsFallback: !modelMarket,
           model_name: modelName,
