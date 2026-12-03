@@ -139,6 +139,17 @@
       return;
     }
     const all=getMatches();
+    (nesineFixturesData.fixtures||[]).forEach(fixture=>{
+      const kickoff=Date.parse(fixture.kickoff||"");
+      const exists=all.some(match=>searchText(match.home)===searchText(fixture.home)&&
+        searchText(match.away)===searchText(fixture.away)&&Math.abs(matchTimestamp(match)-kickoff)<=4*60*60*1000);
+      if(exists||!fixture.home||!fixture.away||!Number.isFinite(kickoff))return;
+      const stableId="nesine-"+String(fixture.eventId||[fixture.home,fixture.away,fixture.kickoff].join("-")).replace(/[^a-zA-Z0-9_-]/g,"-");
+      all.push({id:stableId,eventId:fixture.eventId||null,leagueSlug:fixture.leagueSlug||fixture.league||"nesine-open",
+        leagueName:fixture.leagueName||fixture.competition||"Nesine’de açılan maç",
+        country:fixture.country||"Uluslararası",home:fixture.home,away:fixture.away,date:fixture.kickoff,
+        status:"scheduled",completed:false,fixtureSource:"Nesine",sourceProvider:"Nesine",sourceProviders:["Nesine"],oddsProviders:["Nesine"]});
+    });
     const live=sortMatchesByDate(all.filter(liveMatch));
     const upcoming=sortMatchesByDate(all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)&&hasNesineOdds(match)));
     $("rightTitle").textContent="TAHMİN BOTU";
