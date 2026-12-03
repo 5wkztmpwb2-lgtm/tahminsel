@@ -4,7 +4,7 @@ const catalog=require("./bet-market-catalog-v2.js");
 const audit=catalog.audit();
 assert.ok(audit.count>500,"catalog should cover a broad market set");
 assert.equal(audit.count,audit.uniqueIds,"market IDs must be unique");
-assert.deepEqual(audit.periods.sort(),["2Y","IY","IY/MS","MS"].sort());
+assert.deepEqual(audit.periods.sort(),["2Y","IY","İY/MS","MS"].sort());
 const htft=catalog.getMarketsForMatch(null,"İlk Yarı / Maç Sonucu","İY/MS");
 assert.equal(htft.length,9);
 assert.deepEqual(new Set(htft.map(x=>x.selection)),new Set(["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"]));
