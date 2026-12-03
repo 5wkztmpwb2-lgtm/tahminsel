@@ -2032,6 +2032,8 @@ function getOddsMarkets(match, modelMarkets) {
           ].join("|");
           if (!aggregate.has(key)) aggregate.set(key, {
             provider, bookmaker, marketKey: sourceMarket.key,
+            providerMarketId: sourceMarket.providerMarketId ?? null,
+            providerSelectionId: sourceOutcome.providerSelectionId ?? null,
             marketIdentity: distinctMarketName, marketName, period,
             point, description: sourceOutcome.description || null,
             name: sourceOutcome.name,
@@ -2064,11 +2066,12 @@ function getOddsMarkets(match, modelMarkets) {
     const identity = [canonicalKey, marketIdentity, canonicalPeriod].join("|");
     if (!providerMarkets.has(identity)) providerMarkets.set(identity, {
       key: canonicalKey, name: entry.marketName, period: canonicalPeriod || null,
-      sourceProviders: new Set(), updatedAt: entry.updatedAt || marketOddsData.updatedAt || null,
+      sourceProviders: new Set(), providerMarketIds: new Set(), updatedAt: entry.updatedAt || marketOddsData.updatedAt || null,
       outcomes: []
     });
     const targetMarket = providerMarkets.get(identity);
     targetMarket.sourceProviders.add(entry.provider);
+    if (entry.providerMarketId != null) targetMarket.providerMarketIds.add(String(entry.providerMarketId));
     if (entry.updatedAt && (!targetMarket.updatedAt ||
         Date.parse(entry.updatedAt) > Date.parse(targetMarket.updatedAt))) {
       targetMarket.updatedAt = entry.updatedAt;
@@ -2078,7 +2081,8 @@ function getOddsMarkets(match, modelMarkets) {
       name: entry.name,
       price: prices.length ? Math.max(...prices) : null,
       point: entry.point, description: entry.description,
-      bookmaker: entry.bookmaker, sourceProvider: entry.provider
+      bookmaker: entry.bookmaker, sourceProvider: entry.provider,
+      providerMarketId: entry.providerMarketId, providerSelectionId: entry.providerSelectionId
     });
   }
   const bestOddsBook = {
@@ -2325,7 +2329,18 @@ function getOddsMarkets(match, modelMarkets) {
             point,
             description: real.description || null,
             bookmaker: real.bookmaker || null,
-            sourceProvider: real.sourceProvider || null
+            sourceProvider: real.sourceProvider || null,
+            providerMarketId: real.providerMarketId == null ? null : String(real.providerMarketId),
+            providerSelectionId: real.providerSelectionId == null ? null : String(real.providerSelectionId),
+            providerMarketIds: real.providerMarketId == null ? [] : [String(real.providerMarketId)],
+            providerSelectionIds: real.providerSelectionId == null ? [] : [String(real.providerSelectionId)],
+            sources: [{
+              sourceProvider: real.sourceProvider || null,
+              bookmaker: real.bookmaker || null,
+              providerMarketId: real.providerMarketId == null ? null : String(real.providerMarketId),
+              providerSelectionId: real.providerSelectionId == null ? null : String(real.providerSelectionId),
+              odds: real.price
+            }]
           };
           const previous = bestOutcomes.get(selectionKey);
           const priceOf = value => Number.isFinite(Number(value)) && Number(value) > 1 ? Number(value) : -Infinity;
@@ -2335,10 +2350,14 @@ function getOddsMarkets(match, modelMarkets) {
             (priceOf(candidate.odds) === priceOf(previous.odds) &&
               priority(candidate.sourceProvider) < priority(previous.sourceProvider));
           if (shouldReplace) {
-            candidate.sources = [...new Set([...(previous?.sources || []), candidate.sourceProvider].filter(Boolean))];
+            candidate.sources = [...(previous?.sources || []), ...candidate.sources];
+            candidate.providerMarketIds = [...new Set([...(previous?.providerMarketIds || []), ...candidate.providerMarketIds])];
+            candidate.providerSelectionIds = [...new Set([...(previous?.providerSelectionIds || []), ...candidate.providerSelectionIds])];
             bestOutcomes.set(selectionKey, candidate);
-          } else if (candidate.sourceProvider && !previous.sources?.includes(candidate.sourceProvider)) {
-            previous.sources = [...(previous.sources || []), candidate.sourceProvider];
+          } else {
+            previous.sources = [...(previous.sources || []), ...candidate.sources];
+            previous.providerMarketIds = [...new Set([...(previous.providerMarketIds || []), ...candidate.providerMarketIds])];
+            previous.providerSelectionIds = [...new Set([...(previous.providerSelectionIds || []), ...candidate.providerSelectionIds])];
           }
         }
         const displayedOutcomes = [...bestOutcomes.values()];
@@ -2354,6 +2373,9 @@ function getOddsMarkets(match, modelMarkets) {
           market_key: canonicalMarketKey,
           period: realMarket.period || null,
           sourceProvider: "",
+          sourceProviders: [...(realMarket.sourceProviders || [])],
+          providerMarketId: null,
+          providerMarketIds: [...(realMarket.providerMarketIds || [])],
           marketOddsFallback: !modelMarket,
           model_name: modelName,
           point,
