@@ -325,7 +325,7 @@ assert.match(html, /function getLeagueCountryFromName\(value\)/, "Kaynak lig ad�
 assert.match(html, /Lig adı doğrulanıyor/, "Bilinmeyen ligler 'Diğer' diye etiketlenmemeli; doğrulama durumu gösterilmeli.");
 assert.match(html, /function getLeague\(match\)[\s\S]*LEAGUE_META\[match\?\.leagueSlug\]/, "Sayısal lig adları merkezi lig kataloğundaki gerçek adla değiştirilmeli.");
 assert.match(html, /BAHİS KATEGORİLERİ/, "Bahis kategorileri seçeneklerden önce gösterilmeli.");
-assert.match(html, /priorityCategories = \["Tümü", "İY\/MS", "Gol", "KG", "Skor", "Oyuncu", "Takım"/, "İY/MS, Gol, KG, skor, oyuncu ve takım filtreleri bulunmalı.");
+assert.match(html, /priorityCategories = \["Tümü", "Gol", "KG", "İY\/MS", "Korner", "Kart", "Şut", "Taç", "Faul", "Ofsayt"/, "Gol, KG, İY/MS, korner, kart, şut ve diğer temel bahis kategorileri öncelikli sırada bulunmalı.");
 assert.match(html, /filteredBotGroups/, "Bot tercihleri aktif bahis kategorisine göre gruplanmalı.");
 assert.match(html, /function isArchivedMatch\(match\)/, "Arşivlenmiş maçlar ana ekrandan ayrıca dışlanmalı.");
 assert.match(html, /!isArchivedMatch\(match\) && !isMatchCompleted\(match\) && isWithinUpcomingWindow\(match\)/, "24 saatlik inceleme süresi biten maçlar ana listeden çıkarılmalı; arşiv verisi korunmalı.");
