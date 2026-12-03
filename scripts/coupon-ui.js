@@ -248,7 +248,7 @@
     $("rightTitle").textContent = "KUPON MERKEZİ";
     let html = '<section class="detail"><button class="back" onclick="closeCoupons()">← Maçlara dön</button>';
     html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kupon Yap düğmesi, V3 analizlerinden yalnızca İY/MS, Her İki Yarı KG Var ve +6 Gol seçimlerini kullanarak bugün bulabildiği uygun maçları (en fazla 10) tek bir simülasyon kuponuna ekler. 1 maç bulursa 1, 2 bulursa 2 maçlık kupon oluşturur. Kupon otomatik oynanmış sayılır; sonuçlar maçlar tamamlandıkça izlenir.</div>';
-    html += '<div class="main-view-actions"><button type="button" onclick="TahminselCouponUI.create()" ' + (creatingCoupon?'disabled':'') + '>' + (creatingCoupon?'V3 ANALİZLERİ KONTROL EDİLİYOR...':'KUPON YAP · EN FAZLA 10 MAÇ') + '</button></div>';
+    html += '<div class="main-view-actions"><button class="coupon-create-cta" type="button" onclick="TahminselCouponUI.create()" ' + (creatingCoupon?'disabled':'') + '>' + (creatingCoupon?'V3 ANALİZLERİ KONTROL EDİLİYOR...':'KUPON YAP · EN FAZLA 10 MAÇ') + '</button></div>';
     html += '<div class="coupon-summary">';
     html += '<div class="coupon-stat"><small>HAZIR KUPON</small><strong>'+ready.length+'</strong></div>';
     html += '<div class="coupon-stat"><small>SONUÇLANAN</small><strong>'+settled.length+'</strong></div>';
