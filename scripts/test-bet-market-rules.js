@@ -292,6 +292,11 @@ assert.equal(
   rules.normalizeSelection("1st Half X & BTTS No", "firstHalfCombo", match),
   "x_no"
 );
+assert.equal(rules.normalizeSelection("2 Yes", "firstHalfCombo", match), "2_yes");
+assert.equal(rules.normalizeSelection("2 No", "firstHalfCombo", match), "2_no");
+assert.equal(rules.normalizeSelection("Away Yes", "firstHalfCombo", match), "2_yes");
+assert.equal(rules.normalizeSelection("Away No", "firstHalfCombo", match), "2_no");
+
 
 
 for (const [name, expected] of [
