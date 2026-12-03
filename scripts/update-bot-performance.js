@@ -13,6 +13,7 @@ const MODEL_VERSION="all-markets-v3";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
 const { hasRealOdds, matchKey: botPickMatchKey, uniqueRowsForMatch } = require("./bot-pick-output.js");
 const { picksForMatchReview } = require("./match-review.js");
+const couponEngine = require("./coupon-engine.js");
 const { isCompletedMatchForSettlement } = require("./match-settlement.js");
 const couponEngine = require("./coupon-engine.js");
 const betRules = require("./bet-market-rules.js");
@@ -821,6 +822,22 @@ console.log("MAÇ SONU EŞLEŞTİRME TEŞHİSİ", JSON.stringify({
  settledSnapshots: file.snapshots.filter(row => row.status === "settled").slice(0, 12).map(row => ({ id: row.matchId, home: row.home, away: row.away, kickoff: row.kickoff, market: row.market }))
 }));
 console.log("TAHMİNSEL MODEL-ORAN EŞLEŞTİRME TEŞHİSİ", JSON.stringify(couponMappingDiagnostics));
+const couponEligibleTypes = new Set(["iyms","both_halves_btts","over_six_goals"]);
+const couponResults = file.snapshots.filter(row =>
+  row.status === "settled" && ["correct","wrong"].includes(row.result) &&
+  couponEligibleTypes.has(couponEngine.classify({
+    market:row.market,market_key:row.marketKey||row.settlementMarketKey,point:row.point,
+    pick:{selection:row.selection}
+  }))
+).map(row=>({
+  matchId:String(row.matchId),
+  marketKey:String(row.marketKey||row.settlementMarketKey||""),
+  selection:String(row.selection||""),
+  sourceProvider:String(row.sourceProvider||""),
+  result:row.result,
+  settledAt:row.settledAt||null
+}));
+write("bot-coupon-results.json",{version:1,generatedAt:new Date().toISOString(),results:couponResults});
 write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent,matchReviews});
 write("bot-picks.json",{version:1,generatedAt:new Date().toISOString(),date:todayDate,timezone:"Europe/Istanbul",matchCount:upcomingPicksByMatch.size,picks:botPicks});
 write("bot-performance.json",file);
