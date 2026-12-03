@@ -78,7 +78,7 @@
       const picks=picksForMatch(match);
       const picksHtml=picks.length?'<div class="match-prediction">'+picks.map(row=>safe(row.market)+': <b>'+safe(row.selection)+'</b>').join(' · ')+'</div>':'';
       const searchable=[match.home,match.away,getLeague(match),getMatchCountry(match)].join(" ");
-      return '<button type="button" class="match bot-match-card" data-match-id="'+safe(match.id)+'" data-search="'+safe(searchable)+'"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
+      return '<button type="button" class="match bot-match-card" data-match-id="'+safe(match.id)+'" data-search="'+safe(searchable)+'" onclick="selectMatch(\''+safe(match.id)+'\')"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
     }).join("");
   }
   function matchTimestamp(match){
@@ -180,6 +180,7 @@
         const card=event.target.closest(".bot-match-card[data-match-id]");
         if(!card||!matchContentRoot.contains(card))return;
         event.preventDefault();
+        if(String(selectedMatch)===String(card.dataset.matchId))return;
         root.selectMatch(card.dataset.matchId);
       });
     }
