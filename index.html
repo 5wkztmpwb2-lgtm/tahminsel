@@ -2019,19 +2019,20 @@ function getOddsMarkets(match, modelMarkets) {
       const bookmaker = String(sourceBook.name || sourceBook.key || provider);
       for (const sourceMarket of sourceBook.markets || []) {
         for (const sourceOutcome of sourceMarket.outcomes || []) {
-          const point = sourceOutcome.point ?? null;
+          const point = sourceOutcome.point ?? sourceMarket.point ?? null;
           const marketName = sourceMarket.name || sourceMarket.key;
+          const period = sourceMarket.period || sourceMarket.periodName || sourceMarket.timePeriod || "";
           const providerSpecific = /^(iddaa_market_|bsd_|nesine_market_|bilyoner_)/.test(String(sourceMarket.key || ""));
           const distinctMarketName = providerSpecific ? normalizeTeam(marketName) : "";
           const bookKey = sourceBook.key || bookmaker;
           const key = [
-            provider, bookKey, sourceMarket.key, distinctMarketName,
+            provider, bookKey, sourceMarket.key, distinctMarketName, period,
             point ?? "none", sourceOutcome.description || "",
             normalizeTeam(sourceOutcome.name)
           ].join("|");
           if (!aggregate.has(key)) aggregate.set(key, {
             provider, bookmaker, marketKey: sourceMarket.key,
-            marketIdentity: distinctMarketName, marketName,
+            marketIdentity: distinctMarketName, marketName, period,
             point, description: sourceOutcome.description || null,
             name: sourceOutcome.name,
             updatedAt: result.updatedAt || marketOddsData.updatedAt || null,
@@ -2054,16 +2055,19 @@ function getOddsMarkets(match, modelMarkets) {
 
   const providerMarkets = new Map();
   for (const entry of aggregate.values()) {
-    const identity = [
-      entry.provider, entry.bookmaker, entry.marketKey, entry.marketIdentity || ""
-    ].join("|");
+    const rule = TahminselBetRules.identifyMarket({
+      key: entry.marketKey, name: entry.marketName, period: entry.period
+    }, match);
+    const canonicalKey = rule?.key || entry.marketKey;
+    const marketIdentity = rule ? "" : entry.marketIdentity || normalizeTeam(entry.marketName);
+    const identity = [canonicalKey, marketIdentity, entry.period || ""].join("|");
     if (!providerMarkets.has(identity)) providerMarkets.set(identity, {
-      key: entry.marketKey, name: entry.marketName,
-      bookmaker: entry.bookmaker, sourceProvider: entry.provider,
-      updatedAt: entry.updatedAt || marketOddsData.updatedAt || null,
+      key: canonicalKey, name: entry.marketName, period: entry.period || null,
+      sourceProviders: new Set(), updatedAt: entry.updatedAt || marketOddsData.updatedAt || null,
       outcomes: []
     });
     const targetMarket = providerMarkets.get(identity);
+    targetMarket.sourceProviders.add(entry.provider);
     if (entry.updatedAt && (!targetMarket.updatedAt ||
         Date.parse(entry.updatedAt) > Date.parse(targetMarket.updatedAt))) {
       targetMarket.updatedAt = entry.updatedAt;
@@ -2071,8 +2075,9 @@ function getOddsMarkets(match, modelMarkets) {
     const prices = [...entry.prices.values()];
     targetMarket.outcomes.push({
       name: entry.name,
-      price: prices.length ? prices.reduce((sum, price) => sum + price, 0) / prices.length : null,
-      point: entry.point, description: entry.description
+      price: prices.length ? Math.max(...prices) : null,
+      point: entry.point, description: entry.description,
+      bookmaker: entry.bookmaker, sourceProvider: entry.provider
     });
   }
   const averageBook = {
