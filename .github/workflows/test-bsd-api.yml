@@ -14,7 +14,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: tahminsel-bsd-api-test
+  group: tahminsel-data-write-pipeline
+  queue: max
   cancel-in-progress: false
 
 jobs:

@@ -17,7 +17,8 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: tahminsel-market-pipeline
+  group: tahminsel-data-write-pipeline
+  queue: max
   cancel-in-progress: false
 jobs:
   restore:
