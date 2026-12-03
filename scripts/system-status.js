@@ -99,6 +99,10 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
         String(run.name || "").includes("Sistem Durumu Güncellemesi") ||
         ["cancelled", "skipped"].includes(run.conclusion)) continue;
     const name = String(run.name || "Tahminsel işlemi");
+    // Pages otomatik dağıtımı, bu durum dosyasının her commitinde yeniden başlar.
+    // Çalışan dağıtımı değil, son tamamlanmış dağıtım sonucunu göster; aksi halde
+    // durum kaydı kendi tetiklediği yeni Pages işini sürekli "bekliyor" gösterir.
+    if (name.toLowerCase() === "pages build and deployment" && run.status !== "completed") continue;
     if (!latestRunsByWorkflow.has(name)) latestRunsByWorkflow.set(name, run);
   }
   const operations = [...latestRunsByWorkflow.values()].slice(0, 30).map(run => ({
