@@ -1,8 +1,20 @@
 "use strict";
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const rules = require("./bet-market-rules");
 
 const match = { home: "Barcelona", away: "Atletico Madrid" };
+
+const availabilityPath = path.join(__dirname, "..", "data", "market-availability.json");
+if (fs.existsSync(availabilityPath)) {
+  const availability = JSON.parse(fs.readFileSync(availabilityPath, "utf8"));
+  const activeKeys = [...new Set((availability.results || []).flatMap(row => row.marketKeys || []))];
+  for (const key of activeKeys) {
+    assert.ok(rules.identifyMarket({key}), "Aktif sağlayıcı pazarı sözlükte tanımlı olmalı: " + key);
+  }
+}
+
 const firstHalfMarkets = [
   "İlk Yarı Sonucu ve Karşılıklı Gol",
   "İY Sonucu + KG",
