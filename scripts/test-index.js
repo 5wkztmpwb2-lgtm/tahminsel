@@ -30,7 +30,7 @@ assert.ok(oddsMarketSource.includes("updatedAt: entry.updatedAt || marketOddsDat
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
 assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dosyası yalnızca Veri Havuzu veya detay açıldığında yüklenmeli.");
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
-assert.ok(navigationSource.includes('document.addEventListener("pointerup",openMatchFromEvent,true)') && navigationSource.includes('document.addEventListener("touchend",openMatchFromEvent,true)') && navigationSource.includes('document.addEventListener("click",openMatchFromEvent,true)'), "Dinamik maç kartı dokunmaları pointer, touch ve click capture aşamalarında yakalanmalı.");
+assert.ok(navigationSource.includes('onclick="window.selectMatch(this.dataset.matchId)"'), "Maç kartı doğrudan seçili maçın detayını açmalı.");
 assert.ok(navigationSource.includes("ensureDetailData(match).then"), "Maç detayında bahis ve istatistik verileri gecikmeli yüklenmeli.");
 assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
 assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
@@ -92,9 +92,9 @@ assert.ok(navigationSource.includes('fetch("data/bot-picks.json"'), "Ana ekran p
 assert.doesNotThrow(() => JSON.parse(fs.readFileSync("data/bot-picks.json","utf8")), "Hafif bot tahmin dosyası geçerli JSON olmalı.");
 assert.ok(navigationSource.includes("function picksForMatch"), "Yaklaşan maç kartlarında bot tahminleri gösterilmeli.");
 assert.match(navigationSource, /data-match-id=/, "Maç kartları detay açılışında kararlı maç kimliği taşımalı.");
-assert.ok(navigationSource.includes('target.closest(".bot-match-card[data-match-id], #content button.match")'), "Hem yeni hem eski maç kartları maç detayına yönlenmeli.");
-assert.ok(navigationSource.includes('document.addEventListener("pointerup",openMatchFromEvent,true)'), "iOS dokunması pointerup aşamasında yakalanmalı.");
-assert.ok(navigationSource.includes('document.addEventListener("touchend",openMatchFromEvent,true)'), "iOS dokunması touchend aşamasında da yakalanmalı.");
+assert.ok(navigationSource.includes('activeMainView="bot"') && navigationSource.includes("root.render();"), "Maç seçimi Tahmin Botu görünümünde detay ekranını doğrudan render etmeli.");
+
+
 assert.ok(navigationSource.includes('onclick="window.selectMatch(this.dataset.matchId)"'), "Her maç kartı doğrudan maç detay ekranını açabilmeli.");
 assert.match(html, /market-category-grid/, "Bahis kategorileri ikonlu, tıklanabilir kart düzeninde gösterilmeli.");
 assert.match(html, /categoryCards\.map/, "Gol, KG, İY/MS, korner, kart ve diğer kategoriler ikonlu kartlarla sunulmalı.");
