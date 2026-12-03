@@ -136,6 +136,13 @@
     if(globalEmpty)globalEmpty.hidden=totalVisible!==0;
   };
   root.clearBotSearch=function(){botSearchText="";renderMatches();};
+  function buildNesineFixtureMatch(fixture){
+    const stableId="nesine-"+String(fixture.eventId||[fixture.home,fixture.away,fixture.kickoff].join("-")).replace(/[^a-zA-Z0-9_-]/g,"-");
+    return {id:stableId,eventId:fixture.eventId||null,leagueSlug:fixture.leagueSlug||fixture.league||"nesine-open",
+      leagueName:fixture.leagueName||fixture.competition||"Nesine’de açılan maç",
+      country:fixture.country||"Uluslararası",home:fixture.home,away:fixture.away,date:fixture.kickoff,
+      status:"scheduled",completed:false,markets:[],fixtureSource:"Nesine",sourceProvider:"Nesine",sourceProviders:["Nesine"],oddsProviders:["Nesine"]};
+  }
   function renderMatches(){
     ensureBotPicks();
     if(!nesineFixturesLoadedAt){
@@ -151,11 +158,14 @@
       const exists=all.some(match=>searchText(match.home)===searchText(fixture.home)&&
         searchText(match.away)===searchText(fixture.away)&&Math.abs(matchTimestamp(match)-kickoff)<=4*60*60*1000);
       if(exists||!fixture.home||!fixture.away||!Number.isFinite(kickoff))return;
-      const stableId="nesine-"+String(fixture.eventId||[fixture.home,fixture.away,fixture.kickoff].join("-")).replace(/[^a-zA-Z0-9_-]/g,"-");
-      all.push({id:stableId,eventId:fixture.eventId||null,leagueSlug:fixture.leagueSlug||fixture.league||"nesine-open",
-        leagueName:fixture.leagueName||fixture.competition||"Nesine’de açılan maç",
-        country:fixture.country||"Uluslararası",home:fixture.home,away:fixture.away,date:fixture.kickoff,
-        status:"scheduled",completed:false,fixtureSource:"Nesine",sourceProvider:"Nesine",sourceProviders:["Nesine"],oddsProviders:["Nesine"]});
+      const syntheticMatch=buildNesineFixtureMatch(fixture);
+      // Ekrana eklenen Nesine fikstürü ana maç deposuna da yazılır; böylece
+      // selectMatch/getMatches aynı kimlikle maç detayını bulabilir.
+      if(!Array.isArray(database.matches))database.matches=[];
+      if(!database.matches.some(match=>String(match.id)===String(syntheticMatch.id))){
+        database.matches.push(syntheticMatch);
+      }
+      all.push(syntheticMatch);
     });
     const live=sortMatchesByDate(all.filter(liveMatch));
     const upcoming=sortMatchesByDate(all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)&&hasNesineOdds(match)&&hasResolvedLeague(match)));
@@ -194,7 +204,22 @@
   root.selectMatch=function(id){
     selectedMatch=String(id);selectedCategory="Tümü";selectedDetailSection="markets";
     if(typeof root.refreshOddsData==="function")root.refreshOddsData();
-    const match=getMatches().find(item=>String(item.id)===String(id));
+    let match=getMatches().find(item=>String(item.id)===String(id));
+    if(!match){
+      const fixture=(nesineFixturesData.fixtures||[]).find(item=>{
+        const stableId="nesine-"+String(item.eventId||[item.home,item.away,item.kickoff].join("-")).replace(/[^a-zA-Z0-9_-]/g,"-");
+        return stableId===String(id);
+      });
+      if(fixture){
+        match=buildNesineFixtureMatch(fixture);
+        if(!Array.isArray(database.matches))database.matches=[];
+        database.matches.push(match);
+      }
+    }
+    if(!match){
+      console.warn("Maç detayı için fikstür kaydı bulunamadı:",id);
+      return;
+    }
     ensureDetailData(match).then(()=>{if(selectedMatch===String(id))renderMatch();});
     renderMatch();
   };

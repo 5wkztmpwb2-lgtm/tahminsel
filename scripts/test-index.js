@@ -13,6 +13,9 @@ assert.ok(inlineScripts.length > 0, "index.html içinde uygulama JavaScript'i bu
 const navigationSource = fs.readFileSync("scripts/navigation.js", "utf8");
 const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
+const serviceWorkerSource = fs.readFileSync("sw.js", "utf8");
+assert.match(serviceWorkerSource, /tahminsel-shell-v9/, "Yeni arayüz ve maç detay düzeltmesi için istemci önbelleği yenilenmeli.");
+assert.ok(serviceWorkerSource.includes('new URL("./scripts/navigation.js", BASE).href'), "Navigasyon katmanı yeni servis çalışanı önbelleğine alınmalı.");
 assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/prediction-engine-v3.js"), "Bahis kuralları V3 tahmin motorundan önce yüklenmeli.");
 assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
 const oddsMarketStart = html.indexOf("function getOddsMarkets");
@@ -29,6 +32,15 @@ assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dos
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
 assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
 assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
+assert.ok(navigationSource.includes("database.matches.push(syntheticMatch)"),
+  "Nesine açık fikstüründen oluşturulan maç ana maç deposuna eklenmeli ki detay ekranı aynı kimlikle bulabilsin.");
+assert.ok(navigationSource.includes("function buildNesineFixtureMatch(fixture)"),
+  "Nesine fikstür kayıtları detay ekranının kullanacağı ortak maç nesnesine dönüştürülmeli.");
+assert.match(navigationSource, /let match=getMatches\(\)\.find\(item=>String\(item\.id\)===String\(id\)\)/,
+  "Maç detayı önce ana maç deposunda aranmalı.");
+assert.ok(navigationSource.includes("Maç detayı için fikstür kaydı bulunamadı:"),
+  "Maç bulunamazsa boş detay render etmek yerine kontrollü geri dönüş uygulanmalı.");
+
 assert.ok(navigationSource.includes('fetch("data/nesine-open-fixtures.json"'), "Ana ekran hafif Nesine açık fikstür paketini yüklemeli.");
 assert.ok(navigationSource.includes("hasNesineOdds(match)"), "Yaklaşan maçlar Nesine oranı açılmış maçlarla sınırlandırılmalı.");
 assert.match(navigationSource, /isWithinUpcomingWindow\(match\)&&hasNesineOdds\(match\)/, "Nesine oranı bulunmayan maç ana listeye girmemeli.");
@@ -179,7 +191,7 @@ assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya 
 assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel kupon kayıt fonksiyonları kaldırılmalı.");
 assert.match(couponUiSource, /stakeAmount:1000/, "Eski yerel kayıtlar dahil her kupon 1.000 TL simülasyon olarak gösterilmeli.");
 assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı eski 12 saatlik yenileme kuralını göstermemeli.");
-assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v8/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
+assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v9/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3\.js/);
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3-ui\.js/);
 assert.doesNotMatch(fs.readFileSync("sw.js", "utf8"), /bot-decisions\.js|bot-ui\.js/);
