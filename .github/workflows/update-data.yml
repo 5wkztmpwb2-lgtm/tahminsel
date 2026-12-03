@@ -58,9 +58,6 @@ jobs:
         continue-on-error: true
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
-      - name: Maçkolik canlı maçlarını ve skorlarını yenile
-        run: node scripts/mackolik-live.js
-        continue-on-error: true
       - name: Nesine futbol bahis pazarlarını ve oranlarını yenile
         run: node scripts/nesine-market-odds.js
         continue-on-error: true
