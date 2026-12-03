@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T22:02:54.372Z",
+  "generatedAt": "2026-12-03T22:12:16.029Z",
   "overallStatus": "success",
   "freshness": [
     {
@@ -9,7 +9,7 @@
       "updatedAt": "2026-12-03T21:59:29.570Z",
       "maxAgeHours": 0.5,
       "status": "success",
-      "ageMinutes": 3
+      "ageMinutes": 13
     },
     {
       "id": "odds",
@@ -17,7 +17,7 @@
       "updatedAt": "2026-12-03T22:00:04.304Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 3
+      "ageMinutes": 12
     },
     {
       "id": "bot",
@@ -25,7 +25,7 @@
       "updatedAt": "2026-12-03T22:01:29.436Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 1
+      "ageMinutes": 11
     },
     {
       "id": "coupons",
@@ -33,7 +33,7 @@
       "updatedAt": "2026-12-03T22:01:41.744Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 1
+      "ageMinutes": 11
     }
   ],
   "sources": [
@@ -54,6 +54,54 @@
   ],
   "operations": [
     {
+      "id": 47214772162,
+      "name": "Bet market rules regression",
+      "label": "Bet market rules regression",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-03T22:11:46Z",
+      "updatedAt": "2026-12-03T22:11:49Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47214772162"
+    },
+    {
+      "id": 47214772141,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-03T22:11:46Z",
+      "updatedAt": "2026-12-03T22:11:59Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47214772141"
+    },
+    {
+      "id": 47214772129,
+      "name": "V3 Prediction Engine Tests",
+      "label": "V3 Prediction Engine Tests",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-03T22:11:46Z",
+      "updatedAt": "2026-12-03T22:11:49Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47214772129"
+    },
+    {
+      "id": 47214528960,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-03T22:10:22Z",
+      "updatedAt": "2026-12-03T22:11:19Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47214528960"
+    },
+    {
       "id": 47212203598,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
@@ -66,18 +114,6 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47212203598"
     },
     {
-      "id": 47211667327,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-03T21:54:27Z",
-      "updatedAt": "2026-12-03T21:55:29Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47211667327"
-    },
-    {
       "id": 47211553260,
       "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
       "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
@@ -88,31 +124,7 @@
       "createdAt": "2026-12-03T21:53:48Z",
       "updatedAt": "2026-12-03T21:54:29Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47211553260"
-    },
-    {
-      "id": 47206264193,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-03T21:24:22Z",
-      "updatedAt": "2026-12-03T21:26:02Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47206264193"
-    },
-    {
-      "id": 47206264078,
-      "name": "Bet market rules regression",
-      "label": "Bet market rules regression",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-03T21:24:22Z",
-      "updatedAt": "2026-12-03T21:24:52Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47206264078"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T21:59:29.570Z\",\"success\"],[\"odds\",\"2026-12-03T22:00:04.304Z\",\"success\"],[\"bot\",\"2026-12-03T22:01:29.436Z\",\"success\"],[\"coupons\",\"2026-12-03T22:01:41.744Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T21:59:11.178Z\",\"996 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T21:58:11.754Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47212203598,\"completed\",\"success\",\"2026-12-03T22:02:23Z\"],[47211667327,\"completed\",\"success\",\"2026-12-03T21:55:29Z\"],[47211553260,\"completed\",\"success\",\"2026-12-03T21:54:29Z\"],[47206264193,\"completed\",\"success\",\"2026-12-03T21:26:02Z\"],[47206264078,\"completed\",\"success\",\"2026-12-03T21:24:52Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T21:59:29.570Z\",\"success\"],[\"odds\",\"2026-12-03T22:00:04.304Z\",\"success\"],[\"bot\",\"2026-12-03T22:01:29.436Z\",\"success\"],[\"coupons\",\"2026-12-03T22:01:41.744Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T21:59:11.178Z\",\"996 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T21:58:11.754Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47214772162,\"in_progress\",null,\"2026-12-03T22:11:49Z\"],[47214772141,\"in_progress\",null,\"2026-12-03T22:11:59Z\"],[47214772129,\"in_progress\",null,\"2026-12-03T22:11:49Z\"],[47214528960,\"completed\",\"success\",\"2026-12-03T22:11:19Z\"],[47212203598,\"completed\",\"success\",\"2026-12-03T22:02:23Z\"],[47211553260,\"completed\",\"success\",\"2026-12-03T21:54:29Z\"]]}"
 }
