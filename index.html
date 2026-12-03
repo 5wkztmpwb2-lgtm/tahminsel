@@ -1779,38 +1779,6 @@ function addHalfBttsMarket(match, rows, half) {
   };
 }
 
-function buildHalfResultMarket(match, rows, half) {
-  const homeField = half === 1 ? "ht_home" : "sh_home";
-  const awayField = half === 1 ? "ht_away" : "sh_away";
-  const estimate = estimateMatchStat(match, rows, homeField, awayField);
-  if (!estimate || Math.min(estimate.nHome, estimate.nAway) < 1) return null;
-
-  const homeLambda = Math.max(0.05, Math.min(4.5, estimate.home));
-  const awayLambda = Math.max(0.05, Math.min(4.5, estimate.away));
-  let homeWin = 0, draw = 0, awayWin = 0;
-  for (let home = 0; home <= 10; home++) {
-    for (let away = 0; away <= 10; away++) {
-      const p = poisson(homeLambda, home) * poisson(awayLambda, away);
-      if (home > away) homeWin += p;
-      else if (home === away) draw += p;
-      else awayWin += p;
-    }
-  }
-  const total = homeWin + draw + awayWin;
-  if (!total) return null;
-  return {
-    category: half === 1 ? "İlk Yarı" : "İkinci Yarı",
-    name: half === 1 ? "Model · İlk Yarı Maç Sonucu" : "Model · İkinci Yarı Maç Sonucu",
-    source: "Geçmiş yarı skorlarından Poisson modeli",
-    samples: Math.min(estimate.nHome, estimate.nAway),
-    outcomes: [
-      makeOutcome("Ev Sahibi", homeWin / total),
-      makeOutcome("Beraberlik", draw / total),
-      makeOutcome("Deplasman", awayWin / total)
-    ]
-  };
-}
-
 function statsMarkets(match, rows, feature, goalDistribution) {
   const markets = [];
   const correctScoreMarket = buildCorrectScoreMarket(
