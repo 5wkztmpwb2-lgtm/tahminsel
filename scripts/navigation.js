@@ -203,29 +203,37 @@
     renderMatches();
   };
   root.selectMatch=function(id){
-    selectedMatch=String(id);selectedCategory="Tümü";selectedDetailSection="markets";
-    if(typeof root.refreshOddsData==="function")root.refreshOddsData();
-    let match=getMatches().find(item=>String(item.id)===String(id));
+    const matchId=String(id||"");
+    if(!matchId)return;
+    let match=getMatches().find(item=>String(item.id)===matchId);
     if(!match){
       const fixture=(nesineFixturesData.fixtures||[]).find(item=>{
         const stableId="nesine-"+String(item.eventId||[item.home,item.away,item.kickoff].join("-")).replace(/[^a-zA-Z0-9_-]/g,"-");
-        return stableId===String(id);
+        return stableId===matchId;
       });
       if(fixture){
         match=buildNesineFixtureMatch(fixture);
         if(!Array.isArray(database.matches))database.matches=[];
-        database.matches.push(match);
+        const existing=database.matches.find(item=>String(item.id)===matchId);
+        if(existing)match=existing;
+        else database.matches.push(match);
       }
     }
     if(!match){
-      console.warn("Maç detayı için fikstür kaydı bulunamadı:",id);
-      selectedMatch=null;
+      console.warn("Maç detayı için fikstür kaydı bulunamadı:",matchId);
       $("rightTitle").textContent="MAÇ DETAYI AÇILAMADI";
       $("content").innerHTML='<div class="empty">Bu maçın detay kaydı bulunamadı. Fikstür ve oran eşleşmesi yenileniyor; lütfen maç listesine dönüp tekrar deneyin.<br><button type="button" class="back" onclick="renderMatches()">Maçlara dön</button></div>';
       return;
     }
-    ensureDetailData(match).then(()=>{if(selectedMatch===String(id))renderMatch();});
-    renderMatch();
+    activeMainView="bot";
+    selectedMatch=matchId;
+    selectedCategory="Tümü";
+    selectedDetailSection="markets";
+    setActive();
+    // Önce ayrıntıyı ekrana getir; oran yenilemesi ekranı açmayı engellemesin.
+    root.render();
+    ensureDetailData(match).then(()=>{if(selectedMatch===matchId&&activeMainView==="bot")root.render();});
+    if(typeof root.refreshOddsData==="function")root.refreshOddsData();
   };
   root.openPerformance=function(){
     activeMainView="performance";selectedMatch=null;setActive();
@@ -233,45 +241,8 @@
   };
   root.closePerformance=function(){activeMainView="bot";selectedMatch=null;setActive();renderMatches();};
   root.closeCoupons=function(){activeMainView="bot";selectedMatch=null;setActive();renderMatches();};
-  // iOS/Safari: maç kartlarını hem pointer/touch hem click aşamasında yakala.
-  let lastOpenedMatchId=null,lastOpenedMatchAt=0;
-  function openMatchFromEvent(event){
-    const target=event.target;
-    const card=target&&typeof target.closest==="function"
-      ?target.closest(".bot-match-card[data-match-id], #content button.match")
-      :null;
-    if(!card||!document.getElementById("content")?.contains(card))return;
-    let id=card.getAttribute("data-match-id")||card.dataset?.matchId||"";
-    if(!id){
-      const inline=card.getAttribute("onclick")||"";
-      const match=inline.match(/selectMatch\(['"]([^'"]+)['"]\)/);
-      if(match)id=match[1];
-    }
-    if(!id)return;
-    const now=Date.now();
-    if(lastOpenedMatchId===id&&now-lastOpenedMatchAt<900){
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      return;
-    }
-    lastOpenedMatchId=id;lastOpenedMatchAt=now;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    try{
-      root.selectMatch(id);
-      const content=document.getElementById("content");
-      if(content&&!content.querySelector(".detail-section-nav")&&!content.querySelector(".detail-section-tabs")){
-        console.warn("Maç seçildi ancak detay arayüzü henüz oluşturulmadı:",id);
-      }
-    }catch(error){
-      console.error("Maç detayı açılamadı:",error);
-      const content=document.getElementById("content");
-      if(content)content.innerHTML='<div class="empty">Maç detayı açılırken hata oluştu: '+safe(error.message)+'<br><button type="button" class="back" onclick="renderMatches()">Maçlara dön</button></div>';
-    }
-  }
-  document.addEventListener("pointerup",openMatchFromEvent,true);
-  document.addEventListener("touchend",openMatchFromEvent,true);
-  document.addEventListener("click",openMatchFromEvent,true);
+  // Maç kartları yerel onclick ile window.selectMatch çağırır.
+  // Capture aşamasında pointer/touch olayını iptal etmek iOS'ta click'i yutabiliyordu.
   activeMainView="bot";
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{setActive();root.render();});
   else{setActive();root.render();}
