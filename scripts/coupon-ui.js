@@ -188,7 +188,7 @@
         dateInIstanbul(new Date())
       );
       if(!result.coupon){
-        window.alert("Şu anda yalnızca "+result.candidateCount+"/10 uygun maç var. V3'ün İY/MS, Her İki Yarı KG Var veya +6 Gol pazarlarında yeterli sayıda maç analizi ve oranı oluşunca tekrar dene. Eksik verilerle kupon oluşturmadım.");
+        window.alert("Bugün V3 kurallarına ve oran şartlarına uyan uygun seçim bulunamadı. Yeni analizler geldikçe tekrar deneyebilirsin.");
         return;
       }
       let saved=[];
@@ -247,8 +247,8 @@
     const maxBar = Math.max(1,...chartRows.map(item=>Math.abs(item.net)));
     $("rightTitle").textContent = "KUPON MERKEZİ";
     let html = '<section class="detail"><button class="back" onclick="closeCoupons()">← Maçlara dön</button>';
-    html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kupon Yap düğmesi, V3 analizlerinden yalnızca İY/MS, Her İki Yarı KG Var ve +6 Gol seçimlerini kullanarak tam 10 maçlık tek bir simülasyon kuponu hazırlar. Kupon otomatik oynanmış sayılır; sonuçlar maçlar tamamlandıkça izlenir.</div>';
-    html += '<div class="main-view-actions"><button type="button" onclick="TahminselCouponUI.create()" ' + (creatingCoupon?'disabled':'') + '>' + (creatingCoupon?'V3 ANALİZLERİ KONTROL EDİLİYOR...':'KUPON YAP · 10 MAÇ') + '</button></div>';
+    html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kupon Yap düğmesi, V3 analizlerinden yalnızca İY/MS, Her İki Yarı KG Var ve +6 Gol seçimlerini kullanarak bugün bulabildiği uygun maçları (en fazla 10) tek bir simülasyon kuponuna ekler. 1 maç bulursa 1, 2 bulursa 2 maçlık kupon oluşturur. Kupon otomatik oynanmış sayılır; sonuçlar maçlar tamamlandıkça izlenir.</div>';
+    html += '<div class="main-view-actions"><button type="button" onclick="TahminselCouponUI.create()" ' + (creatingCoupon?'disabled':'') + '>' + (creatingCoupon?'V3 ANALİZLERİ KONTROL EDİLİYOR...':'KUPON YAP · EN FAZLA 10 MAÇ') + '</button></div>';
     html += '<div class="coupon-summary">';
     html += '<div class="coupon-stat"><small>HAZIR KUPON</small><strong>'+ready.length+'</strong></div>';
     html += '<div class="coupon-stat"><small>SONUÇLANAN</small><strong>'+settled.length+'</strong></div>';
