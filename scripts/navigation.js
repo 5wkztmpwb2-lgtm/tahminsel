@@ -78,7 +78,7 @@
       const picks=picksForMatch(match);
       const picksHtml=picks.length?'<div class="match-prediction">'+picks.map(row=>safe(row.market)+': <b>'+safe(row.selection)+'</b>').join(' · ')+'</div>':'';
       const searchable=[match.home,match.away,getLeague(match),getMatchCountry(match)].join(" ");
-      return '<button class="match bot-match-card" data-search="'+safe(searchable)+'" onclick="selectMatch(\''+safe(match.id)+'\')"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
+      return '<button type="button" class="match bot-match-card" data-match-id="'+safe(match.id)+'" data-search="'+safe(searchable)+'"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
     }).join("");
   }
   function matchTimestamp(match){
@@ -107,6 +107,17 @@
     return [...groups.values()].map(group=>({...group,matches:sortMatchesByDate(group.matches)})).sort((a,b)=>matchTimestamp(a.matches[0])-matchTimestamp(b.matches[0])||a.country.localeCompare(b.country,"tr")||a.league.localeCompare(b.league,"tr")).map(group=>
       '<section class="bot-league-group"><div class="bot-league-head"><strong>'+safe(group.country)+' · '+safe(group.league)+'</strong><span>'+group.matches.length+' maç</span></div><div class="match-list">'+renderRows(group.matches)+'</div></section>'
     ).join("");
+  }
+  // Dinamik maç kartlarında inline onclick yerine tek bir güvenilir olay dinleyicisi kullan.
+  const matchContentRoot=$("content");
+  if(matchContentRoot&&!matchContentRoot.dataset.matchNavigationBound){
+    matchContentRoot.dataset.matchNavigationBound="true";
+    matchContentRoot.addEventListener("click",event=>{
+      const card=event.target.closest(".bot-match-card[data-match-id]");
+      if(!card||!matchContentRoot.contains(card))return;
+      event.preventDefault();
+      root.selectMatch(card.dataset.matchId);
+    });
   }
   root.filterBotMatches=function(value){
     botSearchText=String(value||"");
@@ -218,6 +229,9 @@
     }
     if(!match){
       console.warn("Maç detayı için fikstür kaydı bulunamadı:",id);
+      selectedMatch=null;
+      $("rightTitle").textContent="MAÇ DETAYI AÇILAMADI";
+      $("content").innerHTML='<div class="empty">Bu maçın detay kaydı bulunamadı. Fikstür ve oran eşleşmesi yenileniyor; lütfen maç listesine dönüp tekrar deneyin.<br><button type="button" class="back" onclick="renderMatches()">Maçlara dön</button></div>';
       return;
     }
     ensureDetailData(match).then(()=>{if(selectedMatch===String(id))renderMatch();});
