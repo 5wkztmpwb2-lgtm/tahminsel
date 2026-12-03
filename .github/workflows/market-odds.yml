@@ -1,28 +1,14 @@
 name: Tahminsel BSD Oranlarını Manuel Güncelle
 
+# Otomatik oran güncellemeleri ana 15 dakikalık veri hattında yürütülür.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/nesine-market-odds.js"
-      - "scripts/market-name-repair.js"
-      - "scripts/bsd-market-odds.js"
-      - "scripts/iddaa-market-odds.js"
-      - "scripts/bilyoner-market-odds.js"
-      - "scripts/update-bot-performance.js"
-      - "scripts/coupon-engine.js"
-      - "scripts/generate-coupons.js"
-      - "scripts/the-odds-api.js"
-      - ".github/workflows/market-odds.yml"
-  schedule:
-    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: tahminsel-market-pipeline
+  group: tahminsel-data-write-pipeline
   cancel-in-progress: false
 
 jobs:
@@ -37,9 +23,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-
       - name: BSD fikstürlerini ve etkinlik kimliklerini eşleştir
         run: node scripts/merge-bsd-fixtures.js
+        continue-on-error: true
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: Nesine gerçek futbol bahis pazarlarını ve oranlarını çek
@@ -61,18 +47,14 @@ jobs:
         continue-on-error: true
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
-      - name: Maç başına benzersiz bahis seçeneklerini raporla
-        run: node scripts/report-market-counts.js
-
-      - name: Bot tercihlerini ve başarı sonuçlarını güncelle
+      - name: Bot tercihlerini ve sonuçları güncelle
         run: node scripts/update-bot-performance.js
       - name: Günlük sistem kuponlarını üret ve sonuçlandır
         run: node scripts/generate-coupons.js
       - name: Yayın öncesi veri bütünlüğü doğrulaması
         run: node scripts/validate-data.js data
-      - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
+      - name: İstemci veri paketini üret
         run: node scripts/build-client-data.js
-
       - name: Oranları ve pazarları kaydet
         run: |
           git config user.name "github-actions[bot]"
@@ -85,7 +67,7 @@ jobs:
             for attempt in 1 2 3 4 5; do
               git pull --rebase origin main
               if git push; then exit 0; fi
-              echo "Push çakışması; yeniden denenecek ($attempt/5)."
+              echo "Push çakışması; yeniden denenecek (${attempt}/5)."
               sleep $((attempt * 3))
             done
             exit 1
