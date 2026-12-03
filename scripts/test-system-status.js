@@ -30,7 +30,7 @@ assert.equal(result.operations[1].conclusion, "failure");
 const fallbackHealthy = buildStatus({
   now,
   data: {
-    latest: { updated_at: "2026-11-30T23:00:00.000Z" },
+    latest: { updated_at: "2026-11-30T23:50:00.000Z" },
     odds: { updatedAt: "2026-11-30T23:30:00.000Z" },
     performance: { generatedAt: "2026-11-30T23:45:00.000Z" },
     coupons: { generatedAt: "2026-11-30T23:50:00.000Z" },
