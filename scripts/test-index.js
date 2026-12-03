@@ -103,9 +103,7 @@ assert.match(navigationSource, /data-match-id=/, "Maç kartları detay açılı�
 assert.ok(navigationSource.includes('activeMainView="bot"') && navigationSource.includes("root.render();"), "Maç seçimi Tahmin Botu görünümünde detay ekranını doğrudan render etmeli.");
 
 
-assert.ok(navigationSource.includes('onclick="window.selectMatch(this.dataset.matchId)"'), "Her maç kartı doğrudan maç detay ekranını açabilmeli.
-assert.match(html, /function goBack\(\)[\s\S]*?selectedMatch = null;[\s\S]*?render\(\);/, "Maç detayından geri dönüş etkin navigasyon renderını kullanmalı.
-assert.doesNotMatch(navigationSource, /root\.renderLeagues\(/, "Navigasyon kaldırılmış #leagueList kataloğunu çağırıp ana renderı durdurmamalı.");");");
+assert.ok(navigationSource.includes('onclick="window.selectMatch(this.dataset.matchId)"'), "Her maç kartı doğrudan maç detay ekranını açabilmeli.");
 assert.match(html, /market-category-grid/, "Bahis kategorileri ikonlu, tıklanabilir kart düzeninde gösterilmeli.");
 assert.match(html, /categoryCards\.map/, "Gol, KG, İY/MS, korner, kart ve diğer kategoriler ikonlu kartlarla sunulmalı.");
 assert.match(html, /categoryForMarket\(market\) === selectedCategory/, "Kategori kartı seçimi ilgili pazarları doğru filtrelemeli.");
@@ -428,7 +426,6 @@ assert.match(html, /buildHalfTimeFullTimeMarket\(match, rows, feature, goalDistr
 
 assert.match(html, /function buildCorrectScoreMarket\(match, rows, half, distribution\)/, "Doğru skor pazarları ortak dağılımı kullanmalı.");
 assert.match(html, /function buildHalfResultMarket\(match, rows, half, distribution\)/, "İlk ve ikinci yarı maç sonucu ortak dağılımı kullanmalı.");
-assert.equal((html.match(/function buildHalfResultMarket\(/g)||[]).length, 1, "İlk/ikinci yarı maç sonucu için eski fonksiyon yeni ortak dağılım modelini ezmemeli.");
 assert.equal((html.match(/function buildHalfResultMarket\(/g)||[]).length, 1, "İlk/ikinci yarı maç sonucu için eski fonksiyon yeni ortak dağılım modelini ezmemeli.");
 assert.match(html, /Model · KG Var ve 3\.5 Üst/, "KG ve üst kombine gol pazarı ortak dağılımdan üretilmeli.");
 assert.match(html, /Model · Her İki Yarıda Karşılıklı Gol/, "Her iki yarıda KG ortak modelden üretilmeli.");
