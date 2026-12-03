@@ -92,7 +92,7 @@ assert.ok(navigationSource.includes('fetch("data/bot-picks.json"'), "Ana ekran p
 assert.doesNotThrow(() => JSON.parse(fs.readFileSync("data/bot-picks.json","utf8")), "Hafif bot tahmin dosyası geçerli JSON olmalı.");
 assert.ok(navigationSource.includes("function picksForMatch"), "Yaklaşan maç kartlarında bot tahminleri gösterilmeli.");
 assert.match(navigationSource, /data-match-id=/, "Maç kartları detay açılışında kararlı maç kimliği taşımalı.");
-assert.match(navigationSource, /addEventListener\("click",event=>/, "Dinamik maç kartı tıklamaları olay delegasyonu ile yakalanmalı.");
+assert.ok(navigationSource.includes('onclick="window.selectMatch(this.dataset.matchId)"'), "Maç kartına dokunma doğrudan detay ekranını açmalı.");
 assert.match(html, /market-category-grid/, "Bahis kategorileri ikonlu, tıklanabilir kart düzeninde gösterilmeli.");
 assert.match(html, /categoryCards\.map/, "Gol, KG, İY/MS, korner, kart ve diğer kategoriler ikonlu kartlarla sunulmalı.");
 assert.match(html, /categoryForMarket\(market\) === selectedCategory/, "Kategori kartı seçimi ilgili pazarları doğru filtrelemeli.");
@@ -198,7 +198,7 @@ assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya 
 assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel kupon kayıt fonksiyonları kaldırılmalı.");
 assert.match(couponUiSource, /stakeAmount:1000/, "Eski yerel kayıtlar dahil her kupon 1.000 TL simülasyon olarak gösterilmeli.");
 assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı eski 12 saatlik yenileme kuralını göstermemeli.");
-assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v10/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
+assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v11/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3\.js/);
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3-ui\.js/);
 assert.doesNotMatch(fs.readFileSync("sw.js", "utf8"), /bot-decisions\.js|bot-ui\.js/);
