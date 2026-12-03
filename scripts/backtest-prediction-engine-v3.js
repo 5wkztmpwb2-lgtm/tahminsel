@@ -156,9 +156,10 @@ const definitions = [
 
 function dateOf(row) { return String(row.date || "").slice(0, 10); }
 function cleanRows(rows) {
+  // Keep stat-only rows as well as scored matches. Each market's valid() guard
+  // decides whether its own target observation is complete.
   return rows.filter(row => row && row.home && row.away && dateOf(row) &&
-    Number.isFinite(Date.parse(dateOf(row))) &&
-    hasNumericFields(row, ["ft_home", "ft_away"]));
+    Number.isFinite(Date.parse(dateOf(row))));
 }
 function baseline(rows, def) {
   const eligible = rows.filter(def.valid);
