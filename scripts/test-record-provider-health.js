@@ -68,6 +68,14 @@ const noFixtureWindow = buildProviderHealth({
   outcomes: {NESINE_OUTCOME:"success"},
   now: new Date("2026-12-04T00:45:00Z")
 });
+const unmatchedBilyoner = buildProviderHealth({
+  odds: {results:[],failures:[],bilyoner:{fetchedAt:"2026-12-04T00:50:00Z",eventsSeen:12,matchedFixtures:0}},
+  outcomes: {BILYONER_OUTCOME:"success"},
+  now: new Date("2026-12-04T00:50:00Z")
+});
+assert.equal(unmatchedBilyoner.providers.bilyoner.status,"warning",
+  "Sağlayıcı bülteni döndürse bile hiçbir Tahminsel fikstürüyle eşleşmediyse uyarı verilmeli.");
+
 assert.equal(noFixtureWindow.providers.nesine.status, "success",
   "Sorgulanacak fikstür yoksa kaynak hatalı sayılmamalı.");
 
