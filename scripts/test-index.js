@@ -96,9 +96,9 @@ assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").bookmaker, "
 assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").odds, 1.95);
 assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").bookmaker, "Nesine");
 assert.equal(line25.bookmaker, null, "Birleşik pazarda bookmaker seviyesinde tekrar etiketi bulunmamalı.");
-assert.deepEqual(line25.sourceProviders.slice().sort(), ["iddaa", "nesine"]);
-assert.deepEqual(line25.providerMarketIds.slice().sort(), ["iddaa-market-200", "nesine-market-100"]);
-assert.deepEqual(line25.outcomes.find(item => item.name === "Üst 2.5").providerSelectionIds.slice().sort(),
+assert.deepEqual(Array.from(line25.sourceProviders).sort(), ["iddaa", "nesine"]);
+assert.deepEqual(Array.from(line25.providerMarketIds).sort(), ["iddaa-market-200", "nesine-market-100"]);
+assert.deepEqual(Array.from(line25.outcomes.find(item => item.name === "Üst 2.5").providerSelectionIds).sort(),
   ["iddaa-over-25", "nesine-over-25"], "Birleşik seçenek tüm sağlayıcı seçim kimliklerini korumalı.");
 oddsContext.marketOddsData.results = [
   {
