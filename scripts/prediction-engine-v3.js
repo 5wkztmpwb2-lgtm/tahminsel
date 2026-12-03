@@ -367,6 +367,7 @@
     }
     if (/h1|first half|ilk yari/.test(source)) pair = context.first || context.full;
     else if (/h2|second half|ikinci yari/.test(source)) pair = context.second || context.full;
+    const isStatMarket = /corner|korner|card|kart|shot|sut|foul|faul|offside|ofsayt|throw|tac|goal kick|aut/.test(source);
     const metric = /corner|korner/.test(source)
       ? (/h1|first half|ilk yari/.test(source) ? context.stats.firstCorners :
         /h2|second half|ikinci yari/.test(source) ? context.stats.secondCorners : context.stats.corners)
@@ -379,7 +380,10 @@
       /offside|ofsayt/.test(source) ? context.stats.offsides :
       /throw|tac/.test(source) ? context.stats.throwIns :
       /goal kick|aut/.test(source) ? context.stats.goalKicks : null;
-    if (metric) return Math.min(metric.homeSamples, metric.awaySamples);
+    // A statistics market must never inherit goal-history coverage when its own feed is absent.
+    if (isStatMarket) return metric
+      ? Math.min(metric.homeSamples, metric.awaySamples)
+      : 0;
     if (pair) return Math.min(pair.homeSamples, pair.awaySamples);
     if (/h2h|btts|goal|gol|total|totals|iy ms|halftime|score|skor/.test(source)) return 0;
     return Number(market.samples) || fallback || 0;
