@@ -37,7 +37,8 @@ on:
       - ".github/workflows/test-v3-engine.yml"
 
 jobs:
-  # V2 market catalog regression is isolated from the legacy ruleset.\n  v3-engine:
+  # V2 market catalog regression is isolated from the legacy ruleset.
+  v3-engine:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
