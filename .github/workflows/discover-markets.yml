@@ -25,13 +25,14 @@ permissions:
   contents: write
 
 concurrency:
-  group: tahminsel-market-pipeline
+  group: tahminsel-data-write-pipeline
   cancel-in-progress: false
 
 jobs:
   collect:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
