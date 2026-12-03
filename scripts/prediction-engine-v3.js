@@ -87,27 +87,35 @@
     return rows.filter(r => norm(venue === "home" ? r.home : r.away).replace(/\s/g, "") === key);
   }
   function estimatePair(rows, match, homeField, awayField) {
-    const homeVenueRows = venueRows(rows, match.home, "home");
-    const awayVenueRows = venueRows(rows, match.away, "away");
+    const completePairs = (games, team) => {
+      const key = norm(team).replace(/\s/g, "");
+      return games.filter(row => {
+        const isHome = norm(row.home).replace(/\s/g, "") === key;
+        return n(row[isHome ? homeField : awayField]) !== null &&
+          n(row[isHome ? awayField : homeField]) !== null;
+      });
+    };
+    const homeVenueRows = completePairs(venueRows(rows, match.home, "home"), match.home);
+    const awayVenueRows = completePairs(venueRows(rows, match.away, "away"), match.away);
     const teamRows = team => {
       const key = norm(team).replace(/\s/g, "");
-      return rows.filter(row =>
+      return completePairs(rows.filter(row =>
         norm(row.home).replace(/\s/g, "") === key ||
         norm(row.away).replace(/\s/g, "") === key
-      );
+      ), team);
     };
     const summarizeTeam = (games, team) => {
       const key = norm(team).replace(/\s/g, "");
       const own = [], against = [];
       games.forEach(row => {
         const isHome = norm(row.home).replace(/\s/g, "") === key;
-        const ownValue = n(row[isHome ? homeField : awayField]);
-        const againstValue = n(row[isHome ? awayField : homeField]);
-        if (ownValue !== null) own.push(ownValue);
-        if (againstValue !== null) against.push(againstValue);
+        own.push(n(row[isHome ? homeField : awayField]));
+        against.push(n(row[isHome ? awayField : homeField]));
       });
-      return { for: weightedMean(own), against: weightedMean(against), n: Math.min(own.length, against.length) };
+      return { for: weightedMean(own), against: weightedMean(against), n: games.length };
     };
+    // Venue preference is based on usable paired statistics, not raw fixture count.
+    // If venue-specific rows lack this metric, fall back to the team's complete all-venue sample.
     const homeGames = homeVenueRows.length >= 2 ? homeVenueRows : teamRows(match.home);
     const awayGames = awayVenueRows.length >= 2 ? awayVenueRows : teamRows(match.away);
     const home = summarizeTeam(homeGames, match.home);
