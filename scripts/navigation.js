@@ -75,7 +75,7 @@
     rows.forEach(match=>{
       const country=String(getMatchCountry(match)||"Diğer").trim();
       const league=String(getLeague(match)||"Diğer").trim();
-      const key=country+"|"+league;
+      const key=String(match.leagueSlug||"").trim()||country+"|"+league;
       if(!groups.has(key))groups.set(key,{country,league,matches:[]});
       groups.get(key).matches.push(match);
     });
@@ -115,7 +115,7 @@
     ensureBotPicks();
     const all=getMatches();
     const live=sortMatchesByDate(all.filter(liveMatch));
-    const upcoming=sortMatchesByDate(all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)));
+    const upcoming=sortMatchesByDate(all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)&&match.nesineOddsOpen===true));
     $("rightTitle").textContent="TAHMİN BOTU";
     $("content").innerHTML='<div class="main-view-actions"><button type="button" onclick="openPerformance()">BOT BAŞARI İSTATİSTİKLERİ</button></div><div class="bot-search-toolbar"><input type="search" class="bot-search-input" value="'+safe(botSearchText)+'" placeholder="Lig veya takım ara..." aria-label="Lig veya maç ara" oninput="filterBotMatches(this.value)"><button type="button" class="bot-search-clear" onclick="clearBotSearch()">Temizle</button></div><div class="match-sections"><section class="match-section bot-match-section"><div class="match-section-head"><strong>YAKLAŞAN MAÇLAR</strong><span class="bot-section-count">'+upcoming.length+' maç · saate göre sıralı</span></div>'+(upcoming.length?renderLeagueGroups(upcoming):'<div class="empty">Yaklaşan maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen yaklaşan maç bulunamadı.</div></section><section class="match-section live-match-section bot-match-section"><div class="match-section-head"><strong>CANLI MAÇLAR · MAÇKOLİK</strong><span class="bot-section-count">'+live.length+' canlı maç</span></div>'+(live.length?renderLeagueGroups(live):'<div class="empty">Şu anda Maçkolik kaynaklı canlı maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen canlı maç bulunamadı.</div></section></div><div class="empty bot-search-no-results" hidden>Aramayla eşleşen maç bulunamadı.</div>';
     root.filterBotMatches(botSearchText);
