@@ -6,6 +6,8 @@ on:
     branches:
       - experiment/new-prediction-engine-2026-12-02
     paths:
+      - "scripts/bet-market-rules.js"
+      - "scripts/test-bet-market-rules.js"
       - "scripts/new-prediction-engine.js"
       - "scripts/test-new-prediction-engine.js"
       - "scripts/test-build-match-features.js"
@@ -31,6 +33,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Bet market meaning regression tests
+        run: node scripts/test-bet-market-rules.js
       - name: Unit tests
         run: node scripts/test-new-prediction-engine.js
       - name: Match feature tests
@@ -41,6 +45,8 @@ jobs:
         run: node scripts/test-backtest-new-prediction-engine.js
       - name: Syntax checks
         run: |
+          node --check scripts/bet-market-rules.js
+          node --check scripts/test-bet-market-rules.js
           node --check scripts/new-prediction-engine.js
           node --check scripts/run-new-prediction-engine.js
           node --check scripts/backtest-new-prediction-engine.js
