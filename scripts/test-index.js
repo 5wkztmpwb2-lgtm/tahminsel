@@ -131,6 +131,8 @@ assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /function couponMa
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /registration\.showNotification\(title, options\)/, "PWA kupon bildirimleri Service Worker üzerinden gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /KUPON YAP · 10 MAÇ/, "Kupon merkezi V3 tek tıkla 10 maçlık kupon düğmesini göstermeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /generateOnDemandCoupon/, "Kupon düğmesi V3 analizlerinden kupon üretmeli.");
+assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /syncLocalCouponResults/, "Oynanmış simülasyon kuponları gerçek maç sonuçlarıyla otomatik sonuçlandırılmalı.");
+assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /bot-coupon-results\.json/, "V3 kupon seçim sonuçları uygulamanın okuyacağı veri dosyasına yayımlanmalı.");
 assert.doesNotMatch(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /Günlük kuponlar her sabah 06:00 itibarıyla/, "Kupon ekranı artık günlük otomatik üretim anlatmamalı.");
 const couponUiSource = fs.readFileSync("scripts/coupon-ui.js", "utf8");
 assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya geri dönüş girişi istememeli.");
