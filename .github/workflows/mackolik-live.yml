@@ -1,14 +1,9 @@
 name: Tahminsel Maçkolik Canlı Maç Güncelleme
 
+# Otomatik güncellemeler ana 15 dakikalık veri hattında çalışır.
+# Bu iş akışı yalnızca gerektiğinde elle test/onarım için tutulur.
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/mackolik-live.yml"
-      - "scripts/mackolik-live.js"
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
