@@ -21,7 +21,7 @@ assert.ok(diagnosisStart >= 0 && /const rows = getStatsRows\(match\)/.test(diagn
 const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(betRulesSource), "Bahis sözlüğü sözdizimi hatası içeriyor.");
 const serviceWorkerSource = fs.readFileSync("sw.js", "utf8");
-assert.match(serviceWorkerSource, /tahminsel-shell-v14/, "Yeni arayüz ve maç detay düzeltmesi için istemci önbelleği yenilenmeli.");
+assert.match(serviceWorkerSource, /tahminsel-shell-v15/, "Yeni arayüz ve maç detay düzeltmesi için istemci önbelleği yenilenmeli.");
 assert.ok(serviceWorkerSource.includes('new URL("./scripts/navigation.js", BASE).href'), "Navigasyon katmanı yeni servis çalışanı önbelleğine alınmalı.");
 assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/prediction-engine-v3.js"), "Bahis kuralları V3 tahmin motorundan önce yüklenmeli.");
 assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
@@ -295,7 +295,7 @@ assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya 
 assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel kupon kayıt fonksiyonları kaldırılmalı.");
 assert.match(couponUiSource, /stakeAmount:1000/, "Eski yerel kayıtlar dahil her kupon 1.000 TL simülasyon olarak gösterilmeli.");
 assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı eski 12 saatlik yenileme kuralını göstermemeli.");
-assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v14/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
+assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v15/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3\.js/);
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3-ui\.js/);
 assert.doesNotMatch(fs.readFileSync("sw.js", "utf8"), /bot-decisions\.js|bot-ui\.js/);
