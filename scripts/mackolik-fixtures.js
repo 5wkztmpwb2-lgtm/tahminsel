@@ -161,8 +161,7 @@ function deduplicateArchiveRecords(rows){
  for(const item of Array.isArray(rows)?rows:[]){
   const id=item&&item.id!==null&&item.id!==undefined?String(item.id):"";
   const mackolikId=item&&item.mackolikId!==null&&item.mackolikId!==undefined?String(item.mackolikId):"";
-  const index=(mackolikId&&byMackolikId.has(mackolikId)?byMackolikId.get(mackolikId):undefined) ??
-   (id&&byId.has(id)?byId.get(id):undefined);
+  const index=mackolikId&&byMackolikId.has(mackolikId)?byMackolikId.get(mackolikId):id&&byId.has(id)?byId.get(id):undefined;
   if(index===undefined){
    const nextIndex=result.length;result.push(item);
    if(id)byId.set(id,nextIndex);
