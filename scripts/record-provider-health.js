@@ -46,6 +46,8 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
     const counts = providerCounts(odds, provider);
     const failure = (odds.failures || []).find(item =>
       String(item?.sourceProvider || "").toLowerCase() === provider.source.toLowerCase());
+    const meta = odds[provider.summary] && typeof odds[provider.summary] === "object"
+      ? odds[provider.summary] : {};
     const expectedMatches = Number(meta.attemptedMatches ?? meta.matchedFixtures ?? meta.footballEvents ?? 0);
     let status = "unknown";
     if (stepOutcome === "success") {
