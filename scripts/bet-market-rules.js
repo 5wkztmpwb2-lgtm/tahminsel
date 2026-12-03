@@ -114,7 +114,7 @@
       return aliases[canonical]||(/^(?:11|1x|12|x1|xx|x2|21|2x|22)$/.test(canonical)?canonical:null);
     }
     if(type==="firstHalfCombo"){
-      const parts=raw.split(/\s*(?:\/|&|\+)\s*|\s+ve\s+/).filter(Boolean);
+      const parts=raw.split(/\s*(?:\/|\+)\s*|\s+ve\s+|\s+(?=(?:kg|btts|karsilikli gol|both teams to score)\b)/).filter(Boolean);
       if(parts.length!==2)return null;
       const result=parts[0].replace(/^(?:ilk yari|1\.?\s*yari|1\.?\s*y|iy)\s*/,"").replace(/\b0\b/g,"x").trim();
       const btts=parts[1].trim()
