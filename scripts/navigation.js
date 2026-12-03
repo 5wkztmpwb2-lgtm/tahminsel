@@ -1,6 +1,7 @@
 "use strict";
 (function(root){
   let botPicksData={picks:[]},botPicksLoadedAt=0,botPicksLoading=false,botSearchText="";
+  let nesineFixturesData={fixtures:[]},nesineFixturesLoadedAt=0,nesineFixturesLoading=false,nesineFixturesPromise=null;
   function setActive(){
     const selectedView=activeMainView==="performance"?"bot":activeMainView;
     document.querySelectorAll(".main-nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === selectedView));
@@ -44,6 +45,23 @@
       const rule=TahminselBetRules.identifyMarket({key:String(row.settlementMarketKey||row.marketKey||"").replace(/^odds:/,""),name:row.market});
       return rule&&TahminselBetRules.normalizeSelection(row.selection,rule.type,match)!==null;
     }).slice(0,3);
+  }
+  function ensureNesineFixtures(){
+    if(nesineFixturesLoading)return nesineFixturesPromise;
+    if(nesineFixturesLoadedAt&&Date.now()-nesineFixturesLoadedAt<15*60*1000)return Promise.resolve(nesineFixturesData);
+    nesineFixturesLoading=true;
+    nesineFixturesPromise=fetch("data/nesine-open-fixtures.json",{cache:"no-cache"})
+      .then(response=>{if(!response.ok)throw new Error("Nesine fikstür HTTP "+response.status);return response.json();})
+      .then(data=>{nesineFixturesData={fixtures:Array.isArray(data.fixtures)?data.fixtures:[]};nesineFixturesLoadedAt=Date.now();return nesineFixturesData;})
+      .finally(()=>{nesineFixturesLoading=false;});
+    return nesineFixturesPromise;
+  }
+  function hasNesineOdds(match){
+    const home=searchText(match.home),away=searchText(match.away),kickoff=matchTimestamp(match);
+    return (nesineFixturesData.fixtures||[]).some(fixture=>
+      searchText(fixture.home)===home&&searchText(fixture.away)===away&&
+      Math.abs(Date.parse(fixture.kickoff)-kickoff)<=4*60*60*1000
+    );
   }
   function liveMatch(match){
     const status=String(match && match.status || "").toLowerCase();
@@ -113,11 +131,29 @@
   root.clearBotSearch=function(){botSearchText="";renderMatches();};
   function renderMatches(){
     ensureBotPicks();
+    if(!nesineFixturesLoadedAt){
+      $("rightTitle").textContent="TAHMİN BOTU";
+      $("content").innerHTML='<div class="empty">Nesine’de bahse açık maçlar yükleniyor...</div>';
+      ensureNesineFixtures().then(()=>{if(activeMainView==="bot"&&selectedMatch===null)renderMatches();})
+        .catch(error=>{$("content").innerHTML='<div class="empty">Nesine fikstürü şu anda alınamadı. <button type="button" onclick="location.reload()">Yeniden dene</button></div>';console.warn(error);});
+      return;
+    }
     const all=getMatches();
+    (nesineFixturesData.fixtures||[]).forEach(fixture=>{
+      const kickoff=Date.parse(fixture.kickoff||"");
+      const exists=all.some(match=>searchText(match.home)===searchText(fixture.home)&&
+        searchText(match.away)===searchText(fixture.away)&&Math.abs(matchTimestamp(match)-kickoff)<=4*60*60*1000);
+      if(exists||!fixture.home||!fixture.away||!Number.isFinite(kickoff))return;
+      const stableId="nesine-"+String(fixture.eventId||[fixture.home,fixture.away,fixture.kickoff].join("-")).replace(/[^a-zA-Z0-9_-]/g,"-");
+      all.push({id:stableId,eventId:fixture.eventId||null,leagueSlug:fixture.leagueSlug||fixture.league||"nesine-open",
+        leagueName:fixture.leagueName||fixture.competition||"Nesine’de açılan maç",
+        country:fixture.country||"Uluslararası",home:fixture.home,away:fixture.away,date:fixture.kickoff,
+        status:"scheduled",completed:false,fixtureSource:"Nesine",sourceProvider:"Nesine",sourceProviders:["Nesine"],oddsProviders:["Nesine"]});
+    });
     const live=sortMatchesByDate(all.filter(liveMatch));
-    const upcoming=sortMatchesByDate(all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)));
+    const upcoming=sortMatchesByDate(all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)&&hasNesineOdds(match)));
     $("rightTitle").textContent="TAHMİN BOTU";
-    $("content").innerHTML='<div class="main-view-actions"><button type="button" onclick="openPerformance()">BOT BAŞARI İSTATİSTİKLERİ</button></div><div class="bot-search-toolbar"><input type="search" class="bot-search-input" value="'+safe(botSearchText)+'" placeholder="Lig veya takım ara..." aria-label="Lig veya maç ara" oninput="filterBotMatches(this.value)"><button type="button" class="bot-search-clear" onclick="clearBotSearch()">Temizle</button></div><div class="match-sections"><section class="match-section bot-match-section"><div class="match-section-head"><strong>YAKLAŞAN MAÇLAR</strong><span class="bot-section-count">'+upcoming.length+' maç · saate göre sıralı</span></div>'+(upcoming.length?renderLeagueGroups(upcoming):'<div class="empty">Yaklaşan maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen yaklaşan maç bulunamadı.</div></section><section class="match-section live-match-section bot-match-section"><div class="match-section-head"><strong>CANLI MAÇLAR · MAÇKOLİK</strong><span class="bot-section-count">'+live.length+' canlı maç</span></div>'+(live.length?renderLeagueGroups(live):'<div class="empty">Şu anda Maçkolik kaynaklı canlı maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen canlı maç bulunamadı.</div></section></div><div class="empty bot-search-no-results" hidden>Aramayla eşleşen maç bulunamadı.</div>';
+    $("content").innerHTML='<div class="main-view-actions"><button type="button" onclick="openPerformance()">BOT BAŞARI İSTATİSTİKLERİ</button></div><div class="bot-search-toolbar"><input type="search" class="bot-search-input" value="'+safe(botSearchText)+'" placeholder="Lig veya takım ara..." aria-label="Lig veya maç ara" oninput="filterBotMatches(this.value)"><button type="button" class="bot-search-clear" onclick="clearBotSearch()">Temizle</button></div><div class="match-sections"><section class="match-section bot-match-section"><div class="match-section-head"><strong>YAKLAŞAN MAÇLAR</strong><span class="bot-section-count">'+upcoming.length+' maç · saate göre sıralı</span></div>'+(upcoming.length?renderLeagueGroups(upcoming):'<div class="empty">Nesine’de şu anda oranı açılmış yaklaşan maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen yaklaşan maç bulunamadı.</div></section><section class="match-section live-match-section bot-match-section"><div class="match-section-head"><strong>CANLI MAÇLAR · MAÇKOLİK</strong><span class="bot-section-count">'+live.length+' canlı maç</span></div>'+(live.length?renderLeagueGroups(live):'<div class="empty">Şu anda Maçkolik kaynaklı canlı maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen canlı maç bulunamadı.</div></section></div><div class="empty bot-search-no-results" hidden>Aramayla eşleşen maç bulunamadı.</div>';
     root.filterBotMatches(botSearchText);
   }
   root.openMainView=function(view){

@@ -29,6 +29,11 @@ assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dos
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
 assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
 assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
+assert.ok(navigationSource.includes('fetch("data/nesine-open-fixtures.json"'), "Ana ekran hafif Nesine açık fikstür paketini yüklemeli.");
+assert.ok(navigationSource.includes("hasNesineOdds(match)"), "Yaklaşan maçlar Nesine oranı açılmış maçlarla sınırlandırılmalı.");
+assert.match(navigationSource, /isWithinUpcomingWindow\(match\)&&hasNesineOdds\(match\)/, "Nesine oranı bulunmayan maç ana listeye girmemeli.");
+assert.ok(navigationSource.includes("Nesine’de şu anda oranı açılmış yaklaşan maç bulunmuyor."), "Boş durumda oranı açılmamış fikstürler gösterilmemeli.");
+
 assert.ok(navigationSource.includes('selectedDetailSection="markets"'), "Maç açıldığında bahis kategorileri varsayılan olarak ekranda açılmalı.");
 assert.ok(html.includes('selectedDetailSection = "markets"'), "Doğrudan maç açma akışı bahis kategorileri bölümünü göstermeli.");
 assert.ok(navigationSource.includes("Number.MAX_SAFE_INTEGER"), "Geçersiz maç tarihleri sıralamada listenin sonuna alınmalı.");
@@ -63,6 +68,9 @@ assert.match(performanceUpdaterSource, /write\("bot-picks\.json"/, "Ana ekran i�
 assert.match(performanceUpdaterSource, /upcomingPicksWindowEnd=Date\.now\(\)\+30\*24\*60\*60\*1000/, "Bot tahmin paketi yalnızca bugünü değil, 30 günlük yaklaşan fikstürü kapsamalı.");
 assert.match(performanceUpdaterSource, /kickoffMs>upcomingPicksWindowEnd/, "Gelecek maç tahminleri 30 günlük pencereyle sınırlandırılmalı.");
 assert.ok(html.includes("coupon-create-cta"), "Kupon Yap düğmesi büyük ve belirgin çağrı düğmesi stilini kullanmalı.");
+assert.ok(html.includes("border-left:3px solid #d7b66e"), "Lig bölümleri görsel olarak belirgin biçimde ayrılmalı.");
+
+
 assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
 assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
@@ -75,6 +83,17 @@ const clientBuilder = fs.readFileSync("scripts/build-client-data.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(clientBuilder), "Hafif istemci veri paketi üreticisi sözdizimi hatası içeriyor.");
 assert.match(clientBuilder, /latest-lite\.json/, "Hafif fikstür paketi oluşturulmalı.");
 assert.match(clientBuilder, /stats-history/, "Geçmiş istatistikler lig bazında ayrılmalı.");
+assert.match(clientBuilder, /buildNesineOpenFixtures/, "İstemci veri üreticisi Nesine açık fikstür paketi üretmeli.");
+assert.match(clientBuilder, /hasRealNesinePrice/, "Açık fikstür paketi yalnızca gerçek Nesine oranlarını kabul etmeli.");
+const {buildNesineOpenFixtures} = require("./build-client-data.js");
+const futureKickoff = new Date(Date.now()+24*60*60*1000).toISOString();
+const nesineOpenFixtures = buildNesineOpenFixtures({results:[
+ {sourceProvider:"Nesine",league:"tur.1",home:"Takım A",away:"Takım B",kickoff:futureKickoff,bookmakers:[{name:"Nesine",markets:[{outcomes:[{price:1.75}]}]}]},
+ {sourceProvider:"BSD",league:"tur.1",home:"Takım C",away:"Takım D",kickoff:futureKickoff,bookmakers:[{name:"BSD",markets:[{outcomes:[{price:1.8}]}]}]},
+ {sourceProvider:"Nesine",league:"tur.1",home:"Takım E",away:"Takım F",kickoff:futureKickoff,bookmakers:[{name:"Nesine",markets:[{outcomes:[{price:null}]}]}]}
+]});
+assert.deepEqual(nesineOpenFixtures.map(row=>row.home),["Takım A"], "Yalnızca Nesine’de gerçek oranı bulunan gelecek maçlar görünür fikstüre alınmalı.");
+
 for (const workflow of ["update-data.yml","market-odds.yml","mackolik-live.yml"]) {
   assert.ok(fs.readFileSync(".github/workflows/" + workflow, "utf8").includes("node scripts/build-client-data.js"), workflow + " hafif istemci veri paketlerini üretmeli.");
 }
@@ -146,7 +165,7 @@ assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya 
 assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel kupon kayıt fonksiyonları kaldırılmalı.");
 assert.match(couponUiSource, /stakeAmount:1000/, "Eski yerel kayıtlar dahil her kupon 1.000 TL simülasyon olarak gösterilmeli.");
 assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı eski 12 saatlik yenileme kuralını göstermemeli.");
-assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v7/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
+assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v8/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3\.js/);
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3-ui\.js/);
 assert.doesNotMatch(fs.readFileSync("sw.js", "utf8"), /bot-decisions\.js|bot-ui\.js/);
