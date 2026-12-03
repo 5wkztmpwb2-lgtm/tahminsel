@@ -1,7 +1,7 @@
 name: Tahminsel Maçkolik Canlı Maç Güncelleme
 
-# Canlı skor yenilemesi ana 15 dakikalık veri hattına taşındı.
-# Bu iş akışı yalnızca elle test/onarım için kullanılabilir.
+# Canlı skorlar uygulama kapalıyken de beş dakikada bir yenilenir.
+# Fikstür, oran ve arşiv güncellemeleri ana 15 dakikalık veri hattında sürer.
 on:
   workflow_dispatch:
   schedule:
