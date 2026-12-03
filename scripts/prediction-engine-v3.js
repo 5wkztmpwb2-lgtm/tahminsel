@@ -190,7 +190,7 @@
       dist.forEach((v, k) => { if (side === "over" ? k > threshold : k <= threshold) p += v; });
       return p;
     };
-    if (/halftime fulltime|iy ms/.test(semanticSource) || (/h2h 3 way/.test(key) && /^1\.? yari/.test(name)) || /ilk yari.*mac sonucu|first half.*match result/.test(name)) {
+    if (rule?.type === "combo" || /halftime fulltime|iy ms/.test(semanticSource)) {
       if (!firstMatrix || !secondMatrix) return null;
       const aliases = { "1/1":"11", "1/x":"1x", "1/0":"1x", "1/2":"12", "x/1":"x1", "0/1":"x1", "x/x":"xx", "0/0":"xx", "x/2":"x2", "0/2":"x2", "2/1":"21", "2/x":"2x", "2/0":"2x", "2/2":"22" };
       const compactPick = rawPick.replace(/\s/g, "");
