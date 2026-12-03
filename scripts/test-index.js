@@ -162,8 +162,12 @@ for (const workflow of dataWriterWorkflows) {
   assert.ok(source.includes("queue: max"), workflow + " bekleyen veri güncellemelerini düşürmemeli.");
 }
 const watchdogWorkflow = fs.readFileSync(".github/workflows/data-watchdog.yml", "utf8");
+const watchdogSource = fs.readFileSync("scripts/data-watchdog.js", "utf8");
 assert.ok(watchdogWorkflow.includes('cron: "*/5 * * * *"'), "Veri güncellik gözcüsü beş dakikada bir çalışıp kaçan güncellemeleri yakalamalı.");
-assert.ok(watchdogWorkflow.includes("if (ageMinutes <= 20 || active)"), "Gözcü güncel veya zaten çalışan veri hattına ikinci kez müdahale etmemeli.");
+assert.doesNotThrow(() => new vm.Script(watchdogSource), "Veri güncellik gözcüsünde sözdizimi hatası var.");
+assert.match(watchdogSource, /shouldDispatch\(health\.checkedAt, dataRuns, 20\)/, "Gözcü ana veri hattının 20 dakikalık güncellik eşiğini denetlemeli.");
+assert.match(watchdogSource, /shouldDispatch\(live\.checkedAt, liveRuns, 10\)/, "Gözcü Maçkolik canlı akışının 10 dakikalık güncellik eşiğini denetlemeli.");
+assert.match(watchdogSource, /mackolik-live\.yml/, "Gözcü durmuş canlı akışı yeniden başlatabilmeli.");
 const systemStatusWorkflow = fs.readFileSync(".github/workflows/system-status.yml", "utf8");
 assert.ok(systemStatusWorkflow.includes('workflows: ["Tahminsel Otomatik Veri Güncelleme", "Tahminsel Otomatik Testler"]') && systemStatusWorkflow.includes("types: [completed]"), "Sistem durumu veri hattı ve otomatik testler tamamlandıktan sonra son sonuçlarla yeniden hesaplanmalı.");
 
