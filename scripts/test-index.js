@@ -89,6 +89,11 @@ assert.ok(navigationSource.includes("function ensureDetailData"), "Maç detay ve
 assert.ok(navigationSource.includes('fetch("data/bot-picks.json"'), "Ana ekran performans özeti yerine hafif tahmin paketini yüklemeli.");
 assert.doesNotThrow(() => JSON.parse(fs.readFileSync("data/bot-picks.json","utf8")), "Hafif bot tahmin dosyası geçerli JSON olmalı.");
 assert.ok(navigationSource.includes("function picksForMatch"), "Yaklaşan maç kartlarında bot tahminleri gösterilmeli.");
+assert.match(navigationSource, /data-match-id=/, "Maç kartları detay açılışında kararlı maç kimliği taşımalı.");
+assert.match(navigationSource, /addEventListener\("click",event=>/, "Dinamik maç kartı tıklamaları olay delegasyonu ile yakalanmalı.");
+assert.match(html, /market-category-grid/, "Bahis kategorileri ikonlu, tıklanabilir kart düzeninde gösterilmeli.");
+assert.match(html, /categoryCards\.map/, "Gol, KG, İY/MS, korner, kart ve diğer kategoriler ikonlu kartlarla sunulmalı.");
+assert.match(html, /categoryForMarket\(market\) === selectedCategory/, "Kategori kartı seçimi ilgili pazarları doğru filtrelemeli.");
 const performanceUpdaterSource = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
 assert.match(performanceUpdaterSource, /write\("bot-picks\.json"/, "Ana ekran için hafif bot tahmin paketi üretilmeli.");
 assert.match(performanceUpdaterSource, /upcomingPicksWindowEnd=Date\.now\(\)\+30\*24\*60\*60\*1000/, "Bot tahmin paketi yalnızca bugünü değil, 30 günlük yaklaşan fikstürü kapsamalı.");
