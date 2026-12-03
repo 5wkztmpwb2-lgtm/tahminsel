@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T05:21:40.202Z",
+  "generatedAt": "2026-12-03T06:19:31.351Z",
   "overallStatus": "success",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-03T05:20:36.781Z",
+      "updatedAt": "2026-12-03T06:18:43.981Z",
       "maxAgeHours": 0.5,
       "status": "success",
       "ageMinutes": 1
@@ -14,7 +14,7 @@
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-03T05:20:44.434Z",
+      "updatedAt": "2026-12-03T06:18:51.336Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 1
@@ -22,7 +22,7 @@
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-03T05:21:29.118Z",
+      "updatedAt": "2026-12-03T06:19:23.373Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -30,7 +30,7 @@
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-03T05:21:34.796Z",
+      "updatedAt": "2026-12-03T06:19:27.455Z",
       "maxAgeHours": 26,
       "status": "success",
       "ageMinutes": 0
@@ -41,29 +41,41 @@
       "id": "mackolik",
       "label": "Maçkolik ana maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-03T05:20:18.972Z",
+      "checkedAt": "2026-12-03T06:18:32.440Z",
       "detail": "1007 maç eşleştirildi."
     },
     {
       "id": "fallback",
       "label": "ESPN + BSD yedek kaynakları",
       "status": "success",
-      "checkedAt": "2026-12-03T05:19:40.681Z",
+      "checkedAt": "2026-12-03T06:17:36.970Z",
       "detail": "ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı"
     }
   ],
   "operations": [
     {
-      "id": 47041665452,
+      "id": 47048801909,
+      "name": "Tahminsel Otomatik Veri Güncelleme",
+      "label": "Maç verileri ve arşiv",
+      "branch": "main",
+      "event": "schedule",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-03T06:16:36Z",
+      "updatedAt": "2026-12-03T06:16:40Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47048801909"
+    },
+    {
+      "id": 47042041240,
       "name": "pages build and deployment",
       "label": "pages build and deployment",
       "branch": "main",
       "event": "dynamic",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-03T05:18:54Z",
-      "updatedAt": "2026-12-03T05:19:47Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47041665452"
+      "createdAt": "2026-12-03T05:21:56Z",
+      "updatedAt": "2026-12-03T05:22:44Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47042041240"
     },
     {
       "id": 47041322734,
@@ -88,19 +100,7 @@
       "createdAt": "2026-12-03T05:16:03Z",
       "updatedAt": "2026-12-03T05:16:23Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47041322659"
-    },
-    {
-      "id": 47041322650,
-      "name": "Tahminsel Otomatik Veri Güncelleme",
-      "label": "Maç verileri ve arşiv",
-      "branch": "main",
-      "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-03T05:16:03Z",
-      "updatedAt": "2026-12-03T05:18:59Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47041322650"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T05:20:36.781Z\",\"success\"],[\"odds\",\"2026-12-03T05:20:44.434Z\",\"success\"],[\"bot\",\"2026-12-03T05:21:29.118Z\",\"success\"],[\"coupons\",\"2026-12-03T05:21:34.796Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T05:20:18.972Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T05:19:40.681Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47041665452,\"completed\",\"success\",\"2026-12-03T05:19:47Z\"],[47041322734,\"completed\",\"success\",\"2026-12-03T05:17:02Z\"],[47041322659,\"completed\",\"success\",\"2026-12-03T05:16:23Z\"],[47041322650,\"in_progress\",null,\"2026-12-03T05:18:59Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T06:18:43.981Z\",\"success\"],[\"odds\",\"2026-12-03T06:18:51.336Z\",\"success\"],[\"bot\",\"2026-12-03T06:19:23.373Z\",\"success\"],[\"coupons\",\"2026-12-03T06:19:27.455Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T06:18:32.440Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T06:17:36.970Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47048801909,\"in_progress\",null,\"2026-12-03T06:16:40Z\"],[47042041240,\"completed\",\"success\",\"2026-12-03T05:22:44Z\"],[47041322734,\"completed\",\"success\",\"2026-12-03T05:17:02Z\"],[47041322659,\"completed\",\"success\",\"2026-12-03T05:16:23Z\"]]}"
 }
