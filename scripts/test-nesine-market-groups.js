@@ -39,6 +39,11 @@ const resolvedMarkets = buildMarkets({
   }]
 }, index);
 assert.equal(resolvedMarkets[0].key, "nesine_market_603");
+assert.equal(resolvedMarkets[0].sourceProvider, "Nesine");
+assert.equal(resolvedMarkets[0].providerMarketId, "603");
+assert.equal(resolvedMarkets[0].providerMarketGroupId, 91);
+assert.equal(resolvedMarkets[0].outcomes[0].sourceProvider, "Nesine");
+assert.equal(resolvedMarkets[0].outcomes[0].providerSelectionId, 1);
 assert.equal(resolvedMarkets[0].providerMarketId, "603");
 assert.equal(resolvedMarkets[0].outcomes[0].providerSelectionId, 1);
 assert.equal(resolvedMarkets[0].name, "Maç Sonucu",
