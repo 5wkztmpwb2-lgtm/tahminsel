@@ -54,6 +54,7 @@ function buildMarkets(event) {
   return (event.marketGroups || []).map((group, index) => {
     const name = marketName(group, index);
     const outcomes = (group.odds || []).map(item => ({
+      providerSelectionId: item.id ?? item.oid ?? item.outcomeId ?? item.code ?? null,
       name: String(item.n || item.name || item.value || "").trim(),
       price: toPrice(item.val ?? item.odd ?? item.price),
       point: item.point == null ? null : Number(item.point),
@@ -61,6 +62,7 @@ function buildMarkets(event) {
       sourceBookmakerCount: 1
     })).filter(item => item.name && item.price !== null);
     return {
+      providerMarketId: String(group.id ?? group.marketId ?? group.marketID ?? group.code ?? ""),
       key: "bilyoner_" + normalize(name || String(index + 1)),
       name,
       updatedAt: event.updatedAt || event.lastUpdate || null,
