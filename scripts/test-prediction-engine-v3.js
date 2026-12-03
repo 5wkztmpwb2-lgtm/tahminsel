@@ -113,7 +113,20 @@ const markets = [
     { name: "Üst 7.5" }, { name: "Alt 7.5" }
   ]}
 ];
-const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
+const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));\n
+const periodMismatchResult = Engine.analyze(match, rows, [{
+  name: "İlk Yarı Maç Sonucu",
+  market_key: "h2h_3_way_h1",
+  period: "MS",
+  outcomes: [{ name: "1" }, { name: "X" }, { name: "2" }]
+}], Date.parse("2026-11-01T00:00:00Z"));
+const periodMismatchMarket = periodMismatchResult.tabs.flatMap(tab => tab.markets)[0];
+assert.equal(periodMismatchMarket.marketAudit.valid, false);
+assert.equal(periodMismatchMarket.marketAudit.periodMismatch, true);
+assert.ok(periodMismatchMarket.outcomes.every(outcome => outcome.probability === null),
+  "İlk yarı pazarı MS dönemiyle etiketlendiyse V3 tahmini üretmemeli.");
+
+
 
 // Turkish Üst/Alt normalization must preserve the direction of total-stat markets.
 // Venue preference must count usable stat pairs, not fixtures with missing stats.
@@ -225,7 +238,14 @@ assert.equal(byTab["Takım"].length, 1);
 assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
 assert.equal(byTab["Genel"].length, 1);
-assert.equal(byTab["Skor"].length, 1);
+assert.equal(byTab["Skor"].length, 1);\n
+const unknownMarket = byTab["Yeni"][0];
+assert.equal(unknownMarket.marketAudit.valid, false);
+assert.ok(unknownMarket.outcomes.every(outcome => outcome.probability === null),
+  "Tanımlanmamış sağlayıcı pazarı için model olasılığı üretilmemeli.");
+assert.equal(byTab["Goller"].find(m => m.marketKey === "first_half_result_btts").marketAudit.valid, true,
+  "Türkçe ilk yarı sonucu + KG pazarı denetimden geçmeli.");
+
 // Turkish provider market names may be recognized without a canonical provider key.
 const localizedCombo = Engine.analyze(match, rows, [{
   name: "İlk Yarı Sonucu ve Karşılıklı Gol", market_key: "provider_custom_combo",
