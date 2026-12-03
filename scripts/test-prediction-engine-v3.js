@@ -368,8 +368,10 @@ assert.ok(Math.abs(semanticFirstHalfOutcomes.reduce((sum, item) => sum + item.pr
 
 // Red-card and full-match corner estimates must be pulled toward same-league
 // historical event frequencies when the history is sufficiently large.
-const highEventRows = rows.filter(row => !row.kickoff).map(row => ({
-  ...row,
+const calibrationSourceRows = rows.filter(row => !row.kickoff);
+const highEventRows = Array.from({ length: 24 }, (_, index) => ({
+  ...calibrationSourceRows[index % calibrationSourceRows.length],
+  date: `2026-10-${String(index + 1).padStart(2, "0")}`,
   home_red: 1, away_red: 0,
   home_corners: 8, away_corners: 8
 }));
