@@ -49,10 +49,14 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
     const meta = odds[provider.summary] && typeof odds[provider.summary] === "object"
       ? odds[provider.summary] : {};
     const expectedMatches = Number(meta.attemptedMatches ?? meta.matchedFixtures ?? meta.footballEvents ?? 0);
+    const fetchedAt = Date.parse(meta.fetchedAt || meta.checkedAt || "");
+    const ageMinutes = Number.isFinite(fetchedAt)
+      ? Math.round((now.getTime() - fetchedAt) / 60000) : null;
+    const fresh = ageMinutes !== null && ageMinutes >= -5 && ageMinutes <= 120;
     let status = "unknown";
     if (stepOutcome === "success") {
-      status = counts.matches > 0 && counts.markets > 0 && counts.outcomes > 0
-        ? "success" : expectedMatches > 0 ? "warning" : "success";
+      status = fresh && (counts.matches > 0 && counts.markets > 0 && counts.outcomes > 0 || expectedMatches === 0)
+        ? "success" : "warning";
     } else if (stepOutcome === "failure" || stepOutcome === "cancelled" || stepOutcome === "timed_out") {
       status = "warning";
     }
@@ -84,6 +88,8 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
       markets: counts.markets,
       outcomes: counts.outcomes,
       expectedMatches,
+      fetchedAt: meta.fetchedAt || meta.checkedAt || null,
+      ageMinutes,
       detail: detail.join(" · ")
     };
   }
