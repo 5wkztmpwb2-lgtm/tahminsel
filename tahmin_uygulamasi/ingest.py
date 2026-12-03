@@ -24,10 +24,10 @@ HOME_FIELDS = ("home", "home_team", "homeTeam", "team_home")
 AWAY_FIELDS = ("away", "away_team", "awayTeam", "team_away")
 LEAGUE_FIELDS = ("league", "competition", "league_name", "tournament")
 METRICS = {
-    "ft_home_goals": ("ft_home", "home_goals", "home_score", "score_home", "home_ft"),
-    "ft_away_goals": ("ft_away", "away_goals", "away_score", "score_away", "away_ft"),
-    "ht_home_goals": ("ht_home", "home_ht", "ht_home_goals", "home_half_time"),
-    "ht_away_goals": ("ht_away", "away_ht", "ht_away_goals", "away_half_time"),
+    "ft_home_goals": ("ft_home", "home_goals", "home_score", "homeScore", "score_home", "home_ft"),
+    "ft_away_goals": ("ft_away", "away_goals", "away_score", "awayScore", "score_away", "away_ft"),
+    "ht_home_goals": ("ht_home", "home_ht", "ht_home_goals", "home_half_time", "homeHT", "halfTimeHome"),
+    "ht_away_goals": ("ht_away", "away_ht", "ht_away_goals", "away_half_time", "awayHT", "halfTimeAway"),
     "home_xg": ("home_xg", "xg_home", "home_expected_goals"),
     "away_xg": ("away_xg", "xg_away", "away_expected_goals"),
 }
