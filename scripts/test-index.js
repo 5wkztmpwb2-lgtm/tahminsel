@@ -38,9 +38,7 @@ const normalizeUiTeam = value => String(value || "")
   .replace(/[\u0300-\u036f]/g, "")
   .replace(/[^a-z0-9]/g, "");
 
-const debugLogs = [];
 const oddsContext = {
-  console: { log: (...args) => debugLogs.push(args) },
   marketOddsData: {
     updatedAt: "2026-12-04T10:00:00Z",
     results: [
@@ -78,11 +76,7 @@ const oddsContext = {
   normalizeTeam: normalizeUiTeam,
   TahminselBetRules: require("./bet-market-rules.js")
 };
-const instrumentedOddsMarketSource = oddsMarketSource.replace(
-  "const previous = bestOutcomes.get(selectionKey);",
-  `if (realMarket.key === "first_half_result_btts") console.log("COMBO_TRACE", {name:real.name, type:marketRule?.type, canonicalSelection, selectionName, selectionKey, modelProbability, hasModelMarket:!!modelMarket});\n          const previous = bestOutcomes.get(selectionKey);`
-);
-vm.runInNewContext(instrumentedOddsMarketSource, oddsContext);
+vm.runInNewContext(oddsMarketSource, oddsContext);
 const consolidatedOdds = oddsContext.getOddsMarkets(
   { home: "Barcelona", away: "Atletico Madrid", leagueSlug: "test" },
   [{ name: "Model · Toplam Gol", outcomes: [
@@ -126,7 +120,6 @@ oddsContext.marketOddsData.results = [
     }] }]
   }
 ];
-console.log("PROVIDER_COMBO_DIAGNOSTICS", JSON.stringify(debugLogs));
 const comboNames = ["1 Var", "1 Yok", "X Var", "X Yok", "2 Var", "2 Yok"];
 const comboOdds = oddsContext.getOddsMarkets(
   { home: "Barcelona", away: "Atletico Madrid", leagueSlug: "test" },
