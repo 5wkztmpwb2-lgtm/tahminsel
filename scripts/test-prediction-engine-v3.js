@@ -281,7 +281,10 @@ assert.ok(Math.abs(sparseHalfMarket.outcomes.reduce((sum, outcome) => sum + outc
   "İY/MS dokuz kombinasyonu yüzde 100'e tamamlanmalı.");
 assert.ok(Math.abs(sumFor("first_half_result_btts") - 100) < 0.1);
 assert.ok(Math.abs(sumFor("both_halves_btts") - 100) < 0.1);
-assert.ok(Math.abs(sumFor("correct_score_h1") - 100) < 0.1);
+assert.ok(Math.abs(sumFor("correct_score_h1") - 100) < 0.1);\nconst firstHalfScoreMarket = allMarkets.find(market => market.marketKey === "correct_score_h1");
+assert.ok(firstHalfScoreMarket.outcomes.every(outcome => outcome.probability !== null),
+  "İlk yarı Diğer seçeneği, listelenmeyen skorların toplam olasılığını hesaplamalı.");
+
 // Skorları eksik olsa da takım/lig istatistikleri bulunan arşiv maçları
 // korner, kart ve şut tahminlerine katkı vermeli; gol tahminine katkı vermemeli.
 const statOnlyRows = rows.filter(row => !row.kickoff).map(row => ({
