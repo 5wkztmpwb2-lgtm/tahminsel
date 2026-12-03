@@ -8,7 +8,9 @@ const PROVIDERS = [
   { key: "nesine", label: "Nesine", source: "Nesine", env: "NESINE_OUTCOME", summary: "nesine" },
   { key: "bsd", label: "BSD", source: "BSD", env: "BSD_OUTCOME", summary: "bsd" },
   { key: "iddaa", label: "İddaa", source: "iddaa", env: "IDDAA_OUTCOME", summary: "iddaa" },
-  { key: "bilyoner", label: "Bilyoner", source: "Bilyoner", env: "BILYONER_OUTCOME", summary: "bilyoner" }
+  { key: "bilyoner", label: "Bilyoner", source: "Bilyoner", env: "BILYONER_OUTCOME", summary: "bilyoner" },
+  { key: "oley", label: "Oley", source: "Oley", env: "OLEY_OUTCOME", summary: "oley", enabled: false },
+  { key: "misli", label: "Misli", source: "Misli", env: "MISLI_OUTCOME", summary: "misli", enabled: false }
 ];
 
 function readJson(file, fallback = {}) {
@@ -69,6 +71,7 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
       expectedMatches + " beklenen maç",
       "çalışma: " + (stepOutcome || "sonuç yok")
     ];
+    if (provider.enabled === false) detail.push("collector etkin değil; kaynak doğrulanmadı");
     if (failure?.error) detail.push(String(failure.error).slice(0, 220));
     if (Number(odds[provider.summary]?.pendingMatches || 0) > 0) {
       detail.push(Number(odds[provider.summary].pendingMatches) + " maçta oran bekleniyor");
