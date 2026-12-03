@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T00:24:25.970Z",
+  "generatedAt": "2026-12-03T00:24:54.838Z",
   "overallStatus": "success",
   "freshness": [
     {
@@ -54,28 +54,40 @@
   ],
   "operations": [
     {
-      "id": 47002954332,
+      "id": 47003018137,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-03T00:24:33Z",
+      "updatedAt": "2026-12-03T00:24:41Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47003018137"
+    },
+    {
+      "id": 47003007497,
       "name": "Bet market rules regression",
       "label": "Bet market rules regression",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-03T00:24:05Z",
-      "updatedAt": "2026-12-03T00:24:09Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47002954332"
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-03T00:24:28Z",
+      "updatedAt": "2026-12-03T00:24:44Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47003007497"
     },
     {
-      "id": 47002954312,
+      "id": 47003007416,
       "name": "Tahminsel Otomatik Testler",
       "label": "Otomatik testler",
       "branch": "main",
       "event": "push",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-03T00:24:05Z",
-      "updatedAt": "2026-12-03T00:24:08Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47002954312"
+      "createdAt": "2026-12-03T00:24:28Z",
+      "updatedAt": "2026-12-03T00:24:37Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47003007416"
     },
     {
       "id": 47002954306,
@@ -90,18 +102,6 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47002954306"
     },
     {
-      "id": 47002952336,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-03T00:24:04Z",
-      "updatedAt": "2026-12-03T00:24:08Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47002952336"
-    },
-    {
       "id": 47002534286,
       "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
       "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
@@ -114,5 +114,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47002534286"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T23:19:51.285Z\",\"success\"],[\"odds\",\"2026-12-02T23:44:36.135Z\",\"success\"],[\"bot\",\"2026-12-02T23:29:50.621Z\",\"success\"],[\"coupons\",\"2026-12-02T23:29:53.674Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T23:20:45.963Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T23:19:51.285Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[47002954332,\"in_progress\",null,\"2026-12-03T00:24:09Z\"],[47002954312,\"in_progress\",null,\"2026-12-03T00:24:08Z\"],[47002954306,\"in_progress\",null,\"2026-12-03T00:24:08Z\"],[47002952336,\"in_progress\",null,\"2026-12-03T00:24:08Z\"],[47002534286,\"completed\",\"success\",\"2026-12-03T00:21:35Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T23:19:51.285Z\",\"success\"],[\"odds\",\"2026-12-02T23:44:36.135Z\",\"success\"],[\"bot\",\"2026-12-02T23:29:50.621Z\",\"success\"],[\"coupons\",\"2026-12-02T23:29:53.674Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T23:20:45.963Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T23:19:51.285Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[47003018137,\"in_progress\",null,\"2026-12-03T00:24:41Z\"],[47003007497,\"completed\",\"success\",\"2026-12-03T00:24:44Z\"],[47003007416,\"in_progress\",null,\"2026-12-03T00:24:37Z\"],[47002954306,\"in_progress\",null,\"2026-12-03T00:24:08Z\"],[47002534286,\"completed\",\"success\",\"2026-12-03T00:21:35Z\"]]}"
 }
