@@ -1,5 +1,5 @@
 "use strict";
-const VERSION = "tahminsel-shell-v10";
+const VERSION = "tahminsel-shell-v11";
 const BASE = new URL("./", self.registration.scope);
 const SHELL = [
   new URL("./", BASE).href,
