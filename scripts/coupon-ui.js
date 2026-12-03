@@ -156,39 +156,70 @@
     creatingCoupon=true;
     renderCoupons();
     try{
-      const response=await fetch("data/bot-picks.json",{cache:"no-store"});
-      if(!response.ok)throw new Error("V3 tahmin verisi alınamadı (HTTP "+response.status+").");
-      const data=await response.json();
-      const rows=(data.picks||[]).filter(row=>
-        row.status==="pending" &&
-        row.probabilitySource==="Tahminsel istatistik modeli" &&
-        Number(row.odds)>1 &&
-        Date.parse(row.kickoff)>Date.now()
-      );
-      const matchesById=new Map();
-      for(const row of rows){
-        const id=String(row.matchId||"");
-        if(!id)continue;
-        if(!matchesById.has(id))matchesById.set(id,{
-          id,home:row.home,away:row.away,country:row.country||"",
-          leagueName:row.league||"",date:row.kickoff
+      const now=Date.now();
+      const today=dateInIstanbul(new Date(now));
+      const allMatches=getMatches();
+      const matches=[];
+      const decisionsByMatchId=new Map();
+
+      for(const match of allMatches){
+        const kickoff=Date.parse(match.date||"");
+        if(!Number.isFinite(kickoff)||kickoff<=now||dateInIstanbul(new Date(kickoff))!==today)continue;
+
+        // Kupon tahmini, ekranda maç detayında kullanılan aynı V3 motorundan
+        // ve yalnızca gerçek fiyatı bulunan sağlayıcı pazarlarından üretilir.
+        const realMarkets=getMarkets(match).filter(market=>
+          market.isOddsOnly===true&&
+          (market.outcomes||[]).some(outcome=>Number(outcome.odds)>1)
+        );
+        if(!realMarkets.length)continue;
+
+        const v3=window.TahminselPredictionV3.analyze(
+          match,getStatsRows(match),realMarkets,now
+        );
+        const decisions=[];
+        for(const tab of v3.tabs||[]){
+          for(const market of tab.markets||[]){
+            for(const outcome of market.outcomes||[]){
+              if(outcome.actionable!==true||outcome.estimatedProbability===null||
+                 !Number.isFinite(Number(outcome.estimatedProbability))||
+                 !Number.isFinite(Number(outcome.odds))||Number(outcome.odds)<=1)continue;
+              decisions.push({
+                market:market.market,
+                market_key:market.marketKey,
+                point:market.line,
+                sourceProvider:market.provider,
+                bookmaker:market.bookmaker||market.provider,
+                pick:{
+                  selection:outcome.selection,
+                  modelProbability:outcome.estimatedProbability,
+                  odds:outcome.odds,
+                  probabilitySource:"Tahminsel istatistik modeli",
+                  riskLevel:Number(outcome.confidence)>=75?"Düşük":
+                    Number(outcome.confidence)>=60?"Orta":"Yüksek"
+                }
+              });
+            }
+          }
+        }
+        if(!decisions.length)continue;
+        const id=String(match.id);
+        matches.push({
+          id,home:match.home,away:match.away,
+          country:match.country||match.countryName||"",
+          leagueName:match.leagueName||match.league||"",
+          date:match.date
         });
+        decisionsByMatchId.set(id,decisions);
       }
-      const matches=[...matchesById.values()];
-      const result=window.TahminselCouponEngine.generateOnDemandCoupon(matches,match=>
-        rows.filter(row=>String(row.matchId)===String(match.id)).map(row=>({
-          market:row.market,
-          market_key:row.marketKey||row.settlementMarketKey,
-          point:row.point,
-          sourceProvider:row.sourceProvider,
-          bookmaker:row.bookmaker||row.sourceProvider,
-          pick:{selection:row.selection,modelProbability:row.probability,odds:row.odds,
-            probabilitySource:row.probabilitySource,riskLevel:row.riskLevel}
-        })),
-        dateInIstanbul(new Date())
+
+      const result=window.TahminselCouponEngine.generateOnDemandCoupon(
+        matches,
+        match=>decisionsByMatchId.get(String(match.id))||[],
+        today
       );
       if(!result.coupon){
-        window.alert("Bugün V3 kurallarına ve oran şartlarına uyan uygun seçim bulunamadı. Yeni analizler geldikçe tekrar deneyebilirsin.");
+        window.alert("Bugün V3 motorunun gerçek oranlarla doğruladığı, izinli kupon pazarlarında yeterli değer taşıyan seçim bulunamadı. Yeni analizler geldikçe tekrar deneyebilirsin.");
         return;
       }
       let saved=[];
@@ -201,7 +232,7 @@
       activeCouponTab="ready";
       renderCoupons();
     }catch(error){
-      console.error("Kupon oluşturulamadı.",error);
+      console.error("V3 kupon oluşturulamadı.",error);
       window.alert("Kupon oluşturulamadı: "+(error?.message||"Bilinmeyen hata"));
     }finally{
       creatingCoupon=false;
