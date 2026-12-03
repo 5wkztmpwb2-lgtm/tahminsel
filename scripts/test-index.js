@@ -101,7 +101,8 @@ assert.match(navigationSource, /data-match-id=/, "Maç kartları detay açılı�
 assert.ok(navigationSource.includes('activeMainView="bot"') && navigationSource.includes("root.render();"), "Maç seçimi Tahmin Botu görünümünde detay ekranını doğrudan render etmeli.");
 
 
-assert.ok(navigationSource.includes('onclick="window.selectMatch(this.dataset.matchId)"'), "Her maç kartı doğrudan maç detay ekranını açabilmeli.");
+assert.ok(navigationSource.includes('onclick="window.selectMatch(this.dataset.matchId)"'), "Her maç kartı doğrudan maç detay ekranını açabilmeli.
+assert.match(html, /function goBack\(\)[\s\S]*?selectedMatch = null;[\s\S]*?render\(\);/, "Maç detayından geri dönüş etkin navigasyon renderını kullanmalı.");");
 assert.match(html, /market-category-grid/, "Bahis kategorileri ikonlu, tıklanabilir kart düzeninde gösterilmeli.");
 assert.match(html, /categoryCards\.map/, "Gol, KG, İY/MS, korner, kart ve diğer kategoriler ikonlu kartlarla sunulmalı.");
 assert.match(html, /categoryForMarket\(market\) === selectedCategory/, "Kategori kartı seçimi ilgili pazarları doğru filtrelemeli.");
