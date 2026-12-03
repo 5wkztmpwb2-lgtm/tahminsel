@@ -376,6 +376,15 @@ async function main() {
     updatedAt: new Date().toISOString(),
     source: "Bzzoiro Sports Data",
     parserVersion: PARSER_VERSION,
+    bsd: {
+      fetchedAt: new Date().toISOString(),
+      testedMatches: retained.length,
+      attemptedMatches: fixtures.length,
+      pendingMatches: failures.length,
+      markets: semanticTotals.markets,
+      recognizedMarkets: semanticTotals.recognized,
+      unrecognizedMarkets: semanticTotals.unrecognized
+    },
     nesine: previousOdds.nesine || null,
     iddaa: previousOdds.iddaa || null,
     quota: { remaining: quotaRemaining },
