@@ -2235,6 +2235,29 @@ function getOddsMarkets(match, modelMarkets) {
             selectionName = comboNames[realName] || real.name;
           }
 
+          const canonicalSelection = marketRule
+            ? TahminselBetRules.normalizeSelection(real.name, marketRule.type, match)
+            : null;
+          if (marketRule?.type === "firstHalfCombo") {
+            const labels = {
+              "1_yes": "1 Var", "1_no": "1 Yok",
+              "x_yes": "X Var", "x_no": "X Yok",
+              "2_yes": "2 Var", "2_no": "2 Yok"
+            };
+            selectionName = labels[canonicalSelection] || selectionName;
+          } else if (marketRule?.type === "bothHalvesBtts") {
+            const labels = {
+              yes_yes: "Var/Var", yes_no: "Var/Yok",
+              no_yes: "Yok/Var", no_no: "Yok/Yok"
+            };
+            selectionName = labels[canonicalSelection] || selectionName;
+          } else if (marketRule?.type === "binary") {
+            selectionName = canonicalSelection === "yes" ? "Var" :
+              canonicalSelection === "no" ? "Yok" : selectionName;
+          } else if (marketRule?.type === "score" && canonicalSelection === "diger") {
+            selectionName = "Diğer";
+          }
+
           let modelProbability = null;
 
           if (modelMarket) {
