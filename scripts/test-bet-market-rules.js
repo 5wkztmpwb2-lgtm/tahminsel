@@ -172,6 +172,25 @@ const missingPeriodAudit = rules.auditMarkets([{
 assert.equal(missingPeriodAudit.recognized[0].valid, true,
   "Sağlayıcının dönem alanı vermemesi tek başına geçerli pazar etiketini bozmamalı.");
 
+const incompleteMarketAudit = rules.auditMarkets([{
+  sourceProvider: "Nesine",
+  providerMarketId: "incomplete-1x2",
+  key: "h2h_3_way",
+  name: "Maç Sonucu",
+  outcomes: [{name:"1"}]
+}], match);
+assert.equal(incompleteMarketAudit.recognized[0].outcomeSetValid, false);
+assert.equal(incompleteMarketAudit.recognized[0].valid, false,
+  "Tek bir seçeneği gelen 1X2 pazarı tam ve tahmine hazır kabul edilmemeli.");
+
+assert.equal(rules.validateOutcomes(rules.identifyMarket({key:"draw_no_bet"}),[
+  {name:"1"},{name:"2"}
+],match),true);
+assert.equal(rules.validateOutcomes(rules.identifyMarket({key:"total_goals_6_plus"}),[
+  {name:"6+"}
+],match),true);
+
+
 console.log("V3-compatible bet market rules regression tests: PASS");
 
 const providerOutcomeShapes = [
