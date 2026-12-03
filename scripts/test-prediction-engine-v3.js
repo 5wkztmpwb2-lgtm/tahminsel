@@ -216,7 +216,8 @@ assert.equal(sparseStatsOut.find(m => m.marketKey === "alternate_totals_yellow_c
 assert.equal(sparseStatsOut.find(m => m.marketKey === "alternate_totals_red_cards").samples, 4,
   "Kırmızı kart örnek sayısı sarı kart verisine veya tam maç geçmişine bağlanmamalı.");
 assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_yellow_cards").outcomes.every(o => o.probability !== null));
-assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_red_cards").outcomes.every(o => o.probability !== null));
+assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_red_cards").outcomes.every(o => o.probability === null),
+  "20 doğrulanmış kırmızı kart örneği yoksa model tahmin üretmemeli.");
 const firstCornerP = byTab["Korner/Kart"].find(m => m.marketKey === "first_half_corners").outcomes[0].probability;
 const secondCornerP = byTab["Korner/Kart"].find(m => m.marketKey === "second_half_corners").outcomes[0].probability;
 assert.notEqual(firstCornerP, secondCornerP, "İlk ve ikinci yarı kornerleri aynı tam maç verisine bağlanmamalı.");
