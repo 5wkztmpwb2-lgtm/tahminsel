@@ -51,7 +51,7 @@ assert.match(failed.providers.bilyoner.detail, /HTTP 503/);
 assert.equal(failed.providers.bilyoner.lastSuccessfulAt, healthy.providers.bilyoner.lastSuccessfulAt);
 
 const emptySuccess = buildProviderHealth({
-  odds: {results:[],failures:[]},
+  odds: {results:[],failures:[],nesine:{footballEvents:4}},
   outcomes: {NESINE_OUTCOME:"success"},
   now: new Date("2026-12-04T00:30:00Z")
 });
@@ -59,5 +59,12 @@ assert.equal(emptySuccess.providers.nesine.status, "warning",
   "HTTP başarılı olsa bile hiç oran kaydı oluşmadıysa kaynak yeşil sayılmamalı.");
 assert.equal(emptySuccess.providers.bsd.status, "unknown",
   "Sonuç üretilmeyen sağlayıcı bilinmiyor olarak kalmalı.");
+const noFixtureWindow = buildProviderHealth({
+  odds: {results:[],failures:[],nesine:{footballEvents:0}},
+  outcomes: {NESINE_OUTCOME:"success"},
+  now: new Date("2026-12-04T00:45:00Z")
+});
+assert.equal(noFixtureWindow.providers.nesine.status, "success",
+  "Sorgulanacak fikstür yoksa kaynak hatalı sayılmamalı.");
 
 console.log("BAŞARILI: Bahis sağlayıcı sağlık ve sonuç kaydı testleri geçti.");
