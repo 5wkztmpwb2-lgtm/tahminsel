@@ -424,6 +424,7 @@ assert.match(html, /buildHalfTimeFullTimeMarket\(match, rows, feature, goalDistr
 
 assert.match(html, /function buildCorrectScoreMarket\(match, rows, half, distribution\)/, "Doğru skor pazarları ortak dağılımı kullanmalı.");
 assert.match(html, /function buildHalfResultMarket\(match, rows, half, distribution\)/, "İlk ve ikinci yarı maç sonucu ortak dağılımı kullanmalı.");
+assert.equal((html.match(/function buildHalfResultMarket\(/g)||[]).length, 1, "İlk/ikinci yarı maç sonucu için eski fonksiyon yeni ortak dağılım modelini ezmemeli.");
 assert.match(html, /Model · KG Var ve 3\.5 Üst/, "KG ve üst kombine gol pazarı ortak dağılımdan üretilmeli.");
 assert.match(html, /Model · Her İki Yarıda Karşılıklı Gol/, "Her iki yarıda KG ortak modelden üretilmeli.");
 assert.match(html, /Model · Her İki Yarıda 1\.5 Üst/, "Her iki yarıda 1.5 üst ortak modelden üretilmeli.");
