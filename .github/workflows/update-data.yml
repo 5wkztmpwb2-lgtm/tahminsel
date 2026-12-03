@@ -1,4 +1,3 @@
-
 name: Tahminsel Otomatik Veri Güncelleme
 
 on:
@@ -22,73 +21,55 @@ on:
 permissions:
   contents: write
 
+# Fikstür/arşiv akışı canlı skor akışından bağımsız çalışır.
 concurrency:
-  group: tahminsel-market-pipeline
+  group: tahminsel-fixture-archive-pipeline
   cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
-
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
         with:
           ref: main
-
       - name: Node.js kur
         uses: actions/setup-node@v4
         with:
           node-version: 20
-
       - name: Maç verilerini güncelle
         run: node scripts/update-data.js
-
       - name: Maçkolik ana fikstür ve yakın geçmiş kaynağını dene
         run: node scripts/mackolik-fixtures.js
-
       - name: BSD alternatif fikstürlerini birleştir
         run: node scripts/merge-bsd-fixtures.js
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
-
-# Oyuncu olay adayları ve tekilleştirilmiş takım geçmişi değişince veri seti yeniden üretilir.
       - name: Danimarka ve Norveç geçmiş maç istatistiklerini BSD ile tamamla
         run: node scripts/enrich-bsd-league-stats.js
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
-
       - name: SofaScore kadro ve oyuncu olay geçmişini tamamla
         run: node scripts/sofascore-player-data.js
-
       - name: Oyuncu gol, asist ve kart tahminlerini hesapla
         run: node scripts/build-player-insights.js
-
       - name: Oyuncu veri kaynağı ve olay kapsamını kaydet
         run: echo "Oyuncu geçmişi, ESPN maç kadrosu ve gol/asist/kart olaylarından üretildi."
-
       - name: Maç öncesi istatistik özelliklerini hesapla
         run: node scripts/build-match-features.js
-
-
       - name: İstatistik motoru testleri
         run: node scripts/test-build-match-features.js
-
       - name: Güncel lig ve istatistik kapsama raporu
         run: node scripts/report-data-health.js
-
       - name: Yinelenen maç kimliklerini temizle
         run: node scripts/dedupe-latest-matches.js
-
       - name: Bot tercihlerini ve başarı sonuçlarını oyuncu verileriyle yenile
         run: node scripts/update-bot-performance.js
-
       - name: Yayın öncesi veri bütünlüğü doğrulaması
         run: node scripts/validate-data.js data
-
       - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
         run: node scripts/build-client-data.js
-
       - name: Güncel verileri ve arşivi kaydet
         run: |
           git config user.name "github-actions[bot]"
@@ -97,9 +78,7 @@ jobs:
           git diff --cached --quiet || git commit -m "Tahminsel maç verileri ve kalıcı arşiv güncellemesi"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
-            if git push; then
-              exit 0
-            fi
+            if git push; then exit 0; fi
             echo "Push çakışması; tekrar denenecek (${attempt}/5)."
             sleep $((attempt * 3))
           done
