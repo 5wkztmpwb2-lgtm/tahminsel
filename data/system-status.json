@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T00:38:12.656Z",
+  "generatedAt": "2026-12-03T00:38:35.545Z",
   "overallStatus": "success",
   "freshness": [
     {
@@ -9,7 +9,7 @@
       "updatedAt": "2026-12-02T23:19:51.285Z",
       "maxAgeHours": 12,
       "status": "success",
-      "ageMinutes": 78
+      "ageMinutes": 79
     },
     {
       "id": "odds",
@@ -17,7 +17,7 @@
       "updatedAt": "2026-12-03T00:36:55.232Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 1
+      "ageMinutes": 2
     },
     {
       "id": "bot",
@@ -54,15 +54,27 @@
   ],
   "operations": [
     {
+      "id": 47004903608,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-03T00:38:15Z",
+      "updatedAt": "2026-12-03T00:38:22Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47004903608"
+    },
+    {
       "id": 47004881647,
       "name": "Tahminsel Otomatik Testler",
       "label": "Otomatik testler",
       "branch": "main",
       "event": "push",
-      "status": "queued",
+      "status": "in_progress",
       "conclusion": null,
       "createdAt": "2026-12-03T00:38:06Z",
-      "updatedAt": "2026-12-03T00:38:10Z",
+      "updatedAt": "2026-12-03T00:38:12Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47004881647"
     },
     {
@@ -71,23 +83,11 @@
       "label": "Bet market rules regression",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-12-03T00:38:06Z",
-      "updatedAt": "2026-12-03T00:38:09Z",
+      "updatedAt": "2026-12-03T00:38:21Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47004881623"
-    },
-    {
-      "id": 47004880684,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "queued",
-      "conclusion": null,
-      "createdAt": "2026-12-03T00:38:05Z",
-      "updatedAt": "2026-12-03T00:38:11Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47004880684"
     },
     {
       "id": 47004859231,
@@ -114,5 +114,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47004675233"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T23:19:51.285Z\",\"success\"],[\"odds\",\"2026-12-03T00:36:55.232Z\",\"success\"],[\"bot\",\"2026-12-03T00:37:10.422Z\",\"success\"],[\"coupons\",\"2026-12-03T00:37:15.981Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T23:20:45.963Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T23:19:51.285Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[47004881647,\"queued\",null,\"2026-12-03T00:38:10Z\"],[47004881623,\"in_progress\",null,\"2026-12-03T00:38:09Z\"],[47004880684,\"queued\",null,\"2026-12-03T00:38:11Z\"],[47004859231,\"in_progress\",null,\"2026-12-03T00:37:59Z\"],[47004675233,\"completed\",\"success\",\"2026-12-03T00:37:34Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-02T23:19:51.285Z\",\"success\"],[\"odds\",\"2026-12-03T00:36:55.232Z\",\"success\"],[\"bot\",\"2026-12-03T00:37:10.422Z\",\"success\"],[\"coupons\",\"2026-12-03T00:37:15.981Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-02T23:20:45.963Z\",\"1007 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-02T23:19:51.285Z\",\"Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder.\"]],\"operations\":[[47004903608,\"in_progress\",null,\"2026-12-03T00:38:22Z\"],[47004881647,\"in_progress\",null,\"2026-12-03T00:38:12Z\"],[47004881623,\"completed\",\"success\",\"2026-12-03T00:38:21Z\"],[47004859231,\"in_progress\",null,\"2026-12-03T00:37:59Z\"],[47004675233,\"completed\",\"success\",\"2026-12-03T00:37:34Z\"]]}"
 }
