@@ -10,6 +10,7 @@ on:
       - "data/bsd-api-health.json"
       - "scripts/update-data.js"
       - "scripts/system-status.js"
+      - "scripts/audit-league-metadata.js"
       - "scripts/mackolik-fixtures.js"
       - "scripts/mackolik-live.js"
       - "scripts/merge-bsd-fixtures.js"
@@ -104,6 +105,8 @@ jobs:
         run: node scripts/report-data-health.js
       - name: Yinelenen maç kimliklerini temizle
         run: node scripts/dedupe-latest-matches.js
+      - name: Ülke ve lig metadata denetimi
+        run: node scripts/audit-league-metadata.js
       - name: Bot tercihlerini ve başarı sonuçlarını oyuncu verileriyle yenile
         run: node scripts/update-bot-performance.js
       - name: Nesine popüler kuponlarından Var/Var maçlarını topla
