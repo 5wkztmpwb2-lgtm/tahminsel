@@ -74,7 +74,11 @@ const oddsContext = {
   normalizeTeam: normalizeUiTeam,
   TahminselBetRules: require("./bet-market-rules.js")
 };
-vm.runInNewContext(oddsMarketSource, oddsContext);
+const instrumentedOddsMarketSource = oddsMarketSource.replace(
+  "const previous = bestOutcomes.get(selectionKey);",
+  `if (realMarket.key === "first_half_result_btts") console.log("COMBO_TRACE", {name:real.name, type:marketRule?.type, canonicalSelection, selectionName, selectionKey, modelProbability, hasModelMarket:!!modelMarket});\n          const previous = bestOutcomes.get(selectionKey);`
+);
+vm.runInNewContext(instrumentedOddsMarketSource, oddsContext);
 const consolidatedOdds = oddsContext.getOddsMarkets(
   { home: "Barcelona", away: "Atletico Madrid", leagueSlug: "test" },
   [{ name: "Model · Toplam Gol", outcomes: [
