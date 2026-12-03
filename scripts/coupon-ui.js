@@ -33,11 +33,43 @@
     }
     if(changed)writeStore();
   }
+  function syncLocalCouponResults(rows){
+    let coupons=[];
+    try{coupons=JSON.parse(localStorage.getItem("tahminselV3OnDemandCouponsV1")||"[]");}catch{}
+    if(!Array.isArray(coupons)||!coupons.length)return;
+    const byPick=new Map();
+    for(const row of rows||[]){
+      const key=[String(row.matchId),String(row.marketKey||""),String(row.selection||""),String(row.sourceProvider||"")].join("|");
+      byPick.set(key,row.result);
+    }
+    let changed=false;
+    for(let i=0;i<coupons.length;i++){
+      const coupon=coupons[i];
+      if(coupon.status==="settled")continue;
+      const results={};
+      let complete=true;
+      for(const pick of coupon.picks||[]){
+        const key=[String(pick.matchId),String(pick.marketKey||""),String(pick.selection||""),String(pick.provider||"")].join("|");
+        const result=byPick.get(key);
+        if(!["correct","wrong"].includes(result)){complete=false;break;}
+        results[String(pick.matchId)]=result;
+      }
+      if(complete){
+        const settled=window.TahminselCouponEngine.settleFromPickResults(coupon,results);
+        if(settled){coupons[i]=settled;changed=true;}
+      }
+    }
+    if(changed)localStorage.setItem("tahminselV3OnDemandCouponsV1",JSON.stringify(coupons));
+  }
   async function refresh(){
     try {
       const response = await fetch("data/coupons.json", {cache:"no-store"});
       if(!response.ok)return;
       const fresh = await response.json();
+      try{
+        const resultResponse=await fetch("data/bot-coupon-results.json",{cache:"no-store"});
+        if(resultResponse.ok){const resultData=await resultResponse.json();syncLocalCouponResults(resultData.results||[]);}
+      }catch(error){console.warn("Kupon sonuçları henüz güncellenemedi.",error);}
       const resetEpoch = String(fresh.resetEpoch || "");
       let previousResetEpoch = "";
       try { previousResetEpoch = localStorage.getItem("tahminselCouponResetEpochV1") || ""; } catch {}
