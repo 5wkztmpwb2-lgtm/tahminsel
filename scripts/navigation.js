@@ -78,7 +78,7 @@
       const picks=picksForMatch(match);
       const picksHtml=picks.length?'<div class="match-prediction">'+picks.map(row=>safe(row.market)+': <b>'+safe(row.selection)+'</b>').join(' · ')+'</div>':'';
       const searchable=[match.home,match.away,getLeague(match),getMatchCountry(match)].join(" ");
-      return '<button type="button" class="match bot-match-card" data-match-id="'+safe(match.id)+'" data-search="'+safe(searchable)+'" onclick="window.selectMatch(this.dataset.matchId)"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
+      return '<button type="button" class="match bot-match-card" data-match-id="'+safe(match.id)+'" data-search="'+safe(searchable)+'"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
     }).join("");
   }
   function matchTimestamp(match){
@@ -233,6 +233,22 @@
   };
   root.closePerformance=function(){activeMainView="bot";selectedMatch=null;setActive();renderMatches();};
   root.closeCoupons=function(){activeMainView="bot";selectedMatch=null;setActive();renderMatches();};
+  // iOS/Safari dokunmalarında dinamik maç kartlarını tek noktadan yakala.
+  document.addEventListener("click",function(event){
+    const target=event.target;
+    const card=target&&typeof target.closest==="function"?target.closest(".bot-match-card[data-match-id]"):null;
+    if(!card||!document.getElementById("content")?.contains(card))return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const id=card.getAttribute("data-match-id");
+    if(!id)return;
+    try{root.selectMatch(id);}
+    catch(error){
+      console.error("Maç detayı açılamadı:",error);
+      const content=document.getElementById("content");
+      if(content)content.insertAdjacentHTML("afterbegin",'<div class="empty">Maç detayı açılırken hata oluştu. Lütfen tekrar dokun.</div>');
+    }
+  },true);
   activeMainView="bot";
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{setActive();root.render();});
   else{setActive();root.render();}
