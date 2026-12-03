@@ -108,17 +108,6 @@
       '<section class="bot-league-group"><div class="bot-league-head"><strong>'+safe(group.country)+' · '+safe(group.league)+'</strong><span>'+group.matches.length+' maç</span></div><div class="match-list">'+renderRows(group.matches)+'</div></section>'
     ).join("");
   }
-  // Dinamik maç kartlarında inline onclick yerine tek bir güvenilir olay dinleyicisi kullan.
-  const matchContentRoot=$("content");
-  if(matchContentRoot&&!matchContentRoot.dataset.matchNavigationBound){
-    matchContentRoot.dataset.matchNavigationBound="true";
-    matchContentRoot.addEventListener("click",event=>{
-      const card=event.target.closest(".bot-match-card[data-match-id]");
-      if(!card||!matchContentRoot.contains(card))return;
-      event.preventDefault();
-      root.selectMatch(card.dataset.matchId);
-    });
-  }
   root.filterBotMatches=function(value){
     botSearchText=String(value||"");
     const query=searchText(botSearchText);
@@ -147,6 +136,18 @@
     if(globalEmpty)globalEmpty.hidden=totalVisible!==0;
   };
   root.clearBotSearch=function(){botSearchText="";renderMatches();};
+  // Dinamik maç kartlarında inline onclick yerine tek bir güvenilir olay dinleyicisi kullan.
+  const matchContentRoot=$("content");
+  if(matchContentRoot&&!matchContentRoot.dataset.matchNavigationBound){
+    matchContentRoot.dataset.matchNavigationBound="true";
+    matchContentRoot.addEventListener("click",event=>{
+      const card=event.target.closest(".bot-match-card[data-match-id]");
+      if(!card||!matchContentRoot.contains(card))return;
+      event.preventDefault();
+      root.selectMatch(card.dataset.matchId);
+    });
+  }
+
   function buildNesineFixtureMatch(fixture){
     const stableId="nesine-"+String(fixture.eventId||[fixture.home,fixture.away,fixture.kickoff].join("-")).replace(/[^a-zA-Z0-9_-]/g,"-");
     return {id:stableId,eventId:fixture.eventId||null,leagueSlug:fixture.leagueSlug||fixture.league||"nesine-open",
