@@ -38,6 +38,17 @@
       const response = await fetch("data/coupons.json", {cache:"no-store"});
       if(!response.ok)return;
       const fresh = await response.json();
+      const resetEpoch = String(fresh.resetEpoch || "");
+      let previousResetEpoch = "";
+      try { previousResetEpoch = localStorage.getItem("tahminselCouponResetEpochV1") || ""; } catch {}
+      if (resetEpoch && previousResetEpoch !== resetEpoch) {
+        try {
+          localStorage.removeItem("tahminselCouponUserRecordsV1");
+          localStorage.removeItem("tahminselKnownCouponIdsV1");
+          localStorage.setItem("tahminselCouponResetEpochV1", resetEpoch);
+        } catch {}
+        couponUserStore = {records:{}};
+      }
       const freshIds = (fresh.coupons || []).map(item=>String(item.id));
       let knownIds = null;
       try {
