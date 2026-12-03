@@ -66,6 +66,9 @@ assert.ok(html.includes("coupon-create-cta"), "Kupon Yap düğmesi büyük ve be
 assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
 assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
+assert.ok(html.includes("match.nesineOddsOpen === true"), "Ana yaklaşan maçlar yalnızca Nesine oranı açılan fikstürleri göstermeli.");
+assert.ok(html.includes('<details class="upcoming-league" open>'), "Lig grupları maçları görünür biçimde açık gelmeli.");
+assert.ok(navigationSource.includes("match.nesineOddsOpen===true"), "Tahmin botu yaklaşan maçları Nesine oran durumuna göre filtrelemeli.");
 const loadDataScript = inlineScripts.find(source => source.includes("async function loadData()")) || "";
 const loadDataBlock = loadDataScript.slice(loadDataScript.indexOf("async function loadData()"), loadDataScript.indexOf("let deferredInstallPrompt"));
 assert.doesNotMatch(loadDataBlock, /market-odds\.json|market-availability\.json|bsd-api-health\.json/, "Ana ekran açılışında büyük oran ve kota dosyaları indirilmemeli.");
