@@ -761,10 +761,11 @@ const marketStats=[...performanceGroups.values()].map(group=>({
  accuracy:group.correct+group.wrong?Number((group.correct*100/(group.correct+group.wrong)).toFixed(2)):null
 })).sort((a,b)=>b.total-a.total||String(a.market).localeCompare(String(b.market),"tr"));
 const upcomingPicksByMatch=new Map();
-const {date:todayDate,start:todayStart,end:tomorrowStart}=getIstanbulDayWindow();
+const {date:todayDate}=getIstanbulDayWindow();
+const upcomingPicksWindowEnd=Date.now()+30*24*60*60*1000;
 for(const row of file.snapshots){
  const kickoffMs=Date.parse(row.kickoff||"");
- if(row.status!=="pending"||!row.matchId||!Number.isFinite(kickoffMs)||kickoffMs<todayStart||kickoffMs>=tomorrowStart||!hasRealOdds(row))continue;
+ if(row.status!=="pending"||!row.matchId||!Number.isFinite(kickoffMs)||kickoffMs<Date.now()||kickoffMs>upcomingPicksWindowEnd||!hasRealOdds(row))continue;
  const rule=betRules.identifyMarket({key:String(row.settlementMarketKey||row.marketKey||"").replace(/^odds:/,""),name:row.market});
  if(!rule||!betRules.normalizeSelection(row.selection,rule.type,{home:row.home,away:row.away}))continue;
  const key=botPickMatchKey(row);
