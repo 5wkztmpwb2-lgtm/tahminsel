@@ -203,6 +203,11 @@ function readProbabilities(result, def) {
     return item && item.probability !== null ? item.probability / 100 : null;
   });
   if (values.some(value => value === null)) return null;
+  // V3 marks a market incomplete when its outcome probabilities do not form
+  // a coherent distribution. Never score those raw partial probabilities.
+  const total = values.reduce((sum, value) => sum + value, 0);
+  if (values.length > 1 && (total < 0.98 || total > 1.02)) return null;
+  if (values.some(value => value < 0 || value > 1)) return null;
   return values;
 }
 
