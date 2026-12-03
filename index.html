@@ -2313,6 +2313,11 @@ function getOddsMarkets(match, modelMarkets) {
               ? TahminselBetRules.normalizeSelection(visibleSelectionName, marketRule.type, match)
               : null) ||
             normalizeTeam(visibleSelectionName);
+          if (marketRule?.type === "firstHalfCombo") {
+            console.log("FIRST_HALF_SELECTION_DEBUG", JSON.stringify({
+              raw: real.name, canonicalSelection, visibleSelectionName, selectionKey
+            }));
+          }
           if (modelProbability === null && modelMarket && marketRule) {
             const normalizedModelOutcome = modelMarket.outcomes.find(item => {
               const key = TahminselBetRules.normalizeSelection(item.name, marketRule.type, match) ||
