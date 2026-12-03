@@ -29,6 +29,8 @@ const combo = Rules.identifyMarket({ name: "İY/MS" });
 assert.equal(combo?.key, "halftime_fulltime");
 const nine = ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"];
 assert.equal(Rules.validateOutcomes(combo, nine.map(name => ({ name })), match), true);
+assert.equal(Rules.normalizeSelection("İY 1 / MS 2", combo.type, match), "12");
+assert.equal(Rules.normalizeSelection("İY X / MS 1", combo.type, match), "x1");
 
 
 const bothHalves = Rules.identifyMarket({ name: "Her İki Yarı Karşılıklı Gol" });
