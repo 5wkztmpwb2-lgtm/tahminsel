@@ -48,15 +48,7 @@ function couponBatchId(date) {
 }
 const batchId = couponBatchId(today);
 const isNewBatch = isAfterDailyCreationTime && store.activeBatchId !== batchId;
-if (isNewBatch) {
-  for (const coupon of store.coupons) {
-    if (coupon.status !== "settled" && coupon.status !== "expired") {
-      coupon.status = "expired";
-      coupon.outcome = "expired";
-      coupon.expiredAt = new Date(now).toISOString();
-    }
-  }
-}
+// Yeni kuponlar artık yalnızca uygulamadaki Kupon Yap düğmesiyle oluşturulur.
 store.dailyGenerationTime = "06:00 Europe/Istanbul";
 store.couponRulesVersion = COUPON_RULES_VERSION;
 const dayEnd = Date.parse(today + "T23:59:59.999+03:00");
@@ -150,25 +142,7 @@ diagnostic.candidateDetails = candidates.map(row => ({
   probability: row.probability, odds: row.odds, expectedValue: row.expectedValue, provider: row.provider
 }));
 console.log("TAHMİNSEL KUPON ADAY TEŞHİSİ", JSON.stringify(diagnostic));
-const existingIds = new Set([
-  ...store.coupons.map(coupon => String(coupon.id)),
-  ...store.archive.map(coupon => String(coupon.id))
-]);
-const created = [];
-if (isNewBatch) {
-  for (const [day, dayCandidates] of candidatesByDate) {
-    for (const coupon of engine.generateDailyCoupons(dayCandidates, day, batchId)) {
-      if (!existingIds.has(String(coupon.id))) {
-        created.push(coupon);
-        existingIds.add(String(coupon.id));
-      }
-    }
-  }
-}
-if (created.length) store.coupons.push(...created);
-if (isNewBatch && created.length) {
-  store.activeBatchId = batchId;
-}
+const created = []; // Otomatik günlük kupon üretimi kapalı; bu görev yalnızca mevcut kuponları sonuçlandırır.
 
 // Seçimleri değiştirmeden eksik ülke etiketlerini lig bilgisinden tamamla.
 for (const collection of [store.coupons, store.archive]) {
@@ -229,7 +203,7 @@ console.log(JSON.stringify({
   date: today,
   batchId,
   dailyGenerationTime: "06:00 Europe/Istanbul",
-  newBatch: isNewBatch,
+  onDemandOnly: true,
   horizonDays: 1,
   candidateCount: candidates.length,
   createdCount: created.length,
