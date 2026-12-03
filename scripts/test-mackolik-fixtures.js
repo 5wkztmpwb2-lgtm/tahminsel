@@ -97,10 +97,10 @@ const duplicateArchiveMerge=applyFixtures({
  latest:{matches:[],history:[],stats_history:{}},
  archive:{matches:[
   {id:"mackolik-90001",mackolikId:"90001",sourceProvider:"ESPN",sourceProviders:["ESPN"],statistics:{available:true,teamStatistics:[{statistics:[{name:"Shots",value:10}]}]}},
-  {id:"mackolik-90001",mackolikId:"90001",sourceProvider:"Maçkolik",sourceProviders:["Maçkolik"],statistics:{available:false,teamStatistics:[]}}
+  {id:"mackolik-90001",sourceProvider:"Maçkolik",sourceProviders:["Maçkolik"],statistics:{available:false,teamStatistics:[]}}
  ]},
  publicArchive:{matches:[
-  {id:"mackolik-90001",mackolikId:"90001",home:"Galatasaray",away:"Fenerbahçe",date:"2026-12-01T17:00:00.000Z"},
+  {id:"mackolik-90001",home:"Galatasaray",away:"Fenerbahçe",date:"2026-12-01T17:00:00.000Z"},
   {id:"mackolik-90001",mackolikId:"90001",home:"Galatasaray",away:"Fenerbahçe",date:"2026-12-01T17:00:00.000Z"}
  ]},
  rawMatches:[parsed],leagues
