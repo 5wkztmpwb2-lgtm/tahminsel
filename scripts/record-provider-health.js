@@ -46,10 +46,11 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
     const counts = providerCounts(odds, provider);
     const failure = (odds.failures || []).find(item =>
       String(item?.sourceProvider || "").toLowerCase() === provider.source.toLowerCase());
+    const expectedMatches = Number(meta.attemptedMatches ?? meta.matchedFixtures ?? meta.footballEvents ?? 0);
     let status = "unknown";
     if (stepOutcome === "success") {
       status = counts.matches > 0 && counts.markets > 0 && counts.outcomes > 0
-        ? "success" : "warning";
+        ? "success" : expectedMatches > 0 ? "warning" : "success";
     } else if (stepOutcome === "failure" || stepOutcome === "cancelled" || stepOutcome === "timed_out") {
       status = "warning";
     }
@@ -57,6 +58,7 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
       counts.matches + " maç",
       counts.markets + " pazar",
       counts.outcomes + " seçenek",
+      expectedMatches + " beklenen maç",
       "çalışma: " + (stepOutcome || "sonuç yok")
     ];
     if (failure?.error) detail.push(String(failure.error).slice(0, 220));
@@ -79,6 +81,7 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
       matches: counts.matches,
       markets: counts.markets,
       outcomes: counts.outcomes,
+      expectedMatches,
       detail: detail.join(" · ")
     };
   }
