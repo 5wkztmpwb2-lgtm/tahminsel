@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T23:28:33.115Z",
-  "overallStatus": "success",
+  "generatedAt": "2026-12-03T23:36:33.032Z",
+  "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
       "updatedAt": "2026-12-03T23:01:06.163Z",
       "maxAgeHours": 0.5,
-      "status": "success",
-      "ageMinutes": 27
+      "status": "stale",
+      "ageMinutes": 35
     },
     {
       "id": "odds",
@@ -17,7 +17,7 @@
       "updatedAt": "2026-12-03T23:01:36.895Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 27
+      "ageMinutes": 35
     },
     {
       "id": "bot",
@@ -25,7 +25,7 @@
       "updatedAt": "2026-12-03T23:02:43.310Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 26
+      "ageMinutes": 34
     },
     {
       "id": "coupons",
@@ -33,16 +33,16 @@
       "updatedAt": "2026-12-03T23:02:54.215Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 26
+      "ageMinutes": 34
     }
   ],
   "sources": [
     {
       "id": "mackolik",
       "label": "Maçkolik ana maç kaynağı",
-      "status": "success",
+      "status": "warning",
       "checkedAt": "2026-12-03T23:00:51.708Z",
-      "detail": "996 maç eşleştirildi."
+      "detail": "Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor."
     },
     {
       "id": "fallback",
@@ -52,43 +52,6 @@
       "detail": "ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı"
     }
   ],
-  "operations": [
-    {
-      "id": 47227464983,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-03T23:27:20Z",
-      "updatedAt": "2026-12-03T23:28:23Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47227464983"
-    },
-    {
-      "id": 47227363459,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-03T23:26:40Z",
-      "updatedAt": "2026-12-03T23:28:04Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47227363459"
-    },
-    {
-      "id": 47227363377,
-      "name": "Bet market rules regression",
-      "label": "Bet market rules regression",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-03T23:26:40Z",
-      "updatedAt": "2026-12-03T23:27:07Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47227363377"
-    }
-  ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T23:01:06.163Z\",\"success\"],[\"odds\",\"2026-12-03T23:01:36.895Z\",\"success\"],[\"bot\",\"2026-12-03T23:02:43.310Z\",\"success\"],[\"coupons\",\"2026-12-03T23:02:54.215Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T23:00:51.708Z\",\"996 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T22:59:56.265Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47227464983,\"completed\",\"success\",\"2026-12-03T23:28:23Z\"],[47227363459,\"completed\",\"success\",\"2026-12-03T23:28:04Z\"],[47227363377,\"completed\",\"success\",\"2026-12-03T23:27:07Z\"]]}"
+  "operations": [],
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T23:01:06.163Z\",\"stale\"],[\"odds\",\"2026-12-03T23:01:36.895Z\",\"success\"],[\"bot\",\"2026-12-03T23:02:43.310Z\",\"success\"],[\"coupons\",\"2026-12-03T23:02:54.215Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-03T23:00:51.708Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"fallback\",\"success\",\"2026-12-03T22:59:56.265Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[]}"
 }
