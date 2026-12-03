@@ -141,6 +141,10 @@ assert.equal(provenanceAudit.recognized[0].valid, true);
 assert.equal(rules.identifyMarket({key:"h2h_3_way",name:"Maç Sonucu",period:"IY"}).key,"h2h_3_way_h1");
 assert.equal(rules.identifyMarket({key:"btts",name:"Karşılıklı Gol",period:"2Y"}).key,"btts_h2");
 assert.equal(rules.identifyMarket({key:"alternate_totals",name:"Toplam Gol",period:"İlk Yarı"}).key,"totals_h1");
+assert.equal(rules.canonicalPeriod("HT"),"IY");
+assert.equal(rules.canonicalPeriod("FT"),"MS");
+assert.equal(rules.canonicalPeriod("1H"),"IY");
+assert.equal(rules.canonicalPeriod("2H"),"2Y");
 
 const wrongPeriodAudit = rules.auditMarkets([{
   sourceProvider: "Bilyoner",
