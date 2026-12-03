@@ -93,6 +93,23 @@ assert.equal(result.latest.stats_history["tur.1"].length,1);
 assert.equal(result.archive.matches[0].statistics.statisticsStatus,"missing");
 assert.equal(result.publicArchive.matches.length,1);
 
+const duplicateArchiveMerge=applyFixtures({
+ latest:{matches:[],history:[],stats_history:{}},
+ archive:{matches:[
+  {id:"mackolik-90001",mackolikId:"90001",sourceProvider:"ESPN",sourceProviders:["ESPN"],statistics:{available:true,teamStatistics:[{statistics:[{name:"Shots",value:10}]}]}},
+  {id:"mackolik-90001",mackolikId:"90001",sourceProvider:"Maçkolik",sourceProviders:["Maçkolik"],statistics:{available:false,teamStatistics:[]}}
+ ]},
+ publicArchive:{matches:[
+  {id:"mackolik-90001",mackolikId:"90001",home:"Galatasaray",away:"Fenerbahçe",date:"2026-12-01T17:00:00.000Z"},
+  {id:"mackolik-90001",mackolikId:"90001",home:"Galatasaray",away:"Fenerbahçe",date:"2026-12-01T17:00:00.000Z"}
+ ]},
+ rawMatches:[parsed],leagues
+});
+assert.equal(duplicateArchiveMerge.archive.matches.length,1,"Tam arşivde aynı Maçkolik kimliği tek kayıt olmalı.");
+assert.equal(duplicateArchiveMerge.publicArchive.matches.length,1,"Hafif arşivde yinelenen Maçkolik kimlikleri temizlenmeli.");
+assert.equal(duplicateArchiveMerge.archive.matches[0].statistics.available,true,"Yinelenen kayıt temizlenirken daha zengin istatistikler korunmalı.");
+assert.deepEqual(duplicateArchiveMerge.archive.matches[0].sourceProviders,["ESPN","Maçkolik"],"Birleşik arşiv kaynak geçmişi korunmalı.");
+
 assert.equal(sameFixture(baseMatch,{...baseMatch,home:"Fenerbahçe",away:"Galatasaray"}),false,
   "Home/away order must never be reversed.");
 const duplicateIdRows=deduplicateMatchesById([
