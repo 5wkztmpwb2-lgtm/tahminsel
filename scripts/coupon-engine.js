@@ -194,11 +194,12 @@
   }
 
   function availableSystemSizes(count) {
-    return count < 1 ? [] : Array.from({length: count}, (_, index) => index + 1);
+    return Array.from({length: Math.max(0, count - 1)}, (_, index) => index + 2);
   }
 
   function suggestSystem(count, picks) {
     if (count < 1) return [];
+    if (count === 1) return [1];
     if (!Array.isArray(picks) || picks.length !== count) {
       if (count >= 4) return [2, 3, 4];
       return availableSystemSizes(count);
