@@ -15,7 +15,7 @@ function hasRealNesinePrice(result){
       const price=Number(outcome.price);return Number.isFinite(price)&&price>1;
     })));
 }
-function buildNesineOpenFixtures(odds,now=Date.now()){
+function buildNesineOpenFixtures(odds,now=Date.now(),knownMatches=[]){
   const end=now+30*24*60*60*1000,unique=new Map();
   for(const row of (Array.isArray(odds&&odds.results)?odds.results:[])){
     if(!hasRealNesinePrice(row))continue;
@@ -23,7 +23,15 @@ function buildNesineOpenFixtures(odds,now=Date.now()){
     const home=String(row.home||String(row.match||"").split(" - ")[0]||"").trim();
     const away=String(row.away||String(row.match||"").split(" - ")[1]||"").trim();
     if(!home||!away||!Number.isFinite(kickoff)||kickoff<now||kickoff>end)continue;
-    const fixture={eventId:row.eventId||null,league:String(row.league||""),leagueName:String(row.leagueName||row.competition||""),competition:String(row.competition||""),country:String(row.country||""),home,away,kickoff:new Date(kickoff).toISOString()};
+    const kickoffIso=new Date(kickoff).toISOString();
+    const known=(Array.isArray(knownMatches)?knownMatches:[]).find(match=>
+      String(match.home||"").toLocaleLowerCase("tr")===home.toLocaleLowerCase("tr")&&
+      String(match.away||"").toLocaleLowerCase("tr")===away.toLocaleLowerCase("tr")&&
+      Number.isFinite(Date.parse(match.date||""))&&Math.abs(Date.parse(match.date)-kickoff)<=4*60*60*1000);
+    const fixture={eventId:row.eventId||null,league:String(row.league||""),leagueSlug:String(known&&known.leagueSlug||row.league||""),
+      leagueName:String(known&&(known.leagueName||known.league)||row.leagueName||row.competition||""),
+      competition:String(row.competition||""),country:String(known&&(known.country||known.countryName)||row.country||""),
+      home,away,kickoff:kickoffIso};
     const key=[fixture.league,home.toLowerCase(),away.toLowerCase(),fixture.kickoff.slice(0,16)].join("|");
     if(!unique.has(key))unique.set(key,fixture);
   }
@@ -44,7 +52,7 @@ function main(){
   const publicData={version:1,updated_at:latest.updated_at||new Date().toISOString(),matches_count:matches.length,matches,stats_history_index:index};
   fs.writeFileSync(PUBLIC,JSON.stringify(publicData)+"\n","utf8");
   const odds=fs.existsSync(ODDS)?JSON.parse(fs.readFileSync(ODDS,"utf8")):{};
-  const fixtures=buildNesineOpenFixtures(odds);
+  const fixtures=buildNesineOpenFixtures(odds,Date.now(),matches);
   fs.writeFileSync(NESINE,JSON.stringify({version:1,updated_at:new Date().toISOString(),fixtures_count:fixtures.length,fixtures})+"\n","utf8");
   console.log("TAHMİNSEL İSTEMCİ VERİ PAKETİ",JSON.stringify({matches:matches.length,leagues:Object.keys(index).length,nesineOpenFixtures:fixtures.length,latestBytes:fs.statSync(PUBLIC).size,nesineFixtureBytes:fs.statSync(NESINE).size},null,2));
 }
