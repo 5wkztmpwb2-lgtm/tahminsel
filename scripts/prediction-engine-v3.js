@@ -544,7 +544,7 @@
         if (ev === null || ev < config.minExpectedValuePct) reasons.push("Beklenen değer eşiği karşılanmıyor.");
         if (confidence < config.minConfidence) reasons.push("Güven eşiği karşılanmıyor.");
         return {
-          selection: outcome.name,
+          selection: outcome.name,\n          meaning: (MARKET_CATALOG && MARKET_CATALOG.getMarketById(market.market_id || market.marketId || market.id)?.meaning) || null,
           probability: p === null ? null : Number((p * 100).toFixed(2)),
           marketProbability: marketP === null ? null : Number((marketP * 100).toFixed(2)),
           estimatedProbability: estimatedP === null ? null : Number((estimatedP * 100).toFixed(2)),
