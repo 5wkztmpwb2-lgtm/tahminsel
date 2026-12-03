@@ -16,7 +16,11 @@ const odds = {
     row("iddaa", 2, 2),
     row("Bilyoner", 1, 4)
   ],
-  failures: []
+  failures: [],
+  nesine: { fetchedAt: "2026-12-04T00:00:00Z", footballEvents: 10 },
+  bsd: { fetchedAt: "2026-12-04T00:00:00Z", attemptedMatches: 10 },
+  iddaa: { fetchedAt: "2026-12-04T00:00:00Z", footballEvents: 10 },
+  bilyoner: { fetchedAt: "2026-12-04T00:00:00Z", matchedFixtures: 10 }
 };
 assert.deepEqual(providerCounts(odds, {source:"Nesine"}), {matches:1,markets:2,outcomes:6});
 assert.deepEqual(providerCounts({
@@ -51,7 +55,7 @@ assert.match(failed.providers.bilyoner.detail, /HTTP 503/);
 assert.equal(failed.providers.bilyoner.lastSuccessfulAt, healthy.providers.bilyoner.lastSuccessfulAt);
 
 const emptySuccess = buildProviderHealth({
-  odds: {results:[],failures:[],nesine:{footballEvents:4}},
+  odds: {results:[],failures:[],nesine:{fetchedAt:"2026-12-04T00:30:00Z",footballEvents:4}},
   outcomes: {NESINE_OUTCOME:"success"},
   now: new Date("2026-12-04T00:30:00Z")
 });
@@ -60,7 +64,7 @@ assert.equal(emptySuccess.providers.nesine.status, "warning",
 assert.equal(emptySuccess.providers.bsd.status, "unknown",
   "Sonuç üretilmeyen sağlayıcı bilinmiyor olarak kalmalı.");
 const noFixtureWindow = buildProviderHealth({
-  odds: {results:[],failures:[],nesine:{footballEvents:0}},
+  odds: {results:[],failures:[],nesine:{fetchedAt:"2026-12-04T00:45:00Z",footballEvents:0}},
   outcomes: {NESINE_OUTCOME:"success"},
   now: new Date("2026-12-04T00:45:00Z")
 });
