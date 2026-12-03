@@ -138,7 +138,7 @@
         bttsValue=parts[1].replace(/^(?:kg|btts|karsilikli gol)\s*/,"").trim();
       }
       resultPart=resultPart
-        .replace(/^(?:(?:ilk|1\.?|first)\s*yari|iy|ht|1h)\s*/,"")
+        .replace(/^(?:(?:ilk|first)\s*yari|1st\s+half|1\.?\s*yari|iy|ht|1h)\s*/,"")
         .replace(/\b0\b/g,"x").trim();
       const home=normalize(match?.home),away=normalize(match?.away);
       let selected=null;
