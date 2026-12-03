@@ -9,7 +9,14 @@ on:
       - "data/bsd-stats-attempts.json"
       - "scripts/update-data.js"
       - "scripts/mackolik-fixtures.js"
+      - "scripts/mackolik-live.js"
       - "scripts/merge-bsd-fixtures.js"
+      - "scripts/nesine-market-odds.js"
+      - "scripts/bsd-market-odds.js"
+      - "scripts/iddaa-market-odds.js"
+      - "scripts/bilyoner-market-odds.js"
+      - "scripts/the-odds-api.js"
+      - "scripts/report-market-counts.js"
       - "scripts/enrich-bsd-league-stats.js"
       - "scripts/build-match-features.js"
       - "scripts/sofascore-player-data.js"
@@ -21,8 +28,7 @@ on:
 permissions:
   contents: write
 
-# Tüm ana veri dosyalarını yazan işler tek sırada çalışır.
-# Canlı maç iş akışıyla aynı grup kullanılarak JSON dosyası çakışmaları önlenir.
+# Fikstür, canlı skor, oran ve arşiv dosyaları tek işlemde güncellenir.
 concurrency:
   group: tahminsel-data-write-pipeline
   cancel-in-progress: false
@@ -30,7 +36,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
@@ -48,6 +54,24 @@ jobs:
         run: node scripts/merge-bsd-fixtures.js
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+      - name: Maçkolik canlı maçlarını ve skorlarını yenile
+        run: node scripts/mackolik-live.js
+      - name: Nesine futbol bahis pazarlarını ve oranlarını yenile
+        run: node scripts/nesine-market-odds.js
+      - name: BSD gerçek oranlarını ve pazarları yenile
+        run: node scripts/bsd-market-odds.js
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+      - name: iddaa futbol pazarlarını ve oranlarını yenile
+        run: node scripts/iddaa-market-odds.js
+      - name: Bilyoner futbol pazarlarını ve oranlarını yenile
+        run: node scripts/bilyoner-market-odds.js
+      - name: The Odds API Danimarka ve Norveç oranlarını tamamla
+        run: node scripts/the-odds-api.js
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+      - name: Maç başına benzersiz bahis seçeneklerini raporla
+        run: node scripts/report-market-counts.js
       - name: Danimarka ve Norveç geçmiş maç istatistiklerini BSD ile tamamla
         run: node scripts/enrich-bsd-league-stats.js
         env:
@@ -72,12 +96,12 @@ jobs:
         run: node scripts/validate-data.js data
       - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
         run: node scripts/build-client-data.js
-      - name: Güncel verileri ve arşivi kaydet
+      - name: Güncel verileri, oranları ve arşivi tek seferde kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/
-          git diff --cached --quiet || git commit -m "Tahminsel maç verileri ve kalıcı arşiv güncellemesi"
+          git diff --cached --quiet || git commit -m "Tahminsel arka plan maç, oran ve arşiv güncellemesi"
           for attempt in 1 2 3 4 5; do
             git pull --rebase origin main
             if git push; then exit 0; fi
