@@ -7,6 +7,7 @@ function read(file) {
 const latest = read("data/latest.json");
 const availability = read("data/market-availability.json");
 const odds = read("data/market-odds.json");
+const providerHealth = read("data/provider-health.json");
 const leagues = read("data/leagues.json").leagues || [];
 const now = Date.now();
 const in30 = now + 30 * 86400000;
@@ -142,6 +143,7 @@ const report = {
   fixturesByLeague: fixtureCounts,
   leagueCoverage,
   oddsProviderCoverage: providerCoverage,
+  providerHealth: providerHealth.providers || {},
   fixtureSource: latest.fixture_sources || null,
   marketDiscovery: {
     updatedAt: availability.updatedAt,
