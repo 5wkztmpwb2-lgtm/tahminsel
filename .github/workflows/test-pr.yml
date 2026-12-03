@@ -30,5 +30,5 @@ jobs:
         run: node scripts/test-coupon-engine.js
       - name: Arayüz ve canlı veri kodu sözdizimi testleri
         run: node scripts/test-index.js
-      - name: Veri bütünlüğü testleri
+      - name: Nesine bahse açık fikstür ve gerçek oran testleri\n        run: node scripts/test-nesine-market-groups.js\n      - name: Veri bütünlüğü testleri
         run: node scripts/validate-data.js data
