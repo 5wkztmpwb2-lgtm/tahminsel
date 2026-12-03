@@ -46,10 +46,10 @@ const oddsContext = {
         sourceProvider: "Nesine", match: "Barcelona - Atletico Madrid", league: "test",
         updatedAt: "2026-12-04T09:00:00Z",
         bookmakers: [{ name: "Nesine", key: "nesine", markets: [{
-          key: "nesine_market_100", name: "Toplam Gol", point: 2.5,
+          key: "nesine_market_100", providerMarketId: "nesine-market-100", name: "Toplam Gol", point: 2.5,
           outcomes: [
-            { name: "Üst 2.5", price: 1.90, point: 2.5 },
-            { name: "Alt 2.5", price: 1.95, point: 2.5 }
+            { name: "Üst 2.5", price: 1.90, point: 2.5, providerSelectionId: "nesine-over-25" },
+            { name: "Alt 2.5", price: 1.95, point: 2.5, providerSelectionId: "nesine-under-25" }
           ]
         }, {
           key: "nesine_market_101", name: "Toplam Gol", point: 3.5,
@@ -63,11 +63,11 @@ const oddsContext = {
         sourceProvider: "iddaa", match: "Barcelona - Atletico Madrid", league: "test",
         updatedAt: "2026-12-04T09:30:00Z",
         bookmakers: [{ name: "iddaa.com", key: "iddaa", markets: [{
-          key: "iddaa_market_200", name: "Toplam Gol", point: 2.5,
+          key: "iddaa_market_200", providerMarketId: "iddaa-market-200", name: "Toplam Gol", point: 2.5,
           outcomes: [
-            { name: "Over 2.5", price: 2.05, point: 2.5 },
-            { name: "Over 2.5", price: 2.10, point: 2.5 },
-            { name: "Under 2.5", price: 1.80, point: 2.5 }
+            { name: "Over 2.5", price: 2.05, point: 2.5, providerSelectionId: "iddaa-over-25" },
+            { name: "Over 2.5", price: 2.10, point: 2.5, providerSelectionId: "iddaa-over-25" },
+            { name: "Under 2.5", price: 1.80, point: 2.5, providerSelectionId: "iddaa-under-25" }
           ]
         }] }]
       }
@@ -96,6 +96,10 @@ assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").bookmaker, "
 assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").odds, 1.95);
 assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").bookmaker, "Nesine");
 assert.equal(line25.bookmaker, null, "Birleşik pazarda bookmaker seviyesinde tekrar etiketi bulunmamalı.");
+assert.deepEqual(line25.sourceProviders.slice().sort(), ["iddaa", "nesine"]);
+assert.deepEqual(line25.providerMarketIds.slice().sort(), ["iddaa-market-200", "nesine-market-100"]);
+assert.deepEqual(line25.outcomes.find(item => item.name === "Üst 2.5").providerSelectionIds.slice().sort(),
+  ["iddaa-over-25", "nesine-over-25"], "Birleşik seçenek tüm sağlayıcı seçim kimliklerini korumalı.");
 oddsContext.marketOddsData.results = [
   {
     sourceProvider: "Nesine", match: "Barcelona - Atletico Madrid", league: "test",
