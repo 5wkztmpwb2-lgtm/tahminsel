@@ -214,7 +214,8 @@ function readProbabilities(result, def) {
 const aggregate = Object.fromEntries(definitions.map(def => [def.key, {
   samples: 0, skipped: 0, brierSum: 0, baselineBrierSum: 0,
   observed: 0, predicted: 0, modelSamples: 0, leagueBaselineSamples: 0,
-  calibration: Array.from({ length: 10 }, () => ({ samples: 0, predicted: 0, observed: 0 }))
+  calibration: Array.from({ length: 10 }, () => ({ samples: 0, predicted: 0, observed: 0 })),
+  shrinkageBrierSums: { "0.25": 0, "0.5": 0, "0.75": 0 }
 }]));
 let targetMatches = 0;
 let evaluatedMatches = 0;
@@ -254,6 +255,13 @@ for (const [league, rawRows] of Object.entries(leagueHistory)) {
       const modelScore = brier(probabilities, truth);
       const base = baseline(prior, def);
       const baseScore = base ? brier(base, truth) : null;
+      if (base) {
+        for (const weight of [0.25, 0.5, 0.75]) {
+          const blended = probabilities.map((p, index) => p * (1 - weight) + base[index] * weight);
+          const blendedScore = brier(blended, truth);
+          if (blendedScore !== null) stat.shrinkageBrierSums[String(weight)] += blendedScore;
+        }
+      }
       if (modelScore === null || baseScore === null) {
         stat.skipped++; leagueStat.skipped++; continue;
       }
@@ -301,7 +309,10 @@ const markets = Object.fromEntries(Object.entries(aggregate).map(([key, s]) => {
       samples: bin.samples,
       averagePredicted: bin.samples ? Number((bin.predicted / bin.samples).toFixed(4)) : null,
       observedFrequency: bin.samples ? Number((bin.observed / bin.samples).toFixed(4)) : null
-    })).filter(bin => bin.samples > 0)
+    })).filter(bin => bin.samples > 0),
+    shrinkageBrier: Object.fromEntries(Object.entries(s.shrinkageBrierSums).map(([weight, sum]) => [
+      weight, s.samples ? Number((sum / s.samples).toFixed(5)) : null
+    ]))
   }];
 }));
 for (const summary of Object.values(leagueSummaries)) {
