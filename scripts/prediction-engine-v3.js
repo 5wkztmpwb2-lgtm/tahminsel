@@ -7,7 +7,9 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const VERSION = "3.0.0";
   const TABS = ["Genel", "Yeni", "Taraf", "Alt Üst", "Goller", "Korner/Kart", "Skor", "Oyuncu/Özel", "Takım"];
-  const MARKET_CATALOG = (typeof globalThis !== "undefined" && globalThis.TahminselMarketCatalogV2) ||\n    (typeof require === "function" ? require("./bet-market-catalog-v2.js") : null);\n  const BET_RULES = (typeof globalThis !== "undefined" && globalThis.TahminselBetRules) ||
+  const MARKET_CATALOG = (typeof globalThis !== "undefined" && globalThis.TahminselMarketCatalogV2) ||
+    (typeof require === "function" ? require("./bet-market-catalog-v2.js") : null);
+  const BET_RULES = (typeof globalThis !== "undefined" && globalThis.TahminselBetRules) ||
     (typeof require === "function" ? require("./bet-market-rules.js") : null);
   const DECISION_DEFAULTS = Object.freeze({
     minEdgePct: 2.5,
