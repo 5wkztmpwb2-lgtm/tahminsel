@@ -139,3 +139,30 @@ for (const [name, expected] of [
   assert.equal(rules.identifyMarket({ key: "btts", name })?.key || rules.identifyMarket({ key: "h2h_3_way", name })?.key,
     expected, "Pazar doğru yarıyla eşleşmeli: " + name);
 }
+
+
+const firstHalfComboOutcomes = [
+  "İY 1 ve KG Var", "İY 1 ve KG Yok",
+  "İY X ve KG Var", "İY X ve KG Yok",
+  "İY 2 ve KG Var", "İY 2 ve KG Yok"
+].map(name => ({name}));
+assert.equal(
+  rules.validateOutcomes(rules.identifyMarket({name:"İY Sonucu + KG"}), firstHalfComboOutcomes, match),
+  true
+);
+assert.equal(
+  rules.normalizeSelection("İY 2 & KG Var", "firstHalfCombo", match),
+  "2_yes"
+);
+assert.equal(
+  rules.normalizeSelection("HT 2 & BTTS Yes", "firstHalfCombo", match),
+  "2_yes"
+);
+assert.equal(
+  rules.normalizeSelection("İlk Yarı 1 + KG Yok", "firstHalfCombo", match),
+  "1_no"
+);
+assert.equal(
+  rules.normalizeSelection("1st Half X & BTTS No", "firstHalfCombo", match),
+  "x_no"
+);
