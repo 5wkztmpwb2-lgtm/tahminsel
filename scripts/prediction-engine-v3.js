@@ -422,7 +422,9 @@
     const cutoffMs = Date.parse(match.kickoff || match.date || "");
     const history = (Array.isArray(rows) ? rows : [])
       .filter(r => {
-        if (!r || !r.date || !r.home || !r.away || n(r.ft_home) === null || n(r.ft_away) === null) return false;
+        // Keep stat-only archive rows: each market's estimator validates its own fields.
+        // Goal/score markets naturally remain unavailable when FT/HT scores are missing.
+        if (!r || !r.date || !r.home || !r.away) return false;
         const rowKickoff = r.kickoff || r.matchDateTime || r.dateTime;
         if (rowKickoff) {
           const rowMs = Date.parse(rowKickoff);
