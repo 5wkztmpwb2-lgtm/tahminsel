@@ -148,6 +148,31 @@ function deduplicateMatchesById(rows){
 function sameFixture(a,b){
  return !!a&&!!b&&a.leagueSlug===b.leagueSlug&&normalize(a.home)===normalize(b.home)&&normalize(a.away)===normalize(b.away)&&Number.isFinite(Date.parse(a.date))&&Number.isFinite(Date.parse(b.date))&&Math.abs(Date.parse(a.date)-Date.parse(b.date))<=4*60*60*1000;
 }
+function archiveStatsWeight(stats){
+ if(!stats||typeof stats!=="object")return 0;
+ const teams=Array.isArray(stats.teamStatistics)?stats.teamStatistics:[];
+ const teamRows=teams.reduce((sum,team)=>sum+(Array.isArray(team.statistics)?team.statistics.length:0),0);
+ return (stats.available===true?100000:0)+teamRows*100+
+  (Array.isArray(stats.playerStatistics)?stats.playerStatistics.length:0)*10+
+  (Array.isArray(stats.playerEvents)?stats.playerEvents.length:0);
+}
+function deduplicateArchiveRecords(rows){
+ const result=[],positions=new Map();
+ for(const item of Array.isArray(rows)?rows:[]){
+  const id=item&&item.id!==null&&item.id!==undefined?String(item.id):"";
+  const mackolikId=item&&item.mackolikId!==null&&item.mackolikId!==undefined?String(item.mackolikId):"";
+  const key=mackolikId?"mackolik:"+mackolikId:id?"id:"+id:"";
+  if(!key||!positions.has(key)){if(key)positions.set(key,result.length);result.push(item);continue;}
+  const index=positions.get(key),previous=result[index];
+  const preferredStats=archiveStatsWeight(item.statistics)>archiveStatsWeight(previous.statistics)?item.statistics:previous.statistics;
+  result[index]={
+   ...previous,...item,
+   sourceProviders:[...new Set([...(previous.sourceProviders||[]),previous.sourceProvider,...(item.sourceProviders||[]),item.sourceProvider].filter(Boolean))],
+   statistics:preferredStats||item.statistics||previous.statistics||null
+  };
+ }
+ return result;
+}
 function mergeFixture(existing,source,league){
  const next={...existing,league:league.country+" · "+league.name,country:league.country,leagueName:league.name,leagueSlug:league.slug,date:source.date,status:source.status,completed:source.completed,homeScore:source.homeScore,awayScore:source.awayScore,winner:source.winner,mackolikId:source.mackolikId,mackolikUrl:source.mackolikUrl,fixtureSource:"Maçkolik",sourceProvider:"Maçkolik",sourceProviders:[...new Set([...(existing.sourceProviders||[]),existing.sourceProvider,"Maçkolik"].filter(Boolean))]};
  if(source.halfTimeHomeScore!==null&&source.halfTimeAwayScore!==null)next.halfTimeScore={home:source.halfTimeHomeScore,away:source.halfTimeAwayScore,source:"Maçkolik"};
@@ -167,12 +192,12 @@ function applyFixtures(args){
   if(index>=0){matches[index]=mergeFixture(matches[index],normalized,league);merged++;}
   else{matches.push({id:"mackolik-"+source.mackolikId,eventId:null,sourceProvider:"Maçkolik",sourceProviders:["Maçkolik"],fixtureSource:"Maçkolik",...normalized,markets:[]});added++;}
   if(source.completed){
-   const archiveIndex=archived.findIndex(item=>sameFixture(item,normalized));
+   const archiveIndex=archived.findIndex(item=>String(item.mackolikId||"")===String(source.mackolikId)||String(item.id||"")==="mackolik-"+String(source.mackolikId)||sameFixture(item,normalized));
    const halfTimeScore=source.halfTimeHomeScore===null||source.halfTimeAwayScore===null?null:{home:source.halfTimeHomeScore,away:source.halfTimeAwayScore,source:"Maçkolik"};
    const archiveRecord={id:"mackolik-"+source.mackolikId,eventId:null,mackolikId:source.mackolikId,mackolikUrl:source.mackolikUrl,sourceProvider:"Maçkolik",sourceProviders:["Maçkolik"],fixtureSource:"Maçkolik",league:normalized.league,country:league.country,leagueName:league.name,leagueSlug:league.slug,home:source.home,away:source.away,date:source.date,status:"FT",completed:true,homeScore:source.homeScore,awayScore:source.awayScore,winner:source.winner,halfTimeScore,statistics:{available:false,statisticsStatus:"missing",source:null,teamStatistics:[],playerStatistics:[],playerEvents:[]}};
    if(archiveIndex>=0)archived[archiveIndex]={...archived[archiveIndex],...archiveRecord,statistics:archived[archiveIndex].statistics||archiveRecord.statistics};
    else{archived.push(archiveRecord);archivedAdded++;}
-   const publicIndex=publicRows.findIndex(item=>sameFixture(item,normalized));
+   const publicIndex=publicRows.findIndex(item=>String(item.mackolikId||"")===String(source.mackolikId)||String(item.id||"")==="mackolik-"+String(source.mackolikId)||sameFixture(item,normalized));
    const publicRecord={id:archiveRecord.id,eventId:null,mackolikId:source.mackolikId,league:normalized.league,country:league.country,leagueName:league.name,leagueSlug:league.slug,home:source.home,away:source.away,date:source.date,completed:true,homeScore:source.homeScore,awayScore:source.awayScore,halfTimeScore,sourceProvider:"Maçkolik"};
    if(publicIndex>=0)publicRows[publicIndex]={...publicRows[publicIndex],...publicRecord};else publicRows.push(publicRecord);
    completedHistory.push({leagueSlug:league.slug,date:source.date,home:source.home,away:source.away,ft_home:source.homeScore,ft_away:source.awayScore,ht_home:source.halfTimeHomeScore,ht_away:source.halfTimeAwayScore,source:"Maçkolik"});
@@ -190,8 +215,9 @@ function applyFixtures(args){
   const record=matches.find(match=>match.leagueSlug===item.leagueSlug&&normalize(match.home)===normalize(item.home)&&normalize(match.away)===normalize(item.away)&&String(match.date||"").slice(0,10)===String(item.date||"").slice(0,10));
   if(record&&!latest.history.some(history=>sameFixture(history,record)))latest.history.push(record);
  }
- archive.matches=archived;archive.total_matches=archived.length;archive.matches_with_statistics=archived.filter(item=>item.statistics&&item.statistics.available===true).length;
- publicArchive.matches=publicRows;publicArchive.total_matches=publicRows.length;
+ const safeArchive=deduplicateArchiveRecords(archived),safePublicRows=deduplicateArchiveRecords(publicRows);
+ archive.matches=safeArchive;archive.total_matches=safeArchive.length;archive.matches_with_statistics=safeArchive.filter(item=>item.statistics&&item.statistics.available===true).length;
+ publicArchive.matches=safePublicRows;publicArchive.total_matches=safePublicRows.length;
  return {latest,archive,publicArchive,mapped,merged,added,archivedAdded,unmapped};
 }
 function dateTR(date){return String(date.getUTCDate()).padStart(2,"0")+"/"+String(date.getUTCMonth()+1).padStart(2,"0")+"/"+date.getUTCFullYear();}
