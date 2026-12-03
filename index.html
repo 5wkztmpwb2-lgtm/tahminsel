@@ -2011,7 +2011,7 @@ function getOddsMarkets(match, modelMarkets) {
 
   if (!matchingResults.length) return [];
 
-  // Her sağlayıcı ve bookmaker kendi fiyat satırında tutulur; farklı kaynaklar ortalanmaz.
+  // Kaynak fiyatları ayrı tutulur; aynı anlamdaki seçeneklerde en iyi fiyat seçilir, ortalama alınmaz.
   const aggregate = new Map();
   for (const result of matchingResults) {
     for (const sourceBook of result.bookmakers || []) {
@@ -2080,8 +2080,8 @@ function getOddsMarkets(match, modelMarkets) {
       bookmaker: entry.bookmaker, sourceProvider: entry.provider
     });
   }
-  const averageBook = {
-    name: "Ayrı sağlayıcı oranları",
+  const bestOddsBook = {
+    name: "En iyi doğrulanmış oranlar",
     markets: [...providerMarkets.values()]
   };
 
@@ -2112,7 +2112,7 @@ function getOddsMarkets(match, modelMarkets) {
 
   const output = [];
 
-  for (const book of [averageBook]) {
+  for (const book of [bestOddsBook]) {
     for (const realMarket of book.markets || []) {
       const providerName = String(realMarket.name || realMarket.key || "");
       const marketRule = TahminselBetRules.identifyMarket({
