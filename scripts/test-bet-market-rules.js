@@ -166,3 +166,18 @@ assert.equal(
   rules.normalizeSelection("1st Half X & BTTS No", "firstHalfCombo", match),
   "x_no"
 );
+
+
+for (const [name, expected] of [
+  ["Toplam Korner", "alternate_totals_corners"],
+  ["Toplam Sarı Kart", "alternate_totals_yellow_cards"],
+  ["Toplam Kırmızı Kart", "alternate_totals_red_cards"],
+  ["Toplam İsabetli Şut", "alternate_totals_shots_on_target"],
+  ["Toplam Gol", "alternate_totals"]
+]) {
+  assert.equal(
+    rules.identifyMarket({key:"alternate_totals", name})?.key,
+    expected,
+    "Pazar adı genel sağlayıcı anahtarından öncelikli olmalı: " + name
+  );
+}
