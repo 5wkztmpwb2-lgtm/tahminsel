@@ -15,7 +15,7 @@ permissions:
 
 # Canlı skor akışı fikstür/arşiv hattını bloke etmez.
 concurrency:
-  group: tahminsel-live-score-pipeline
+  group: tahminsel-fixture-archive-pipeline
   cancel-in-progress: false
 
 jobs:
