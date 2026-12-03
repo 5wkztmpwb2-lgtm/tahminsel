@@ -139,7 +139,7 @@
       }
       resultPart=resultPart
         .replace(/^(?:(?:ilk|first)\s*yari|1st\s+half|1\.?\s*yari|iy|ht|1h)\s*/,"")
-        .replace(/\b0\b/g,"x").trim();
+        .replace(/\b0\b/g,"x").replace(/\s+ve$/,"").trim();
       const home=normalize(match?.home),away=normalize(match?.away);
       let selected=null;
       if(["1","home","ev sahibi"].includes(resultPart)||home===resultPart)selected="1";
