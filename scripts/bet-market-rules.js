@@ -248,6 +248,21 @@
     if(/toplam gol|alternatif toplam gol|alt.?ust|over.?under/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals");
     return null;
   }
+  function canonicalPeriod(value){
+    const period=normalize(value);
+    if(!period)return null;
+    if(/^(iy|1y|1 yari|ilk yari|first half|1st half|1h|h1|half 1)$/.test(period))return "IY";
+    if(/^(2y|2 yari|ikinci yari|second half|2nd half|2h|h2|half 2)$/.test(period))return "2Y";
+    if(/^(ms|mac sonu|mac sonu normal sure|full time|fulltime|match)$/.test(period))return "MS";
+    return null;
+  }
+  function expectedPeriod(rule){
+    if(!rule)return null;
+    if(["h2h_3_way_h1","btts_h1","totals_h1","alternate_totals_h1","correct_score_h1","first_half_result_btts","first_half_home_goal","first_half_away_goal","first_half_home_total_goals","first_half_away_total_goals"].includes(rule.key))return "IY";
+    if(["h2h_3_way_h2","btts_h2","totals_h2","alternate_totals_h2"].includes(rule.key))return "2Y";
+    if(["halftime_fulltime","both_halves_btts","total_goals_6_plus","correct_score","h2h_3_way","btts","totals","alternate_totals","alternate_totals_corners","alternate_totals_cards","alternate_totals_yellow_cards","alternate_totals_red_cards","alternate_totals_shots","alternate_totals_shots_on_target","alternate_totals_fouls","alternate_totals_offsides","alternate_totals_throw_ins","alternate_totals_goal_kicks","alternate_totals_saves","home_team_total_goals","away_team_total_goals"].includes(rule.key))return "MS";
+    return null;
+  }
   // Provider-independent market audit: unknown markets stay visible to diagnostics and are never guessed.
   function auditMarkets(markets,match){
     const rows=Array.isArray(markets)?markets:[];
@@ -261,7 +276,27 @@
         odds:Number(outcome?.odds??outcome?.price)||null
       })):[];
       const invalid=rule?normalized.filter(x=>!x.canonical):[];
-      const row={sourceKey:String(market?.key||market?.market_key||market?.marketKey||""),sourceName:String(market?.name||market?.market||""),ruleKey:rule?.key||null,type:rule?.type||null,outcomeCount:outcomes.length,invalidOutcomeCount:invalid.length,valid:!!rule&&outcomes.length>0&&invalid.length===0};
+      const suppliedPeriod=market?.period ?? market?.periodName ?? market?.period_name ?? null;
+      const canonicalSuppliedPeriod=canonicalPeriod(suppliedPeriod);
+      const requiredPeriod=expectedPeriod(rule);
+      const periodMismatch=Boolean(suppliedPeriod && requiredPeriod && canonicalSuppliedPeriod && canonicalSuppliedPeriod!==requiredPeriod);
+      const periodUnknown=Boolean(suppliedPeriod && !canonicalSuppliedPeriod);
+      const row={
+        sourceProvider:String(market?.sourceProvider||market?.provider||""),
+        providerMarketId:market?.providerMarketId==null?null:String(market.providerMarketId),
+        sourceKey:String(market?.key||market?.market_key||market?.marketKey||""),
+        sourceName:String(market?.name||market?.market||""),
+        ruleKey:rule?.key||null,
+        type:rule?.type||null,
+        suppliedPeriod:suppliedPeriod==null?null:String(suppliedPeriod),
+        canonicalPeriod:canonicalSuppliedPeriod,
+        expectedPeriod:requiredPeriod,
+        periodMismatch,
+        periodUnknown,
+        outcomeCount:outcomes.length,
+        invalidOutcomeCount:invalid.length,
+        valid:!!rule&&outcomes.length>0&&invalid.length===0&&!periodMismatch&&!periodUnknown
+      };
       (rule?recognized:unrecognized).push({...row,normalizedOutcomes:normalized});
     }
     return {total:rows.length,recognizedCount:recognized.length,unrecognizedCount:unrecognized.length,recognized,unrecognized};
@@ -357,5 +392,5 @@
     const meaning=selectionMeaning(rule,selection,match);
     return rule.meaning+(meaning?" Seçim anlamı: "+meaning+".":" Seçim tanınmadı; otomatik tahmin üretilmemeli.");
   }
-  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,validateOutcomes,auditMarkets,explainMarket,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,selectionMeaning,description};
+  return {PROVIDERS,DEFINITIONS,normalize,normalizeSelection,identifyMarket,canonicalPeriod,expectedPeriod,validateOutcomes,auditMarkets,explainMarket,buildFirstHalfComboOutcomes,bothHalvesBttsOutcomes,settleBothHalvesBtts,selectionMeaning,description};
 });
