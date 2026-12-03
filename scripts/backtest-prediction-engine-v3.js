@@ -8,27 +8,31 @@ const DATA_PATH = path.join(process.cwd(), "data", "latest.json");
 const source = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
 const leagueHistory = source.stats_history || {};
 
+function hasNumber(value) {
+  return value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
+}
+
 const definitions = [
   {
     key: "full_time_over_2_5",
     market: { name: "Toplam Gol", market_key: "totals", point: 2.5, outcomes: [{ name: "Üst 2.5" }, { name: "Alt 2.5" }] },
     outcomes: ["Üst 2.5", "Alt 2.5"],
     truth: r => Number(r.ft_home) + Number(r.ft_away) > 2.5,
-    valid: r => Number.isFinite(Number(r.ft_home)) && Number.isFinite(Number(r.ft_away))
+    valid: r => hasNumber(r.ft_home) && hasNumber(r.ft_away)
   },
   {
     key: "btts",
     market: { name: "Karşılıklı Gol", market_key: "btts", outcomes: [{ name: "Var" }, { name: "Yok" }] },
     outcomes: ["Var", "Yok"],
     truth: r => Number(r.ft_home) > 0 && Number(r.ft_away) > 0,
-    valid: r => Number.isFinite(Number(r.ft_home)) && Number.isFinite(Number(r.ft_away))
+    valid: r => hasNumber(r.ft_home) && hasNumber(r.ft_away)
   },
   {
     key: "first_half_btts",
     market: { name: "İlk Yarı Karşılıklı Gol", market_key: "btts_h1", outcomes: [{ name: "Var" }, { name: "Yok" }] },
     outcomes: ["Var", "Yok"],
     truth: r => Number(r.ht_home) > 0 && Number(r.ht_away) > 0,
-    valid: r => Number.isFinite(Number(r.ht_home)) && Number.isFinite(Number(r.ht_away))
+    valid: r => hasNumber(r.ht_home) && hasNumber(r.ht_away)
   },
   {
     key: "both_halves_btts",
@@ -46,21 +50,21 @@ const definitions = [
     market: { name: "6+ Gol", market_key: "total_goals_6_plus", outcomes: [{ name: "6+" }] },
     outcomes: ["6+"],
     truth: r => Number(r.ft_home) + Number(r.ft_away) >= 6 ? 1 : 0,
-    valid: r => Number.isFinite(Number(r.ft_home)) && Number.isFinite(Number(r.ft_away))
+    valid: r => hasNumber(r.ft_home) && hasNumber(r.ft_away)
   },
   {
     key: "first_half_home_goal",
     market: { name: "İlk Yarı Ev Sahibi Gol", market_key: "first_half_home_goal", outcomes: [{ name: "Var" }, { name: "Yok" }] },
     outcomes: ["Var", "Yok"],
     truth: r => Number(r.ht_home) > 0,
-    valid: r => Number.isFinite(Number(r.ht_home))
+    valid: r => hasNumber(r.ht_home)
   },
   {
     key: "first_half_away_goal",
     market: { name: "İlk Yarı Deplasman Gol", market_key: "first_half_away_goal", outcomes: [{ name: "Var" }, { name: "Yok" }] },
     outcomes: ["Var", "Yok"],
     truth: r => Number(r.ht_away) > 0,
-    valid: r => Number.isFinite(Number(r.ht_away))
+    valid: r => hasNumber(r.ht_away)
   },
   {
     key: "half_time_full_time",
@@ -82,35 +86,35 @@ const definitions = [
     market: { name: "Toplam Korner", market_key: "alternate_totals_corners", point: 9.5, outcomes: [{ name: "Üst 9.5" }, { name: "Alt 9.5" }] },
     outcomes: ["Üst 9.5", "Alt 9.5"],
     truth: r => Number(r.home_corners) + Number(r.away_corners) > 9.5,
-    valid: r => Number.isFinite(Number(r.home_corners)) && Number.isFinite(Number(r.away_corners))
+    valid: r => hasNumber(r.home_corners) && hasNumber(r.away_corners)
   },
   {
     key: "yellow_cards_over_3_5",
     market: { name: "Toplam Sarı Kart", market_key: "alternate_totals_yellow_cards", point: 3.5, outcomes: [{ name: "Üst 3.5" }, { name: "Alt 3.5" }] },
     outcomes: ["Üst 3.5", "Alt 3.5"],
     truth: r => Number(r.home_yellow) + Number(r.away_yellow) > 3.5,
-    valid: r => Number.isFinite(Number(r.home_yellow)) && Number.isFinite(Number(r.away_yellow))
+    valid: r => hasNumber(r.home_yellow) && hasNumber(r.away_yellow)
   },
   {
     key: "shots_over_20_5",
     market: { name: "Toplam Şut", market_key: "alternate_totals_shots", point: 20.5, outcomes: [{ name: "Üst 20.5" }, { name: "Alt 20.5" }] },
     outcomes: ["Üst 20.5", "Alt 20.5"],
     truth: r => Number(r.home_shots) + Number(r.away_shots) > 20.5,
-    valid: r => Number.isFinite(Number(r.home_shots)) && Number.isFinite(Number(r.away_shots))
+    valid: r => hasNumber(r.home_shots) && hasNumber(r.away_shots)
   },
   {
     key: "shots_on_target_over_7_5",
     market: { name: "İsabetli Şut", market_key: "alternate_totals_shots_on_target", point: 7.5, outcomes: [{ name: "Üst 7.5" }, { name: "Alt 7.5" }] },
     outcomes: ["Üst 7.5", "Alt 7.5"],
     truth: r => Number(r.home_target) + Number(r.away_target) > 7.5,
-    valid: r => Number.isFinite(Number(r.home_target)) && Number.isFinite(Number(r.away_target))
+    valid: r => hasNumber(r.home_target) && hasNumber(r.away_target)
   },
   {
     key: "fouls_over_24_5",
     market: { name: "Toplam Faul", market_key: "alternate_totals_fouls", point: 24.5, outcomes: [{ name: "Üst 24.5" }, { name: "Alt 24.5" }] },
     outcomes: ["Üst 24.5", "Alt 24.5"],
     truth: r => Number(r.home_fouls) + Number(r.away_fouls) > 24.5,
-    valid: r => Number.isFinite(Number(r.home_fouls)) && Number.isFinite(Number(r.away_fouls))
+    valid: r => hasNumber(r.home_fouls) && hasNumber(r.away_fouls)
   }
 ];
 
@@ -118,7 +122,7 @@ function dateOf(row) { return String(row.date || "").slice(0, 10); }
 function cleanRows(rows) {
   return rows.filter(row => row && row.home && row.away && dateOf(row) &&
     Number.isFinite(Date.parse(dateOf(row))) &&
-    Number.isFinite(Number(row.ft_home)) && Number.isFinite(Number(row.ft_away)));
+    hasNumber(row.ft_home) && hasNumber(row.ft_away));
 }
 function baseline(rows, def) {
   const eligible = rows.filter(def.valid);
