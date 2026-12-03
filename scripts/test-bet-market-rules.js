@@ -110,7 +110,7 @@ assert.equal(bothHalvesCells.find(item => item.name === "Var/Var").p, 0.4);
 assert.equal(bothHalvesCells.find(item => item.name === "Yok/Var").p, 0.6);
 
 assert.equal(rules.settleBothHalvesBtts(1, 1, 2, 2), "yes_yes");
-assert.equal(rules.settleBothHalvesBtts(1, 0, 1, 1), "no_yes");
+assert.equal(rules.settleBothHalvesBtts(1, 0, 2, 1), "no_yes");
 assert.equal(rules.settleBothHalvesBtts(1, 1, 1, 1), "yes_no");
 assert.equal(rules.settleBothHalvesBtts(0, 0, 0, 0), "no_no");
 assert.equal(rules.settleBothHalvesBtts(null, 0, 0, 0), null);
