@@ -68,7 +68,7 @@ const distinctLeagueNames=sortingContext.renderLeagueGroups([
 ]);
 assert.equal((distinctLeagueNames.match(/class="bot-league-group"/g)||[]).length,2,"Aynı ülkedeki farklı lig adları ayrı başlıklarda kalmalı.");
 assert.ok(navigationSource.includes("hasResolvedLeague(match)"), "Nesine fikstüründe ülke/lig bilgisi çözülmeden maç gösterilmemeli.");
-assert.ok(navigationSource.includes('searchText(country)+"|"+searchText(league)'), "Lig grupları kaynak slug yerine normalize ülke ve lig adıyla birleştirilmeli.");
+assert.ok(navigationSource.includes('leagueGroupPart(country)+"|"+leagueGroupPart(league)'), "Lig grupları kaynak slug yerine normalize ülke ve lig adıyla birleştirilmeli.");
 for (const view of ["systemStatus","bot","coupons","dataPool"]) assert.ok(html.includes("data-view=\"" + view + "\""), "Ana sekme eksik: " + view);
 assert.equal([...html.matchAll(/data-view="([^"]+)"/g)].map(match=>match[1]).join(","), "systemStatus,bot,coupons,dataPool", "Ana sekmeler istenen sırada olmalı.");
 assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
