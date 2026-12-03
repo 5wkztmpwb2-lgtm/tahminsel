@@ -48,6 +48,12 @@ const oddsContext = {
             { name: "Üst 2.5", price: 1.90, point: 2.5 },
             { name: "Alt 2.5", price: 1.95, point: 2.5 }
           ]
+        }, {
+          key: "nesine_market_101", name: "Toplam Gol", point: 3.5,
+          outcomes: [
+            { name: "Üst 3.5", price: 2.20, point: 3.5 },
+            { name: "Alt 3.5", price: 1.60, point: 3.5 }
+          ]
         }] }]
       },
       {
@@ -74,15 +80,18 @@ const consolidatedOdds = oddsContext.getOddsMarkets(
     { name: "Alt 2.5", model_probability: 46 }
   ] }]
 );
-assert.equal(consolidatedOdds.length, 1, "Aynı anlamdaki pazar farklı sağlayıcılarda tekrar kart oluşturmamalı.");
-assert.equal(consolidatedOdds[0].outcomes.length, 2, "Aynı seçeneğin sağlayıcı kopyaları tek seçeneğe indirilmeli.");
-assert.equal(consolidatedOdds[0].market_key, "alternate_totals", "Sağlayıcıya özgü anahtarlar ortak pazar anahtarına çözülmeli.");
-assert.equal(consolidatedOdds[0].outcomes.find(item => item.name === "Üst 2.5").odds, 2.05,
+assert.equal(consolidatedOdds.length, 2, "Aynı anlamdaki pazar farklı sağlayıcılarda tekrar kart oluşturmamalı; farklı çizgiler ayrı kalmalı.");
+const line25 = consolidatedOdds.find(market => market.point === 2.5);
+const line35 = consolidatedOdds.find(market => market.point === 3.5);
+assert.ok(line25 && line35, "Farklı Avrupa çizgileri ayrı pazar gruplarında korunmalı.");
+assert.equal(line25.outcomes.length, 2, "Aynı seçeneğin sağlayıcı kopyaları tek seçeneğe indirilmeli.");
+assert.equal(line25.market_key, "alternate_totals", "Sağlayıcıya özgü anahtarlar ortak pazar anahtarına çözülmeli.");
+assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").odds, 2.05,
   "Aynı seçenekte en yüksek doğrulanmış oran gösterilmeli; sağlayıcı oranları ortalanmamalı.");
-assert.equal(consolidatedOdds[0].outcomes.find(item => item.name === "Üst 2.5").bookmaker, "iddaa.com");
-assert.equal(consolidatedOdds[0].outcomes.find(item => item.name === "Alt 2.5").odds, 1.95);
-assert.equal(consolidatedOdds[0].outcomes.find(item => item.name === "Alt 2.5").bookmaker, "Nesine");
-assert.equal(consolidatedOdds[0].bookmaker, null, "Birleşik pazarda bookmaker seviyesinde tekrar etiketi bulunmamalı.");
+assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").bookmaker, "iddaa.com");
+assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").odds, 1.95);
+assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").bookmaker, "Nesine");
+assert.equal(line25.bookmaker, null, "Birleşik pazarda bookmaker seviyesinde tekrar etiketi bulunmamalı.");
 
 
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
