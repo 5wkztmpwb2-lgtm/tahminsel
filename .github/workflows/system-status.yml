@@ -9,7 +9,7 @@ on:
     paths:
       - ".github/workflows/system-status.yml"
   workflow_run:
-    workflows: ["Tahminsel Otomatik Veri Güncelleme"]
+    workflows: ["Tahminsel Otomatik Veri Güncelleme", "Tahminsel Otomatik Testler"]
     types: [completed]
     branches: [main]
 
