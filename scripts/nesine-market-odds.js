@@ -384,6 +384,27 @@ function buildMarkets(event, marketGroups) {
   return markets;
 }
 
+function buildNesineOpenFixtures(results, now = Date.now()) {
+  const fixtures = new Map();
+  for (const row of Array.isArray(results) ? results : []) {
+    if (String(row?.sourceProvider || "").toLowerCase() !== "nesine") continue;
+    const kickoff = Date.parse(row.kickoff || "");
+    if (!Number.isFinite(kickoff) || kickoff < now) continue;
+    const home = String(row.home || "").trim(), away = String(row.away || "").trim();
+    if (!home || !away) continue;
+    const hasRealOdds = (row.bookmakers || [])
+      .filter(book => String(book.key || book.name || "").toLowerCase() === "nesine")
+      .flatMap(book => book.markets || [])
+      .some(market => (market.outcomes || []).some(outcome => Number.isFinite(Number(outcome.price)) && Number(outcome.price) > 1));
+    if (!hasRealOdds) continue;
+    const eventId = String(row.eventId || "");
+    const key = eventId || [normalize(home), normalize(away), new Date(kickoff).toISOString().slice(0, 16)].join("|");
+    if (fixtures.has(key)) continue;
+    fixtures.set(key, {eventId:eventId||null,league:row.league||"",leagueSlug:row.league||"",leagueName:row.leagueName||row.competition||row.league||"",competition:row.competition||row.leagueName||row.league||"",country:row.country||"",home,away,kickoff:new Date(kickoff).toISOString()});
+  }
+  return [...fixtures.values()].sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff)||a.home.localeCompare(b.home,"tr"));
+}
+
 async function main() {
   const response = await fetch(URL, { headers: HEADERS, signal: AbortSignal.timeout(45000) });
   const body = await response.text();
@@ -596,6 +617,9 @@ async function main() {
   };
   fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");
   fs.writeFileSync(ODDS_PATH, JSON.stringify(odds, null, 2) + "\n");
+  const openFixtures = buildNesineOpenFixtures(odds.results);
+  fs.writeFileSync(path.join(ROOT, "data", "nesine-open-fixtures.json"), JSON.stringify({version:1,updated_at:new Date().toISOString(),fixtures_count:openFixtures.length,fixtures:openFixtures}, null, 2) + "\n");
+  console.log("NESİNE BAHSE AÇIK FİKSTÜRLER:", openFixtures.length);
   const nesineFixtures = matches.filter(match => match.sourceProvider === "Nesine" || match.nesineEventId);
   const missingNesineCountry = nesineFixtures.filter(match => !match.country).length;
   const missingNesineLeague = nesineFixtures.filter(match => !match.leagueName || match.leagueName === "Lig adı doğrulanıyor").length;
@@ -632,4 +656,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets, countryOf, leagueNameOf, countryFromLeagueName, countryFromTeams, buildMarketGroupIndex, buildObservedMarketNameIndex, marketGroupName, marketNameOf, fallbackMarketName, isGenericMarketName, backfillStoredMarketNames };
+module.exports = { normalize, kickoffOf, buildMarkets, buildNesineOpenFixtures, countryOf, leagueNameOf, countryFromLeagueName, countryFromTeams, buildMarketGroupIndex, buildObservedMarketNameIndex, marketGroupName, marketNameOf, fallbackMarketName, isGenericMarketName, backfillStoredMarketNames };
