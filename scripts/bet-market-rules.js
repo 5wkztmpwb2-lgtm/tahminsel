@@ -10,6 +10,7 @@
     {key:"h2h_3_way_h1",name:"İlk Yarı Maç Sonucu",type:"threeway",meaning:"İlk 45 dakika ve hakemin eklediği süre sonunda oluşan sonuç."},
     {key:"h2h_3_way_h2",name:"İkinci Yarı Maç Sonucu",type:"threeway",meaning:"Yalnızca ikinci yarıda atılan gollere göre oluşan sonuç."},
     {key:"double_chance",name:"Çifte Şans",type:"doublechance",meaning:"Üç maç sonucu ihtimalinden ikisini kapsayan 1X, 12 veya X2 seçimi."},
+    {key:"draw_no_bet",name:"Beraberlikte İade",type:"drawNoBet",meaning:"Ev sahibi veya deplasman galibiyeti seçilir; maç berabere biterse bahis iade edilir."},
     {key:"btts",name:"Karşılıklı Gol",type:"binary",meaning:"Normal süre içinde iki takımın da en az bir gol atması."},
     {key:"btts_h1",name:"İlk Yarı Karşılıklı Gol",type:"binary",meaning:"İlk yarıda iki takımın da en az bir gol atması."},
     {key:"btts_h2",name:"İkinci Yarı Karşılıklı Gol",type:"binary",meaning:"İkinci yarıda iki takımın da en az bir gol atması; ilk yarı golleri sayılmaz."},
@@ -48,7 +49,7 @@
   ];
   const KEY_ALIASES={
     "h2h_3_way":["h2h_3_way"],"h2h_3_way_h1":["h2h_3_way_h1"],"h2h_3_way_h2":["h2h_3_way_h2"],
-    "double_chance":["double_chance"],"btts":["btts"],"btts_h1":["btts_h1"],"btts_h2":["btts_h2"],
+    "double_chance":["double_chance"],"draw_no_bet":["draw_no_bet"],"btts":["btts"],"btts_h1":["btts_h1"],"btts_h2":["btts_h2"],
     "halftime_fulltime":["halftime_fulltime"],"total_goals_6_plus":["total_goals_6_plus"],"totals":["totals"],"totals_h1":["totals_h1","alternate_totals_h1"],
     "totals_h2":["totals_h2","alternate_totals_h2"],"alternate_totals":["alternate_totals"],
     "alternate_totals_h1":["alternate_totals_h1"],"alternate_totals_h2":["alternate_totals_h2"],
@@ -71,6 +72,11 @@
   }
   function normalizeSelection(value,type,match){
     const raw=normalize(value),compact=raw.replace(/\s+/g,"");
+    if(type==="drawNoBet"){
+      if(["1","home","ev sahibi"].includes(raw)||normalize(match?.home)===raw)return "1";
+      if(["2","away","deplasman"].includes(raw)||normalize(match?.away)===raw)return "2";
+      return null;
+    }
     if(type==="sixPlus"){
       return /^(?:6\+|6plus|6 or more|6 veya fazla|6 ve ustu|6 gol ve uzeri)$/.test(raw) ? "6plus" : null;
     }
