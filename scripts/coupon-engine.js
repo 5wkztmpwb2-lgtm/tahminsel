@@ -28,13 +28,13 @@
     if (model === provider) return true;
     // +6 gol, Avrupa 5.5 üst çizgisiyle aynı kazanma koşuludur.
     if (type === "over_six_goals") {
-      const isSixPlus = /^(?:6\+|6veustu|altigolveustu|over6|ust6)$/.test(model);
-      const isOver = /^(?:ust|over)(?:\s|$)/.test(String(providerSelection || "").toLocaleLowerCase("tr-TR"));
+      const compactModel = model.replace(/\s+/g, "");
+      const isSixPlus = /^(?:6\+|6veustu|altigolveustu|over6|ust6|6\+gol)$/.test(compactModel);
+      const isOver = /^(?:ust|over)(?:\s|$)/.test(provider);
       return isSixPlus && isOver && Number(providerPoint) === 5.5;
     }
     return false;
   }
-
   function providerOf(decision) {
     return normalize(decision?.sourceProvider || decision?.bookmaker || "");
   }
