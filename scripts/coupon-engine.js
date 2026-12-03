@@ -304,6 +304,28 @@
     };
   }
 
+  function generateOnDemandCoupon(matches, decisionsForMatch, date) {
+    const allowedTypes = new Set(["iyms", "both_halves_btts", "over_six_goals"]);
+    const candidates = collectCandidates(matches, decisionsForMatch)
+      .filter(item => allowedTypes.has(item.type));
+    const bestByMatch = new Map();
+    for (const item of candidates) {
+      const previous = bestByMatch.get(item.matchId);
+      if (!previous || item.probability > previous.probability ||
+          (item.probability === previous.probability && item.expectedValue > previous.expectedValue)) {
+        bestByMatch.set(item.matchId, item);
+      }
+    }
+    const picks = [...bestByMatch.values()]
+      .sort((a,b) => b.probability-a.probability || b.expectedValue-a.expectedValue)
+      .slice(0, MAX_MATCHES);
+    if (picks.length !== MAX_MATCHES) {
+      return { coupon:null, candidateCount:picks.length, requiredCount:MAX_MATCHES };
+    }
+    const coupon = makeCoupon(picks, date, "v3-on-demand", "v3-coupon-reset");
+    return { coupon, candidateCount:picks.length, requiredCount:MAX_MATCHES };
+  }
+
   function generateDailyCoupons(candidates, date, batchId) {
     const byMatch = new Map();
     for (const item of candidates) {
@@ -449,7 +471,7 @@
     STORAGE_KEY, MAX_MATCHES, PROVIDER_ORDER, DEFAULT_COUPON_STAKE_TL,
     normalize, classify, allowedCouponSelection, labelFor, collectCandidates,
     combinations, availableSystemSizes, suggestSystem, buildLines,
-    systemProfitProbability, makeCoupon, generateDailyCoupons, settleFromPickResults,
+    systemProfitProbability, makeCoupon, generateOnDemandCoupon, generateDailyCoupons, settleFromPickResults,
     readStore, writeStore, archivePreviousMonths, settleByReturn
   };
 });
