@@ -2308,9 +2308,11 @@ function getOddsMarkets(match, modelMarkets) {
           }
 
           const visibleSelectionName = selectionName;
-          const selectionKey = marketRule
-            ? TahminselBetRules.normalizeSelection(visibleSelectionName, marketRule.type, match) || normalizeTeam(visibleSelectionName)
-            : normalizeTeam(visibleSelectionName);
+          const selectionKey = canonicalSelection ||
+            (marketRule
+              ? TahminselBetRules.normalizeSelection(visibleSelectionName, marketRule.type, match)
+              : null) ||
+            normalizeTeam(visibleSelectionName);
           if (modelProbability === null && modelMarket && marketRule) {
             const normalizedModelOutcome = modelMarket.outcomes.find(item => {
               const key = TahminselBetRules.normalizeSelection(item.name, marketRule.type, match) ||
