@@ -102,7 +102,7 @@ assert.equal(firstHalfCells.find(item => item.name === "X ve Yok").p, 0.5);
 
 const bothHalvesCells = rules.bothHalvesBttsOutcomes([
   { hh: 1, ha: 1, sh: 1, sa: 1, probability: 0.4 },
-  { hh: 1, ha: 0, sh: 0, sa: 1, p: 0.6 }
+  { hh: 1, ha: 0, sh: 1, sa: 1, p: 0.6 }
 ]);
 assert.equal(bothHalvesCells.length, 4);
 assert.ok(Math.abs(bothHalvesCells.reduce((sum, item) => sum + item.p, 0) - 1) < 1e-12);
