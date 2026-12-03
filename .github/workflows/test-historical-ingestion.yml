@@ -1,0 +1,26 @@
+name: Historical ingestion tests
+
+on:
+  push:
+    branches:
+      - feature/historical-ingestion-pipeline
+    paths:
+      - "tahmin_uygulamasi/**"
+      - ".github/workflows/test-historical-ingestion.yml"
+  pull_request:
+    paths:
+      - "tahmin_uygulamasi/**"
+
+jobs:
+  test-ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile ingestion module
+        run: python -m py_compile tahmin_uygulamasi/ingest.py tahmin_uygulamasi/test_ingest.py
+      - name: Run leakage and normalization tests
+        working-directory: tahmin_uygulamasi
+        run: python -m unittest -v test_ingest
