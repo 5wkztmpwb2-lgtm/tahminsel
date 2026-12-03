@@ -315,6 +315,7 @@
         sourceName:String(outcome?.name||outcome?.label||outcome?.selection||""),
         canonical:normalizeSelection(outcome?.name||outcome?.label||outcome?.selection,rule.type,match),
         providerSelectionId:outcome?.providerSelectionId==null?null:String(outcome.providerSelectionId),
+        providerSelectionIds:Array.isArray(outcome?.providerSelectionIds)?outcome.providerSelectionIds.map(String):outcome?.providerSelectionId==null?[]:[String(outcome.providerSelectionId)],
         conditions:selectionConditions(rule,outcome?.name||outcome?.label||outcome?.selection,match,market),
         odds:Number(outcome?.odds??outcome?.price)||null
       })):[];
@@ -327,7 +328,9 @@
       const periodUnknown=Boolean(suppliedPeriod && !canonicalSuppliedPeriod);
       const row={
         sourceProvider:String(market?.sourceProvider||market?.provider||""),
+        sourceProviders:Array.isArray(market?.sourceProviders)?market.sourceProviders.map(String):market?.sourceProvider?[String(market.sourceProvider)]:[],
         providerMarketId:market?.providerMarketId==null?null:String(market.providerMarketId),
+        providerMarketIds:Array.isArray(market?.providerMarketIds)?market.providerMarketIds.map(String):market?.providerMarketId==null?[]:[String(market.providerMarketId)],
         sourceKey:String(market?.key||market?.market_key||market?.marketKey||""),
         sourceName:String(market?.name||market?.market||""),
         ruleKey:rule?.key||null,
