@@ -19,12 +19,23 @@ function readJson(file, fallback = {}) {
 function providerCounts(odds, provider) {
   const rows = (Array.isArray(odds?.results) ? odds.results : [])
     .filter(row => String(row?.sourceProvider || "").toLowerCase() === provider.source.toLowerCase());
-  const markets = rows.reduce((sum, row) => sum + (row.bookmakers || []).reduce(
-    (bookSum, book) => bookSum + (book.markets || []).length, 0), 0);
-  const outcomes = rows.reduce((sum, row) => sum + (row.bookmakers || []).reduce(
-    (bookSum, book) => bookSum + (book.markets || []).reduce(
-      (marketSum, market) => marketSum + (market.outcomes || []).length, 0), 0), 0);
-  return { matches: rows.length, markets, outcomes };
+  let matches = 0, markets = 0, outcomes = 0;
+  for (const row of rows) {
+    let matchHasUsableOdds = false;
+    for (const bookmaker of row.bookmakers || []) {
+      for (const market of bookmaker.markets || []) {
+        const usable = (market.outcomes || []).filter(item =>
+          Number(item.price ?? item.odds ?? item.odd) > 1
+        );
+        if (!usable.length) continue;
+        matchHasUsableOdds = true;
+        markets++;
+        outcomes += usable.length;
+      }
+    }
+    if (matchHasUsableOdds) matches++;
+  }
+  return { matches, markets, outcomes };
 }
 
 function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = new Date() } = {}) {
@@ -49,6 +60,12 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
       "çalışma: " + (stepOutcome || "sonuç yok")
     ];
     if (failure?.error) detail.push(String(failure.error).slice(0, 220));
+    if (Number(odds[provider.summary]?.pendingMatches || 0) > 0) {
+      detail.push(Number(odds[provider.summary].pendingMatches) + " maçta oran bekleniyor");
+    }
+    if (Number(odds[provider.summary]?.unrecognizedMarkets || 0) > 0) {
+      detail.push(Number(odds[provider.summary].unrecognizedMarkets) + " pazar anlamlandırma incelemesinde");
+    }
     if (stepOutcome === "success" && status === "warning") {
       detail.push("istek başarılı ancak kullanılabilir oran kaydı oluşmadı");
     }
