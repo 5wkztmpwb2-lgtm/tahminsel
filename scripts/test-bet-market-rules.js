@@ -151,6 +151,32 @@ assert.equal(rules.canonicalPeriod("FT"),"MS");
 assert.equal(rules.canonicalPeriod("1H"),"IY");
 assert.equal(rules.canonicalPeriod("2H"),"2Y");
 
+const structuredAudit = rules.auditMarkets([{
+  sourceProvider: "Nesine",
+  providerMarketId: "first-half-combo",
+  key: "first_half_result_btts",
+  name: "İY Sonucu + KG",
+  outcomes: [
+    {name:"İY 1 ve KG Var",providerSelectionId:"101"},
+    {name:"İY 1 ve KG Yok",providerSelectionId:"102"},
+    {name:"İY X ve KG Var",providerSelectionId:"103"},
+    {name:"İY X ve KG Yok",providerSelectionId:"104"},
+    {name:"İY 2 ve KG Var",providerSelectionId:"105"},
+    {name:"İY 2 ve KG Yok",providerSelectionId:"106"}
+  ]
+},{
+  sourceProvider: "Bilyoner",
+  providerMarketId: "both-halves",
+  key: "both_halves_btts",
+  name: "Her İki Yarıda KG",
+  outcomes: [{name:"Var/Var"},{name:"Var/Yok"},{name:"Yok/Var"},{name:"Yok/Yok"}]
+}], match);
+assert.deepEqual(structuredAudit.recognized[0].normalizedOutcomes[0].conditions,
+  {period:"IY",firstHalfResult:"1",firstHalfBtts:true});
+assert.equal(structuredAudit.recognized[0].normalizedOutcomes[0].providerSelectionId,"101");
+assert.deepEqual(structuredAudit.recognized[1].normalizedOutcomes[1].conditions,
+  {period:"MS",firstHalfBtts:true,secondHalfBtts:false});
+
 const wrongPeriodAudit = rules.auditMarkets([{
   sourceProvider: "Bilyoner",
   providerMarketId: "wrong-period",
