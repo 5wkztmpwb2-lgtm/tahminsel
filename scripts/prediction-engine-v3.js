@@ -273,6 +273,16 @@
       if (/berab|esit|equal/.test(pick)) return equalP;
       return null;
     }
+    if (rule?.type === "drawNoBet" || key === "draw_no_bet") {
+      if (!scoreMatrix) return null;
+      const homeWin = sumMatrix(scoreMatrix, (h,a) => h > a);
+      const awayWin = sumMatrix(scoreMatrix, (h,a) => h < a);
+      const decisive = homeWin + awayWin;
+      if (decisive <= 0) return null;
+      if (canonicalPick === "1") return homeWin / decisive;
+      if (canonicalPick === "2") return awayWin / decisive;
+      return null;
+    }
     if (/h2h|match result|mac sonucu|ilk yari sonucu/.test(key + " " + name)) {
       const d = /(^| )h1( |$)|first half|ilk yari/.test(key + " " + name) ? firstMatrix :
         /(^| )h2( |$)|second half|ikinci yari/.test(key + " " + name) ? secondMatrix : scoreMatrix;
