@@ -294,7 +294,30 @@
         /throw|tac/.test(key + " " + name) ? stats.throwIns : stats.goalKicks;
       if (!metric || line === null) return null;
       const d = distribution(metric.total, 35);
-      return over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
+      let probability = over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
+      // Historical walk-forward validation found weak calibration in rare red-card
+      // events and a slight overconfidence in full-match corner totals. Pull only
+      // these two markets toward their same-league empirical rate; leave all other
+      // statistical markets on the original team-rate model.
+      const redCardMarket = /red card|kirmizi kart/.test(key + " " + name) && line === 0.5;
+      const fullMatchCorners = /corner|korner/.test(key + " " + name) &&
+        !/h1|first half|ilk yari|h2|second half|ikinci yari/.test(key + " " + name) && line === 9.5;
+      if (probability !== null && (redCardMarket || fullMatchCorners)) {
+        const fields = redCardMarket ? ["home_red", "away_red"] : ["home_corners", "away_corners"];
+        const history = context.history || [];
+        const eligible = history.filter(row =>
+          fields.every(field => n(row[field]) !== null)
+        );
+        if (eligible.length >= 20) {
+          const empiricalOver = eligible.filter(row =>
+            n(row[fields[0]]) + n(row[fields[1]]) > line
+          ).length / eligible.length;
+          const empirical = over ? empiricalOver : 1 - empiricalOver;
+          const historicalWeight = redCardMarket ? 0.75 : 0.5;
+          probability = probability * (1 - historicalWeight) + empirical * historicalWeight;
+        }
+      }
+      return probability;
     }
     if (/first goal|ilk gol/.test(key + " " + name)) {
       if (!full) return null;
@@ -368,9 +391,9 @@
       const bttsFirst = sumMatrix(firstMatrix, (h,a)=>h>0 && a>0);
       const bttsSecond = sumMatrix(secondMatrix, (h,a)=>h>0 && a>0);
       const bttsBothHalves = bttsFirst !== null && bttsSecond !== null ? bttsFirst * bttsSecond : null;
-      return { match, full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix, btts, bttsFirst, bttsSecond, bttsBothHalves };
+      return { match, history: rows, full, first, second, stats, scoreMatrix, firstMatrix, secondMatrix, btts, bttsFirst, bttsSecond, bttsBothHalves };
     }
-    return { match, full, first, second, stats, scoreMatrix:null, firstMatrix:null, secondMatrix:null, btts:null, bttsFirst:null, bttsSecond:null, bttsBothHalves:null };
+    return { match, history: rows, full, first, second, stats, scoreMatrix:null, firstMatrix:null, secondMatrix:null, btts:null, bttsFirst:null, bttsSecond:null, bttsBothHalves:null };
   }
 
   function sampleSizeForMarket(market, context, fallback) {
