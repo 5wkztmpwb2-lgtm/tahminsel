@@ -225,6 +225,18 @@ assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
 assert.equal(byTab["Genel"].length, 1);
 assert.equal(byTab["Skor"].length, 1);
+// Turkish provider market names may be recognized without a canonical provider key.
+const localizedCombo = Engine.analyze(match, rows, [{
+  name: "İlk Yarı Sonucu ve Karşılıklı Gol", market_key: "provider_custom_combo",
+  outcomes: ["1 Var", "1 Yok", "X Var", "X Yok", "2 Var", "2 Yok"].map(name => ({ name }))
+}]);
+const localizedComboMarket = localizedCombo.tabs.flatMap(tab => tab.markets)[0];
+assert.equal(localizedComboMarket.outcomes.length, 6);
+assert.ok(localizedComboMarket.outcomes.every(outcome => outcome.probability !== null),
+  "Türkçe İY sonucu + KG pazarı, genel KG dalında kaybolmadan birleşik olasılık üretmeli.");
+assert.ok(Math.abs(localizedComboMarket.outcomes.reduce((sum, outcome) => sum + outcome.probability, 0) - 100) < 0.1,
+  "Türkçe İY sonucu + KG altı seçeneği yüzde 100'e tamamlanmalı.");
+
 for (const key of ["btts_h1", "both_halves_btts", "first_half_result_btts", "halftime_fulltime", "first_half_home_goal", "first_half_away_goal", "total_goals_6_plus"]) {
   const market = result.tabs.flatMap(tab => tab.markets).find(item => item.marketKey === key);
   assert.ok(market, "missing market " + key);
