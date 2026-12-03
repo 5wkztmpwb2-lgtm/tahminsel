@@ -1,17 +1,14 @@
 name: Tahminsel Sistem Durumu Güncellemesi
 
+# Otomatik sistem durumu, ana veri hattının kendi commitine dahil edilir.
+# Bu akış yalnızca elle teşhis/onarım için tutulur.
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Tahminsel Otomatik Veri Güncelleme"]
-    types: [completed]
-    branches: [main]
 
 permissions:
   actions: read
   contents: write
 
-# Sistem durumu, veri hattı commitini tamamladıktan sonra aynı yazma kuyruğunda kaydedilir.
 concurrency:
   group: tahminsel-data-write-pipeline
   cancel-in-progress: false
@@ -40,10 +37,5 @@ jobs:
           git add data/system-status.json
           git diff --cached --quiet && exit 0
           git commit -m "Tahminsel sistem durumunu ve işlem günlüğünü güncelle"
-          for attempt in 1 2 3 4 5; do
-            git pull --rebase origin main
-            if git push; then exit 0; fi
-            echo "Durum kaydı push çakışması; tekrar denenecek (${attempt}/5)."
-            sleep $((attempt * 3))
-          done
-          exit 1
+          git pull --rebase origin main
+          git push
