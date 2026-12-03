@@ -42,6 +42,16 @@ assert.ok(Object.values(healthy.providers).every(provider => provider.status ===
 assert.equal(healthy.providers.nesine.markets, 2);
 assert.equal(healthy.providers.bilyoner.outcomes, 4);
 
+const staleProvider = buildProviderHealth({
+  odds,
+  outcomes: {NESINE_OUTCOME:"success"},
+  now: new Date("2026-12-04T00:46:00Z")
+});
+assert.equal(staleProvider.providers.nesine.status, "warning",
+  "15 dakikalık oran akışında 45 dakikayı aşan sağlayıcı verisi yeşil görünmemeli.");
+assert.equal(staleProvider.providers.nesine.ageMinutes, 46);
+
+
 const failed = buildProviderHealth({
   odds: {...odds, failures:[{sourceProvider:"Bilyoner",error:"HTTP 503"}]},
   outcomes: {...{
