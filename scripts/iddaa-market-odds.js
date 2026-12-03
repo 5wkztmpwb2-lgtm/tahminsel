@@ -246,6 +246,7 @@ async function main() {
       const pointNumber = market.sov == null || market.sov === "" ? null : Number(String(market.sov).replace(",", "."));
       const point = Number.isFinite(pointNumber) ? pointNumber : null;
       const outcomes = market.o.map(outcome => ({
+        sourceProvider: "iddaa",
         providerSelectionId: outcome.i ?? outcome.id ?? outcome.oi ?? null,
         name: mapOutcome(outcome.n, key, match.home, match.away),
         price: Number(outcome.odd) > 1 ? Number(outcome.odd) : null,
@@ -256,6 +257,8 @@ async function main() {
       })).filter(outcome => outcome.name);
       if (!outcomes.length) continue;
       markets.push({
+        sourceProvider: "iddaa",
+        period: market.period ?? market.periodName ?? market.period_name ?? null,
         providerMarketId: market.i != null ? String(market.i) : market.id != null ? String(market.id) :
           (market.t != null || market.st != null) ? [market.t, market.st].filter(value => value != null).join("_") : null,
         providerMarketType: String(market.t ?? ""),
