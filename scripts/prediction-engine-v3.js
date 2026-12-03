@@ -173,6 +173,8 @@
     const canonicalPick = rule
       ? BET_RULES.normalizeSelection(rawPick, rule.type, context.match)
       : null;
+    // Walk-forward report: red cards have no lift over the league baseline; offside history has no usable samples.
+    if (rule && ["alternate_totals_red_cards","alternate_totals_offsides"].includes(rule.key)) return null;
     // Unknown markets and unparsed selections are audit-only: never let
     // generic text heuristics manufacture a prediction for them.
     if (!rule || canonicalPick === null) return null;
@@ -344,15 +346,12 @@
       if (!metric || line === null) return null;
       const d = distribution(metric.total, 35);
       let probability = over ? totalProb(d, line, "over") : under ? totalProb(d, line, "under") : null;
-      // Historical walk-forward validation found weak calibration in rare red-card
-      // events and a slight overconfidence in full-match corner totals. Pull only
-      // these two markets toward their same-league empirical rate; leave all other
-      // statistical markets on the original team-rate model.
-      const redCardMarket = /red card|kirmizi kart/.test(semanticSource) && line === 0.5;
+      // Walk-forward validation found a small calibration issue in full-match corners.
+      // Red-card predictions are blocked above until they show a real edge.
       const fullMatchCorners = /corner|korner/.test(semanticSource) &&
         !/h1|first half|ilk yari|h2|second half|ikinci yari/.test(semanticSource) && line === 9.5;
-      if (probability !== null && (redCardMarket || fullMatchCorners)) {
-        const fields = redCardMarket ? ["home_red", "away_red"] : ["home_corners", "away_corners"];
+      if (probability !== null && fullMatchCorners) {
+        const fields = ["home_corners", "away_corners"];
         const history = context.history || [];
         const eligible = history.filter(row =>
           fields.every(field => n(row[field]) !== null)
@@ -363,7 +362,7 @@
             n(row[fields[0]]) + n(row[fields[1]]) > line
           ).length / eligible.length;
           const empirical = over ? empiricalOver : 1 - empiricalOver;
-          const historicalWeight = redCardMarket ? 1.0 : 0.5;
+          const historicalWeight = 0.5;
           probability = probability * (1 - historicalWeight) + empirical * historicalWeight;
         }
       }
