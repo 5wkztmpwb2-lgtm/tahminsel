@@ -342,6 +342,7 @@
         const eligible = history.filter(row =>
           fields.every(field => n(row[field]) !== null)
         );
+        if (redCardMarket && eligible.length < 20) return null;
         if (eligible.length >= 20) {
           const empiricalOver = eligible.filter(row =>
             n(row[fields[0]]) + n(row[fields[1]]) > line
