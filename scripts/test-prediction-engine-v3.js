@@ -113,7 +113,8 @@ const markets = [
     { name: "Üst 7.5" }, { name: "Alt 7.5" }
   ]}
 ];
-const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));\n
+const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
+
 const periodMismatchResult = Engine.analyze(match, rows, [{
   name: "İlk Yarı Maç Sonucu",
   market_key: "h2h_3_way_h1",
@@ -238,7 +239,8 @@ assert.equal(byTab["Takım"].length, 1);
 assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
 assert.equal(byTab["Genel"].length, 1);
-assert.equal(byTab["Skor"].length, 1);\n
+assert.equal(byTab["Skor"].length, 1);
+
 const unknownMarket = byTab["Yeni"][0];
 assert.equal(unknownMarket.marketAudit.valid, false);
 assert.ok(unknownMarket.outcomes.every(outcome => outcome.probability === null),
