@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature/bet-market-catalog-v2-20261204
       - feature/tahminsel-v3-engine-clean-rebuild-20261203
       - feature/tahminsel-v3-ui-integration-20261203
       - feature/tahminsel-v3-ui-main-integration-20261203
@@ -16,6 +17,8 @@ on:
       - "scripts/test-prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-integration.js"
       - "scripts/coupon-ui.js"
+      - "scripts/bet-market-catalog-v2.js"
+      - "scripts/test-bet-market-catalog-v2.js"
       - "scripts/coupon-ui.js"
       - "scripts/test-index.js"
       - "index.html"
@@ -30,10 +33,14 @@ on:
       - "scripts/prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-ui.js"
       - "scripts/test-prediction-engine-v3-integration.js"
+      - "scripts/bet-market-catalog-v2.js"
+      - "scripts/test-bet-market-catalog-v2.js"
+      - "scripts/test-v3-app-integration.js"
       - "index.html"
       - ".github/workflows/test-v3-engine.yml"
 
 jobs:
+  # V2 market catalog regression is isolated from the legacy ruleset.
   v3-engine:
     runs-on: ubuntu-latest
     steps:
@@ -43,6 +50,7 @@ jobs:
           node-version: 22
       - run: node --check scripts/prediction-engine-v3.js
       - run: node scripts/test-prediction-engine-v3.js
+      - run: node scripts/test-bet-market-catalog-v2.js
       - name: V3 tarihsel walk-forward performans testi
         run: node scripts/backtest-prediction-engine-v3.js > v3-backtest-report.json
       - uses: actions/upload-artifact@v4
@@ -53,3 +61,4 @@ jobs:
       - run: node --check scripts/prediction-engine-v3-ui.js
       - run: node scripts/test-prediction-engine-v3-ui.js
       - run: node scripts/test-prediction-engine-v3-integration.js
+      - run: node scripts/test-v3-app-integration.js

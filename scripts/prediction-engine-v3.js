@@ -7,6 +7,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const VERSION = "3.0.0";
   const TABS = ["Genel", "Yeni", "Taraf", "Alt Üst", "Goller", "Korner/Kart", "Skor", "Oyuncu/Özel", "Takım"];
+  const MARKET_CATALOG = (typeof globalThis !== "undefined" && globalThis.TahminselMarketCatalogV2) ||
+    (typeof require === "function" ? require("./bet-market-catalog-v2.js") : null);
   const BET_RULES = (typeof globalThis !== "undefined" && globalThis.TahminselBetRules) ||
     (typeof require === "function" ? require("./bet-market-rules.js") : null);
   const DECISION_DEFAULTS = Object.freeze({
@@ -543,6 +545,7 @@
         if (confidence < config.minConfidence) reasons.push("Güven eşiği karşılanmıyor.");
         return {
           selection: outcome.name,
+          meaning: (MARKET_CATALOG && MARKET_CATALOG.getMarketById(market.market_id || market.marketId || market.id)?.meaning) || null,
           probability: p === null ? null : Number((p * 100).toFixed(2)),
           marketProbability: marketP === null ? null : Number((marketP * 100).toFixed(2)),
           estimatedProbability: estimatedP === null ? null : Number((estimatedP * 100).toFixed(2)),
