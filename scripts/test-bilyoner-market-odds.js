@@ -41,6 +41,9 @@ assert.equal(collected.rows[0].bookmakers[0].markets.length, 2);
 assert.equal(collected.rows[0].bookmakers[0].markets[0].providerMarketId, "901");
 assert.equal(collected.rows[0].bookmakers[0].markets[0].outcomes[0].providerSelectionId, 11);
 assert.equal(collected.rows[0].bookmakers[0].markets[0].outcomes[0].price, 2.10);
+assert.equal(collected.rows[0].bookmakers[0].markets[0].sourceProvider, "Bilyoner");
+assert.equal(collected.rows[0].bookmakers[0].markets[0].providerMarketId, 101);
+assert.equal(collected.rows[0].bookmakers[0].markets[0].outcomes[0].providerSelectionId, 1001);
 assert.equal(collected.rows[0].bookmakers[0].markets[1].outcomes.length, 2, "Pasif 0 oranı kaydedilmemeli.");
 assert.equal(api.collectRows({ events: { "1": event } }, []).rows.length, 0, "Ana fikstürde bulunmayan maç oranları havuza eklenmemeli.");
 async function testHttpErrorDetail() {
