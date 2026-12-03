@@ -199,6 +199,18 @@
     if(/en cok gol/.test(name))return DEFINITIONS.find(x=>x.key==="most_goals_half");
     if(/ilk gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_goal");
     if(/tek.?cift|tek cift/.test(name))return DEFINITIONS.find(x=>x.key==="odd_even_goals");
+    // Explicit market names take precedence over generic provider keys.
+    if(/isabetli sut|shots on target|shots on goal/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_shots_on_target");
+    if(/sut|shots/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_shots");
+    if(/sari kart|yellow card/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_yellow_cards");
+    if(/kirmizi kart|red card/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_red_cards");
+    if(/kart/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_cards");
+    if(/korner|corner/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_corners");
+    if(/faul|foul/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_fouls");
+    if(/ofsayt|offside/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_offsides");
+    if(/tac atisi|tac|throw in/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_throw_ins");
+    if(/aut atisi|kale vurusu|goal kick/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_goal_kicks");
+    if(/kurtaris|save/.test(name))return DEFINITIONS.find(x=>x.key==="alternate_totals_saves");
     const byKey=DEFINITIONS.find(item=>(KEY_ALIASES[item.key]||[item.key]).includes(key));
     if(byKey)return byKey;
     if(!name)return null;
