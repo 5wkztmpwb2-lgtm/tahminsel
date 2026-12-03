@@ -35,6 +35,7 @@ permissions:
 # Fikstür, canlı skor, oran ve arşiv dosyaları tek işlemde güncellenir.
 concurrency:
   group: tahminsel-data-write-pipeline
+  queue: max
   cancel-in-progress: false
 
 jobs:

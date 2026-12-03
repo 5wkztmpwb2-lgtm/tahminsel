@@ -9,6 +9,7 @@ permissions:
 
 concurrency:
   group: tahminsel-data-write-pipeline
+  queue: max
   cancel-in-progress: false
 
 jobs:
