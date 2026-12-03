@@ -4,10 +4,10 @@ const path=require("node:path");
 const DATA=path.join(process.cwd(),"data");
 const SOURCE=path.join(DATA,"latest.json");
 const PUBLIC=path.join(DATA,"latest-lite.json");
-const HISTORY=path.join(DATA,"stats-history");
+const HISTORY=path.join(DATA,"stats-history");\nconst {annotateNesineAvailability}=require("./nesine-fixture-visibility");
 function main(){
   const latest=JSON.parse(fs.readFileSync(SOURCE,"utf8"));
-  const matches=Array.isArray(latest.matches)?latest.matches:[];
+  const sourceMatches=Array.isArray(latest.matches)?latest.matches:[];\n  const oddsData=fs.existsSync(path.join(DATA,"market-odds.json"))?JSON.parse(fs.readFileSync(path.join(DATA,"market-odds.json"),"utf8")):{results:[]};\n  const matches=annotateNesineAvailability(sourceMatches,oddsData.results);
   const history=latest.stats_history&&typeof latest.stats_history==="object"?latest.stats_history:{};
   fs.mkdirSync(HISTORY,{recursive:true});
   const index={};
