@@ -96,8 +96,8 @@
   function renderLeagueGroups(rows){
     const groups=new Map();
     rows.forEach(match=>{
-      const country=String(getMatchCountry(match)||"").trim();
-      const league=String(getLeague(match)||"").trim();
+      const country=String(match.country||match.countryName||getMatchCountry(match)||"Ülke bilgisi doğrulanıyor").trim();
+      const league=String(match.leagueName||match.competition||getLeague(match)||match.league||match.leagueSlug||"Lig adı doğrulanıyor").trim();
       const key=String(match.leagueSlug||"").trim()||country+"|"+league;
       if(!groups.has(key))groups.set(key,{country,league,matches:[]});
       groups.get(key).matches.push(match);
