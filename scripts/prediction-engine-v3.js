@@ -167,7 +167,7 @@
       providerMarketId: market.providerMarketId,
       period: market.period ?? market.periodName ?? market.period_name
     });
-    const semanticSource = norm(rule?.key || key) + " " + semanticSource;
+    const semanticSource = norm(rule?.key || key) + " " + key + " " + name;
     const canonicalPick = rule
       ? BET_RULES.normalizeSelection(rawPick, rule.type, context.match)
       : null;
