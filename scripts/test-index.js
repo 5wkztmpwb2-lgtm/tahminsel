@@ -69,7 +69,7 @@ assert.match(performanceUpdaterSource, /upcomingPicksWindowEnd=Date\.now\(\)\+30
 assert.match(performanceUpdaterSource, /kickoffMs>upcomingPicksWindowEnd/, "Gelecek maç tahminleri 30 günlük pencereyle sınırlandırılmalı.");
 assert.ok(html.includes("coupon-create-cta"), "Kupon Yap düğmesi büyük ve belirgin çağrı düğmesi stilini kullanmalı.");
 assert.ok(html.includes("border-left:3px solid #d7b66e"), "Lig bölümleri görsel olarak belirgin biçimde ayrılmalı.");
-assert.match(filesDummyBuilderCheck(), /buildNesineOpenFixtures/, "İstemci veri üreticisi Nesine açık fikstür paketi üretmeli.");
+
 
 assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
@@ -83,6 +83,18 @@ const clientBuilder = fs.readFileSync("scripts/build-client-data.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(clientBuilder), "Hafif istemci veri paketi üreticisi sözdizimi hatası içeriyor.");
 assert.match(clientBuilder, /latest-lite\.json/, "Hafif fikstür paketi oluşturulmalı.");
 assert.match(clientBuilder, /stats-history/, "Geçmiş istatistikler lig bazında ayrılmalı.");
+assert.match(clientBuilder, /buildNesineOpenFixtures/, "İstemci veri üreticisi Nesine açık fikstür paketi üretmeli.");
+assert.match(clientBuilder, /hasRealNesinePrice/, "Açık fikstür paketi yalnızca gerçek Nesine oranlarını kabul etmeli.");
+const nesineBuilderContext = {Date,Number,String,Map};
+vm.runInNewContext(clientBuilder + "\\nthis.buildNesineOpenFixtures=buildNesineOpenFixtures;", nesineBuilderContext);
+const futureKickoff = new Date(Date.now()+24*60*60*1000).toISOString();
+const nesineOpenFixtures = nesineBuilderContext.buildNesineOpenFixtures({results:[
+ {sourceProvider:"Nesine",league:"tur.1",home:"Takım A",away:"Takım B",kickoff:futureKickoff,bookmakers:[{name:"Nesine",markets:[{outcomes:[{price:1.75}]}]}]},
+ {sourceProvider:"BSD",league:"tur.1",home:"Takım C",away:"Takım D",kickoff:futureKickoff,bookmakers:[{name:"BSD",markets:[{outcomes:[{price:1.8}]}]}]},
+ {sourceProvider:"Nesine",league:"tur.1",home:"Takım E",away:"Takım F",kickoff:futureKickoff,bookmakers:[{name:"Nesine",markets:[{outcomes:[{price:null}]}]}]}
+]});
+assert.deepEqual(nesineOpenFixtures.map(row=>row.home),["Takım A"], "Yalnızca Nesine’de gerçek oranı bulunan gelecek maçlar görünür fikstüre alınmalı.");
+
 for (const workflow of ["update-data.yml","market-odds.yml","mackolik-live.yml"]) {
   assert.ok(fs.readFileSync(".github/workflows/" + workflow, "utf8").includes("node scripts/build-client-data.js"), workflow + " hafif istemci veri paketlerini üretmeli.");
 }
