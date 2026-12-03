@@ -17,6 +17,15 @@ assert.match(couponUi, /TahminselPredictionV3\.analyze\(/,
   "Kupon Yap, aynı V3 tahmin motorunu çalıştırmalı.");
 assert.match(couponUi, /market\.isOddsOnly===true/,
   "Kupon adayı yalnızca gerçek sağlayıcı pazarlarından seçilmeli.");
+assert.match(couponUi, /fetch\("data\/market-odds\.json",\{cache:"no-store"\}\)/,
+  "Kupon Yap, maç detayına girilmesini beklemeden gerçek oran dosyasını kendisi yüklemeli.");
+assert.ok(couponUi.indexOf('fetch("data/market-odds.json"') < couponUi.indexOf("const allMatches=getMatches()"),
+  "Kupon taraması gerçek oran verisi yüklendikten sonra başlamalı.");
+assert.match(couponUi, /marketOddsData=freshOdds/,
+  "Kupon taraması yüklenen gerçek oranları ortak maç pazarlarına aktarmalı.");
+assert.match(couponUi, /matchesWithRealOdds/ && /actionableSelectionCount/,
+  "Kupon bulunamadığında tarama ve V3 eleme sayıları kullanıcıya açıklanmalı.");
+
 assert.match(couponUi, /outcome\.actionable!==true/,
   "Kupon yalnızca V3 değer, olasılık ve güven eşiklerini geçen seçimleri kullanmalı.");
 assert.match(couponUi, /modelProbability:outcome\.estimatedProbability/,
