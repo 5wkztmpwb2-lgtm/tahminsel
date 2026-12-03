@@ -2102,6 +2102,8 @@ function getOddsMarkets(match, modelMarkets) {
   alternate_totals_h1: ["İlk Yarı", "İlk Yarı Toplam Gol"],
   alternate_totals_h2: ["İkinci Yarı", "İkinci Yarı Toplam Gol"],
   btts: ["KG", "Model · Karşılıklı Gol"],
+  first_half_result_btts: ["İlk Yarı", "Model · İlk Yarı Sonucu ve Karşılıklı Gol"],
+  both_halves_btts: ["KG", "Model · Her İki Yarıda Karşılıklı Gol"],
   btts_h1: ["İlk Yarı", "İlk Yarı Karşılıklı Gol"],
   btts_h2: ["İkinci Yarı", "İkinci Yarı Karşılıklı Gol"],
   alternate_totals_corners: ["Korner", "Maç Toplam Korner"],
@@ -2113,8 +2115,12 @@ function getOddsMarkets(match, modelMarkets) {
   for (const book of [averageBook]) {
     for (const realMarket of book.markets || []) {
       const providerName = String(realMarket.name || realMarket.key || "");
-      const categorySource = (realMarket.key + " " + providerName).toLocaleLowerCase("tr");
-      const definition = definitions[realMarket.key] || [
+      const marketRule = TahminselBetRules.identifyMarket({
+        key: realMarket.key, name: providerName, period: realMarket.period
+      }, match);
+      const canonicalMarketKey = marketRule?.key || realMarket.key;
+      const categorySource = (canonicalMarketKey + " " + providerName).toLocaleLowerCase("tr");
+      const definition = definitions[canonicalMarketKey] || [
         /corner|korner/.test(categorySource) ? "Korner" :
         /throw.?in|throwins|taç|taç atışı/.test(categorySource) ? "Taç" :
         /shots?|shots.?on.?target|sot|şut|sut/.test(categorySource) ? "Şut" :
@@ -2170,13 +2176,18 @@ function getOddsMarkets(match, modelMarkets) {
               : "Deplasman Korner";
         }
 
-        const modelMarket = modelName
-          ? modelMarkets.find(item =>
-              normalizeTeam(item.name) === normalizeTeam(modelName)
-            )
-          : null;
+        const modelMarket = modelMarkets.find(item => {
+          const key = String(item.market_key || item.marketKey || item.key || "");
+          const sameKey = key && key === canonicalMarketKey;
+          const itemPoint = item.point ?? item.line ?? null;
+          const samePoint = itemPoint === null || point === null || Number(itemPoint) === Number(point);
+          return sameKey && samePoint;
+        }) || (modelName
+          ? modelMarkets.find(item => normalizeTeam(item.name) === normalizeTeam(modelName))
+          : null);
 
-        const displayedOutcomes = outcomes.map(real => {
+        const bestOutcomes = new Map();
+        for (const real of outcomes) {
           const realName = normalizeTeam(real.name);
           let selectionName = real.name;
 
@@ -2269,25 +2280,44 @@ function getOddsMarkets(match, modelMarkets) {
           }
 
           const visibleSelectionName = selectionName;
-
-          return {
+          const selectionKey = marketRule
+            ? TahminselBetRules.normalizeSelection(visibleSelectionName, marketRule.type, match) || normalizeTeam(visibleSelectionName)
+            : normalizeTeam(visibleSelectionName);
+          const candidate = {
             name: visibleSelectionName,
             odds: real.price,
             model_probability: modelProbability,
             point,
-            description: real.description || null
+            description: real.description || null,
+            bookmaker: real.bookmaker || null,
+            sourceProvider: real.sourceProvider || null
           };
-        });
+          const previous = bestOutcomes.get(selectionKey);
+          const priceOf = value => Number.isFinite(Number(value)) && Number(value) > 1 ? Number(value) : -Infinity;
+          const priority = value => ({ nesine: 0, bilyoner: 1, iddaa: 2, bsd: 3 }[String(value || "").toLowerCase()] ?? 9);
+          const shouldReplace = !previous ||
+            priceOf(candidate.odds) > priceOf(previous.odds) ||
+            (priceOf(candidate.odds) === priceOf(previous.odds) &&
+              priority(candidate.sourceProvider) < priority(previous.sourceProvider));
+          if (shouldReplace) {
+            candidate.sources = [...new Set([...(previous?.sources || []), candidate.sourceProvider].filter(Boolean))];
+            bestOutcomes.set(selectionKey, candidate);
+          } else if (candidate.sourceProvider && !previous.sources?.includes(candidate.sourceProvider)) {
+            previous.sources = [...(previous.sources || []), candidate.sourceProvider];
+          }
+        }
+        const displayedOutcomes = [...bestOutcomes.values()];
 
         if (!displayedOutcomes.length) continue;
 
+        const sourceNames = [...(realMarket.sourceProviders || [])].join(", ");
         output.push({
           category,
-          name: displayName || providerName || `Gerçek Oran · ${realMarket.key}`,
-          source: (realMarket.sourceProvider || "Sağlayıcı") + " · " + (realMarket.bookmaker || "Bookmaker") + " oranı",
-          bookmaker: realMarket.bookmaker || "Gerçek sağlayıcı",
-          market_key: realMarket.key,
-          sourceProvider: realMarket.sourceProvider || "unknown",
+          name: displayName || providerName || `Gerçek Oran · ${canonicalMarketKey}`,
+          source: "En iyi doğrulanmış oran" + (sourceNames ? " · " + sourceNames : ""),
+          bookmaker: null,
+          market_key: canonicalMarketKey,
+          sourceProvider: "",
           marketOddsFallback: !modelMarket,
           model_name: modelName,
           point,
