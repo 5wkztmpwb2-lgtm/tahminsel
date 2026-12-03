@@ -126,7 +126,6 @@ oddsContext.marketOddsData.results = [
     }] }]
   }
 ];
-console.log("FIRST_HALF_SELECTION_DEBUG", JSON.stringify(debugLogs));
 console.log("PROVIDER_COMBO_DIAGNOSTICS", JSON.stringify(debugLogs));
 const comboNames = ["1 Var", "1 Yok", "X Var", "X Yok", "2 Var", "2 Yok"];
 const comboOdds = oddsContext.getOddsMarkets(
