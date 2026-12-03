@@ -2382,6 +2382,7 @@ function getOddsMarkets(match, modelMarkets) {
           source: "En iyi doğrulanmış oran" + (sourceNames ? " · " + sourceNames : ""),
           bookmaker: null,
           market_key: canonicalMarketKey,
+          debugOutcomes: outcomes.map(item => item.name),
           period: realMarket.period || null,
           sourceProvider: "",
           sourceProviders: [...(realMarket.sourceProviders || [])],
