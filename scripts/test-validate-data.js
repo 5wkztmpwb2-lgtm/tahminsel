@@ -19,6 +19,7 @@ function validData(dir) {
   write(dir, "bot-performance-summary.json", { summary: {} });
   write(dir, "coupons.json", { coupons: [], archive: [] });
   write(dir, "system-status.json", { overallStatus: "success", generatedAt: "2026-12-01T00:00:00Z" });
+  write(dir, "provider-health.json", { providers: { nesine: { status: "success" } } });
 }
 try {
   const good = path.join(root, "good");
@@ -37,6 +38,10 @@ try {
   latest.matches.push({ ...latest.matches[0] });
   write(duplicate, "latest.json", latest);
   assert.throws(() => validateDataDir(duplicate), /yinelenen maç kimliği/);
+  const invalidProvider = path.join(root, "invalid-provider");
+  validData(invalidProvider);
+  write(invalidProvider, "provider-health.json", { providers: { nesine: { status: "green" } } });
+  assert.throws(() => validateDataDir(invalidProvider), /Geçersiz sağlayıcı sağlık durumu/);
   const malformed = path.join(root, "malformed");
   validData(malformed);
   write(malformed, "market-odds.json", "{broken");
