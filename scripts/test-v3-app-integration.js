@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const html = fs.readFileSync("index.html", "utf8");
+assert.match(html, /<script src="scripts\/bet-market-catalog-v2\.js"><\/script>/, "Yeni market kataloğu uygulamada yüklenmeli.");
 assert.match(html, /<script src="scripts\/prediction-engine-v3\.js"><\/script>/,
   "Ana uygulama V3 tahmin motorunu yüklemeli.");
 assert.match(html, /<script src="scripts\/prediction-engine-v3-ui\.js"><\/script>/,
