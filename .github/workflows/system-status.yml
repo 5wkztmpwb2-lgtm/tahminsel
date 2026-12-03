@@ -4,6 +4,14 @@ name: Tahminsel Sistem Durumu Güncellemesi
 # Bu akış yalnızca elle teşhis/onarım için tutulur.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/system-status.yml"
+  workflow_run:
+    workflows: ["Tahminsel Otomatik Veri Güncelleme"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   actions: read
