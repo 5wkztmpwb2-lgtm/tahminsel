@@ -217,7 +217,13 @@ const leagueSummaries = {};
 for (const [league, rawRows] of Object.entries(leagueHistory)) {
   const rows = cleanRows(rawRows).sort((a, b) => dateOf(a).localeCompare(dateOf(b)));
   if (rows.length < 10) continue;
-  leagueSummaries[league] = { historicalRows: rows.length, evaluatedTargets: 0 };
+  leagueSummaries[league] = {
+    historicalRows: rows.length,
+    evaluatedTargets: 0,
+    markets: Object.fromEntries(definitions.map(def => [def.key, {
+      samples: 0, skipped: 0, modelBrierSum: 0, baselineBrierSum: 0
+    }]))
+  };
   for (const target of rows) {
     targetMatches++;
     const targetDate = dateOf(target);
@@ -230,17 +236,24 @@ for (const [league, rawRows] of Object.entries(leagueHistory)) {
     leagueSummaries[league].evaluatedTargets++;
     for (const def of definitions) {
       const stat = aggregate[def.key];
-      if (!def.valid(target)) { stat.skipped++; continue; }
+      const leagueStat = leagueSummaries[league].markets[def.key];
+      if (!def.valid(target)) { stat.skipped++; leagueStat.skipped++; continue; }
       const probabilities = readProbabilities(result, def);
       const truth = def.truth(target);
       if (!probabilities || (probabilities.length > 2 && (!Number.isInteger(truth) || truth < 0))) {
         stat.skipped++;
+        leagueStat.skipped++;
         continue;
       }
       const modelScore = brier(probabilities, truth);
       const base = baseline(prior, def);
       const baseScore = base ? brier(base, truth) : null;
-      if (modelScore === null || baseScore === null) { stat.skipped++; continue; }
+      if (modelScore === null || baseScore === null) {
+        stat.skipped++; leagueStat.skipped++; continue;
+      }
+      leagueStat.samples++;
+      leagueStat.modelBrierSum += modelScore;
+      leagueStat.baselineBrierSum += baseScore;
       stat.samples++;
       stat.brierSum += modelScore;
       stat.baselineBrierSum += baseScore;
@@ -268,6 +281,20 @@ const markets = Object.fromEntries(Object.entries(aggregate).map(([key, s]) => {
     averageLeagueBaselineHistory: s.samples ? Number((s.leagueBaselineSamples / s.samples).toFixed(1)) : null
   }];
 }));
+for (const summary of Object.values(leagueSummaries)) {
+  summary.markets = Object.fromEntries(Object.entries(summary.markets).map(([key, s]) => {
+    const modelBrier = s.samples ? s.modelBrierSum / s.samples : null;
+    const baselineBrier = s.samples ? s.baselineBrierSum / s.samples : null;
+    return [key, {
+      samples: s.samples,
+      skipped: s.skipped,
+      modelBrier: modelBrier === null ? null : Number(modelBrier.toFixed(5)),
+      leagueBaselineBrier: baselineBrier === null ? null : Number(baselineBrier.toFixed(5)),
+      brierSkill: modelBrier !== null && baselineBrier > 0
+        ? Number((1 - modelBrier / baselineBrier).toFixed(5)) : null
+    }];
+  }));
+}
 const report = {
   engine: "Tahminsel Prediction Engine V3",
   engineVersion: Engine.VERSION,
