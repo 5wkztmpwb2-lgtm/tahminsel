@@ -89,7 +89,7 @@ const normalizedLeagueAliases=sortingContext.renderLeagueGroups([
 {id:"league-source",date:"2026-12-03T10:00:00Z",country:"Turkiye",leagueName:"Super Lig",leagueSlug:"nesine-turkey-super-lig"}
 ]);
 assert.equal((normalizedLeagueAliases.match(/class="bot-league-group"/g)||[]).length,1,"Türkçe karakter ve boşluk farkları aynı lig grubunu bölmemeli.");
-assert.match(navigationSource,/normalize\("NFD"\)\.replace\(\/\[\\u0300-\\u036f\]\/g,""\).*replace\(\/\\s\+\/g," "\)/,"Lig gruplama normalizasyonu Unicode aksanlarını ve fazla boşlukları doğru temizlemeli.");
+assert.ok(navigationSource.includes('normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i")') && navigationSource.includes('replace(/\\s+/g," ")'),"Lig gruplama normalizasyonu Unicode aksanlarını ve fazla boşlukları doğru temizlemeli.");
 const distinctLeagueNames=sortingContext.renderLeagueGroups([
 {id:"league-one",date:"2026-12-03T09:00:00Z",country:"İngiltere",leagueName:"Premier League",leagueSlug:"eng.1"},
 {id:"league-two",date:"2026-12-03T10:00:00Z",country:"İngiltere",leagueName:"Championship",leagueSlug:"eng.2"}
