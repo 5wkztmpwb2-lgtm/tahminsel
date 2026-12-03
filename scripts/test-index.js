@@ -29,6 +29,11 @@ assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dos
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
 assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
 assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
+assert.ok(navigationSource.includes('fetch("data/nesine-open-fixtures.json"'), "Ana ekran hafif Nesine açık fikstür paketini yüklemeli.");
+assert.ok(navigationSource.includes("hasNesineOdds(match)"), "Yaklaşan maçlar Nesine oranı açılmış maçlarla sınırlandırılmalı.");
+assert.match(navigationSource, /isWithinUpcomingWindow\(match\)&&hasNesineOdds\(match\)/, "Nesine oranı bulunmayan maç ana listeye girmemeli.");
+assert.ok(navigationSource.includes("Nesine’de şu anda oranı açılmış yaklaşan maç bulunmuyor."), "Boş durumda oranı açılmamış fikstürler gösterilmemeli.");
+
 assert.ok(navigationSource.includes('selectedDetailSection="markets"'), "Maç açıldığında bahis kategorileri varsayılan olarak ekranda açılmalı.");
 assert.ok(html.includes('selectedDetailSection = "markets"'), "Doğrudan maç açma akışı bahis kategorileri bölümünü göstermeli.");
 assert.ok(navigationSource.includes("Number.MAX_SAFE_INTEGER"), "Geçersiz maç tarihleri sıralamada listenin sonuna alınmalı.");
@@ -63,6 +68,9 @@ assert.match(performanceUpdaterSource, /write\("bot-picks\.json"/, "Ana ekran i�
 assert.match(performanceUpdaterSource, /upcomingPicksWindowEnd=Date\.now\(\)\+30\*24\*60\*60\*1000/, "Bot tahmin paketi yalnızca bugünü değil, 30 günlük yaklaşan fikstürü kapsamalı.");
 assert.match(performanceUpdaterSource, /kickoffMs>upcomingPicksWindowEnd/, "Gelecek maç tahminleri 30 günlük pencereyle sınırlandırılmalı.");
 assert.ok(html.includes("coupon-create-cta"), "Kupon Yap düğmesi büyük ve belirgin çağrı düğmesi stilini kullanmalı.");
+assert.ok(html.includes("border-left:3px solid #d7b66e"), "Lig bölümleri görsel olarak belirgin biçimde ayrılmalı.");
+assert.match(filesDummyBuilderCheck(), /buildNesineOpenFixtures/, "İstemci veri üreticisi Nesine açık fikstür paketi üretmeli.");
+
 assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
 assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
