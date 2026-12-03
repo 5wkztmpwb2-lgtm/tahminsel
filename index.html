@@ -2030,6 +2030,9 @@ function getOddsMarkets(match, modelMarkets) {
             point ?? "none", sourceOutcome.description || "",
             normalizeTeam(sourceOutcome.name)
           ].join("|");
+          if (/first half result|ilk yari sonucu/i.test(marketName)) {
+            console.log("SOURCE_OUTCOME_TRACE", provider, sourceMarket.key, sourceOutcome.name, key);
+          }
           if (!aggregate.has(key)) aggregate.set(key, {
             provider, bookmaker, marketKey: sourceMarket.key,
             providerMarketId: sourceMarket.providerMarketId ?? null,
