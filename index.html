@@ -2783,7 +2783,7 @@ function renderMatches() {
       <b>${upcoming.length} MAÇ</b>
     </div>
     ${sortedLeagues.length ? sortedLeagues.map(group => `
-      <details class="upcoming-league">
+      <details class="upcoming-league" open>
         <summary>
           <span>${countryFlag(group.country)} ${safe(group.name)} <small>${safe(group.country)}</small></span>
           <b>${group.matches.length} MAÇ</b>
