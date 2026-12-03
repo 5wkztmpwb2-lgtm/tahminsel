@@ -406,6 +406,22 @@ for (const market of calibratedMarkets) {
 }
 
 
+
+// Draw-no-bet outcomes are conditional on a decisive result; a draw is refunded.
+const dnbContext=Engine.buildContext(match,rows);
+const dnbHome=Engine.eventProbability(
+  {name:"Beraberlikte İade",market_key:"draw_no_bet"},
+  {name:"Ev Sahibi"},
+  dnbContext
+);
+const dnbAway=Engine.eventProbability(
+  {name:"Beraberlikte İade",market_key:"draw_no_bet"},
+  {name:"Deplasman"},
+  dnbContext
+);
+assert.ok(dnbHome!==null&&dnbAway!==null);
+assert.ok(Math.abs(dnbHome+dnbAway-1)<1e-9,"DNB home/away probabilities must sum to 100% excluding refunded draws.");
+
 // Unknown provider markets and unknown selection labels must never receive
 // a probability from generic fallback heuristics.
 assert.equal(Engine.eventProbability(
