@@ -30,4 +30,28 @@ assert.equal(combo?.key, "halftime_fulltime");
 const nine = ["1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2"];
 assert.equal(Rules.validateOutcomes(combo, nine.map(name => ({ name })), match), true);
 
-console.log("BAŞARILI: ilk yarı sonuç + KG ve dokuz İY/MS kombinasyonu testleri geçti.");
+
+const bothHalves = Rules.identifyMarket({ name: "Her İki Yarı Karşılıklı Gol" });
+assert.equal(bothHalves?.key, "both_halves_btts");
+const bothHalvesCases = [
+  ["Var/Var", "yes_yes"],
+  ["İlk Yarı KG Var / İkinci Yarı KG Yok", "yes_no"],
+  ["1Y BTTS Yok / 2Y BTTS Var", "no_yes"],
+  ["KG Var / KG Yok", "yes_no"],
+  ["Yok/Yok", "no_no"]
+];
+for (const [selection, expected] of bothHalvesCases) {
+  assert.equal(Rules.normalizeSelection(selection, bothHalves.type), expected, selection);
+}
+
+const firstHalf = Rules.identifyMarket({ name: "İlk Yarı Karşılıklı Gol" });
+assert.equal(firstHalf?.key, "btts_h1");
+assert.equal(Rules.normalizeSelection("KG Var", firstHalf.type), "yes");
+assert.equal(Rules.normalizeSelection("KG Yok", firstHalf.type), "no");
+assert.equal(
+  Rules.identifyMarket({ key: "h2h_3_way", name: "İY/MS" })?.key,
+  "halftime_fulltime",
+  "Sağlayıcı anahtarı, açık İY/MS pazar adını ezmemeli."
+);
+
+console.log("BAŞARILI: ilk yarı KG, her iki yarı KG ve dokuz İY/MS kombinasyonu testleri geçti.");
