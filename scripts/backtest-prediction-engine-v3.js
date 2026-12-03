@@ -213,7 +213,8 @@ function readProbabilities(result, def) {
 
 const aggregate = Object.fromEntries(definitions.map(def => [def.key, {
   samples: 0, skipped: 0, brierSum: 0, baselineBrierSum: 0,
-  observed: 0, predicted: 0, modelSamples: 0, leagueBaselineSamples: 0
+  observed: 0, predicted: 0, modelSamples: 0, leagueBaselineSamples: 0,
+  calibration: Array.from({ length: 10 }, () => ({ samples: 0, predicted: 0, observed: 0 }))
 }]));
 let targetMatches = 0;
 let evaluatedMatches = 0;
@@ -266,6 +267,17 @@ for (const [league, rawRows] of Object.entries(leagueHistory)) {
       stat.predicted += def.outcomes.length === 1 ? probabilities[0] : (def.outcomes.length === 2 ? probabilities[0] : 0);
       stat.modelSamples += result.historyMatches;
       stat.leagueBaselineSamples += prior.length;
+      const firstOutcomeObserved = def.outcomes.length === 1
+        ? Number(truth)
+        : def.outcomes.length === 2
+          ? Number(truth === true || Number(truth) === 1)
+          : Number(truth === 0);
+      const firstOutcomeProbability = probabilities[0];
+      const calibrationIndex = Math.min(9, Math.floor(firstOutcomeProbability * 10));
+      const calibrationBin = stat.calibration[calibrationIndex];
+      calibrationBin.samples++;
+      calibrationBin.predicted += firstOutcomeProbability;
+      calibrationBin.observed += firstOutcomeObserved;
     }
   }
 }
@@ -283,7 +295,13 @@ const markets = Object.fromEntries(Object.entries(aggregate).map(([key, s]) => {
     averagePredictedRate: s.samples && definitions.find(d => d.key === key).outcomes.length <= 2
       ? Number((s.predicted / s.samples).toFixed(4)) : null,
     averageModelHistory: s.samples ? Number((s.modelSamples / s.samples).toFixed(1)) : null,
-    averageLeagueBaselineHistory: s.samples ? Number((s.leagueBaselineSamples / s.samples).toFixed(1)) : null
+    averageLeagueBaselineHistory: s.samples ? Number((s.leagueBaselineSamples / s.samples).toFixed(1)) : null,
+    firstOutcomeCalibration: s.calibration.map((bin, index) => ({
+      range: `${(index / 10).toFixed(1)}-${((index + 1) / 10).toFixed(1)}`,
+      samples: bin.samples,
+      averagePredicted: bin.samples ? Number((bin.predicted / bin.samples).toFixed(4)) : null,
+      observedFrequency: bin.samples ? Number((bin.observed / bin.samples).toFixed(4)) : null
+    })).filter(bin => bin.samples > 0)
   }];
 }));
 for (const summary of Object.values(leagueSummaries)) {
