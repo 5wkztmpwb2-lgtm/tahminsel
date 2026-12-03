@@ -192,6 +192,18 @@
       dist.forEach((v, k) => { if (side === "over" ? k > threshold : k <= threshold) p += v; });
       return p;
     };
+    // Half-specific 1X2 markets must use that half's score distribution.
+    // If half-time history is missing, do not substitute full-time probabilities.
+    if (rule?.key === "h2h_3_way_h1" || rule?.key === "h2h_3_way_h2") {
+      const distribution = rule.key === "h2h_3_way_h1" ? firstMatrix : secondMatrix;
+      if (!distribution) return null;
+      const homeWin = sumMatrix(distribution, (home, away) => home > away);
+      const draw = sumMatrix(distribution, (home, away) => home === away);
+      const awayWin = sumMatrix(distribution, (home, away) => home < away);
+      return canonicalPick === "1" ? homeWin :
+        canonicalPick === "x" ? draw :
+        canonicalPick === "2" ? awayWin : null;
+    }
     if (rule?.type === "combo" || /halftime fulltime|iy ms/.test(semanticSource)) {
       if (!firstMatrix || !secondMatrix) return null;
       const aliases = { "1/1":"11", "1/x":"1x", "1/0":"1x", "1/2":"12", "x/1":"x1", "0/1":"x1", "x/x":"xx", "0/0":"xx", "x/2":"x2", "0/2":"x2", "2/1":"21", "2/x":"2x", "2/0":"2x", "2/2":"22" };
