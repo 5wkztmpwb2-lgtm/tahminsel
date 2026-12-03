@@ -2801,7 +2801,9 @@ function selectCategory(category) {
 
 function goBack() {
   selectedMatch = null;
-  renderMatches();
+  // Navigasyon modülü render() işlevini yönetir; eski liste çizicisini
+  // doğrudan çağırmak Tahmin Botu ekranının yeni düzenini devre dışı bırakır.
+  render();
 }
 
 function renderMatch() {
