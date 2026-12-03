@@ -93,6 +93,45 @@ assert.equal(line25.outcomes.find(item => item.name === "Üst 2.5").bookmaker, "
 assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").odds, 1.95);
 assert.equal(line25.outcomes.find(item => item.name === "Alt 2.5").bookmaker, "Nesine");
 assert.equal(line25.bookmaker, null, "Birleşik pazarda bookmaker seviyesinde tekrar etiketi bulunmamalı.");
+oddsContext.marketOddsData.results = [
+  {
+    sourceProvider: "Nesine", match: "Barcelona - Atletico Madrid", league: "test",
+    bookmakers: [{ name: "Nesine", key: "nesine", markets: [{
+      key: "nesine_market_300", name: "İlk Yarı Sonucu ve Karşılıklı Gol", period: "IY",
+      outcomes: [
+        { name: "1 Var", price: 2.1 }, { name: "1 Yok", price: 1.7 },
+        { name: "X Var", price: 3.0 }, { name: "X Yok", price: 1.9 },
+        { name: "2 Var", price: 3.4 }, { name: "2 Yok", price: 1.8 }
+      ]
+    }] }]
+  },
+  {
+    sourceProvider: "iddaa", match: "Barcelona - Atletico Madrid", league: "test",
+    bookmakers: [{ name: "iddaa.com", key: "iddaa", markets: [{
+      key: "iddaa_market_300", name: "First Half Result & BTTS", period: "HT",
+      outcomes: [
+        { name: "1 Yes", price: 2.2 }, { name: "1 No", price: 1.6 },
+        { name: "X Yes", price: 3.1 }, { name: "X No", price: 1.95 },
+        { name: "2 Yes", price: 3.5 }, { name: "2 No", price: 1.85 }
+      ]
+    }] }]
+  }
+];
+const comboNames = ["1 Var", "1 Yok", "X Var", "X Yok", "2 Var", "2 Yok"];
+const comboOdds = oddsContext.getOddsMarkets(
+  { home: "Barcelona", away: "Atletico Madrid", leagueSlug: "test" },
+  [{ name: "Model · İlk Yarı Sonucu ve Karşılıklı Gol", outcomes: comboNames.map((name, index) => ({
+    name, model_probability: 10 + index
+  })) }]
+);
+assert.equal(comboOdds.length, 1, "İY sonucu + KG pazarı sağlayıcılar arasında tek kartta birleşmeli.");
+assert.equal(comboOdds[0].market_key, "first_half_result_btts");
+assert.deepEqual(comboOdds[0].outcomes.map(item => item.name).sort(), comboNames.slice().sort(),
+  "İngilizce Yes/No seçimleri Türkçe 1/X/2 Var/Yok biçimine çevrilmeli.");
+assert.equal(comboOdds[0].outcomes.find(item => item.name === "1 Var").odds, 2.2);
+assert.equal(comboOdds[0].outcomes.find(item => item.name === "1 Var").bookmaker, "iddaa.com");
+assert.ok(comboOdds[0].outcomes.every(item => item.model_probability !== null),
+  "Birleşik pazar seçeneklerinin V3 model olasılığı korunmalı.");
 
 
 assert.doesNotThrow(() => new vm.Script(navigationSource), "Sekme navigasyonu sözdizimi hatası içeriyor.");
