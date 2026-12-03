@@ -128,9 +128,13 @@
     const ha = shrink(home.against, home.n, leagueAway);
     const af = shrink(away.for, away.n, leagueAway);
     const aa = shrink(away.against, away.n, leagueHome);
+    // Goal lambdas are bounded for score-matrix stability. Match statistics
+    // (shots, fouls, corners, cards, etc.) must retain their real scale.
+    const isGoalMetric = ["ft_home", "ht_home", "sh_home"].includes(homeField);
+    const upperBound = isGoalMetric ? 8 : 100;
     return {
-      home: clamp((hf + aa) / 2, 0.01, 8),
-      away: clamp((af + ha) / 2, 0.01, 8),
+      home: clamp((hf + aa) / 2, 0.01, upperBound),
+      away: clamp((af + ha) / 2, 0.01, upperBound),
       homeSamples: home.n, awaySamples: away.n
     };
   }
