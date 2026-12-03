@@ -60,6 +60,8 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
     } else if (stepOutcome === "failure" || stepOutcome === "cancelled" || stepOutcome === "timed_out") {
       status = "warning";
     }
+    // Partial data must not hide an explicit provider-side collection failure.
+    if (failure) status = "warning";
     const detail = [
       counts.matches + " maç",
       counts.markets + " pazar",
