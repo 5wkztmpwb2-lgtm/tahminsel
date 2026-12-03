@@ -171,6 +171,22 @@ assert.ok(byTab["Korner/Kart"].find(m => m.marketKey === "alternate_totals_red_c
 const firstCornerP = byTab["Korner/Kart"].find(m => m.marketKey === "first_half_corners").outcomes[0].probability;
 const secondCornerP = byTab["Korner/Kart"].find(m => m.marketKey === "second_half_corners").outcomes[0].probability;
 assert.notEqual(firstCornerP, secondCornerP, "İlk ve ikinci yarı kornerleri aynı tam maç verisine bağlanmamalı.");
+
+// Korner pazarı kendi istatistik kapsamını kullanmalı; eksik yarı verisi gol örnekleminden devralınmamalı.
+const noFirstCornerRows = rows.filter(row => !row.kickoff).map(row => ({
+  ...row,
+  home_corners_1h: null,
+  away_corners_1h: null
+}));
+const noFirstCornerResult = Engine.analyze(match, noFirstCornerRows, [{
+  name: "İlk Yarı Korner", market_key: "first_half_corners", point: 2.5,
+  outcomes: [{ name: "Üst 2.5" }, { name: "Alt 2.5" }]
+}]);
+const noFirstCornerMarket = noFirstCornerResult.tabs.flatMap(tab => tab.markets)[0];
+assert.equal(noFirstCornerMarket.samples, 0,
+  "İlk yarı korner verisi yoksa örnek sayısı gol geçmişinden devralınmamalı.");
+assert.ok(noFirstCornerMarket.outcomes.every(outcome => outcome.probability === null),
+  "İlk yarı korner verisi yokken olasılık uydurulmamalı.");
 assert.equal(byTab["Takım"].length, 1);
 assert.equal(byTab["Oyuncu/Özel"].length, 1);
 assert.equal(byTab["Yeni"].length, 1);
