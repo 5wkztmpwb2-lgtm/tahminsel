@@ -162,8 +162,12 @@ for (const workflow of dataWriterWorkflows) {
   assert.ok(source.includes("queue: max"), workflow + " bekleyen veri güncellemelerini düşürmemeli.");
 }
 const watchdogWorkflow = fs.readFileSync(".github/workflows/data-watchdog.yml", "utf8");
+const watchdogSource = fs.readFileSync("scripts/data-watchdog.js", "utf8");
 assert.ok(watchdogWorkflow.includes('cron: "*/5 * * * *"'), "Veri güncellik gözcüsü beş dakikada bir çalışıp kaçan güncellemeleri yakalamalı.");
-assert.ok(watchdogWorkflow.includes("if (ageMinutes <= 20 || active)"), "Gözcü güncel veya zaten çalışan veri hattına ikinci kez müdahale etmemeli.");
+assert.doesNotThrow(() => new vm.Script(watchdogSource), "Veri güncellik gözcüsünde sözdizimi hatası var.");
+assert.match(watchdogSource, /shouldDispatch\(health\.checkedAt, dataRuns, 20\)/, "Gözcü ana veri hattının 20 dakikalık güncellik eşiğini denetlemeli.");
+assert.match(watchdogSource, /shouldDispatch\(live\.checkedAt, liveRuns, 10\)/, "Gözcü Maçkolik canlı akışının 10 dakikalık güncellik eşiğini denetlemeli.");
+assert.match(watchdogSource, /mackolik-live\.yml/, "Gözcü durmuş canlı akışı yeniden başlatabilmeli.");
 const systemStatusWorkflow = fs.readFileSync(".github/workflows/system-status.yml", "utf8");
 assert.ok(systemStatusWorkflow.includes('workflows: ["Tahminsel Otomatik Veri Güncelleme", "Tahminsel Otomatik Testler"]') && systemStatusWorkflow.includes("types: [completed]"), "Sistem durumu veri hattı ve otomatik testler tamamlandıktan sonra son sonuçlarla yeniden hesaplanmalı.");
 
@@ -215,7 +219,8 @@ assert.ok(marketOddsWorkflow.includes("workflow_dispatch:") && !marketOddsWorkfl
 assert.ok(performanceWorkflow.includes("workflow_dispatch:") && !performanceWorkflow.includes("schedule:"), "Ayrı bot başarı yazıcısı otomatik çalışmamalı; çakışma önlenmeli.");
 assert.ok(discoveryWorkflow.includes("workflow_dispatch:") && !discoveryWorkflow.includes("schedule:"), "Eski keşif yazıcısı otomatik çalışmamalı.");
 const liveWorkflow = fs.readFileSync(".github/workflows/mackolik-live.yml", "utf8");
-assert.ok(watchdogWorkflow.includes('"workflow", "run", "update-data.yml"'), "Veri güncellik gözcüsü gerektiğinde ana veri hattını başlatmalı.");
+assert.ok(watchdogSource.includes('dispatch(repository, "update-data.yml")'), "Veri güncellik gözcüsü gerektiğinde ana veri hattını başlatmalı.");
+assert.ok(watchdogSource.includes('dispatch(repository, "mackolik-live.yml")'), "Veri güncellik gözcüsü gerektiğinde Maçkolik canlı akışını başlatmalı.");
 assert.ok(liveWorkflow.includes('cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"'), "Canlı skorlar uygulama kapalıyken beş dakikada bir yenilenmeli.");
 assert.ok(liveWorkflow.includes("tahminsel-data-write-pipeline"), "Canlı skor yazımı ana veri hattıyla aynı sırayı kullanmalı.");
 for (const workflow of ["bot-performance.yml","market-odds.yml","update-data.yml"]) {

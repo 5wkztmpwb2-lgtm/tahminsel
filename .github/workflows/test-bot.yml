@@ -36,6 +36,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Veri güncellik gözcüsü karar testleri
+        run: node scripts/test-data-watchdog.js
+
       - name: Ana arayüz JavaScript sözdizimi
         run: node scripts/test-index-syntax.js
 
