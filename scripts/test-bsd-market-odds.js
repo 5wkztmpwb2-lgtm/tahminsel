@@ -79,6 +79,8 @@ const converted = toBookmakers([
   { market: "Both Teams To Score", outcome: "Sí", price: 1.75 },
   { market: "Both Teams To Score", outcome: "No", price: 2.05 }
 ], match);
+assert.equal(converted[0].markets[0].sourceProvider, "BSD");
+assert.equal(converted[0].markets[0].outcomes[0].sourceProvider, "BSD");
 const outcomes = converted[0].markets.flatMap(m => m.outcomes.map(o => o.name));
 assert.ok(outcomes.includes("Üst"));
 assert.ok(outcomes.includes("Alt"));
