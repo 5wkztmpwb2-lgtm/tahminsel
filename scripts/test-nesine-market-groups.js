@@ -35,12 +35,14 @@ const resolvedMarkets = buildMarkets({
   MA: [{
     MST: 603,
     MTID: 91,
+    PERIOD: "IY",
     OCA: [{ O: 2.1, ON: "1", N: 1 }, { O: 3.2, ON: "X", N: 2 }]
   }]
 }, index);
 assert.equal(resolvedMarkets[0].key, "nesine_market_603");
 assert.equal(resolvedMarkets[0].sourceProvider, "Nesine");
 assert.equal(resolvedMarkets[0].providerMarketId, "603");
+assert.equal(resolvedMarkets[0].period, "IY");
 assert.equal(resolvedMarkets[0].providerMarketGroupId, 91);
 assert.equal(resolvedMarkets[0].outcomes[0].sourceProvider, "Nesine");
 assert.equal(resolvedMarkets[0].outcomes[0].providerSelectionId, 1);
