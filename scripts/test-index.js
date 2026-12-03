@@ -85,10 +85,9 @@ assert.match(clientBuilder, /latest-lite\.json/, "Hafif fikstür paketi oluştur
 assert.match(clientBuilder, /stats-history/, "Geçmiş istatistikler lig bazında ayrılmalı.");
 assert.match(clientBuilder, /buildNesineOpenFixtures/, "İstemci veri üreticisi Nesine açık fikstür paketi üretmeli.");
 assert.match(clientBuilder, /hasRealNesinePrice/, "Açık fikstür paketi yalnızca gerçek Nesine oranlarını kabul etmeli.");
-const nesineBuilderContext = {Date,Number,String,Map};
-vm.runInNewContext(clientBuilder + "\nthis.buildNesineOpenFixtures=buildNesineOpenFixtures;", nesineBuilderContext);
+const {buildNesineOpenFixtures} = require("./build-client-data.js");
 const futureKickoff = new Date(Date.now()+24*60*60*1000).toISOString();
-const nesineOpenFixtures = nesineBuilderContext.buildNesineOpenFixtures({results:[
+const nesineOpenFixtures = buildNesineOpenFixtures({results:[
  {sourceProvider:"Nesine",league:"tur.1",home:"Takım A",away:"Takım B",kickoff:futureKickoff,bookmakers:[{name:"Nesine",markets:[{outcomes:[{price:1.75}]}]}]},
  {sourceProvider:"BSD",league:"tur.1",home:"Takım C",away:"Takım D",kickoff:futureKickoff,bookmakers:[{name:"BSD",markets:[{outcomes:[{price:1.8}]}]}]},
  {sourceProvider:"Nesine",league:"tur.1",home:"Takım E",away:"Takım F",kickoff:futureKickoff,bookmakers:[{name:"Nesine",markets:[{outcomes:[{price:null}]}]}]}
