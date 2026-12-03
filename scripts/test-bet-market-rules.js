@@ -114,8 +114,13 @@ for (const [selection, expected] of [
 }
 
 assert.equal(rules.identifyMarket({key:"total_goals_6_plus"}).type,"sixPlus");
+assert.equal(rules.identifyMarket({key:"correct_score",name:"İlk Yarı Diğer (Skor)"}).key,"correct_score_h1");
+assert.equal(rules.identifyMarket({key:"correct_score",name:"First Half Other Score"}).key,"correct_score_h1");
 assert.equal(rules.normalizeSelection("6+","sixPlus",match),"6plus");
 assert.equal(rules.normalizeSelection("6 or more","sixPlus",match),"6plus");
+assert.equal(rules.normalizeSelection("6 ve üzeri","sixPlus",match),"6plus");
+assert.equal(rules.normalizeSelection("6 gol ve üstü","sixPlus",match),"6plus");
+assert.equal(rules.normalizeSelection("6 veya daha fazla","sixPlus",match),"6plus");
 assert.equal(rules.normalizeSelection("5+","sixPlus",match),null);
 
 const dnbRule=rules.identifyMarket({key:"draw_no_bet"});
