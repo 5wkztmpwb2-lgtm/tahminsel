@@ -194,11 +194,11 @@
   }
 
   function availableSystemSizes(count) {
-    return Array.from({length: Math.max(0, count - 1)}, (_, index) => index + 2);
+    return count < 1 ? [] : Array.from({length: count}, (_, index) => index + 1);
   }
 
   function suggestSystem(count, picks) {
-    if (count < 2) return [];
+    if (count < 1) return [];
     if (!Array.isArray(picks) || picks.length !== count) {
       if (count >= 4) return [2, 3, 4];
       return availableSystemSizes(count);
@@ -225,7 +225,7 @@
   function buildLines(picks, systemSizes) {
     const lines = [];
     for (const size of [...new Set(systemSizes)].sort((a,b)=>a-b)) {
-      if (size < 2 || size > picks.length) continue;
+      if (size < 1 || size > picks.length) continue;
       for (const selection of combinations(picks, size)) lines.push({size, matchIds:selection.map(item=>item.matchId), odds:selection.reduce((v,item)=>v*item.odds,1)});
     }
     return lines;
@@ -269,7 +269,7 @@
 
   function makeCoupon(picks, date, variant, batchId, systemOverride) {
     const chosen = picks.slice(0, MAX_MATCHES);
-    if (chosen.length < 2) return null;
+    if (chosen.length < 1) return null;
     const system = Array.isArray(systemOverride) && systemOverride.length
       ? [...new Set(systemOverride)].sort((a,b)=>a-b)
       : suggestSystem(chosen.length, chosen);
@@ -319,11 +319,9 @@
     const picks = [...bestByMatch.values()]
       .sort((a,b) => b.probability-a.probability || b.expectedValue-a.expectedValue)
       .slice(0, MAX_MATCHES);
-    if (picks.length !== MAX_MATCHES) {
-      return { coupon:null, candidateCount:picks.length, requiredCount:MAX_MATCHES };
-    }
+    if (!picks.length) return { coupon:null, candidateCount:0, targetCount:MAX_MATCHES };
     const coupon = makeCoupon(picks, date, "v3-on-demand", "v3-coupon-reset");
-    return { coupon, candidateCount:picks.length, requiredCount:MAX_MATCHES };
+    return { coupon, candidateCount:picks.length, targetCount:MAX_MATCHES };
   }
 
   function generateDailyCoupons(candidates, date, batchId) {
