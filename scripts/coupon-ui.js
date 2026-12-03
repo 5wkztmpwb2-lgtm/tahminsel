@@ -158,13 +158,25 @@
     try{
       const now=Date.now();
       const today=dateInIstanbul(new Date(now));
+      // Kupon ekranı maç detayına girilmeden de çalışabilmeli: gerçek oran
+      // dosyasını burada, kullanıcı Kupon Yap dediğinde yükle.
+      const oddsResponse=await fetch("data/market-odds.json",{cache:"no-store"});
+      if(!oddsResponse.ok)throw new Error("Gerçek bahis oranları yüklenemedi (HTTP "+oddsResponse.status+").");
+      const freshOdds=await oddsResponse.json();
+      if(!Array.isArray(freshOdds.results))throw new Error("Gerçek bahis oranı dosyası geçersiz.");
+      marketOddsData=freshOdds;
+      if(typeof refreshQuotaAlert==="function")refreshQuotaAlert();
       const allMatches=getMatches();
       const matches=[];
       const decisionsByMatchId=new Map();
+      let scannedMatchCount=0;
+      let matchesWithRealOdds=0;
+      let actionableSelectionCount=0;
 
       for(const match of allMatches){
         const kickoff=Date.parse(match.date||"");
         if(!Number.isFinite(kickoff)||kickoff<=now||dateInIstanbul(new Date(kickoff))!==today)continue;
+        scannedMatchCount++;
 
         // Kupon tahmini, ekranda maç detayında kullanılan aynı V3 motorundan
         // ve yalnızca gerçek fiyatı bulunan sağlayıcı pazarlarından üretilir.
@@ -173,6 +185,7 @@
           (market.outcomes||[]).some(outcome=>Number(outcome.odds)>1)
         );
         if(!realMarkets.length)continue;
+        matchesWithRealOdds++;
 
         const v3=window.TahminselPredictionV3.analyze(
           match,getStatsRows(match),realMarkets,now
@@ -184,6 +197,7 @@
               if(outcome.actionable!==true||outcome.estimatedProbability===null||
                  !Number.isFinite(Number(outcome.estimatedProbability))||
                  !Number.isFinite(Number(outcome.odds))||Number(outcome.odds)<=1)continue;
+              actionableSelectionCount++;
               decisions.push({
                 market:market.market,
                 market_key:market.marketKey,
@@ -219,7 +233,7 @@
         today
       );
       if(!result.coupon){
-        window.alert("Bugün V3 motorunun gerçek oranlarla doğruladığı, izinli kupon pazarlarında yeterli değer taşıyan seçim bulunamadı. Yeni analizler geldikçe tekrar deneyebilirsin.");
+        window.alert("Kupon adayı bulunamadı. Bugün kontrol edilen maç: "+scannedMatchCount+" · Gerçek oran bulunan maç: "+matchesWithRealOdds+" · V3 eşiğini geçen seçim: "+actionableSelectionCount+" · İzinli pazar/gerçek oran/değer filtresinden geçen aday: "+result.candidateCount+". Oranları açılan yeni maçlarla tekrar deneyebilirsin.");
         return;
       }
       let saved=[];
