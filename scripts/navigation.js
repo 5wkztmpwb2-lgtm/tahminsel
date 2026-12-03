@@ -233,22 +233,45 @@
   };
   root.closePerformance=function(){activeMainView="bot";selectedMatch=null;setActive();renderMatches();};
   root.closeCoupons=function(){activeMainView="bot";selectedMatch=null;setActive();renderMatches();};
-  // iOS/Safari dokunmalarında dinamik maç kartlarını tek noktadan yakala.
-  document.addEventListener("click",function(event){
+  // iOS/Safari: maç kartlarını hem pointer/touch hem click aşamasında yakala.
+  let lastOpenedMatchId=null,lastOpenedMatchAt=0;
+  function openMatchFromEvent(event){
     const target=event.target;
-    const card=target&&typeof target.closest==="function"?target.closest(".bot-match-card[data-match-id]"):null;
+    const card=target&&typeof target.closest==="function"
+      ?target.closest(".bot-match-card[data-match-id], #content button.match")
+      :null;
     if(!card||!document.getElementById("content")?.contains(card))return;
+    let id=card.getAttribute("data-match-id")||card.dataset?.matchId||"";
+    if(!id){
+      const inline=card.getAttribute("onclick")||"";
+      const match=inline.match(/selectMatch\(['"]([^'"]+)['"]\)/);
+      if(match)id=match[1];
+    }
+    if(!id)return;
+    const now=Date.now();
+    if(lastOpenedMatchId===id&&now-lastOpenedMatchAt<900){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    lastOpenedMatchId=id;lastOpenedMatchAt=now;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const id=card.getAttribute("data-match-id");
-    if(!id)return;
-    try{root.selectMatch(id);}
-    catch(error){
+    try{
+      root.selectMatch(id);
+      const content=document.getElementById("content");
+      if(content&&!content.querySelector(".detail-section-nav")&&!content.querySelector(".detail-section-tabs")){
+        console.warn("Maç seçildi ancak detay arayüzü henüz oluşturulmadı:",id);
+      }
+    }catch(error){
       console.error("Maç detayı açılamadı:",error);
       const content=document.getElementById("content");
-      if(content)content.insertAdjacentHTML("afterbegin",'<div class="empty">Maç detayı açılırken hata oluştu. Lütfen tekrar dokun.</div>');
+      if(content)content.innerHTML='<div class="empty">Maç detayı açılırken hata oluştu: '+safe(error.message)+'<br><button type="button" class="back" onclick="renderMatches()">Maçlara dön</button></div>';
     }
-  },true);
+  }
+  document.addEventListener("pointerup",openMatchFromEvent,true);
+  document.addEventListener("touchend",openMatchFromEvent,true);
+  document.addEventListener("click",openMatchFromEvent,true);
   activeMainView="bot";
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{setActive();root.render();});
   else{setActive();root.render();}
