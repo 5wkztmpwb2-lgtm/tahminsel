@@ -22,6 +22,19 @@
     return p > 0 && p < 1 ? p : null;
   }
 
+  function equivalentSelection(type, modelSelection, providerSelection, providerPoint) {
+    const model = normalize(modelSelection);
+    const provider = normalize(providerSelection);
+    if (model === provider) return true;
+    // +6 gol, Avrupa 5.5 üst çizgisiyle aynı kazanma koşuludur.
+    if (type === "over_six_goals") {
+      const compactModel = model.replace(/\s+/g, "");
+      const isSixPlus = /^(?:6\+|6veustu|altigolveustu|over6|ust6|6\+gol)$/.test(compactModel);
+      const isOver = /^(?:ust|over)(?:\s|$)/.test(provider);
+      return isSixPlus && isOver && Number(providerPoint) === 5.5;
+    }
+    return false;
+  }
   function providerOf(decision) {
     return normalize(decision?.sourceProvider || decision?.bookmaker || "");
   }
@@ -468,7 +481,7 @@
 
   return {
     STORAGE_KEY, MAX_MATCHES, PROVIDER_ORDER, DEFAULT_COUPON_STAKE_TL,
-    normalize, classify, allowedCouponSelection, labelFor, collectCandidates,
+    normalize, classify, allowedCouponSelection, equivalentSelection, labelFor, collectCandidates,
     combinations, availableSystemSizes, suggestSystem, buildLines,
     systemProfitProbability, makeCoupon, generateOnDemandCoupon, generateDailyCoupons, settleFromPickResults,
     readStore, writeStore, archivePreviousMonths, settleByReturn

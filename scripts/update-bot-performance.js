@@ -11,7 +11,7 @@ const oddsData=read("market-odds.json",{results:[]});
 const playerInsights=read("player-insights.json",{matches:{},teams:{}});
 const MODEL_VERSION="all-markets-v3";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
-const { hasRealOdds, matchKey: botPickMatchKey, uniqueRowsForMatch } = require("./bot-pick-output.js");
+const { hasRealOdds, matchKey: botPickMatchKey, sameTeam, uniqueRowsForMatch } = require("./bot-pick-output.js");
 const { picksForMatchReview } = require("./match-review.js");
 const { isCompletedMatchForSettlement } = require("./match-settlement.js");
 const couponEngine = require("./coupon-engine.js");
@@ -63,7 +63,7 @@ function oddsPicksFor(match){
  for(const result of oddsData.results||[]){
   const home=result.home||String(result.match||"").split(" - ")[0];
   const away=result.away||String(result.match||"").split(" - ")[1];
-  if(clean(home)!==clean(match.home)||clean(away)!==clean(match.away))continue;
+  if(!sameTeam(home,match.home)||!sameTeam(away,match.away))continue;
   // Kaynaklar farklı lig slug biçimleri kullanabilir. Ev/deplasman sırası ve
   // maç saati eşleştiğinde slug farkı gerçek bahis verisini kapsam dışı bırakmamalı.
   const resultKickoff=Date.parse(result.kickoff||"");
@@ -347,7 +347,9 @@ function picksFor(match,feature,rows,insights){
     ? Number(row.point) === 0.5
     : modelType === "iyms"
      ? row.point == null || Number(row.point) === 0
-     : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
+     : modelType === "over_six_goals"
+      ? Number(row.point) === 5.5
+      : modelPick.point == null ? row.point == null : Number(row.point) === Number(modelPick.point);
    const sideOf = (marketKey, marketName) => {
     const value = norm(String(marketKey||"")+" "+String(marketName||""));
     if(/firsthalfhomegoal|firsthalfgoalhome|evsahibigolvar1|ilkyarigolvar1|home1sthalf/.test(value))return "home";
@@ -356,7 +358,8 @@ function picksFor(match,feature,rows,insights){
    };
    const modelSide=sideOf(modelPick.marketKey,modelPick.market);
    const sideMatches = modelType !== "first_half_goal_1_2" || Boolean(modelSide && sideOf(row.marketKey,row.market) === modelSide);
-   return !row.oneSidedMarket && rowType === modelType && norm(row.selection) === norm(modelPick.selection) && samePoint && sideMatches;
+   const selectionMatches = couponEngine.equivalentSelection(modelType, modelPick.selection, row.selection, row.point);
+   return !row.oneSidedMarket && rowType === modelType && selectionMatches && samePoint && sideMatches;
   }).sort((a,b)=>providerRank(a.sourceProvider)-providerRank(b.sourceProvider));
   if (modelType) {
    couponMappingDiagnostics.modelPicks[modelType] = (couponMappingDiagnostics.modelPicks[modelType] || 0) + 1;

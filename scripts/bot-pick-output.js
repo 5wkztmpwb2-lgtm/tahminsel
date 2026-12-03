@@ -7,6 +7,17 @@ function normalize(value) {
     .replace(/[^a-z0-9]/g, "");
 }
 
+function canonicalTeam(value) {
+  return normalize(value)
+    .replace(/(?:footballclub|soccerclub|associationfootballclub|afc|fc|cf|sc|club)$/g, "");
+}
+
+function sameTeam(left, right) {
+  const a = canonicalTeam(left);
+  const b = canonicalTeam(right);
+  return Boolean(a && b && a === b);
+}
+
 function hasRealOdds(row) {
   const odds = Number(row?.odds);
   return Number.isFinite(odds) && odds > 1;
@@ -44,4 +55,4 @@ function uniqueRowsForMatch(rows) {
   });
 }
 
-module.exports = { hasRealOdds, matchKey, uniqueRowsForMatch };
+module.exports = { hasRealOdds, matchKey, sameTeam, uniqueRowsForMatch };
