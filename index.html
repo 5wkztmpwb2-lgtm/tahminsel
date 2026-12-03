@@ -3124,7 +3124,7 @@ function renderMatch() {
   <div class="market-browser-heading"><span>BAHİS KATEGORİLERİ</span><b>${visibleMarkets.reduce((n,m) => n + (m.outcomes || []).length,0)} gerçek seçenek</b></div>
   <div class="market-category-grid" role="group" aria-label="Bahis kategorileri">${categoryCards.map(([category, icon, description]) => {
     const count = category === "Tümü" ? visibleMarkets.length : visibleMarkets.filter(market => categoryForMarket(market) === category).length;
-    return '<button type="button" class="market-category-card ' + (selectedCategory === category ? 'active' : '') + '" aria-pressed="' + (selectedCategory === category) + '" title="' + safe(description) + '" onclick="selectCategory(\\'' + safe(category) + '\\')"><span class="market-category-icon" aria-hidden="true">' + icon + '</span><span class="market-category-name">' + safe(category) + '</span><span class="market-category-count">' + count + ' pazar</span></button>';
+    return '<button type="button" class="market-category-card ' + (selectedCategory === category ? 'active' : '') + '" aria-pressed="' + (selectedCategory === category) + '" title="' + safe(description) + '" onclick="selectCategory(\'' + safe(category) + '\')"><span class="market-category-icon" aria-hidden="true">' + icon + '</span><span class="market-category-name">' + safe(category) + '</span><span class="market-category-count">' + count + ' pazar</span></button>';
   }).join("")}</div>
 </div>
 <div class="market-note">Gerçek oranlar sağlayıcıdan gelir. Ortak gol modelinden türetilen seçenekler ayrıca gösterilir; sağlayıcı oranı yoksa “Oran yok” olarak belirtilir.</div>
