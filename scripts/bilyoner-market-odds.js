@@ -67,6 +67,7 @@ function buildMarkets(event) {
       providerMarketId: String(group.id ?? group.marketId ?? group.marketID ?? group.code ?? ""),
       key: "bilyoner_" + normalize(name || String(index + 1)),
       name,
+      period: group.period ?? group.periodName ?? group.periodType ?? group.periodCode ?? null,
       updatedAt: event.updatedAt || event.lastUpdate || null,
       outcomes
     };
