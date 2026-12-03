@@ -45,6 +45,7 @@
         try {
           localStorage.removeItem("tahminselCouponUserRecordsV1");
           localStorage.removeItem("tahminselKnownCouponIdsV1");
+          localStorage.removeItem("tahminselV3OnDemandCouponsV1");
           localStorage.setItem("tahminselCouponResetEpochV1", resetEpoch);
         } catch {}
         couponUserStore = {records:{}};
@@ -60,7 +61,9 @@
         : [];
       try { localStorage.setItem("tahminselKnownCouponIdsV1", JSON.stringify(freshIds)); } catch {}
       syncAutoPlayedCoupons([...(fresh.coupons || []), ...(fresh.archive || [])]);
-      couponData = fresh;
+      let localCoupons = [];
+      try { localCoupons = JSON.parse(localStorage.getItem("tahminselV3OnDemandCouponsV1") || "[]"); } catch {}
+      couponData = {...fresh, coupons:[...(fresh.coupons || []), ...(localCoupons || []).filter(item=>!((fresh.coupons || []).some(server=>String(server.id)===String(item.id))))]};
       if(newlyCreated.length && "Notification" in window && Notification.permission === "granted"){
         const title = "Tahminsel yeni sistem kuponu hazırladı";
         const options = {
@@ -114,10 +117,71 @@
     const get = type => parts.find(part=>part.type===type).value;
     return get("year")+"-"+get("month")+"-"+get("day");
   }
+
+  let creatingCoupon = false;
+  async function createCouponNow(){
+    if(creatingCoupon)return;
+    creatingCoupon=true;
+    renderCoupons();
+    try{
+      const response=await fetch("data/bot-picks.json",{cache:"no-store"});
+      if(!response.ok)throw new Error("V3 tahmin verisi alınamadı (HTTP "+response.status+").");
+      const data=await response.json();
+      const rows=(data.picks||[]).filter(row=>
+        row.status==="pending" &&
+        row.probabilitySource==="Tahminsel istatistik modeli" &&
+        Number(row.odds)>1 &&
+        Date.parse(row.kickoff)>Date.now()
+      );
+      const matchesById=new Map();
+      for(const row of rows){
+        const id=String(row.matchId||"");
+        if(!id)continue;
+        if(!matchesById.has(id))matchesById.set(id,{
+          id,home:row.home,away:row.away,country:row.country||"",
+          leagueName:row.league||"",date:row.kickoff
+        });
+      }
+      const matches=[...matchesById.values()];
+      const result=window.TahminselCouponEngine.generateOnDemandCoupon(matches,match=>
+        rows.filter(row=>String(row.matchId)===String(match.id)).map(row=>({
+          market:row.market,
+          market_key:row.marketKey||row.settlementMarketKey,
+          point:row.point,
+          sourceProvider:row.sourceProvider,
+          bookmaker:row.bookmaker||row.sourceProvider,
+          pick:{selection:row.selection,modelProbability:row.probability,odds:row.odds,
+            probabilitySource:row.probabilitySource,riskLevel:row.riskLevel}
+        })),
+        dateInIstanbul(new Date())
+      );
+      if(!result.coupon){
+        window.alert("Şu anda yalnızca "+result.candidateCount+"/10 uygun maç var. V3'ün İY/MS, Her İki Yarı KG Var veya +6 Gol pazarlarında yeterli sayıda maç analizi ve oranı oluşunca tekrar dene. Eksik verilerle kupon oluşturmadım.");
+        return;
+      }
+      let saved=[];
+      try{saved=JSON.parse(localStorage.getItem("tahminselV3OnDemandCouponsV1")||"[]");}catch{}
+      saved=Array.isArray(saved)?saved:[];
+      saved.unshift(result.coupon);
+      localStorage.setItem("tahminselV3OnDemandCouponsV1",JSON.stringify(saved));
+      const existing=(couponData.coupons||[]).filter(item=>String(item.id)!==String(result.coupon.id));
+      couponData={...couponData,coupons:[result.coupon,...existing]};
+      activeCouponTab="ready";
+      renderCoupons();
+    }catch(error){
+      console.error("Kupon oluşturulamadı.",error);
+      window.alert("Kupon oluşturulamadı: "+(error?.message||"Bilinmeyen hata"));
+    }finally{
+      creatingCoupon=false;
+      if(activeMainView==="coupons")renderCoupons();
+    }
+  }
   function renderCoupons(){
     syncAutoPlayedCoupons([...(couponData.coupons || []), ...(couponData.archive || [])]);
     readStore();
-    const coupons = [...(couponData.coupons || []), ...(couponData.archive || [])];
+    let localCoupons=[];try{localCoupons=JSON.parse(localStorage.getItem("tahminselV3OnDemandCouponsV1")||"[]");}catch{}
+    const serverIds=new Set((couponData.coupons||[]).map(item=>String(item.id)));
+    const coupons = [...(couponData.coupons || []), ...(localCoupons||[]).filter(item=>!serverIds.has(String(item.id))), ...(couponData.archive || [])];
     const outcomeFor = item => couponUserStore.records[String(item.id)]?.actualOutcome || item.outcome;
     const isSettled = item => item.status === "settled" || Boolean(couponUserStore.records[String(item.id)]?.actualOutcome);
     const ready = coupons.filter(item => item.status !== "expired" && !isSettled(item));
@@ -151,7 +215,8 @@
     const maxBar = Math.max(1,...chartRows.map(item=>Math.abs(item.net)));
     $("rightTitle").textContent = "KUPON MERKEZİ";
     let html = '<section class="detail"><button class="back" onclick="closeCoupons()">← Maçlara dön</button>';
-    html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kuponları yalnızca Tahminsel botu oluşturur. Günlük kuponlar her sabah 06:00 itibarıyla (Türkiye saati) hazırlanır; önceki günün hazır kuponları geçmişe alınır. Her kupon otomatik 1.000 TL simülasyon bahsiyle kaydedilir. Manuel para veya geri dönüş girişi gerekmez.</div>';
+    html += '<h2>KUPON MERKEZİ</h2><div class="notice">Kupon Yap düğmesi, V3 analizlerinden yalnızca İY/MS, Her İki Yarı KG Var ve +6 Gol seçimlerini kullanarak tam 10 maçlık tek bir simülasyon kuponu hazırlar. Kupon otomatik oynanmış sayılır; sonuçlar maçlar tamamlandıkça izlenir.</div>';
+    html += '<div class="main-view-actions"><button type="button" onclick="TahminselCouponUI.create()" ' + (creatingCoupon?'disabled':'') + '>' + (creatingCoupon?'V3 ANALİZLERİ KONTROL EDİLİYOR...':'KUPON YAP · 10 MAÇ') + '</button></div>';
     html += '<div class="coupon-summary">';
     html += '<div class="coupon-stat"><small>HAZIR KUPON</small><strong>'+ready.length+'</strong></div>';
     html += '<div class="coupon-stat"><small>SONUÇLANAN</small><strong>'+settled.length+'</strong></div>';
@@ -204,5 +269,5 @@
   root.openCoupons = openCoupons;
   root.closeCoupons = closeCoupons;
   root.setCouponTab = setCouponTab;
-  root.TahminselCouponUI = {render:renderCoupons,refresh,syncAutoPlayedCoupons};
+  root.TahminselCouponUI = {render:renderCoupons,refresh,syncAutoPlayedCoupons,create:createCouponNow};
 })(typeof globalThis !== "undefined" ? globalThis : this);
