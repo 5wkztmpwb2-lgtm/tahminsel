@@ -78,7 +78,7 @@
       const picks=picksForMatch(match);
       const picksHtml=picks.length?'<div class="match-prediction">'+picks.map(row=>safe(row.market)+': <b>'+safe(row.selection)+'</b>').join(' · ')+'</div>':'';
       const searchable=[match.home,match.away,getLeague(match),getMatchCountry(match)].join(" ");
-      return '<button type="button" class="match bot-match-card" data-match-id="'+safe(match.id)+'" data-search="'+safe(searchable)+'" onclick="selectMatch(\''+safe(match.id)+'\')"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
+      return '<button type="button" class="match bot-match-card" data-match-id="'+safe(match.id)+'" data-search="'+safe(searchable)+'" onclick="window.selectMatch(this.dataset.matchId)"><div class="teams">'+safe(match.home)+" – "+safe(match.away)+'</div><div class="meta">'+time+" · "+safe(getLeague(match))+'</div>'+picksHtml+'</button>';
     }).join("");
   }
   function matchTimestamp(match){
@@ -172,18 +172,6 @@
     const upcoming=sortMatchesByDate(all.filter(match=>!liveMatch(match)&&!isMatchCompleted(match)&&!isArchivedMatch(match)&&isWithinUpcomingWindow(match)&&hasNesineOdds(match)&&hasResolvedLeague(match)));
     $("rightTitle").textContent="TAHMİN BOTU";
     $("content").innerHTML='<div class="main-view-actions"><button type="button" onclick="openPerformance()">BOT BAŞARI İSTATİSTİKLERİ</button></div><div class="bot-search-toolbar"><input type="search" class="bot-search-input" value="'+safe(botSearchText)+'" placeholder="Lig veya takım ara..." aria-label="Lig veya maç ara" oninput="filterBotMatches(this.value)"><button type="button" class="bot-search-clear" onclick="clearBotSearch()">Temizle</button></div><div class="match-sections"><section class="match-section bot-match-section"><div class="match-section-head"><strong>YAKLAŞAN MAÇLAR</strong><span class="bot-section-count">'+upcoming.length+' maç · saate göre sıralı</span></div>'+(upcoming.length?renderLeagueGroups(upcoming):'<div class="empty">Nesine’de şu anda oranı açılmış yaklaşan maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen yaklaşan maç bulunamadı.</div></section><section class="match-section live-match-section bot-match-section"><div class="match-section-head"><strong>CANLI MAÇLAR · MAÇKOLİK</strong><span class="bot-section-count">'+live.length+' canlı maç</span></div>'+(live.length?renderLeagueGroups(live):'<div class="empty">Şu anda Maçkolik kaynaklı canlı maç bulunmuyor.</div>')+'<div class="empty bot-search-empty" hidden>Aramayla eşleşen canlı maç bulunamadı.</div></section></div><div class="empty bot-search-no-results" hidden>Aramayla eşleşen maç bulunamadı.</div>';
-    // Kart dinleyicisini yalnızca gerçek ekran render edilirken bağla.
-    const matchContentRoot=$("content");
-    if(matchContentRoot&&!matchContentRoot.dataset.matchNavigationBound){
-      matchContentRoot.dataset.matchNavigationBound="true";
-      matchContentRoot.addEventListener("click",event=>{
-        const card=event.target.closest(".bot-match-card[data-match-id]");
-        if(!card||!matchContentRoot.contains(card))return;
-        event.preventDefault();
-        if(String(selectedMatch)===String(card.dataset.matchId))return;
-        root.selectMatch(card.dataset.matchId);
-      });
-    }
     root.filterBotMatches(botSearchText);
   }
   root.openMainView=function(view){
