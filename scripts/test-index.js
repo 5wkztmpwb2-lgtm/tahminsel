@@ -29,6 +29,8 @@ assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dos
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
 assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
 assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
+assert.ok(navigationSource.includes('selectedDetailSection="markets"'), "Maç açıldığında bahis kategorileri varsayılan olarak ekranda açılmalı.");
+assert.ok(html.includes('selectedDetailSection = "markets"'), "Doğrudan maç açma akışı bahis kategorileri bölümünü göstermeli.");
 assert.ok(navigationSource.includes("Number.MAX_SAFE_INTEGER"), "Geçersiz maç tarihleri sıralamada listenin sonuna alınmalı.");
 assert.match(navigationSource, /const upcoming=sortMatchesByDate\(all\.filter\(/, "Yaklaşan maçlar başlama saatine göre sıralanmalı.");
 assert.match(navigationSource, /const live=sortMatchesByDate\(all\.filter\(liveMatch\)\)/, "Canlı maçlar da başlangıç zamanına göre sıralanmalı.");
@@ -58,6 +60,9 @@ assert.doesNotThrow(() => JSON.parse(fs.readFileSync("data/bot-picks.json","utf8
 assert.ok(navigationSource.includes("function picksForMatch"), "Yaklaşan maç kartlarında bot tahminleri gösterilmeli.");
 const performanceUpdaterSource = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
 assert.match(performanceUpdaterSource, /write\("bot-picks\.json"/, "Ana ekran için hafif bot tahmin paketi üretilmeli.");
+assert.match(performanceUpdaterSource, /upcomingPicksWindowEnd=Date\.now\(\)\+30\*24\*60\*60\*1000/, "Bot tahmin paketi yalnızca bugünü değil, 30 günlük yaklaşan fikstürü kapsamalı.");
+assert.match(performanceUpdaterSource, /kickoffMs>upcomingPicksWindowEnd/, "Gelecek maç tahminleri 30 günlük pencereyle sınırlandırılmalı.");
+assert.ok(html.includes("coupon-create-cta"), "Kupon Yap düğmesi büyük ve belirgin çağrı düğmesi stilini kullanmalı.");
 assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
 assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
