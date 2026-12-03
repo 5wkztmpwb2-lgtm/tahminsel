@@ -4,6 +4,8 @@ name: Tahminsel Maçkolik Canlı Maç Güncelleme
 # Bu iş akışı yalnızca elle test/onarım için kullanılabilir.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
