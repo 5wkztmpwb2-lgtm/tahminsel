@@ -1,0 +1,90 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.join(process.cwd(), "data");
+const PROVIDERS = [
+  { key: "nesine", label: "Nesine", source: "Nesine", env: "NESINE_OUTCOME", summary: "nesine" },
+  { key: "bsd", label: "BSD", source: "BSD", env: "BSD_OUTCOME", summary: "bsd" },
+  { key: "iddaa", label: "İddaa", source: "iddaa", env: "IDDAA_OUTCOME", summary: "iddaa" },
+  { key: "bilyoner", label: "Bilyoner", source: "Bilyoner", env: "BILYONER_OUTCOME", summary: "bilyoner" }
+];
+
+function readJson(file, fallback = {}) {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8")); }
+  catch { return fallback; }
+}
+
+function providerCounts(odds, provider) {
+  const rows = (Array.isArray(odds?.results) ? odds.results : [])
+    .filter(row => String(row?.sourceProvider || "").toLowerCase() === provider.source.toLowerCase());
+  const markets = rows.reduce((sum, row) => sum + (row.bookmakers || []).reduce(
+    (bookSum, book) => bookSum + (book.markets || []).length, 0), 0);
+  const outcomes = rows.reduce((sum, row) => sum + (row.bookmakers || []).reduce(
+    (bookSum, book) => bookSum + (book.markets || []).reduce(
+      (marketSum, market) => marketSum + (market.outcomes || []).length, 0), 0), 0);
+  return { matches: rows.length, markets, outcomes };
+}
+
+function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = new Date() } = {}) {
+  const checkedAt = now.toISOString();
+  const providers = {};
+  for (const provider of PROVIDERS) {
+    const stepOutcome = String(outcomes[provider.env] || "").toLowerCase();
+    const counts = providerCounts(odds, provider);
+    const failure = (odds.failures || []).find(item =>
+      String(item?.sourceProvider || "").toLowerCase() === provider.source.toLowerCase());
+    let status = "unknown";
+    if (stepOutcome === "success") {
+      status = counts.matches > 0 && counts.markets > 0 && counts.outcomes > 0
+        ? "success" : "warning";
+    } else if (stepOutcome === "failure" || stepOutcome === "cancelled" || stepOutcome === "timed_out") {
+      status = "warning";
+    }
+    const detail = [
+      counts.matches + " maç",
+      counts.markets + " pazar",
+      counts.outcomes + " seçenek",
+      "çalışma: " + (stepOutcome || "sonuç yok")
+    ];
+    if (failure?.error) detail.push(String(failure.error).slice(0, 220));
+    if (stepOutcome === "success" && status === "warning") {
+      detail.push("istek başarılı ancak kullanılabilir oran kaydı oluşmadı");
+    }
+    const old = previous.providers?.[provider.key] || {};
+    providers[provider.key] = {
+      label: provider.label,
+      status,
+      checkedAt,
+      lastSuccessfulAt: status === "success" ? checkedAt : old.lastSuccessfulAt || null,
+      outcome: stepOutcome || null,
+      matches: counts.matches,
+      markets: counts.markets,
+      outcomes: counts.outcomes,
+      detail: detail.join(" · ")
+    };
+  }
+  return { version: 1, checkedAt, providers };
+}
+
+function main() {
+  const odds = readJson("market-odds.json", { results: [], failures: [] });
+  const previous = readJson("provider-health.json", {});
+  const outcomes = Object.fromEntries(PROVIDERS.map(provider => [provider.env, process.env[provider.env]]));
+  const next = buildProviderHealth({ outcomes, odds, previous });
+  fs.writeFileSync(path.join(ROOT, "provider-health.json"), JSON.stringify(next, null, 2) + "\n");
+  for (const [key, provider] of Object.entries(next.providers)) {
+    console.log("BAHİS SAĞLAYICI", key, provider.status, provider.detail);
+  }
+}
+
+if (require.main === module) {
+  try { main(); }
+  catch (error) {
+    console.error("Bahis sağlayıcı sağlık kaydı yazılamadı:", error);
+    process.exitCode = 1;
+  }
+}
+
+module.exports = { PROVIDERS, providerCounts, buildProviderHealth };
