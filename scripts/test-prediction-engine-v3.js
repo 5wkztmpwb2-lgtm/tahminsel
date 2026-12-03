@@ -126,7 +126,8 @@ const directionMarkets = directionResult.tabs.flatMap(tab => tab.markets);
 const shotsDirection = directionMarkets.find(m => m.marketKey === "alternate_totals_shots");
 const foulsDirection = directionMarkets.find(m => m.marketKey === "alternate_totals_fouls");
 assert.ok(shotsDirection.outcomes[0].probability > shotsDirection.outcomes[1].probability,
-  "Yüksek toplam şut ortalamasında Üst olasılığı Alt olasılığından yüksek olmalı.");
+  "Yüksek toplam şut ortalamasında Üst olasılığı Alt olasılığından yüksek olmalı: " +
+  JSON.stringify(shotsDirection.outcomes));
 assert.ok(foulsDirection.outcomes[1].probability > foulsDirection.outcomes[0].probability,
   "Düşük toplam faul ortalamasında Alt olasılığı Üst olasılığından yüksek olmalı.");
 assert.equal(result.version, "3.0.0");
