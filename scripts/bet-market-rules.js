@@ -67,8 +67,12 @@
       let parts=raw.split(/\s*(?:\/|&|\+)\s*|\s+ve\s+/).filter(Boolean);
       if(parts.length===1)parts=raw.split(/\s+/).filter(Boolean);
       const side=value=>{
-        if(["var","yes","evet","y"].includes(value))return "yes";
-        if(["yok","no","hayir","n"].includes(value))return "no";
+        const cleaned=value
+          .replace(/^(?:ilk yari|ikinci yari|1\.?\s*yari|2\.?\s*yari|1y|2y|iy)\s*/,"")
+          .replace(/^(?:kg|btts|karsilikli gol)\s*/,"")
+          .trim();
+        if(["var","yes","evet","y"].includes(cleaned))return "yes";
+        if(["yok","no","hayir","n"].includes(cleaned))return "no";
         return null;
       };
       if(parts.length===2){
