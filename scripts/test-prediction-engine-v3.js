@@ -400,6 +400,14 @@ const calibratedMarkets = calibratedResult.tabs.flatMap(tab => tab.markets);
 const redOver = calibratedMarkets.find(item => item.marketKey === "alternate_totals_red_cards").outcomes[0].probability;
 const cornersOver = calibratedMarkets.find(item => item.marketKey === "alternate_totals_corners").outcomes[0].probability;
 assert.ok(redOver > 75, "Kırmızı kart olasılığı yeterli geçmişteki yüksek lig olay sıklığına doğru kalibre edilmeli: " + redOver);
+assert.ok(redOver > 99.9, "Yeterli kırmızı kart örneğinde tahmin ligdeki ampirik oranla eşleşmeli: " + redOver);
+const insufficientRedHistory = Engine.eventProbability(
+  {name:"Toplam Kırmızı Kart",market_key:"alternate_totals_red_cards",point:0.5},
+  {name:"Üst 0.5"},
+  Engine.buildContext(match, highEventRows.slice(0,19))
+);
+assert.equal(insufficientRedHistory,null,
+  "20'den az doğrulanmış kırmızı kart geçmişinde tahmin üretilmemeli.");
 
 const lowEventRows = highEventRows.map((row, index) => ({
   ...row,
