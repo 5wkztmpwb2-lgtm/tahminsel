@@ -29,6 +29,8 @@ assert.ok(navigationSource.includes("data/match-archive-lite.json"), "Arşiv dos
 assert.ok(navigationSource.includes("YAKLAŞAN MAÇLAR"), "Yaklaşan maçlar bölümü bulunmalı.");
 assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
 assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
+assert.ok(navigationSource.includes('selectedDetailSection="markets"'), "Maç açıldığında bahis kategorileri varsayılan olarak ekranda açılmalı.");
+assert.ok(html.includes('selectedDetailSection = "markets"'), "Doğrudan maç açma akışı bahis kategorileri bölümünü göstermeli.");
 assert.ok(navigationSource.includes("Number.MAX_SAFE_INTEGER"), "Geçersiz maç tarihleri sıralamada listenin sonuna alınmalı.");
 assert.match(navigationSource, /const upcoming=sortMatchesByDate\(all\.filter\(/, "Yaklaşan maçlar başlama saatine göre sıralanmalı.");
 assert.match(navigationSource, /const live=sortMatchesByDate\(all\.filter\(liveMatch\)\)/, "Canlı maçlar da başlangıç zamanına göre sıralanmalı.");
@@ -58,6 +60,9 @@ assert.doesNotThrow(() => JSON.parse(fs.readFileSync("data/bot-picks.json","utf8
 assert.ok(navigationSource.includes("function picksForMatch"), "Yaklaşan maç kartlarında bot tahminleri gösterilmeli.");
 const performanceUpdaterSource = fs.readFileSync("scripts/update-bot-performance.js", "utf8");
 assert.match(performanceUpdaterSource, /write\("bot-picks\.json"/, "Ana ekran için hafif bot tahmin paketi üretilmeli.");
+assert.match(performanceUpdaterSource, /upcomingPicksWindowEnd=Date\.now\(\)\+30\*24\*60\*60\*1000/, "Bot tahmin paketi yalnızca bugünü değil, 30 günlük yaklaşan fikstürü kapsamalı.");
+assert.match(performanceUpdaterSource, /kickoffMs>upcomingPicksWindowEnd/, "Gelecek maç tahminleri 30 günlük pencereyle sınırlandırılmalı.");
+assert.ok(html.includes("coupon-create-cta"), "Kupon Yap düğmesi büyük ve belirgin çağrı düğmesi stilini kullanmalı.");
 assert.ok(!navigationSource.includes("ensureBotSummary"), "Ana ekran büyük başarı özetini yüklememeli.");
 assert.ok(navigationSource.includes("data/stats-history/"), "Lig geçmiş istatistikleri maç açılınca ayrı dosyadan yüklenmeli.");
 assert.match(html, /data\/latest-lite\.json/, "Ana ekran hafif fikstür paketini kullanmalı.");
@@ -141,7 +146,7 @@ assert.doesNotMatch(couponUiSource, /prompt\(/, "Kupon ekranı manuel para veya 
 assert.doesNotMatch(couponUiSource, /saveCouponStake|saveCouponReturn/, "Manuel kupon kayıt fonksiyonları kaldırılmalı.");
 assert.match(couponUiSource, /stakeAmount:1000/, "Eski yerel kayıtlar dahil her kupon 1.000 TL simülasyon olarak gösterilmeli.");
 assert.doesNotMatch(couponUiSource, /12 saatte bir yenilenir/, "Kupon ekranı eski 12 saatlik yenileme kuralını göstermemeli.");
-assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v6/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
+assert.match(fs.readFileSync("sw.js", "utf8"), /tahminsel-shell-v7/, "PWA yeni V3 kupon arayüzü önbelleğini yenilemeli.");
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3\.js/);
 assert.match(fs.readFileSync("sw.js", "utf8"), /prediction-engine-v3-ui\.js/);
 assert.doesNotMatch(fs.readFileSync("sw.js", "utf8"), /bot-decisions\.js|bot-ui\.js/);
@@ -320,7 +325,7 @@ assert.match(html, /function getLeagueCountryFromName\(value\)/, "Kaynak lig ad�
 assert.match(html, /Lig adı doğrulanıyor/, "Bilinmeyen ligler 'Diğer' diye etiketlenmemeli; doğrulama durumu gösterilmeli.");
 assert.match(html, /function getLeague\(match\)[\s\S]*LEAGUE_META\[match\?\.leagueSlug\]/, "Sayısal lig adları merkezi lig kataloğundaki gerçek adla değiştirilmeli.");
 assert.match(html, /BAHİS KATEGORİLERİ/, "Bahis kategorileri seçeneklerden önce gösterilmeli.");
-assert.match(html, /priorityCategories = \["Tümü", "İY\/MS", "Gol", "KG", "Skor", "Oyuncu", "Takım"/, "İY/MS, Gol, KG, skor, oyuncu ve takım filtreleri bulunmalı.");
+assert.match(html, /priorityCategories = \["Tümü", "Gol", "KG", "İY\/MS", "Korner", "Kart", "Şut", "Taç", "Faul", "Ofsayt"/, "Gol, KG, İY/MS, korner, kart, şut ve diğer temel bahis kategorileri öncelikli sırada bulunmalı.");
 assert.match(html, /filteredBotGroups/, "Bot tercihleri aktif bahis kategorisine göre gruplanmalı.");
 assert.match(html, /function isArchivedMatch\(match\)/, "Arşivlenmiş maçlar ana ekrandan ayrıca dışlanmalı.");
 assert.match(html, /!isArchivedMatch\(match\) && !isMatchCompleted\(match\) && isWithinUpcomingWindow\(match\)/, "24 saatlik inceleme süresi biten maçlar ana listeden çıkarılmalı; arşiv verisi korunmalı.");

@@ -10,6 +10,7 @@ assert.equal(atMidnight.date,"2026-12-02","Türkiye yerel gece yarısı yeni gü
 assert.equal(atMidnight.start,beforeMidnight.end,"Ardışık gün aralıkları bitişik olmalı.");
 const source=require("node:fs").readFileSync("scripts/update-bot-performance.js","utf8");
 assert.match(source,/getIstanbulDayWindow/,"Bot tahmin paketi Türkiye yerel gün aralığını kullanmalı.");
-assert.match(source,/kickoffMs>=tomorrowStart/,"Yarının maçları bugünkü bot paketine girmemeli.");
-assert.doesNotMatch(source,/upcomingPicksCutoff\+30\*24\*60\*60\*1000/,"Bot paketi 30 günlük gereksiz veriyi yüklememeli.");
+assert.match(source,/const upcomingPicksWindowEnd=Date\.now\(\)\+30\*24\*60\*60\*1000/,"Kupon tahmin havuzu gelecek 30 günlük maçları kapsamalı.");
+assert.match(source,/kickoffMs>upcomingPicksWindowEnd/,"30 günlük pencere dışındaki maçlar kupon tahmin havuzuna girmemeli.");
+assert.match(source,/row\.status!=="pending"/,"Kupon tahmin havuzunda yalnızca bekleyen maçlar bulunmalı.");
 console.log("Türkiye yerel günlük bot tahmin paketi testleri başarılı.");

@@ -149,7 +149,7 @@
     renderMatches();
   };
   root.selectMatch=function(id){
-    selectedMatch=String(id);selectedCategory="Tümü";selectedDetailSection=null;
+    selectedMatch=String(id);selectedCategory="Tümü";selectedDetailSection="markets";
     if(typeof root.refreshOddsData==="function")root.refreshOddsData();
     const match=getMatches().find(item=>String(item.id)===String(id));
     ensureDetailData(match).then(()=>{if(selectedMatch===String(id))renderMatch();});
