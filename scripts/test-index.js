@@ -12,9 +12,9 @@ const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)
 assert.ok(inlineScripts.length > 0, "index.html içinde uygulama JavaScript'i bulunamadı.");
 const navigationSource = fs.readFileSync("scripts/navigation.js", "utf8");
 const diagnosisStart = html.indexOf("function diagnoseModel(match)");
-const diagnosisEnd = html.indexOf("\\nfunction formatDate", diagnosisStart);
+const diagnosisEnd = html.indexOf("\nfunction formatDate", diagnosisStart);
 const diagnosisSource = html.slice(diagnosisStart, diagnosisEnd);
-assert.ok(diagnosisStart >= 0 && /const rows = getStatsRows\\(match\\)/.test(diagnosisSource),
+assert.ok(diagnosisStart >= 0 && /const rows = getStatsRows\(match\)/.test(diagnosisSource),
   "Maç detayındaki model tanısı kendi kapsamındaki geçmiş maç satırlarını almalı; global rows değişkenine bağımlı olmamalı.");
 
 const betRulesSource = fs.readFileSync("scripts/bet-market-rules.js", "utf8");
