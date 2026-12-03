@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const couponEngine = require("./coupon-engine.js");
+const { sameTeam } = require("./bot-pick-output.js");
 const betRules = require("./bet-market-rules.js");
 
 const source = fs.readFileSync(path.join(__dirname, "update-bot-performance.js"), "utf8");
@@ -10,7 +11,7 @@ const couponMappingDiagnostics = { matches:0, modelPicks:{}, providerRows:{}, sa
 const start = source.indexOf("function oddsPicksFor(match){");
 const end = source.indexOf("\nfunction playerPicksFor", start);
 assert.ok(start >= 0 && end > start, "oddsPicksFor source block must exist");
-const oddsPicksForFactory = new Function("oddsData", "couponEngine", "norm", "couponMappingDiagnostics", "betRules", "return (" + source.slice(start, end) + ");");
+const oddsPicksForFactory = new Function("oddsData", "couponEngine", "norm", "couponMappingDiagnostics", "betRules", "sameTeam", "return (" + source.slice(start, end) + ");");
 const norm = value => String(value || "").toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
 
@@ -39,7 +40,7 @@ const oddsData = { results:[{
   home:"Home",away:"Away",match:"Home - Away",kickoff,sourceProvider:"Nesine",
   bookmakers:[{name:"Nesine",markets}]
 }]};
-const oddsPicksFor = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics,betRules);
+const oddsPicksFor = oddsPicksForFactory(oddsData,couponEngine,norm,couponMappingDiagnostics,betRules,sameTeam);
 const bothRuleForTest = betRules.identifyMarket({key:"btts",name:markets[1].name});
 assert.equal(bothRuleForTest?.key,"both_halves_btts","Her iki yarı KG açık pazar adı doğru tanınmalı.");
 assert.equal(betRules.normalizeSelection("Var",bothRuleForTest.type),null,"Her iki yarı KG tek başına Var seçimi iki yarıyı ayrı ayrı belirtmediği için reddedilmeli.");
@@ -57,6 +58,10 @@ assert.equal(picks("iyms").length,9,"all nine HT/FT odds selections must map");
 assert.ok(picks("first_half_other").some(row=>row.scoreOutcomes?.length>=2), "first-half other must retain score outcomes");
 assert.ok(picks("over_six_goals").some(row=>row.selection.startsWith("Üst")), "over 5.5 must map to six-plus goals");
 assert.equal(couponEngine.allowedCouponSelection("first_half_btts","Yok"),false,"first-half BTTS Yok must not enter coupon candidates");
+assert.equal(sameTeam("Houston Dynamo FC","Houston Dynamo"),true,"FC suffix aliases must resolve to the same club.");
+assert.equal(couponEngine.equivalentSelection("over_six_goals","6+ Gol","Üst 5.5",5.5),true,
+  "V3 +6 goal selection must match only the real 5.5 over outcome.");
+
 
 const picksStart = source.indexOf("function picksFor(match,feature,rows,insights){");
 const picksEnd = source.indexOf("\nfunction numericStat", picksStart);
