@@ -44,7 +44,7 @@ assert.ok(navigationSource.includes("database.matches.push(syntheticMatch)"),
   "Nesine açık fikstüründen oluşturulan maç ana maç deposuna eklenmeli ki detay ekranı aynı kimlikle bulabilsin.");
 assert.ok(navigationSource.includes("function buildNesineFixtureMatch(fixture)"),
   "Nesine fikstür kayıtları detay ekranının kullanacağı ortak maç nesnesine dönüştürülmeli.");
-assert.match(navigationSource, /let match=getMatches\(\)\.find\(item=>String\(item\.id\)===String\(id\)\)/,
+assert.match(navigationSource, /let match=getMatches\(\)\.find\(item=>String\(item\.id\)===matchId\)/,
   "Maç detayı önce ana maç deposunda aranmalı.");
 assert.ok(navigationSource.includes("Maç detayı için fikstür kaydı bulunamadı:"),
   "Maç bulunamazsa boş detay render etmek yerine kontrollü geri dönüş uygulanmalı.");
