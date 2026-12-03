@@ -55,6 +55,8 @@ const groupedHtml=sortingContext.renderLeagueGroups([
 {id:"early-home-a",date:"2026-12-02T09:00:00Z",country:"Türkiye",league:"Süper Lig"}]);
 assert.ok(groupedHtml.indexOf("Türkiye · Süper Lig")<groupedHtml.indexOf("İngiltere · Championship"));
 assert.ok(groupedHtml.indexOf("early-home-a")<groupedHtml.indexOf("early-home-b")&&groupedHtml.indexOf("early-home-b")<groupedHtml.indexOf("late-home"));
+const leagueNameGroups=sortingContext.renderLeagueGroups([{id:"league-a",date:"2026-12-02T09:00:00Z",country:"Türkiye",leagueName:"Süper Lig",league:"Genel",leagueSlug:"tur.1"},{id:"league-b",date:"2026-12-02T10:00:00Z",country:"Türkiye",leagueName:"1. Lig",league:"Genel",leagueSlug:"tur.2"}]);
+assert.ok(leagueNameGroups.includes("Türkiye · Süper Lig")&&leagueNameGroups.includes("Türkiye · 1. Lig"),"Lig başlıkları gerçek lig metadata alanına göre ayrılmalı.");
 const sameLabelGroups=sortingContext.renderLeagueGroups([
 {id:"league-one",date:"2026-12-03T09:00:00Z",country:"Diğer",league:"Lig adı doğrulanıyor",leagueSlug:"nesine-eng-premier"},
 {id:"league-two",date:"2026-12-03T10:00:00Z",country:"Diğer",league:"Lig adı doğrulanıyor",leagueSlug:"nesine-eng-championship"}
