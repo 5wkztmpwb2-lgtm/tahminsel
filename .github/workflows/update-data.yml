@@ -29,6 +29,7 @@ on:
     - cron: "*/15 * * * *"
 
 permissions:
+  actions: read
   contents: write
 
 # Fikstür, canlı skor, oran ve arşiv dosyaları tek işlemde güncellenir.
@@ -110,6 +111,11 @@ jobs:
         run: node scripts/validate-data.js data
       - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
         run: node scripts/build-client-data.js
+      - name: Sistem durumunu aynı veri kaydına dahil et
+        run: node scripts/system-status.js
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Güncel verileri, oranları ve arşivi tek seferde kaydet
         run: |
           git config user.name "github-actions[bot]"
