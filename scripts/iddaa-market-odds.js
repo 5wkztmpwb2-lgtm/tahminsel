@@ -256,7 +256,8 @@ async function main() {
       })).filter(outcome => outcome.name);
       if (!outcomes.length) continue;
       markets.push({
-        providerMarketId: String(market.i ?? market.id ?? (market.t + "_" + market.st)),
+        providerMarketId: market.i != null ? String(market.i) : market.id != null ? String(market.id) :
+          (market.t != null || market.st != null) ? [market.t, market.st].filter(value => value != null).join("_") : null,
         providerMarketType: String(market.t ?? ""),
         providerMarketSubType: String(market.st ?? ""),
         key,
