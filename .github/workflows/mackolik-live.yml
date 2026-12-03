@@ -13,14 +13,16 @@ on:
 permissions:
   contents: write
 
-# Canlı skor akışı fikstür/arşiv hattını bloke etmez.
+# Fikstür/arşiv hattıyla aynı yazma kuyruğunu kullanır; aynı JSON dosyalarına
+# eşzamanlı commit atıp veri kaybına veya rebase çakışmasına yol açmaz.
 concurrency:
-  group: tahminsel-fixture-archive-pipeline
+  group: tahminsel-data-write-pipeline
   cancel-in-progress: false
 
 jobs:
   live:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
