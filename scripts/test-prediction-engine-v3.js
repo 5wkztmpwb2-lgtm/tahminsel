@@ -114,6 +114,21 @@ const markets = [
   ]}
 ];
 const result = Engine.analyze(match, rows, markets, Date.parse("2026-11-01T00:00:00Z"));
+
+// Turkish Üst/Alt normalization must preserve the direction of total-stat markets.
+const directionResult = Engine.analyze(match, rows, [
+  { name: "Toplam Şut", market_key: "alternate_totals_shots", point: 20.5,
+    outcomes: [{ name: "Üst 20.5" }, { name: "Alt 20.5" }] },
+  { name: "Toplam Faul", market_key: "alternate_totals_fouls", point: 24.5,
+    outcomes: [{ name: "Üst 24.5" }, { name: "Alt 24.5" }] }
+]);
+const directionMarkets = directionResult.tabs.flatMap(tab => tab.markets);
+const shotsDirection = directionMarkets.find(m => m.marketKey === "alternate_totals_shots");
+const foulsDirection = directionMarkets.find(m => m.marketKey === "alternate_totals_fouls");
+assert.ok(shotsDirection.outcomes[0].probability > shotsDirection.outcomes[1].probability,
+  "Yüksek toplam şut ortalamasında Üst olasılığı Alt olasılığından yüksek olmalı.");
+assert.ok(foulsDirection.outcomes[1].probability > foulsDirection.outcomes[0].probability,
+  "Düşük toplam faul ortalamasında Alt olasılığı Üst olasılığından yüksek olmalı.");
 assert.equal(result.version, "3.0.0");
 assert.equal(result.tabs.length, 9);
 assert.equal(result.historyMatches, 17, "Aynı gün maç öncesi biten kayıt dahil edilmeli, maçtan sonra biten kayıt dışarıda kalmalı.");
