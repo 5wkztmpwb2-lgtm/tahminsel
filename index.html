@@ -3171,7 +3171,7 @@ function renderMatch() {
     return '<button type="button" class="market-category-card ' + (selectedCategory === category ? 'active' : '') + '" aria-pressed="' + (selectedCategory === category) + '" title="' + safe(description) + '" onclick="selectCategory(\'' + safe(category) + '\')"><span class="market-category-icon" aria-hidden="true">' + icon + '</span><span class="market-category-name">' + safe(category) + '</span><span class="market-category-count">' + count + ' pazar</span></button>';
   }).join("")}</div>
 </div>
-<div class="market-note">Gerçek oranlar sağlayıcıdan gelir. Ortak gol modelinden türetilen seçenekler ayrıca gösterilir; sağlayıcı oranı yoksa “Oran yok” olarak belirtilir.</div>
+<div class="market-note">Gerçek oranlar birden fazla sağlayıcıdan eşleştirilir; aynı seçenek için en yüksek doğrulanmış oran gösterilir ve kaynağı seçeneğin yanında korunur. Oranı olmayan doğrulanmış model seçenekleri ayrıca belirtilir.</div>
 ${
         filtered.length
           ? filtered.map(market => `
