@@ -129,8 +129,10 @@ for (const workflow of ["provider-connectivity-audit.yml","test-bsd-api.yml","te
 }
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /function couponMarketLabel/, "İlk yarı ev/deplasman gol kuponu doğru taraf adıyla gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /registration\.showNotification\(title, options\)/, "PWA kupon bildirimleri Service Worker üzerinden gösterilmeli.");
-assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /KUPON YAP · 10 MAÇ/, "Kupon merkezi V3 tek tıkla 10 maçlık kupon düğmesini göstermeli.");
+assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /KUPON YAP · EN FAZLA 10 MAÇ/, "Kupon merkezi V3 tek tıkla 10 maçlık kupon düğmesini göstermeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /generateOnDemandCoupon/, "Kupon düğmesi V3 analizlerinden kupon üretmeli.");
+assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /async function createCouponNow/, "Kupon oluşturma arayüzü asenkron çalışmalı.");
+assert.match(fs.readFileSync("scripts/coupon-engine.js", "utf8"), /if \(!picks\.length\) return \{ coupon:null/, "Uygun seçim yoksa kupon oluşturulmamalı; bir veya daha fazla seçim yeterli olmalı.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /syncLocalCouponResults/, "Oynanmış simülasyon kuponları gerçek maç sonuçlarıyla otomatik sonuçlandırılmalı.");
 assert.match(fs.readFileSync("scripts/update-bot-performance.js", "utf8"), /bot-coupon-results\.json/, "V3 kupon seçim sonuçları uygulamanın okuyacağı veri dosyasına yayımlanmalı.");
 assert.doesNotMatch(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /Günlük kuponlar her sabah 06:00 itibarıyla/, "Kupon ekranı artık günlük otomatik üretim anlatmamalı.");
