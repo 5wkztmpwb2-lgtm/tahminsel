@@ -31,7 +31,7 @@ const result = buildStatus({
     { id: 4, name: "Tahminsel Bot Başarı Takibi", head_branch: "feature", status: "completed", conclusion: "failure" }
   ]
 });
-assert.equal(result.overallStatus, "success", "Eski bir başarısız çalışma son başarılı veriyi geçersiz kılmamalı.");
+assert.equal(result.overallStatus, "warning", "Son 24 saatte başarısız bir işlem varsa genel durum uyarı vermeli.");
 assert.equal(result.operations.length, 2);
 assert.equal(result.operations[0].label, "Bot tahminleri ve sonuçları");
 assert.equal(result.operations[0].url, "https://github.com/example/run/1");
