@@ -164,7 +164,7 @@ const watchdogWorkflow = fs.readFileSync(".github/workflows/data-watchdog.yml", 
 assert.ok(watchdogWorkflow.includes('cron: "*/5 * * * *"'), "Veri güncellik gözcüsü beş dakikada bir çalışıp kaçan güncellemeleri yakalamalı.");
 assert.ok(watchdogWorkflow.includes("if (ageMinutes <= 20 || active)"), "Gözcü güncel veya zaten çalışan veri hattına ikinci kez müdahale etmemeli.");
 const systemStatusWorkflow = fs.readFileSync(".github/workflows/system-status.yml", "utf8");
-assert.ok(systemStatusWorkflow.includes('workflows: ["Tahminsel Otomatik Veri Güncelleme"]') && systemStatusWorkflow.includes("types: [completed]"), "Sistem durumu ana veri hattı tamamlandıktan sonra son başarı/başarısızlık sonucuyla yeniden hesaplanmalı.");
+assert.ok(systemStatusWorkflow.includes('workflows: ["Tahminsel Otomatik Veri Güncelleme", "Tahminsel Otomatik Testler"]') && systemStatusWorkflow.includes("types: [completed]"), "Sistem durumu veri hattı ve otomatik testler tamamlandıktan sonra son sonuçlarla yeniden hesaplanmalı.");
 
 for (const [index, source] of inlineScripts.entries()) {
   assert.doesNotThrow(
