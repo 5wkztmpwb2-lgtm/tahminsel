@@ -10,6 +10,8 @@ on:
       - "scripts/test-bet-market-rules.js"
       - "scripts/new-prediction-engine.js"
       - "scripts/test-new-prediction-engine.js"
+      - "scripts/bet-market-rules.js"
+      - "scripts/test-bet-market-rules.js"
       - "scripts/test-build-match-features.js"
       - "scripts/test-backtest-new-prediction-engine.js"
       - "scripts/run-new-prediction-engine.js"
@@ -37,6 +39,8 @@ jobs:
         run: node scripts/test-bet-market-rules.js
       - name: Unit tests
         run: node scripts/test-new-prediction-engine.js
+      - name: Bet market meaning regression tests
+        run: node scripts/test-bet-market-rules.js
       - name: Match feature tests
         run: node scripts/test-build-match-features.js
       - name: Market commentary tests
@@ -45,6 +49,8 @@ jobs:
         run: node scripts/test-backtest-new-prediction-engine.js
       - name: Syntax checks
         run: |
+          node --check scripts/bet-market-rules.js
+          node --check scripts/test-bet-market-rules.js
           node --check scripts/bet-market-rules.js
           node --check scripts/test-bet-market-rules.js
           node --check scripts/new-prediction-engine.js
