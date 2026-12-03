@@ -157,19 +157,27 @@ function archiveStatsWeight(stats){
   (Array.isArray(stats.playerEvents)?stats.playerEvents.length:0);
 }
 function deduplicateArchiveRecords(rows){
- const result=[],positions=new Map();
+ const result=[],byId=new Map(),byMackolikId=new Map();
  for(const item of Array.isArray(rows)?rows:[]){
   const id=item&&item.id!==null&&item.id!==undefined?String(item.id):"";
   const mackolikId=item&&item.mackolikId!==null&&item.mackolikId!==undefined?String(item.mackolikId):"";
-  const key=mackolikId?"mackolik:"+mackolikId:id?"id:"+id:"";
-  if(!key||!positions.has(key)){if(key)positions.set(key,result.length);result.push(item);continue;}
-  const index=positions.get(key),previous=result[index];
+  const index=(mackolikId&&byMackolikId.has(mackolikId)?byMackolikId.get(mackolikId):undefined) ??
+   (id&&byId.has(id)?byId.get(id):undefined);
+  if(index===undefined){
+   const nextIndex=result.length;result.push(item);
+   if(id)byId.set(id,nextIndex);
+   if(mackolikId)byMackolikId.set(mackolikId,nextIndex);
+   continue;
+  }
+  const previous=result[index];
   const preferredStats=archiveStatsWeight(item.statistics)>archiveStatsWeight(previous.statistics)?item.statistics:previous.statistics;
   result[index]={
    ...previous,...item,
    sourceProviders:[...new Set([...(previous.sourceProviders||[]),previous.sourceProvider,...(item.sourceProviders||[]),item.sourceProvider].filter(Boolean))],
    statistics:preferredStats||item.statistics||previous.statistics||null
   };
+  if(id)byId.set(id,index);
+  if(mackolikId)byMackolikId.set(mackolikId,index);
  }
  return result;
 }
