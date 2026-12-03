@@ -55,6 +55,10 @@ const groupedHtml=sortingContext.renderLeagueGroups([
 {id:"early-home-a",date:"2026-12-02T09:00:00Z",country:"Türkiye",league:"Süper Lig"}]);
 assert.ok(groupedHtml.indexOf("Türkiye · Süper Lig")<groupedHtml.indexOf("İngiltere · Championship"));
 assert.ok(groupedHtml.indexOf("early-home-a")<groupedHtml.indexOf("early-home-b")&&groupedHtml.indexOf("early-home-b")<groupedHtml.indexOf("late-home"));
+const leagueNameGroups=sortingContext.renderLeagueGroups([
+{id:"league-a",date:"2026-12-02T09:00:00Z",country:"Türkiye",leagueName:"Süper Lig",league:"Genel",leagueSlug:"tur.1"},
+{id:"league-b",date:"2026-12-02T10:00:00Z",country:"Türkiye",leagueName:"1. Lig",league:"Genel",leagueSlug:"tur.2"}]);
+assert.ok(leagueNameGroups.includes("Türkiye · Süper Lig")&&leagueNameGroups.includes("Türkiye · 1. Lig"),"Lig başlıkları maçın açık lig metadata alanından ayrı ayrı oluşturulmalı.");
 for (const view of ["systemStatus","bot","coupons","dataPool"]) assert.ok(html.includes("data-view=\"" + view + "\""), "Ana sekme eksik: " + view);
 assert.equal([...html.matchAll(/data-view="([^"]+)"/g)].map(match=>match[1]).join(","), "systemStatus,bot,coupons,dataPool", "Ana sekmeler istenen sırada olmalı.");
 assert.ok(navigationSource.includes("CANLI MAÇLAR · MAÇKOLİK"), "Maçkolik canlı maç bölümü bulunmalı.");
