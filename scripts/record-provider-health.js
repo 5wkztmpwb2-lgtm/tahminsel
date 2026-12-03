@@ -52,7 +52,7 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
     const fetchedAt = Date.parse(meta.fetchedAt || meta.checkedAt || "");
     const ageMinutes = Number.isFinite(fetchedAt)
       ? Math.round((now.getTime() - fetchedAt) / 60000) : null;
-    const fresh = ageMinutes !== null && ageMinutes >= -5 && ageMinutes <= 120;
+    const fresh = ageMinutes !== null && ageMinutes >= -5 && ageMinutes <= 45;
     let status = "unknown";
     if (stepOutcome === "success") {
       status = fresh && (counts.matches > 0 && counts.markets > 0 && counts.outcomes > 0 || expectedMatches === 0)
