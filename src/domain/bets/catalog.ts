@@ -255,8 +255,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"first-half-corners-odd-even",family:"odd_even",labelTr:"İlk Yarı Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"second-half-corners-odd-even",family:"odd_even",labelTr:"İkinci Yarı Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"home-team-corners-odd-even",family:"odd_even",labelTr:"Ev Sahibi Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
- {id:"away-team-corners-odd-even",family:"odd_even",labelTr:"Deplasman Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])}
-
+ {id:"away-team-corners-odd-even",family:"odd_even",labelTr:"Deplasman Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"player-both-halves-goal",family:"player",labelTr:"Oyuncu Her İki Yarıda da Gol Atar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
  {id:"player-hat-trick",family:"player",labelTr:"Oyuncu Hat-Trick Yapar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
  {id:"player-goal-and-team-win",family:"player",labelTr:"Oyuncu Gol Atar ve Takımı Kazanır",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
