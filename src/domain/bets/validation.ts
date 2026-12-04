@@ -49,10 +49,26 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   if (!mapping.rawMarketName.trim() || !mapping.rawSelectionName.trim()) {
     return { ready: false, reason: "Raw source market and selection labels are required" };
   }
-  const market = catalog.find((item) => item && item.id === mapping.marketId);
-  if (!market || !Array.isArray(market.selections)) return { ready: false, reason: "Canonical market does not exist or is malformed" };
-  const selection = market.selections.find((item: CanonicalMarket["selections"][number]) => item && item.id === mapping.selectionId);
-  if (!selection || !isEvidenceList(selection.evidence)) return { ready: false, reason: "Canonical selection does not exist or is malformed" };
+  const matchingMarkets = catalog.filter((item) =>
+    typeof item === "object" && item !== null && item.id === mapping.marketId
+  );
+  if (matchingMarkets.length !== 1) {
+    return { ready: false, reason: matchingMarkets.length === 0
+      ? "Canonical market does not exist or is malformed"
+      : "Canonical market ID is ambiguous" };
+  }
+  const market = matchingMarkets[0]!;
+  if (!Array.isArray(market.selections)) return { ready: false, reason: "Canonical market does not exist or is malformed" };
+  const matchingSelections = market.selections.filter((item) =>
+    typeof item === "object" && item !== null && item.id === mapping.selectionId
+  );
+  if (matchingSelections.length !== 1) {
+    return { ready: false, reason: matchingSelections.length === 0
+      ? "Canonical selection does not exist or is malformed"
+      : "Canonical selection ID is ambiguous" };
+  }
+  const selection = matchingSelections[0]!;
+  if (!isEvidenceList(selection.evidence)) return { ready: false, reason: "Canonical selection does not exist or is malformed" };
   if (mapping.verification !== "verified" || market.verification !== "verified" || selection.verification !== "verified") {
     return { ready: false, reason: "Mapping, market, and selection must all be verified" };
   }
