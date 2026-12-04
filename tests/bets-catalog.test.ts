@@ -23,6 +23,10 @@ describe("canonical betting vocabulary",()=>{
   expect(hasVerifiedCatalogEvidence(hft,"bilyoner")).toBe(true);
   expect(hasVerifiedCatalogEvidence(hft,"nesine")).toBe(true);
  });
+ it("keeps composite line markets complete instead of flattening their outcomes",()=>{
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-and-total-goals")?.selections.map(x=>x.id)).toEqual(["1-under","X-under","2-under","1-over","X-over","2-over"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")?.selections.map(x=>x.id)).toEqual(["under-yes","over-yes","under-no","over-no"]);
+ });
  it("declares European half-line policy for verified total goals Alt/Üst",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under");
   expect(market).toMatchObject({verification:"verified",linePolicy:"european_half"});
@@ -79,7 +83,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market).toBeDefined();
    expect(market?.verification).toBe("unverified");
   }
-  for(const id of ["handicap-match-result","match-result-and-total-goals","match-result-and-btts","total-goals-over-under-and-btts","first-corner-team","next-goal-team","first-goal-player","last-goal-player"]){
+  for(const id of ["handicap-match-result","match-result-and-btts","first-corner-team","next-goal-team","first-goal-player","last-goal-player"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.selections).toEqual([]);
   }
  });
