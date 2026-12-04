@@ -103,7 +103,7 @@ export function settleSecondHalfFoulsWonOverUnder(s:FoulsWonSnapshot,line:number
 
 export interface OffsideCountSnapshot {firstHalf:number;fullTime:number}
 function validOffsideSnapshot(s:OffsideCountSnapshot):boolean {
- return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+ return !!s&&typeof s==="object"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
 }
 /** Full-time offside markets use the complete match count. */
 export function settleFullTimeOffsidesOverUnder(s:OffsideCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
