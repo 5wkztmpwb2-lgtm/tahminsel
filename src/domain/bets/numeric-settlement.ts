@@ -127,13 +127,17 @@ export type CardMarketPeriod=CardPeriod|"full_time";
 export interface CardEvent {id:string;type:CardEventType;period:CardPeriod;isPlayingParticipant:boolean;occurredDuringMarketPeriod:boolean;afterFinalWhistle:boolean}
 export interface CardPointPolicy {yellow:number;directRed:number;secondYellowRed:number}
 function validCardEventList(events:readonly CardEvent[]):boolean {
- return Array.isArray(events)&&events.every(event=>
-  !!event&&typeof event==="object"&&typeof event.id==="string"&&event.id.length>0&&
-  (event.type==="yellow"||event.type==="direct_red"||event.type==="second_yellow_red")&&
-  (event.period==="first_half"||event.period==="second_half")&&
-  typeof event.isPlayingParticipant==="boolean"&&typeof event.occurredDuringMarketPeriod==="boolean"&&
-  typeof event.afterFinalWhistle==="boolean"
- );
+ if(!Array.isArray(events))return false;
+ const ids=new Set<string>();
+ return events.every(event=>{
+  if(!event||typeof event!=="object"||typeof event.id!=="string"||event.id.length===0||ids.has(event.id)||
+   !(event.type==="yellow"||event.type==="direct_red"||event.type==="second_yellow_red")||
+   !(event.period==="first_half"||event.period==="second_half")||
+   typeof event.isPlayingParticipant!=="boolean"||typeof event.occurredDuringMarketPeriod!=="boolean"||
+   typeof event.afterFinalWhistle!=="boolean")return false;
+  ids.add(event.id);
+  return true;
+ });
 }
 function eligibleCardEvents(events:readonly CardEvent[],period?:CardMarketPeriod):CardEvent[] {
  const ids=new Set<string>();
