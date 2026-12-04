@@ -178,7 +178,7 @@ export type CatalogAuditIssueCode =
   | "invalid_market_identity" | "duplicate_market_id" | "invalid_market_verification"
   | "verified_market_missing_evidence" | "verified_market_missing_selections"
   | "duplicate_selection_id" | "invalid_selection_identity" | "invalid_selection_verification"
-  | "verified_selection_missing_evidence" | "invalid_line_policy" | "invalid_official_evidence";
+  | "verified_selection_missing_evidence" | "invalid_line_policy" | "invalid_settlement_policy" | "invalid_official_evidence";
 
 export interface CatalogAuditIssue {
   code: CatalogAuditIssueCode;
@@ -216,7 +216,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
       issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
     }
-    if (market.linePolicy !== undefined && market.linePolicy !== "european_half") {
+    if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {\n      issues.push({ code: "invalid_settlement_policy", marketId, message: "Market settlement policy is unsupported" });\n    }\n    if (market.linePolicy !== undefined && market.linePolicy !== "european_half") {
       issues.push({ code: "invalid_line_policy", marketId, message: "Market line policy is unsupported" });
     }
     if (market.verification === "verified") {
