@@ -59,5 +59,6 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"var-review",family:"var",labelTr:"VAR Monitör İncelemesi (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"goal-method",family:"goal_method",labelTr:"Golün Atılış Şekli (kaynak seçenekleri dinamik)",verification:"unverified",selections:[]},
  {id:"corner-odd-even",family:"odd_even",labelTr:"Korner Tek/Çift",verification:"unverified",selections:[]},
- {id:"first-half-score-odd-even",family:"odd_even",labelTr:"İlk Yarı Skoru Tek/Çift",verification:"unverified",selections:[]}
+ {id:"first-half-score-odd-even",family:"odd_even",labelTr:"İlk Yarı Toplam Gol Tek/Çift",verification:"unverified",selections:[]},
+ {id:"total-goals-odd-even",family:"odd_even",labelTr:"Maç Geneli Toplam Gol Tek/Çift",verification:"unverified",selections:[]}
 ];
