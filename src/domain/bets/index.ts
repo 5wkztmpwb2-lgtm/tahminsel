@@ -40,3 +40,4 @@ export * from "./player-market-time-window.js";
 export * from "./player-market-assessment.js";
 export * from "./player-stat-reconciliation.js";
 export * from "./bsd-player-stat-adapter.js";
+export * from "./player-observation-reconciliation.js";
