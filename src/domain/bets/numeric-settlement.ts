@@ -13,6 +13,44 @@ export function settleEuropeanOverUnder(actual:number,line:number,side:OverUnder
 
 
 export interface CornerCountSnapshot {metric:"corners";firstHalf:number;fullTime:number}
+export interface CornerTeamSnapshot {metric:"corners";home:number;away:number}
+function validCornerTeamSnapshot(s:CornerTeamSnapshot):boolean {
+ return !!s&&typeof s==="object"&&s.metric==="corners"&&Number.isInteger(s.home)&&s.home>=0&&Number.isInteger(s.away)&&s.away>=0;
+}
+export function settleMostCornersTeam(s:CornerTeamSnapshot):{status:"settled";winningSelectionId:"1"|"X"|"2"}|{status:"invalid";reason:string} {
+ if(!validCornerTeamSnapshot(s))return {status:"invalid",reason:"Invalid home/away corner snapshot"};
+ return {status:"settled",winningSelectionId:s.home===s.away?"X":s.home>s.away?"1":"2"};
+}
+export interface CornerEvent {
+ id:string;
+ team:"home"|"away";
+ period:"first_half"|"second_half";
+ matchMinute:number;
+ sequence:number;
+ occurredDuringMarketPeriod:boolean;
+ afterFinalWhistle:boolean;
+}
+function validCornerEvents(events:readonly CornerEvent[]):boolean {
+ if(!Array.isArray(events))return false;
+ const ids=new Set<string>();
+ const sequences=new Set<number>();
+ return events.every(event=>{
+  if(!event||typeof event!=="object"||typeof event.id!=="string"||event.id.length===0||ids.has(event.id)||
+   !(event.team==="home"||event.team==="away")||
+   !(event.period==="first_half"||event.period==="second_half")||
+   !Number.isInteger(event.matchMinute)||event.matchMinute<0||
+   !Number.isInteger(event.sequence)||event.sequence<0||sequences.has(event.sequence)||
+   typeof event.occurredDuringMarketPeriod!=="boolean"||typeof event.afterFinalWhistle!=="boolean")return false;
+  ids.add(event.id);sequences.add(event.sequence);return true;
+ });
+}
+export function settleFirstCornerTeam(events:readonly CornerEvent[]):{status:"settled";winningSelectionId:"1"|"2"|"none"}|{status:"invalid";reason:string} {
+ if(!validCornerEvents(events))return {status:"invalid",reason:"Invalid or incomplete corner event chronology"};
+ const eligible=events.filter(event=>event.occurredDuringMarketPeriod&&!event.afterFinalWhistle);
+ if(eligible.length===0)return {status:"settled",winningSelectionId:"none"};
+ const first=[...eligible].sort((a,b)=>a.matchMinute-b.matchMinute||a.sequence-b.sequence)[0]!;
+ return {status:"settled",winningSelectionId:first.team==="home"?"1":"2"};
+}
 function validCornerSnapshot(s:CornerCountSnapshot):boolean {
  return !!s&&typeof s==="object"&&s.metric==="corners"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
 }
