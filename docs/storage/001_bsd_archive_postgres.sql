@@ -6,6 +6,8 @@ CREATE TABLE IF NOT EXISTS bsd_archive_events (
   record_key TEXT PRIMARY KEY,
   source_id TEXT NOT NULL CHECK (source_id = 'bsd'),
   source_event_id BIGINT NOT NULL CHECK (source_event_id > 0),
+  league_id BIGINT CHECK (league_id > 0),
+  season_id BIGINT CHECK (season_id > 0),
   schema_version INTEGER NOT NULL CHECK (schema_version = 1),
   fetched_at TIMESTAMPTZ NOT NULL,
   match_status TEXT,
