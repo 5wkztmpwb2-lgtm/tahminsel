@@ -19,8 +19,8 @@ describe("production bookmaker mapping registry", () => {
     expect(readiness.find(row=>row.bookmaker==="nesine" && row.marketId==="goal-method")).toMatchObject({catalogVerified:true,status:"missing"});
   });
   it("reports verified market definitions separately from missing raw source mappings", () => {
-    const readiness = getProductionMarketMappingReadiness(["iddaa", "bilyoner"]);
-    for (const bookmaker of ["iddaa", "bilyoner"] as const) {
+    const readiness = getProductionMarketMappingReadiness(["nesine", "iddaa", "bilyoner"]);
+    for (const bookmaker of ["nesine", "iddaa", "bilyoner"] as const) {
       expect(readiness.find((row) =>
         row.bookmaker === bookmaker && row.marketId === "half-time-full-time",
       )).toMatchObject({ catalogVerified: true, status: "missing" });
