@@ -172,3 +172,89 @@ export function hasVerifiedCatalogEvidence(
     );
   });
 }
+
+
+export type CatalogAuditIssueCode =
+  | "invalid_market_identity" | "duplicate_market_id" | "invalid_market_verification"
+  | "verified_market_missing_evidence" | "verified_market_missing_selections"
+  | "duplicate_selection_id" | "invalid_selection_identity" | "invalid_selection_verification"
+  | "verified_selection_missing_evidence" | "invalid_line_policy" | "invalid_official_evidence";
+
+export interface CatalogAuditIssue {
+  code: CatalogAuditIssueCode;
+  marketId?: string;
+  selectionId?: string;
+  message: string;
+}
+
+function isVerifiedOfficialEvidenceList(value: unknown): value is EvidenceRecord[] {
+  return Array.isArray(value) && value.length > 0 && value.every((item) =>
+    isEvidenceRecord(item) &&
+    isOfficialBookmakerUrl(item.bookmaker, item.sourceUrl) &&
+    isIsoTimestamp(item.checkedAt),
+  );
+}
+
+/** Whole-catalog structural and evidence audit; this does not activate provider mappings. */
+export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[]): CatalogAuditIssue[] {
+  if (!Array.isArray(catalog)) return [{ code: "invalid_market_identity", message: "Catalog must be an array" }];
+  const counts = new Map<string, number>();
+  for (const market of catalog) {
+    if (typeof market === "object" && market !== null && typeof market.id === "string" && market.id.trim()) {
+      counts.set(market.id, (counts.get(market.id) ?? 0) + 1);
+    }
+  }
+  const issues: CatalogAuditIssue[] = [];
+  for (const market of catalog) {
+    if (typeof market !== "object" || market === null || typeof market.id !== "string" ||
+        !market.id.trim() || typeof market.labelTr !== "string" || !market.labelTr.trim()) {
+      issues.push({ code: "invalid_market_identity", message: "Market ID and Turkish label are required" });
+      continue;
+    }
+    const marketId = market.id;
+    if ((counts.get(marketId) ?? 0) > 1) issues.push({ code: "duplicate_market_id", marketId, message: "Canonical market ID is duplicated" });
+    if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
+      issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
+    }
+    if (market.linePolicy !== undefined && market.linePolicy !== "european_half") {
+      issues.push({ code: "invalid_line_policy", marketId, message: "Market line policy is unsupported" });
+    }
+    if (market.verification === "verified") {
+      if (!isVerifiedOfficialEvidenceList(market.evidence)) {
+        issues.push({ code: "verified_market_missing_evidence", marketId, message: "Verified market requires valid official market evidence" });
+      }
+      if (!Array.isArray(market.selections) || market.selections.length === 0) {
+        issues.push({ code: "verified_market_missing_selections", marketId, message: "Verified market requires at least one canonical selection" });
+        continue;
+      }
+    }
+    if (!Array.isArray(market.selections)) continue;
+    const selectionCounts = new Map<string, number>();
+    for (const selection of market.selections) {
+      if (typeof selection === "object" && selection !== null && typeof selection.id === "string" && selection.id.trim()) {
+        selectionCounts.set(selection.id, (selectionCounts.get(selection.id) ?? 0) + 1);
+      }
+    }
+    for (const selection of market.selections) {
+      if (typeof selection !== "object" || selection === null || typeof selection.id !== "string" ||
+          !selection.id.trim() || typeof selection.labelTr !== "string" || !selection.labelTr.trim()) {
+        issues.push({ code: "invalid_selection_identity", marketId, message: "Selection ID and Turkish label are required" });
+        continue;
+      }
+      const selectionId = selection.id;
+      if ((selectionCounts.get(selectionId) ?? 0) > 1) {
+        issues.push({ code: "duplicate_selection_id", marketId, selectionId, message: "Canonical selection ID is duplicated within its market" });
+      }
+      if (!["unverified", "verified", "conflicted"].includes(selection.verification)) {
+        issues.push({ code: "invalid_selection_verification", marketId, selectionId, message: "Selection verification status is invalid" });
+      }
+      if (market.verification === "verified" && selection.verification !== "verified") {
+        issues.push({ code: "invalid_selection_verification", marketId, selectionId, message: "Verified market cannot contain an unverified or conflicted selection" });
+      }
+      if (market.verification === "verified" && !isVerifiedOfficialEvidenceList(selection.evidence)) {
+        issues.push({ code: "verified_selection_missing_evidence", marketId, selectionId, message: "Verified selection requires valid official selection evidence" });
+      }
+    }
+  }
+  return issues;
+}
