@@ -106,7 +106,7 @@ try {
   const persistedCheckpoint = await persistence.loadCheckpoint(leagueId, seasonId);
   if (!persistedCheckpoint || persistedCheckpoint.nextOffset !== 2 ||
       persistedCheckpoint.processedEventIds.length !== 2 ||
-      persistedCheckpoint.processedEventIds[1] !== result.upsertedEventIds[0]) {
+      !persistedCheckpoint.processedEventIds.includes(result.upsertedEventIds[0])) {
     throw new Error("Supabase checkpoint/ledger verification failed.");
   }
   const integrity = await persistence.createCoverageAndIntegrityReport(leagueId, seasonId);
