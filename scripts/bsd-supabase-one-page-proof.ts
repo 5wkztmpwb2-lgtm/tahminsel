@@ -9,6 +9,7 @@ const databaseUrl = process.env.DATABASE_URL?.trim();
 const token = process.env.BSD_API_KEY?.trim();
 if (!databaseUrl || !token) throw new Error("DATABASE_URL and BSD_API_KEY must be configured as Actions secrets.");
 
+// This run is deliberately capped at one historical event.
 const leagueId = 3;
 const seasonId = 290;
 const pageSize = 1;
