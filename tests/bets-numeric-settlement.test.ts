@@ -9,7 +9,7 @@ describe("European over/under settlement",()=>{
 });
 
 describe("period-specific corner over/under settlement",()=>{
- const s={firstHalf:4,fullTime:7};
+ const s={metric:"corners" as const,firstHalf:4,fullTime:7};
  it("keeps first-half, second-half and full-time corner counts separate",()=>{
   expect(settleFirstHalfCornersOverUnder(s,3.5,"over")).toEqual({status:"settled",outcome:"win"});
   expect(settleSecondHalfCornersOverUnder(s,2.5,"over")).toEqual({status:"settled",outcome:"win"});
@@ -18,9 +18,9 @@ describe("period-specific corner over/under settlement",()=>{
   expect(settleFullTimeCornersOverUnder(s,7.5,"under")).toEqual({status:"settled",outcome:"win"});
  });
  it("rejects negative, fractional or inconsistent corner counts",()=>{
-  expect(settleFirstHalfCornersOverUnder({firstHalf:-1,fullTime:2},0.5,"over").status).toBe("invalid");
-  expect(settleSecondHalfCornersOverUnder({firstHalf:2.5,fullTime:4},0.5,"over").status).toBe("invalid");
-  expect(settleFullTimeCornersOverUnder({firstHalf:5,fullTime:4},0.5,"over").status).toBe("invalid");
+  expect(settleFirstHalfCornersOverUnder({metric:"corners",firstHalf:-1,fullTime:2},0.5,"over").status).toBe("invalid");
+  expect(settleSecondHalfCornersOverUnder({metric:"corners",firstHalf:2.5,fullTime:4},0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeCornersOverUnder({metric:"corners",firstHalf:5,fullTime:4},0.5,"over").status).toBe("invalid");
  });
 });
 
