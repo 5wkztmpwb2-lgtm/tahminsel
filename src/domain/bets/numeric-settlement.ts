@@ -4,7 +4,8 @@ export type BinarySettlement={status:"settled";outcome:"win"|"loss"}|{status:"in
 /** European half-goal lines only: integer event totals cannot push on x.5 lines. */
 export function settleEuropeanOverUnder(actual:number,line:number,side:OverUnderSide):BinarySettlement {
  if(!Number.isInteger(actual)||actual<0)return {status:"invalid",reason:"Actual total must be a non-negative integer"};
- if(!Number.isFinite(line)||!Number.isInteger(line*2)||line*2%2===0)return {status:"invalid",reason:"Only European half-point lines ending in .5 are supported"};
+ if(!Number.isFinite(line)||line<0||!Number.isInteger(line*2)||line*2%2===0)return {status:"invalid",reason:"Only non-negative European half-point lines ending in .5 are supported"};
+ if(side!=="over"&&side!=="under")return {status:"invalid",reason:"Unknown over/under side"};
  const over=actual>line;
  const win=side==="over"?over:!over;
  return {status:"settled",outcome:win?"win":"loss"};
