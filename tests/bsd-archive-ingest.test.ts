@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ingestBsdArchivePage } from "../src/domain/bets/bsd-archive-ingest.js";
 import { createBsdArchiveCheckpoint } from "../src/domain/bets/bsd-archive-checkpoint.js";
+import { BsdApiError } from "../src/domain/bets/bsd-api-client.js";
 
 describe("BSD archive ingestion", () => {
   it("fetches only available sections and commits events before the checkpoint", async () => {
@@ -54,7 +55,65 @@ describe("BSD archive ingestion", () => {
     expect(requests).not.toContain("/events/77/heatmaps/");
   });
 
-  it("does not persist a page when an available section cannot be fetched", async () => {
+  it("commits available sections and records a failed optional section for later repair", async () => {
+    const checkpoint = createBsdArchiveCheckpoint({
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 1, pageSize: 1
+    });
+    let savedRecord: import("../src/domain/bets/bsd-archive-record.js").BsdArchivedEventRecord | undefined;
+    const api = {
+      async get<T>(path: string) {
+        const values: Record<string, unknown> = {
+          "/events/?league_id=4&season_id=2026&status=finished&limit=1&offset=0": { count: 1, results: [{ id: 88 }] },
+          "/events/88/": { id: 88, status: "finished" },
+          "/events/88/availability/": {
+            event_id: 88, status: "finished",
+            available: { stats: true, incidents: true, odds: true, lineups: false, shotmap: false, player_stats: false, heatmaps: false }
+          },
+          "/events/88/stats/": { home: { shots: 7 } },
+          "/events/88/incidents/": { incidents: [] }
+        };
+        if (path === "/events/88/odds/") throw new Error("temporary upstream outage");
+        if (!(path in values)) throw new Error(`Unexpected request: ${path}`);
+        return { data: values[path] as T, rateLimit: null, rateLimitPolicy: null };
+      }
+    };
+    const result = await ingestBsdArchivePage(checkpoint, api, {
+      async upsertEvent(record) { savedRecord = record; },
+      async saveCheckpoint() {}
+    }, { maxEvents: 1, maxApiRequests: 10 });
+    expect(result.checkpoint.status).toBe("complete");
+    expect(savedRecord?.sections.stats).toEqual({ home: { shots: 7 } });
+    expect(savedRecord?.sections.incidents).toEqual({ incidents: [] });
+    expect(savedRecord?.sectionFetchStatus.odds).toEqual({ state: "failed", reason: "provider_request_failed" });
+    expect(savedRecord?.sectionFetchStatus.lineups).toEqual({ state: "unavailable" });
+    expect(savedRecord?.sectionFetchStatus.heatmaps).toEqual({ state: "unavailable" });
+  });
+
+  it("does not swallow HTTP 429 while fetching an optional section", async () => {
+    const checkpoint = createBsdArchiveCheckpoint({
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 1, pageSize: 1
+    });
+    let writes = 0;
+    const api = {
+      async get<T>(path: string) {
+        if (path === "/events/89/odds/") throw new BsdApiError("rate limited", 429, 60, null);
+        const values: Record<string, unknown> = {
+          "/events/?league_id=4&season_id=2026&status=finished&limit=1&offset=0": { count: 1, results: [{ id: 89 }] },
+          "/events/89/": { id: 89, status: "finished" },
+          "/events/89/availability/": { event_id: 89, status: "finished", available: { odds: true } }
+        };
+        if (!(path in values)) throw new Error(`Unexpected request: ${path}`);
+        return { data: values[path] as T, rateLimit: null, rateLimitPolicy: null };
+      }
+    };
+    await expect(ingestBsdArchivePage(checkpoint, api, {
+      async upsertEvent() { writes++; }, async saveCheckpoint() { writes++; }
+    }, { maxEvents: 1, maxApiRequests: 10 })).rejects.toThrow("rate limited");
+    expect(writes).toBe(0);
+    expect(checkpoint.nextOffset).toBe(0);
+  });
+
+  it("does not persist a page when an available section cannot be fetched", async () =>
     const checkpoint = createBsdArchiveCheckpoint({
       leagueId: 4, seasonId: 2026, expectedFinishedCount: 1, pageSize: 1
     });
