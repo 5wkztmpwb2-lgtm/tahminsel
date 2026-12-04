@@ -32,6 +32,12 @@ export function normalizeSecondHalfResultSelection(bookmaker:Bookmaker,raw:strin
  const result=normalizeMatchResultSelection(bookmaker,raw);
  return result.status==="matched"?{...result,marketId:"second-half-result"}:result;
 }
+/** Draw-no-bet has only home and away selections; a draw is a refund, not an outcome. */
+export function normalizeDrawNoBetSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
+ const result=normalizeMatchResultSelection(bookmaker,raw);
+ if(result.status!=="matched" || (result.selectionId!=="1" && result.selectionId!=="2"))return {status:"unknown",reason:"Draw-no-bet accepts only home or away selections"};
+ return {...result,marketId:"draw-no-bet"};
+}
 /** Syntactic double-chance parser. Draw aliases 0 and X share canonical selection IDs. */
 export function normalizeDoubleChanceSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
@@ -41,6 +47,11 @@ export function normalizeDoubleChanceSelection(bookmaker:Bookmaker,raw:string):M
  const aliases:Record<string,string>={"1X":"1x","10":"1x","X2":"x2","02":"x2","12":"12"};
  const selectionId=aliases[key];
  return selectionId?{status:"matched",marketId:"double-chance",selectionId}:{status:"unknown",reason:"Unrecognized double-chance selection: "+raw};
+}
+/** First-half double chance is a separate market identity from full-time double chance. */
+export function normalizeFirstHalfDoubleChanceSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
+ const result=normalizeDoubleChanceSelection(bookmaker,raw);
+ return result.status==="matched"?{...result,marketId:"first-half-double-chance"}:result;
 }
 /** Syntactic HFT parser. Zero-draw aliases are enabled only for operators whose official rules publish 0 for a draw. */
 export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
