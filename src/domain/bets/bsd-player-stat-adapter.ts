@@ -58,7 +58,7 @@ function readOwnPath(value: unknown, path: string): unknown {
  */
 export function normalizeBsdPlayerStats(
   context: { sourceId: string; matchId: string; fetchedAt: string },
-  payload: unknown,
+  rows: readonly unknown[],
   mappings: readonly BsdPlayerStatMapping[]
 ): BsdPlayerStatNormalization {
   if (!context || !context.sourceId?.trim() || !context.matchId?.trim() ||
@@ -78,18 +78,14 @@ export function normalizeBsdPlayerStats(
       reason: "Every BSD player metric mapping requires verified field documentation and schema version"
     };
   }
-  if (!payload || typeof payload !== "object" ||
-      !Number.isInteger((payload as Record<string, unknown>).event_id) ||
-      String((payload as Record<string, unknown>).event_id) !== context.matchId ||
-      !Array.isArray((payload as Record<string, unknown>).players)) {
+  if (!Array.isArray(rows)) {
     return {
       status: "blocked",
       cause: "invalid_payload",
-      reason: "BSD player-stats event identity or player rows are invalid"
+      reason: "BSD player-stat rows must be supplied as an array from the verified event response"
     };
   }
 
-  const rows = (payload as { players: unknown[] }).players;
   const seenPlayers = new Set<number>();
   const observations: BsdPlayerStatObservation[] = [];
   for (const raw of rows) {
