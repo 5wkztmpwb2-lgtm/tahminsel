@@ -51,7 +51,7 @@ export async function fetchBsdCollectionPages<T>(
   }
 
   const results: T[] = [];
-  let totalCount = 0;
+  let totalCount: number | null = null;
   let pagesFetched = 0;
   let nextOffset: number | null = startOffset;
   let lastRateLimit: string | null = null;
@@ -68,6 +68,9 @@ export async function fetchBsdCollectionPages<T>(
       throw new Error("BSD list response must contain a valid count and results array");
     }
     if (page.results.length > pageSize) throw new Error("BSD returned more results than requested");
+    if (totalCount !== null && totalCount !== page.count) {
+      throw new Error("BSD collection count changed during pagination; restart the scan");
+    }
     totalCount = page.count;
     results.push(...page.results);
     pagesFetched += 1;
@@ -75,12 +78,15 @@ export async function fetchBsdCollectionPages<T>(
     rateLimitPolicy = response.rateLimitPolicy;
 
     const candidate = nextOffset + page.results.length;
-    nextOffset = page.results.length === 0 || candidate >= totalCount ? null : candidate;
+    if (page.results.length === 0 && candidate < totalCount) {
+      throw new Error("BSD returned an empty page before the reported collection end");
+    }
+    nextOffset = candidate >= totalCount ? null : candidate;
   }
 
   return {
     results,
-    totalCount,
+    totalCount: totalCount ?? 0,
     pagesFetched,
     nextOffset,
     truncated: nextOffset !== null,
