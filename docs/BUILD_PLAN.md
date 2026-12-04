@@ -41,7 +41,9 @@
 - [x] Optional section failures are isolated and persisted as explicit `failed` status while successful sections and the page checkpoint commit.
 - [x] Add a bounded repair worker that selects archived events with failed sections and retries only those sections under the shared quota guard; page checkpoints are untouched.
 - [x] Stop the repair worker globally after a provider zero-quota response; persist successful section repairs before propagating quota reservation failures or HTTP 429.
+- [x] Run archive section repair and shared quota-ledger integration tests against an ephemeral PostgreSQL 16 service in CI.
 - [ ] Schedule the repair worker in production and verify a live PostgreSQL repair cycle, including provider 429 handling.
+- [ ] Keep repair execution single-worker until a database-level claim/lease mechanism is implemented; serialize any future scheduled runs.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
 - [x] Concurrent checkpoint initialization uses insert-if-absent and reloads the authoritative row.
