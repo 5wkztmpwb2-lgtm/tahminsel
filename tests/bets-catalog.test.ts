@@ -7,6 +7,10 @@ describe("canonical betting vocabulary",()=>{
   const families=new Set(INITIAL_MARKET_CATALOG.map(x=>x.family));
   for(const family of ["match_result","half_time_full_time","half_result_and_btts","both_teams_to_score","goals","half_goals","other_score","corners","cards","offsides","shots","throw_ins","fouls","passes","possession","goalkeeper_saves","var","goal_method","odd_even","team_stats"]) expect(families.has(family as never)).toBe(true);
  });
+ it("defines separate home and away team both-halves scoring markets",()=>{
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="home-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="away-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
+ });
  it("preserves four distinct first-half and second-half BTTS outcomes",()=>expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-second-half-btts-combination")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]));
  it("does not claim unverified markets are verified",()=>{for(const m of INITIAL_MARKET_CATALOG){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");}});
  it("uses the six defined first-half result + BTTS outcomes without an unresolved duplicate",()=>{
