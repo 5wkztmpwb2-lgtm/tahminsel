@@ -57,6 +57,19 @@ function parseCheckpoint(row: BsdPostgresCheckpointRow): BsdArchiveCheckpoint {
   return checkpoint;
 }
 
+function checkpointEventInsertSql(leagueId: number, seasonId: number, eventIds: number[]): string {
+  if (!Number.isSafeInteger(leagueId) || leagueId <= 0 ||
+      !Number.isSafeInteger(seasonId) || seasonId <= 0 ||
+      eventIds.some(id => !Number.isSafeInteger(id) || id <= 0)) {
+    throw new Error("BSD checkpoint event ledger IDs must be positive safe integers");
+  }
+  const tuples = eventIds.map(eventId => `('bsd', ${leagueId}, ${seasonId}, ${eventId})`);
+  return `INSERT INTO bsd_archive_checkpoint_events (source_id, league_id, season_id, event_id)
+    VALUES ${tuples.join(", ")}
+    ON CONFLICT (source_id, league_id, season_id, event_id) DO NOTHING
+    RETURNING event_id`;
+}
+
 function eventIdsFrom(result: unknown): number[] {
   const rows = rowsFrom<{ event_id: number | string }>(result);
   const ids = rows.map(row => Number(row.event_id));
@@ -339,11 +352,7 @@ export function createPostgresBsdArchivePersistence(
       await executor.transaction(async target => {
         for (const eventId of checkpoint.processedEventIds) {
           const inserted = await target.query(
-            `INSERT INTO bsd_archive_checkpoint_events (source_id, league_id, season_id, event_id)
-            VALUES ($1, $2, $3, $4)
-            ON CONFLICT (source_id, league_id, season_id, event_id) DO NOTHING
-            RETURNING event_id`,
-            [checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId, eventId]
+            checkpointEventInsertSql(checkpoint.leagueId, checkpoint.seasonId, [eventId])
           );
           if (rowsFrom<{ event_id: number | string }>(inserted).length !== 1) {
             throw new Error("BSD checkpoint event ledger contains a duplicate event ID");
@@ -375,18 +384,12 @@ export function createPostgresBsdArchivePersistence(
       const writePage = async (target: BsdPostgresExecutor) => {
         for (const record of records) await upsertEvent(target, record);
         if (records.length > 0) {
-          const values: unknown[] = [];
-          const tuples = records.map((record, index) => {
-            const base = index * 4;
-            values.push(checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId, record.sourceEventId);
-            return `(${base + 1}, ${base + 2}, ${base + 3}, ${base + 4})`;
-          });
           const ledgerResult = await target.query(
-            `INSERT INTO bsd_archive_checkpoint_events (source_id, league_id, season_id, event_id)
-            VALUES ${tuples.join(", ")}
-            ON CONFLICT (source_id, league_id, season_id, event_id) DO NOTHING
-            RETURNING event_id`,
-            values
+            checkpointEventInsertSql(
+              checkpoint.leagueId,
+              checkpoint.seasonId,
+              records.map(record => record.sourceEventId)
+            )
           );
           if (rowsFrom<{ event_id: number | string }>(ledgerResult).length !== records.length) {
             throw new Error("BSD archive page contains an event already committed in this league-season");
