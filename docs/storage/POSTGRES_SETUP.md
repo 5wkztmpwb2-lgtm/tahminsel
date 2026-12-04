@@ -32,6 +32,6 @@ The repository contains the schema, persistence adapter, node-postgres Pool adap
 
 ## Shared BSD API quota protection
 
-Every worker sharing the BSD token must use `createPostgresBsdApiQuotaGuard` with the same PostgreSQL executor and `quotaWindowKey`, and pass it as `quotaGuard`. Reservations occur before each request and are not refunded after failures. Provider remaining-quota headers reconcile into the shared ledger, so concurrent workers reserve from one atomic counter.
+Every worker sharing the BSD token must use `createPostgresBsdApiQuotaGuard` with the same PostgreSQL executor and `quotaWindowKey`, and pass it as `quotaGuard`. Reservations occur before each request and are not refunded after failures. Provider remaining-quota headers reconcile into the shared ledger, so concurrent workers reserve from one atomic counter. The same atomic reservation schedules request starts at no more than 25 per second across workers.
 
 The runtime must supply a stable `quotaWindowKey` for the provider's actual quota window and rotate it only after provider reset. Do not assume UTC midnight unless BSD documents that boundary. A new ledger cannot know quota consumed by external clients until a provider remaining-quota header is observed; make one controlled bootstrap request and persist its header before parallel workers start. Without that header, the ledger enforces its own cap but cannot detect external usage.
