@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
-  getBsdStatMappingCandidate,
   normalizeStatProviderSnapshot,
   type StatProviderMapping
 } from "../src/domain/bets/stat-provider-adapter.js";
+import { getBsdStatMappingCandidate } from "../src/domain/bets/stat-provider-catalog.js";
 
 const mapping: StatProviderMapping = {
   providerId: "sofascore",
