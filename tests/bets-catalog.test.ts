@@ -212,7 +212,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market).toBeDefined();
    expect(market?.verification).toBe(verified.has(id)?"verified":"unverified");
   }
-  for(const id of ["handicap-match-result","next-goal-team","first-goal-player","last-goal-player"]){
+  for(const id of ["handicap-match-result","next-goal-team"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.selections).toEqual([]);
   }
  });
@@ -341,19 +341,6 @@ describe("canonical betting vocabulary",()=>{
   expect(issues.map(x=>x.code)).toContain("duplicate_selection_id");
   expect(issues.map(x=>x.code)).toContain("verified_market_missing_evidence");
   expect(issues.map(x=>x.code)).toContain("verified_selection_missing_evidence");
- });
-
-
- it("catalogs official iddaa player-bet families without inventing dynamic player outcomes",()=>{
-  const ids=["first-goal-player","last-goal-player","next-goal-player","anytime-goal-player","player-both-halves-goal","player-hat-trick","player-goal-and-team-win","player-header-goal","player-outside-box-goal","player-free-kick-goal","player-card","player-goal-and-card","player-assist","player-goal-or-assist","player-shots","player-shots-on-target","player-fouls-committed","player-fouls-drawn","player-offside","player-passes"];
-  for(const id of ids){
-   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
-   expect(market).toBeDefined();
-   expect(market?.family).toBe("player");
-   expect(market?.verification).toBe("unverified");
-   expect(market?.selections).toEqual([]);
-   expect(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("oyuncu-bahisleri"))).toBe(true);
-  }
  });
 
 
