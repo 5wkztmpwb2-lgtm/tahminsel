@@ -37,7 +37,7 @@ describe("raw bookmaker snapshot capture",()=>{
    expect(result.status).toBe("invalid_snapshot");
   }
  });
- it("requires a SHA-256 digest for the exact raw payload",()=>{
+ it("rejects fetch timestamps without an explicit timezone or ISO time",()=>{\n  for(const fetchedAt of ["2026-12-04","2026-12-04T10:00:00","yesterday"]){\n   expect(captureBookmakerSnapshot({...snapshot,fetchedAt},registry).status).toBe("invalid_snapshot");\n  }\n });\n it("requires a SHA-256 digest for the exact raw payload",()=>{
   const result=captureBookmakerSnapshot({...snapshot,payloadHash:"not-a-hash"},registry);
   expect(result.status).toBe("invalid_snapshot");
  });
