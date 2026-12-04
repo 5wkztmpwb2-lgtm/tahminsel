@@ -25,10 +25,14 @@ function isOfficialBookmakerUrl(bookmaker: SourceMarketLabel["bookmaker"], sourc
 
 type EvidenceRecord = { bookmaker: SourceMarketLabel["bookmaker"]; sourceUrl: string; checkedAt: string };
 
+function isBookmaker(value: unknown): value is SourceMarketLabel["bookmaker"] {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(OFFICIAL_BOOKMAKER_DOMAINS, value);
+}
+
 function isEvidenceRecord(value: unknown): value is EvidenceRecord {
   if (typeof value !== "object" || value === null) return false;
   const item = value as Record<string, unknown>;
-  return typeof item.bookmaker === "string" &&
+  return isBookmaker(item.bookmaker) &&
     typeof item.sourceUrl === "string" &&
     typeof item.checkedAt === "string";
 }
@@ -42,7 +46,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   if (typeof mapping !== "object" || mapping === null ||
       typeof mapping.rawMarketName !== "string" || typeof mapping.rawSelectionName !== "string" ||
       typeof mapping.marketId !== "string" || typeof mapping.selectionId !== "string" ||
-      typeof mapping.bookmaker !== "string" || !isEvidenceList(mapping.evidence) ||
+      !isBookmaker(mapping.bookmaker) || !isEvidenceList(mapping.evidence) ||
       !Array.isArray(catalog)) {
     return { ready: false, reason: "Mapping or catalog data is malformed" };
   }
