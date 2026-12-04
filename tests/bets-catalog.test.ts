@@ -124,6 +124,8 @@ describe("canonical betting vocabulary",()=>{
   }
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-tackles")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-interceptions")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-interceptions")).toMatchObject({timeScope:"regulation_plus_extra_time"});
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-tackles")).toMatchObject({timeScope:"regulation_90_plus_stoppage"});
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-throw-ins")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
  });
  it("declares European half-line policy for verified total goals Alt/Üst",()=>{
