@@ -31,9 +31,15 @@ describe("BSD archive section repair", () => {
     }, {
       async listEventsWithFailedSections() { return [stored]; },
       async upsertEvent() {},
-      async runRepairExclusive<T>(work: () => Promise<T>) {
+      async runRepairExclusive<T>(work: (lockedPersistence: {
+        listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
+        upsertEvent(record: BsdArchivedEventRecord): Promise<void>;
+      }) => Promise<T>) {
         lockCalls++;
-        return work();
+        return work({
+          async listEventsWithFailedSections() { return [stored]; },
+          async upsertEvent() {}
+        });
       }
     });
     expect(lockCalls).toBe(1);
