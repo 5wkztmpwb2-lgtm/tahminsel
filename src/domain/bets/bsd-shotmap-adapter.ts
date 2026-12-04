@@ -13,7 +13,9 @@ export interface BsdShot {
   isHome: boolean;
   minute: number;
   type: BsdShotType;
+  situation: string | null;
   xg: number | null;
+  xgEstimated: boolean | null;
   xgot: number | null;
   origin: { x: number; y: number; z: number } | null;
   goalMouth: { x: number; y: number; z: number } | null;
@@ -26,6 +28,7 @@ export interface BsdShotmapFeed {
   completeness: "complete" | "incomplete";
   definitionId: "bsd-shotmap-shot-events-v2";
   shootoutIncluded: false;
+  excludedShootoutAttempts: number;
   shots: BsdShot[];
   counts: {
     home: { shots: number; shotsOnTarget: number };
@@ -57,9 +60,9 @@ function parsePosition(value: unknown): { x: number; y: number; z: number } | nu
 
 /**
  * Normalizes BSD's documented shotmap array as an event feed, not as a team-stats count.
- * BSD documents shotmap type goal/save as on-target and excludes penalty shoot-out attempts.
- * The aggregate stats bag is intentionally not reconciled with this feed: BSD documents
- * that the two independently sourced representations can disagree.
+ * Shoot-out rows (sit === "shootout") are excluded from regulation shot counts and xG.
+ * BSD's per-shot xG_estimated flag is retained; estimated and measured xG must not be
+ * mixed in model training or evaluation. Aggregate stats are not silently reconciled.
  */
 export function normalizeBsdShotmap(
   context: BsdShotmapContext,
@@ -82,17 +85,26 @@ export function normalizeBsdShotmap(
     away: { shots: 0, shotsOnTarget: 0 }
   };
   const validTypes = new Set<BsdShotType>(["goal", "save", "miss", "block", "post"]);
+  let excludedShootoutAttempts = 0;
 
   for (let index = 0; index < rows.length; index++) {
     const row = rows[index];
     if (!row || typeof row !== "object")
       return { status: "blocked", cause: "invalid_payload", reason: "Malformed shotmap row" };
     const item = row as Record<string, unknown>;
+
+    if (item.sit === "shootout") {
+      excludedShootoutAttempts += 1;
+      continue;
+    }
+
     if (typeof item.home !== "boolean" || !validNumber(item.min) || item.min < 0 ||
-        item.min > 130 || !Number.isFinite(item.min) ||
-        typeof item.type !== "string" || !validTypes.has(item.type as BsdShotType) ||
+        item.min > 130 || typeof item.type !== "string" ||
+        !validTypes.has(item.type as BsdShotType) ||
         !(item.player_id === null || (Number.isInteger(item.player_id) && (item.player_id as number) > 0)) ||
-        !validNullableNumber(item.xg) || !validNullableNumber(item.xgot))
+        !validNullableNumber(item.xg) || !validNullableNumber(item.xgot) ||
+        !(item.xg_estimated === undefined || item.xg_estimated === null || typeof item.xg_estimated === "boolean") ||
+        !(item.sit === undefined || item.sit === null || typeof item.sit === "string"))
       return { status: "blocked", cause: "invalid_payload", reason: "Shotmap row has invalid side, minute, type, player or xG values" };
 
     const origin = parsePosition(item.pos);
@@ -111,7 +123,9 @@ export function normalizeBsdShotmap(
       isHome: item.home,
       minute: item.min,
       type,
+      situation: typeof item.sit === "string" ? item.sit : null,
       xg: item.xg,
+      xgEstimated: typeof item.xg_estimated === "boolean" ? item.xg_estimated : null,
       xgot: item.xgot,
       origin,
       goalMouth
@@ -127,6 +141,7 @@ export function normalizeBsdShotmap(
       completeness: context.completeness,
       definitionId: "bsd-shotmap-shot-events-v2",
       shootoutIncluded: false,
+      excludedShootoutAttempts,
       shots,
       counts
     }
