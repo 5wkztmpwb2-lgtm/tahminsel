@@ -25,3 +25,10 @@ export function settleBothTeamsScoreInBothHalves(s:FootballScoreSnapshot):Settle
  const second=s.fullTimeHome-s.halfTimeHome>0&&s.fullTimeAway-s.halfTimeAway>0;
  return {status:"settled",winningSelectionId:first&&second?"yes":"no"};
 }
+
+export function settleFirstAndSecondHalfBtts(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const first=s.halfTimeHome>0&&s.halfTimeAway>0;
+ const second=s.fullTimeHome-s.halfTimeHome>0&&s.fullTimeAway-s.halfTimeAway>0;
+ return {status:"settled",winningSelectionId:`${first?"yes":"no"}-${second?"yes":"no"}`};
+}
