@@ -404,6 +404,22 @@ export function settleTeamCleanSheet(events:readonly TeamGoalEvent[],team:GoalSc
  return {status:"settled",outcome:(selection==="yes")===keptClean?"win":"loss"};
 }
 
+export type TeamHalfGoalPattern="no_no"|"yes_no"|"yes_yes"|"no_yes";
+export type TeamHalfGoalMetric="scored"|"conceded";
+/** Pattern order is always first half, then second half; scored and conceded are distinct markets. */
+export function settleTeamHalfGoalPattern(events:readonly TeamGoalEvent[],team:GoalScoringSide,metric:TeamHalfGoalMetric,selection:TeamHalfGoalPattern):BinarySettlement {
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
+ if(metric!=="scored"&&metric!=="conceded")return {status:"invalid",reason:"Unknown team half-goal metric"};
+ if(!["no_no","yes_no","yes_yes","no_yes"].includes(selection))return {status:"invalid",reason:"Unknown first/second-half goal pattern"};
+ if(!validTeamGoalEvents(events))return {status:"invalid",reason:"Invalid or inconsistent goal event data"};
+ const unique=events.filter((event,index)=>events.findIndex(other=>other.goalId===event.goalId)===index);
+ const belongs=(event:TeamGoalEvent)=>metric==="scored"?event.scoringSide===team:event.scoringSide!==(team);
+ const first=unique.some(event=>belongs(event)&&event.period==="first_half");
+ const second=unique.some(event=>belongs(event)&&event.period==="second_half");
+ const actual:TeamHalfGoalPattern=first?(second?"yes_yes":"yes_no"):(second?"no_yes":"no_no");
+ return {status:"settled",outcome:actual===selection?"win":"loss"};
+}
+
 export type TeamGoalBand="0"|"1"|"2"|"3"|"4_plus";
 /** Exact team-goal buckets; 4_plus includes four or more goals. */
 export function settleTeamGoalBand(events:readonly TeamGoalEvent[],team:GoalScoringSide,period:TeamGoalCountPeriod,selection:TeamGoalBand):BinarySettlement {
