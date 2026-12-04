@@ -381,6 +381,29 @@ export function settleTeamGoalsOverUnder(events:readonly TeamGoalEvent[],team:Go
  return settleEuropeanOverUnder(actual,line,side);
 }
 
+export type YesNoSelection="yes"|"no";
+/** Team-to-score means at least one goal credited to that team's official scoring side in the selected period. */
+export function settleTeamToScore(events:readonly TeamGoalEvent[],team:GoalScoringSide,period:TeamGoalCountPeriod,selection:YesNoSelection):BinarySettlement {
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown team-goal period"};
+ if(selection!=="yes"&&selection!=="no")return {status:"invalid",reason:"Unknown yes/no selection"};
+ if(!validTeamGoalEvents(events))return {status:"invalid",reason:"Invalid or inconsistent goal event data"};
+ const unique=events.filter((event,index)=>events.findIndex(other=>other.goalId===event.goalId)===index);
+ const scored=unique.some(event=>event.scoringSide===team&&(period==="full_time"||event.period===period));
+ return {status:"settled",outcome:(selection==="yes")===scored?"win":"loss"};
+}
+/** Clean sheet is settled from the opponent's official goal events; own-team scoring is irrelevant. */
+export function settleTeamCleanSheet(events:readonly TeamGoalEvent[],team:GoalScoringSide,period:TeamGoalCountPeriod,selection:YesNoSelection):BinarySettlement {
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown clean-sheet period"};
+ if(selection!=="yes"&&selection!=="no")return {status:"invalid",reason:"Unknown yes/no selection"};
+ if(!validTeamGoalEvents(events))return {status:"invalid",reason:"Invalid or inconsistent goal event data"};
+ const unique=events.filter((event,index)=>events.findIndex(other=>other.goalId===event.goalId)===index);
+ const conceded=unique.some(event=>event.scoringSide!==(team)&&(period==="full_time"||event.period===period));
+ const keptClean= !conceded;
+ return {status:"settled",outcome:(selection==="yes")===keptClean?"win":"loss"};
+}
+
 export type TeamGoalBand="0"|"1"|"2"|"3"|"4_plus";
 /** Exact team-goal buckets; 4_plus includes four or more goals. */
 export function settleTeamGoalBand(events:readonly TeamGoalEvent[],team:GoalScoringSide,period:TeamGoalCountPeriod,selection:TeamGoalBand):BinarySettlement {
