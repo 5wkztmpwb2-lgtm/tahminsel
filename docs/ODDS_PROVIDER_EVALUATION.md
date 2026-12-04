@@ -81,3 +81,17 @@ A search of the provider's public all-bookmakers directory found no exact entrie
 Sources:
 - Provider's current bookmaker catalogue (last updated 4 Dec 2026): https://odds-api.io/sportsbooks
 - Dedicated Iddaa page and sample response / non-affiliation disclosure: https://odds-api.io/sportsbooks/iddaa
+
+
+## Coverage directory re-check — exact Iddaa entry confirmed (2026-12-04)
+
+A fresh read of the provider's full current bookmaker directory (page states last updated 4 Dec 2026, 16:20 UTC) confirms an exact **`Iddaa`** entry at the I section. The same directory search returns no exact text matches for **Nesine**, **Bilyoner**, **Misli** or **Oley**. This strengthens the earlier conclusion: the service is worth a narrowly scoped Iddaa trial, but it is not a five-operator solution.
+
+Important distinction: the Iddaa-branded landing page says the service is independent and not affiliated with Iddaa. Its page advertises moneyline, spreads, totals, team totals and halftime markets; this marketing list is not proof of HFT nine-way, first-half-and-BTTS, corner/card/player/stat market payloads or raw upstream IDs. The provider's broader API page describes native bookmaker ID mappings as a paid-plan reference feature, but we still need a real sample response to establish whether those mappings preserve the upstream identifiers required by Tahminsel.
+
+No provider code or credentials should be added until the trial payload passes the acceptance gate above.
+
+Sources:
+- Full current bookmaker directory, exact API names and last-updated timestamp: https://odds-api.io/sportsbooks
+- Iddaa-specific page, market claims and non-affiliation disclosure: https://odds-api.io/sportsbooks/iddaa
+- API data scope and bookmaker-native ID mappings: https://odds-api.io/sports-data-api
