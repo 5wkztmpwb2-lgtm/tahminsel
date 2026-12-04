@@ -70,6 +70,12 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"away-team-second-half-goals",family:"team_goals",labelTr:"Deplasman İkinci Yarı Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"home-team-total-goals",family:"team_goals",labelTr:"Ev Sahibi Maç Geneli Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"away-team-total-goals",family:"team_goals",labelTr:"Deplasman Maç Geneli Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"home-first_half-goal-band",family:"team_goals",labelTr:"Ev Sahibi İlk Yarı Gol Sayısı Kategorisi (0 / 1 / 2 / 3 / 4+)",verification:"unverified",selections:[]},
+ {id:"home-second_half-goal-band",family:"team_goals",labelTr:"Ev Sahibi İkinci Yarı Gol Sayısı Kategorisi (0 / 1 / 2 / 3 / 4+)",verification:"unverified",selections:[]},
+ {id:"home-full_time-goal-band",family:"team_goals",labelTr:"Ev Sahibi Maç Geneli Gol Sayısı Kategorisi (0 / 1 / 2 / 3 / 4+)",verification:"unverified",selections:[]},
+ {id:"away-first_half-goal-band",family:"team_goals",labelTr:"Deplasman İlk Yarı Gol Sayısı Kategorisi (0 / 1 / 2 / 3 / 4+)",verification:"unverified",selections:[]},
+ {id:"away-second_half-goal-band",family:"team_goals",labelTr:"Deplasman İkinci Yarı Gol Sayısı Kategorisi (0 / 1 / 2 / 3 / 4+)",verification:"unverified",selections:[]},
+ {id:"away-full_time-goal-band",family:"team_goals",labelTr:"Deplasman Maç Geneli Gol Sayısı Kategorisi (0 / 1 / 2 / 3 / 4+)",verification:"unverified",selections:[]},
  {id:"first-goal-team",family:"first_last_goal",labelTr:"İlk Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]},
  {id:"last-goal-team",family:"first_last_goal",labelTr:"Son Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]}
 ];
