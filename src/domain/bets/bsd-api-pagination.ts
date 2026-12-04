@@ -58,8 +58,10 @@ export async function fetchBsdCollectionPages<T>(
   let rateLimitPolicy: string | null = null;
 
   while (nextOffset !== null && pagesFetched < options.maxPages) {
-    const separator = endpoint.includes("?") ? "&" : "?";
-    const path = `${endpoint}${separator}limit=${pageSize}&offset=${nextOffset}`;
+    const requestUrl = new URL(endpoint, "https://bsd.invalid");
+    requestUrl.searchParams.set("limit", String(pageSize));
+    requestUrl.searchParams.set("offset", String(nextOffset));
+    const path = `${requestUrl.pathname}${requestUrl.search}`;
     const response = await client.get<BsdPagedResponse<T>>(path);
     const page = response.data;
     if (!page || !Number.isSafeInteger(page.count) || page.count < 0 || !Array.isArray(page.results)) {
