@@ -56,7 +56,8 @@ describe("player observation reconciliation",()=>{
   });
 
   it("does not accept official/incomplete-period claims from the BSD observation channel",()=>{
-    expect(reconcilePlayerObservationsForAnalysis(expected,[{...base,authority:"official"}]).status).toBe("invalid");
+    const forgedOfficial = {...base, authority:"official"} as unknown as BsdPlayerStatObservation;
+    expect(reconcilePlayerObservationsForAnalysis(expected,[forgedOfficial]).status).toBe("invalid");
     expect(reconcilePlayerObservationsForAnalysis(expected,[{...base,periodScope:"first_half_only" as "full_time_only"}]).status).toBe("invalid");
   });
 });
