@@ -132,7 +132,7 @@ try {
     checkpointOffset: persistedCheckpoint.nextOffset,
     apiRequestsIncludingPreflight: result.apiRequests + 1,
     integrityIssueCount: integrity.integrity.integrityIssueCount,
-    note: "Exactly one odds-positive historical event archived and read back; no bulk import or schedule enabled."
+    note: "Exactly one odds-positive historical event archived and read back; bulk import and scheduling remain disabled."
   }, null, 2));
 } finally {
   await pool.end();
