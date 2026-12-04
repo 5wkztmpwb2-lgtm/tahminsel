@@ -43,7 +43,11 @@ export function buildMarketMappingReadiness(
       const invalidMappingCount = sourceRows.length - validRows.length;
       let status: MappingReadiness;
       const catalogVerified = market.verification === "verified" &&
-        market.selections.every((selection) => selection.verification === "verified");
+        (market.evidence ?? []).some((item) => item.bookmaker === bookmaker) &&
+        market.selections.every((selection) =>
+          selection.verification === "verified" &&
+          selection.evidence.some((item) => item.bookmaker === bookmaker),
+        );
 
       // Surface source-label conflicts even while catalog semantics remain unverified.
       if (conflictRows.length > 0) {
