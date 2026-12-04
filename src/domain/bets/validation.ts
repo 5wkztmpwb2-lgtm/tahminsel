@@ -91,7 +91,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   }
   const dynamic = market.selectionModel !== undefined;
   if (dynamic) {
-    if (mapping.line !== undefined || !Number.isFinite(mapping.threshold) ||
+    if (mapping.line !== undefined || market.thresholdPolicy === undefined || !Number.isFinite(mapping.threshold) ||
         (market.thresholdPolicy === "integer_at_least" && (!Number.isInteger(mapping.threshold) || mapping.threshold! < 0)) ||
         (market.thresholdPolicy === "percentage_point" && (!Number.isInteger(mapping.threshold) || mapping.threshold! < 0 || mapping.threshold! > 100))) {
       return { ready: false, reason: "Dynamic market requires a valid numeric threshold matching its threshold policy" };
