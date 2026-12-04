@@ -11,6 +11,18 @@ export type MarketUiCategory =
  | "player_special"
  | "team";
 
+export const MARKET_UI_CATEGORY_LABELS: Readonly<Record<MarketUiCategory,string>> = {
+ general:"Genel",
+ new:"Yeni",
+ side:"Taraf",
+ over_under:"Alt Üst",
+ goals:"Goller",
+ corners_cards:"Korner/Kart",
+ score:"Skor",
+ player_special:"Oyuncu/Özel",
+ team:"Takım",
+};
+
 const TEAM_FAMILIES: readonly MarketFamily[] = [
  "team_stats","team_goals","shots","offsides","throw_ins","fouls",
  "passes","possession","goalkeeper_saves"
