@@ -1,5 +1,3 @@
-import type {MarketFamily} from "./types.js";
-
 export type OleyFixedOddsEventState =
   | "postponed"
   | "cancelled"
@@ -40,10 +38,6 @@ function localIsoDate(instant:string,timeZone:string):string|null {
   }
 }
 
-const interruptionResultFamilies:ReadonlySet<MarketFamily>=new Set([
-  "match_result","double_chance","half_time_full_time"
-]);
-
 export interface OleyFixedOddsSettlementInput {
   /** Must be explicitly confirmed as an Oley fixed-odds İddaa product. */
   productScope:"confirmed_fixed_odds_iddaa"|"other"|"unknown";
@@ -51,16 +45,14 @@ export interface OleyFixedOddsSettlementInput {
   scheduledMatchDate:string;
   matchCountryTimeZone:string;
   evaluatedAt:string;
-  marketFamily:MarketFamily;
-  interruptionHalf?:"first"|"second"|"unknown";
-  /** True only when the selection cannot change if play later resumes. */
+  /** True only when this selection cannot change if the match later resumes. */
   selectionIrrevocablyDetermined?:boolean|null;
 }
 
 /**
- * Applies Spor Toto fixed-odds game-plan rule 15 only to confirmed Oley fixed-odds
- * İddaa products. It decides the settlement path; it does not calculate a winning
- * selection or replace the operator's official result feed.
+ * Applies the current Spor Toto fixed-odds game-plan general rules to confirmed
+ * Oley fixed-odds İddaa products. It decides the settlement route only; it does
+ * not calculate a winning selection or replace the operator's official result feed.
  */
 export function decideOleyFixedOddsSettlement(input:OleyFixedOddsSettlementInput):OleySettlementDecision {
   if(input.productScope!=="confirmed_fixed_odds_iddaa") {
@@ -97,18 +89,14 @@ export function decideOleyFixedOddsSettlement(input:OleyFixedOddsSettlementInput
     if(!deadlinePassed) {
       return {status:"wait",reason:"Wait for resumption or expiry of the next local calendar-day window",deadlineLocalDate:nextDay};
     }
-    if(input.interruptionHalf==="second"&&interruptionResultFamilies.has(input.marketFamily)) {
+    if(input.selectionIrrevocablyDetermined===false) {
       return {
-        status:"settle_at_interruption",
-        reason:"Second half had started; this result market is settled from the score at interruption",
+        status:"void_at_1_00",
+        reason:"The match did not resume within the next local calendar-day window and this selection was not determined",
         deadlineLocalDate:nextDay
       };
     }
-    return {
-      status:"void_at_1_00",
-      reason:"The match did not resume within the next local calendar-day window and this selection was not determined",
-      deadlineLocalDate:nextDay
-    };
+    return {status:"blocked",reason:"Selection finality is unknown after the interruption deadline; official settlement evidence is required"};
   }
   return {status:"blocked",reason:"Unsupported event state"};
 }
