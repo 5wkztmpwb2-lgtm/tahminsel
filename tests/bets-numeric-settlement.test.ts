@@ -501,6 +501,7 @@ describe("nested snapshot and metric identity guards",()=>{
 describe("card event schema validation",()=>{
  it("rejects malformed card event types and flags",()=>{
   expect(calculateCardCount([{id:"c1",type:"mystery",period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false}] as any)).toBe(Number.NaN);
+   expect(calculateCardCountForPeriod([{id:"c1",type:"yellow",period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:"false"}] as any,"first_half")).toBe(Number.NaN);
   expect(calculateCardPoints([{id:"c1",type:"yellow",period:"first_half",isPlayingParticipant:"yes",occurredDuringMarketPeriod:true,afterFinalWhistle:false}] as any,{yellow:1,directRed:2,secondYellowRed:3})).toBe(Number.NaN);
    expect(calculateCardPointsForPeriod([{id:"c1",type:"yellow",period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:"yes",afterFinalWhistle:false}] as any,{yellow:1,directRed:2,secondYellowRed:3},"first_half")).toBe(Number.NaN);
  });
