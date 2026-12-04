@@ -115,6 +115,21 @@ export function validateExpertBotOutput(
   output: ExpertBotOutput,
 ): ExpertBotOutputValidation {
   const errors: string[] = [];
+  const selectionKeys = new Set<string>();
+  const validPeriods = new Set<ObservationPeriod>([
+    "first_half", "second_half", "full_time", "match", "unknown",
+  ]);
+
+  for (const selection of input.selections) {
+    const key = `${selection.marketId}::${selection.selectionId}`;
+    if (!selection.marketId.trim() || !selection.selectionId.trim() ||
+        !selection.marketLabelTr.trim() || !selection.selectionLabelTr.trim() ||
+        !selection.semanticVersion.trim() || !validPeriods.has(selection.period)) {
+      errors.push("invalid_meaning_verified_selection");
+    }
+    if (selectionKeys.has(key)) errors.push("duplicate_meaning_verified_selection");
+    selectionKeys.add(key);
+  }
 
   if (input.contractVersion !== "1" || output.contractVersion !== "1") {
     errors.push("unsupported_contract_version");
@@ -130,8 +145,7 @@ export function validateExpertBotOutput(
     input.selections.map(({ marketId, selectionId }) => `${marketId}::${selectionId}`),
   );
   const kickoffMs = Date.parse(input.match.kickoffAt);
-  const validObservations = new Map(
-    input.observations
+  const eligibleObservations = input.observations
       .filter((observation) => {
         const observedAtMs = Date.parse(observation.observedAt);
         return observation.matchId.trim().length > 0 &&
@@ -146,9 +160,21 @@ export function validateExpertBotOutput(
           observation.sourceId.trim().length > 0 &&
           observation.evidenceId.trim().length > 0 &&
           observation.metricDefinitionId.trim().length > 0;
-      })
+      });
+  const evidenceCounts = new Map<string, number>();
+  for (const observation of eligibleObservations) {
+    evidenceCounts.set(observation.evidenceId, (evidenceCounts.get(observation.evidenceId) ?? 0) + 1);
+  }
+  const duplicateEvidenceIds = new Set(
+    [...evidenceCounts].filter(([, count]) => count > 1).map(([id]) => id),
+  );
+  if (duplicateEvidenceIds.size > 0) errors.push("ambiguous_evidence_id");
+  const validObservations = new Map(
+    eligibleObservations
+      .filter((observation) => !duplicateEvidenceIds.has(observation.evidenceId))
       .map((observation) => [observation.evidenceId, observation] as const),
   );
+  const sourceHealth = new Map(input.sources.map((source) => [source.sourceId, source.status]));
   const seen = new Set<string>();
 
   for (const forecast of output.forecasts) {
@@ -178,16 +204,13 @@ export function validateExpertBotOutput(
               citedSources.some((sourceId, index) => sourceId !== declaredSources[index])) {
             errors.push("priced_forecast_source_mismatch");
           }
-          const unavailableSources = new Set(
-            input.sources.filter((source) => source.status === "unavailable").map((source) => source.sourceId),
-          );
-          if (citedSources.some((sourceId) => unavailableSources.has(sourceId))) {
+          if (citedSources.some((sourceId) => !sourceHealth.has(sourceId))) {
+            errors.push("priced_forecast_source_health_missing");
+          }
+          if (citedSources.some((sourceId) => sourceHealth.get(sourceId) === "unavailable")) {
             errors.push("priced_forecast_source_unavailable");
           }
-          const degradedSources = new Set(
-            input.sources.filter((source) => source.status === "degraded").map((source) => source.sourceId),
-          );
-          if (citedSources.some((sourceId) => degradedSources.has(sourceId))) {
+          if (citedSources.some((sourceId) => sourceHealth.get(sourceId) === "degraded")) {
             errors.push("priced_forecast_source_degraded");
           }
         }
