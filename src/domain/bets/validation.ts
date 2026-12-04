@@ -216,7 +216,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
       issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
     }
-    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold"];
+    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold"];
     if (market.selectionModel !== undefined && !dynamicSelectionModels.includes(market.selectionModel)) {
       issues.push({ code: "invalid_selection_model", marketId, message: "Dynamic selection model is unsupported" });
     }
@@ -231,7 +231,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
         issues.push({ code: "dynamic_market_missing_threshold_policy", marketId, message: "Dynamic threshold market requires an explicit threshold policy" });
       }
     }
-    if (market.timeScope !== undefined && !["regulation_90_plus_stoppage", "first_half_plus_stoppage", "regulation_plus_extra_time_and_shootout"].includes(market.timeScope)) {
+    if (market.timeScope !== undefined && !["regulation_90_plus_stoppage", "first_half_plus_stoppage", "regulation_plus_extra_time", "regulation_plus_extra_time_and_shootout"].includes(market.timeScope)) {
       issues.push({ code: "invalid_time_scope", marketId, message: "Market time scope is unsupported" });
     }
     if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {
