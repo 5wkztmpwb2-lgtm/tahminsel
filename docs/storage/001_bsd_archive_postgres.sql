@@ -52,5 +52,8 @@ CREATE TABLE IF NOT EXISTS bsd_archive_checkpoints (
 -- 2) Only after every event upsert succeeds, upsert the checkpoint.
 -- 3) The adapter uses the executor's transaction callback when one is supplied,
 --    committing the event batch and checkpoint atomically.
--- 4) Without transaction support, idempotent event upserts make a retry safe;
+-- 4) Initialize a checkpoint with INSERT ... ON CONFLICT DO NOTHING, then read
+--    the authoritative row. Never initialize with an unconditional upsert: two
+--    workers racing to start must not reset a checkpoint already advanced by one.
+-- 5) Without transaction support, idempotent event upserts make a retry safe;
 --    never advance the checkpoint before the event writes complete.
