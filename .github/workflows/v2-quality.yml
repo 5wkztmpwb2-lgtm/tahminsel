@@ -36,16 +36,24 @@ jobs:
       - run: npm run typecheck
 
   supabase-smoke-test:
-    if: ${{ github.event_name == 'workflow_dispatch' && secrets.DATABASE_URL != '' }}
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       PGSSLMODE: require
     steps:
+      - name: Require the Supabase connection secret
+        if: ${{ env.DATABASE_URL == '' }}
+        run: |
+          echo "::error::Add the Supabase Session Pooler URI as the repository Actions secret DATABASE_URL."
+          exit 1
       - uses: actions/checkout@v4
+        if: ${{ env.DATABASE_URL != '' }}
       - name: Apply idempotent archive schema and quota ledger
+        if: ${{ env.DATABASE_URL != '' }}
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/001_bsd_archive_postgres.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/004_bsd_api_quota_ledger.sql
       - name: Run rollback-safe live database smoke test
+        if: ${{ env.DATABASE_URL != '' }}
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/002_bsd_archive_smoke_test.sql
