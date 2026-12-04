@@ -25,9 +25,9 @@ describe("PostgreSQL BSD archive persistence", () => {
     const call = calls[0]!;
     expect(call.sql).toContain("ON CONFLICT (record_key) DO UPDATE");
     expect(call.values[0]).toBe("bsd:event:77");
-    expect(calls[0].values[3]).toBe(4);
-    expect(calls[0].values[4]).toBe(2026);
-    expect(JSON.parse(String(calls[0].values[11]))).toEqual(record);
+    expect(call.values[3]).toBe(4);
+    expect(call.values[4]).toBe(2026);
+    expect(JSON.parse(String(call.values[11]))).toEqual(record);
   });
 
   it("upserts a resumable league-season checkpoint", async () => {
@@ -43,8 +43,9 @@ describe("PostgreSQL BSD archive persistence", () => {
     };
     await persistence.saveCheckpoint(checkpoint);
     expect(calls).toHaveLength(1);
+    const call = calls[0]!;
     expect(call.sql).toContain("ON CONFLICT (source_id, league_id, season_id) DO UPDATE");
-    expect(calls[0].values.slice(1, 7)).toEqual([4, 2026, 5, 2, 2, 1]);
-    expect(JSON.parse(String(calls[0].values[7]))).toEqual([77, 78]);
+    expect(call.values.slice(1, 7)).toEqual([4, 2026, 5, 2, 2, 1]);
+    expect(JSON.parse(String(call.values[7]))).toEqual([77, 78]);
   });
 });
