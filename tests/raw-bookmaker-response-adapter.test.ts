@@ -1,0 +1,66 @@
+import { createHash } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import { BettingMappingRegistry, captureRawBookmakerResponse } from "../src/domain/bets/index.js";
+import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/index.js";
+
+const evidence = { bookmaker: "iddaa" as const, sourceUrl: "https://www.iddaa.com/yardim/futbol", checkedAt: "2026-12-04T00:00:00Z" };
+const market: CanonicalMarket = { id: "match-result", family: "match_result", labelTr: "Maç Sonucu", verification: "verified", selections: [{ id: "1", labelTr: "Ev Sahibi", verification: "verified", evidence: [evidence] }] };
+const mapping: SourceMarketLabel = { bookmaker: "iddaa", rawMarketName: "Maç Sonucu", rawSelectionName: "1", marketId: "match-result", selectionId: "1", verification: "verified", evidence: [evidence] };
+const registry = new BettingMappingRegistry([mapping], [market]);
+const bytes = new TextEncoder().encode('{"markets":[{"name":"Maç Sonucu","selections":[{"name":"1","odds":"2.15"}]}]}');
+
+describe("raw bookmaker response adapter", () => {
+  it("hashes exact response bytes and preserves provider labels through the verified capture gate", () => {
+    const result = captureRawBookmakerResponse({
+      bookmaker: "iddaa",
+      sourceEventId: "event-42",
+      fetchedAt: "2026-12-04T10:00:00Z",
+      payloadVersion: "provider-v1",
+      sourceUrl: "https://feed.example.test/v1/odds",
+      responseBody: bytes,
+      parseMarkets: raw => {
+        const parsed = JSON.parse(new TextDecoder().decode(raw)) as { markets: Array<{ name: string; selections: Array<{ name: string; odds: string }> }> };
+        return parsed.markets;
+      }
+    }, registry);
+
+    expect(result.status).toBe("captured");
+    if (result.status !== "captured") return;
+    expect(result.accepted).toHaveLength(1);
+    expect(result.accepted[0]).toMatchObject({
+      bookmaker: "iddaa",
+      rawMarketName: "Maç Sonucu",
+      rawSelectionName: "1",
+      payloadHash: createHash("sha256").update(bytes).digest("hex")
+    });
+  });
+
+  it("does not invent accepted selections for unverified labels", () => {
+    const result = captureRawBookmakerResponse({
+      bookmaker: "iddaa",
+      sourceEventId: "event-42",
+      fetchedAt: "2026-12-04T10:00:00Z",
+      payloadVersion: "provider-v1",
+      sourceUrl: "https://feed.example.test/v1/odds",
+      responseBody: bytes,
+      parseMarkets: () => [{ name: "Bilinmeyen Market", selections: [{ name: "Bilinmeyen Seçim", odds: "2.15" }] }]
+    }, registry);
+    expect(result.status).toBe("captured");
+    if (result.status !== "captured") return;
+    expect(result.accepted).toHaveLength(0);
+    expect(result.quarantined).toHaveLength(1);
+  });
+
+  it("rejects empty bodies and parser failures without accepting data", () => {
+    const base = {
+      bookmaker: "iddaa" as const,
+      sourceEventId: "event-42",
+      fetchedAt: "2026-12-04T10:00:00Z",
+      payloadVersion: "provider-v1",
+      sourceUrl: "https://feed.example.test/v1/odds",
+      parseMarkets: () => [{ name: "Maç Sonucu", selections: [{ name: "1", odds: "2.15" }] }]
+    };
+    expect(captureRawBookmakerResponse({ ...base, responseBody: new Uint8Array() }, registry).status).toBe("invalid_snapshot");
+    expect(captureRawBookmakerResponse({ ...base, responseBody: bytes, parseMarkets: () => { throw new Error("bad payload"); } }, registry)).toMatchObject({ status: "invalid_snapshot", accepted: [], quarantined: [] });
+  });
+});
