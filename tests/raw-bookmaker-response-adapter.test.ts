@@ -15,6 +15,7 @@ describe("raw bookmaker response adapter", () => {
   it("hashes exact response bytes and preserves provider labels through the verified capture gate", () => {
     const result = captureRawBookmakerResponse({
       bookmaker: "iddaa",
+      labelProvenance: "operator_native",
       sourceEventId: "event-42",
       fetchedAt: "2026-12-04T10:00:00Z",
       payloadVersion: "provider-v1",
@@ -56,6 +57,7 @@ describe("raw bookmaker response adapter", () => {
   it("rejects empty bodies and parser failures without accepting data", () => {
     const base = {
       bookmaker: "iddaa" as const,
+      labelProvenance: "operator_native" as const,
       sourceEventId: "event-42",
       fetchedAt: "2026-12-04T10:00:00Z",
       payloadVersion: "provider-v1",
