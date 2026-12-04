@@ -1,3 +1,5 @@
+import { parseBsdRateLimitRemaining } from "./bsd-api-client.js";
+
 export interface BsdPagedResponse<T> {
   count: number;
   next: string | null;
@@ -56,8 +58,10 @@ export async function fetchBsdCollectionPages<T>(
   let nextOffset: number | null = startOffset;
   let lastRateLimit: string | null = null;
   let rateLimitPolicy: string | null = null;
+  let remainingDailyQuota: number | null = null;
 
   while (nextOffset !== null && pagesFetched < options.maxPages) {
+    if (remainingDailyQuota === 0) throw new Error("BSD daily API quota exhausted; resume from the last committed offset");
     const requestUrl = new URL(endpoint, "https://bsd.invalid");
     requestUrl.searchParams.set("limit", String(pageSize));
     requestUrl.searchParams.set("offset", String(nextOffset));
@@ -77,6 +81,7 @@ export async function fetchBsdCollectionPages<T>(
     pagesFetched += 1;
     lastRateLimit = response.rateLimit;
     rateLimitPolicy = response.rateLimitPolicy;
+    remainingDailyQuota = parseBsdRateLimitRemaining(response.rateLimit);
 
     const candidate: number = nextOffset + page.results.length;
     if (page.results.length === 0 && candidate < totalCount) {
