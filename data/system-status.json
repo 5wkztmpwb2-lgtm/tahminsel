@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T23:56:18.756Z",
-  "overallStatus": "success",
+  "generatedAt": "2026-12-04T00:02:54.756Z",
+  "overallStatus": "unknown",
   "freshness": [
     {
       "id": "fixtures",
@@ -9,7 +9,7 @@
       "updatedAt": "2026-12-03T23:53:21.397Z",
       "maxAgeHours": 0.5,
       "status": "success",
-      "ageMinutes": 3
+      "ageMinutes": 10
     },
     {
       "id": "odds",
@@ -17,7 +17,7 @@
       "updatedAt": "2026-12-03T23:53:51.069Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 2
+      "ageMinutes": 9
     },
     {
       "id": "bot",
@@ -25,7 +25,7 @@
       "updatedAt": "2026-12-03T23:55:06.457Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 1
+      "ageMinutes": 8
     },
     {
       "id": "coupons",
@@ -33,7 +33,7 @@
       "updatedAt": "2026-12-03T23:55:18.352Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 1
+      "ageMinutes": 8
     }
   ],
   "sources": [
@@ -50,20 +50,98 @@
       "status": "success",
       "checkedAt": "2026-12-03T23:52:00.363Z",
       "detail": "ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı"
+    },
+    {
+      "id": "odds_nesine",
+      "label": "Nesine bahis sağlayıcısı",
+      "status": "unknown",
+      "checkedAt": null,
+      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+    },
+    {
+      "id": "odds_bsd",
+      "label": "Bsd bahis sağlayıcısı",
+      "status": "unknown",
+      "checkedAt": null,
+      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+    },
+    {
+      "id": "odds_iddaa",
+      "label": "Iddaa bahis sağlayıcısı",
+      "status": "unknown",
+      "checkedAt": null,
+      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+    },
+    {
+      "id": "odds_bilyoner",
+      "label": "Bilyoner bahis sağlayıcısı",
+      "status": "unknown",
+      "checkedAt": null,
+      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+    },
+    {
+      "id": "odds_oley",
+      "label": "Oley bahis sağlayıcısı",
+      "status": "unknown",
+      "checkedAt": null,
+      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+    },
+    {
+      "id": "odds_misli",
+      "label": "Misli bahis sağlayıcısı",
+      "status": "unknown",
+      "checkedAt": null,
+      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
     }
   ],
   "operations": [
     {
-      "id": 47231713399,
+      "id": 47232793417,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
       "branch": "main",
       "event": "push",
       "status": "pending",
       "conclusion": null,
-      "createdAt": "2026-12-03T23:55:19Z",
-      "updatedAt": "2026-12-03T23:55:20Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47231713399"
+      "createdAt": "2026-12-04T00:02:34Z",
+      "updatedAt": "2026-12-04T00:02:35Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47232793417"
+    },
+    {
+      "id": 47232793320,
+      "name": "Bet market rules regression",
+      "label": "Bet market rules regression",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-04T00:02:34Z",
+      "updatedAt": "2026-12-04T00:02:37Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47232793320"
+    },
+    {
+      "id": 47232793114,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-04T00:02:33Z",
+      "updatedAt": "2026-12-04T00:02:40Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47232793114"
+    },
+    {
+      "id": 47232555453,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-04T00:01:01Z",
+      "updatedAt": "2026-12-04T00:02:08Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47232555453"
     },
     {
       "id": 47231713243,
@@ -71,35 +149,11 @@
       "label": "V3 Prediction Engine Tests",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-03T23:55:19Z",
-      "updatedAt": "2026-12-03T23:55:24Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47231713243"
-    },
-    {
-      "id": 47231713179,
-      "name": "Bet market rules regression",
-      "label": "Bet market rules regression",
-      "branch": "main",
-      "event": "push",
       "status": "completed",
       "conclusion": "success",
       "createdAt": "2026-12-03T23:55:19Z",
-      "updatedAt": "2026-12-03T23:55:42Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47231713179"
-    },
-    {
-      "id": 47231713155,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-03T23:55:19Z",
-      "updatedAt": "2026-12-03T23:55:22Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47231713155"
+      "updatedAt": "2026-12-03T23:57:14Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47231713243"
     },
     {
       "id": 47231713148,
@@ -107,12 +161,12 @@
       "label": "Tahminsel V3 Tarihsel Performans",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-12-03T23:55:19Z",
-      "updatedAt": "2026-12-03T23:55:23Z",
+      "updatedAt": "2026-12-03T23:57:01Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47231713148"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T23:53:21.397Z\",\"success\"],[\"odds\",\"2026-12-03T23:53:51.069Z\",\"success\"],[\"bot\",\"2026-12-03T23:55:06.457Z\",\"success\"],[\"coupons\",\"2026-12-03T23:55:18.352Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T23:53:03.933Z\",\"996 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T23:52:00.363Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"]],\"operations\":[[47231713399,\"pending\",null,\"2026-12-03T23:55:20Z\"],[47231713243,\"in_progress\",null,\"2026-12-03T23:55:24Z\"],[47231713179,\"completed\",\"success\",\"2026-12-03T23:55:42Z\"],[47231713155,\"in_progress\",null,\"2026-12-03T23:55:22Z\"],[47231713148,\"in_progress\",null,\"2026-12-03T23:55:23Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T23:53:21.397Z\",\"success\"],[\"odds\",\"2026-12-03T23:53:51.069Z\",\"success\"],[\"bot\",\"2026-12-03T23:55:06.457Z\",\"success\"],[\"coupons\",\"2026-12-03T23:55:18.352Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T23:53:03.933Z\",\"996 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T23:52:00.363Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"],[\"odds_nesine\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_bsd\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_iddaa\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_bilyoner\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_oley\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_misli\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"]],\"operations\":[[47232793417,\"pending\",null,\"2026-12-04T00:02:35Z\"],[47232793320,\"in_progress\",null,\"2026-12-04T00:02:37Z\"],[47232793114,\"in_progress\",null,\"2026-12-04T00:02:40Z\"],[47232555453,\"completed\",\"success\",\"2026-12-04T00:02:08Z\"],[47231713243,\"completed\",\"success\",\"2026-12-03T23:57:14Z\"],[47231713148,\"completed\",\"success\",\"2026-12-03T23:57:01Z\"]]}"
 }
