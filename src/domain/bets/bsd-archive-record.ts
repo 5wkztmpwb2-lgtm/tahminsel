@@ -13,6 +13,8 @@ export type BsdArchiveSection =
 
 export interface BsdArchivedEventInput {
   eventId: number;
+  leagueId?: number;
+  seasonId?: number;
   fetchedAt: string;
   event: Record<string, unknown>;
   coverage: BsdEventCoverageSnapshot;
@@ -23,6 +25,8 @@ export interface BsdArchivedEventRecord {
   schemaVersion: 1;
   sourceId: "bsd";
   sourceEventId: number;
+  leagueId: number | null;
+  seasonId: number | null;
   recordKey: string;
   fetchedAt: string;
   matchStatus: string | null;
@@ -40,6 +44,8 @@ export function createBsdArchivedEventRecord(input: BsdArchivedEventInput): BsdA
   if (!Number.isSafeInteger(input.eventId) || input.eventId <= 0) {
     throw new Error("eventId must be a positive safe integer");
   }
+  if (input.leagueId !== undefined && (!Number.isSafeInteger(input.leagueId) || input.leagueId <= 0)) throw new Error("leagueId must be positive");
+  if (input.seasonId !== undefined && (!Number.isSafeInteger(input.seasonId) || input.seasonId <= 0)) throw new Error("seasonId must be positive");
   const fetchedAt = new Date(input.fetchedAt);
   if (!Number.isFinite(fetchedAt.getTime())) throw new Error("fetchedAt must be a valid ISO date");
   if (!input.event || typeof input.event !== "object" || Array.isArray(input.event)) {
@@ -61,6 +67,8 @@ export function createBsdArchivedEventRecord(input: BsdArchivedEventInput): BsdA
     schemaVersion: 1,
     sourceId: "bsd",
     sourceEventId: input.eventId,
+    leagueId: input.leagueId ?? null,
+    seasonId: input.seasonId ?? null,
     recordKey: `bsd:event:${input.eventId}`,
     fetchedAt: fetchedAt.toISOString(),
     matchStatus: input.coverage.matchStatus,
