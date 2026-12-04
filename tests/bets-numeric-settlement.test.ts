@@ -7,6 +7,15 @@ describe("European over/under settlement",()=>{
 });
 describe("total goals range",()=>{
  it.each([[0,0,"0-1"],[0,1,"0-1"],[1,1,"2-3"],[2,1,"2-3"],[3,2,"4-5"],[3,3,"6-plus"],[4,3,"6-plus"]] as const)("maps %i-%i to %s", (home,away,expected)=>expect(settleTotalGoalsRange(home,away)).toEqual({status:"settled",winningSelectionId:expected}));
+ it.each([[0,2,"2-3"],[0,3,"2-3"],[2,2,"4-5"],[1,4,"4-5"],[0,6,"6-plus"],[5,1,"6-plus"]] as const)("checks exact range boundary %i-%i => %s",(home,away,expected)=>{
+  expect(settleTotalGoalsRange(home,away)).toEqual({status:"settled",winningSelectionId:expected});
+ });
+ it("rejects fractional, non-finite and negative scores",()=>{
+  expect(settleTotalGoalsRange(1.5,2).status).toBe("invalid");
+  expect(settleTotalGoalsRange(Number.NaN,2).status).toBe("invalid");
+  expect(settleTotalGoalsRange(Number.POSITIVE_INFINITY,2).status).toBe("invalid");
+  expect(settleTotalGoalsRange(1,-1).status).toBe("invalid");
+ });
  it("rejects invalid score values",()=>expect(settleTotalGoalsRange(-1,2).status).toBe("invalid"));
 });
 describe("operator-configured card points",()=>{
