@@ -124,16 +124,21 @@ export function runGoalsAndResultBot(
       continue;
     }
 
-    const eligibleObservations = input.observations.filter((observation) =>
-      observation.matchId === input.match.matchId &&
-      observation.authority === "official" &&
-      observation.completeness === "complete" &&
-      Number.isFinite(observation.value) &&
-      observation.value >= 0 &&
-      Number.isFinite(Date.parse(observation.observedAt)) &&
-      observation.sourceId.trim().length > 0 &&
-      observation.evidenceId.trim().length > 0,
-    );
+    const kickoffMs = Date.parse(input.match.kickoffAt);
+    const eligibleObservations = input.observations.filter((observation) => {
+      const observedAtMs = Date.parse(observation.observedAt);
+      return observation.matchId !== input.match.matchId &&
+        observation.matchId.trim().length > 0 &&
+        observation.authority === "official" &&
+        observation.completeness === "complete" &&
+        Number.isFinite(observation.value) &&
+        observation.value >= 0 &&
+        Number.isFinite(observedAtMs) &&
+        Number.isFinite(kickoffMs) &&
+        observedAtMs < kickoffMs &&
+        observation.sourceId.trim().length > 0 &&
+        observation.evidenceId.trim().length > 0;
+    });
 
     if (eligibleObservations.length === 0) {
       forecasts.push(insufficientForecast(
