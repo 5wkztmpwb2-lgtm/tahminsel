@@ -39,7 +39,7 @@ jobs:
           expected="807025AD50D4ED219D2C9C7D299C004F824EB00CF7F65AFEF607D07B72E6CAFA"
           echo "Supabase CA SHA-256: $actual"
           test "$actual" = "$expected" || { echo "::error::Supabase CA fingerprint mismatch"; exit 1; }
-      - name: Archive at most twenty additional events and verify all thirty-one
+      - name: Archive all finished matches in the selected league-season and verify
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
