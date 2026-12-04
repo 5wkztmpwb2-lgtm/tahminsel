@@ -13,7 +13,21 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="away-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
  });
  it("preserves four distinct first-half and second-half BTTS outcomes",()=>expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-second-half-btts-combination")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]));
- it("verifies only HFT semantics backed by official operator sources",()=>{expect(HALF_TIME_FULL_TIME_MARKET.verification).toBe("verified");expect(HALF_TIME_FULL_TIME_MARKET.selections.every(x=>x.verification==="verified" && x.evidence.length>=2)).toBe(true);for(const m of INITIAL_MARKET_CATALOG.filter(x=>!["half-time-full-time","first-half-result-and-btts","goal-method","corner-odd-even","first-half-score-odd-even","total-goals-odd-even","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","first-half-corners-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"].includes(x.id))){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");} expect(FIRST_HALF_RESULT_AND_BTTS.verification).toBe("verified"); expect(FIRST_HALF_RESULT_AND_BTTS.selections.every(s=>s.verification==="verified" && s.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("ilk-yari-sonucu-ve-karsilikli-gol")))).toBe(true);});
+ it("verifies only HFT semantics backed by official operator sources",()=>{expect(HALF_TIME_FULL_TIME_MARKET.verification).toBe("verified");expect(HALF_TIME_FULL_TIME_MARKET.selections.every(x=>x.verification==="verified" && x.evidence.length>=2)).toBe(true);for(const m of INITIAL_MARKET_CATALOG.filter(x=>!["half-time-full-time","first-half-result","first-half-result-and-btts","match-result","double-chance","both-teams-to-score","first-half-btts","second-half-btts","second-half-result","first-half-double-chance","draw-no-bet","goal-method","corner-odd-even","first-half-score-odd-even","total-goals-odd-even","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","first-half-corners-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"].includes(x.id))){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");} expect(FIRST_HALF_RESULT_AND_BTTS.verification).toBe("verified"); expect(FIRST_HALF_RESULT_AND_BTTS.selections.every(s=>s.verification==="verified" && s.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("ilk-yari-sonucu-ve-karsilikli-gol")))).toBe(true);});
+ it("uses iddaa 0 as the displayed draw while retaining canonical X",()=>{
+  const match=INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result");
+  expect(match?.selections.map(x=>[x.id,x.labelTr])).toEqual([["1","1 (Ev Sahibi)"],["X","0 (Beraberlik)"],["2","2 (Deplasman)"]]);
+  const doubleChance=INITIAL_MARKET_CATALOG.find(x=>x.id==="double-chance");
+  expect(doubleChance?.selections.map(x=>x.labelTr)).toEqual(["1 veya 0","0 veya 2","1 veya 2"]);
+ });
+ it("verifies first-half and second-half result markets from official football rules",()=>{
+  for(const id of ["first-half-result","second-half-result"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
+   expect(market?.verification).toBe("verified");
+   expect(market?.selections.map(x=>x.id)).toEqual(["1","X","2"]);
+   expect(market?.selections.every(x=>x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
+  }
+ });
  it("verifies goal-method outcomes against the official iddaa football rules",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-method");
   expect(market?.verification).toBe("verified");
