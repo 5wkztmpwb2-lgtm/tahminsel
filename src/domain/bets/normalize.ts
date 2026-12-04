@@ -24,7 +24,8 @@ export function normalizeFirstHalfResultAndBttsSelection(bookmaker:Bookmaker,raw
  const value=raw.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g," ").replace(/\+/g," ve ");
  const match=value.match(/^(1|0|x|2) ve (var|yok|evet|hayır|hayir)$/);
  if(!match)return {status:"unknown",reason:"Unrecognized first-half result + BTTS selection: "+raw};
- if(match[1]==="0" && bookmaker!=="bilyoner")return {status:"unknown",reason:"0-to-draw is not verified for "+bookmaker+" in this market"};
+ // 0 and X are equivalent draw tokens in this market; source-specific production
+ // activation is still controlled separately by the verified mapping registry.
  const result=match[1]==="0"||match[1]==="x"?"X":match[1]!;
  const btts=["var","evet"].includes(match[2]!)?"yes":"no";
  return {status:"matched",marketId:"first-half-result-and-btts",selectionId:result+"-"+btts};
