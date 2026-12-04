@@ -9,7 +9,7 @@ const hftEvidence = [
 export const HALF_TIME_FULL_TIME_MARKET:CanonicalMarket={
  id:"half-time-full-time",family:"half_time_full_time",labelTr:"İlk Yarı / Maç Sonucu",
  verification:"verified",evidence:hftEvidence,
- selections:[
+ selections:([
   ["1-1","1/1"],["1-X","1/0"],["1-2","1/2"],["X-1","0/1"],["X-X","0/0"],["X-2","0/2"],["2-1","2/1"],["2-X","2/0"],["2-2","2/2"],
  ].map((pair)=>({id:pair[0],labelTr:pair[1],verification:"verified" as const,evidence:hftEvidence})),
 };
