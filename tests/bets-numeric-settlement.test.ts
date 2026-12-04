@@ -488,3 +488,12 @@ describe("null event collection guards",()=>{
   expect(settleTeamToScore([nil],"home","full_time","yes").status).toBe("invalid");
  });
 });
+
+describe("nested snapshot and metric identity guards",()=>{
+ it("rejects missing nested stat pairs and mismatched shot metrics",()=>{
+  expect(settleFullTimeFoulsCommittedOverUnder({metric:"fouls_committed"} as any,0.5,"over").status).toBe("invalid");
+  expect(settleGoalkeeperSavesOverUnder({metric:"goalkeeper_saves",firstHalf:null,fullTime:{home:1,away:1}} as any,"full_time","home",0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeShotsOverUnder({metric:"shots_on_target",firstHalf:1,fullTime:2} as any,0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeShotsOnTargetOverUnder({metric:"shots",firstHalf:1,fullTime:2} as any,0.5,"over").status).toBe("invalid");
+ });
+});
