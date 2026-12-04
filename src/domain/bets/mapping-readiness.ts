@@ -1,5 +1,5 @@
 import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "./types.js";
-import { findConflictingRawLabels, hasVerifiedCatalogEvidence, validateProductionMapping } from "./validation.js";
+import { auditCanonicalMarketCatalog, findConflictingRawLabels, hasVerifiedCatalogEvidence, validateProductionMapping } from "./validation.js";
 
 export type MappingReadiness = "ready" | "partial" | "missing" | "unverified" | "conflicted" | "catalog_unverified";
 
@@ -53,6 +53,8 @@ export function buildMarketMappingReadiness(
       ))]
     : [];
   const conflicts = findConflictingRawLabels(safeMappings);
+  const catalogIssues = auditCanonicalMarketCatalog(safeCatalog);
+  const invalidMarketIds = new Set(catalogIssues.flatMap((issue) => issue.marketId ? [issue.marketId] : []));
   const marketIdCounts = new Map<string, number>();
   for (const market of safeCatalog) marketIdCounts.set(market.id, (marketIdCounts.get(market.id) ?? 0) + 1);
   const ambiguousMarketIds = new Set([...marketIdCounts].filter(([, count]) => count > 1).map(([id]) => id));
@@ -73,6 +75,7 @@ export function buildMarketMappingReadiness(
       const invalidMappingCount = sourceRows.length - validRows.length;
       let status: MappingReadiness;
       const catalogVerified = !ambiguousMarketIds.has(market.id) &&
+        !invalidMarketIds.has(market.id) &&
         hasVerifiedCatalogEvidence(market, bookmaker);
 
       // Surface source-label conflicts even while catalog semantics remain unverified.
