@@ -5,6 +5,8 @@ import type { BsdArchivedEventRecord } from "./bsd-archive-record.js";
 /** Minimal driver-neutral shape implemented by node-postgres, postgres.js wrappers, etc. */
 export interface BsdPostgresExecutor {
   query(sql: string, values?: readonly unknown[]): Promise<unknown>;
+  /** Optional transaction boundary supplied by a pool/client adapter. */
+  transaction?<T>(work: (transactionExecutor: BsdPostgresExecutor) => Promise<T>): Promise<T>;
 }
 
 interface BsdPostgresCheckpointRow {
@@ -68,6 +70,56 @@ export function createPostgresBsdArchivePersistence(
 ): BsdArchivePersistence & {
   loadCheckpoint(leagueId: number, seasonId: number): Promise<BsdArchiveCheckpoint | null>;
 } {
+  const upsertEvent = async (target: BsdPostgresExecutor, record: BsdArchivedEventRecord) => {
+    await target.query(
+      `INSERT INTO bsd_archive_events (
+        record_key, source_id, source_event_id, league_id, season_id,
+        schema_version, fetched_at, match_status, coverage, present_sections,
+        sections, raw_record, updated_at
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, $11::jsonb, $12::jsonb, NOW())
+      ON CONFLICT (record_key) DO UPDATE SET
+        league_id = EXCLUDED.league_id,
+        season_id = EXCLUDED.season_id,
+        schema_version = EXCLUDED.schema_version,
+        fetched_at = EXCLUDED.fetched_at,
+        match_status = EXCLUDED.match_status,
+        coverage = EXCLUDED.coverage,
+        present_sections = EXCLUDED.present_sections,
+        sections = EXCLUDED.sections,
+        raw_record = EXCLUDED.raw_record,
+        updated_at = NOW()`,
+      [
+        record.recordKey, record.sourceId, record.sourceEventId, record.leagueId,
+        record.seasonId, record.schemaVersion, record.fetchedAt, record.matchStatus,
+        JSON.stringify(record.coverage), record.presentSections,
+        JSON.stringify(record.sections), JSON.stringify(record)
+      ]
+    );
+  };
+
+  const saveCheckpoint = async (target: BsdPostgresExecutor, checkpoint: BsdArchiveCheckpoint) => {
+    await target.query(
+      `INSERT INTO bsd_archive_checkpoints (
+        source_id, league_id, season_id, expected_finished_count, page_size,
+        next_offset, completed_pages, processed_event_ids, status, updated_at
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, NOW())
+      ON CONFLICT (source_id, league_id, season_id) DO UPDATE SET
+        expected_finished_count = EXCLUDED.expected_finished_count,
+        page_size = EXCLUDED.page_size,
+        next_offset = EXCLUDED.next_offset,
+        completed_pages = EXCLUDED.completed_pages,
+        processed_event_ids = EXCLUDED.processed_event_ids,
+        status = EXCLUDED.status,
+        updated_at = NOW()`,
+      [
+        checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId,
+        checkpoint.expectedFinishedCount, checkpoint.pageSize, checkpoint.nextOffset,
+        checkpoint.completedPages, JSON.stringify(checkpoint.processedEventIds),
+        checkpoint.status
+      ]
+    );
+  };
+
   return {
     async loadCheckpoint(leagueId, seasonId) {
       if (!Number.isSafeInteger(leagueId) || leagueId <= 0 ||
@@ -88,53 +140,21 @@ export function createPostgresBsdArchivePersistence(
     },
 
     async upsertEvent(record) {
-      await executor.query(
-        `INSERT INTO bsd_archive_events (
-          record_key, source_id, source_event_id, league_id, season_id,
-          schema_version, fetched_at, match_status, coverage, present_sections,
-          sections, raw_record, updated_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, $11::jsonb, $12::jsonb, NOW())
-        ON CONFLICT (record_key) DO UPDATE SET
-          league_id = EXCLUDED.league_id,
-          season_id = EXCLUDED.season_id,
-          schema_version = EXCLUDED.schema_version,
-          fetched_at = EXCLUDED.fetched_at,
-          match_status = EXCLUDED.match_status,
-          coverage = EXCLUDED.coverage,
-          present_sections = EXCLUDED.present_sections,
-          sections = EXCLUDED.sections,
-          raw_record = EXCLUDED.raw_record,
-          updated_at = NOW()`,
-        [
-          record.recordKey, record.sourceId, record.sourceEventId, record.leagueId,
-          record.seasonId, record.schemaVersion, record.fetchedAt, record.matchStatus,
-          JSON.stringify(record.coverage), record.presentSections,
-          JSON.stringify(record.sections), JSON.stringify(record)
-        ]
-      );
+      await upsertEvent(executor, record);
     },
 
     async saveCheckpoint(checkpoint) {
-      await executor.query(
-        `INSERT INTO bsd_archive_checkpoints (
-          source_id, league_id, season_id, expected_finished_count, page_size,
-          next_offset, completed_pages, processed_event_ids, status, updated_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, NOW())
-        ON CONFLICT (source_id, league_id, season_id) DO UPDATE SET
-          expected_finished_count = EXCLUDED.expected_finished_count,
-          page_size = EXCLUDED.page_size,
-          next_offset = EXCLUDED.next_offset,
-          completed_pages = EXCLUDED.completed_pages,
-          processed_event_ids = EXCLUDED.processed_event_ids,
-          status = EXCLUDED.status,
-          updated_at = NOW()`,
-        [
-          checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId,
-          checkpoint.expectedFinishedCount, checkpoint.pageSize, checkpoint.nextOffset,
-          checkpoint.completedPages, JSON.stringify(checkpoint.processedEventIds),
-          checkpoint.status
-        ]
-      );
+      await saveCheckpoint(executor, checkpoint);
+    },
+
+    async commitPage(records, checkpoint) {
+      const writePage = async (target: BsdPostgresExecutor) => {
+        for (const record of records) await upsertEvent(target, record);
+        await saveCheckpoint(target, checkpoint);
+      };
+      if (executor.transaction) await executor.transaction(writePage);
+      else await writePage(executor);
+    }
     }
   };
 }
