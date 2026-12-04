@@ -478,7 +478,7 @@ export function settleFirstOrLastGoalTeamAndPeriod(
   if(addedOrder!==0)return addedOrder;
   return a.sequence-b.sequence;
  });
- const chosen=kind==="first"?sorted[0]:sorted[sorted.length-1];
+ const chosen=(kind==="first"?sorted[0]:sorted[sorted.length-1])!;
  const winningSelection=`${chosen.scoringSide}-${chosen.period}`;
  return {status:"settled",outcome:selection===winningSelection?"win":"loss"};
 }
