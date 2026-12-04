@@ -13,7 +13,8 @@ const payload = {
     { id: "g1", type: "goal", minute: 12, period_second: 720, is_home: true, player: "A. Striker", player_id: 123, added_time: null },
     { id: "c1", type: "card", minute: 23, period_second: 1380, is_home: true, rescinded: false },
     { id: "c2", type: "card", minute: 67, period_second: 4020, is_home: false, rescinded: true },
-    { id: "c3", type: "card", minute: 70, period_second: 4200, is_home: false, rescinded: false },\n    { type: "varDecision", minute: 64, period_second: 3840, is_home: false, player: "A. Rodriguez", player_id: 867406, decision: "goalNotAwarded", confirmed: false, added_time: null }
+    { id: "c3", type: "card", minute: 70, period_second: 4200, is_home: false, rescinded: false },
+    { type: "varDecision", minute: 64, period_second: 3840, is_home: false, player: "A. Rodriguez", player_id: 867406, decision: "goalNotAwarded", confirmed: false, added_time: null }
   ]
 };
 
@@ -26,7 +27,11 @@ describe("BSD incidents adapter", () => {
       cards: { total: 2 },
       rescindedCards: { total: 1 }
     });
-    expect(result.feed.incidents).toHaveLength(5);\n    expect(result.feed.incidents[4]).toMatchObject({\n      type: "varDecision", decision: "goalNotAwarded", confirmed: false,\n      player: "A. Rodriguez", playerId: 867406, isHome: false\n    });
+    expect(result.feed.incidents).toHaveLength(5);
+    expect(result.feed.incidents[4]).toMatchObject({
+      type: "varDecision", decision: "goalNotAwarded", confirmed: false,
+      player: "A. Rodriguez", playerId: 867406, isHome: false
+    });
   });
 
   it("keeps card counts unknown when rescinded status is missing", () => {
@@ -50,7 +55,13 @@ describe("BSD incidents adapter", () => {
     expect(result.feed.counts.cards.total).toBeNull();
   });
 
-  it("blocks unknown VAR decision values instead of guessing", () => {\n    expect(normalizeBsdIncidents(context, {\n      ...payload, incidents: [{ type: "varDecision", minute: 10, period_second: 600, decision: "maybe" }]\n    })).toMatchObject({ status: "blocked", cause: "invalid_payload" });\n  });\n\n  it("blocks wrong match identity and malformed incident timing", () => {
+  it("blocks unknown VAR decision values instead of guessing", () => {
+    expect(normalizeBsdIncidents(context, {
+      ...payload, incidents: [{ type: "varDecision", minute: 10, period_second: 600, decision: "maybe" }]
+    })).toMatchObject({ status: "blocked", cause: "invalid_payload" });
+  });
+
+  it("blocks wrong match identity and malformed incident timing", () => {
     expect(normalizeBsdIncidents(context, { ...payload, event_id: 1 })).toMatchObject({
       status: "blocked", cause: "invalid_payload"
     });
