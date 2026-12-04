@@ -198,3 +198,16 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - Ordinary Misli fixed-odds İddaa products can therefore use the shared Spor Toto settlement core only after product scope is confirmed. The separate Misli weekly special-market policy remains distinct and must take precedence only for confirmed weekly special products.
 - Implementation entry point: `decideMisliFixedOddsSettlement`; weekly special entry point: `decideMisliWeeklySettlement`.
 - Source: https://www.misli.com/oyun_kurallari.pdf (general rules 11(19)–(21), football market definitions in article 14).
+
+
+## Football player-market eligibility — iddaa and Bilyoner (checked 2026-12-04)
+- Official iddaa Help Center's football player-market page says ordinary pre-match player markets such as scorer, cards, assists, shots, passes, tackles and player specials generally require the selected player to start in the first XI; otherwise the selection is void at 1.00.
+- The same iddaa page gives specific chronology conditions for first/last scorer: a first-scorer selection is void if the player did not appear or entered only after the first goal; a last-scorer selection is void if the player did not appear or was substituted off before the final goal. These are not interchangeable with the ordinary first-XI rule.
+- For live iddaa player markets, the help page says the player must appear in the match; it does not impose the pre-match starting-XI condition. Players who have not appeared yet remain pending while the match is live; if they never appear, the selection is void at 1.00.
+- Bilyoner's current football-bets help page (updated 04 Nov 2026) similarly distinguishes pre-match and live player markets. It says pre-match player specials generally require first-XI status, while the documented live versions accept players regardless of whether they started, subject to the player actually appearing. It separately describes first/last scorer, scorer, cards, assists, passes, tackles and other player markets.
+- Implementation: `src/domain/bets/player-market-eligibility.ts` is a strict eligibility gate for confirmed iddaa/Bilyoner football player-market products only. It distinguishes pre-match vs live, starting XI vs substitute participation, no appearance, first-goal participation and on-field status for the last goal. Unknown player participation or missing event chronology is blocked/pending, never guessed.
+- This module does not settle the statistical outcome (goals, cards, assists, passes, shots, etc.), does not infer official event chronology, and does not model the market-specific 90-minute vs 120-minute/extra-time period yet. Those need separate market-definition rules.
+- Nesine, Oley and Misli player-market eligibility is deliberately blocked until their own current operator terms are verified; the shared fixed-odds match settlement rules do not prove player-market terms.
+- Sources:
+  - iddaa Help Center, “Oyuncu Bahisleri”: https://www.iddaa.com/yardim/futbol/detay/oyuncu-bahisleri-17034
+  - Bilyoner Help, “Futbol Bahisleri Nelerdir?” (updated 04 Nov 2026): https://yardim.bilyoner.com/hc/tr/articles/14820679057937-Futbol-Bahisleri-Nelerdir
