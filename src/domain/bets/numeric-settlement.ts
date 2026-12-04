@@ -212,7 +212,7 @@ export function settlePossessionOverUnder(s:PossessionSnapshot,period:Possession
  if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown possession team"};
  if(!Number.isFinite(line)||line<0||line>100||!Number.isInteger(line*2)||line*2%2===0)return {status:"invalid",reason:"Possession line must be a valid half-point percentage from 0.5 to 99.5"};
  if(side!=="over"&&side!=="under")return {status:"invalid",reason:"Unknown over/under side"};
- const value=s[period][team];
+ const value=period==="first_half"?s.firstHalf[team]:period==="second_half"?s.secondHalf[team]:s.fullTime[team];
  if(value===line)return {status:"settled",outcome:"push"};
  const over=value>line;
  return {status:"settled",outcome:(side==="over"?over:!over)?"win":"loss"};
