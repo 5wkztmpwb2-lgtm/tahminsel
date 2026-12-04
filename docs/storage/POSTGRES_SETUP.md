@@ -12,7 +12,7 @@ The archive adapter is provider-neutral. Use a managed PostgreSQL service or a s
 6. Apply `004_bsd_api_quota_ledger.sql` before enabling parallel BSD workers.
 7. For legacy JSONB deployments, back up and apply migration `003`.
 8. Run the rollback-safe smoke test with `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/002_bsd_archive_smoke_test.sql`. It inserts a test event and checkpoint, verifies both can be read, then rolls the transaction back.
-9. Verify the application role can SELECT, INSERT and UPDATE the archive events, checkpoints and checkpoint-event ledger tables. Keep schema ownership and migration privileges separate from runtime privileges where practical.
+9. Verify the application role can SELECT, INSERT and UPDATE the archive events, checkpoints, checkpoint-event ledger and API quota-window tables. Keep schema ownership and migration privileges separate from runtime privileges where practical.
 
 ## Before enabling ingestion
 
