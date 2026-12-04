@@ -25,22 +25,23 @@ const payload = {
 
 describe("BSD shotmap adapter", () => {
   it("normalizes per-shot events and counts goals/saves as shots on target", () => {
-    expect(normalizeBsdShotmap(context, payload)).toMatchObject({
-      status: "accepted",
-      feed: {
-        definitionId: "bsd-shotmap-shot-events-v2",
-        shootoutIncluded: false,
-        counts: {
-          home: { shots: 3, shotsOnTarget: 1 },
-          away: { shots: 2, shotsOnTarget: 1 }
-        },
-        shots: [
-          { ordinal: 0, type: "goal", xg: 0.34, xgot: 0.61 },
-          { ordinal: 1, type: "save", xg: 0.2, xgot: 0.4 },
-          { ordinal: 2, type: "miss", xgot: null }
-        ]
-      }
+    const result = normalizeBsdShotmap(context, payload);
+    expect(result.status).toBe("accepted");
+    if (result.status !== "accepted") return;
+    expect(result.feed.definitionId).toBe("bsd-shotmap-shot-events-v2");
+    expect(result.feed.shootoutIncluded).toBe(false);
+    expect(result.feed.counts).toEqual({
+      home: { shots: 3, shotsOnTarget: 1 },
+      away: { shots: 2, shotsOnTarget: 1 }
     });
+    expect(result.feed.shots).toHaveLength(5);
+    expect(result.feed.shots.map(shot => ({ ordinal: shot.ordinal, type: shot.type, xg: shot.xg, xgot: shot.xgot }))).toEqual([
+      { ordinal: 0, type: "goal", xg: 0.34, xgot: 0.61 },
+      { ordinal: 1, type: "save", xg: 0.2, xgot: 0.4 },
+      { ordinal: 2, type: "miss", xg: 0.1, xgot: null },
+      { ordinal: 3, type: "block", xg: 0.08, xgot: null },
+      { ordinal: 4, type: "post", xg: 0.3, xgot: null }
+    ]);
   });
 
   it("keeps an empty shotmap as zero events only when the payload explicitly supplies an empty array", () => {
