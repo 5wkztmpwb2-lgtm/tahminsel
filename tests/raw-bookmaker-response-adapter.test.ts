@@ -6,7 +6,7 @@ import { captureRawBookmakerResponse } from "../src/domain/bets/raw-bookmaker-re
 import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/types.js";
 
 const evidence = { bookmaker: "iddaa" as const, sourceUrl: "https://www.iddaa.com/yardim/futbol", checkedAt: "2026-12-04T00:00:00Z" };
-const market: CanonicalMarket = { id: "match-result", family: "match_result", labelTr: "Maç Sonucu", verification: "verified", selections: [{ id: "1", labelTr: "Ev Sahibi", verification: "verified", evidence: [evidence] }] };
+const market: CanonicalMarket = { id: "match-result", family: "match_result", labelTr: "Maç Sonucu", verification: "verified", evidence: [evidence], selections: [{ id: "1", labelTr: "Ev Sahibi", verification: "verified", evidence: [evidence] }] };
 const mapping: SourceMarketLabel = { bookmaker: "iddaa", rawMarketName: "Maç Sonucu", rawSelectionName: "1", marketId: "match-result", selectionId: "1", verification: "verified", evidence: [evidence] };
 const registry = new BettingMappingRegistry([mapping], [market]);
 const bytes = new TextEncoder().encode('{"markets":[{"name":"Maç Sonucu","selections":[{"name":"1","odds":"2.15"}]}]}');
