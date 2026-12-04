@@ -104,3 +104,11 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - The official rulebook also defines first-half/second-half and full-time double chance, draw-no-bet/refund, clean-sheet wins, and highest-scoring half as distinct markets. These must not be collapsed into match-result or HFT aliases.
 - Sources: https://www.misli.com/oyun_kurallari.pdf (football rules, including match result, first-half result, second-half result, HFT and BTTS); https://www.misli.com/misli-yardim-webview/karsilasma_ozel_bahisleri (Misli-specific special markets and their 90-minute/added-time scope).
 - These findings are rulebook-level evidence only. The exact Misli feed market names, selection labels, settlement payloads, and version currently used by the app remain to be captured and verified. Do not enable production mappings from these findings alone.
+
+
+## Correction — Misli BTTS own-goal rule (2026-12-04)
+- Correction to the earlier note above: the Misli-hosted official İddaa game-plan PDF explicitly states under football “Her İki Takımın Gol Atması (Karşılıklı Gol)” that own goals count for BTTS (PDF page 11, clause 17(a)). Therefore the earlier statement that Misli BTTS excludes own goals was incorrect and is withdrawn.
+- The same official PDF distinguishes player-scorer markets: own goals are excluded from ordinary first/last/any player scorer settlement unless the market is explicitly an own-goal market. This player-market exception must not be generalized to team-level BTTS.
+- The rulebook defines first-half result, second-half result (first-half score excluded), and first-half/match-result as separate markets. It also defines HFT as the combined first-half and match result; the exact operator feed aliases and separators remain unverified.
+- The official game plan is published on Misli's own rules page/PDF: https://images.misli.com/OyunKurallari/Iddaa_Oyun_Kurallari.pdf. Relevant clauses: football match/half/HFT at PDF page 7; BTTS and own-goal treatment at PDF page 11; corner counting at PDF page 12.
+- This replaces the earlier incorrect Misli BTTS own-goal exclusion note. No production feed mapping should be inferred from a rulebook alone.
