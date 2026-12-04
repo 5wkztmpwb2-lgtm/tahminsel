@@ -229,6 +229,41 @@ describe("goals and result bot", () => {
     expect(predict).toHaveBeenCalledTimes(1);
   });
 
+  it("requires evidence from both halves for both-halves markets", () => {
+    const selection = {
+      marketId: "both-halves-btts", selectionId: "yes",
+      marketLabelTr: "Her iki yarı KG", selectionLabelTr: "Var",
+      semanticVersion: "1", period: "match" as const,
+    };
+    const firstHalf = {
+      ...baseInput.observations[0]!, period: "first_half" as const,
+      evidenceId: "first-half-goal",
+    };
+    const secondHalf = {
+      ...baseInput.observations[0]!, period: "second_half" as const,
+      evidenceId: "second-half-goal",
+    };
+    const fullTime = {
+      ...baseInput.observations[0]!, evidenceId: "full-time-goal",
+    };
+    const predict = vi.fn((context: GoalResultModelContext) => ({
+      probability: 0.52, confidence: "low" as const,
+      rationaleCodes: ["both_halves_history"],
+      evidenceIds: context.observations.map(item => item.evidenceId),
+    }));
+    const result = runGoalsAndResultBot({
+      ...baseInput, selections: [selection],
+      observations: [firstHalf, secondHalf, fullTime],
+    }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+    expect(predict).toHaveBeenCalledTimes(1);
+    expect(predict.mock.calls[0]?.[0].observations.map(item => item.period).sort())
+      .toEqual(["first_half", "second_half"]);
+    expect(result.forecasts[0]?.status).toBe("priced");
+  });
+
   it("ignores markets owned by other specialist bots", () => {
     const result = runGoalsAndResultBot(baseInput, {
       generatedAt: "2026-12-04T12:00:00.000Z",
