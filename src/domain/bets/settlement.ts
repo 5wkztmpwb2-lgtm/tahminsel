@@ -80,6 +80,18 @@ export function settleSecondHalfDoubleChance(s:FootballScoreSnapshot):MultiSettl
  const winningSelectionIds=outcome==="1"?["1x","12"]:outcome==="X"?["1x","x2"]:["x2","12"];
  return {status:"settled",winningSelectionIds};
 }
+export function settleWinningMargin(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const margin=s.fullTimeHome-s.fullTimeAway;
+ const winningSelectionId=margin===0?"X":margin>0?(margin>=3?"home-3-plus":margin===2?"home-2":"home-1"):(margin<=-3?"away-3-plus":margin===-2?"away-2":"away-1");
+ return {status:"settled",winningSelectionId};
+}
+export function settleMostGoalsHalf(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const firstHalf=s.halfTimeHome+s.halfTimeAway;
+ const secondHalf=(s.fullTimeHome-s.halfTimeHome)+(s.fullTimeAway-s.halfTimeAway);
+ return {status:"settled",winningSelectionId:firstHalf>secondHalf?"first_half":secondHalf>firstHalf?"second_half":"equal"};
+}
 export function settleTeamWinMargin(s:FootballScoreSnapshot,team:"home"|"away"):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
