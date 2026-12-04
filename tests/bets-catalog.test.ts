@@ -108,6 +108,24 @@ describe("canonical betting vocabulary",()=>{
   expect(market.selections.map(x=>x.id)).toEqual(["0-1","2-3","4-5","6-plus"]);
   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
  });
+ it("attaches exact official iddaa rules to corner and team-stat threshold markets without inventing outcomes",()=>{
+  const evidenceById:Record<string,string>={
+   "first-half-corners-over-under":"ilk-yari-korner-sayisi-a-u-264",
+   "home-team-corners-over-under":"ev-sahibi-toplam-korner-alti-ustu-7436",
+   "away-team-corners-over-under":"deplasman-toplam-korner-alti-ustu-7437",
+   "team-tackles":"takim-top-calma-43413",
+   "team-interceptions":"takim-pas-arasi-43414",
+  };
+  for(const [id,urlPart] of Object.entries(evidenceById)){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-tackles")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-interceptions")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-throw-ins")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
+ });
  it("declares European half-line policy for verified total goals Alt/Üst",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under");
   expect(market).toMatchObject({verification:"verified",linePolicy:"european_half"});
