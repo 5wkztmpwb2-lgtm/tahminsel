@@ -24,12 +24,6 @@ export function settleTotalGoalsOverUnderAndBtts(s:FootballScoreSnapshot,line:nu
  const btts=s.fullTimeHome>0&&s.fullTimeAway>0;
  return {status:"settled",winningSelectionId:(total.outcome==="win"?"over":"under")+"-"+(btts?"yes":"no")};
 }
-export function settleTotalGoalsRange(s:FootballScoreSnapshot):SettlementResult {
- if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
- const total=s.fullTimeHome+s.fullTimeAway;
- const winningSelectionId=total<=1?"0-1":total<=3?"2-3":total<=5?"4-5":"6-plus";
- return {status:"settled",winningSelectionId};
-}
 export function settleFullTimeGoalsOverUnder(s:FootballScoreSnapshot,line:number,side:OverUnderSide):BinarySettlement {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return settleEuropeanOverUnder(s.fullTimeHome+s.fullTimeAway,line,side);
