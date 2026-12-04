@@ -12,6 +12,7 @@ const catalog: CanonicalMarket[] = [{
   family: "match_result",
   labelTr: "Maç Sonucu",
   verification: "verified",
+  evidence: [evidence],
   selections: [
     { id: "1", labelTr: "Ev sahibi", verification: "verified", evidence: [evidence] },
     { id: "X", labelTr: "Beraberlik", verification: "verified", evidence: [evidence] },
