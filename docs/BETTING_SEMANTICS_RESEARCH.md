@@ -142,7 +142,7 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - These findings improve rulebook coverage but do not complete operator-specific settlement verification. Live settlement payloads, exact provider event statuses, and special-market exceptions still need independent evidence and tests.
 
 
-## Oley — Spor Toto general settlement rules cross-reference (checked 2026-12-04)
+## Oley — Historical Spor Toto rule text (superseded by the current 26.11.2024 plan below)
 - Oley's membership agreement clause 5.2.2 says games offered by Oley are subject to the game rules set by Spor Toto Teşkilat Başkanlığı. The official Spor Toto fixed-odds game plan's general rule 15 therefore provides a relevant governing baseline for Oley fixed-odds İddaa products, rather than an Oley-invented or independently authored rule.
 - Rule 15(1): if an interrupted match is restarted from the beginning, the original bets are evaluated against the score at interruption; the restarted fixture is not used.
 - Rule 15(2): if a match is cancelled/postponed and is not played within the next calendar day after the officially scheduled date (match-country local time), or the home/away designation or opponents change after publication, bets are void at odds 1.00.
@@ -176,7 +176,7 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - Bilyoner's help page “Maç İptal Olur Veya Ertelenirse Kuponum Nasıl Değerlendirilir?” says postponed/cancelled matches are governed by the fixed-odds game rules; a match not played within the next calendar day (match-country local time) is void at 1.00. It defines the window as the end of the next calendar day, not a rolling 24 hours.
 - For interrupted matches, the page says that if the match is not played within the next calendar day, all bets are void at 1.00 except bets whose outcome was already determined at interruption; its explanation applies irrespective of whether interruption was in the first or second half.
 - The same page says a fixture restarted from the beginning is evaluated using the score at interruption, not the restarted match.
-- This public help wording does not expressly describe the second-half-started match-result/double-chance/HFT/handicap exception present in Spor Toto general rule 15 used as the scoped Oley fixed-odds baseline. Treat this as an operator wording/scope discrepancy; do not copy the Oley second-half exception into Bilyoner code until the applicable current Bilyoner product rules and official settlement evidence are reconciled.
+- Bilyoner's help wording aligns with the current 26.11.2024 Spor Toto plan's general rules 11(19)–(21): it does not create a second-half market exception. The older PDF version previously consulted contained different wording and is superseded for this implementation.
 - Source: Bilyoner Help, https://yardim.bilyoner.com/hc/tr/articles/13884746983569-Ma%C3%A7-%C4%B0ptal-Olur-Veya-Ertelenirse-Kuponum-Nas%C4%B1l-De%C4%9Ferlendirilir.
 - Bilyoner's football-market help page separately defines player and match markets, but does not by itself verify the settlement payload or raw feed labels. Keep those unverified.
 
