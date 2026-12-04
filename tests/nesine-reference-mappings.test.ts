@@ -28,6 +28,27 @@ describe("Nesine official UI reference mappings",()=>{
   const outcomes:readonly (readonly [string,string])[]=[["1/1","1-1"],["1/X","1-X"],["1/2","1-2"],["X/1","X-1"],["X/X","X-X"],["X/2","X-2"],["2/1","2-1"],["2/X","2-X"],["2/2","2-2"]];
   for(const [raw,canonical] of outcomes) expect(registry.resolve("nesine","İlk Yarı/Maç Sonucu",raw)).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:canonical});
  });
+ it("maps additional official Nesine result, BTTS and team markets exactly",()=>{
+  const cases:readonly [string,string,string,string][]=[
+   ["Maç Sonucu ve Karşılıklı Gol","MS1 & Var","match-result-and-btts","1-yes"],
+   ["Maç Sonucu ve Karşılıklı Gol","MSX & Yok","match-result-and-btts","X-no"],
+   ["1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Hayır","first-second-half-btts-combination","yes-no"],
+   ["1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y X & Var","first-half-result-and-btts","X-yes"],
+   ["1. Yarı Çifte Şans","1.Y X-2","first-half-double-chance","x2"],
+   ["1. Yarı Sonucu","1.Y X","first-half-result","X"],
+   ["2. Yarı Sonucu","2.Y 2","second-half-result","2"],
+   ["Ev Sahibi Her İki Yarıyı da Kazanır","Evet","home-team-wins-both-halves","yes"],
+   ["Deplasman Herhangi Bir Yarıyı Kazanır","Hayır","away-team-wins-a-half","no"],
+   ["Ev Sahibi İki Yarıda da Gol","Atar","home-team-scores-both-halves","yes"],
+   ["İlk Golü Hangi Takım Atar?","Olmaz","first-goal-team","none"],
+   ["En Çok Gol Olacak Yarı","Eşit","most-goals-half","equal"],
+   ["Hangi Takım Kaç Farkla Kazanır?","Dep. 3+","winning-margin","away-3-plus"],
+   ["Toplam Korner Aralığı","12+","total-corners-range","12-plus"],
+   ["1. Yarı Korner Aralığı","5-6","first-half-corners-range","5-6"],
+   ["Penaltı Olur Mu?","Hayır","penalty-occurs","no"]
+  ];
+  for(const [rawMarket,rawSelection,marketId,selectionId] of cases) expect(registry.resolve("nesine",rawMarket,rawSelection)).toMatchObject({status:"matched",marketId,selectionId});
+ });
  it("does not fuzzy-match altered operator labels or invented outcomes",()=>{
   expect(registry.resolve("nesine","İlk Yarı / Maç Sonucu","1/X").status).toBe("unknown");
   expect(registry.resolve("nesine","Çifte Şans","1/0").status).toBe("unknown");
