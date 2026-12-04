@@ -11,7 +11,6 @@ if (!databaseUrl || !token) throw new Error("DATABASE_URL and BSD_API_KEY must b
 
 const leagueId = 3;
 const seasonId = 290;
-const targetOffset = 31;
 const initialEventIds = [319964, 319965, 319966, 319967, 319968, 319969, 319970, 319971, 319972, 319973, 319974];
 const ca = readFileSync(new URL("./certs/supabase-prod-ca-2021.crt", import.meta.url), "utf8");
 const connectionUrl = new URL(databaseUrl);
@@ -61,9 +60,10 @@ try {
       checkpoint.expectedFinishedCount < targetOffset ||
       checkpoint.nextOffset < 11 || checkpoint.nextOffset > targetOffset ||
       initialEventIds.some(id => !checkpoint.processedEventIds.includes(id))) {
-    throw new Error("Expected the verified eleven-event baseline and a resumable offset through thirty-one; refusing unrelated archive work.");
+    throw new Error("Expected the verified eleven-event baseline and a valid season checkpoint; refusing unrelated archive work.");
   }
 
+  const targetOffset = checkpoint.expectedFinishedCount;
   const quotaGuard = createPostgresBsdApiQuotaGuard(executor, {
     quotaWindowKey: `utc-${new Date().toISOString().slice(0, 10)}`,
     dailyLimit: 7500,
@@ -95,7 +95,7 @@ try {
   if (!persistedCheckpoint || persistedCheckpoint.nextOffset !== targetOffset ||
       persistedCheckpoint.processedEventIds.length !== targetOffset ||
       addedEventIds.some(id => !persistedCheckpoint.processedEventIds.includes(id))) {
-    throw new Error("Final checkpoint and event ledger do not match the thirty-one-event bounded sample.");
+    throw new Error("Final checkpoint and event ledger do not match the complete finished-match season.");
   }
 
   const verify = await pool.query(
@@ -110,7 +110,7 @@ try {
   if (verify.rowCount !== targetOffset || verify.rows.length !== targetOffset ||
       verify.rows.some(row => row.match_status !== "finished" ||
         !Array.isArray(row.present_sections) || !row.present_sections.includes("event"))) {
-    throw new Error("Read-after-write verification failed for the complete thirty-one-event archive sample.");
+    throw new Error("Read-after-write verification failed for the complete finished-match season.");
   }
 
   const integrity = await persistence.createCoverageAndIntegrityReport(leagueId, seasonId);
@@ -122,12 +122,13 @@ try {
     status: "success",
     source: "BSD Football API v2",
     destination: "Supabase PostgreSQL",
-    mode: "bounded-resumable-batch",
+    mode: "full-season-resumable-archive",
     leagueId,
     seasonId,
     startingOffset,
     endingOffset: persistedCheckpoint.nextOffset,
-    totalArchivedEventsInSample: verify.rowCount,
+    expectedFinishedMatchCount: targetOffset,
+    totalArchivedFinishedMatches: verify.rowCount,
     newlyArchivedEventIds: addedEventIds,
     allEventIds: persistedCheckpoint.processedEventIds,
     newlyArchivedOddsMarketCounts: verify.rows
@@ -136,7 +137,7 @@ try {
     apiRequestsForNewEvents: totalApiRequests,
     coverage: integrity.coverage,
     integrityIssueCount: integrity.integrity.integrityIssueCount,
-    note: "Resumes from the current committed checkpoint and archives up to thirty-one finished events; no full-season import or schedule."
+    note: "Archives every finished match in this league-season, one checkpointed event at a time; quota guard remains active."
   }, null, 2));
 } finally {
   await pool.end();
