@@ -56,14 +56,13 @@ const executor = {
 try {
   const persistence = createPostgresBsdArchivePersistence(executor);
   const checkpoint = await persistence.loadCheckpoint(leagueId, seasonId);
-  if (!checkpoint || checkpoint.pageSize !== 1 ||
-      checkpoint.expectedFinishedCount < targetOffset ||
+  if (!checkpoint) throw new Error("No verified BSD archive checkpoint exists for this league-season.");
+  const targetOffset = checkpoint.expectedFinishedCount;
+  if (checkpoint.pageSize !== 1 ||
       checkpoint.nextOffset < 11 || checkpoint.nextOffset > targetOffset ||
       initialEventIds.some(id => !checkpoint.processedEventIds.includes(id))) {
     throw new Error("Expected the verified eleven-event baseline and a valid season checkpoint; refusing unrelated archive work.");
   }
-
-  const targetOffset = checkpoint.expectedFinishedCount;
   const quotaGuard = createPostgresBsdApiQuotaGuard(executor, {
     quotaWindowKey: `utc-${new Date().toISOString().slice(0, 10)}`,
     dailyLimit: 7500,
