@@ -61,11 +61,13 @@ export function runCentralDecisionEngine(
   const rejected: { botId: ExpertBotId; reason: string }[] = [];
   const warnings: string[] = [];
   const seenBots = new Set<ExpertBotId>();
+  const duplicateBots = new Set<ExpertBotId>();
   const candidates = new Map<string, CentralDecisionCandidate>();
   const conflicts = new Set<string>();
 
   for (const output of outputs) {
     if (seenBots.has(output.botId)) {
+      duplicateBots.add(output.botId);
       rejected.push({ botId: output.botId, reason: "duplicate_bot_output" });
       continue;
     }
@@ -108,6 +110,9 @@ export function runCentralDecisionEngine(
   }
 
   for (const key of conflicts) candidates.delete(key);
+  for (const [key, candidate] of candidates) {
+    if (candidate.contributingBots.some((botId) => duplicateBots.has(botId))) candidates.delete(key);
+  }
   const candidateList = [...candidates.values()];
   const status = candidateList.length === 0 ? "blocked"
     : rejected.length > 0 || warnings.length > 0 || outputs.length < 3 ? "partial"
