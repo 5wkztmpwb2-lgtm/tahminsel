@@ -8,6 +8,7 @@ export * from "./mapping-registry.js";
 export * from "./goal-event-reconciliation.js";
 export * from "./verified-goal-settlement.js";
 export * from "./stat-count-reconciliation.js";
+export * from "./stat-provider-adapter.js";
 export * from "./verified-stat-settlement.js";
 export * from "./card-event-reconciliation.js";
 export * from "./verified-card-settlement.js";
