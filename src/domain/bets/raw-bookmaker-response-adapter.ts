@@ -9,6 +9,8 @@ import {
 
 export interface RawBookmakerResponseInput {
   bookmaker: Bookmaker;
+  /** Must be operator_native only when the source contract proves labels are original operator labels. */
+  labelProvenance: "operator_native" | "aggregator_normalized";
   sourceEventId: string;
   fetchedAt: string;
   payloadVersion: string;
@@ -46,6 +48,7 @@ export function captureRawBookmakerResponse(
 
   return captureBookmakerSnapshot({
     bookmaker: input.bookmaker,
+    labelProvenance: input.labelProvenance,
     sourceEventId: input.sourceEventId,
     fetchedAt: input.fetchedAt,
     payloadVersion: input.payloadVersion,
