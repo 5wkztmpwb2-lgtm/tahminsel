@@ -97,3 +97,6 @@
 - [x] Add a fail-closed test for unknown interruption-selection finality.
 - [x] Model Misli weekly market fixture status as an aggregate across all fixtures, not as a single-match status.
 - [ ] Run and verify CI for the current branch head after the Oley correction and Misli weekly policy changes.
+
+- [x] Share the current Spor Toto fixed-odds settlement core between Oley and Bilyoner with explicit operator-specific entry points; both remain gated to confirmed fixed-odds İddaa products.
+- [ ] Verify Bilyoner player-market interrupted-match exceptions separately; do not assume generic match-market settlement covers player props.
