@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleTeamGoalsOverUnder} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -291,6 +291,34 @@ describe("inclusive goal-minute interval settlement",()=>{
  });
 });
 
+
+
+describe("team-specific goal count settlement",()=>{
+ const events=[
+  {goalId:"h1",scoringSide:"home" as const,matchMinute:18,period:"first_half" as const,sequence:1},
+  {goalId:"a1",scoringSide:"away" as const,matchMinute:42,period:"first_half" as const,sequence:2},
+  {goalId:"h2",scoringSide:"home" as const,matchMinute:67,period:"second_half" as const,sequence:3},
+  {goalId:"a2",scoringSide:"away" as const,matchMinute:84,period:"second_half" as const,sequence:4},
+  {goalId:"h2",scoringSide:"home" as const,matchMinute:67,period:"second_half" as const,sequence:3}
+ ];
+ it("settles each team's first-half, second-half and full-time goals separately",()=>{
+  expect(settleTeamGoalsOverUnder(events,"home","first_half",0.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamGoalsOverUnder(events,"away","first_half",1.5,"under")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamGoalsOverUnder(events,"home","second_half",0.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamGoalsOverUnder(events,"away","full_time",1.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamGoalsOverUnder(events,"home","full_time",2.5,"under")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects invalid sides, periods and conflicting duplicate goal records",()=>{
+  expect(settleTeamGoalsOverUnder(events,"draw" as "home","full_time",0.5,"over").status).toBe("invalid");
+  expect(settleTeamGoalsOverUnder(events,"home","extra" as "full_time",0.5,"over").status).toBe("invalid");
+  expect(settleTeamGoalsOverUnder([events[0],{...events[0],scoringSide:"away"}],"home","full_time",0.5,"over").status).toBe("invalid");
+ });
+ it("credits own goals to the team awarded the goal by the event feed",()=>{
+  const ownGoal={goalId:"og1",scoringSide:"away" as const,matchMinute:30,period:"first_half" as const,sequence:1};
+  expect(settleTeamGoalsOverUnder([ownGoal],"away","first_half",0.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamGoalsOverUnder([ownGoal],"home","first_half",0.5,"over")).toEqual({status:"settled",outcome:"loss"});
+ });
+});
 
 describe("first and last goal scoring-team settlement",()=>{
  const events=[
