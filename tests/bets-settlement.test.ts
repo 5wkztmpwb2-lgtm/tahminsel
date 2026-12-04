@@ -35,6 +35,20 @@ describe("score-based settlement outcomes",()=>{
   expect(settleHomeTeamScoresBothHalves(firstHalfOnly).winningSelectionId).toBe("no");
   expect(settleAwayTeamScoresBothHalves(firstHalfOnly).winningSelectionId).toBe("no");
  });
+ it("cross-checks each team's scoring in both halves independently",()=>{
+  const cases=[
+   [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0},"yes","no"],
+   [{halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:2},"no","yes"],
+   [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:2},"yes","yes"],
+   [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:1,fullTimeAway:1},"no","no"],
+   [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0},"no","no"],
+   [{halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:1},"no","no"]
+  ] as const;
+  for(const [score,home,away] of cases){
+   expect(settleHomeTeamScoresBothHalves(score).winningSelectionId).toBe(home);
+   expect(settleAwayTeamScoresBothHalves(score).winningSelectionId).toBe(away);
+  }
+ });
  it("requires both teams to score in each half",()=>expect(settleBothTeamsScoreInBothHalves({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:2})).toEqual({status:"settled",winningSelectionId:"yes"}));
  it("settles first-half and second-half BTTS as four distinct outcomes",()=>{
   expect(settleFirstAndSecondHalfBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:2}).winningSelectionId).toBe("yes-yes");
