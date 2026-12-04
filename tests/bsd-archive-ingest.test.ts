@@ -81,4 +81,46 @@ describe("BSD archive ingestion", () => {
     expect(writes).toBe(0);
     expect(checkpoint.nextOffset).toBe(0);
   });
+
+  it("uses the full worst-case per-event budget without issuing an extra request", async () => {
+    const requests: string[] = [];
+    const checkpoint = createBsdArchiveCheckpoint({
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 1, pageSize: 1
+    });
+    const values: Record<string, unknown> = {
+      "/events/?league_id=4&season_id=2026&status=finished&limit=1&offset=0": {
+        count: 1, results: [{ id: 78 }]
+      },
+      "/events/78/": { id: 78, status: "finished", has_play_by_play: true },
+      "/events/78/availability/": {
+        event_id: 78, status: "finished",
+        available: { stats: true, lineups: true, incidents: true, shotmap: true,
+          player_stats: true, odds: true, heatmaps: true }
+      },
+      "/events/78/stats/": { home: { total_shots: 5 }, shotmap: [{ id: "shot-1" }] },
+      "/events/78/lineups/": { lineups: [] },
+      "/events/78/incidents/": { incidents: [] },
+      "/events/78/commentary/": { commentary: [] },
+      "/events/78/player-stats/": { players: [] },
+      "/events/78/odds/": { markets: [] },
+      "/events/78/heatmaps/": { heatmaps: [] }
+    };
+    const api = {
+      async get<T>(path: string) {
+        requests.push(path);
+        if (!(path in values)) throw new Error("Unexpected request");
+        return { data: values[path] as T, rateLimit: null, rateLimitPolicy: null };
+      }
+    };
+    const writes: string[] = [];
+    const result = await ingestBsdArchivePage(checkpoint, api, {
+      async upsertEvent(record) { writes.push(`event:${record.sourceEventId}`); },
+      async saveCheckpoint(next) { writes.push(`checkpoint:${next.nextOffset}`); }
+    }, { maxEvents: 1, maxApiRequests: 10 });
+
+    expect(result.apiRequests).toBe(10);
+    expect(requests).toHaveLength(10);
+    expect(writes).toEqual(["event:78", "checkpoint:1"]);
+  });
+
 });
