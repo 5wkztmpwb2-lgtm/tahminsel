@@ -42,3 +42,4 @@ export * from "./player-stat-reconciliation.js";
 export * from "./bsd-player-stat-adapter.js";
 export * from "./player-observation-reconciliation.js";
 export * from "./verified-player-stat-settlement.js";
+export * from "../engines/bot-contracts.js";
