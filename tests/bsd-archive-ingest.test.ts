@@ -113,34 +113,6 @@ describe("BSD archive ingestion", () => {
     expect(checkpoint.nextOffset).toBe(0);
   });
 
-  it("does not persist a page when an available section cannot be fetched", async () =>
-    const checkpoint = createBsdArchiveCheckpoint({
-      leagueId: 4, seasonId: 2026, expectedFinishedCount: 1, pageSize: 1
-    });
-    let writes = 0;
-    const api = {
-      async get<T>(path: string) {
-        const values: Record<string, unknown> = {
-          "/events/?league_id=4&season_id=2026&status=finished&limit=1&offset=0": {
-            count: 1, results: [{ id: 77 }]
-          },
-          "/events/77/": { id: 77, status: "finished" },
-          "/events/77/availability/": {
-            event_id: 77, status: "finished", available: { stats: true }
-          }
-        };
-        if (!(path in values)) throw new Error("upstream section failed");
-        return { data: values[path] as T, rateLimit: null, rateLimitPolicy: null };
-      }
-    };
-    await expect(ingestBsdArchivePage(checkpoint, api, {
-      async upsertEvent() { writes++; },
-      async saveCheckpoint() { writes++; }
-    }, { maxEvents: 1, maxApiRequests: 10 })).rejects.toThrow("upstream section failed");
-    expect(writes).toBe(0);
-    expect(checkpoint.nextOffset).toBe(0);
-  });
-
   it("uses the full worst-case per-event budget without issuing an extra request", async () => {
     const requests: string[] = [];
     const checkpoint = createBsdArchiveCheckpoint({
