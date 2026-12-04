@@ -1,5 +1,6 @@
 import { parseBsdRateLimitRemaining, type BsdApiResponse } from "./bsd-api-client.js";
 import type { BsdArchiveCheckpoint } from "./bsd-archive-checkpoint.js";
+import type { BsdApiQuotaGuard } from "./bsd-api-quota-guard.js";
 import { createBsdEventCoverageSnapshot, type BsdAvailabilityPayload } from "./bsd-data-coverage.js";
 import { commitBsdArchivePage, type BsdArchivePersistence } from "./bsd-archive-store.js";
 
@@ -25,6 +26,8 @@ export interface BsdArchiveIngestionOptions {
   maxApiRequests?: number;
   /** Injected for deterministic tests; production callers should omit it. */
   fetchedAt?: string;
+  /** Persistent cross-worker quota gate; use the same quota window key for every worker sharing this API key. */
+  quotaGuard?: BsdApiQuotaGuard;
 }
 
 export interface BsdArchiveIngestionResult {
@@ -60,9 +63,11 @@ export async function ingestBsdArchivePage(
   async function get<T>(path: string): Promise<T> {
     if (remainingDailyQuota === 0) throw new Error("BSD daily API quota exhausted; archive checkpoint was not advanced");
     if (apiRequests >= maxApiRequests) throw new Error("BSD API request budget exceeded");
+    await options.quotaGuard?.reserveRequest();
     const response = await api.get<T>(path);
     apiRequests += 1;
     remainingDailyQuota = parseBsdRateLimitRemaining(response.rateLimit);
+    await options.quotaGuard?.observeResponse(response.rateLimit);
     return response.data;
   }
 
