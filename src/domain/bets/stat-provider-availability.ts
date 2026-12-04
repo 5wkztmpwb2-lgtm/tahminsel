@@ -49,3 +49,29 @@ export function checkBsdStatAvailability(
 
   return { status: "available", statKey };
 }
+
+
+export type BsdShotmapAvailability =
+  | { status: "available" }
+  | { status: "unavailable"; reason: string }
+  | { status: "unknown"; reason: string };
+
+/**
+ * Shotmap has its own availability flag; stats availability alone does not
+ * prove that the event-level shot feed exists for this match.
+ */
+export function checkBsdShotmapAvailability(
+  availability: BsdEventAvailability,
+  expectedEventId: number
+): BsdShotmapAvailability {
+  if (!availability || !Number.isInteger(expectedEventId) || expectedEventId <= 0 ||
+      availability.event_id !== expectedEventId ||
+      typeof availability.status !== "string" ||
+      !availability.available || typeof availability.available.shotmap !== "boolean")
+    return { status: "unknown", reason: "Malformed shotmap availability response or event identity mismatch" };
+
+  if (!availability.available.shotmap)
+    return { status: "unavailable", reason: "BSD reports no shotmap feed for this match" };
+
+  return { status: "available" };
+}
