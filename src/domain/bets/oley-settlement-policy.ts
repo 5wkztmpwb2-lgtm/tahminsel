@@ -124,3 +124,9 @@ export type IddaaFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
 export function decideIddaaFixedOddsSettlement(input:IddaaFixedOddsSettlementInput):OleySettlementDecision {
   return decideSportotoFixedOddsSettlement(input);
 }
+
+/** Misli fixed-odds wrapper; weekly special markets must use the separate weekly policy. */
+export type MisliFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
+export function decideMisliFixedOddsSettlement(input:MisliFixedOddsSettlementInput):OleySettlementDecision {
+  return decideSportotoFixedOddsSettlement(input);
+}
