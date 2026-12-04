@@ -64,6 +64,12 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"first-half-score-odd-even",family:"odd_even",labelTr:"İlk Yarı Toplam Gol Tek/Çift",verification:"unverified",selections:[]},
  {id:"total-goals-odd-even",family:"odd_even",labelTr:"Maç Geneli Toplam Gol Tek/Çift",verification:"unverified",selections:[]},
  {id:"goal-minute-interval",family:"goal_time",labelTr:"Gol Dakika Aralığı (başlangıç/bitiş dakikası kaynakta doğrulanacak)",verification:"unverified",selections:[]},
+ {id:"home-team-first-half-goals",family:"team_goals",labelTr:"Ev Sahibi İlk Yarı Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"away-team-first-half-goals",family:"team_goals",labelTr:"Deplasman İlk Yarı Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"home-team-second-half-goals",family:"team_goals",labelTr:"Ev Sahibi İkinci Yarı Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"away-team-second-half-goals",family:"team_goals",labelTr:"Deplasman İkinci Yarı Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"home-team-total-goals",family:"team_goals",labelTr:"Ev Sahibi Maç Geneli Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"away-team-total-goals",family:"team_goals",labelTr:"Deplasman Maç Geneli Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"first-goal-team",family:"first_last_goal",labelTr:"İlk Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]},
  {id:"last-goal-team",family:"first_last_goal",labelTr:"Son Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]}
 ];
