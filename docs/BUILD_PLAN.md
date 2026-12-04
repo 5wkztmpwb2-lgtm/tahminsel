@@ -42,6 +42,7 @@
 - [x] Add a bounded repair worker that selects archived events with failed sections and retries only those sections under the shared quota guard; page checkpoints are untouched.
 - [x] Stop the repair worker globally after a provider zero-quota response; persist successful section repairs before propagating quota reservation failures or HTTP 429.
 - [x] Run archive section repair and shared quota-ledger integration tests against an ephemeral PostgreSQL 16 service in CI.
+- [x] Generate league-season coverage and data-integrity summaries directly from PostgreSQL JSONB archive records; validate identity, payload shape, failed-section counts and market/stat availability.
 - [ ] Schedule the repair worker in production and verify a live PostgreSQL repair cycle, including provider 429 handling.
 - [ ] Keep repair execution single-worker until a database-level claim/lease mechanism is implemented; serialize any future scheduled runs.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
@@ -52,6 +53,7 @@
 - [x] Structural node-postgres Pool adapter with client checkout, BEGIN/COMMIT/ROLLBACK and guaranteed release.
 - [x] Provider-neutral PostgreSQL setup runbook and rollback-safe SQL smoke test prepared.
 - [ ] Provision PostgreSQL, configure DATABASE_URL securely, apply archive and quota schemas, and execute the live insert/read/rollback cycle.
+- [ ] Run the coverage/integrity report against the provisioned historical archive and reconcile any reported identity or payload-shape issues.
 - [ ] Configure the provider-defined quota-window key and bootstrap the first remaining-quota observation before parallel workers start.
 - [ ] Source adapters and per-field provenance for all match, odds and player data.
 - [x] Stable BSD source-event upsert key; cross-provider match identity resolution and source conflict handling remain pending.
