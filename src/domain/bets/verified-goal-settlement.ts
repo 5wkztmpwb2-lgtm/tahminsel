@@ -17,7 +17,7 @@ import type {
 
 export type VerifiedGoalSettlement =
   | { status: "settled"; outcome: "win" | "loss"; sourceIds: string[]; confidence: "single_official_source" | "multi_source_agreement" }
-  | { status: "blocked"; reason: string; cause: "unknown" | "conflicted" | "invalid"; sourceIds?: string[] };
+  | { status: "blocked"; reason: string; cause: "unknown" | "conflicted" | "invalid"; sourceIds?: string[]; outcome?: never };
 
 function verifiedEvents(reconciliation: GoalEventReconciliation):
   | { ok: true; events: GoalEventReconciliation & { status: "accepted" } }
