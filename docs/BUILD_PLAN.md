@@ -9,6 +9,10 @@
 - [x] First-half exact score/Other and both-halves BTTS settlement helpers.
 - [x] Initial catalogue across result, double chance, goals, half goals, BTTS, corners, cards, offsides and shots.
 - [x] Fail-closed source mapping validation and raw-label conflict detection.
+- [x] Exact bookmaker-scoped mapping registry (unknown/fuzzy labels blocked).
+- [x] Total-goals range settlement (0–1, 2–3, 4–5, 6+) including six goals in the 6+ bucket.
+- [x] Dynamic line placeholders instead of invented fixed lines for statistics markets.
+- [ ] Resolve exact “İlk Yarı Gol Var 1 & 2” source market label and settlement scope.
 - [x] GitHub Actions test/typecheck workflow file.
 - [ ] Confirm GitHub Actions actually executes and passes.
 - [ ] Verify every market's raw feed labels separately for Nesine, İddaa, Bilyoner, Oley and Misli.
