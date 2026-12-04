@@ -25,14 +25,14 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("verified");
    expect(market?.selections.map(x=>x.id)).toEqual(["1","X","2"]);
-   expect(market?.selections.every(x=>x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
+   expect(market?.selections.every(x=>x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
   }
  });
  it("verifies goal-method outcomes against the official iddaa football rules",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-method");
   expect(market?.verification).toBe("verified");
   expect(market?.selections.map(x=>x.id)).toEqual(["free-kick","penalty","own-goal","header","shot","none"]);
-  expect(market?.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.endsWith("Iddaa_Oyun_Kurallari.pdf")))).toBe(true);
+  expect(market?.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="nesine" && e.sourceUrl.endsWith("Iddaa_Oyun_Kurallari.pdf")))).toBe(true);
  });
  it("defines only odd/even choices for official goal and corner odd-even markets",()=>{
   const ids=["corner-odd-even","first-half-score-odd-even","total-goals-odd-even","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","first-half-corners-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"];
@@ -40,7 +40,7 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("verified");
    expect(market?.selections.map(x=>x.id)).toEqual(["odd","even"]);
-   expect(market?.selections.every(x=>x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
+   expect(market?.selections.every(x=>x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
   }
  });
  it("uses the six defined first-half result + BTTS outcomes without an unresolved duplicate",()=>{
