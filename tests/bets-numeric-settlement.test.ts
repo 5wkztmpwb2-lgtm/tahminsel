@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -244,5 +244,25 @@ describe("market-specific odd-even settlement",()=>{
   expect(settleOddEven({metric:"goals",firstHalf:5,fullTime:4},"full_time","even").status).toBe("invalid");
   expect(settleOddEven({metric:"shots" as "goals",firstHalf:1,fullTime:2},"full_time","even").status).toBe("invalid");
   expect(settleOddEven({metric:"goals",firstHalf:1,fullTime:2},"full_time","draw" as "even").status).toBe("invalid");
+ });
+});
+
+
+describe("distinct VAR event settlement",()=>{
+ const events=[
+  {eventId:"v1",eventType:"check" as const,period:"first_half" as const},
+  {eventId:"v2",eventType:"monitor_review" as const,period:"second_half" as const},
+  {eventId:"v3",eventType:"decision_changed" as const,period:"second_half" as const},
+  {eventId:"v2",eventType:"monitor_review" as const,period:"second_half" as const}
+ ];
+ it("does not treat a VAR check, monitor review and changed decision as the same event",()=>{
+  expect(settleVarEventOccurred(events,"check","first_half","yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleVarEventOccurred(events,"monitor_review","first_half","no")).toEqual({status:"settled",outcome:"win"});
+  expect(settleVarEventOccurred(events,"decision_changed","full_time","yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleVarEventOccurred(events,"monitor_review","full_time","yes")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects malformed VAR records and unknown selections",()=>{
+  expect(settleVarEventOccurred([{eventId:"v4",eventType:"unknown" as "check",period:"first_half"}],"check","full_time","yes").status).toBe("invalid");
+  expect(settleVarEventOccurred(events,"check","full_time","maybe" as "yes").status).toBe("invalid");
  });
 });
