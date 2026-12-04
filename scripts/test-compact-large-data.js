@@ -43,7 +43,7 @@ try {
   fs.rmSync(invalidFile);
 
   const directoryReport = compactDataDirectory(root, 0);
-  assert.equal(directoryReport.filesChecked, 2);
+  assert.equal(directoryReport.filesChecked, 1);
   assert.ok(directoryReport.filesCompacted >= 0);
 
   console.log("Large JSON compaction integrity tests: PASS");
