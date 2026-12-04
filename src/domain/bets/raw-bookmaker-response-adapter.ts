@@ -9,8 +9,6 @@ import {
 
 export interface RawBookmakerResponseInput {
   bookmaker: Bookmaker;
-  /** Must be operator_native only when the source contract proves labels are original operator labels. */
-  labelProvenance: "operator_native" | "aggregator_normalized";
   sourceEventId: string;
   fetchedAt: string;
   payloadVersion: string;
@@ -23,10 +21,13 @@ export interface RawBookmakerResponseInput {
 }
 
 /**
- * Provider-neutral ingestion boundary. It hashes the exact response bytes,
- * delegates provider parsing, and sends all labels through the strict
- * bookmaker-specific mapping registry. This does not implement undocumented
- * operator endpoints or infer bookmaker provenance from a third-party feed.
+ * Provider-neutral ingestion boundary.
+ *
+ * This generic adapter deliberately classifies every parsed label as
+ * aggregator_normalized. A caller cannot promote labels to operator_native
+ * merely by setting a flag. A future operator-specific adapter must establish
+ * provenance from a documented source contract before it can use the lower
+ * level capture boundary.
  */
 export function captureRawBookmakerResponse(
   input: RawBookmakerResponseInput,
@@ -48,7 +49,7 @@ export function captureRawBookmakerResponse(
 
   return captureBookmakerSnapshot({
     bookmaker: input.bookmaker,
-    labelProvenance: input.labelProvenance,
+    labelProvenance: "aggregator_normalized",
     sourceEventId: input.sourceEventId,
     fetchedAt: input.fetchedAt,
     payloadVersion: input.payloadVersion,
