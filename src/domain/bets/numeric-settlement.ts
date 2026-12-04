@@ -290,3 +290,26 @@ export function settleOddEven(s:OddEvenCountSnapshot,period:OddEvenPeriod,select
  const isOdd=total%2===1;
  return {status:"settled",outcome:(selection==="odd"?isOdd:!isOdd)?"win":"loss"};
 }
+
+
+export type VarEventType="check"|"monitor_review"|"decision_changed";
+export type VarEventPeriod="first_half"|"second_half";
+export interface VarEvent {eventId:string;eventType:VarEventType;period:VarEventPeriod}
+export type YesNoSelection="yes"|"no";
+export type VarMarketPeriod=VarEventPeriod|"full_time";
+const VAR_EVENT_TYPES:readonly VarEventType[]=["check","monitor_review","decision_changed"];
+/** A VAR check is not automatically a monitor review or a changed decision. Count only explicit provider-classified events. */
+export function settleVarEventOccurred(events:readonly VarEvent[],eventType:VarEventType,period:VarMarketPeriod,selection:YesNoSelection):BinarySettlement {
+ if(!VAR_EVENT_TYPES.includes(eventType))return {status:"invalid",reason:"Unknown VAR event type"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown VAR period"};
+ if(selection!=="yes"&&selection!=="no")return {status:"invalid",reason:"Unknown VAR yes/no selection"};
+ const ids=new Set<string>();
+ let occurred=false;
+ for(const event of events){
+  if(!event.eventId||ids.has(event.eventId))continue;
+  ids.add(event.eventId);
+  if(!VAR_EVENT_TYPES.includes(event.eventType)||(event.period!=="first_half"&&event.period!=="second_half"))return {status:"invalid",reason:"Invalid VAR event record"};
+  if(event.eventType===eventType&&(period==="full_time"||event.period===period))occurred=true;
+ }
+ return {status:"settled",outcome:(selection==="yes"?occurred:!occurred)?"win":"loss"};
+}
