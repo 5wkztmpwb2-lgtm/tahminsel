@@ -96,6 +96,12 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"home-half-conceded-and-full-time-result",family:"team_goals",labelTr:"Ev Sahibi İlk/İkinci Yarı Gol Yeme Kombinasyonu ve Maç Sonucu",verification:"unverified",selections:[]},
  {id:"away-half-goals-and-full-time-result",family:"team_goals",labelTr:"Deplasman İlk/İkinci Yarı Gol Atma Kombinasyonu ve Maç Sonucu",verification:"unverified",selections:[]},
  {id:"away-half-conceded-and-full-time-result",family:"team_goals",labelTr:"Deplasman İlk/İkinci Yarı Gol Yeme Kombinasyonu ve Maç Sonucu",verification:"unverified",selections:[]},
+ {id:"home-team-goals-and-match-result",family:"team_goals",labelTr:"Ev Sahibi Gol Sayısı ve Maç Sonucu Kombinasyonu",verification:"unverified",selections:[]},
+ {id:"home-team-win-margin",family:"team_goals",labelTr:"Ev Sahibi Galibiyet / Mağlubiyet Farkı (1 / 2 / 3+ Gol)",verification:"unverified",selections:[]},
+ {id:"home-team-win-to-nil",family:"team_goals",labelTr:"Ev Sahibi Gol Yemeden Kazanır",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
+ {id:"away-team-goals-and-match-result",family:"team_goals",labelTr:"Deplasman Gol Sayısı ve Maç Sonucu Kombinasyonu",verification:"unverified",selections:[]},
+ {id:"away-team-win-margin",family:"team_goals",labelTr:"Deplasman Galibiyet / Mağlubiyet Farkı (1 / 2 / 3+ Gol)",verification:"unverified",selections:[]},
+ {id:"away-team-win-to-nil",family:"team_goals",labelTr:"Deplasman Gol Yemeden Kazanır",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
  {id:"first-goal-team",family:"first_last_goal",labelTr:"İlk Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]},
  {id:"last-goal-team",family:"first_last_goal",labelTr:"Son Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]}
 ];
