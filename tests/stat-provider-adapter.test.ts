@@ -98,20 +98,24 @@ describe("evidence-gated statistic provider adapter", () => {
     const shots = {
       ...mapping,
       metric: "shots" as const,
-      definitionId: "sofascore-shots-v1"
+      definitionId: "sofascore-shots-v1",
+      fields: { firstHalf: "statistics.shots.firstHalf", fullTime: "statistics.shots.total" }
     };
     const onTarget = {
       ...mapping,
       metric: "shots_on_target" as const,
-      definitionId: "sofascore-shots-on-target-v1"
+      definitionId: "sofascore-shots-on-target-v1",
+      fields: { firstHalf: "statistics.shotsOnTarget.firstHalf", fullTime: "statistics.shotsOnTarget.total" }
     };
-    expect(normalizeStatProviderSnapshot(shots, context, payload)).toMatchObject({
+    const shotsPayload = { statistics: { shots: { firstHalf: 8, total: 16 } } };
+    const onTargetPayload = { statistics: { shotsOnTarget: { firstHalf: 3, total: 7 } } };
+    expect(normalizeStatProviderSnapshot(shots, context, shotsPayload)).toMatchObject({
       status: "accepted",
-      feed: { metric: "shots", definitionId: "sofascore-shots-v1" }
+      feed: { metric: "shots", definitionId: "sofascore-shots-v1", firstHalf: 8, fullTime: 16 }
     });
-    expect(normalizeStatProviderSnapshot(onTarget, context, payload)).toMatchObject({
+    expect(normalizeStatProviderSnapshot(onTarget, context, onTargetPayload)).toMatchObject({
       status: "accepted",
-      feed: { metric: "shots_on_target", definitionId: "sofascore-shots-on-target-v1" }
+      feed: { metric: "shots_on_target", definitionId: "sofascore-shots-on-target-v1", firstHalf: 3, fullTime: 7 }
     });
   });
 });
