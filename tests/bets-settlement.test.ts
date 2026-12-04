@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {settleMatchResult,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleFullTimeGoalsOverUnder,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
+import {settleMatchResult,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleTotalGoalsRange,settleFullTimeGoalsOverUnder,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
 
 
 describe("period-specific double chance",()=>{
@@ -115,6 +115,11 @@ describe("score-based settlement outcomes",()=>{
   const secondHalfBoth={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
   expect(settleSecondHalfBtts(secondHalfBoth).winningSelectionId).toBe("yes");
   expect(settleSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0}).winningSelectionId).toBe("no");
+ });
+ it("settles all official total-goals range buckets",()=>{
+  const cases:readonly [number,string][]=[[0,"0-1"],[1,"0-1"],[2,"2-3"],[3,"2-3"],[4,"4-5"],[5,"4-5"],[6,"6-plus"],[9,"6-plus"]];
+  for(const [total,expected] of cases) expect(settleTotalGoalsRange({halfTimeHome:0,halfTimeAway:0,fullTimeHome:total,fullTimeAway:0})).toEqual({status:"settled",winningSelectionId:expected});
+  expect(settleTotalGoalsRange(null as never).status).toBe("invalid");
  });
  it("settles full-time total goals from the final score using European half lines",()=>{
   const score={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
