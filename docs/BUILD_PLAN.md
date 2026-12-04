@@ -38,6 +38,7 @@
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
 - [x] Concurrent checkpoint initialization uses insert-if-absent and reloads the authoritative row.
 - [x] Archive page commits use checkpoint compare-and-swap; stale workers cannot overwrite progress and transactional event writes roll back on conflict.
+- [x] Checkpoint processed-event IDs use a normalized unique-key ledger instead of a growing JSONB array; restart validates ledger count against the committed offset.
 - [x] Structural node-postgres Pool adapter with client checkout, BEGIN/COMMIT/ROLLBACK and guaranteed release.
 - [x] Provider-neutral PostgreSQL setup runbook and rollback-safe SQL smoke test prepared.
 - [ ] Provision PostgreSQL, configure DATABASE_URL securely, apply the schema and execute the live insert/read/rollback cycle.
