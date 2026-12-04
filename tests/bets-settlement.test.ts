@@ -1,5 +1,20 @@
 import {describe,expect,it} from "vitest";
-import {settleMatchResult,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime} from "../src/domain/bets/index.js";
+import {settleMatchResult,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult} from "../src/domain/bets/index.js";
+
+describe("team half-goal pattern with full-time result",()=>{
+ it("combines each team's half pattern with the canonical 1/X/2 match result",()=>{
+  expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1},"home","scored")).toEqual({status:"settled",winningSelectionId:"yes-yes-1"});
+  expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:0,halfTimeAway:1,fullTimeHome:1,fullTimeAway:2},"away","scored")).toEqual({status:"settled",winningSelectionId:"no-yes-2"});
+  expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:0},"home","conceded")).toEqual({status:"settled",winningSelectionId:"no-no-X"});
+  expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"home","conceded")).toEqual({status:"settled",winningSelectionId:"no-yes-X"});
+ });
+ it("rejects invalid score snapshots, team and metric",()=>{
+  expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:2,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0},"home","scored").status).toBe("invalid");
+  expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:0},"draw" as "home","scored").status).toBe("invalid");
+  expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:0},"home","other" as "scored").status).toBe("invalid");
+ });
+});
+
 describe("score-based settlement outcomes",()=>{
  it("settles regulation-time match result with X as canonical draw",()=>{
   expect(settleMatchResult({halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"X"});
