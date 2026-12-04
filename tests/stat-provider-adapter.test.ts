@@ -96,6 +96,51 @@ describe("evidence-gated statistic provider adapter", () => {
     }, context, payload)).toMatchObject({ status: "blocked", cause: "invalid_mapping" });
   });
 
+  it("aggregates home and away values only when every mapped field is present", () => {
+    const teamMapping = {
+      ...mapping,
+      fields: {
+        firstHalf: ["stats.first_half.home.corner_kicks", "stats.first_half.away.corner_kicks"],
+        fullTime: ["stats.home.corner_kicks", "stats.away.corner_kicks"]
+      }
+    };
+    const teamPayload = {
+      stats: {
+        first_half: { home: { corner_kicks: 3 }, away: { corner_kicks: 2 } },
+        home: { corner_kicks: 6 },
+        away: { corner_kicks: 4 }
+      }
+    };
+    expect(normalizeStatProviderSnapshot(teamMapping, context, teamPayload)).toMatchObject({
+      status: "accepted",
+      feed: { firstHalf: 5, fullTime: 10 }
+    });
+    expect(normalizeStatProviderSnapshot(teamMapping, context, {
+      stats: {
+        first_half: { home: { corner_kicks: 3 }, away: { corner_kicks: 2 } },
+        home: { corner_kicks: 6 },
+        away: { corner_kicks: null }
+      }
+    })).toMatchObject({ status: "blocked", cause: "invalid_payload" });
+  });
+
+  it("keeps BSD field candidates blocked until a real raw response verifies their schema", () => {
+    for (const metric of ["corners", "shots", "shots_on_target"] as const) {
+      const candidate = getBsdStatMappingCandidate(metric)!;
+      expect(candidate.verification).toBe("unverified");
+      expect(normalizeStatProviderSnapshot(candidate, context, {
+        stats: {
+          first_half: {
+            home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2 },
+            away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1 }
+          },
+          home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4 },
+          away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3 }
+        }
+      })).toMatchObject({ status: "blocked", cause: "unverified_mapping" });
+    }
+  });
+
   it("keeps shots and shots on target as distinct metric definitions", () => {
     const shots = {
       ...mapping,
