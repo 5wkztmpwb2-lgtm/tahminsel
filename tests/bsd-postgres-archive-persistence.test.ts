@@ -64,7 +64,7 @@ describe("PostgreSQL BSD archive persistence", () => {
           async query(sql, values = []) {
             calls.push({ sql, values });
             if (sql.includes("INSERT INTO bsd_archive_checkpoint_events")) {
-              const eventId = Number(sql.match(/, (\d+)\)\s*ON CONFLICT/)?.[1]);
+              const eventId = Number(sql.match(/, ([0-9]+)\)/)?.[1]);
               return { rows: [{ event_id: eventId }] };
             }
             return {};
