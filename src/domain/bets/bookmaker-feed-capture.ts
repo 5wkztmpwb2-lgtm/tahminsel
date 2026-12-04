@@ -88,6 +88,12 @@ export type BookmakerSnapshotCapture =
 
 const BOOKMAKERS: readonly Bookmaker[] = ["nesine", "iddaa", "bilyoner", "oley", "misli"];
 
+function validIsoTimestamp(value: unknown): value is string {
+  return typeof value === "string" &&
+    /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/.test(value) &&
+    Number.isFinite(Date.parse(value));
+}
+
 function validText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
@@ -128,7 +134,7 @@ export function captureBookmakerSnapshot(
       !["operator_native", "aggregator_normalized"].includes(snapshot.labelProvenance) ||
       !validSourceUrl(snapshot.sourceUrl) ||
       !/^[a-f0-9]{64}$/i.test(snapshot.payloadHash) ||
-      !validText(snapshot.fetchedAt) || !Number.isFinite(Date.parse(snapshot.fetchedAt)) ||
+      !validIsoTimestamp(snapshot.fetchedAt) ||
       !Array.isArray(snapshot.markets) || snapshot.markets.length === 0) {
     return { status: "invalid_snapshot", reason: "Snapshot identity, timestamp, version or markets are invalid", accepted: [], quarantined: [] };
   }
