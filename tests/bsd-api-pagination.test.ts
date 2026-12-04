@@ -64,4 +64,24 @@ describe("BSD quota-bounded collection pagination", () => {
     await fetchBsdCollectionPages({ get }, "/events/?limit=10&offset=90&status=finished", { maxPages: 1 });
     expect(get.mock.calls[0]![0]).toBe("/events/?limit=200&offset=0&status=finished");
   });
+
+  it("propagates a failed page request without changing the caller's resume offset", async () => {
+    const get = vi.fn()
+      .mockRejectedValueOnce(new Error("temporary upstream failure"))
+      .mockResolvedValueOnce({
+        data: { count: 3, results: [{ id: 3 }] },
+        rateLimit: "remaining=7490", rateLimitPolicy: "daily=7500"
+      });
+    await expect(fetchBsdCollectionPages({ get }, "/events/", {
+      maxPages: 1, pageSize: 1, startOffset: 2
+    })).rejects.toThrow("temporary upstream failure");
+    const resumed = await fetchBsdCollectionPages({ get }, "/events/", {
+      maxPages: 1, pageSize: 1, startOffset: 2
+    });
+    expect(get).toHaveBeenCalledTimes(2);
+    expect(get.mock.calls[1]![0]).toBe("/events/?limit=1&offset=2");
+    expect(resumed.results).toEqual([{ id: 3 }]);
+    expect(resumed.nextOffset).toBeNull();
+  });
+
 });
