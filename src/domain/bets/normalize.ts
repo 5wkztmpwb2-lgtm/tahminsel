@@ -1,7 +1,7 @@
 import type { MarketMappingResult } from "./types.js";
 const HFT: Record<string,string> = {
  "1/1":"1-1","1/0":"1-X","1/X":"1-X","1/2":"1-2",
- "0/1":"X-1","X/1":"X-1","0/0":"X-X","X/0":"X-X","X/X":"X-X",
+ "0/1":"X-1","X/1":"X-1","0/0":"X-X","0/X":"X-X","X/0":"X-X","X/X":"X-X",
  "0/2":"X-2","X/2":"X-2","2/1":"2-1","2/0":"2-X","2/X":"2-X","2/2":"2-2"
 };
 export function normalizeHalfTimeFullTimeSelection(raw:string):MarketMappingResult {
