@@ -15,6 +15,8 @@ export interface CanonicalMarket {
   id: string; family: MarketFamily; labelTr: string; selections: CanonicalSelection[]; verification: VerificationStatus; evidence?: RuleEvidence[];
   /** Dynamic European half-goal/corner/card/stat lines are passed separately from the selection identity. */
   linePolicy?: "european_half";
+  /** Explicit operator settlement semantics; never inferred from a market label. */
+  settlementPolicy?: "iddaa_card_count";
 }
 export interface SourceMarketLabel {
   bookmaker: Bookmaker; rawMarketName: string; rawSelectionName: string;
