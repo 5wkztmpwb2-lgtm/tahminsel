@@ -366,6 +366,21 @@ assert.ok(semanticFirstHalfOutcomes.every(item => item.probability !== null),
   "İlk yarı sonucu + KG seçenekleri ortak sözlükle anlamlandırılmalı.");
 assert.ok(Math.abs(semanticFirstHalfOutcomes.reduce((sum, item) => sum + item.probability, 0) - 100) < 0.1);
 
+// A provider may label the combined first-half result + BTTS market with a generic
+// "btts" key. The semantic market name must take precedence over that generic key.
+const genericKeyFirstHalfCombo = {
+  name: "İlk Yarı Sonucu + KG",
+  market_key: "btts",
+  outcomes: ["İY 1 ve VAR", "İY 1 ve YOK", "İY X ve VAR", "İY X ve YOK", "İY 2 ve VAR", "İY 2 ve YOK"]
+    .map(name => ({ name }))
+};
+const genericKeyFirstHalfResult = Engine.analyze(match, rows, [genericKeyFirstHalfCombo], Date.parse("2026-11-01T18:00:00Z"));
+const genericKeyFirstHalfOutcomes = genericKeyFirstHalfResult.tabs.flatMap(tab => tab.markets)[0].outcomes;
+assert.ok(genericKeyFirstHalfOutcomes.every(item => item.probability !== null),
+  "Genel btts sağlayıcı anahtarı, Türkçe ilk yarı sonuç + KG pazarını genel KG pazarına çevirmemeli.");
+assert.ok(Math.abs(genericKeyFirstHalfOutcomes.reduce((sum, item) => sum + item.probability, 0) - 100) < 0.1,
+  "Genel btts anahtarıyla gelen ilk yarı sonuç + KG seçenekleri yüzde 100'e tamamlanmalı.");
+
 // Red-card and full-match corner estimates must be pulled toward same-league
 // historical event frequencies when the history is sufficiently large.
 const calibrationSourceRows = rows.filter(row => !row.kickoff);
