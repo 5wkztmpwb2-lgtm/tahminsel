@@ -23,6 +23,21 @@ describe("production mapping gate", () => {
     expect(validateProductionMapping({ ...mapping, marketId: "missing" }, catalog).ready).toBe(false);
     expect(validateProductionMapping({ ...mapping, selectionId: "missing" }, catalog).ready).toBe(false);
   });
+  it("rejects duplicate canonical market IDs instead of selecting the first match", () => {
+    const duplicate = [...catalog, { ...catalog[0]!, labelTr: "Duplicate market" }];
+    expect(validateProductionMapping(mapping, duplicate)).toEqual({
+      ready: false, reason: "Canonical market ID is ambiguous"
+    });
+  });
+  it("rejects duplicate canonical selection IDs inside a market", () => {
+    const duplicate: CanonicalMarket[] = [{
+      ...catalog[0]!,
+      selections: [...catalog[0]!.selections, { ...catalog[0]!.selections[0]!, labelTr: "Duplicate selection" }]
+    }];
+    expect(validateProductionMapping(mapping, duplicate)).toEqual({
+      ready: false, reason: "Canonical selection ID is ambiguous"
+    });
+  });
   it("blocks empty raw source labels", () => {
     expect(validateProductionMapping({ ...mapping, rawMarketName: "  " }, catalog)).toEqual({
       ready: false, reason: "Raw source market and selection labels are required"
