@@ -11,6 +11,7 @@ export * from "./stat-count-reconciliation.js";
 export * from "./stat-provider-adapter.js";
 export * from "./stat-provider-catalog.js";
 export * from "./stat-provider-availability.js";
+export * from "./bsd-shotmap-adapter.js";
 export * from "./verified-stat-settlement.js";
 export * from "./card-event-reconciliation.js";
 export * from "./verified-card-settlement.js";
