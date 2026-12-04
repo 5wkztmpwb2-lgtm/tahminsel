@@ -10,7 +10,7 @@ describe("source label normalization",()=>{
   expect(extractEuropeanHalfLineFromMarketLabel("1,5 Gol Alt/Üst + 2,5 Gol Alt/Üst")).toBeNull();
   expect(extractEuropeanHalfLineFromMarketLabel("1/2 Maç Sonucu")).toBeNull();
  });
- it.each([["Alt","under"],["Under","under"],["Üst","over"],["Ust","over"],["Over","over"]] as const)("normalizes Alt/Üst label %s",(raw,expected)=>expect(normalizeOverUnderSelection(raw)).toBe(expected));
+ it.each([["Alt","under"],["Altı","under"],["Under","under"],["Üst","over"],["Üstü","over"],["Ust","over"],["Over","over"]] as const)("normalizes Alt/Üst label %s",(raw,expected)=>expect(normalizeOverUnderSelection(raw)).toBe(expected));
  it("rejects unknown Alt/Üst labels",()=>expect(normalizeOverUnderSelection("Push")).toBeNull());
  it("normalizes first-half and second-half result markets without mixing market identities",()=>{
   expect(normalizeFirstHalfResultSelection("nesine","0")).toEqual({status:"matched",marketId:"first-half-result",selectionId:"X"});
