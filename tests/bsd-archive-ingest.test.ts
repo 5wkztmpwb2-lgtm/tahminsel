@@ -36,6 +36,8 @@ describe("BSD archive ingestion", () => {
     const result = await ingestBsdArchivePage(checkpoint, api, {
       async upsertEvent(record) {
         writes.push(`event:${record.sourceEventId}`);
+        expect(record.leagueId).toBe(4);
+        expect(record.seasonId).toBe(2026);
         expect(record.presentSections).toContain("shotmap");
         expect(record.presentSections).toContain("playerStats");
         expect(record.presentSections).not.toContain("lineups");
