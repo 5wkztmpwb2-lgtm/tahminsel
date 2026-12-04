@@ -489,6 +489,17 @@ describe("null event collection guards",()=>{
  });
 });
 
+describe("shot metric identity across periods",()=>{
+ it("rejects total-shot and shots-on-target snapshots used in the wrong market",()=>{
+  const total={metric:"shots",firstHalf:2,fullTime:5};
+  const target={metric:"shots_on_target",firstHalf:1,fullTime:2};
+  expect(settleFirstHalfShotsOverUnder(target as any,0.5,"over").status).toBe("invalid");
+  expect(settleSecondHalfShotsOverUnder(target as any,0.5,"over").status).toBe("invalid");
+  expect(settleFirstHalfShotsOnTargetOverUnder(total as any,0.5,"over").status).toBe("invalid");
+  expect(settleSecondHalfShotsOnTargetOverUnder(total as any,0.5,"over").status).toBe("invalid");
+ });
+});
+
 describe("nested snapshot and metric identity guards",()=>{
  it("rejects missing nested stat pairs and mismatched shot metrics",()=>{
   expect(settleFullTimeFoulsCommittedOverUnder({metric:"fouls_committed"} as any,0.5,"over").status).toBe("invalid");
