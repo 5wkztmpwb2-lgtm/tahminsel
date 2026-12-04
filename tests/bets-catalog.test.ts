@@ -257,4 +257,32 @@ describe("canonical betting vocabulary",()=>{
   expect(issues.map(x=>x.code)).toContain("dynamic_market_missing_threshold_policy");
  });
 
+
+ it("pins official operator settlement clocks to the documented match period",()=>{
+  const regulation=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","goalkeeper-saves","team-throw-ins","total-throw-ins","team-possession","total-cards-over-under","home-team-most-goals-half","winning-margin"];
+  for(const id of regulation){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
+   if(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("karsilasma-ozel-bahisleri"))){
+    expect(market?.timeScope).toBe("regulation_90_plus_stoppage");
+   }
+  }
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-total-cards-over-under")?.timeScope).toBe("first_half_plus_stoppage");
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-result-and-total-goals")?.timeScope).toBe("first_half_plus_stoppage");
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="which-team-advances")?.timeScope).toBe("regulation_plus_extra_time_and_shootout");
+ });
+ it("keeps first-half stat thresholds dynamic and unverified until first-half-specific operator evidence exists",()=>{
+  for(const [id,selectionModel,thresholdPolicy] of [
+   ["first-half-offsides-over-under","match_threshold","integer_at_least"],
+   ["first-half-shots-over-under","match_threshold","integer_at_least"],
+   ["first-half-shots-on-target-over-under","match_threshold","integer_at_least"],
+   ["first-half-throw-ins","match_threshold","integer_at_least"],
+   ["first-half-fouls-committed","match_threshold","integer_at_least"],
+   ["first-half-team-possession","percentage_threshold","percentage_point"]
+  ] as const){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"unverified",selectionModel,thresholdPolicy,selections:[]});
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+ });
+
 });
