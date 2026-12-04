@@ -437,9 +437,9 @@ describe("first and last goal team plus half settlement",()=>{
    {goalId:"second",scoringSide:"away" as const,matchMinute:20,period:"first_half" as const,sequence:2},
    {goalId:"first",scoringSide:"home" as const,matchMinute:20,period:"first_half" as const,sequence:1}
   ];
-  expect(settleFirstOrLastGoalTeamAndPeriod(tied,"first","home-first_half").outcome).toBe("win");
-  expect(settleFirstOrLastGoalTeamAndPeriod(tied,"last","away-first_half").outcome).toBe("win");
-  expect(settleFirstOrLastGoalTeamAndPeriod(events,"last","away-second_half").outcome).toBe("win");
+  expect(settleFirstOrLastGoalTeamAndPeriod(tied,"first","home-first_half")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFirstOrLastGoalTeamAndPeriod(tied,"last","away-first_half")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFirstOrLastGoalTeamAndPeriod(events,"last","away-second_half")).toEqual({status:"settled",outcome:"win"});
  });
  it("settles no-goal matches and rejects invalid selections or event records",()=>{
   expect(settleFirstOrLastGoalTeamAndPeriod([],"first","no_goal")).toEqual({status:"settled",outcome:"win"});
