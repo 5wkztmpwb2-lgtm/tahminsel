@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {settleMatchResult,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
+import {settleMatchResult,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleFullTimeGoalsOverUnder,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
 
 
 describe("period-specific double chance",()=>{
@@ -115,6 +115,13 @@ describe("score-based settlement outcomes",()=>{
   const secondHalfBoth={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
   expect(settleSecondHalfBtts(secondHalfBoth).winningSelectionId).toBe("yes");
   expect(settleSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0}).winningSelectionId).toBe("no");
+ });
+ it("settles full-time total goals from the final score using European half lines",()=>{
+  const score={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
+  expect(settleFullTimeGoalsOverUnder(score,2.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFullTimeGoalsOverUnder(score,3.5,"under")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFullTimeGoalsOverUnder(score,1.5,"under")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleFullTimeGoalsOverUnder(null as never,0.5,"over").status).toBe("invalid");
  });
  it("settles first-half and second-half goal lines from their own periods",()=>{
   const s={halfTimeHome:2,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
