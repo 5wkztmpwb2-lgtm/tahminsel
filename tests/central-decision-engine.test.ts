@@ -75,6 +75,11 @@ describe("central decision engine", () => {
           ? { ...selection, playerSubjectId: "p1" }
           : selection,
       ),
+      observations: input.observations.map((observation) =>
+        observation.metric === "goals" || observation.metric === "corners"
+          ? { ...observation, subjectId: "h" }
+          : observation,
+      ),
     };
     const makeModel = (marketId: string) => ({
       modelId: `validated-${marketId}`,
