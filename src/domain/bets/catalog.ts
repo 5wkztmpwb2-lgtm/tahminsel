@@ -7,6 +7,12 @@ const nesineFootballRulesEvidence = [{
  sourceVersion:"İddaa Oyun Planı, Futbol",
  notes:"Nesine üzerinde yayımlanan resmî İddaa futbol oyun planı; gol türü, tek/çift ve korner tek/çift seçeneklerinin anlamını tanımlar."
 }];
+const iddaaPlayerMarketEvidence = [{
+ bookmaker:"iddaa" as const,
+ sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/oyuncu-bahisleri-17034",
+ checkedAt:"2026-12-05T00:00:00Z",
+ notes:"Resmî oyuncu bahisleri açıklaması; oyuncu golü, ilk gol, her iki yarıda gol, hat-trick, gol+galibiyet, kafa/ceza sahası dışı/frikik golü, kart, asist, şut, isabetli şut, faul ve pas marketlerinin anlamını ve süre/oyuncu uygunluk kurallarını açıklar. Dinamik oyuncu seçenekleri ve çizgiler ayrıca doğrulanmadıkça üretim marketi olarak etkinleştirilmez."
+}];
 const binary=(id:string,labelTr:string)=>({id,labelTr,...u});
 const selections=(pairs:readonly (readonly [string,string])[])=>pairs.map(([id,labelTr])=>({id,labelTr,...u}));
 const verifiedNesineRulebookSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballRulesEvidence}));
@@ -210,8 +216,8 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"red-card-occurs",family:"cards",labelTr:"Kırmızı Kart Olur mu",verification:"verified",evidence:iddaaBulletinEvidence,selections:verifiedIddaaBulletinSelections([["yes","Evet"],["no","Hayır"]])},
  {id:"penalty-occurs",family:"match_events",labelTr:"Penaltı Olur mu",verification:"verified",evidence:nesineFootballProgramEvidence,selections:verifiedNesineSelections([["yes","Evet"],["no","Hayır"]])},
  {id:"next-goal-team",family:"first_last_goal",labelTr:"Sıradaki Golü Hangi Takım Atar",verification:"unverified",selections:[]},
- {id:"first-goal-player",family:"player",labelTr:"İlk Golü Atan Oyuncu",verification:"unverified",selections:[]},
- {id:"last-goal-player",family:"player",labelTr:"Son Golü Atan Oyuncu",verification:"unverified",selections:[]},
+ {id:"first-goal-player",family:"player",labelTr:"İlk Golü Atan Oyuncu",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"last-goal-player",family:"player",labelTr:"Son Golü Atan Oyuncu",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
  {id:"draw-no-bet",family:"match_result",labelTr:"Beraberlikte İade (Beraberlikte Bahis Yok)",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["1","Ev Sahibi"],["2","Deplasman"]])},
  {id:"match-score",family:"other_score",labelTr:"Maç Skoru",verification:"unverified",selections:[]},
  {id:"winning-margin",family:"match_result",labelTr:"Hangi Takım Kaç Farkla Kazanır",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["home-3-plus","Ev Sahibi 3+"],["home-2","Ev Sahibi 2"],["home-1","Ev Sahibi 1"],["away-1","Deplasman 1"],["away-2","Deplasman 2"],["away-3-plus","Deplasman 3+"],["X","0 (Beraberlik)"]])},
@@ -232,8 +238,8 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"penalty-shootout-winner",family:"match_result",labelTr:"Seri Penaltı Atışlarını Hangi Takım Kazanır",verification:"unverified",selections:[]},
  {id:"remaining-match-result",family:"live_match",labelTr:"Maçın Kalanını Hangi Takım Kazanır",verification:"unverified",selections:[]},
  {id:"remaining-first-half-result",family:"live_match",labelTr:"İlk Yarı Kalanını Kim Kazanır",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
- {id:"next-goal-player",family:"player",labelTr:"Sıradaki Golü Atan Oyuncu",verification:"unverified",selections:[]},
- {id:"anytime-goal-player",family:"player",labelTr:"Herhangi Bir Gol Atan Oyuncu",verification:"unverified",selections:[]},
+ {id:"next-goal-player",family:"player",labelTr:"Sıradaki Golü Atan Oyuncu",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"anytime-goal-player",family:"player",labelTr:"Herhangi Bir Gol Atan Oyuncu",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
  {id:"player-shots-over-under",family:"player",labelTr:"Oyuncu Şut Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
  {id:"player-shots-on-target-over-under",family:"player",labelTr:"Oyuncu İsabetli Şut Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
  {id:"player-fouls-over-under",family:"player",labelTr:"Oyuncu Yaptığı Faul Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
@@ -250,4 +256,21 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"second-half-corners-odd-even",family:"odd_even",labelTr:"İkinci Yarı Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"home-team-corners-odd-even",family:"odd_even",labelTr:"Ev Sahibi Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"away-team-corners-odd-even",family:"odd_even",labelTr:"Deplasman Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])}
+
+ {id:"player-both-halves-goal",family:"player",labelTr:"Oyuncu Her İki Yarıda da Gol Atar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-hat-trick",family:"player",labelTr:"Oyuncu Hat-Trick Yapar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-goal-and-team-win",family:"player",labelTr:"Oyuncu Gol Atar ve Takımı Kazanır",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-header-goal",family:"player",labelTr:"Oyuncu Kafa ile Gol Atar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-outside-box-goal",family:"player",labelTr:"Oyuncu Ceza Sahası Dışından Gol Atar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-free-kick-goal",family:"player",labelTr:"Oyuncu Frikikten Gol Atar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-card",family:"player",labelTr:"Oyuncu Kart Görür",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-goal-and-card",family:"player",labelTr:"Oyuncu Gol Atar ve Kart Görür",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-assist",family:"player",labelTr:"Oyuncu Asist Yapar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-goal-or-assist",family:"player",labelTr:"Oyuncu Gol Atar veya Asist Yapar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-shots",family:"player",labelTr:"Oyuncu Şut Çeker",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-shots-on-target",family:"player",labelTr:"Oyuncu Kaleyi Bulan Şut Çeker",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-fouls-committed",family:"player",labelTr:"Oyuncu Faul Yapar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-fouls-drawn",family:"player",labelTr:"Oyuncu Faul Alır",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-offside",family:"player",labelTr:"Oyuncu Ofsayta Düşer",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-passes",family:"player",labelTr:"Oyuncu Pas Sayısı",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
 ];
