@@ -1,8 +1,10 @@
 name: BSD API connection check
-# Push trigger enables a credential check after repository changes.
 on:
   push:
     branches: ["v2-clean-start"]
+    paths:
+      - .github/workflows/bsd-connection-check.yml
+      - src/domain/bets/bsd-api-client.ts
   workflow_dispatch:
 permissions:
   contents: read
