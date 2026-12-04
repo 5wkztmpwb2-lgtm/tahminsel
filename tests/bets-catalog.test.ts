@@ -3,6 +3,14 @@ import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CAT
 describe("canonical betting vocabulary",()=>{
  it("contains all nine HFT outcomes",()=>expect(HALF_TIME_FULL_TIME_MARKET.selections.map(x=>x.id)).toEqual(["1-1","1-X","1-2","X-1","X-X","X-2","2-1","2-X","2-2"]));
  it("keeps first-half result + first-half BTTS separate with six outcomes",()=>expect(FIRST_HALF_RESULT_AND_BTTS.selections).toHaveLength(6));
- it("covers all major market families",()=>expect(new Set(INITIAL_MARKET_CATALOG.map(x=>x.family))).toEqual(new Set(["half_time_full_time","half_result_and_btts","match_result","both_teams_to_score","goals","other_score","half_goals","corners","cards","offsides","shots"])));
+ it("covers documented major match and statistics families",()=>{
+  const families=new Set(INITIAL_MARKET_CATALOG.map(x=>x.family));
+  for(const family of ["match_result","half_time_full_time","half_result_and_btts","both_teams_to_score","goals","half_goals","other_score","corners","cards","offsides","shots","throw_ins","fouls","passes","possession","goalkeeper_saves","var","goal_method","odd_even","team_stats"]) expect(families.has(family as never)).toBe(true);
+ });
  it("does not claim unverified markets are verified",()=>{for(const m of INITIAL_MARKET_CATALOG){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");}});
+ it("does not fabricate +6 goals semantics or fixed market lines",()=>{
+  const plusSix=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-6-plus");
+  expect(plusSix?.selections[0]?.id).toBe("unresolved");
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under")?.selections).toEqual([]);
+ });
 });
