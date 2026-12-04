@@ -15,3 +15,4 @@ export * from "./bsd-shotmap-adapter.js";
 export * from "./verified-stat-settlement.js";
 export * from "./card-event-reconciliation.js";
 export * from "./verified-card-settlement.js";
+export * from "./bsd-commentary-adapter.js";
