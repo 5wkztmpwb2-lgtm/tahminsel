@@ -1,7 +1,7 @@
 import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "./types.js";
 import { findConflictingRawLabels, validateProductionMapping } from "./validation.js";
 
-export type MappingReadiness = "ready" | "partial" | "missing" | "conflicted" | "catalog_unverified";
+export type MappingReadiness = "ready" | "partial" | "missing" | "unverified" | "conflicted" | "catalog_unverified";
 
 export interface MarketMappingReadiness {
   bookmaker: Bookmaker;
@@ -50,13 +50,13 @@ export function buildMarketMappingReadiness(
       } else if (sourceRows.length === 0) {
         status = "missing";
       } else if (requiredSelectionIds.length === 0) {
-        status = mappedSelectionIds.length > 0 ? "partial" : "missing";
-      } else if (invalidMappingCount > 0 && missingSelectionIds.length === 0) {
-        status = "catalog_unverified";
+        status = mappedSelectionIds.length > 0 ? "partial" : "unverified";
       } else if (missingSelectionIds.length === 0 && invalidMappingCount === 0) {
         status = "ready";
       } else if (mappedSelectionIds.length > 0) {
         status = "partial";
+      } else if (invalidMappingCount > 0) {
+        status = "unverified";
       } else {
         status = "missing";
       }
