@@ -125,3 +125,19 @@ export function normalizeBsdCommentary(
     if (event.type === "corner" && body.has_play_by_play)
       counts.corners[event.side] += 1;
   }
+
+
+  return {
+    status: "accepted",
+    feed: {
+      sourceId: context.sourceId,
+      matchId: context.matchId,
+      fetchedAt: context.fetchedAt,
+      completeness: context.completeness,
+      definitionId: "bsd-commentary-events-v1",
+      hasPlayByPlay: body.has_play_by_play,
+      events,
+      counts
+    }
+  };
+}
