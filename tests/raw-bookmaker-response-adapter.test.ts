@@ -12,10 +12,9 @@ const registry = new BettingMappingRegistry([mapping], [market]);
 const bytes = new TextEncoder().encode('{"markets":[{"name":"Maç Sonucu","selections":[{"name":"1","odds":"2.15"}]}]}');
 
 describe("raw bookmaker response adapter", () => {
-  it("hashes exact response bytes and preserves provider labels through the verified capture gate", () => {
+  it("hashes exact response bytes but never self-asserts operator-native provenance", () => {
     const result = captureRawBookmakerResponse({
       bookmaker: "iddaa",
-      labelProvenance: "operator_native",
       sourceEventId: "event-42",
       fetchedAt: "2026-12-04T10:00:00Z",
       payloadVersion: "provider-v1",
@@ -29,19 +28,22 @@ describe("raw bookmaker response adapter", () => {
 
     expect(result.status).toBe("captured");
     if (result.status !== "captured") return;
-    expect(result.accepted).toHaveLength(1);
-    expect(result.accepted[0]).toMatchObject({
+    expect(result.accepted).toHaveLength(0);
+    expect(result.quarantined).toHaveLength(1);
+    expect(result.quarantined[0]).toMatchObject({
       bookmaker: "iddaa",
+      labelProvenance: "aggregator_normalized",
       rawMarketName: "Maç Sonucu",
       rawSelectionName: "1",
-      payloadHash: createHash("sha256").update(bytes).digest("hex")
+      payloadHash: createHash("sha256").update(bytes).digest("hex"),
+      mappingStatus: "unknown",
+      reason: "Aggregator-normalized labels are not operator-native evidence"
     });
   });
 
-  it("quarantines normalized aggregator labels even when their text matches a verified operator mapping", () => {
+  it("preserves aggregator classification even when labels match a verified operator mapping", () => {
     const result = captureRawBookmakerResponse({
       bookmaker: "iddaa",
-      labelProvenance: "aggregator_normalized",
       sourceEventId: "event-42",
       fetchedAt: "2026-12-04T10:00:00Z",
       payloadVersion: "odds-api-v3",
@@ -66,7 +68,6 @@ describe("raw bookmaker response adapter", () => {
   it("does not invent accepted selections for unverified labels", () => {
     const result = captureRawBookmakerResponse({
       bookmaker: "iddaa",
-      labelProvenance: "operator_native",
       sourceEventId: "event-42",
       fetchedAt: "2026-12-04T10:00:00Z",
       payloadVersion: "provider-v1",
@@ -83,7 +84,6 @@ describe("raw bookmaker response adapter", () => {
   it("rejects empty bodies and parser failures without accepting data", () => {
     const base = {
       bookmaker: "iddaa" as const,
-      labelProvenance: "operator_native" as const,
       sourceEventId: "event-42",
       fetchedAt: "2026-12-04T10:00:00Z",
       payloadVersion: "provider-v1",
