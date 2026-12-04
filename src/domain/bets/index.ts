@@ -16,3 +16,4 @@ export * from "./verified-stat-settlement.js";
 export * from "./card-event-reconciliation.js";
 export * from "./verified-card-settlement.js";
 export * from "./bsd-commentary-adapter.js";
+export * from "./bsd-incidents-adapter.js";
