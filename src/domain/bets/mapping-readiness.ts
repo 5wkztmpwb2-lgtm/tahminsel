@@ -7,6 +7,7 @@ export interface MarketMappingReadiness {
   bookmaker: Bookmaker;
   marketId: string;
   status: MappingReadiness;
+  catalogVerified: boolean;
   requiredSelectionIds: string[];
   mappedSelectionIds: string[];
   missingSelectionIds: string[];
@@ -41,12 +42,14 @@ export function buildMarketMappingReadiness(
       const missingSelectionIds = requiredSelectionIds.filter((id) => !mappedSelectionIds.includes(id));
       const invalidMappingCount = sourceRows.length - validRows.length;
       let status: MappingReadiness;
+      const catalogVerified = market.verification === "verified" &&
+        market.selections.every((selection) => selection.verification === "verified");
 
-      if (market.verification !== "verified" ||
-          market.selections.some((selection) => selection.verification !== "verified")) {
-        status = "catalog_unverified";
-      } else if (conflictRows.length > 0) {
+      // Surface source-label conflicts even while catalog semantics remain unverified.
+      if (conflictRows.length > 0) {
         status = "conflicted";
+      } else if (!catalogVerified) {
+        status = "catalog_unverified";
       } else if (sourceRows.length === 0) {
         status = "missing";
       } else if (requiredSelectionIds.length === 0) {
@@ -65,6 +68,7 @@ export function buildMarketMappingReadiness(
         bookmaker,
         marketId: market.id,
         status,
+        catalogVerified,
         requiredSelectionIds,
         mappedSelectionIds,
         missingSelectionIds,
