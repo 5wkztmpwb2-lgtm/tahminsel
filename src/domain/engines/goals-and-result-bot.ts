@@ -165,6 +165,21 @@ export function runGoalsAndResultBot(
       continue;
     }
 
+    const requiresBothHalves = selection.marketId === "first-second-half-btts-combination" ||
+      selection.marketId === "both-halves-btts";
+    if (requiresBothHalves) {
+      const hasFirstHalf = eligibleObservations.some((item) => item.period === "first_half");
+      const hasSecondHalf = eligibleObservations.some((item) => item.period === "second_half");
+      if (!hasFirstHalf || !hasSecondHalf) {
+        forecasts.push(insufficientForecast(
+          selection.marketId,
+          selection.selectionId,
+          "both_halves_evidence_required",
+        ));
+        continue;
+      }
+    }
+
     let prediction: GoalResultModelPrediction | null;
     try {
       prediction = model.predict({
