@@ -142,4 +142,38 @@ describe("market mapping readiness audit", () => {
     ], ["iddaa"]);
     expect(report[0]?.status).toBe("catalog_unverified");
   });
+
+  it("ignores malformed runtime mapping and catalog entries without throwing", () => {
+    const malformedCatalog = [null, {
+      ...catalog[0]!,
+      selections: [null, { id: "1" }],
+    }] as unknown as CanonicalMarket[];
+    const malformedMappings = [null, {
+      ...row("1", "1"),
+      rawMarketName: null,
+    }] as unknown as SourceMarketLabel[];
+    expect(() => buildMarketMappingReadiness(
+      malformedCatalog,
+      malformedMappings,
+      ["iddaa"],
+    )).not.toThrow();
+    expect(buildMarketMappingReadiness(
+      malformedCatalog,
+      malformedMappings,
+      ["iddaa"],
+    )).toEqual([]);
+  });
+
+  it("returns an empty audit for non-array runtime inputs", () => {
+    expect(() => buildMarketMappingReadiness(
+      null as unknown as CanonicalMarket[],
+      null as unknown as SourceMarketLabel[],
+      null as unknown as Bookmaker[],
+    )).not.toThrow();
+    expect(buildMarketMappingReadiness(
+      null as unknown as CanonicalMarket[],
+      null as unknown as SourceMarketLabel[],
+      null as unknown as Bookmaker[],
+    )).toEqual([]);
+  });
 });
