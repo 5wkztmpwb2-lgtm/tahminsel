@@ -9,7 +9,7 @@ const databaseUrl = process.env.DATABASE_URL?.trim();
 const token = process.env.BSD_API_KEY?.trim();
 if (!databaseUrl || !token) throw new Error("DATABASE_URL and BSD_API_KEY must be configured as Actions secrets.");
 
-// This run is deliberately capped at one historical event; CA trust is pinned.
+// This run resumes the verified checkpoint and archives exactly one additional event; CA trust is pinned.
 const leagueId = 3;
 const seasonId = 290;
 const pageSize = 1;
@@ -76,8 +76,8 @@ try {
 
   const persistence = createPostgresBsdArchivePersistence(executor);
   const existing = await persistence.loadCheckpoint(leagueId, seasonId);
-  if (existing && existing.nextOffset > 0) {
-    throw new Error("The one-page Supabase proof has already advanced; refusing to ingest a second page.");
+  if (!existing || existing.nextOffset !== 1 || existing.pageSize !== pageSize || existing.status !== "pending") {
+    throw new Error("Expected the verified one-event checkpoint at offset 1; refusing an unexpected resume state.");
   }
   const checkpoint = await loadOrCreateBsdArchiveCheckpoint(persistence, {
     leagueId,
@@ -104,9 +104,9 @@ try {
     throw new Error("Supabase read-after-write verification failed.");
   }
   const persistedCheckpoint = await persistence.loadCheckpoint(leagueId, seasonId);
-  if (!persistedCheckpoint || persistedCheckpoint.nextOffset !== 1 ||
-      persistedCheckpoint.processedEventIds.length !== 1 ||
-      persistedCheckpoint.processedEventIds[0] !== result.upsertedEventIds[0]) {
+  if (!persistedCheckpoint || persistedCheckpoint.nextOffset !== 2 ||
+      persistedCheckpoint.processedEventIds.length !== 2 ||
+      persistedCheckpoint.processedEventIds[1] !== result.upsertedEventIds[0]) {
     throw new Error("Supabase checkpoint/ledger verification failed.");
   }
   const integrity = await persistence.createCoverageAndIntegrityReport(leagueId, seasonId);
@@ -126,9 +126,10 @@ try {
     oddsMarkets: saved.odds_markets,
     sectionFetchStatus: saved.section_fetch_status,
     apiRequestsIncludingPreflight: result.apiRequests + 1,
+    checkpointStartOffset: existing.nextOffset,
     checkpointOffset: persistedCheckpoint.nextOffset,
     integrityIssueCount: integrity.integrity.integrityIssueCount,
-    note: "One event only; no schedule or bulk historical import enabled."
+    note: "Exactly one additional event resumed from the existing checkpoint; no schedule or bulk historical import enabled."
   }, null, 2));
 } finally {
   await pool.end();
