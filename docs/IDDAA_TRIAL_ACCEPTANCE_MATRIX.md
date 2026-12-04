@@ -143,3 +143,34 @@ Do not begin with cards, player props or statistical settlement markets. Add the
 - Odds-API.io API documentation: https://docs.odds-api.io/
 - Tahminsel canonical catalogue: `src/domain/bets/catalog.ts`
 - Tahminsel exact mapping and raw capture boundary: `src/domain/bets/mapping-registry.ts`, `src/domain/bets/bookmaker-feed-capture.ts`, `src/domain/bets/raw-bookmaker-response-adapter.ts`
+
+
+## Provider request template
+
+Send to: `hello@odds-api.io`  
+Subject: `Iddaa Turkey coverage — technical trial and sample payload request`
+
+> Hello Odds-API.io team,
+>
+> We are evaluating Odds-API.io for a football analytics application and would like to run a limited technical trial focused specifically on the Iddaa bookmaker.
+>
+> Before subscribing, could you please confirm the following in writing?
+>
+> 1. Is Iddaa currently selectable and available for Turkish domestic fixtures on the Solo plan? Please identify the exact bookmaker slug/key returned by the API.
+> 2. Can you provide a recent or upcoming Turkish fixture sample response from `GET /v3/odds` for Iddaa, with private credentials and any sensitive information removed?
+> 3. Does the response include Iddaa's original/native event, market and outcome IDs and exact source labels, or only Odds-API.io normalized market names and outcomes? If native IDs are available, please show them in the sample.
+> 4. For Iddaa specifically, which of these markets are currently returned: 1X2, full-time totals, BTTS, first-half 1X2, first-half BTTS, HFT, and first-half corners?
+> 5. For HFT, can you confirm whether all nine half-time/full-time combinations are returned as distinct selections? Please include their exact labels in the sample.
+> 6. Is there a dedicated six-outcome joint market for first-half result plus first-half BTTS (1/X/2 × Yes/No), or are those only separate markets?
+> 7. Is Iddaa coverage pre-match only? Your public page appears to contain conflicting live-coverage statements; please confirm the current Iddaa-specific status.
+> 8. Which event/market lifecycle fields are supplied (suspended, removed, active, updated timestamp), and how are price changes and market removals represented?
+> 9. What are the permitted rights and restrictions for retaining raw API responses, historical archiving, displaying odds, and using the data for analytics?
+> 10. Can you offer a short trial or sample access before a paid subscription? Please confirm the total price, bookmaker slots, quotas, and cancellation terms.
+>
+> Our integration requires exact market meaning and source provenance. We will not infer missing selections or treat normalized labels as Iddaa-native identifiers.
+>
+> Thank you.
+
+### Sending and approval boundary
+
+This request is prepared for the user to review and send. It has **not** been emailed. No account has been created, no subscription purchased and no API key requested or stored.
