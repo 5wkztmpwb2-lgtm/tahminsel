@@ -9,10 +9,13 @@ CREATE TABLE IF NOT EXISTS bsd_api_quota_windows (
   consumed_count INTEGER NOT NULL DEFAULT 0 CHECK (consumed_count >= 0),
   server_remaining INTEGER CHECK (server_remaining >= 0),
   blocked BOOLEAN NOT NULL DEFAULT FALSE,
+  next_allowed_at TIMESTAMPTZ,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   PRIMARY KEY (source_id, quota_window_key),
   CHECK (consumed_count <= daily_limit),
   CHECK (server_remaining IS NULL OR server_remaining <= daily_limit)
 );
+
+ALTER TABLE bsd_api_quota_windows ADD COLUMN IF NOT EXISTS next_allowed_at TIMESTAMPTZ;
 
 COMMIT;
