@@ -27,12 +27,21 @@ const pool = new Pool({
   idleTimeoutMillis: 10_000
 });
 
+let statementSequence = 0;
 const executor = {
-  query: (sql: string, values?: readonly unknown[]) => pool.query(sql, values ? [...values] : undefined),
+  query: (sql: string, values?: readonly unknown[]) => pool.query({
+    name: `tahminsel_${++statementSequence}`,
+    text: sql,
+    values: values ? [...values] : undefined
+  }),
   async transaction<T>(work: (tx: typeof executor) => Promise<T>): Promise<T> {
     const client = await pool.connect();
     const tx = {
-      query: (sql: string, values?: readonly unknown[]) => client.query(sql, values ? [...values] : undefined)
+      query: (sql: string, values?: readonly unknown[]) => client.query({
+        name: `tahminsel_${++statementSequence}`,
+        text: sql,
+        values: values ? [...values] : undefined
+      })
     };
     try {
       await client.query("BEGIN");
