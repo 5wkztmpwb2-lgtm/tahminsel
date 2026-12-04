@@ -63,5 +63,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"corner-odd-even",family:"odd_even",labelTr:"Korner Tek/Çift",verification:"unverified",selections:[]},
  {id:"first-half-score-odd-even",family:"odd_even",labelTr:"İlk Yarı Toplam Gol Tek/Çift",verification:"unverified",selections:[]},
  {id:"total-goals-odd-even",family:"odd_even",labelTr:"Maç Geneli Toplam Gol Tek/Çift",verification:"unverified",selections:[]},
- {id:"goal-minute-interval",family:"goal_time",labelTr:"Gol Dakika Aralığı (başlangıç/bitiş dakikası kaynakta doğrulanacak)",verification:"unverified",selections:[]}
+ {id:"goal-minute-interval",family:"goal_time",labelTr:"Gol Dakika Aralığı (başlangıç/bitiş dakikası kaynakta doğrulanacak)",verification:"unverified",selections:[]},
+ {id:"first-goal-team",family:"first_last_goal",labelTr:"İlk Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]},
+ {id:"last-goal-team",family:"first_last_goal",labelTr:"Son Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]}
 ];
