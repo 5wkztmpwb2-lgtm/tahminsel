@@ -112,3 +112,12 @@
 - [ ] Verify Nesine, Oley and Misli player-market terms independently before enabling their profiles.
 - [ ] Add per-market event-period definitions (90 minutes vs 90+extra time) and statistical settlement rules for goals, cards, assists, shots, passes, tackles, offsides and goalkeeper saves.
 - [ ] Verify event feed source/provenance and official result evidence before production settlement.
+
+
+## Player-market semantics gate
+- [x] Add documented player-market eligibility checks for confirmed Iddaa and Bilyoner football products; unsupported operators and unknown participation remain blocked or pending.
+- [x] Add operator-, market- and phase-specific 90-minute versus 90-minutes-plus-extra-time profiles for the player markets explicitly covered by current Iddaa and Bilyoner help pages.
+- [x] Exclude penalty shootouts from both documented player-market time scopes.
+- [ ] Verify current Nesine, Oley and Misli player-market terms before enabling their profiles.
+- [ ] Extend event-level settlement and official data reconciliation for player goals, cards, assists, passes, tackles, shots, saves and other supported player statistics.
+- [ ] Confirm every newly added player-market rule with focused tests and a green V2 quality workflow before treating the gate as complete.
