@@ -6,8 +6,6 @@ on:
     paths:
       - .github/workflows/bsd-supabase-progress-audit.yml
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 permissions:
   contents: read
 jobs:
