@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildMarketMappingReadiness } from "../src/domain/bets/mapping-readiness.js";
+import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
 import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/types.js";
 
 const evidence = {
@@ -113,6 +114,13 @@ describe("market mapping readiness audit", () => {
     expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
   });
 
+  it("reports dynamic European line markets ready only after both Alt and Üst source labels are verified",()=>{
+    const market=INITIAL_MARKET_CATALOG.find(item=>item.id==="total-goals-over-under")!;
+    const nesineEvidence={bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-05T00:00:00Z"};
+    const mappings:SourceMarketLabel[]=["under","over"].map(selectionId=>({bookmaker:"nesine",rawMarketName:"Toplam Gol Alt/Üst",rawSelectionName:selectionId==="under"?"Alt":"Üst",marketId:market.id,selectionId,verification:"verified",evidence:[nesineEvidence]}));
+    const report=buildMarketMappingReadiness([market],mappings,["nesine"]);
+    expect(report[0]).toMatchObject({status:"ready",catalogVerified:true,mappedSelectionIds:["over","under"],missingSelectionIds:[]});
+  });
   it("reports absent operator mappings as missing", () => {
     const report = buildMarketMappingReadiness(catalog, [], ["iddaa"]);
     expect(report[0]).toMatchObject({
