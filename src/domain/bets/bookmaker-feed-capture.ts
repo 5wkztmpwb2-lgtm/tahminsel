@@ -109,6 +109,12 @@ function validText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+function validOptionalLine(value: unknown): boolean {
+  return value === undefined ||
+    (typeof value === "string" && value.trim().length > 0) ||
+    (typeof value === "number" && Number.isFinite(value));
+}
+
 function validSourceUrl(value: unknown): value is string {
   if (typeof value !== "string") return false;
   try {
@@ -154,11 +160,17 @@ export function captureBookmakerSnapshot(
   const quarantined: QuarantinedBookmakerSelection[] = [];
 
   for (const market of snapshot.markets) {
-    if (!market || !validText(market.name) || !Array.isArray(market.selections)) {
+    if (!market || !validText(market.name) || !Array.isArray(market.selections) ||
+        (market.sourceBookmakerKey !== undefined && !validText(market.sourceBookmakerKey)) ||
+        (market.sourceMarketId !== undefined && !validText(market.sourceMarketId)) ||
+        (market.period !== undefined && !validText(market.period)) ||
+        (market.shape !== undefined && !validText(market.shape)) ||
+        !validOptionalLine(market.line)) {
       return { status: "invalid_snapshot", reason: "A market has no valid name or selections array", accepted: [], quarantined: [] };
     }
     for (const selection of market.selections) {
       if (!selection || !validText(selection.name) ||
+          (selection.sourceSelectionId !== undefined && !validText(selection.sourceSelectionId)) ||
           (typeof selection.odds !== "string" && typeof selection.odds !== "number")) {
         return { status: "invalid_snapshot", reason: "A selection has an invalid name or odds value", accepted: [], quarantined: [] };
       }
