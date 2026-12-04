@@ -4,6 +4,7 @@
 - [x] Canonical market and selection types.
 - [x] Nine half-time/full-time outcomes.
 - [x] Six first-half result + first-half BTTS outcomes, kept separate from HFT.
+- [x] Four first-half/second-half BTTS combination outcomes, including Evet/Evet.
 - [x] Explicit unknown handling for unsupported labels and 0/X normalization helper.
 - [x] Score-based HFT and first-half combination settlement functions.
 - [x] First-half exact score/Other and both-halves BTTS settlement helpers.
