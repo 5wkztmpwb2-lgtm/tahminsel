@@ -1,0 +1,98 @@
+import { BsdApiError, parseBsdRateLimitRemaining, type BsdApiResponse } from "./bsd-api-client.js";
+import type { BsdApiQuotaGuard } from "./bsd-api-quota-guard.js";
+import type { BsdArchivedEventRecord, BsdArchiveSection } from "./bsd-archive-record.js";
+
+export interface BsdArchiveRepairApi {
+  get<T>(path: string): Promise<BsdApiResponse<T>>;
+}
+export interface BsdArchiveRepairPersistence {
+  listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
+  upsertEvent(record: BsdArchivedEventRecord): Promise<void>;
+}
+export interface BsdArchiveRepairOptions {
+  limit?: number;
+  maxApiRequests?: number;
+  fetchedAt?: string;
+  quotaGuard?: BsdApiQuotaGuard;
+}
+export interface BsdArchiveRepairResult {
+  inspectedEvents: number;
+  repairedSections: number;
+  stillFailedSections: number;
+  apiRequests: number;
+  repairedEventIds: number[];
+}
+
+const endpoints: Partial<Record<Exclude<BsdArchiveSection, "event">, string>> = {
+  stats: "stats", lineups: "lineups", incidents: "incidents",
+  commentary: "commentary", playerStats: "player-stats",
+  odds: "odds", heatmaps: "heatmaps"
+};
+
+/** Re-fetches only failed sections; it never changes archive page checkpoints. */
+export async function repairBsdArchiveSections(
+  api: BsdArchiveRepairApi,
+  persistence: BsdArchiveRepairPersistence,
+  options: BsdArchiveRepairOptions = {}
+): Promise<BsdArchiveRepairResult> {
+  const limit = options.limit ?? 25;
+  const maxApiRequests = options.maxApiRequests ?? 100;
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 500) throw new Error("limit must be between 1 and 500");
+  if (!Number.isSafeInteger(maxApiRequests) || maxApiRequests < 1) throw new Error("maxApiRequests must be positive");
+  const fetchedAt = options.fetchedAt ?? new Date().toISOString();
+  if (!Number.isFinite(new Date(fetchedAt).getTime())) throw new Error("fetchedAt must be a valid date");
+
+  const records = await persistence.listEventsWithFailedSections(limit);
+  let apiRequests = 0;
+  let repairedSections = 0;
+  const repairedEventIds: number[] = [];
+
+  for (const stored of records) {
+    const record: BsdArchivedEventRecord = {
+      ...stored,
+      sections: { ...stored.sections },
+      sectionFetchStatus: { ...stored.sectionFetchStatus }
+    };
+    let changed = false;
+    for (const [rawSection, status] of Object.entries(record.sectionFetchStatus)) {
+      if (status?.state !== "failed") continue;
+      const section = rawSection as Exclude<BsdArchiveSection, "event">;
+      const endpoint = endpoints[section];
+      if (!endpoint) continue;
+      if (apiRequests >= maxApiRequests) break;
+      await options.quotaGuard?.reserveRequest();
+      apiRequests += 1;
+      let response: BsdApiResponse<unknown>;
+      try {
+        response = await api.get<unknown>(`/events/${record.sourceEventId}/${endpoint}/`);
+      } catch (error) {
+        if (error instanceof BsdApiError && error.status === 429) throw error;
+        continue;
+      }
+      const remaining = parseBsdRateLimitRemaining(response.rateLimit);
+      await options.quotaGuard?.observeResponse(response.rateLimit);
+      record.sections[section] = response.data;
+      record.sectionFetchStatus[section] = { state: "fetched" };
+      repairedSections += 1;
+      changed = true;
+      if (remaining === 0) break;
+    }
+    if (changed) {
+      record.fetchedAt = fetchedAt;
+      record.presentSections = Object.keys(record.sections) as BsdArchiveSection[];
+      await persistence.upsertEvent(record);
+      repairedEventIds.push(record.sourceEventId);
+    }
+    if (apiRequests >= maxApiRequests) break;
+  }
+
+  return {
+    inspectedEvents: records.length,
+    repairedSections,
+    stillFailedSections: records.reduce((total, record) =>
+      total + Object.entries(record.sectionFetchStatus).filter(([, status]) => status?.state === "failed").length, 0)
+      - repairedSections,
+    apiRequests,
+    repairedEventIds
+  };
+}
