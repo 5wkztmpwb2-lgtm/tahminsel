@@ -32,12 +32,13 @@ export function settleSecondHalfCornersOverUnder(s:CornerCountSnapshot,line:numb
  return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
 }
 
-export interface ShotCountSnapshot {firstHalf:number;fullTime:number}
-function validShotSnapshot(s:ShotCountSnapshot):boolean {
+export interface ShotCountSnapshot {metric:"shots";firstHalf:number;fullTime:number}
+export interface ShotsOnTargetCountSnapshot {metric:"shots_on_target";firstHalf:number;fullTime:number}
+function validShotSnapshot(s:{firstHalf:number;fullTime:number}):boolean {
  return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
 }
 /** Total shots and shots on target use separate snapshots and must never be interchanged. */
-export type ShotsOnTargetCountSnapshot=ShotCountSnapshot;
+
 /** Full-time total shots. */
 export function settleFullTimeShotsOverUnder(s:ShotCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
  if(!validShotSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent shot-count snapshot"};
