@@ -49,7 +49,7 @@ export function createPostgresBsdApiQuotaGuard(
          ) + 1,
          next_allowed_at = GREATEST(COALESCE(next_allowed_at, clock_timestamp()), clock_timestamp()) + ($3 * INTERVAL '1 millisecond'),
          updated_at = NOW()
-         WHERE source_id = 'bsd' AND quota_window_key = $1
+         WHERE source_id = 'bsd' AND quota_window_key = $1 AND daily_limit = $2
            AND blocked = FALSE
            AND GREATEST(consumed_count, daily_limit - COALESCE(server_remaining, daily_limit)) < daily_limit
          RETURNING consumed_count,
