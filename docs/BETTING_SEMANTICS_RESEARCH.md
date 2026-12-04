@@ -38,6 +38,15 @@ Research checked: 2026-12-04. This is a catalogue and rule research register, no
 - SofaScore's published definition of shots on target differs in its event criteria: goals, goalkeeper saves, and last-line goal-preventing blocks qualify; ordinary blocks and direct woodwork hits do not. Source: https://sofascore.helpscoutdocs.com/article/62-football-statistics-definitions. This must remain a separate `definitionId` from BSD and bookmaker settlement definitions unless a rule-by-rule equivalence is proven.
 - These provider documents describe statistic definitions and response shapes; they do not establish bookmaker settlement equivalence. Provider statistics may support analysis, but bookmaker result settlement must continue to use the bookmaker's own verified rulebook/feed.
 
+
+### BSD shotmap event feed
+- The documented `/events/{id}/stats/` response contains a separate `shotmap[]` event array. Each row carries side (`home`), minute (`min`), shot type (`goal`, `save`, `miss`, `block`, `post`), player id and optional xG/xGOT and pitch coordinates.
+- For the BSD shotmap definition, `goal` and `save` count as shots on target; all five documented types count as shots. The docs state shoot-out attempts are excluded from this match shotmap.
+- The new shotmap adapter keeps this as an event-derived feed with its own `definitionId`; it does not silently merge the shotmap count with the independent `stats.home/away` aggregate. BSD has documented cases where those two feeds disagree.
+- The response example does not provide a stable unique shot identifier. The adapter preserves source-array ordinal only as a local reference, not as a cross-refresh event ID. Do not use it for event-level de-duplication or player settlement without a stable provider event ID.
+- Minute is retained as published; the adapter does not infer half or regulation/extra-time period from minute alone. Half-specific shot markets remain unavailable from this adapter until an explicit period field/source rule is verified.
+- Evidence: https://sports.bzzoiro.com/docs/football/events/ and https://sports.bzzoiro.com/support/217/
+
 ## Canonical modeling rules
 - Internal draw outcome is X. Map source 0 to X only within a verified result market.
 - HFT is nine distinct combinations. First-half result + first-half BTTS is a different six-outcome market.
