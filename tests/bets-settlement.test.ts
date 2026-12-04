@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {settleMatchResult,settleMatchResultAndBtts,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleMatchResultAndTotalGoals,settleTotalGoalsOverUnderAndBtts,settleTotalGoalsRange,settleFullTimeGoalsOverUnder,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
+import {settleMatchResult,settleWinningMargin,settleMostGoalsHalf,settleMatchResultAndBtts,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleMatchResultAndTotalGoals,settleTotalGoalsOverUnderAndBtts,settleTotalGoalsRange,settleFullTimeGoalsOverUnder,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
 
 
 describe("period-specific double chance",()=>{
@@ -107,6 +107,17 @@ describe("score-based settlement outcomes",()=>{
   expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0})).toEqual({status:"settled",winningSelectionIds:["1x","12"]});
  });
   it("settles HFT from half-time and full-time results",()=>expect(settleHalfTimeFullTime({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"1-1"}));
+ it("settles winning-margin buckets and draw correctly",()=>{
+  const cases:readonly [number,number,string][]=[[3,0,"home-3-plus"],[3,1,"home-2"],[2,1,"home-1"],[1,2,"away-1"],[0,2,"away-2"],[0,3,"away-3-plus"],[1,1,"X"]];
+  for(const [home,away,expected] of cases) expect(settleWinningMargin({halfTimeHome:0,halfTimeAway:0,fullTimeHome:home,fullTimeAway:away})).toEqual({status:"settled",winningSelectionId:expected});
+  expect(settleWinningMargin(null as never).status).toBe("invalid");
+ });
+ it("settles which half has more goals, including ties",()=>{
+  expect(settleMostGoalsHalf({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0}).winningSelectionId).toBe("first_half");
+  expect(settleMostGoalsHalf({halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:2}).winningSelectionId).toBe("second_half");
+  expect(settleMostGoalsHalf({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1}).winningSelectionId).toBe("equal");
+  expect(settleMostGoalsHalf(null as never).status).toBe("invalid");
+ });
  it("settles all six match result and BTTS combinations from the final score",()=>{
   const cases:readonly [number,number,string][]=[[2,1,"1-yes"],[1,0,"1-no"],[1,1,"X-yes"],[0,0,"X-no"],[1,2,"2-yes"],[0,1,"2-no"]];
   for(const [home,away,expected] of cases) expect(settleMatchResultAndBtts({halfTimeHome:0,halfTimeAway:0,fullTimeHome:home,fullTimeAway:away})).toEqual({status:"settled",winningSelectionId:expected});
