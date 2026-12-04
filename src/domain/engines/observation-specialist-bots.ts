@@ -85,7 +85,8 @@ function runObservationBot(
       const observedAt = Date.parse(item.observedAt);
       const validSubject = requirePlayerSubject
         ? item.subjectId.trim().length > 0 &&
-          item.subjectId !== input.match.homeTeamId && item.subjectId !== input.match.awayTeamId
+          item.subjectId !== input.match.homeTeamId && item.subjectId !== input.match.awayTeamId &&
+          item.subjectId === selection.playerSubjectId
         : item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId;
       return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
         validSubject && item.authority === "official" && item.completeness === "complete" &&
