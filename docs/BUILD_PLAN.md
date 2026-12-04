@@ -136,3 +136,7 @@
 - [x] Require an explicitly validated model before pricing; experimental/unavailable models, unsupported markets, missing complete official observations, invalid provenance and model execution failures fail closed.
 - [x] Add focused tests for supported-market routing, provenance, secondary/incomplete data rejection and no invented probabilities.
 - [ ] Integrate a trained and independently calibrated goals/result model; the current engine is an execution boundary and does not itself claim predictive accuracy.
+
+- [x] Add an experimental independent-Poisson goals baseline using only prior, complete official team goals-for/goals-against observations; require at least five distinct prior matches per team metric and preserve evidence IDs.
+- [x] Support only canonical full-time match-result (1/0/2), BTTS (yes/no) and European half-goal total selections; reject unknown labels and Asian quarter-goal lines.
+- [ ] Keep the baseline blocked from production pricing until out-of-sample backtesting, calibration and market-specific validation are completed. The engine remains explicitly marked experimental.
