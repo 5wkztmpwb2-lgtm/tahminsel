@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -264,5 +264,29 @@ describe("distinct VAR event settlement",()=>{
  it("rejects malformed VAR records and unknown selections",()=>{
   expect(settleVarEventOccurred([{eventId:"v4",eventType:"unknown" as "check",period:"first_half"}],"check","full_time","yes").status).toBe("invalid");
   expect(settleVarEventOccurred(events,"check","full_time","maybe" as "yes").status).toBe("invalid");
+ });
+});
+
+
+describe("inclusive goal-minute interval settlement",()=>{
+ const events=[
+  {goalId:"g1",matchMinute:15,period:"first_half" as const},
+  {goalId:"g2",matchMinute:45,addedTime:3,period:"first_half" as const},
+  {goalId:"g3",matchMinute:46,period:"second_half" as const},
+  {goalId:"g4",matchMinute:90,addedTime:5,period:"second_half" as const},
+  {goalId:"g1",matchMinute:15,period:"first_half" as const}
+ ];
+ it("includes interval boundaries and added-time goals in their displayed base minute",()=>{
+  expect(settleGoalInMinuteRange(events,1,15,"yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleGoalInMinuteRange(events,16,45,"yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleGoalInMinuteRange(events,46,60,"yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleGoalInMinuteRange(events,61,90,"yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleGoalInMinuteRange(events,16,30,"no")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects invalid intervals and inconsistent event timestamps",()=>{
+  expect(settleGoalInMinuteRange(events,0,15,"yes").status).toBe("invalid");
+  expect(settleGoalInMinuteRange(events,31,20,"yes").status).toBe("invalid");
+  expect(settleGoalInMinuteRange([{goalId:"bad",matchMinute:46,period:"first_half"}],1,90,"yes").status).toBe("invalid");
+  expect(settleGoalInMinuteRange([{goalId:"bad",matchMinute:45,addedTime:-1,period:"first_half"}],1,90,"yes").status).toBe("invalid");
  });
 });
