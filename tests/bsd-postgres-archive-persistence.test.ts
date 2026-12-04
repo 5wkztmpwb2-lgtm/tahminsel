@@ -97,6 +97,40 @@ describe("PostgreSQL BSD archive persistence", () => {
     expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoints");
   });
 
+  it("commits a page and checkpoint inside one supplied database transaction", async () => {
+    const statements: string[] = [];
+    let transactionUsed = false;
+    const persistence = createPostgresBsdArchivePersistence({
+      async query(sql) { statements.push(sql); return {}; },
+      async transaction(work) {
+        transactionUsed = true;
+        return work({
+          async query(sql) { statements.push(sql); return {}; }
+        });
+      }
+    });
+    const record = createBsdArchivedEventRecord({
+      eventId: 77, leagueId: 4, seasonId: 2026,
+      fetchedAt: "2026-12-04T02:00:00Z",
+      event: { id: 77, status: "finished" },
+      coverage: createBsdEventCoverageSnapshot({
+        event_id: 77, status: "finished", available: { stats: true }
+      }),
+      sections: { stats: { corners: 4 } }
+    });
+    const checkpoint = createBsdArchiveCheckpoint({
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 1
+    });
+    await persistence.commitPage([record], {
+      ...checkpoint, nextOffset: 1, completedPages: 1,
+      processedEventIds: [77], status: "complete"
+    });
+    expect(transactionUsed).toBe(true);
+    expect(statements).toHaveLength(2);
+    expect(statements[0]).toContain("INSERT INTO bsd_archive_events");
+    expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoints");
+  });
+
   it("refuses to resume when the upstream finished count has changed", async () => {
     const persistence = createPostgresBsdArchivePersistence({
       async query(sql) {
