@@ -5,6 +5,7 @@ export * from "./settlement.js";
 export * from "./validation.js";
 export * from "./numeric-settlement.js";
 export * from "./mapping-registry.js";
+export * from "./bookmaker-feed-capture.js";
 export * from "./goal-event-reconciliation.js";
 export * from "./verified-goal-settlement.js";
 export * from "./stat-count-reconciliation.js";
