@@ -16,7 +16,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"away-team-scores-both-halves",family:"goals",labelTr:"Deplasman Her İki Yarıda Gol Atar",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
  {id:"first-half-score",family:"other_score",labelTr:"İlk Yarı Skoru",verification:"unverified",selections:selections([["0-0","0-0"],["1-0","1-0"],["0-1","0-1"],["1-1","1-1"],["2-0","2-0"],["0-2","0-2"],["2-1","2-1"],["1-2","1-2"],["2-2","2-2"],["other","Diğer"]])},
  {id:"total-goals-over-under",family:"goals",labelTr:"Toplam Gol Alt/Üst (oran kaynağındaki çizgiler dinamik)",verification:"unverified",selections:[]},
- {id:"total-goals-6-plus",family:"goals",labelTr:"+6 Gol (kaynak tanımı doğrulanacak)",verification:"unverified",selections:[binary("unresolved","Kaynak tanımı bekleniyor")]},
+ {id:"total-goals-range",family:"goals",labelTr:"Toplam Gol Sayısı (Aralığı)",verification:"unverified",selections:selections([["0-1","0–1 Gol"],["2-3","2–3 Gol"],["4-5","4–5 Gol"],["6-plus","6+ Gol"]])},
  {id:"first-half-goals-over-under",family:"half_goals",labelTr:"İlk Yarı Gol Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"second-half-goals-over-under",family:"half_goals",labelTr:"İkinci Yarı Gol Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"total-corners-over-under",family:"corners",labelTr:"Toplam Korner Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
