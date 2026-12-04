@@ -25,12 +25,39 @@ export function buildMarketMappingReadiness(
   mappings: readonly SourceMarketLabel[],
   bookmakers: readonly Bookmaker[] = ["nesine", "iddaa", "bilyoner", "oley", "misli"],
 ): MarketMappingReadiness[] {
-  const conflicts = findConflictingRawLabels(mappings);
+  const safeCatalog = Array.isArray(catalog)
+    ? catalog.filter((market): market is CanonicalMarket =>
+        typeof market === "object" && market !== null &&
+        typeof market.id === "string" && Array.isArray(market.selections) &&
+        market.selections.every((selection) =>
+          typeof selection === "object" && selection !== null &&
+          typeof selection.id === "string"
+        ),
+      )
+    : [];
+  const safeMappings = Array.isArray(mappings)
+    ? mappings.filter((row): row is SourceMarketLabel =>
+        typeof row === "object" && row !== null &&
+        typeof row.bookmaker === "string" &&
+        typeof row.rawMarketName === "string" &&
+        typeof row.rawSelectionName === "string" &&
+        typeof row.marketId === "string" &&
+        typeof row.selectionId === "string" &&
+        typeof row.verification === "string" &&
+        Array.isArray(row.evidence),
+      )
+    : [];
+  const safeBookmakers = Array.isArray(bookmakers)
+    ? bookmakers.filter((bookmaker): bookmaker is Bookmaker =>
+        ["nesine", "iddaa", "bilyoner", "oley", "misli"].includes(bookmaker),
+      )
+    : [];
+  const conflicts = findConflictingRawLabels(safeMappings);
   const rows: MarketMappingReadiness[] = [];
 
-  for (const bookmaker of bookmakers) {
-    for (const market of catalog) {
-      const sourceRows = mappings.filter((row) =>
+  for (const bookmaker of safeBookmakers) {
+    for (const market of safeCatalog) {
+      const sourceRows = safeMappings.filter((row) =>
         row.bookmaker === bookmaker && row.marketId === market.id,
       );
       const conflictRows = sourceRows.filter((row) => conflicts.includes(row));
