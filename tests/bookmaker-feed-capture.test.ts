@@ -17,6 +17,7 @@ describe("raw bookmaker snapshot capture",()=>{
   expect(result.accepted[0]).toMatchObject({bookmaker:"iddaa",sourceEventId:"event-42",payloadVersion:"feed-v1",sourceUrl:"https://feed.example.test/v1/odds",payloadHash:"a".repeat(64),rawMarketName:"Maç Sonucu",rawSelectionName:"1",rawOdds:"2.15",oddsDecimal:2.15,marketId:"match-result",selectionId:"1"});
   expect(result.quarantined.map(x=>x.rawSelectionName)).toEqual(["2","X"]);
   expect(result.quarantined.every(x=>x.mappingStatus==="unknown")).toBe(true);
+  expect(result.quarantined.every(x=>x.sourceUrl===snapshot.sourceUrl && x.payloadHash===snapshot.payloadHash)).toBe(true);
  });
  it("quarantines invalid prices without dropping the raw selection",()=>{
   const result=captureBookmakerSnapshot({...snapshot,markets:[{name:"Maç Sonucu",selections:[{name:"1",odds:"suspended"}]}]},registry);
