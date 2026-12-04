@@ -46,6 +46,10 @@ function isIsoTimestamp(value: string): boolean {
   return Number.isFinite(Date.parse(value));
 }
 
+export function isEuropeanHalfLine(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0.5 &&
+    Number.isInteger(value * 2) && Math.abs(value * 2 % 2) === 1;
+}
 function isEvidenceRecord(value: unknown): value is EvidenceRecord {
   if (typeof value !== "object" || value === null) return false;
   const item = value as Record<string, unknown>;
@@ -79,6 +83,12 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       : "Canonical market ID is ambiguous" };
   }
   const market = matchingMarkets[0]!;
+  if (market.linePolicy !== undefined && market.linePolicy !== "european_half") {
+    return { ready: false, reason: "Canonical market line policy is unsupported" };
+  }
+  if (mapping.line !== undefined && (!isEuropeanHalfLine(mapping.line) || market.linePolicy !== "european_half")) {
+    return { ready: false, reason: "Mapping line must follow the canonical European half-line policy" };
+  }
   if (!Array.isArray(market.selections)) return { ready: false, reason: "Canonical market does not exist or is malformed" };
   const matchingSelections = market.selections.filter((item: CanonicalMarket["selections"][number]) =>
     typeof item === "object" && item !== null && item.id === mapping.selectionId
@@ -125,6 +135,7 @@ export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[])
     mapping.bookmaker,
     mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "),
     mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "),
+    mapping.line === undefined ? "*" : String(mapping.line),
   ].join("::");
   const destinations = new Map<string, Set<string>>();
   for (const mapping of validMappings) {
