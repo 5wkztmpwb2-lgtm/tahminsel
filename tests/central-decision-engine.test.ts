@@ -76,7 +76,8 @@ describe("central decision engine", () => {
           : selection,
       ),
       observations: input.observations.map((observation) =>
-        observation.metric === "goals" || observation.metric === "corners"
+        observation.subjectId !== "p1" &&
+        (observation.metric === "goals" || observation.metric === "corners")
           ? { ...observation, subjectId: "h" }
           : observation,
       ),
