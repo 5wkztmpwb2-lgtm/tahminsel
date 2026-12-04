@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   reconcileCardEventFeeds,
-  settleVerifiedCardCountOverUnder
+  settleVerifiedCardCountOverUnder,
+  settleVerifiedCardPointsOverUnder
 } from "../src/domain/bets/index.js";
 import type { CardEventFeed } from "../src/domain/bets/index.js";
 
@@ -79,6 +80,21 @@ describe("card event source reconciliation", () => {
       .toMatchObject({ status: "settled", outcome: "win", period: "first_half" });
     expect(settleVerifiedCardCountOverUnder(accepted, "second_half", 1.5, "under").outcome).toBe("win");
     expect(settleVerifiedCardCountOverUnder(accepted, "full_time", 1.5, "over").outcome).toBe("win");
+  });
+
+
+  it("settles card points only with an explicit operator policy", () => {
+    const accepted = reconcile([official]);
+    const policy = { yellow: 1, directRed: 2, secondYellowRed: 2 };
+    expect(settleVerifiedCardPointsOverUnder(accepted, "full_time", policy, 2.5, "over"))
+      .toMatchObject({ status: "settled", outcome: "win", period: "full_time" });
+    expect(settleVerifiedCardPointsOverUnder(accepted, "full_time", policy, 3.5, "under").outcome).toBe("win");
+    expect(settleVerifiedCardPointsOverUnder(accepted, "full_time", {
+      yellow: 1, directRed: 2, secondYellowRed: 2
+    }, 2.5, "over").status).toBe("settled");
+    expect(settleVerifiedCardPointsOverUnder(accepted, "full_time", {
+      yellow: -1, directRed: 2, secondYellowRed: 2
+    }, 2.5, "over").status).toBe("blocked");
   });
 
   it("blocks card settlement when reconciliation is unknown, conflicted or invalid", () => {
