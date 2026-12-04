@@ -48,9 +48,9 @@ export function buildMarketMappingReadiness(
       )
     : [];
   const safeBookmakers = Array.isArray(bookmakers)
-    ? bookmakers.filter((bookmaker): bookmaker is Bookmaker =>
+    ? [...new Set(bookmakers.filter((bookmaker): bookmaker is Bookmaker =>
         ["nesine", "iddaa", "bilyoner", "oley", "misli"].includes(bookmaker),
-      )
+      ))]
     : [];
   const conflicts = findConflictingRawLabels(safeMappings);
   const marketIdCounts = new Map<string, number>();
