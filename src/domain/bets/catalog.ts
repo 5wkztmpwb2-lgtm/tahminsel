@@ -290,7 +290,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"extra-time-goals-over-under",family:"goals",labelTr:"Uzatma Devreleri Toplam Gol Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
  {id:"penalty-shootout-occurs",family:"match_events",labelTr:"Seri Penaltı Atışları Olur mu",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
  {id:"penalty-shootout-winner",family:"match_result",labelTr:"Seri Penaltı Atışlarını Hangi Takım Kazanır",verification:"unverified",selections:[]},
- {id:"remaining-match-result",family:"live_match",labelTr:"Maçın Kalanını Hangi Takım Kazanır",verification:"unverified",evidence:iddaaRemainingMatchEvidence,selections:[]},
+ {id:"remaining-match-result",family:"live_match",labelTr:"Maçın Kalanını Hangi Takım Kazanır",verification:"unverified",evidence:iddaaRemainingMatchEvidence,selections:selections([["1","Ev Sahibi"],["X","Beraberlik"],["2","Deplasman"]])},
  {id:"remaining-first-half-result",family:"live_match",labelTr:"İlk Yarı Kalanını Kim Kazanır",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
  {id:"next-goal-player",family:"player",labelTr:"Sıradaki Golü Atan Oyuncu",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
  {id:"anytime-goal-player",family:"player",labelTr:"Herhangi Bir Gol Atan Oyuncu",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
