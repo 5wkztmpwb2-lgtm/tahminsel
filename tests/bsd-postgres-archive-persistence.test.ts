@@ -103,8 +103,7 @@ describe("PostgreSQL BSD archive persistence", () => {
     expect(checkpoint.status).toBe("pending");
     expect(statements).toHaveLength(3);
     expect(statements[0]).toContain("SELECT");
-    expect(statements[1]).toContain("UPDATE bsd_archive_checkpoints");
-    expect(statements[1]).toContain("AND next_offset = $12");
+    expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoints");
     expect(statements[1]).toContain("DO NOTHING");
     expect(statements[2]).toContain("SELECT");
   });
@@ -172,7 +171,8 @@ describe("PostgreSQL BSD archive persistence", () => {
     expect(transactionUsed).toBe(true);
     expect(statements).toHaveLength(2);
     expect(statements[0]).toContain("INSERT INTO bsd_archive_events");
-    expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoints");
+    expect(statements[1]).toContain("UPDATE bsd_archive_checkpoints");
+    expect(statements[1]).toContain("AND next_offset = $12");
   });
 
   it("rejects a stale worker page instead of overwriting an advanced checkpoint", async () => {
