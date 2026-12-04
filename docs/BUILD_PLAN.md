@@ -14,7 +14,7 @@
 - [x] Exact bookmaker-scoped mapping registry (unknown/fuzzy labels blocked).
 - [x] Total-goals range settlement (0–1, 2–3, 4–5, 6+) including six goals in the 6+ bucket.
 - [x] Dynamic line placeholders instead of invented fixed lines for statistics markets.
-- [ ] Resolve exact “İlk Yarı Gol Var 1 & 2” source market label and settlement scope.
+- [ ] Verify the exact operator feed label for “İlk Yarı Gol Var 1 & 2”; its semantic scope is already modeled as first-half result (1/X/2) × first-half BTTS (Var/Yok), six outcomes.
 - [x] GitHub Actions test/typecheck workflow file.
 - [x] Confirm GitHub Actions executes successfully: current test and typecheck workflow verified on the active V2 branch.
 - [ ] Verify every market's raw feed labels separately for Nesine, İddaa, Bilyoner, Oley and Misli.
