@@ -37,6 +37,16 @@ describe("source label normalization",()=>{
    }
   }
  });
+ it.each([
+  ["1 ve Var","1-yes"],["1 ve Yok","1-no"],
+  ["0 ve Var","X-yes"],["0 ve Yok","X-no"],
+  ["2 ve Var","2-yes"],["2 ve Yok","2-no"],
+  ["X ve Var","X-yes"],["X ve Yok","X-no"]
+ ])("maps first-half result and first-half BTTS exactly: %s", (raw,expected)=>{
+  expect(normalizeFirstHalfResultAndBttsSelection("iddaa",raw)).toEqual({
+   status:"matched",marketId:"first-half-result-and-btts",selectionId:expected
+  });
+ });
  it("normalizes the four Bilyoner first/second-half BTTS selections",()=>{
   expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Evet / Evet").selectionId).toBe("yes-yes");
   expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Hayır / Evet").selectionId).toBe("no-yes");
