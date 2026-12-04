@@ -78,6 +78,39 @@ describe("central decision engine", () => {
     expect(result.rejected).toHaveLength(0);
   });
 
+  it("accepts canonical specialist statistic market IDs owned by the statistics bot", () => {
+    const selections = [
+      { marketId: "total-shots-on-target-over-under", selectionId: "over:4.5",
+        marketLabelTr: "Toplam isabetli şut", selectionLabelTr: "Üst 4.5",
+        semanticVersion: "1", period: "match" as const },
+      { marketId: "first-half-shots-on-target-over-under", selectionId: "over:1.5",
+        marketLabelTr: "İlk yarı isabetli şut", selectionLabelTr: "Üst 1.5",
+        semanticVersion: "1", period: "first_half" as const },
+    ];
+    const statsInput: SharedExpertBotInput = {
+      ...input,
+      selections,
+      observations: [{
+        observationId: "shot-evidence", matchId: "past-shots", subjectId: "h",
+        metricDefinitionId: "shots-on-target-v1", metric: "shots_on_target",
+        value: 5, unit: "count", period: "full_time", authority: "official",
+        completeness: "complete", sourceId: "source-match-statistics",
+        evidenceId: "evidence-match-statistics", observedAt: "2026-12-04T10:00:00Z",
+      }],
+    };
+    const result = runCentralDecisionEngine(statsInput, [{
+      ...output("match-statistics", selections[0]!.marketId, selections[0]!.selectionId),
+      forecasts: selections.map((selection) => ({
+        marketId: selection.marketId, selectionId: selection.selectionId,
+        status: "priced" as const, probability: 0.6, confidence: "medium" as const,
+        rationaleCodes: ["validated_signal"], sourceIds: ["source-match-statistics"],
+        evidenceIds: ["evidence-match-statistics"],
+      })),
+    }]);
+    expect(result.candidates).toHaveLength(2);
+    expect(result.rejected).toHaveLength(0);
+  });
+
   it("rejects a bot output that tries to price another bot's market", () => {
     const result = runCentralDecisionEngine(input, [
       output("goals-and-result", "player-goals", "p1"),
