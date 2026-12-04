@@ -21,7 +21,7 @@ describe("half result, draw-no-bet and half-win markets",()=>{
  it("settles first-half and second-half results independently",()=>{
   const score={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:2};
   expect(settleFirstHalfResult(score)).toEqual({status:"settled",winningSelectionId:"1"});
-  expect(settleSecondHalfResult(score)).toEqual({status:"settled",winningSelectionId:"X"});
+  expect(settleSecondHalfResult(score)).toEqual({status:"settled",winningSelectionId:"2"});
   expect(settleSecondHalfResult({halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:2})).toEqual({status:"settled",winningSelectionId:"2"});
  });
  it("refunds draw-no-bet on a draw and settles only the winning side otherwise",()=>{
