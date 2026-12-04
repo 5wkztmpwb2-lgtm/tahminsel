@@ -14,7 +14,7 @@ export interface BsdApiResponse<T> {
 /** Parses the remaining-request count from RFC-style BSD RateLimit metadata. */
 export function parseBsdRateLimitRemaining(value: string | null): number | null {
   if (!value) return null;
-  const match = value.match(/(?:^|[;,]\\s*)(?:r|remaining)\\s*=\\s*"?([0-9]+)"?(?=\\s*(?:[;,]|$))/i);
+  const match = value.match(/(?:^|[;,]\s*)(?:r|remaining)\s*=\s*"?([0-9]+)"?(?=\s*(?:[;,]|$))/i);
   if (!match) return null;
   const remaining = Number(match[1]);
   return Number.isSafeInteger(remaining) && remaining >= 0 ? remaining : null;
