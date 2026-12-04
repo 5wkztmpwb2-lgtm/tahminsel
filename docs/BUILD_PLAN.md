@@ -80,3 +80,12 @@
 ## Gate 5 — Product interface and operations
 - [ ] Four main tabs: System Status, Prediction Bot, Ready Coupons, Data Pool.
 - [ ] Monitoring, scheduled jobs, recovery procedures and verified end-to-end tests.
+
+
+## Gate 1 — Operator settlement progress (2026-12-04)
+- [x] Oley fixed-odds İddaa rule-15 decision helper implemented with explicit product-scope gating; tests and TypeScript checks passed on commit `179d420`.
+- [x] Misli weekly special-market rule documented and implemented as a separate, scope-gated policy; tests authored. CI verification is pending.
+- [x] Bilyoner's published postponed/interrupted-match wording documented, including next-calendar-day boundary and irrevocably-determined-selection exception.
+- [ ] Reconcile Bilyoner help wording with the current official fixed-odds programme rules before implementing any Bilyoner-specific second-half interruption exception.
+- [ ] Verify the exact Bilyoner, Misli and Oley product/feed identities and official settlement payloads before production activation.
+- [ ] Add a separately modeled handicap match-result family to Oley's second-half interruption exception only after the market catalogue and official rule scope are reconciled.
