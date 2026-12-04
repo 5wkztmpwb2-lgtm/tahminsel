@@ -33,10 +33,9 @@ jobs:
         run: |
           test -n "$DATABASE_URL" || { echo "::error::DATABASE_URL secret is missing"; exit 1; }
           test -n "$BSD_API_KEY" || { echo "::error::BSD_API_KEY secret is missing"; exit 1; }
-      - name: Download and verify Supabase root CA
+      - name: Verify bundled Supabase root CA
         run: |
-          curl --fail --silent --show-error --location https://supabase.com/prod-ca-2021.crt --output /tmp/prod-ca-2021.crt
-          actual=$(openssl x509 -in /tmp/prod-ca-2021.crt -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')
+          actual=$(openssl x509 -in scripts/certs/supabase-prod-ca-2021.crt -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')
           expected="807025ADD4ED219D2C9C7D299C004F824EB00CF7F65AFEF607D07B72E6CAFA"
           test "$actual" = "$expected" || { echo "::error::Supabase CA fingerprint mismatch"; exit 1; }
       - name: Ingest and verify exactly one historical event
