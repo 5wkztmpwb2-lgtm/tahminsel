@@ -59,6 +59,9 @@ const iddaaExtraTimeGoalsEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"http
 const iddaaShootoutEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf",checkedAt:"2026-12-05T03:15:00+03:00",notes:"Resmî futbol oyun planı bölüm 44 seri penaltı atışlarının olup olmayacağını; bölüm 45 ise seri penaltı atışlarının kazanan takımını ve programda tanımlanan seri penaltı pazarlarını açıklar. Normal maç skoru penaltı serisi sonucuyla karıştırılmaz."}];
 const iddaaHandicapEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf",checkedAt:"2026-12-05T03:15:00+03:00",notes:"Resmî futbol oyun planı bölüm 12: ilan edilen handikap maç skoruna uygulanır; tam sayı handikapında eşitlik mümkündür, ondalıklı handikapta mümkün değildir. Oyun kabul edildiği andaki onaylı handikap esas alınır."}];
 
+const iddaaWhichTeamScoresEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/hangi-takim-gol-atar-247",checkedAt:"2026-12-05T03:25:00+03:00",notes:"Resmî dört sonuç: sadece ev sahibi gol atar; sadece deplasman gol atar; iki takım da gol atar; gol olmaz. Normal 90 dakika ve hakem kayıp zamanı geçerlidir."}];
+
+
 
 const iddaaFirstHalfScoreEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-skoru-7434",checkedAt:"2026-12-05T03:00:00+03:00",notes:"Resmî ilk yarı skoru tanımı; 45 dakika ve kayıp zaman sonunda skor tahmin edilir. Diğer seçeneği listelenmeyen tüm skorları, en az bir tarafın 3+ golünü kapsar."}];
 const iddaaMatchScoreEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/mac-skoru-274",checkedAt:"2026-12-05T03:00:00+03:00",notes:"Resmî maç skoru tanımı; normal 90 dakika ve kayıp zaman sonunda skor tahmin edilir. Güncel skor seçenekleri bültenden alınmalıdır."}];
@@ -258,10 +261,8 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"away-half-goals-and-full-time-result",family:"team_goals",labelTr:"Deplasman İlk/İkinci Yarı Gol Atma Kombinasyonu ve Maç Sonucu",verification:"unverified",selections:[]},
  {id:"away-half-conceded-and-full-time-result",family:"team_goals",labelTr:"Deplasman İlk/İkinci Yarı Gol Yeme Kombinasyonu ve Maç Sonucu",verification:"unverified",selections:[]},
  {id:"home-team-goals-and-match-result",family:"team_goals",labelTr:"Ev Sahibi Gol Sayısı ve Maç Sonucu Kombinasyonu",verification:"unverified",selections:[]},
- {id:"home-team-win-margin",family:"team_goals",labelTr:"Ev Sahibi Galibiyet / Mağlubiyet Farkı (1 / 2 / 3+ Gol)",verification:"unverified",selections:[]},
  {id:"home-team-win-to-nil",family:"team_goals",labelTr:"Ev Sahibi Gol Yemeden Kazanır",verification:"verified",evidence:iddaaBulletinEvidence,selections:verifiedIddaaBulletinSelections([["yes","Evet"],["no","Hayır"]])},
  {id:"away-team-goals-and-match-result",family:"team_goals",labelTr:"Deplasman Gol Sayısı ve Maç Sonucu Kombinasyonu",verification:"unverified",selections:[]},
- {id:"away-team-win-margin",family:"team_goals",labelTr:"Deplasman Galibiyet / Mağlubiyet Farkı (1 / 2 / 3+ Gol)",verification:"unverified",selections:[]},
  {id:"away-team-win-to-nil",family:"team_goals",labelTr:"Deplasman Gol Yemeden Kazanır",verification:"verified",evidence:iddaaBulletinEvidence,selections:verifiedIddaaBulletinSelections([["yes","Evet"],["no","Hayır"]])},
  {id:"first-goal-team",family:"first_last_goal",labelTr:"İlk Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["1","1 (Ev Sahibi)"],["none","Olmaz (Gol Yok)"],["2","2 (Deplasman)"]])},
  {id:"last-goal-team",family:"first_last_goal",labelTr:"Son Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]},
@@ -278,7 +279,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"second-half-double-chance",family:"double_chance",labelTr:"İkinci Yarı Çifte Şans",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
  {id:"match-result-and-btts",family:"both_teams_to_score",labelTr:"Maç Sonucu ve Karşılıklı Gol",verification:"verified",evidence:nesineFootballProgramEvidence,selections:verifiedNesineSelections([["1-yes","1 & Var"],["X-yes","0 & Var"],["2-yes","2 & Var"],["1-no","1 & Yok"],["X-no","0 & Yok"],["2-no","2 & Yok"]])},
  {id:"total-goals-over-under-and-btts",family:"goals",labelTr:"Toplam Gol Alt/Üst ve Karşılıklı Gol",verification:"unverified",linePolicy:"european_half",selections:goalsOverUnderAndBttsSelections()},
- {id:"which-team-scores",family:"team_goals",labelTr:"Hangi Takım Gol Atar",verification:"unverified",selections:[]},
+ {id:"which-team-scores",family:"team_goals",labelTr:"Hangi Takım Gol Atar",verification:"unverified",evidence:iddaaWhichTeamScoresEvidence,selections:selections([["home-only","Sadece Ev Sahibi"],["away-only","Sadece Deplasman"],["both","İkisi de Gol Atar"],["none","Gol Olmaz"]])},
  {id:"most-goals-half",family:"goals",labelTr:"Hangi Yarıda Daha Çok Gol Olur",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["first_half","1. Yarı"],["equal","Eşit"],["second_half","2. Yarı"]])},
  {id:"home-team-most-goals-half",family:"team_goals",labelTr:"Ev Sahibi Hangi Yarıda Daha Çok Gol Atar",verification:"verified",evidence:iddaaBulletinEvidence,selections:verifiedIddaaBulletinSelections([["first_half","1. Yarı"],["equal","Eşit"],["second_half","2. Yarı"]])},
  {id:"away-team-most-goals-half",family:"team_goals",labelTr:"Deplasman Hangi Yarıda Daha Çok Gol Atar",verification:"verified",evidence:iddaaBulletinEvidence,selections:verifiedIddaaBulletinSelections([["first_half","1. Yarı"],["equal","Eşit"],["second_half","2. Yarı"]])},

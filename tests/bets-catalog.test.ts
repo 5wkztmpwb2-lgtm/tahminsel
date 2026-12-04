@@ -263,6 +263,16 @@ describe("canonical betting vocabulary",()=>{
    }
   }
  });
+
+ it("models the official four outcomes for which-team-scores and keeps one winning-margin market",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="which-team-scores")!;
+  expect(market.selections.map(x=>x.id)).toEqual(["home-only","away-only","both","none"]);
+  expect(market.evidence?.some(e=>e.sourceUrl.endsWith("hangi-takim-gol-atar-247"))).toBe(true);
+  expect(market.verification).toBe("unverified");
+  expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  expect(INITIAL_MARKET_CATALOG.filter(x=>x.id==="winning-margin")).toHaveLength(1);
+  expect(INITIAL_MARKET_CATALOG.some(x=>x.id==="home-team-win-margin"||x.id==="away-team-win-margin")).toBe(false);
+ });
  it("does not reuse full-match stat definitions as proof for half-specific markets",()=>{
   for(const id of ["first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-team-possession","second-half-team-possession","first-half-goalkeeper-saves","second-half-goalkeeper-saves"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
