@@ -40,6 +40,7 @@ try {
   assert.throws(() => compactJsonFile(invalidFile), SyntaxError);
   assert.equal(fs.readFileSync(invalidFile, "utf8"), "{ invalid json }",
     "Invalid JSON must never be overwritten.");
+  fs.rmSync(invalidFile);
 
   const directoryReport = compactDataDirectory(root, 0);
   assert.equal(directoryReport.filesChecked, 2);
