@@ -32,7 +32,7 @@ export interface BsdCommentaryFeed {
   events: BsdCommentaryEvent[];
   counts: {
     corners: { home: number; away: number };
-    cards: { home: number | null; away: number | null };
+    cards: { home: null; away: null };
   };
 }
 
@@ -116,34 +116,12 @@ export function normalizeBsdCommentary(
   }
 
   const events = [...eventsById.values()];
-  const cardEvents = events.filter(event => CARD_TYPES.has(event.type));
-  const cardCoverageComplete = cardEvents.every(event => {
-    const raw = (body.commentary as Record<string, unknown>[]).find(row => row.id === event.id);
-    return raw?.rescinded === true || raw?.rescinded === false;
-  });
   const counts = {
     corners: { home: 0, away: 0 },
-    cards: { home: cardCoverageComplete ? 0 : null, away: cardCoverageComplete ? 0 : null }
+    cards: { home: null, away: null }
   };
   for (const event of events) {
     if (event.side === null || event.rescinded) continue;
     if (event.type === "corner" && body.has_play_by_play)
       counts.corners[event.side] += 1;
-    if (CARD_TYPES.has(event.type) && cardCoverageComplete)
-      counts.cards[event.side] = (counts.cards[event.side] ?? 0) + 1;
   }
-
-  return {
-    status: "accepted",
-    feed: {
-      sourceId: context.sourceId,
-      matchId: context.matchId,
-      fetchedAt: context.fetchedAt,
-      completeness: context.completeness,
-      definitionId: "bsd-commentary-events-v1",
-      hasPlayByPlay: body.has_play_by_play,
-      events,
-      counts
-    }
-  };
-}
