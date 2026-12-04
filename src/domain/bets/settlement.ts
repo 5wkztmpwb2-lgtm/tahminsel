@@ -10,6 +10,12 @@ function result(h:number,a:number):ResultCode{return h>a?"1":h<a?"2":"X";}
 
 /** Full-time result and double chance use regulation time plus referee-added time only. */
 /** First-half goals are settled from the half-time score only. */
+export function settleTotalGoalsRange(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const total=s.fullTimeHome+s.fullTimeAway;
+ const winningSelectionId=total<=1?"0-1":total<=3?"2-3":total<=5?"4-5":"6-plus";
+ return {status:"settled",winningSelectionId};
+}
 export function settleFullTimeGoalsOverUnder(s:FootballScoreSnapshot,line:number,side:OverUnderSide):BinarySettlement {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return settleEuropeanOverUnder(s.fullTimeHome+s.fullTimeAway,line,side);
