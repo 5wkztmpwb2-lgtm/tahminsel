@@ -174,6 +174,8 @@ export type CardPeriod="first_half"|"second_half";
 export type CardMarketPeriod=CardPeriod|"full_time";
 export interface CardEvent {id:string;type:CardEventType;period:CardPeriod;isPlayingParticipant:boolean;occurredDuringMarketPeriod:boolean;afterFinalWhistle:boolean}
 export interface CardPointPolicy {yellow:number;directRed:number;secondYellowRed:number}
+/** Official iddaa total-card rule: yellow=1, direct red=2, second-yellow red=2; the second yellow is not separately counted. */
+export const IDDAA_CARD_COUNT_POLICY:CardPointPolicy={yellow:1,directRed:2,secondYellowRed:2};
 function validCardEventList(events:readonly CardEvent[]):boolean {
  if(!Array.isArray(events))return false;
  const ids=new Set<string>();
