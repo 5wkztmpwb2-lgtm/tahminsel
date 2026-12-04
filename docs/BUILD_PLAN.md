@@ -16,7 +16,7 @@
 - [x] Dynamic line placeholders instead of invented fixed lines for statistics markets.
 - [ ] Resolve exact “İlk Yarı Gol Var 1 & 2” source market label and settlement scope.
 - [x] GitHub Actions test/typecheck workflow file.
-- [ ] Confirm GitHub Actions actually executes and passes.
+- [x] Confirm GitHub Actions executes successfully: current test and typecheck workflow verified on the active V2 branch.
 - [ ] Verify every market's raw feed labels separately for Nesine, İddaa, Bilyoner, Oley and Misli.
 - [ ] Add exact operator-specific settlement evidence and void rules.
 - [ ] Add tests for cards, corners, offsides, shots, player participation, own goals, extra time, postponement and abandoned matches.
@@ -35,6 +35,7 @@
 - [x] BSD archive envelope with stable source:event identity, fetch timestamp, section presence and coverage provenance.
 - [x] Bounded BSD archive ingestion worker: finished-event pages, availability-gated sections, provenance envelopes and checkpoint-last commits.
 - [x] Per-invocation hard API request budget reserves the worst-case endpoint count; no request is sent beyond the cap.
+- [x] Parse BSD RateLimit remaining-request metadata and stop archive ingestion/pagination before another call when the server reports zero daily quota.
 - [x] Failed page/section requests leave the archive checkpoint unchanged; reruns resume from the same offset without blind automatic retries.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
