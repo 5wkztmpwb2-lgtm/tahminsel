@@ -37,7 +37,19 @@ describe("PostgreSQL BSD archive persistence", () => {
   it("persists processed IDs as normalized ledger rows, not checkpoint JSON", async () => {
     const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
     const persistence = createPostgresBsdArchivePersistence({
-      async query(sql, values = []) { calls.push({ sql, values }); return {}; }
+      async query() { throw new Error("Checkpoint writes must use transaction client"); },
+      async transaction(work) {
+        return work({
+          async query(sql, values = []) {
+            calls.push({ sql, values });
+            if (sql.includes("INSERT INTO bsd_archive_checkpoint_events")) {
+              const eventId = values[3];
+              return { rows: [{ event_id: eventId }] };
+            }
+            return {};
+          }
+        });
+      }
     });
     await persistence.saveCheckpoint({
       ...createBsdArchiveCheckpoint({ leagueId: 4, seasonId: 2026, expectedFinishedCount: 5, pageSize: 2 }),
