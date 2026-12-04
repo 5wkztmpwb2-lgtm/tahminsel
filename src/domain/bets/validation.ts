@@ -28,8 +28,8 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
 export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[]): SourceMarketLabel[] {
   const destinations = new Map<string, Set<string>>();
   for (const mapping of mappings) {
-    const key = [mapping.bookmaker, mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " "),
-      mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " ")].join("::");
+    const key = [mapping.bookmaker, mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "),
+      mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ")].join("::");
     const destination = `${mapping.marketId}::${mapping.selectionId}`;
     const set = destinations.get(key) ?? new Set<string>();
     set.add(destination);
@@ -37,7 +37,7 @@ export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[])
   }
   return mappings.filter((mapping) => {
     const key = [mapping.bookmaker, mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "),
-      mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " ")].join("::");
+      mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ")].join("::");
     return (destinations.get(key)?.size ?? 0) > 1;
   });
 }
