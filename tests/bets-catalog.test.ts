@@ -190,12 +190,19 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("attaches official iddaa rulebook sections 19-22 to goal and clean-sheet markets without promoting them",()=>{
-  const ids=["both-halves-btts","home-team-first-half-goals","away-team-first-half-goals","home-team-second-half-goals","away-team-second-half-goals","home-team-total-goals","away-team-total-goals","home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","home-full_time-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score","away-full_time-clean-sheet"];
+  const ids=["both-halves-btts","home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","home-full_time-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score","away-full_time-clean-sheet"];
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl==="https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf")).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+ });
+ it("keeps one canonical market identity for each home/away team-goal Alt/Üst period",()=>{
+  const ids=["home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","home-team-total-goals-over-under","away-team-total-goals-over-under"];
+  for(const id of ids) expect(INITIAL_MARKET_CATALOG.filter(x=>x.id===id)).toHaveLength(1);
+  for(const id of ["home-team-first-half-goals","away-team-first-half-goals","home-team-second-half-goals","away-team-second-half-goals","home-team-total-goals","away-team-total-goals"]){
+   expect(INITIAL_MARKET_CATALOG.some(x=>x.id===id)).toBe(false);
   }
  });
  it("does not fabricate +6 goals semantics or fixed market lines",()=>{
