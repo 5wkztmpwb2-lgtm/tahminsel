@@ -92,9 +92,16 @@ const providerStatusData = {
   }
 };
 const providerStatus = buildStatus({ now, data: providerStatusData, runs: [] });
-assert.equal(providerStatus.overallStatus, "success");
+assert.equal(providerStatus.overallStatus, "unknown", "Oley ve Misli sağlık kaydı doğrulanana kadar genel durum yeşil olmamalı.");
+assert.equal(providerStatus.sources.find(item => item.id === "odds_oley").status, "unknown");
+assert.equal(providerStatus.sources.find(item => item.id === "odds_misli").status, "unknown");
 assert.equal(providerStatus.sources.find(item => item.id === "odds_nesine").status, "success");
 assert.equal(providerStatus.sources.find(item => item.id === "odds_bilyoner").detail, "5 maç kaydı.");
+const missingProviderStatus = buildStatus({ now, data: healthyData, runs: [] });
+assert.equal(missingProviderStatus.sources.find(item => item.id === "odds_nesine").status, "unknown");
+assert.equal(missingProviderStatus.overallStatus, "unknown",
+  "Sağlayıcı sağlık dosyası hiç oluşmadıysa sistem başarı göstermemeli.");
+
 const failedProviderStatus = buildStatus({
   now,
   data: {

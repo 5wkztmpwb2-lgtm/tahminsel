@@ -91,8 +91,11 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   });
 
   const providerStatuses = data.providerHealth?.providers;
+  const expectedProviders = ["nesine","bsd","iddaa","bilyoner","oley","misli"];
+  const recordedProviderKeys = new Set();
   if (providerStatuses && typeof providerStatuses === "object") {
     for (const [key, provider] of Object.entries(providerStatuses)) {
+      recordedProviderKeys.add(key);
       const status = provider?.status === "success" ? "success" :
         provider?.status === "warning" ? "warning" : "unknown";
       sources.push({
@@ -103,6 +106,16 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
         detail: String(provider?.detail || "Son sağlayıcı denetim sonucu bulunamadı.")
       });
     }
+  }
+  for (const key of expectedProviders) {
+    if (recordedProviderKeys.has(key)) continue;
+    sources.push({
+      id: "odds_" + key,
+      label: key.charAt(0).toUpperCase() + key.slice(1) + " bahis sağlayıcısı",
+      status: "unknown",
+      checkedAt: null,
+      detail: "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+    });
   }
 
   const latestRunsByWorkflow = new Map();
