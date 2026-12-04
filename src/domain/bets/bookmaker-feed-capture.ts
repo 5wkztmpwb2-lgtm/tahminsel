@@ -120,7 +120,7 @@ function parseDecimalOdds(value: string | number): number | undefined {
  */
 export function captureBookmakerSnapshot(
   snapshot: RawBookmakerSnapshot,
-  registry: BettingMappingRegistry
+  _registry: BettingMappingRegistry
 ): BookmakerSnapshotCapture {
   if (!snapshot || !BOOKMAKERS.includes(snapshot.bookmaker) ||
       !validText(snapshot.sourceEventId) ||
