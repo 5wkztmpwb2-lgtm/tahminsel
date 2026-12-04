@@ -147,7 +147,7 @@ export function captureBookmakerSnapshot(
       }
 
       const sourceIdentityValid = sourceBookmakerMatches(market.sourceBookmakerKey, snapshot.bookmaker);
-      const mapping = !sourceIdentityValid
+      const mapping: MarketMappingResult = !sourceIdentityValid
         ? { status: "unknown" as const, reason: "Provider bookmaker key does not match the declared bookmaker" }
         : snapshot.labelProvenance === "aggregator_normalized"
           ? { status: "unknown" as const, reason: "Aggregator-normalized labels are not operator-native evidence" }
