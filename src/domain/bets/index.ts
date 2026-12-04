@@ -31,3 +31,4 @@ export * from "./bsd-api-pagination.js";
 export * from "./bsd-node-postgres-executor.js";
 export * from "./bsd-api-quota-guard.js";
 export * from "./bsd-archive-repair.js";
+export * from "./bsd-archive-database-report.js";
