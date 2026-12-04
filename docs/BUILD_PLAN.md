@@ -102,3 +102,13 @@
 - [ ] Verify Bilyoner player-market interrupted-match exceptions separately; do not assume generic match-market settlement covers player props.
 - [x] Expose the same current-plan fixed-odds settlement core through explicit Nesine and direct İddaa entry points; every wrapper remains blocked unless product scope is confirmed.
 - [x] Expose Misli ordinary fixed-odds products through the shared current Spor Toto settlement core; keep Misli weekly special markets on their separate scoped policy.
+
+
+## Player-market eligibility gate (2026-12-04)
+- [x] Verify iddaa and Bilyoner published football player-market eligibility terms.
+- [x] Add strict pre-match/live eligibility policy with explicit operator/product scope.
+- [x] Model first-goal and last-goal scorer chronology separately from ordinary first-XI player markets.
+- [x] Keep unknown participation/event chronology fail-closed; add tests and export API.
+- [ ] Verify Nesine, Oley and Misli player-market terms independently before enabling their profiles.
+- [ ] Add per-market event-period definitions (90 minutes vs 90+extra time) and statistical settlement rules for goals, cards, assists, shots, passes, tackles, offsides and goalkeeper saves.
+- [ ] Verify event feed source/provenance and official result evidence before production settlement.
