@@ -88,6 +88,10 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"away-second_half-clean-sheet",family:"team_goals",labelTr:"Deplasman İkinci Yarı Gol Yemez (Clean Sheet)",verification:"unverified",selections:[]},
  {id:"away-full_time-to-score",family:"team_goals",labelTr:"Deplasman Maç Geneli Gol Atar / Atamaz",verification:"unverified",selections:[]},
  {id:"away-full_time-clean-sheet",family:"team_goals",labelTr:"Deplasman Maç Geneli Gol Yemez (Clean Sheet)",verification:"unverified",selections:[]},
+ {id:"home-team-score-half-pattern",family:"team_goals",labelTr:"Ev Sahibi İlk Yarı / İkinci Yarı Gol Atma Kombinasyonu",verification:"unverified",selections:[]},
+ {id:"home-team-concede-half-pattern",family:"team_goals",labelTr:"Ev Sahibi İlk Yarı / İkinci Yarı Gol Yeme Kombinasyonu",verification:"unverified",selections:[]},
+ {id:"away-team-score-half-pattern",family:"team_goals",labelTr:"Deplasman İlk Yarı / İkinci Yarı Gol Atma Kombinasyonu",verification:"unverified",selections:[]},
+ {id:"away-team-concede-half-pattern",family:"team_goals",labelTr:"Deplasman İlk Yarı / İkinci Yarı Gol Yeme Kombinasyonu",verification:"unverified",selections:[]},
  {id:"first-goal-team",family:"first_last_goal",labelTr:"İlk Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]},
  {id:"last-goal-team",family:"first_last_goal",labelTr:"Son Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]}
 ];
