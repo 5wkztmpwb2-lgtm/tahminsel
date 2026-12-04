@@ -33,12 +33,14 @@ export function settleSecondHalfCornersOverUnder(s:CornerCountSnapshot,line:numb
 }
 
 export type CardEventType="yellow"|"direct_red"|"second_yellow_red";
-export interface CardEvent {id:string;type:CardEventType;isPlayingParticipant:boolean;occurredDuringMarketPeriod:boolean;afterFinalWhistle:boolean}
+export type CardPeriod="first_half"|"second_half";
+export type CardMarketPeriod=CardPeriod|"full_time";
+export interface CardEvent {id:string;type:CardEventType;period:CardPeriod;isPlayingParticipant:boolean;occurredDuringMarketPeriod:boolean;afterFinalWhistle:boolean}
 export interface CardPointPolicy {yellow:number;directRed:number;secondYellowRed:number}
-function eligibleCardEvents(events:readonly CardEvent[]):CardEvent[] {
+function eligibleCardEvents(events:readonly CardEvent[],period?:CardMarketPeriod):CardEvent[] {
  const ids=new Set<string>();
  return events.filter(event=>{
-  if(!event.id||ids.has(event.id)||!event.isPlayingParticipant||!event.occurredDuringMarketPeriod||event.afterFinalWhistle)return false;
+  if(!event.id||ids.has(event.id)||!event.isPlayingParticipant||!event.occurredDuringMarketPeriod||event.afterFinalWhistle||(period!=="full_time"&&period!==undefined&&event.period!==period))return false;
   ids.add(event.id);
   return true;
  });
@@ -47,9 +49,20 @@ function eligibleCardEvents(events:readonly CardEvent[]):CardEvent[] {
 export function calculateCardCount(events:readonly CardEvent[]):number {
  return eligibleCardEvents(events).length;
 }
+/** Counts eligible cards in one period; full_time aggregates both halves. */
+export function calculateCardCountForPeriod(events:readonly CardEvent[],period:CardMarketPeriod):number {
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return Number.NaN;
+ return eligibleCardEvents(events,period).length;
+}
 /** Card points are policy-injected because operator scoring rules can differ. */
 export function isValidCardPointPolicy(policy:CardPointPolicy):boolean {
  return [policy.yellow,policy.directRed,policy.secondYellowRed].every(value=>Number.isFinite(value)&&value>=0);
+}
+/** Calculates operator-defined card points for one period; full_time aggregates both halves. */
+export function calculateCardPointsForPeriod(events:readonly CardEvent[],policy:CardPointPolicy,period:CardMarketPeriod):number {
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return Number.NaN;
+ if(!isValidCardPointPolicy(policy))return Number.NaN;
+ return eligibleCardEvents(events,period).reduce((sum,event)=>sum+(event.type==="yellow"?policy.yellow:event.type==="direct_red"?policy.directRed:policy.secondYellowRed),0);
 }
 /** Returns NaN for an invalid operator policy so callers can fail closed. */
 export function calculateCardPoints(events:readonly CardEvent[],policy:CardPointPolicy):number {
