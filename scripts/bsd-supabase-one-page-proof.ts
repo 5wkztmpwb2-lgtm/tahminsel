@@ -13,7 +13,7 @@ if (!databaseUrl || !token) throw new Error("DATABASE_URL and BSD_API_KEY must b
 const leagueId = 3;
 const seasonId = 290;
 const pageSize = 1;
-const ca = readFileSync("/tmp/prod-ca-2021.crt", "utf8");
+const ca = readFileSync(new URL("./certs/supabase-prod-ca-2021.crt", import.meta.url), "utf8");
 const connectionUrl = new URL(databaseUrl);
 connectionUrl.searchParams.delete("sslmode");
 connectionUrl.searchParams.delete("sslrootcert");
