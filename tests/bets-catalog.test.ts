@@ -238,7 +238,7 @@ describe("canonical betting vocabulary",()=>{
   for(const id of ["first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-offsides-over-under","first-half-goalkeeper-saves","first-half-throw-ins","first-half-fouls-committed","first-half-team-possession"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("unverified");
-   expect(market?.evidence?.some(e=>e.sourceUrl.includes("karsilasma-ozel-bahisleri"))).toBe(false);
+   expect((market?.evidence ?? []).some(e=>e.sourceUrl.includes("karsilasma-ozel-bahisleri"))).toBe(false);
   }
  });
 
