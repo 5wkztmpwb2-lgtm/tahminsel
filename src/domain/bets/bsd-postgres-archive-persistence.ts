@@ -74,6 +74,7 @@ export function createPostgresBsdArchivePersistence(
   loadCheckpoint(leagueId: number, seasonId: number): Promise<BsdArchiveCheckpoint | null>;
   commitPage(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint, expectedCheckpoint: BsdArchiveCheckpoint): Promise<void>;
   createCheckpointIfAbsent(checkpoint: BsdArchiveCheckpoint): Promise<BsdArchiveCheckpoint>;
+  listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
 } {
   const upsertEvent = async (target: BsdPostgresExecutor, record: BsdArchivedEventRecord) => {
     await target.query(
@@ -155,6 +156,31 @@ export function createPostgresBsdArchivePersistence(
 
     async upsertEvent(record) {
       await upsertEvent(executor, record);
+    },
+
+    async listEventsWithFailedSections(limit) {
+      if (!Number.isSafeInteger(limit) || limit < 1 || limit > 500) {
+        throw new Error("repair limit must be an integer between 1 and 500");
+      }
+      const result = await executor.query(
+        `SELECT raw_record FROM bsd_archive_events
+        WHERE source_id = 'bsd'
+          AND EXISTS (
+            SELECT 1 FROM jsonb_each(COALESCE(raw_record->'sectionFetchStatus', '{}'::jsonb)) AS section(key, value)
+            WHERE section.value->>'state' = 'failed'
+          )
+        ORDER BY updated_at ASC
+        LIMIT $1`,
+        [limit]
+      );
+      return rowsFrom<{ raw_record: BsdArchivedEventRecord | string }>(result).map(row => {
+        const record = typeof row.raw_record === "string" ? JSON.parse(row.raw_record) as BsdArchivedEventRecord : row.raw_record;
+        if (!record || record.sourceId !== "bsd" || !Number.isSafeInteger(record.sourceEventId) ||
+            !record.sectionFetchStatus || typeof record.sectionFetchStatus !== "object") {
+          throw new Error("Stored BSD archive event is invalid for section repair");
+        }
+        return record;
+      });
     },
 
     async saveCheckpoint(checkpoint) {
