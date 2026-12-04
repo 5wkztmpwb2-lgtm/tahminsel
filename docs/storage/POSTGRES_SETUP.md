@@ -10,7 +10,7 @@ The archive adapter is provider-neutral. Use a managed PostgreSQL service or a s
 4. Take a backup or snapshot before applying schema changes.
 5. Apply `001_bsd_archive_postgres.sql` with the provider's SQL console or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/001_bsd_archive_postgres.sql`.
 6. Run the rollback-safe smoke test with `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/002_bsd_archive_smoke_test.sql`. It inserts a test event and checkpoint, verifies both can be read, then rolls the transaction back.
-7. Verify the application role can SELECT, INSERT and UPDATE both archive tables. Keep schema ownership and migration privileges separate from runtime privileges where practical.
+7. Verify the application role can SELECT, INSERT and UPDATE the archive events, checkpoints and checkpoint-event ledger tables. Keep schema ownership and migration privileges separate from runtime privileges where practical.
 
 ## Before enabling ingestion
 
@@ -21,6 +21,7 @@ The archive adapter is provider-neutral. Use a managed PostgreSQL service or a s
 - Confirm the worker resumes from the stored checkpoint.
 - Check provider rate limits and storage growth before increasing the event budget.
 - Checkpoint event IDs are stored in a normalized per-season ledger table, not a growing JSONB array. Each page inserts its IDs and advances the offset in the same transaction.
+- For databases created with the earlier JSONB checkpoint schema, take a backup and apply `003_bsd_checkpoint_event_ledger_migration.sql` before deploying this adapter. It copies existing IDs to the ledger and then drops the old JSONB column. Fresh databases using the updated `001` schema do not need this migration.
 
 ## Current boundary
 
