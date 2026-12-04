@@ -2,7 +2,7 @@
   "updated_at": "2026-12-04T04:59:46.325Z",
   "source": "ESPN public soccer API",
   "description": "Tamamlanmış maçların kalıcı skor ve istatistik arşivi",
-  "total_matches": 1719,
+  "total_matches": 1720,
   "matches_with_statistics": 1329,
   "matches_waiting_for_statistics": 381,
   "matches": [
@@ -1738012,6 +1738012,42 @@
       "homeScore": 2,
       "awayScore": 2,
       "winner": "draw",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "statistics": {
+        "available": false,
+        "statisticsStatus": "missing",
+        "source": null,
+        "teamStatistics": [],
+        "playerStatistics": [],
+        "playerEvents": []
+      }
+    },
+    {
+      "id": "mackolik-4496546",
+      "eventId": null,
+      "mackolikId": "4496546",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4496546",
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "league": "Avusturya · Bundesliga",
+      "country": "Avusturya",
+      "leagueName": "Bundesliga",
+      "leagueSlug": "aut.1",
+      "home": "Rheindorf Altach",
+      "away": "Salzburg",
+      "date": "2026-12-04T18:30:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 1,
+      "awayScore": 4,
+      "winner": "away",
       "halfTimeScore": {
         "home": 0,
         "away": 0,
