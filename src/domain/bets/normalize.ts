@@ -10,8 +10,7 @@ const BILYONER_HFT_ZERO: Record<string,string> = {
 /** Syntactic HFT parser: 0 and X both represent a draw. Production acceptance remains source-specific via BettingMappingRegistry. */
 export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  const key=raw.trim().toUpperCase().replace(/\s+/g,"");
- const normalized=key.replace(/(^|\/)0(?=\/|$)/g,"$1X");
- const selectionId=HFT[normalized];
+ const selectionId=bookmaker==="bilyoner"?(HFT[key]??BILYONER_HFT_ZERO[key]):HFT[key];
  return selectionId?{status:"matched",marketId:"half-time-full-time",selectionId}:{status:"unknown",reason:"Unrecognized HFT selection for "+bookmaker+": "+raw};
 }
 export function normalizeBinaryYesNo(raw:string):"yes"|"no"|null {
