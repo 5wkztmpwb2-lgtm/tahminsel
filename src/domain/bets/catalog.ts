@@ -19,6 +19,7 @@ const nesineFootballProgramEvidence = [{
 const verifiedNesineSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballProgramEvidence}));
 const overUnderSelections=()=>selections([["under","Alt"],["over","Üst"]]);
 const matchResultAndOverUnderSelections=()=>selections([["1-under","1 & Alt"],["X-under","0 & Alt"],["2-under","2 & Alt"],["1-over","1 & Üst"],["X-over","0 & Üst"],["2-over","2 & Üst"]]);
+const matchResultAndBttsSelections=()=>selections([["1-yes","1 & Var"],["X-yes","0 & Var"],["2-yes","2 & Var"],["1-no","1 & Yok"],["X-no","0 & Yok"],["2-no","2 & Yok"]]);
 const goalsOverUnderAndBttsSelections=()=>selections([["under-yes","Alt & Var"],["over-yes","Üst & Var"],["under-no","Alt & Yok"],["over-no","Üst & Yok"]]);
 const hftEvidence = [
  {bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-mac-sonucu-244",checkedAt:"2026-12-05T00:00:00Z",notes:"Resmî yardım sayfası dokuz İY/MS kombinasyonunu tek tek tanımlar."},
@@ -156,7 +157,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"away-team-first-half-goals-over-under",family:"team_goals",labelTr:"Deplasman İlk Yarı Gol Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
  {id:"first-half-double-chance",family:"double_chance",labelTr:"İlk Yarı Çifte Şans",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
  {id:"second-half-double-chance",family:"double_chance",labelTr:"İkinci Yarı Çifte Şans",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
- {id:"match-result-and-btts",family:"both_teams_to_score",labelTr:"Maç Sonucu ve Karşılıklı Gol",verification:"unverified",selections:[]},
+ {id:"match-result-and-btts",family:"both_teams_to_score",labelTr:"Maç Sonucu ve Karşılıklı Gol",verification:"unverified",selections:matchResultAndBttsSelections()},
  {id:"total-goals-over-under-and-btts",family:"goals",labelTr:"Toplam Gol Alt/Üst ve Karşılıklı Gol",verification:"unverified",linePolicy:"european_half",selections:goalsOverUnderAndBttsSelections()},
  {id:"which-team-scores",family:"team_goals",labelTr:"Hangi Takım Gol Atar",verification:"unverified",selections:[]},
  {id:"most-goals-half",family:"goals",labelTr:"Hangi Yarıda Daha Çok Gol Olur",verification:"unverified",selections:[]},
