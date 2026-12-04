@@ -38,7 +38,7 @@ describe("raw bookmaker snapshot capture",()=>{
   }
  });
  it("rejects fetch timestamps without an explicit timezone or ISO time",()=>{
-  for(const fetchedAt of ["2026-12-04","2026-12-04T10:00:00","2026-02-30T10:00:00Z","2026-12-04T25:00:00Z","2026-12-04T10:00:00+25:00","yesterday"]){
+  for(const fetchedAt of ["2026-12-04","2026-12-04T10:00:00","2026-02-30T10:00:00Z","2026-12-04T25:00:00Z","2026-12-04T10:00:00+25:00","2026-12-04T10:00:00+14:01","yesterday"]){
    expect(captureBookmakerSnapshot({...snapshot,fetchedAt},registry).status).toBe("invalid_snapshot");
   }
  });
