@@ -84,4 +84,17 @@ describe("BSD quota-bounded collection pagination", () => {
     expect(resumed.nextOffset).toBeNull();
   });
 
+
+  it("does not issue another page request after BSD reports zero remaining quota", async () => {
+    const get = vi.fn().mockResolvedValue({
+      data: { count: 2, results: [{ id: 1 }] },
+      rateLimit: '"football";r=0;t=600',
+      rateLimitPolicy: '"football";q=7500;w=86400'
+    });
+    await expect(fetchBsdCollectionPages({ get }, "/events/", {
+      maxPages: 2, pageSize: 1
+    })).rejects.toThrow(/daily API quota exhausted/);
+    expect(get).toHaveBeenCalledOnce();
+  });
+
 });
