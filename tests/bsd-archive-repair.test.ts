@@ -101,6 +101,29 @@ describe("BSD archive section repair", () => {
     expect(result.stillFailedSections).toBe(1);
   });
 
+  it("persists a successful provider payload if quota observation fails", async () => {
+    const stored = archived();
+    let saved: BsdArchivedEventRecord | undefined;
+    let calls = 0;
+    await expect(repairBsdArchiveSections({
+      async get<T>() {
+        calls++;
+        return { data: { markets: ["1X2"] } as T, rateLimit: "r=12", rateLimitPolicy: null };
+      }
+    }, {
+      async listEventsWithFailedSections() { return [stored]; },
+      async upsertEvent(record) { saved = record; }
+    }, {
+      quotaGuard: {
+        async reserveRequest() {},
+        async observeResponse() { throw new Error("quota ledger unavailable"); }
+      }
+    })).rejects.toThrow("quota ledger unavailable");
+    expect(calls).toBe(1);
+    expect(saved?.sections.odds).toEqual({ markets: ["1X2"] });
+    expect(saved?.sectionFetchStatus.odds).toEqual({ state: "fetched" });
+  });
+
   it("persists prior repairs before propagating a quota reservation refusal", async () => {
     const stored = archived();
     stored.sectionFetchStatus.lineups = { state: "failed", reason: "provider_request_failed" };
