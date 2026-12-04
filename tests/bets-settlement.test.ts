@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {settleMatchResult,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime} from "../src/domain/bets/index.js";
+import {settleMatchResult,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime} from "../src/domain/bets/index.js";
 describe("score-based settlement outcomes",()=>{
  it("settles regulation-time match result with X as canonical draw",()=>{
   expect(settleMatchResult({halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"X"});
@@ -21,6 +21,18 @@ describe("score-based settlement outcomes",()=>{
   const secondHalfBoth={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
   expect(settleSecondHalfBtts(secondHalfBoth).winningSelectionId).toBe("yes");
   expect(settleSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0}).winningSelectionId).toBe("no");
+ });
+ it("settles first-half and second-half goal lines from their own periods",()=>{
+  const s={halfTimeHome:2,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
+  expect(settleFirstHalfGoalsOverUnder(s,1.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfGoalsOverUnder(s,0.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfGoalsOverUnder(s,1.5,"over")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleFirstHalfGoalsOverUnder(s,2.5,"under")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects inconsistent score snapshots for half-goal totals",()=>{
+  const invalid={halfTimeHome:2,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0};
+  expect(settleFirstHalfGoalsOverUnder(invalid,0.5,"over").status).toBe("invalid");
+  expect(settleSecondHalfGoalsOverUnder(invalid,0.5,"over").status).toBe("invalid");
  });
  it("settles first-half result plus BTTS",()=>expect(settleFirstHalfResultAndBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"1-yes"}));
  it("maps every first-half score with either side reaching three goals to Other",()=>{
