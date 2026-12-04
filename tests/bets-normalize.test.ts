@@ -26,6 +26,15 @@ describe("source label normalization",()=>{
   expect(normalizeFirstHalfResultAndBttsSelection("nesine","0 ve Yok").selectionId).toBe("X-no");
   expect(normalizeFirstHalfResultAndBttsSelection("misli","X ve Var").selectionId).toBe("X-yes");
  });
+ it("accepts both draw tokens for every feed parser while preserving the canonical draw ID",()=>{
+  const bookmakers=["nesine","iddaa","bilyoner","oley","misli"] as const;
+  for(const bookmaker of bookmakers){
+   for(const drawToken of ["0","X"]){
+    expect(normalizeFirstHalfResultAndBttsSelection(bookmaker,drawToken+" ve Var")).toEqual({status:"matched",marketId:"first-half-result-and-btts",selectionId:"X-yes"});
+    expect(normalizeFirstHalfResultAndBttsSelection(bookmaker,drawToken+" ve Yok")).toEqual({status:"matched",marketId:"first-half-result-and-btts",selectionId:"X-no"});
+   }
+  }
+ });
  it("normalizes the four Bilyoner first/second-half BTTS selections",()=>{
   expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Evet / Evet").selectionId).toBe("yes-yes");
   expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Hayır / Evet").selectionId).toBe("no-yes");
