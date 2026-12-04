@@ -37,14 +37,11 @@ describe("source label normalization",()=>{
  it.each([["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes official HFT zero alias %s for iddaa",(raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("iddaa",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
  it.each([["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes official HFT zero alias %s for Bilyoner",(raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("bilyoner",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
  it.each([["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes official HFT zero alias %s for Nesine",(raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("nesine",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
- it("accepts HFT zero aliases only for sources with official notation evidence",()=>{
+ it("normalizes HFT zero aliases syntactically for every source; registry controls production acceptance",()=>{
   const aliases=["1/0","0/1","0/0","0/2","2/0"];
   for(const raw of aliases){
-   expect(normalizeHalfTimeFullTimeSelection("bilyoner",raw).status).toBe("matched");
-   expect(normalizeHalfTimeFullTimeSelection("iddaa",raw).status).toBe("matched");
-   expect(normalizeHalfTimeFullTimeSelection("nesine",raw).status).toBe("matched");
-   for(const bookmaker of ["oley","misli"] as const){
-    expect(normalizeHalfTimeFullTimeSelection(bookmaker,raw).status).toBe("unknown");
+   for(const bookmaker of ["nesine","iddaa","bilyoner","oley","misli"] as const){
+    expect(normalizeHalfTimeFullTimeSelection(bookmaker,raw).status).toBe("matched");
    }
   }
  });
