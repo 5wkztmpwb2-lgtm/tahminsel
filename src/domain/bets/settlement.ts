@@ -86,6 +86,12 @@ export function settleWinningMargin(s:FootballScoreSnapshot):SettlementResult {
  const winningSelectionId=margin===0?"X":margin>0?(margin>=3?"home-3-plus":margin===2?"home-2":"home-1"):(margin<=-3?"away-3-plus":margin===-2?"away-2":"away-1");
  return {status:"settled",winningSelectionId};
 }
+export function settleTeamMostGoalsHalf(s:FootballScoreSnapshot,team:"home"|"away"):SettlementResult {
+ if(!valid(s) || (team!=="home"&&team!=="away"))return {status:"invalid",reason:"Invalid score snapshot or team selector"};
+ const firstHalf=team==="home"?s.halfTimeHome:s.halfTimeAway;
+ const secondHalf=team==="home"?s.fullTimeHome-s.halfTimeHome:s.fullTimeAway-s.halfTimeAway;
+ return {status:"settled",winningSelectionId:firstHalf>secondHalf?"first_half":secondHalf>firstHalf?"second_half":"equal"};
+}
 export function settleMostGoalsHalf(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  const firstHalf=s.halfTimeHome+s.halfTimeAway;
