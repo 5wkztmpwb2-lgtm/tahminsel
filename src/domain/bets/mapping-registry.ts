@@ -15,7 +15,7 @@ export class BettingMappingRegistry {
   if(destinations.size!==1)return {status:"conflicted",reason:"Same source label maps to multiple canonical outcomes"};
   const mapping=matching[0]!;
   const gate=validateProductionMapping(mapping,this.catalog);
-  if(!gate.ready)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:gate.reason};
+  if(!gate.ready)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:gate.reason ?? "Mapping gate rejected row"};
   return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId};
  }
  getConflicts():SourceMarketLabel[]{return findConflictingRawLabels(this.mappings);}
