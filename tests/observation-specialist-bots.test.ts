@@ -17,7 +17,7 @@ const base: SharedExpertBotInput = {
   selections: [
     { marketId: "total-corners-over-under", selectionId: "over:8.5",
       marketLabelTr: "Toplam korner", selectionLabelTr: "Üst 8.5", semanticVersion: "1", period: "match" },
-    { marketId: "player-goals", selectionId: "player-1",
+    { marketId: "player-goals", selectionId: "player-1", playerSubjectId: "player-1",
       marketLabelTr: "Oyuncu golü", selectionLabelTr: "Gol atar", semanticVersion: "1", period: "match" },
     { marketId: "match-result", selectionId: "1",
       marketLabelTr: "Maç sonucu", selectionLabelTr: "1", semanticVersion: "1", period: "match" },
@@ -110,6 +110,16 @@ describe("statistics and player specialist bots", () => {
       }) },
     });
     expect(fabricated.forecasts[0]).toMatchObject({ status: "blocked", blockedReason: "model_evidence_not_in_input" });
+  });
+
+  it("refuses player forecasts without an exact player identity", () => {
+    const selections = base.selections.map(({ playerSubjectId: _playerSubjectId, ...item }) => item);
+    const predict = vi.fn(model.predict);
+    const result = runPlayerPerformanceBot({ ...base, selections }, {
+      generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict },
+    });
+    expect(result.forecasts[0]).toMatchObject({ status: "insufficient_data", rationaleCodes: ["player_identity_not_verified"] });
+    expect(predict).not.toHaveBeenCalled();
   });
 
   it("rejects secondary, incomplete, same-match and future observations", () => {
