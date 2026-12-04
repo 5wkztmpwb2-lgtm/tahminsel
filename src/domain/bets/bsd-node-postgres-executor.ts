@@ -48,5 +48,30 @@ export function createBsdNodePostgresExecutor(pool: BsdNodePostgresPool): BsdPos
         client.release();
       }
     }
+
+    async withAdvisoryLock<T>(lockKey: number, work: () => Promise<T>) {
+      if (!Number.isSafeInteger(lockKey) || lockKey < -2147483648 || lockKey > 2147483647) {
+        throw new Error("PostgreSQL advisory lock key must be a signed 32-bit integer");
+      }
+      const client = await pool.connect();
+      let acquired = false;
+      try {
+        const result = await client.query("SELECT pg_try_advisory_lock($1) AS acquired", [lockKey]);
+        const rows = result && typeof result === "object" && "rows" in result
+          ? (result as { rows?: Array<{ acquired?: boolean }> }).rows
+          : undefined;
+        if (!rows || rows.length !== 1 || rows[0]?.acquired !== true) {
+          throw new Error("BSD archive repair is already running in another worker");
+        }
+        acquired = true;
+        return await work();
+      } finally {
+        try {
+          if (acquired) await client.query("SELECT pg_advisory_unlock($1)", [lockKey]);
+        } finally {
+          client.release();
+        }
+      }
+    }
   };
 }
