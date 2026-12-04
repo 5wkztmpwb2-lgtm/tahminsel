@@ -122,3 +122,10 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - Official source: https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf (football clauses 2–5, 21, 22 and corner clauses 22–28). Nesine's catalogue confirms market availability, including first-half result + BTTS, first-half BTTS and first-half result and goals as distinct offerings: https://www.nesine.com/iddaa/futbol.
 - This evidence supports the official İddaa game-plan semantics surfaced through Nesine. It does not prove that Nesine's proprietary odds feed uses identical raw market labels, aliases or every special-market settlement; capture and verify those separately.
 - Oley's official public “about” page confirms the operator identity only; no official Oley football settlement document or exact feed label has yet been verified. Do not inherit Nesine/İddaa rules for Oley without evidence.
+
+
+## Oley official contract and rule-source boundary (checked 2026-12-04)
+- Oley's published membership agreement, clause 5.2.2, states that games offered through Oley are subject to the game rules set by Spor Toto Teşkilat Başkanlığı (and, where relevant, TJK / Milli Piyango); changes to those rules also apply. This is evidence that Oley points users to the official governing rules, not a standalone Oley-specific settlement table.
+- Source: https://www.oley.com/sozlesmeler/uyelik-sozlesmesi (clause 5.2.2). Oley's football betting page confirms the football programme is offered: https://www.oley.com/iddaa/futbol.
+- Accordingly, the published Spor Toto / İddaa football plan is a relevant baseline for Oley's fixed-odds İddaa products, subject to the exact programme/market instructions. This still does not verify Oley's proprietary feed raw labels, aliases, special market scope, or whether a given listing is an İddaa fixed-odds product.
+- No Oley raw market/selection strings were captured in this research pass. Keep Oley mappings unverified until exact live/pre-match feed payloads are recorded and checked against the applicable programme rules.
