@@ -56,6 +56,26 @@ describe("statistics and player specialist bots", () => {
     });
   });
 
+  it("routes the exact canonical total and first-half shots-on-target market IDs", () => {
+    const predict = vi.fn(({ observations }) => ({
+      probability: 0.61, confidence: "medium" as const,
+      rationaleCodes: ["verified_shot_history"], evidenceIds: [observations[0]!.evidenceId],
+    }));
+    const selections = [
+      { marketId: "total-shots-on-target-over-under", selectionId: "over:4.5",
+        marketLabelTr: "Toplam isabetli şut", selectionLabelTr: "Üst 4.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "first-half-shots-on-target-over-under", selectionId: "over:1.5",
+        marketLabelTr: "İlk yarı isabetli şut", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
+    ];
+    const result = runMatchStatisticsBot({ ...base, selections }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: selections.map(item => item.marketId), predict },
+    });
+    expect(result.forecasts.map(item => item.marketId)).toEqual(selections.map(item => item.marketId));
+    expect(result.forecasts.every(item => item.status === "priced")).toBe(true);
+    expect(predict).toHaveBeenCalledTimes(2);
+  });
+
   it("player bot only considers player markets and player observations", () => {
     const result = runPlayerPerformanceBot(base, { generatedAt: "2026-12-04T12:00:00Z", model });
     expect(result.botId).toBe("player-performance");
