@@ -1,7 +1,7 @@
 {
   "provider": "Bzzoiro Sports Data",
   "apiVersion": "v2",
-  "checkedAt": "2026-12-04T13:52:10.642Z",
+  "checkedAt": "2026-12-04T19:45:46.106Z",
   "authenticated": true,
   "eventsEndpoint": {
     "success": true,
@@ -10,7 +10,7 @@
     "dateFrom": "2026-12-03",
     "dateTo": "2026-12-11",
     "headers": {
-      "rateLimit": "\"football\";r=7156;t=36476",
+      "rateLimit": "\"football\";r=5578;t=15266",
       "rateLimitPolicy": "\"football\";q=7500;w=86400",
       "retryAfter": null
     }
@@ -130,7 +130,7 @@
   "globalOddsFeed": {
     "available": true,
     "rowCount": 100,
-    "totalCount": 16751,
+    "totalCount": 19782,
     "markets": [
       "1x2",
       "double_chance",
@@ -148,18 +148,18 @@
       "decimal_odds": 2.919,
       "bookmaker": "Consensus",
       "bookmaker_count": 17,
-      "updated_at": "2026-12-04T13:50:06Z"
+      "updated_at": "2026-12-04T19:35:07Z"
     },
     "headers": {
-      "rateLimit": "\"football\";r=7146;t=36473",
+      "rateLimit": "\"football\";r=5578;t=15266",
       "rateLimitPolicy": "\"football\";q=7500;w=86400",
       "retryAfter": null
     }
   },
   "recentOddsFeed": {
-    "since": "2026-11-27T13:52:08.697Z",
+    "since": "2026-11-27T19:45:44.108Z",
     "rowCount": 100,
-    "totalCount": 48829,
+    "totalCount": 52842,
     "markets": [
       "1x2",
       "double_chance",
@@ -177,7 +177,7 @@
       "decimal_odds": 2.919,
       "bookmaker": "Consensus",
       "bookmaker_count": 17,
-      "updated_at": "2026-12-04T13:50:06Z"
+      "updated_at": "2026-12-04T19:35:07Z"
     },
     "recentEventChecks": [
       {
@@ -195,41 +195,41 @@
         "away": "Al-Kholood"
       },
       {
-        "eventId": 654207,
+        "eventId": 654210,
         "status": "finished",
-        "eventDate": "2026-11-27T12:15:00+00:00",
-        "home": "Al-Kholood",
-        "away": "Al-Khaleej"
+        "eventDate": "2026-11-28T12:15:00+00:00",
+        "home": "Al-Hazem",
+        "away": "Al-Nassr"
       },
       {
-        "eventId": 654208,
+        "eventId": 654211,
         "status": "finished",
-        "eventDate": "2026-11-27T14:20:00+00:00",
-        "home": "Al-Qadsiah",
-        "away": "Al-Fayha"
+        "eventDate": "2026-11-28T14:20:00+00:00",
+        "home": "Al-Ettifaq",
+        "away": "Al-Hilal"
       }
     ],
     "headers": {
-      "rateLimit": "\"football\";r=7146;t=36473",
+      "rateLimit": "\"football\";r=5578;t=15266",
       "rateLimitPolicy": "\"football\";q=7500;w=86400",
       "retryAfter": null
     }
   },
   "historicalMatchCheck": {
-    "eventId": 654207,
-    "home": "Al-Kholood",
-    "away": "Al-Khaleej",
+    "eventId": 654210,
+    "home": "Al-Hazem",
+    "away": "Al-Nassr",
     "available": {
       "stats": true,
       "lineups": true,
       "incidents": true,
       "shotmap": true,
       "xg": true,
-      "momentum": false,
+      "momentum": true,
       "average_positions": true,
       "player_stats": true,
       "prediction": true,
-      "broadcasts": false,
+      "broadcasts": true,
       "odds": true
     },
     "statKeys": [
@@ -241,6 +241,7 @@
       "tackles",
       "dribbles",
       "offsides",
+      "big_saves",
       "throw_ins",
       "clearances",
       "free_kicks",
@@ -248,7 +249,6 @@
       "long_balls",
       "recoveries",
       "big_chances",
-      "high_claims",
       "tackles_won",
       "total_saves",
       "total_shots",
@@ -271,14 +271,17 @@
       "shots_inside_box",
       "shots_off_target",
       "final_third_phase",
+      "number_of_sprints",
       "shots_outside_box",
       "big_chances_missed",
       "big_chances_scored",
       "final_third_entries",
+      "errors_lead_to_a_goal",
       "errors_lead_to_a_shot",
       "fouled_in_final_third",
       "touches_in_penalty_area",
       "expected_goals_on_target",
+      "distance_covered_by_outfield_players",
       "attack",
       "ball_safe",
       "dangerous_attack",
@@ -294,10 +297,10 @@
     "firstHalfAvailable": true,
     "secondHalfAvailable": true,
     "xgEstimated": false,
-    "shotmapCount": 26,
-    "h2hMatches": 5,
-    "h2hRecentCount": 5
+    "shotmapCount": 22,
+    "h2hMatches": 11,
+    "h2hRecentCount": 10
   },
-  "rateLimit": "\"football\";r=7156;t=36476",
+  "rateLimit": "\"football\";r=5578;t=15266",
   "rateLimitPolicy": "\"football\";q=7500;w=86400"
 }
