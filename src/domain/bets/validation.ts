@@ -178,7 +178,7 @@ export type CatalogAuditIssueCode =
   | "invalid_market_identity" | "duplicate_market_id" | "invalid_market_verification"
   | "verified_market_missing_evidence" | "verified_market_missing_selections"
   | "duplicate_selection_id" | "invalid_selection_identity" | "invalid_selection_verification"
-  | "verified_selection_missing_evidence" | "invalid_line_policy" | "invalid_settlement_policy" | "invalid_selection_model" | "invalid_threshold_policy" | "dynamic_market_has_static_selections" | "dynamic_market_missing_threshold_policy" | "invalid_official_evidence";
+  | "verified_selection_missing_evidence" | "invalid_line_policy" | "invalid_settlement_policy" | "invalid_selection_model" | "invalid_threshold_policy" | "dynamic_market_has_static_selections" | "dynamic_market_missing_threshold_policy" | "invalid_time_scope" | "invalid_official_evidence";
 
 export interface CatalogAuditIssue {
   code: CatalogAuditIssueCode;
@@ -230,6 +230,9 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
       if (market.thresholdPolicy === undefined) {
         issues.push({ code: "dynamic_market_missing_threshold_policy", marketId, message: "Dynamic threshold market requires an explicit threshold policy" });
       }
+    }
+    if (market.timeScope !== undefined && !["regulation_90_plus_stoppage", "first_half_plus_stoppage", "regulation_plus_extra_time_and_shootout"].includes(market.timeScope)) {
+      issues.push({ code: "invalid_time_scope", marketId, message: "Market time scope is unsupported" });
     }
     if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {
       issues.push({ code: "invalid_settlement_policy", marketId, message: "Market settlement policy is unsupported" });
