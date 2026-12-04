@@ -1,4 +1,5 @@
 import { parseBsdRateLimitRemaining } from "./bsd-api-client.js";
+import type { BsdApiQuotaGuard } from "./bsd-api-quota-guard.js";
 
 export interface BsdPagedResponse<T> {
   count: number;
@@ -15,6 +16,8 @@ export interface BsdCollectionScanOptions {
   pageSize?: number;
   maxPages: number;
   startOffset?: number;
+  /** Persistent cross-worker quota gate shared by every worker using this API key. */
+  quotaGuard?: BsdApiQuotaGuard;
 }
 
 export interface BsdCollectionScanResult<T> {
@@ -66,6 +69,7 @@ export async function fetchBsdCollectionPages<T>(
     requestUrl.searchParams.set("limit", String(pageSize));
     requestUrl.searchParams.set("offset", String(nextOffset));
     const requestPath: string = `${requestUrl.pathname}${requestUrl.search}`;
+    await options.quotaGuard?.reserveRequest();
     const response: { data: BsdPagedResponse<T>; rateLimit: string | null; rateLimitPolicy: string | null } =
       await client.get<BsdPagedResponse<T>>(requestPath);
     const page: BsdPagedResponse<T> = response.data;
@@ -82,6 +86,7 @@ export async function fetchBsdCollectionPages<T>(
     lastRateLimit = response.rateLimit;
     rateLimitPolicy = response.rateLimitPolicy;
     remainingDailyQuota = parseBsdRateLimitRemaining(response.rateLimit);
+    await options.quotaGuard?.observeResponse(response.rateLimit);
 
     const candidate: number = nextOffset + page.results.length;
     if (page.results.length === 0 && candidate < totalCount) {
