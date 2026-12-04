@@ -49,4 +49,33 @@ describe("PostgreSQL BSD archive persistence", () => {
     expect(call.values.slice(1, 7)).toEqual([4, 2026, 5, 2, 2, 1]);
     expect(JSON.parse(String(call.values[7]))).toEqual([77, 78]);
   });
+
+  it("loads and validates a saved league-season checkpoint for restart", async () => {
+    const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
+    const persistence = createPostgresBsdArchivePersistence({
+      async query(sql, values = []) {
+        calls.push({ sql, values });
+        return { rows: [{
+          source_id: "bsd", league_id: "4", season_id: "2026",
+          expected_finished_count: "5", page_size: 2, next_offset: "2",
+          completed_pages: 1, processed_event_ids: [77, 78], status: "pending"
+        }] };
+      }
+    });
+    const checkpoint = await persistence.loadCheckpoint(4, 2026);
+    expect(calls[0]!.sql).toContain("FROM bsd_archive_checkpoints");
+    expect(calls[0]!.values).toEqual([4, 2026]);
+    expect(checkpoint).toEqual({
+      sourceId: "bsd", leagueId: 4, seasonId: 2026,
+      expectedFinishedCount: 5, pageSize: 2, nextOffset: 2,
+      completedPages: 1, processedEventIds: [77, 78], status: "pending"
+    });
+  });
+
+  it("returns null when no saved checkpoint exists", async () => {
+    const persistence = createPostgresBsdArchivePersistence({
+      async query() { return { rows: [] }; }
+    });
+    await expect(persistence.loadCheckpoint(4, 2026)).resolves.toBeNull();
+  });
 });
