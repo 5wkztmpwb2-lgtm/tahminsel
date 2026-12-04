@@ -22,6 +22,26 @@ describe("exact bookmaker mapping registry",()=>{
   expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",1.75).status).toBe("unknown");
   expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",2).status).toBe("unknown");
  });
+ it("does not treat different lines as permission for conflicting Alt/Üst meanings",()=>{
+  const dynamic=INITIAL_MARKET_CATALOG.find(item=>item.id==="total-goals-over-under")!;
+  const nesineEvidence={bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-05T00:00:00Z"};
+  const conflicting:SourceMarketLabel[]=[
+   {bookmaker:"nesine",rawMarketName:"Toplam Gol Alt/Üst",rawSelectionName:"Alt",marketId:dynamic.id,selectionId:"under",line:1.5,verification:"verified",evidence:[nesineEvidence]},
+   {bookmaker:"nesine",rawMarketName:"Toplam Gol Alt/Üst",rawSelectionName:"Alt",marketId:dynamic.id,selectionId:"over",line:2.5,verification:"verified",evidence:[nesineEvidence]}
+  ];
+  const registry=new BettingMappingRegistry(conflicting,[dynamic]);
+  expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",2.5).status).toBe("conflicted");
+  expect(registry.getConflicts()).toHaveLength(2);
+ });
+ it("allows the same Alt/Üst meaning to be mapped at multiple European lines",()=>{
+  const dynamic=INITIAL_MARKET_CATALOG.find(item=>item.id==="total-goals-over-under")!;
+  const nesineEvidence={bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-05T00:00:00Z"};
+  const rows:SourceMarketLabel[]=[1.5,2.5].map(line=>({bookmaker:"nesine",rawMarketName:"Toplam Gol Alt/Üst",rawSelectionName:"Alt",marketId:dynamic.id,selectionId:"under",line,verification:"verified",evidence:[nesineEvidence]}));
+  const registry=new BettingMappingRegistry(rows,[dynamic]);
+  expect(registry.getConflicts()).toHaveLength(0);
+  expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",1.5).status).toBe("matched");
+  expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",2.5).status).toBe("matched");
+ });
  it("rejects line values on markets without an explicit dynamic-line policy",()=>{
   const registry=new BettingMappingRegistry([row], [market]);
   expect(registry.resolve("iddaa","Maç Sonucu","1",1.5).status).toBe("unknown");
