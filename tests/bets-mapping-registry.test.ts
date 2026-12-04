@@ -53,13 +53,14 @@ describe("exact bookmaker mapping registry",()=>{
   };
   const rows:SourceMarketLabel[]=["under","over"].map(selectionId=>({
    bookmaker:"iddaa",rawMarketName:"Toplam Şut",rawSelectionName:selectionId==="under"?"Alt":"Üst",
-   marketId:"dynamic-shots",selectionId,threshold:12,verification:"verified",evidence:[ev]
+   marketId:"dynamic-shots",selectionId,verification:"verified",evidence:[ev]
   }));
   const registry=new BettingMappingRegistry(rows,[dynamic]);
   expect(registry.resolve("iddaa","Toplam Şut","Alt").status).toBe("unknown");
-  expect(registry.resolve("iddaa","Toplam Şut","Alt",undefined,12)).toEqual({status:"matched",marketId:"dynamic-shots",selectionId:"under",threshold:12});
+  for(let threshold=0;threshold<=1000;threshold++){
+   expect(registry.resolve("iddaa","Toplam Şut","Alt",undefined,threshold)).toEqual({status:"matched",marketId:"dynamic-shots",selectionId:"under",threshold});
+  }
   expect(registry.resolve("iddaa","Toplam Şut","Alt",undefined,12.5).status).toBe("unknown");
-  expect(registry.resolve("iddaa","Toplam Şut","Alt",undefined,13).status).toBe("unknown");
  });
  it("rejects dynamic threshold mappings when templates or threshold evidence are incomplete",()=>{
   const dynamic:CanonicalMarket={

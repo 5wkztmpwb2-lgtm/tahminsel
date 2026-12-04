@@ -28,14 +28,22 @@ export class BettingMappingRegistry {
   const generic=candidates.filter(m=>m.line===undefined);
   const lineMatching=exactLine.length>0?exactLine:generic;
   const exactThreshold=threshold===undefined?lineMatching:lineMatching.filter(m=>m.threshold===threshold);
-  const matching=threshold===undefined?lineMatching:exactThreshold;
+  const genericThreshold=threshold===undefined?[]:lineMatching.filter(m=>m.threshold===undefined);
+  const matching=threshold===undefined?lineMatching:(exactThreshold.length>0?exactThreshold:genericThreshold);
   if(matching.length===0)return {status:"unknown",reason:"No mapping exists for this exact line"};
   if(matching.length>1)return {status:"conflicted",reason:"Duplicate source label mappings are ambiguous, even when their destinations match"};
   const mapping=matching[0]!;
   const market=this.catalog.find(item=>item.id===mapping.marketId);
   if(!market)return {status:"unknown",reason:"Canonical market does not exist"};
   if(market.linePolicy==="european_half" && line===undefined)return {status:"unknown",reason:"Dynamic European half-line value is required"};
-  if(market.selectionModel!==undefined && threshold===undefined)return {status:"unknown",reason:"Dynamic numeric threshold is required"};
+  if(market.selectionModel!==undefined){
+   const validThreshold=market.thresholdPolicy==="integer_at_least"
+    ? Number.isInteger(threshold) && threshold! >= 0
+    : market.thresholdPolicy==="percentage_point"
+     ? Number.isInteger(threshold) && threshold! >= 0 && threshold! <= 100
+     : false;
+   if(!validThreshold)return {status:"unknown",reason:"Dynamic numeric threshold is required and must match the market threshold policy"};
+  }
   if(market.selectionModel===undefined && threshold!==undefined)return {status:"unknown",reason:"This market does not accept a dynamic numeric threshold"};
   if(market.linePolicy!=="european_half" && line!==undefined)return {status:"unknown",reason:"This market does not accept a dynamic line"};
   if(mapping.line!==undefined && mapping.line!==line)return {status:"unknown",reason:"Source mapping line does not match the requested line"};
