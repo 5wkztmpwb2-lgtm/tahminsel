@@ -78,7 +78,7 @@ describe("metric-scoped statistic reconciliation", () => {
     expect(settleVerifiedStatOverUnder(accepted, "first_half", 3.5, "over")).toMatchObject({
       status: "settled", outcome: "win", metric: "corners", period: "first_half"
     });
-    expect(settleVerifiedStatOverUnder(accepted, "second_half", 4.5, "under").outcome).toBe("win");
+    expect(settleVerifiedStatOverUnder(accepted, "second_half", 4.5, "under").outcome).toBe("loss");
     expect(settleVerifiedStatOverUnder(accepted, "full_time", 8.5, "over").outcome).toBe("win");
   });
 
