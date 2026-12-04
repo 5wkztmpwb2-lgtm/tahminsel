@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {settleMatchResult,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleMatchResultAndTotalGoals,settleTotalGoalsOverUnderAndBtts,settleTotalGoalsRange,settleFullTimeGoalsOverUnder,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
+import {settleMatchResult,settleMatchResultAndBtts,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleMatchResultAndTotalGoals,settleTotalGoalsOverUnderAndBtts,settleTotalGoalsRange,settleFullTimeGoalsOverUnder,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
 
 
 describe("period-specific double chance",()=>{
@@ -107,6 +107,11 @@ describe("score-based settlement outcomes",()=>{
   expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0})).toEqual({status:"settled",winningSelectionIds:["1x","12"]});
  });
   it("settles HFT from half-time and full-time results",()=>expect(settleHalfTimeFullTime({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"1-1"}));
+ it("settles all six match result and BTTS combinations from the final score",()=>{
+  const cases:readonly [number,number,string][]=[[2,1,"1-yes"],[1,0,"1-no"],[1,1,"X-yes"],[0,0,"X-no"],[1,2,"2-yes"],[0,1,"2-no"]];
+  for(const [home,away,expected] of cases) expect(settleMatchResultAndBtts({halfTimeHome:0,halfTimeAway:0,fullTimeHome:home,fullTimeAway:away})).toEqual({status:"settled",winningSelectionId:expected});
+  expect(settleMatchResultAndBtts(null as never).status).toBe("invalid");
+ });
  it("settles full-time, first-half and second-half BTTS independently",()=>{
   const s={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
   expect(settleFullTimeBtts(s)).toEqual({status:"settled",winningSelectionId:"yes"});
