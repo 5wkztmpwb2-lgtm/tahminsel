@@ -174,3 +174,21 @@ Subject: `Iddaa Turkey coverage — technical trial and sample payload request`
 ### Sending and approval boundary
 
 This request is prepared for the user to review and send. It has **not** been emailed. No account has been created, no subscription purchased and no API key requested or stored.
+
+
+## Additional API documentation check — 2026-12-04
+
+A further review of the current Odds-API.io v3 documentation clarifies the native-ID question:
+
+- The public football market catalogue describes normalized market names, shapes and periods (for example `moneyline`, `line`, `yesno`, `labelled`). These are parsing metadata, not proof of an operator's original labels or IDs.
+- The `/v3/mappings` endpoint is documented as a native-ID mapping service and is plan-gated. The published examples and field descriptions specifically explain native IDs for Polymarket and Kalshi. They do not establish that Iddaa's original market/outcome IDs are available.
+- The mappings schema carries the Odds-API.io market name, label/side and optional `marketId`/`outcomeId`; it must not be treated as Iddaa-native evidence unless the provider supplies an Iddaa-specific response and confirms the meaning of those fields.
+- The generic `/v3/odds` workflow shows normalized market names and normalized outcomes (such as `home`, `draw`, `away`). A bookmaker key of `Iddaa` proves attribution in the aggregator response, but not the origin of the displayed market vocabulary.
+
+**Decision unchanged:** keep Odds-API.io as an unapproved Iddaa pre-match trial candidate. Do not promote normalized labels or mapping fields into Tahminsel's verified Iddaa source registry until an actual Turkish Iddaa fixture response, with field-level provenance and provider confirmation, is examined.
+
+Documentation checked:
+- https://odds-api.io/sports-data-api
+- https://docs.odds-api.io/
+- https://apis.io/apis/odds-api-io/odds-api-io-mappings-api/
+- https://apis.io/schemas/odds-api-io/odds-api-io-controllers-markets-response/
