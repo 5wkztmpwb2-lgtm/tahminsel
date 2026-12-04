@@ -1,7 +1,7 @@
 import {describe,expect,it} from "vitest";
 import type {CardEvent} from "../src/domain/bets/numeric-settlement.js";
 import {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleFirstOrLastGoalTeamAndPeriod,settleFirstGoalTeam,settlePenaltyOccurs,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet,settleTeamHalfGoalPattern} from "../src/domain/bets/index.js";
-import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalCornersRange,settleFirstHalfCornersRange,settleMostCornersTeam,settleFirstCornerTeam,settleTotalGoalsRange} from "../src/domain/bets/index.js";
+import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalCornersRange,settleFirstHalfCornersRange,settleMostCornersTeam,settleFirstCornerTeam,settleRedCardOccurs,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter, integer, negative lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,2,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,-0.5,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
@@ -125,6 +125,15 @@ describe("card counts and card point policy",()=>{
   {id:"staff",type:"yellow" as const,period:"first_half",isPlayingParticipant:false,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
   {id:"outside",type:"yellow" as const,period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:false,afterFinalWhistle:false},
  ];
+ it("settles red-card occurrence for direct and second-yellow reds only",()=>{
+  const base={period:"first_half" as const,isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false};
+  expect(settleRedCardOccurs([{id:"y",type:"yellow",...base}])).toEqual({status:"settled",winningSelectionId:"no"});
+  expect(settleRedCardOccurs([{id:"r",type:"direct_red",...base}])).toEqual({status:"settled",winningSelectionId:"yes"});
+  expect(settleRedCardOccurs([{id:"s",type:"second_yellow_red",...base}])).toEqual({status:"settled",winningSelectionId:"yes"});
+  expect(settleRedCardOccurs([{id:"late",type:"direct_red",...base,afterFinalWhistle:true}])).toEqual({status:"settled",winningSelectionId:"no"});
+  expect(settleRedCardOccurs([{id:"staff",type:"direct_red",...base,isPlayingParticipant:false}])).toEqual({status:"settled",winningSelectionId:"no"});
+  expect(settleRedCardOccurs([{id:"r",type:"direct_red",...base},{id:"r",type:"direct_red",...base}]).status).toBe("invalid");
+ });
  it("counts distinct eligible card events, not card points",()=>expect(calculateCardCount(events)).toBe(3));
  it("separates first-half cards from full-time cards",()=>{
   const split=[
