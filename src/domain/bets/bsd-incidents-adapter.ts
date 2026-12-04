@@ -2,6 +2,10 @@ export type BsdIncidentType =
   | "goal" | "card" | "substitution" | "period" | "injuryTime"
   | "varDecision" | "penalty_missed";
 
+export type BsdVarDecision =
+  | "goalNotAwarded" | "goalAwarded" | "penaltyAwarded" | "penaltyNotAwarded"
+  | "cardUpgrade" | "redCardGiven" | "mistakenIdentity" | "review";
+
 export interface BsdIncidentsContext {
   sourceId: string;
   matchId: string;
@@ -16,6 +20,11 @@ export interface BsdIncident {
   periodSecond: number;
   isHome: boolean | null;
   rescinded: boolean | null;
+  player: string | null;
+  playerId: number | null;
+  addedTime: number | null;
+  decision: BsdVarDecision | null;
+  confirmed: boolean | null;
 }
 
 export interface BsdIncidentsFeed {
@@ -38,12 +47,15 @@ export type BsdIncidentsNormalization =
 const INCIDENT_TYPES = new Set<BsdIncidentType>([
   "goal", "card", "substitution", "period", "injuryTime", "varDecision", "penalty_missed"
 ]);
+const VAR_DECISIONS = new Set<BsdVarDecision>([
+  "goalNotAwarded", "goalAwarded", "penaltyAwarded", "penaltyNotAwarded",
+  "cardUpgrade", "redCardGiven", "mistakenIdentity", "review"
+]);
 
 /**
- * Normalizes BSD's incidents resource. Card totals are only emitted when the feed
- * is declared complete and every card explicitly states whether it was rescinded.
- * The endpoint's generic card type is intentionally not split into yellow/red
- * without a documented, validated card subtype field.
+ * Normalizes BSD incidents and preserves documented VAR decision metadata.
+ * Generic card incidents are counted only when the feed is complete and every
+ * card explicitly carries rescinded status. No yellow/red subtype is inferred.
  */
 export function normalizeBsdIncidents(
   context: BsdIncidentsContext,
@@ -67,12 +79,23 @@ export function normalizeBsdIncidents(
     if (!raw || typeof raw !== "object")
       return { status: "blocked", cause: "invalid_payload", reason: "Malformed incident row" };
     const row = raw as Record<string, unknown>;
+    const optionalString = (value: unknown) => value === undefined || value === null || typeof value === "string";
     if (typeof row.type !== "string" || !INCIDENT_TYPES.has(row.type as BsdIncidentType) ||
         !Number.isInteger(row.minute) || (row.minute as number) < 0 || (row.minute as number) > 150 ||
         !Number.isInteger(row.period_second) || (row.period_second as number) < 0 ||
         !(row.is_home === undefined || row.is_home === null || typeof row.is_home === "boolean") ||
         !(row.rescinded === undefined || typeof row.rescinded === "boolean") ||
-        !(row.id === undefined || row.id === null || typeof row.id === "string"))
+        !(row.id === undefined || row.id === null || typeof row.id === "string") ||
+        !optionalString(row.player) ||
+        !(row.player_id === undefined || row.player_id === null ||
+          (Number.isInteger(row.player_id) && (row.player_id as number) > 0)) ||
+        !(row.added_time === undefined || row.added_time === null ||
+          (Number.isInteger(row.added_time) && (row.added_time as number) >= 0)) ||
+        !(row.confirmed === undefined || typeof row.confirmed === "boolean") ||
+        !(row.decision === undefined || row.decision === null ||
+          (typeof row.decision === "string" && VAR_DECISIONS.has(row.decision as BsdVarDecision))) ||
+        (row.type === "varDecision" && row.decision !== undefined && row.decision !== null &&
+          (typeof row.decision !== "string" || !VAR_DECISIONS.has(row.decision as BsdVarDecision))))
       return { status: "blocked", cause: "invalid_payload", reason: "Incident row has invalid type, timing or metadata" };
 
     incidents.push({
@@ -81,7 +104,12 @@ export function normalizeBsdIncidents(
       minute: row.minute as number,
       periodSecond: row.period_second as number,
       isHome: typeof row.is_home === "boolean" ? row.is_home : null,
-      rescinded: typeof row.rescinded === "boolean" ? row.rescinded : null
+      rescinded: typeof row.rescinded === "boolean" ? row.rescinded : null,
+      player: typeof row.player === "string" ? row.player : null,
+      playerId: Number.isInteger(row.player_id) ? row.player_id as number : null,
+      addedTime: Number.isInteger(row.added_time) ? row.added_time as number : null,
+      decision: typeof row.decision === "string" ? row.decision as BsdVarDecision : null,
+      confirmed: typeof row.confirmed === "boolean" ? row.confirmed : null
     });
   }
 
