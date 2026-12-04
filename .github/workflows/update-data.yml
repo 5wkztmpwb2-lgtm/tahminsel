@@ -136,6 +136,10 @@ jobs:
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Büyük JSON dosyalarını güvenle küçült ve yeniden doğrula
+        run: |
+          node scripts/compact-large-data.js
+          node scripts/validate-data.js data
       - name: Güncel verileri, oranları ve arşivi tek seferde kaydet
         run: |
           git config user.name "github-actions[bot]"
