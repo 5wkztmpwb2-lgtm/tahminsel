@@ -1,9 +1,5 @@
 import type { CanonicalMarket } from "./types.js";
 
-/**
- * Canonical vocabulary only. No settlement condition is inferred from a display label.
- * Every selection remains unverified until bookmaker rule evidence is attached.
- */
 const unverified = { verification: "unverified" as const, evidence: [] };
 
 export const HALF_TIME_FULL_TIME_MARKET: CanonicalMarket = {
@@ -20,7 +16,7 @@ export const HALF_TIME_FULL_TIME_MARKET: CanonicalMarket = {
 
 export const FIRST_HALF_RESULT_AND_BTTS: CanonicalMarket = {
   id: "first-half-result-and-btts",
-  family: "half_time_full_time",
+  family: "half_result_and_btts",
   labelTr: "İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol",
   verification: "unverified",
   selections: [
@@ -58,17 +54,13 @@ export const INITIAL_MARKET_CATALOG: CanonicalMarket[] = [
     family: "both_teams_to_score",
     labelTr: "Her İki Yarı Karşılıklı Gol",
     verification: "unverified",
-    selections: [
-      { id: "yes", labelTr: "Var", ...unverified }
-    ]
+    selections: [{ id: "yes", labelTr: "Var", ...unverified }]
   },
   {
     id: "total-goals-over-6",
     family: "goals",
     labelTr: "Toplam Gol 6+",
     verification: "unverified",
-    selections: [
-      { id: "over-6", labelTr: "+6 Gol", ...unverified }
-    ]
+    selections: [{ id: "over-6", labelTr: "+6 Gol", ...unverified }]
   }
 ];
