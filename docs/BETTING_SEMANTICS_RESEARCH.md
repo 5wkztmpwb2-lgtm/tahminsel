@@ -32,7 +32,8 @@ Research checked: 2026-12-04. This is a catalogue and rule research register, no
 ## Canonical modeling rules
 - Internal draw outcome is X. Map source 0 to X only within a verified result market.
 - HFT is nine distinct combinations. First-half result + first-half BTTS is a different six-outcome market.
-- First-half exact score/Other, half-specific totals, second-half BTTS, both-halves BTTS, and team-to-score-in-both-halves are separate markets.
+- First-half exact score/Other, half-specific totals, second-half BTTS, combined first-half/second-half BTTS (four outcomes: Hayır/Hayır, Evet/Hayır, Evet/Evet, Hayır/Evet), both-halves BTTS, and team-to-score-in-both-halves are separate markets.
+- Bilyoner documents the four-outcome “İlk Yarıda/İkinci Yarıda Karşılıklı Gol Olur” market. The “Evet/Evet” option means both teams score in both halves; this must not be collapsed into a generic full-match BTTS market. Source: https://yardim.bilyoner.com/hc/tr/articles/14820679057937-Futbol-Bahisleri-Nelerdir.
 - Corners awarded and corners taken differ. A retaken corner counts once in the cited rules.
 - Cards need a typed event model (yellow, direct red, second-yellow red) and separate count/points settlement.
 - Shots, shots on target, goalkeeper saves, offsides, fouls, passes, throw-ins and possession are separate statistical event families.
