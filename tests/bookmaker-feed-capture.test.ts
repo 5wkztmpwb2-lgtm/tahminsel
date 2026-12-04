@@ -3,7 +3,7 @@ import {BettingMappingRegistry, captureBookmakerSnapshot} from "../src/domain/be
 import type {CanonicalMarket,SourceMarketLabel} from "../src/domain/bets/index.js";
 
 const evidence={bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol",checkedAt:"2026-12-04T00:00:00Z"};
-const market:CanonicalMarket={id:"match-result",family:"match_result",labelTr:"Maç Sonucu",verification:"verified",selections:[{id:"1",labelTr:"Ev Sahibi",verification:"verified",evidence:[evidence]}]};
+const market:CanonicalMarket={id:"match-result",family:"match_result",labelTr:"Maç Sonucu",verification:"verified",evidence:[evidence],selections:[{id:"1",labelTr:"Ev Sahibi",verification:"verified",evidence:[evidence]}]};
 const mapping:SourceMarketLabel={bookmaker:"iddaa",rawMarketName:"Maç Sonucu",rawSelectionName:"1",marketId:"match-result",selectionId:"1",verification:"verified",evidence:[evidence]};
 const registry=new BettingMappingRegistry([mapping],[market]);
 const snapshot={labelProvenance:"operator_native" as const,bookmaker:"iddaa" as const,sourceEventId:"event-42",fetchedAt:"2026-12-04T10:00:00Z",payloadVersion:"feed-v1",sourceUrl:"https://feed.example.test/v1/odds",payloadHash:"a".repeat(64),markets:[{name:"Maç Sonucu",sourceBookmakerKey:"Iddaa",sourceMarketId:"market-1x2",period:"full_time",shape:"moneyline",selections:[{name:"1",sourceSelectionId:"outcome-home",odds:"2.15"},{name:"2",sourceSelectionId:"outcome-away",odds:"3.20"},{name:"X",sourceSelectionId:"outcome-draw",odds:3.1}]}]};
