@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
+import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter, integer, negative lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,2,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,-0.5,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
@@ -35,6 +35,27 @@ describe("total goals range",()=>{
  });
  it("rejects invalid score values",()=>expect(settleTotalGoalsRange(-1,2).status).toBe("invalid"));
 });
+describe("period-specific shots and shots-on-target settlement",()=>{
+ const totalShots={firstHalf:8,fullTime:15};
+ const shotsOnTarget={firstHalf:3,fullTime:6};
+ it("settles total shots independently for each period",()=>{
+  expect(settleFirstHalfShotsOverUnder(totalShots,7.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfShotsOverUnder(totalShots,6.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfShotsOverUnder(totalShots,7.5,"over")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleFullTimeShotsOverUnder(totalShots,14.5,"over")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("settles shots on target using its own separate counts",()=>{
+  expect(settleFirstHalfShotsOnTargetOverUnder(shotsOnTarget,2.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfShotsOnTargetOverUnder(shotsOnTarget,2.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFullTimeShotsOnTargetOverUnder(shotsOnTarget,5.5,"over")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects invalid or inconsistent shot snapshots",()=>{
+  expect(settleFirstHalfShotsOverUnder({firstHalf:-1,fullTime:4},0.5,"over").status).toBe("invalid");
+  expect(settleSecondHalfShotsOverUnder({firstHalf:4.5,fullTime:8},0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeShotsOnTargetOverUnder({firstHalf:7,fullTime:6},0.5,"over").status).toBe("invalid");
+ });
+});
+
 describe("period-specific offside over/under settlement",()=>{
  const s={firstHalf:2,fullTime:5};
  it("keeps first-half, second-half and full-time offside counts separate",()=>{
