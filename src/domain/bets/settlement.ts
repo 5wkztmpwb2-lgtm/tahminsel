@@ -30,6 +30,22 @@ export function settleDoubleChance(s:FootballScoreSnapshot):MultiSettlementResul
  const winningSelectionIds=outcome==="1"?["1x","12"]:outcome==="X"?["1x","x2"]:["x2","12"];
  return {status:"settled",winningSelectionIds};
 }
+/** Combines a team's first/second-half scoring or conceding pattern with the regulation-time match result. */
+export type TeamHalfGoalResultMetric="scored"|"conceded";
+export function settleTeamHalfGoalsAndMatchResult(s:FootballScoreSnapshot,team:"home"|"away",metric:TeamHalfGoalResultMetric):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
+ if(metric!=="scored"&&metric!=="conceded")return {status:"invalid",reason:"Unknown team goal metric"};
+ const teamFirst=team==="home"?s.halfTimeHome:s.halfTimeAway;
+ const opponentFirst=team==="home"?s.halfTimeAway:s.halfTimeHome;
+ const teamSecond=team==="home"?s.fullTimeHome-s.halfTimeHome:s.fullTimeAway-s.halfTimeAway;
+ const opponentSecond=team==="home"?s.fullTimeAway-s.halfTimeAway:s.fullTimeHome-s.halfTimeHome;
+ const first=(metric==="scored"?teamFirst:opponentFirst)>0;
+ const second=(metric==="scored"?teamSecond:opponentSecond)>0;
+ const pattern=first?(second?"yes-yes":"yes-no"):(second?"no-yes":"no-no");
+ return {status:"settled",winningSelectionId:`${pattern}-${result(s.fullTimeHome,s.fullTimeAway)}`};
+}
+
 export function settleHalfTimeFullTime(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return {status:"settled",winningSelectionId:`${result(s.halfTimeHome,s.halfTimeAway)}-${result(s.fullTimeHome,s.fullTimeAway)}`};
