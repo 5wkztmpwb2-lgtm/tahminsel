@@ -2,13 +2,15 @@ import {describe,expect,it} from "vitest";
 import {normalizeBinaryYesNo,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("source label normalization",()=>{
  it.each([["1/1","1-1"],["1/X","1-X"],["1/2","1-2"],["X/1","X-1"],["X/X","X-X"],["X/2","X-2"],["2/1","2-1"],["2/X","2-X"],["2/2","2-2"]])("normalizes explicit HFT draw labels %s", (raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("iddaa",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
- it.each([["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes Bilyoner's documented HFT zero alias %s",(raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("bilyoner",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
- it("does not infer raw feed aliases from rulebook notation alone",()=>{
-  expect(normalizeHalfTimeFullTimeSelection("misli","1/0").status).toBe("unknown");
-  expect(normalizeHalfTimeFullTimeSelection("misli","0/0").status).toBe("unknown");
-  expect(normalizeHalfTimeFullTimeSelection("iddaa","1/0").status).toBe("unknown");
-  expect(normalizeHalfTimeFullTimeSelection("nesine","0/1").status).toBe("unknown");
-  expect(normalizeHalfTimeFullTimeSelection("oley","2/0").status).toBe("unknown");
+ it.each([["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes HFT zero alias %s",(raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("bilyoner",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
+ it("normalizes 0 and X as the same HFT draw token across all supported feeds",()=>{
+  const bookmakers=["nesine","iddaa","bilyoner","oley","misli"] as const;
+  const aliases=[["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]] as const;
+  for(const bookmaker of bookmakers){
+   for(const [raw,selectionId] of aliases){
+    expect(normalizeHalfTimeFullTimeSelection(bookmaker,raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId});
+   }
+  }
  });
  it("does not guess unknown HFT labels",()=>expect(normalizeHalfTimeFullTimeSelection("bilyoner","1/3").status).toBe("unknown"));
  it("normalizes whitespace around HFT separators",()=>expect(normalizeHalfTimeFullTimeSelection("iddaa"," 1 / 1 ").selectionId).toBe("1-1"));
