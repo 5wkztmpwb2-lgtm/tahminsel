@@ -22,7 +22,7 @@ jobs:
           const headers = { Authorization: `Token ${token}`, Accept: "application/json" };
 
           async function get(path) {
-            const url = new URL(path.replace(/^\\//, ""), base);
+    const url = new URL(path, base);
             if (url.origin !== new URL(base).origin || !url.pathname.startsWith("/api/v2/")) {
               throw new Error("Refusing an out-of-scope BSD URL.");
             }
@@ -95,7 +95,7 @@ jobs:
             "API credentials and raw response bodies were not printed."
           ];
           await import("node:fs/promises").then(({ appendFile }) =>
-            appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\\n") + "\\n")
+    appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n")
           );
           console.log("BSD league catalogue and sample season discovery succeeded.");
           NODE
