@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { BettingMappingRegistry, captureRawBookmakerResponse } from "../src/domain/bets/index.js";
-import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/index.js";
+import { BettingMappingRegistry } from "../src/domain/bets/mapping-registry.js";
+import { captureRawBookmakerResponse } from "../src/domain/bets/raw-bookmaker-response-adapter.js";
+
+import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/types.js";
 
 const evidence = { bookmaker: "iddaa" as const, sourceUrl: "https://www.iddaa.com/yardim/futbol", checkedAt: "2026-12-04T00:00:00Z" };
 const market: CanonicalMarket = { id: "match-result", family: "match_result", labelTr: "Maç Sonucu", verification: "verified", selections: [{ id: "1", labelTr: "Ev Sahibi", verification: "verified", evidence: [evidence] }] };
