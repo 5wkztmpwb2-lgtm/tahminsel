@@ -14,7 +14,7 @@ const nesineFootballProgramEvidence = [{
  bookmaker:"nesine" as const,
  sourceUrl:"https://www.nesine.com/iddaa/futbol",
  checkedAt:"2026-12-05T00:00:00Z",
- notes:"Nesine resmî futbol programı toplam gol Alt/Üst çizgilerini ve Alt/Üst seçeneklerini gösterir."
+ notes:"Nesine resmî futbol programında ilgili market adları ve seçenekleri doğrudan listelenir."
 }];
 const verifiedNesineSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballProgramEvidence}));
 const overUnderSelections=()=>selections([["under","Alt"],["over","Üst"]]);
