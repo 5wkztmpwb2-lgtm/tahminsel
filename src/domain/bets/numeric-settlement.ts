@@ -260,7 +260,7 @@ export type GoalMethod="header"|"right_foot"|"left_foot"|"other_body_part"|"own_
 export type GoalMethodPeriod="first_half"|"second_half"|"full_time";
 export interface GoalMethodEvent {goalId:string;method:GoalMethod;period:"first_half"|"second_half"}
 const GOAL_METHODS:readonly GoalMethod[]=["header","right_foot","left_foot","other_body_part","own_goal","penalty","direct_free_kick"];
-/** Counts only explicitly classified goals. Duplicate goal IDs are ignored; unknown methods fail closed. */
+/** Counts provider-mapped primary goal categories only. Each goal must map to exactly one category (e.g. penalty is not also counted as right_foot); no category is inferred. Duplicate goal IDs are ignored; unknown methods fail closed. */
 export function calculateGoalMethodCount(events:readonly GoalMethodEvent[],method:GoalMethod,period:GoalMethodPeriod):number {
  if(!GOAL_METHODS.includes(method)||(period!=="first_half"&&period!=="second_half"&&period!=="full_time"))return Number.NaN;
  const ids=new Set<string>();
