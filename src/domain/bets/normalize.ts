@@ -64,7 +64,7 @@ export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:strin
   return {status:"unknown",reason:"Invalid bookmaker or HFT selection label"};
  }
  const key=raw.trim().toUpperCase().replace(/\s+/g,"");
- const supportsZeroDraw=bookmaker==="iddaa"||bookmaker==="bilyoner";
+ const supportsZeroDraw=bookmaker==="nesine"||bookmaker==="iddaa"||bookmaker==="bilyoner";
  const selectionId=HFT[key]??(supportsZeroDraw?ZERO_DRAW_HFT[key]:undefined);
  return selectionId?{status:"matched",marketId:"half-time-full-time",selectionId}:{status:"unknown",reason:"Unrecognized HFT selection for "+bookmaker+": "+raw};
 }
