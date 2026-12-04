@@ -35,6 +35,7 @@ export const HALF_TIME_FULL_TIME_MARKET:CanonicalMarket={
 };
 const firstHalfResultBttsEvidence = [
  {bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-sonucu-ve-karsilikli-gol-7449",checkedAt:"2026-12-05T00:00:00Z",notes:"Resmî iddaa sayfası 45 dakika + kayıp zaman kapsamını ve altı seçeneği tanımlar. 2 ve Yok satırındaki açıklama metninde ev sahibi ifadesi geçse de seçim kodu 2, deplasman sonucudur."},
+ {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-05T00:00:00Z",notes:"Nesine resmî futbol programı ilk yarı sonucu ve ilk yarı karşılıklı gol birleşik marketini altı seçenekle listeler."},
 ];
 export const FIRST_HALF_RESULT_MARKET:CanonicalMarket={
  id:"first-half-result",family:"match_result",labelTr:"İlk Yarı Sonucu",
@@ -53,7 +54,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"both-teams-to-score",family:"both_teams_to_score",labelTr:"Karşılıklı Gol",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["yes","Var"],["no","Yok"]])},
  {id:"first-half-btts",family:"both_teams_to_score",labelTr:"İlk Yarı Karşılıklı Gol",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["yes","Var"],["no","Yok"]])},
  {id:"second-half-btts",family:"both_teams_to_score",labelTr:"İkinci Yarı Karşılıklı Gol",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["yes","Var"],["no","Yok"]])},
- {id:"first-second-half-btts-combination",family:"both_teams_to_score",labelTr:"İlk Yarıda / İkinci Yarıda Karşılıklı Gol Olur",verification:"unverified",selections:selections([["no-no","Hayır / Hayır"],["yes-no","Evet / Hayır"],["yes-yes","Evet / Evet"],["no-yes","Hayır / Evet"]])},
+ {id:"first-second-half-btts-combination",family:"both_teams_to_score",labelTr:"İlk Yarıda / İkinci Yarıda Karşılıklı Gol Olur",verification:"verified",evidence:nesineFootballProgramEvidence,selections:verifiedNesineSelections([["no-no","Hayır / Hayır"],["yes-no","Evet / Hayır"],["yes-yes","Evet / Evet"],["no-yes","Hayır / Evet"]])},
  {id:"both-halves-btts",family:"both_teams_to_score",labelTr:"Her İki Yarıda da Karşılıklı Gol Var (iki takım da iki yarıda gol atar)",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
  {id:"home-team-scores-both-halves",family:"goals",labelTr:"Ev Sahibi Her İki Yarıda Gol Atar",verification:"verified",evidence:nesineFootballProgramEvidence,selections:verifiedNesineSelections([["yes","Atar"],["no","Atamaz"]])},
  {id:"away-team-scores-both-halves",family:"goals",labelTr:"Deplasman Her İki Yarıda Gol Atar",verification:"verified",evidence:nesineFootballProgramEvidence,selections:verifiedNesineSelections([["yes","Atar"],["no","Atamaz"]])},
