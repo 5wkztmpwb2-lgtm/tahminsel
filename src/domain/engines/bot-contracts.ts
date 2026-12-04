@@ -127,6 +127,26 @@ export function validateExpertBotOutput(
   const allowedSelections = new Set(
     input.selections.map(({ marketId, selectionId }) => `${marketId}::${selectionId}`),
   );
+  const kickoffMs = Date.parse(input.match.kickoffAt);
+  const validObservations = new Map(
+    input.observations
+      .filter((observation) => {
+        const observedAtMs = Date.parse(observation.observedAt);
+        return observation.matchId.trim().length > 0 &&
+          observation.matchId !== input.match.matchId &&
+          observation.authority === "official" &&
+          observation.completeness === "complete" &&
+          Number.isFinite(observation.value) &&
+          observation.value >= 0 &&
+          Number.isFinite(kickoffMs) &&
+          Number.isFinite(observedAtMs) &&
+          observedAtMs < kickoffMs &&
+          observation.sourceId.trim().length > 0 &&
+          observation.evidenceId.trim().length > 0 &&
+          observation.metricDefinitionId.trim().length > 0;
+      })
+      .map((observation) => [observation.evidenceId, observation] as const),
+  );
   const seen = new Set<string>();
 
   for (const forecast of output.forecasts) {
@@ -145,6 +165,24 @@ export function validateExpertBotOutput(
       if (forecast.confidence === undefined) errors.push("missing_confidence");
       if (forecast.sourceIds.length === 0 || forecast.evidenceIds.length === 0) {
         errors.push("priced_forecast_missing_provenance");
+      } else {
+        const cited = forecast.evidenceIds.map((id) => validObservations.get(id));
+        if (cited.some((observation) => observation === undefined)) {
+          errors.push("priced_forecast_evidence_not_in_input");
+        } else {
+          const citedSources = [...new Set(cited.map((observation) => observation!.sourceId))].sort();
+          const declaredSources = [...new Set(forecast.sourceIds)].sort();
+          if (citedSources.length !== declaredSources.length ||
+              citedSources.some((sourceId, index) => sourceId !== declaredSources[index])) {
+            errors.push("priced_forecast_source_mismatch");
+          }
+          const unavailableSources = new Set(
+            input.sources.filter((source) => source.status === "unavailable").map((source) => source.sourceId),
+          );
+          if (citedSources.some((sourceId) => unavailableSources.has(sourceId))) {
+            errors.push("priced_forecast_source_unavailable");
+          }
+        }
       }
       if (forecast.blockedReason !== undefined) errors.push("priced_forecast_has_blocked_reason");
     } else {
