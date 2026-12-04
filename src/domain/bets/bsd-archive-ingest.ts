@@ -60,15 +60,33 @@ export async function ingestBsdArchivePage(
 
   let apiRequests = 0;
   let remainingDailyQuota: number | null = null;
+  async function request<T>(path: string): Promise<BsdApiResponse<T>> {
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      if (remainingDailyQuota === 0) throw new Error("BSD daily API quota exhausted; archive checkpoint was not advanced");
+      if (apiRequests >= maxApiRequests) throw new Error("BSD API request budget exceeded");
+      await options.quotaGuard?.reserveRequest();
+      apiRequests += 1;
+      try {
+        const response = await api.get<T>(path);
+        remainingDailyQuota = parseBsdRateLimitRemaining(response.rateLimit);
+        await options.quotaGuard?.observeResponse(response.rateLimit);
+        return response;
+      } catch (error) {
+        if (error instanceof BsdApiError && error.status === 429) throw error;
+        const message = error instanceof Error ? error.message : String(error);
+        const retryable = error instanceof TypeError ||
+          /fetch failed|ECONNRESET|ETIMEDOUT|UND_ERR|socket hang up|network timeout/i.test(message);
+        if (!retryable || attempt === 2) throw error;
+        lastError = error;
+        await new Promise<void>(resolve => setTimeout(resolve, 500 * (2 ** attempt)));
+      }
+    }
+    throw lastError instanceof Error ? lastError : new Error("BSD request failed after transient retries");
+  }
+
   async function get<T>(path: string): Promise<T> {
-    if (remainingDailyQuota === 0) throw new Error("BSD daily API quota exhausted; archive checkpoint was not advanced");
-    if (apiRequests >= maxApiRequests) throw new Error("BSD API request budget exceeded");
-    await options.quotaGuard?.reserveRequest();
-    const response = await api.get<T>(path);
-    apiRequests += 1;
-    remainingDailyQuota = parseBsdRateLimitRemaining(response.rateLimit);
-    await options.quotaGuard?.observeResponse(response.rateLimit);
-    return response.data;
+    return (await request<T>(path)).data;
   }
 
   const list = await get<BsdEventListPayload>(
@@ -115,22 +133,16 @@ export async function ingestBsdArchivePage(
         sectionFetchStatus[key] = { state: "unknown", reason: "availability_not_confirmed" };
         return;
       }
-      // Quota reservations and request-budget checks remain fatal and outside the
-      // recoverable provider-section failure boundary.
-      if (remainingDailyQuota === 0) throw new Error("BSD daily API quota exhausted; archive checkpoint was not advanced");
-      if (apiRequests >= maxApiRequests) throw new Error("BSD API request budget exceeded");
-      await options.quotaGuard?.reserveRequest();
+      // Each retry consumes a quota reservation; quota and 429 failures remain fatal.
       let response: BsdApiResponse<unknown>;
       try {
-        response = await api.get<unknown>(`/events/${eventId}/${path}/`);
-        apiRequests += 1;
+        response = await request<unknown>(`/events/${eventId}/${path}/`);
       } catch (error) {
         if (error instanceof BsdApiError && error.status === 429) throw error;
+        if (error instanceof Error && /quota exhausted|request budget exceeded|quota guard refused/i.test(error.message)) throw error;
         sectionFetchStatus[key] = { state: "failed", reason: "provider_request_failed" };
         return;
       }
-      remainingDailyQuota = parseBsdRateLimitRemaining(response.rateLimit);
-      await options.quotaGuard?.observeResponse(response.rateLimit);
       sections[key] = response.data;
       sectionFetchStatus[key] = { state: "fetched" };
     };
