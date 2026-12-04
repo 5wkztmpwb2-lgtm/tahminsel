@@ -23,7 +23,7 @@ function isOfficialBookmakerUrl(bookmaker: SourceMarketLabel["bookmaker"], sourc
   }
 }
 
-/** Fail closed: no model may consume an unverified or unsupported mapping. */
+/** Fail closed: require bookmaker-scoped proof for market meaning, outcome, and raw label mapping. */
 export function validateProductionMapping(mapping: SourceMarketLabel, catalog: readonly CanonicalMarket[]): MappingValidation {
   if (!mapping.rawMarketName.trim() || !mapping.rawSelectionName.trim()) {
     return { ready: false, reason: "Raw source market and selection labels are required" };
