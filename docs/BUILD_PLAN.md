@@ -23,8 +23,8 @@
 - [ ] Verify every market's raw feed labels separately for Nesine, İddaa, Bilyoner, Oley and Misli.
 - [x] Add a provider-neutral raw bookmaker snapshot capture boundary that preserves source event, timestamp, payload version, raw labels and odds; only exact verified mappings enter accepted output and all unknown/conflicted labels are quarantined.
 - [ ] Add exact operator-specific settlement evidence and void rules.
-- [x] Record the documented football postponement/interruption baseline for Nesine-hosted İddaa rules and Bilyoner, including the next-calendar-day (not rolling 24-hour) boundary and irrevocably-determined-selection exception; record Misli weekly-market voiding as a separate scoped rule. Oley and live settlement payload verification remain outstanding.
-- [ ] Add tests for cards, corners, offsides, shots, player participation, own goals, extra time, postponement and abandoned matches.
+- [x] Record the documented football postponement/interruption baseline for Nesine-hosted İddaa rules and Bilyoner, including the next-calendar-day (not rolling 24-hour) boundary and irrevocably-determined-selection exception; record Misli weekly-market voiding as a separate scoped rule. Oley's agreement points to Spor Toto rules; general rule 15 is recorded as a scoped baseline for confirmed Oley fixed-odds İddaa products. Live settlement payload verification remains outstanding.
+- [x] Record Spor Toto general rule 15 as Oley's governing baseline for confirmed fixed-odds İddaa products, including restart-from-beginning, next-calendar-day voiding, interruption timing and second-half-started result exceptions; exact Oley feed labels/payloads remain unverified.\n- [ ] Add tests for cards, corners, offsides, shots, player participation, own goals, extra time, postponement and abandoned matches.
 - [ ] Do not release any mapping as production-verified until evidence-backed tests pass.
 
 ## Gate 2 — Data integrity
