@@ -53,6 +53,37 @@ function insufficient(marketId: string, selectionId: string, reason: string): Ex
     rationaleCodes: [reason], sourceIds: [], evidenceIds: [] };
 }
 
+const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
+  "total-corners-over-under": "corners",
+  "first-half-corners-over-under": "corners",
+  "first-half-shots-over-under": "shots",
+  "total-shots-over-under": "shots",
+  "total-shots-on-target-over-under": "shots_on_target",
+  "first-half-shots-on-target-over-under": "shots_on_target",
+  "team-shots": "shots",
+  "team-shots-on-target": "shots_on_target",
+};
+const PLAYER_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
+  "player-goals": "goals",
+  "player-assists": "assists",
+  "player-shots": "shots",
+  "player-shots-on-target": "shots_on_target",
+  "player-passes": "passes",
+  "player-tackles": "tackles",
+  "player-cards": "cards",
+  "player-offsides": "offsides",
+  "player-saves": "saves",
+  "first-goalscorer": "goals",
+  "last-goalscorer": "goals",
+};
+
+function periodMatches(selectionPeriod: string, observationPeriod: string): boolean {
+  if (selectionPeriod === "first_half") return observationPeriod === "first_half";
+  if (selectionPeriod === "second_half") return observationPeriod === "second_half";
+  if (selectionPeriod === "full_time") return observationPeriod === "full_time" || observationPeriod === "match";
+  return observationPeriod === "full_time" || observationPeriod === "match";
+}
+
 function runObservationBot(
   input: SharedExpertBotInput,
   options: ObservationBotOptions,
@@ -81,6 +112,11 @@ function runObservationBot(
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_identity_not_verified"));
       continue;
     }
+    const expectedMetric = (requirePlayerSubject ? PLAYER_METRIC_BY_MARKET : STAT_METRIC_BY_MARKET)[selection.marketId];
+    if (!expectedMetric) {
+      forecasts.push(blocked(selection.marketId, selection.selectionId, "market_metric_mapping_missing"));
+      continue;
+    }
     const observations = input.observations.filter((item) => {
       const observedAt = Date.parse(item.observedAt);
       const validSubject = requirePlayerSubject
@@ -89,7 +125,8 @@ function runObservationBot(
           item.subjectId === selection.playerSubjectId
         : item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId;
       return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
-        validSubject && item.authority === "official" && item.completeness === "complete" &&
+        validSubject && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
+        item.authority === "official" && item.completeness === "complete" &&
         Number.isFinite(item.value) && item.value >= 0 &&
         Number.isFinite(observedAt) && Number.isFinite(kickoffMs) && observedAt < kickoffMs &&
         item.sourceId.trim().length > 0 && item.evidenceId.trim().length > 0 &&
