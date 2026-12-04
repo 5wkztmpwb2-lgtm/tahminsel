@@ -42,7 +42,8 @@ export function createBsdApiClient(options: BsdApiClientOptions) {
       if (!path.startsWith("/") || path.startsWith("//") || path.includes("..") || path.includes("#")) {
         throw new Error("BSD API path must be a safe absolute path under the API root");
       }
-      const url = new URL(path.slice(1), baseUrl);
+      const relativePath = path.startsWith("/api/v2/") ? path.slice("/api/v2/".length) : path.slice(1);
+      const url = new URL(relativePath, baseUrl);
       if (url.origin !== baseUrl.origin || !url.pathname.startsWith(baseUrl.pathname)) {
         throw new Error("BSD API path escaped the API root");
       }
