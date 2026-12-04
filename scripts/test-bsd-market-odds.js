@@ -1,6 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
-const { normalizeMarket, toBookmakers, getAllPaginatedRows } = require("./bsd-market-odds.js");
+const { normalizeMarket, toBookmakers, getAllPaginatedRows, isExpectedPendingFailure, annotateBsdFailure, filterBsdFailures } = require("./bsd-market-odds.js");
 const BetRules = require("./bet-market-rules.js");
 const match = { home: "Inter", away: "Milan" };
 
@@ -121,6 +121,31 @@ const unpricedMarkets = toBookmakers([
   { market: "Player Shots On Target", outcome: "Over", line: 1.5 }
 ], match);
 assert.equal(unpricedMarkets[0].markets[0].outcomes[0].price, null);
+
+const unopenedOdds = {
+  eventId: "pending-1",
+  error: "BSD henüz bu maç için oran yayımlamadı.",
+  attemptedAt: "2026-12-04T00:00:00.000Z"
+};
+assert.equal(isExpectedPendingFailure(unopenedOdds), true);
+assert.deepEqual(annotateBsdFailure(unopenedOdds), unopenedOdds,
+  "Oranı henüz açılmamış maç sağlayıcı arızası olarak işaretlenmemeli.");
+
+const apiFailure = annotateBsdFailure({
+  eventId: "failed-1",
+  error: "HTTP 502 Bad Gateway",
+  attemptedAt: "2026-12-04T00:00:00.000Z"
+});
+assert.equal(apiFailure.sourceProvider, "BSD",
+  "Gerçek BSD istek hataları sağlayıcı kimliği taşımalı.");
+
+const filteredFailures = filterBsdFailures([
+  apiFailure,
+  { sourceProvider: "iddaa", eventId: "iddaa-1", error: "IDDAA error" },
+  { eventId: "legacy-bsd", error: "Eski BSD hata kaydı" }
+]);
+assert.deepEqual(filteredFailures.map(row => row.eventId), ["failed-1", "legacy-bsd"],
+  "BSD önceki hata haritasına başka sağlayıcıların hatalarını almamalı.");
 
 async function testPagination() {
   const requestedOffsets = [];
