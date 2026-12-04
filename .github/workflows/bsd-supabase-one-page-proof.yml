@@ -33,6 +33,7 @@ jobs:
         run: |
           test -n "$DATABASE_URL" || { echo "::error::DATABASE_URL secret is missing"; exit 1; }
           test -n "$BSD_API_KEY" || { echo "::error::BSD_API_KEY secret is missing"; exit 1; }
+      # Fail closed: pin the Supabase Root 2021 CA SHA-256 fingerprint.
       - name: Verify bundled Supabase root CA
         run: |
           actual=$(openssl x509 -in scripts/certs/supabase-prod-ca-2021.crt -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')
