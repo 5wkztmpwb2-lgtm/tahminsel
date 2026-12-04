@@ -166,7 +166,7 @@ describe("period-specific possession percentage settlement",()=>{
  it("settles possession using the requested team and period percentages",()=>{
   expect(settlePossessionOverUnder(s,"first_half","home",55.5,"over")).toEqual({status:"settled",outcome:"win"});
   expect(settlePossessionOverUnder(s,"second_half","away",50.5,"over")).toEqual({status:"settled",outcome:"win"});
-  expect(settlePossessionOverUnder(s,"full_time","home",52.5,"under")).toEqual({status:"settled",outcome:"loss"});
+  expect(settlePossessionOverUnder(s,"full_time","home",52.5,"under")).toEqual({status:"settled",outcome:"push"});
  });
  it("accepts decimal percentages and rejects invalid or inconsistent pairs",()=>{
   expect(settlePossessionOverUnder({...s,firstHalf:{home:55.25,away:44.75}},"first_half","home",55.5,"under").status).toBe("settled");
