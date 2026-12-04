@@ -126,6 +126,15 @@ export type CardPeriod="first_half"|"second_half";
 export type CardMarketPeriod=CardPeriod|"full_time";
 export interface CardEvent {id:string;type:CardEventType;period:CardPeriod;isPlayingParticipant:boolean;occurredDuringMarketPeriod:boolean;afterFinalWhistle:boolean}
 export interface CardPointPolicy {yellow:number;directRed:number;secondYellowRed:number}
+function validCardEventList(events:readonly CardEvent[]):boolean {
+ return Array.isArray(events)&&events.every(event=>
+  !!event&&typeof event==="object"&&typeof event.id==="string"&&event.id.length>0&&
+  (event.type==="yellow"||event.type==="direct_red"||event.type==="second_yellow_red")&&
+  (event.period==="first_half"||event.period==="second_half")&&
+  typeof event.isPlayingParticipant==="boolean"&&typeof event.occurredDuringMarketPeriod==="boolean"&&
+  typeof event.afterFinalWhistle==="boolean"
+ );
+}
 function eligibleCardEvents(events:readonly CardEvent[],period?:CardMarketPeriod):CardEvent[] {
  const ids=new Set<string>();
  return events.filter(event=>{
@@ -136,7 +145,7 @@ function eligibleCardEvents(events:readonly CardEvent[],period?:CardMarketPeriod
 }
 /** Counts distinct eligible card events; it does not convert cards into points. */
 export function calculateCardCount(events:readonly CardEvent[]):number {
- if(!Array.isArray(events)||events.some(event=>!event||typeof event!=="object"))return Number.NaN;
+ if(!validCardEventList(events))return Number.NaN;
  return eligibleCardEvents(events).length;
 }
 /** Counts eligible cards in one period; full_time aggregates both halves. */
