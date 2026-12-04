@@ -226,11 +226,13 @@ describe("first goal team and penalty occurrence",()=>{
   expect(settleFirstGoalTeam([])).toEqual({status:"settled",winningSelectionId:"none"});
   expect(settleFirstGoalTeam(null as never).status).toBe("invalid");
  });
- it("settles penalty occurrence from explicit penalty goal methods only",()=>{
-  expect(settlePenaltyOccurs([{goalId:"p1",method:"penalty",period:"first_half"}])).toEqual({status:"settled",winningSelectionId:"yes"});
-  expect(settlePenaltyOccurs([{goalId:"g1",method:"header",period:"first_half"}])).toEqual({status:"settled",winningSelectionId:"no"});
+ it("settles penalty occurrence when awarded, even if the penalty is missed",()=>{
+  expect(settlePenaltyOccurs([{id:"p1",period:"first_half",awarded:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false}])).toEqual({status:"settled",winningSelectionId:"yes"});
+  expect(settlePenaltyOccurs([{id:"p2",period:"second_half",awarded:false,occurredDuringMarketPeriod:true,afterFinalWhistle:false}])).toEqual({status:"settled",winningSelectionId:"no"});
+  expect(settlePenaltyOccurs([{id:"p3",period:"second_half",awarded:true,occurredDuringMarketPeriod:true,afterFinalWhistle:true}])).toEqual({status:"settled",winningSelectionId:"no"});
   expect(settlePenaltyOccurs([])).toEqual({status:"settled",winningSelectionId:"no"});
   expect(settlePenaltyOccurs(null as never).status).toBe("invalid");
+  expect(settlePenaltyOccurs([{id:"p1",period:"first_half",awarded:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false},{id:"p1",period:"first_half",awarded:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false}]).status).toBe("invalid");
  });
 });
 describe("goal method event classification",()=>{
