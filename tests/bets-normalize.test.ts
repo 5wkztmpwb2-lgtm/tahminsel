@@ -1,8 +1,14 @@
 import {describe,expect,it} from "vitest";
-import {normalizeBinaryYesNo,normalizeEuropeanHalfLine,normalizeOverUnderSelection,normalizeDoubleChanceSelection,normalizeDrawNoBetSelection,normalizeFirstHalfDoubleChanceSelection,normalizeSecondHalfDoubleChanceSelection,normalizeFirstHalfResultSelection,normalizeSecondHalfResultSelection,normalizeMatchResultSelection,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
+import {normalizeBinaryYesNo,normalizeEuropeanHalfLine,extractEuropeanHalfLineFromMarketLabel,normalizeOverUnderSelection,normalizeDoubleChanceSelection,normalizeDrawNoBetSelection,normalizeFirstHalfDoubleChanceSelection,normalizeSecondHalfDoubleChanceSelection,normalizeFirstHalfResultSelection,normalizeSecondHalfResultSelection,normalizeMatchResultSelection,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("source label normalization",()=>{
  it.each([["0.5",0.5],["1.5",1.5],["2,5",2.5],["3.5",3.5],["4.5",4.5]] as const)("parses European half line %s", (raw,expected)=>expect(normalizeEuropeanHalfLine(raw)).toBe(expected));
  it.each(["1","1.75","2.25","0","-0.5","NaN","1,25",""] as const)("rejects non-European line %s",raw=>expect(normalizeEuropeanHalfLine(raw)).toBeNull());
+ it.each([["0,5 Gol Alt/Üst",0.5],["1,5 Alt / Üst",1.5],["Maç Sonucu ve 2,5 Alt/Üst",2.5],["Ev Sahibi 3,5 Gol Alt/Üst",3.5],["2.5 Alt/Üst ve KG Var",2.5]] as const)("extracts European line from source label %s",(raw,expected)=>expect(extractEuropeanHalfLineFromMarketLabel(raw)).toBe(expected));
+ it("rejects quarter lines, missing lines and ambiguous multi-line labels",()=>{
+  expect(extractEuropeanHalfLineFromMarketLabel("1,75 Gol Alt/Üst")).toBeNull();
+  expect(extractEuropeanHalfLineFromMarketLabel("Toplam Gol Alt/Üst")).toBeNull();
+  expect(extractEuropeanHalfLineFromMarketLabel("1,5 Gol Alt/Üst + 2,5 Gol Alt/Üst")).toBeNull();
+ });
  it.each([["Alt","under"],["Under","under"],["Üst","over"],["Ust","over"],["Over","over"]] as const)("normalizes Alt/Üst label %s",(raw,expected)=>expect(normalizeOverUnderSelection(raw)).toBe(expected));
  it("rejects unknown Alt/Üst labels",()=>expect(normalizeOverUnderSelection("Push")).toBeNull());
  it("normalizes first-half and second-half result markets without mixing market identities",()=>{
