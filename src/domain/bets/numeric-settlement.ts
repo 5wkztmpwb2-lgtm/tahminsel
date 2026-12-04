@@ -205,13 +205,15 @@ function validPossessionSnapshot(s:PossessionSnapshot):boolean {
  return validPossessionPair(s.firstHalf)&&validPossessionPair(s.secondHalf)&&validPossessionPair(s.fullTime);
 }
 /** Possession is a percentage, not an event count. Each period must come from its own provider value. */
-export function settlePossessionOverUnder(s:PossessionSnapshot,period:PossessionPeriod,team:PossessionTeam,line:number,side:OverUnderSide):BinarySettlement {
+export type PossessionSettlement={status:"settled";outcome:"win"|"loss"|"push"}|{status:"invalid";reason:string};
+export function settlePossessionOverUnder(s:PossessionSnapshot,period:PossessionPeriod,team:PossessionTeam,line:number,side:OverUnderSide):PossessionSettlement {
  if(!validPossessionSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent possession percentages"};
  if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown possession period"};
  if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown possession team"};
  if(!Number.isFinite(line)||line<0||line>100||!Number.isInteger(line*2)||line*2%2===0)return {status:"invalid",reason:"Possession line must be a valid half-point percentage from 0.5 to 99.5"};
  if(side!=="over"&&side!=="under")return {status:"invalid",reason:"Unknown over/under side"};
  const value=s[period][team];
+ if(value===line)return {status:"settled",outcome:"push"};
  const over=value>line;
  return {status:"settled",outcome:(side==="over"?over:!over)?"win":"loss"};
 }
