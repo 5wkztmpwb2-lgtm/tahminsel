@@ -1,7 +1,7 @@
 # Tahminsel — İddaa Trial Acceptance Matrix
 
-Checked: 2026-12-04
-Target branch: `v2-clean-start`
+Checked: 2026-12-04  
+Target branch: `v2-clean-start`  
 Status: **pre-integration checklist; no live Iddaa payload has been verified**
 
 ## Purpose
@@ -13,6 +13,28 @@ This matrix separates three different facts that must never be conflated:
 3. A real Iddaa fixture response actually contains that market and its complete selections/lines.
 
 Only item 3, supported by a captured response and provider rights confirmation, can unlock an Iddaa-specific mapping. A global catalogue match is not proof of Iddaa availability.
+
+## Access path and no-key preflight
+
+The provider documents these public catalogue endpoints as requiring no API key:
+
+- `GET https://api.odds-api.io/v3/sports`
+- `GET https://api.odds-api.io/v3/bookmakers`
+- `GET https://api.odds-api.io/v3/markets?sport=football`
+
+These endpoints can establish the current global sport, bookmaker and normalized-market dictionaries. They **cannot** provide a Turkish fixture's Iddaa odds payload, prove event-level Iddaa coverage, or verify upstream Iddaa-native market/selection IDs.
+
+The documented event and odds workflow requires an API key. Provider documentation currently says new free API-key signups are paused; existing free keys remain subject to the published quota, and paid plans start at GBP 49/month. Do not assume Tahminsel has a key, trial entitlement or an active subscription.
+
+**Current access decision:** perform only public, no-key catalogue checks until an authorized key or provider-issued sample is supplied. Do not purchase a plan or create an account on the user's behalf. Before any paid trial, ask the provider to confirm in writing:
+1. Iddaa is included as a selectable bookmaker on the proposed plan.
+2. A Turkish fixture can be queried and the returned bookmaker key is exactly Iddaa.
+3. Whether raw upstream market and selection IDs/labels are returned, rather than only normalized aggregator labels.
+4. Which of the six first-trial markets are actually available for Iddaa.
+5. Whether HFT returns all nine selections, and whether any first-half-result-plus-BTTS joint market exists.
+6. Whether the feed is pre-match only; do not rely on general live API claims for Iddaa.
+7. Rights for storing raw responses, historical retention, display and analysis.
+8. Trial duration, request quota, cancellation and total cost including any streaming add-on.
 
 ## Required sample payload fields
 
@@ -39,9 +61,9 @@ Do not store API keys, authorization headers, signed query strings or other cred
 | İlk yarı KG | Iddaa page lists halftime BTTS; global catalogue has `Both Teams To Score HT` | Confirm binary outcomes and first-half scope | Pending sample |
 | İlk yarı gol Alt/Üst | Iddaa page lists halftime totals; global catalogue has `Totals HT` | Capture lines and exact period | Pending sample |
 | İlk Yarı / Maç Sonucu (HFT) | Iddaa page advertises halftime markets; global catalogue has `Half Time / Full Time` | Require all nine combinations; verify order, draw notation and exact labels | Critical — pending sample |
-| İlk yarı sonucu + ilk yarı KG (six-way) | No dedicated combined market identified in global catalogue | Require one actual six-selection joint market; do not synthesize from separate prices | Not evidenced |
-| İlk yarı/ikinci yarı KG four-way | No dedicated combined market identified | Require one actual four-selection joint market | Not evidenced |
-| Korner toplamı | Iddaa page/global catalogue indicate corner totals | Distinguish match vs first-half, totals vs spread, and lines | Pending sample |
+| İlk yarı doğru skor | Global catalogue has `Correct Score HT`; Iddaa-specific availability not established | Capture all labels and confirm settlement scope | Pending sample |
+| İlk yarı korner | Iddaa page/global catalogue indicate corner totals | Distinguish match vs first-half, totals vs spread, and any three-way whole-line semantics | Pending sample |
+| Maç korner | Global catalogue has `Corners Totals`, `Corners`, `Corners Spread` | Keep each market type and line semantics separate | Pending sample |
 | Kart toplamı | Global catalogue has bookings markets; dedicated Iddaa availability unclear | Confirm count vs points and yellow/red weighting; never infer card points | Pending sample |
 | Ofsayt | Global catalogue has total/team offsides | Confirm actual Iddaa fixture availability and period | Pending sample |
 | Şut / isabetli şut | Global catalogue has total/team/player shot families | Confirm definition, team/player scope and period | Pending sample |
@@ -117,6 +139,7 @@ Do not begin with cards, player props or statistical settlement markets. Add the
 
 - Odds-API.io Iddaa page: https://odds-api.io/sportsbooks/iddaa
 - Odds-API.io football market catalogue: https://odds-api.io/markets/football
+- Odds-API.io public API quickstart (public sports endpoint; authenticated events/odds workflow): https://feedback.odds-api.io/en/help/articles/1173410-quick-start-guide-get-up-and-running-in-5-minutes
 - Odds-API.io API documentation: https://docs.odds-api.io/
 - Tahminsel canonical catalogue: `src/domain/bets/catalog.ts`
 - Tahminsel exact mapping and raw capture boundary: `src/domain/bets/mapping-registry.ts`, `src/domain/bets/bookmaker-feed-capture.ts`, `src/domain/bets/raw-bookmaker-response-adapter.ts`
