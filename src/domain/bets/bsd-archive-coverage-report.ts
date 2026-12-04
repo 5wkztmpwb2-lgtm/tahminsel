@@ -25,7 +25,7 @@ export function createBsdArchiveCoverageReport(
   const unique = new Map<number, BsdEventCoverageSnapshot>();
   let duplicateMatchCount = 0;
   for (const snapshot of snapshots) {
-    if (snapshot.matchStatus !== null && snapshot.matchStatus !== "finished") continue;
+    if (snapshot.matchStatus !== "finished") continue;
     if (unique.has(snapshot.eventId)) {
       duplicateMatchCount += 1;
       continue;
