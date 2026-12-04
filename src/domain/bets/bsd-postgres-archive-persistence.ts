@@ -1,6 +1,9 @@
 import { createBsdArchiveCheckpoint, type BsdArchiveCheckpoint } from "./bsd-archive-checkpoint.js";
 import type { BsdArchivePersistence } from "./bsd-archive-store.js";
 import type { BsdArchivedEventRecord } from "./bsd-archive-record.js";
+import { createBsdArchiveCoverageReport } from "./bsd-archive-coverage-report.js";
+import type { BsdEventCoverageSnapshot } from "./bsd-data-coverage.js";
+import type { BsdArchiveDatabaseReport } from "./bsd-archive-database-report.js";
 
 /** Minimal driver-neutral shape implemented by node-postgres, postgres.js wrappers, etc. */
 export interface BsdPostgresExecutor {
@@ -75,6 +78,7 @@ export function createPostgresBsdArchivePersistence(
   commitPage(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint, expectedCheckpoint: BsdArchiveCheckpoint): Promise<void>;
   createCheckpointIfAbsent(checkpoint: BsdArchiveCheckpoint): Promise<BsdArchiveCheckpoint>;
   listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
+  createCoverageAndIntegrityReport(leagueId: number, seasonId: number): Promise<BsdArchiveDatabaseReport>;
 } {
   const upsertEvent = async (target: BsdPostgresExecutor, record: BsdArchivedEventRecord) => {
     await target.query(
@@ -181,6 +185,129 @@ export function createPostgresBsdArchivePersistence(
         }
         return record;
       });
+    },
+
+
+    async createCoverageAndIntegrityReport(leagueId, seasonId) {
+      if (!Number.isSafeInteger(leagueId) || leagueId <= 0 ||
+          !Number.isSafeInteger(seasonId) || seasonId <= 0) {
+        throw new Error("leagueId and seasonId must be positive safe integers");
+      }
+      const aggregateResult = await executor.query(
+        `SELECT
+          COUNT(*)::integer AS archived_record_count,
+          COUNT(*) FILTER (WHERE match_status = 'finished')::integer AS finished_record_count,
+          COUNT(*) FILTER (
+            WHERE record_key IS DISTINCT FROM 'bsd:event:' || source_event_id::text
+              OR raw_record->>'recordKey' IS DISTINCT FROM record_key
+          )::integer AS record_key_mismatch_count,
+          COUNT(*) FILTER (
+            WHERE raw_record->>'sourceId' IS DISTINCT FROM source_id
+          )::integer AS source_identity_mismatch_count,
+          COUNT(*) FILTER (
+            WHERE raw_record->>'sourceEventId' IS DISTINCT FROM source_event_id::text
+          )::integer AS source_event_id_mismatch_count,
+          COUNT(*) FILTER (
+            WHERE jsonb_typeof(raw_record->'coverage') IS DISTINCT FROM 'object'
+              OR jsonb_typeof(raw_record->'coverage'->'availability') IS DISTINCT FROM 'array'
+              OR jsonb_typeof(raw_record->'coverage'->'statKeys') IS DISTINCT FROM 'array'
+              OR jsonb_typeof(raw_record->'coverage'->'oddsMarkets') IS DISTINCT FROM 'array'
+              OR jsonb_typeof(raw_record->'coverage'->'completeness') NOT IN ('number', 'null')
+          )::integer AS coverage_shape_mismatch_count,
+          COUNT(*) FILTER (
+            WHERE raw_record->'coverage'->>'sourceId' IS DISTINCT FROM source_id
+              OR raw_record->'coverage'->>'eventId' IS DISTINCT FROM source_event_id::text
+          )::integer AS coverage_identity_mismatch_count,
+          COUNT(*) FILTER (
+            WHERE jsonb_typeof(raw_record->'sections') IS DISTINCT FROM 'object'
+          )::integer AS sections_shape_mismatch_count,
+          COUNT(*) FILTER (
+            WHERE jsonb_typeof(raw_record->'sectionFetchStatus') IS DISTINCT FROM 'object'
+          )::integer AS section_status_shape_mismatch_count,
+          COUNT(*) FILTER (
+            WHERE jsonb_typeof(raw_record->'presentSections') IS DISTINCT FROM 'array'
+          )::integer AS present_sections_shape_mismatch_count,
+          COUNT(*) FILTER (WHERE failed.failed_count > 0)::integer AS events_with_failed_sections,
+          COALESCE(SUM(failed.failed_count), 0)::integer AS failed_section_count
+        FROM bsd_archive_events AS event
+        CROSS JOIN LATERAL (
+          SELECT COUNT(*) FILTER (WHERE section.value->>'state' = 'failed')::integer AS failed_count
+          FROM jsonb_each(
+            CASE WHEN jsonb_typeof(event.raw_record->'sectionFetchStatus') = 'object'
+              THEN event.raw_record->'sectionFetchStatus' ELSE '{}'::jsonb END
+          ) AS section(key, value)
+        ) AS failed
+        WHERE event.source_id = 'bsd' AND event.league_id = $1 AND event.season_id = $2`,
+        [leagueId, seasonId]
+      );
+      const aggregateRows = rowsFrom<{
+        archived_record_count: number | string;
+        finished_record_count: number | string;
+        record_key_mismatch_count: number | string;
+        source_identity_mismatch_count: number | string;
+        source_event_id_mismatch_count: number | string;
+        coverage_shape_mismatch_count: number | string;
+        coverage_identity_mismatch_count: number | string;
+        sections_shape_mismatch_count: number | string;
+        section_status_shape_mismatch_count: number | string;
+        present_sections_shape_mismatch_count: number | string;
+        events_with_failed_sections: number | string;
+        failed_section_count: number | string;
+      }>(aggregateResult);
+      if (aggregateRows.length !== 1) throw new Error("BSD archive integrity aggregate did not return one row");
+      const aggregate = aggregateRows[0]!;
+      const count = (value: number | string): number => {
+        const parsed = Number(value);
+        if (!Number.isSafeInteger(parsed) || parsed < 0) throw new Error("BSD archive integrity count is invalid");
+        return parsed;
+      };
+      const integrity = {
+        archivedRecordCount: count(aggregate.archived_record_count),
+        finishedRecordCount: count(aggregate.finished_record_count),
+        recordKeyMismatchCount: count(aggregate.record_key_mismatch_count),
+        sourceIdentityMismatchCount: count(aggregate.source_identity_mismatch_count),
+        sourceEventIdMismatchCount: count(aggregate.source_event_id_mismatch_count),
+        coverageShapeMismatchCount: count(aggregate.coverage_shape_mismatch_count),
+        coverageIdentityMismatchCount: count(aggregate.coverage_identity_mismatch_count),
+        sectionsShapeMismatchCount: count(aggregate.sections_shape_mismatch_count),
+        sectionStatusShapeMismatchCount: count(aggregate.section_status_shape_mismatch_count),
+        presentSectionsShapeMismatchCount: count(aggregate.present_sections_shape_mismatch_count),
+        eventsWithFailedSections: count(aggregate.events_with_failed_sections),
+        failedSectionCount: count(aggregate.failed_section_count)
+      };
+      const integrityIssueCount =
+        integrity.recordKeyMismatchCount +
+        integrity.sourceIdentityMismatchCount +
+        integrity.sourceEventIdMismatchCount +
+        integrity.coverageShapeMismatchCount +
+        integrity.coverageIdentityMismatchCount +
+        integrity.sectionsShapeMismatchCount +
+        integrity.sectionStatusShapeMismatchCount +
+        integrity.presentSectionsShapeMismatchCount;
+
+      const coverageResult = await executor.query(
+        `SELECT raw_record->'coverage' AS coverage
+        FROM bsd_archive_events
+        WHERE source_id = 'bsd' AND league_id = $1 AND season_id = $2
+          AND match_status = 'finished'
+          AND jsonb_typeof(raw_record->'coverage') = 'object'
+          AND raw_record->'coverage'->>'sourceId' = 'bsd'
+          AND raw_record->'coverage'->>'eventId' = source_event_id::text
+          AND jsonb_typeof(raw_record->'coverage'->'availability') = 'array'
+          AND jsonb_typeof(raw_record->'coverage'->'statKeys') = 'array'
+          AND jsonb_typeof(raw_record->'coverage'->'oddsMarkets') = 'array'
+        ORDER BY source_event_id`,
+        [leagueId, seasonId]
+      );
+      const snapshots = rowsFrom<{ coverage: BsdEventCoverageSnapshot | string }>(coverageResult)
+        .map(row => typeof row.coverage === "string"
+          ? JSON.parse(row.coverage) as BsdEventCoverageSnapshot
+          : row.coverage);
+
+      return {
+        coverage: createBsdArchiveCoverageReport(leagueId, seasonId, snapshots),
+        integrity: { ...integrity, integrityIssueCount }
+      };
     },
 
     async saveCheckpoint(checkpoint) {
