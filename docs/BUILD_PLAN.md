@@ -74,8 +74,8 @@
 - [ ] Player-performance engine.
 
 ## Gate 4 — Central decision and coupons
-- [ ] Cross-engine consistency checks and calibrated probabilities.
-- [ ] System coupon construction, freeze, settlement and ledger.
+- [x] Add the central cross-engine consistency gate: validates each bot envelope, match identity, meaning-verified selection, bot market ownership and provenance; duplicate/invalid bot outputs are rejected. Focused tests and TypeScript checks passed in run `47416775445`.\n- [ ] Calibrated probabilities and out-of-sample market-specific validation.
+- [ ] System coupon construction, freeze, settlement and ledger (blocked until verified operator odds and calibrated forecasts are available).
 
 ## Gate 5 — Product interface and operations
 - [ ] Four main tabs: System Status, Prediction Bot, Ready Coupons, Data Pool.
