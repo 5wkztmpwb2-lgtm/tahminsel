@@ -1,4 +1,4 @@
-import type { BsdApiResponse } from "./bsd-api-client.js";
+import { parseBsdRateLimitRemaining, type BsdApiResponse } from "./bsd-api-client.js";
 import type { BsdArchiveCheckpoint } from "./bsd-archive-checkpoint.js";
 import { createBsdEventCoverageSnapshot, type BsdAvailabilityPayload } from "./bsd-data-coverage.js";
 import { commitBsdArchivePage, type BsdArchivePersistence } from "./bsd-archive-store.js";
@@ -56,10 +56,14 @@ export async function ingestBsdArchivePage(
   if (!Number.isFinite(new Date(fetchedAt).getTime())) throw new Error("fetchedAt must be a valid date");
 
   let apiRequests = 0;
+  let remainingDailyQuota: number | null = null;
   async function get<T>(path: string): Promise<T> {
+    if (remainingDailyQuota === 0) throw new Error("BSD daily API quota exhausted; archive checkpoint was not advanced");
+    if (apiRequests >= maxApiRequests) throw new Error("BSD API request budget exceeded");
+    const response = await api.get<T>(path);
     apiRequests += 1;
-    if (apiRequests > maxApiRequests) throw new Error("BSD API request budget exceeded");
-    return (await api.get<T>(path)).data;
+    remainingDailyQuota = parseBsdRateLimitRemaining(response.rateLimit);
+    return response.data;
   }
 
   const list = await get<BsdEventListPayload>(
