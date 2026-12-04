@@ -20,7 +20,7 @@ export function calculateCardPoints(events:readonly CardEvent[],policy:CardPoint
  for(const event of events){
   if(ids.has(event.id)||!event.isPlayingParticipant||!event.occurredDuringMarketPeriod||event.afterFinalWhistle)continue;
   ids.add(event.id);
-  points+=policy[event.type];
+  points+=event.type==="yellow"?policy.yellow:event.type==="direct_red"?policy.directRed:policy.secondYellowRed;
  }
  return points;
 }
