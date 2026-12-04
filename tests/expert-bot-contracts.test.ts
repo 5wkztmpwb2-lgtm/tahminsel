@@ -93,6 +93,15 @@ describe("expert bot contracts", () => {
     if (!unavailable.valid) expect(unavailable.errors).toContain("priced_forecast_source_unavailable");
   });
 
+  it("does not price forecasts that cite a degraded source", () => {
+    const result = validateExpertBotOutput({
+      ...input,
+      sources: [{ sourceId: "official-feed", status: "degraded", checkedAt: "2026-12-04T11:00:00.000Z" }],
+    }, output);
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("priced_forecast_source_degraded");
+  });
+
   it("rejects selections that did not pass the meaning engine", () => {
     const result = validateExpertBotOutput(input, {
       ...output,
