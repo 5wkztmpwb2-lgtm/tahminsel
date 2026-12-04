@@ -158,15 +158,24 @@ export function createPostgresBsdArchivePersistence(
     },
 
     async saveCheckpoint(checkpoint) {
-      for (const eventId of checkpoint.processedEventIds) {
-        await executor.query(
-          `INSERT INTO bsd_archive_checkpoint_events (source_id, league_id, season_id, event_id)
-          VALUES ($1, $2, $3, $4)
-          ON CONFLICT (source_id, league_id, season_id, event_id) DO NOTHING`,
-          [checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId, eventId]
-        );
+      if (!executor.transaction) {
+        throw new Error("BSD checkpoint writes require a transaction-capable PostgreSQL executor");
       }
-      await saveCheckpoint(executor, checkpoint);
+      await executor.transaction(async target => {
+        for (const eventId of checkpoint.processedEventIds) {
+          const inserted = await target.query(
+            `INSERT INTO bsd_archive_checkpoint_events (source_id, league_id, season_id, event_id)
+            VALUES ($1, $2, $3, $4)
+            ON CONFLICT (source_id, league_id, season_id, event_id) DO NOTHING
+            RETURNING event_id`,
+            [checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId, eventId]
+          );
+          if (rowsFrom<{ event_id: number | string }>(inserted).length !== 1) {
+            throw new Error("BSD checkpoint event ledger contains a duplicate event ID");
+          }
+        }
+        await saveCheckpoint(target, checkpoint);
+      });
     },
 
     async createCheckpointIfAbsent(checkpoint) {
@@ -236,8 +245,10 @@ export function createPostgresBsdArchivePersistence(
           throw new Error("BSD archive checkpoint conflict: another worker advanced this league-season page");
         }
       };
-      if (executor.transaction) await executor.transaction(writePage);
-      else await writePage(executor);
+      if (!executor.transaction) {
+        throw new Error("BSD archive page commits require a transaction-capable PostgreSQL executor");
+      }
+      await executor.transaction(writePage);
     }
   };
 }
