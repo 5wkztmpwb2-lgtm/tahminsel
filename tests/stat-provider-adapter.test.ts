@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  getBsdStatMappingCandidate,
   normalizeStatProviderSnapshot,
   type StatProviderMapping
 } from "../src/domain/bets/stat-provider-adapter.js";
