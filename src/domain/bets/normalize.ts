@@ -53,6 +53,11 @@ export function normalizeFirstHalfDoubleChanceSelection(bookmaker:Bookmaker,raw:
  const result=normalizeDoubleChanceSelection(bookmaker,raw);
  return result.status==="matched"?{...result,marketId:"first-half-double-chance"}:result;
 }
+/** Second-half double chance is independent of both full-time and first-half outcomes. */
+export function normalizeSecondHalfDoubleChanceSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
+ const result=normalizeDoubleChanceSelection(bookmaker,raw);
+ return result.status==="matched"?{...result,marketId:"second-half-double-chance"}:result;
+}
 /** Syntactic HFT parser. Zero-draw aliases are enabled only for operators whose official rules publish 0 for a draw. */
 export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
