@@ -70,7 +70,12 @@ describe("production mapping gate", () => {
   it("rejects evidence attributed to a different bookmaker", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, bookmaker: "bilyoner" }] }, catalog).ready).toBe(false);
   });
-  it("rejects timestamps without an explicit timezone or ISO time", () => {\n    for (const checkedAt of ["2026-12-04", "2026-12-04T00:00:00", "yesterday"]) {\n      expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, checkedAt }] }, catalog).ready).toBe(false);\n    }\n  });\n  it("rejects malformed evidence timestamps", () => {
+  it("rejects timestamps without an explicit timezone or ISO time", () => {
+    for (const checkedAt of ["2026-12-04", "2026-12-04T00:00:00", "yesterday"]) {
+      expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, checkedAt }] }, catalog).ready).toBe(false);
+    }
+  });
+  it("rejects malformed evidence timestamps", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, checkedAt: "not-a-date" }] }, catalog).ready).toBe(false);
   });
   it("rejects evidence URLs hosted outside the named bookmaker's official domain", () => {
