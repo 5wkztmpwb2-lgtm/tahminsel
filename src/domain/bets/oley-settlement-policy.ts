@@ -41,7 +41,7 @@ function localIsoDate(instant:string,timeZone:string):string|null {
 }
 
 const interruptionResultFamilies:ReadonlySet<MarketFamily>=new Set([
-  "match_result","half_time_full_time"
+  "match_result","double_chance","half_time_full_time"
 ]);
 
 export interface OleyFixedOddsSettlementInput {
