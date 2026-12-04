@@ -129,7 +129,7 @@ export interface CardPointPolicy {yellow:number;directRed:number;secondYellowRed
 function eligibleCardEvents(events:readonly CardEvent[],period?:CardMarketPeriod):CardEvent[] {
  const ids=new Set<string>();
  return events.filter(event=>{
-  if(!event.id||ids.has(event.id)||!event.isPlayingParticipant||!event.occurredDuringMarketPeriod||event.afterFinalWhistle||(period!=="full_time"&&period!==undefined&&event.period!==period))return false;
+  if(!event||typeof event!=="object"||!event.id||ids.has(event.id)||!event.isPlayingParticipant||!event.occurredDuringMarketPeriod||event.afterFinalWhistle||(period!=="full_time"&&period!==undefined&&event.period!==period))return false;
   ids.add(event.id);
   return true;
  });
@@ -272,7 +272,7 @@ export function calculateGoalMethodCount(events:readonly GoalMethodEvent[],metho
  const ids=new Set<string>();
  let count=0;
  for(const event of events){
-  if(!event.goalId||ids.has(event.goalId))continue;
+  if(!event||typeof event!=="object"||!event.goalId||ids.has(event.goalId))continue;
   ids.add(event.goalId);
   if(!GOAL_METHODS.includes(event.method)||(event.period!=="first_half"&&event.period!=="second_half"))return Number.NaN;
   if(event.method===method&&(period==="full_time"||event.period===period))count++;
@@ -313,7 +313,7 @@ export function settleVarEventOccurred(events:readonly VarEvent[],eventType:VarE
  const ids=new Set<string>();
  let occurred=false;
  for(const event of events){
-  if(!event.eventId||ids.has(event.eventId))continue;
+  if(!event||typeof event!=="object"||!event.eventId||ids.has(event.eventId))continue;
   ids.add(event.eventId);
   if(!VAR_EVENT_TYPES.includes(event.eventType)||(event.period!=="first_half"&&event.period!=="second_half"))return {status:"invalid",reason:"Invalid VAR event record"};
   if(event.eventType===eventType&&(period==="full_time"||event.period===period))occurred=true;
@@ -332,7 +332,7 @@ export function settleGoalInMinuteRange(events:readonly TimedGoalEvent[],startMi
  const ids=new Set<string>();
  let found=false;
  for(const event of events){
-  if(!event.goalId||ids.has(event.goalId))continue;
+  if(!event||typeof event!=="object"||!event.goalId||ids.has(event.goalId))continue;
   ids.add(event.goalId);
   if(!Number.isInteger(event.matchMinute)||event.matchMinute<1||event.matchMinute>90||
      (event.period!=="first_half"&&event.period!=="second_half")||
@@ -356,7 +356,7 @@ function validTeamGoalEvents(events:readonly TeamGoalEvent[]):boolean {
  if(!Array.isArray(events))return false;
  const ids=new Map<string,TeamGoalEvent>();
  for(const event of events){
-  if(!event.goalId)return false;
+  if(!event||typeof event!=="object"||!event.goalId)return false;
   const previous=ids.get(event.goalId);
   if(previous){
    const same=previous.scoringSide===event.scoringSide&&
