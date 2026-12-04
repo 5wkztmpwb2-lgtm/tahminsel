@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+import { createPostgresBsdArchivePersistence } from "../src/domain/bets/bsd-postgres-archive-persistence.js";
+import { createBsdArchivedEventRecord } from "../src/domain/bets/bsd-archive-record.js";
+import { createBsdArchiveCheckpoint } from "../src/domain/bets/bsd-archive-checkpoint.js";
+
+describe("PostgreSQL BSD archive persistence", () => {
+  it("upserts an event with its source, league-season and raw-section provenance", async () => {
+    const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
+    const persistence = createPostgresBsdArchivePersistence({
+      async query(sql, values = []) { calls.push({ sql, values }); return {}; }
+    });
+    const record = createBsdArchivedEventRecord({
+      eventId: 77, leagueId: 4, seasonId: 2026,
+      fetchedAt: "2026-12-04T02:00:00Z",
+      event: { id: 77, status: "finished" },
+      coverage: {
+        sourceId: "bsd", eventId: 77, matchStatus: "finished",
+        available: { stats: "available" }, statKeys: [], oddsMarkets: []
+      } as never,
+      sections: { stats: { home: { corners: 3 } } }
+    });
+
+    await persistence.upsertEvent(record);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].sql).toContain("ON CONFLICT (record_key) DO UPDATE");
+    expect(calls[0].values[0]).toBe("bsd:event:77");
+    expect(calls[0].values[3]).toBe(4);
+    expect(calls[0].values[4]).toBe(2026);
+    expect(JSON.parse(String(calls[0].values[11]))).toEqual(record);
+  });
+
+  it("upserts a resumable league-season checkpoint", async () => {
+    const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
+    const persistence = createPostgresBsdArchivePersistence({
+      async query(sql, values = []) { calls.push({ sql, values }); return {}; }
+    });
+    const checkpoint = {
+      ...createBsdArchiveCheckpoint({
+        leagueId: 4, seasonId: 2026, expectedFinishedCount: 5, pageSize: 2
+      }),
+      nextOffset: 2, completedPages: 1, processedEventIds: [77, 78]
+    };
+    await persistence.saveCheckpoint(checkpoint);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].sql).toContain("ON CONFLICT (source_id, league_id, season_id) DO UPDATE");
+    expect(calls[0].values.slice(1, 7)).toEqual([4, 2026, 5, 2, 2, 1]);
+    expect(JSON.parse(String(calls[0].values[7]))).toEqual([77, 78]);
+  });
+});
