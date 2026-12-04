@@ -37,6 +37,19 @@ describe("market mapping readiness audit", () => {
     expect(report.find((item) => item.bookmaker === "bilyoner")?.status).toBe("catalog_unverified");
   });
 
+  it("does not mark catalog evidence verified when its URL is not on the bookmaker's official domain", () => {
+    const invalidCatalog = catalog.map(market => ({
+      ...market,
+      evidence: [{ ...evidence, sourceUrl: "https://example.com/fake-iddaa-help" }],
+      selections: market.selections.map(selection => ({
+        ...selection,
+        evidence: [{ ...evidence, sourceUrl: "https://example.com/fake-iddaa-help" }],
+      })),
+    }));
+    const report = buildMarketMappingReadiness(invalidCatalog, [], ["iddaa"]);
+    expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
+  });
+
   it("reports absent operator mappings as missing", () => {
     const report = buildMarketMappingReadiness(catalog, [], ["iddaa"]);
     expect(report[0]).toMatchObject({
