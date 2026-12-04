@@ -57,8 +57,9 @@ describe("evidence-gated statistic provider adapter", () => {
   });
 
   it("blocks unverified mappings even when the payload contains plausible values", () => {
+    const { evidence: _evidence, ...mappingWithoutEvidence } = mapping;
     expect(normalizeStatProviderSnapshot(
-      { ...mapping, verification: "unverified", evidence: undefined },
+      { ...mappingWithoutEvidence, verification: "unverified" },
       context,
       payload
     )).toMatchObject({ status: "blocked", cause: "unverified_mapping" });
