@@ -70,7 +70,15 @@ export function runCentralDecisionEngine(
   const candidates = new Map<string, CentralDecisionCandidate>();
   const conflicts = new Set<string>();
 
+  const expectedBots: readonly ExpertBotId[] = [
+    "goals-and-result", "match-statistics", "player-performance",
+  ];
+
   for (const output of outputs) {
+    if (!OWNED_MARKETS[output.botId]) {
+      rejected.push({ botId: output.botId, reason: "unknown_bot_identity" });
+      continue;
+    }
     if (seenBots.has(output.botId)) {
       duplicateBots.add(output.botId);
       rejected.push({ botId: output.botId, reason: "duplicate_bot_output" });
@@ -112,6 +120,10 @@ export function runCentralDecisionEngine(
         evidenceIds: forecast.evidenceIds,
       });
     }
+  }
+
+  for (const botId of expectedBots) {
+    if (!seenBots.has(botId)) warnings.push(`${botId}:missing_bot_output`);
   }
 
   for (const key of conflicts) candidates.delete(key);
