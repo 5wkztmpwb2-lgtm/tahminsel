@@ -241,3 +241,16 @@ export function settleGoalkeeperSavesOverUnder(s:GoalkeeperSavesSnapshot,period:
  const value=period==="first_half"?s.firstHalf[team]:period==="second_half"?s.fullTime[team]-s.firstHalf[team]:s.fullTime[team];
  return settleEuropeanOverUnder(value,line,side);
 }
+
+
+export interface ThrowInCountSnapshot {metric:"throw_ins";firstHalf:number;fullTime:number}
+function validThrowInSnapshot(s:ThrowInCountSnapshot):boolean {
+ return s.metric==="throw_ins"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+}
+/** Throw-ins are counted separately from corners, fouls and free kicks. */
+export function settleThrowInsOverUnder(s:ThrowInCountSnapshot,period:"first_half"|"second_half"|"full_time",line:number,side:OverUnderSide):BinarySettlement {
+ if(!validThrowInSnapshot(s))return {status:"invalid",reason:"Invalid throw-in count snapshot"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown throw-in period"};
+ const value=period==="first_half"?s.firstHalf:period==="second_half"?s.fullTime-s.firstHalf:s.fullTime;
+ return settleEuropeanOverUnder(value,line,side);
+}
