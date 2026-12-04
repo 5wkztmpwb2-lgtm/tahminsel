@@ -53,6 +53,9 @@ export function buildMarketMappingReadiness(
       )
     : [];
   const conflicts = findConflictingRawLabels(safeMappings);
+  const marketIdCounts = new Map<string, number>();
+  for (const market of safeCatalog) marketIdCounts.set(market.id, (marketIdCounts.get(market.id) ?? 0) + 1);
+  const ambiguousMarketIds = new Set([...marketIdCounts].filter(([, count]) => count > 1).map(([id]) => id));
   const rows: MarketMappingReadiness[] = [];
 
   for (const bookmaker of safeBookmakers) {
@@ -74,7 +77,7 @@ export function buildMarketMappingReadiness(
       // Surface source-label conflicts even while catalog semantics remain unverified.
       if (conflictRows.length > 0) {
         status = "conflicted";
-      } else if (!catalogVerified) {
+      } else if (ambiguousMarketIds.has(market.id) || !catalogVerified) {
         status = "catalog_unverified";
       } else if (sourceRows.length === 0) {
         status = "missing";
