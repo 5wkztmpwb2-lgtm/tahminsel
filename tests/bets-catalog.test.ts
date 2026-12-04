@@ -9,10 +9,13 @@ describe("canonical betting vocabulary",()=>{
  });
  it("preserves four distinct first-half and second-half BTTS outcomes",()=>expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-second-half-btts-combination")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]));
  it("does not claim unverified markets are verified",()=>{for(const m of INITIAL_MARKET_CATALOG){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");}});
+ it("uses the six defined first-half result + BTTS outcomes without an unresolved duplicate",()=>{
+  expect(FIRST_HALF_RESULT_AND_BTTS.selections.map(x=>x.id)).toEqual(["1-yes","1-no","X-yes","X-no","2-yes","2-no"]);
+  expect(INITIAL_MARKET_CATALOG.some(x=>x.id==="first-half-team-goals-special")).toBe(false);
+ });
  it("does not fabricate +6 goals semantics or fixed market lines",()=>{
   const goalsRange=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-range");
   expect(goalsRange?.selections.map(x=>x.id)).toEqual(["0-1","2-3","4-5","6-plus"]);
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-team-goals-special")?.selections[0]?.id).toBe("unresolved");
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under")?.selections).toEqual([]);
  });
 });
