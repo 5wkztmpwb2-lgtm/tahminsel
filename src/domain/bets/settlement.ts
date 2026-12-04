@@ -10,6 +10,20 @@ function result(h:number,a:number):ResultCode{return h>a?"1":h<a?"2":"X";}
 
 /** Full-time result and double chance use regulation time plus referee-added time only. */
 /** First-half goals are settled from the half-time score only. */
+export function settleMatchResultAndTotalGoals(s:FootballScoreSnapshot,line:number):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const total=settleEuropeanOverUnder(s.fullTimeHome+s.fullTimeAway,line,"over");
+ if(total.status==="invalid")return {status:"invalid",reason:total.reason};
+ const resultCode=result(s.fullTimeHome,s.fullTimeAway);
+ return {status:"settled",winningSelectionId:resultCode+"-"+(total.outcome==="win"?"over":"under")};
+}
+export function settleTotalGoalsOverUnderAndBtts(s:FootballScoreSnapshot,line:number):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const total=settleEuropeanOverUnder(s.fullTimeHome+s.fullTimeAway,line,"over");
+ if(total.status==="invalid")return {status:"invalid",reason:total.reason};
+ const btts=s.fullTimeHome>0&&s.fullTimeAway>0;
+ return {status:"settled",winningSelectionId:(total.outcome==="win"?"over":"under")+"-"+(btts?"yes":"no")};
+}
 export function settleTotalGoalsRange(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  const total=s.fullTimeHome+s.fullTimeAway;
