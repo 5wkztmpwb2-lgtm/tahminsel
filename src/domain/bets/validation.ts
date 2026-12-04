@@ -1,4 +1,4 @@
-import type { CanonicalMarket, SourceMarketLabel } from "./types.js";
+import type { CanonicalMarket, CanonicalSelection, SourceMarketLabel } from "./types.js";
 
 export interface MappingValidation { ready: boolean; reason?: string }
 
