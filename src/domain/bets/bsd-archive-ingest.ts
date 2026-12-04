@@ -118,6 +118,8 @@ export async function ingestBsdArchivePage(
 
     archivedEvents.push({
       eventId,
+      leagueId: checkpoint.leagueId,
+      seasonId: checkpoint.seasonId,
       fetchedAt,
       event: detail,
       coverage: createBsdEventCoverageSnapshot(availability),
