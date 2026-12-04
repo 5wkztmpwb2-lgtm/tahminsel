@@ -74,6 +74,14 @@ export async function repairBsdArchiveSections(
       record.sections[section] = response.data;
       record.sectionFetchStatus[section] = { state: "fetched" };
       repairedSections += 1;
+      if (section === "stats" && record.sectionFetchStatus.shotmap?.state === "failed" &&
+          response.data && typeof response.data === "object" &&
+          (response.data as Record<string, unknown>).shotmap !== undefined &&
+          (response.data as Record<string, unknown>).shotmap !== null) {
+        record.sections.shotmap = (response.data as Record<string, unknown>).shotmap;
+        record.sectionFetchStatus.shotmap = { state: "fetched" };
+        repairedSections += 1;
+      }
       changed = true;
       if (remaining === 0) break;
     }
