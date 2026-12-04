@@ -92,9 +92,40 @@ describe("PostgreSQL BSD archive persistence", () => {
     });
     expect(checkpoint.nextOffset).toBe(0);
     expect(checkpoint.status).toBe("pending");
-    expect(statements).toHaveLength(2);
+    expect(statements).toHaveLength(3);
     expect(statements[0]).toContain("SELECT");
     expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoints");
+    expect(statements[1]).toContain("DO NOTHING");
+    expect(statements[2]).toContain("SELECT");
+  });
+
+  it("does not overwrite a checkpoint created by a concurrent worker", async () => {
+    let selectCount = 0;
+    const writes: string[] = [];
+    const persistence = createPostgresBsdArchivePersistence({
+      async query(sql) {
+        if (sql.includes("SELECT")) {
+          selectCount += 1;
+          if (selectCount === 1) return { rows: [] };
+          return { rows: [{
+            source_id: "bsd", league_id: 4, season_id: 2026,
+            expected_finished_count: 3, page_size: 2, next_offset: 2,
+            completed_pages: 1, processed_event_ids: [77, 78], status: "pending"
+          }] };
+        }
+        writes.push(sql);
+        return {};
+      }
+    });
+
+    const checkpoint = await loadOrCreateBsdArchiveCheckpoint(persistence, {
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 3, pageSize: 2
+    });
+    expect(checkpoint.nextOffset).toBe(2);
+    expect(checkpoint.processedEventIds).toEqual([77, 78]);
+    expect(writes).toHaveLength(1);
+    expect(writes[0]).toContain("ON CONFLICT (source_id, league_id, season_id) DO NOTHING");
+    expect(writes[0]).not.toContain("DO UPDATE");
   });
 
   it("commits a page and checkpoint inside one supplied database transaction", async () => {
