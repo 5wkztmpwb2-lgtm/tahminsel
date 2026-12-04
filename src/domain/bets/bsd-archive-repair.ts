@@ -8,7 +8,7 @@ export interface BsdArchiveRepairApi {
 export interface BsdArchiveRepairPersistence {
   listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
   upsertEvent(record: BsdArchivedEventRecord): Promise<void>;
-  runRepairExclusive?<T>(work: () => Promise<T>): Promise<T>;
+  runRepairExclusive?<T>(work: (lockedPersistence: BsdArchiveRepairPersistence) => Promise<T>): Promise<T>;
 }
 export interface BsdArchiveRepairOptions {
   limit?: number;
@@ -148,8 +148,8 @@ export async function repairBsdArchiveSections(
   options: BsdArchiveRepairOptions = {}
 ): Promise<BsdArchiveRepairResult> {
   if (persistence.runRepairExclusive) {
-    return persistence.runRepairExclusive(() =>
-      repairBsdArchiveSectionsUnlocked(api, persistence, options));
+    return persistence.runRepairExclusive(lockedPersistence =>
+      repairBsdArchiveSectionsUnlocked(api, lockedPersistence, options));
   }
   return repairBsdArchiveSectionsUnlocked(api, persistence, options);
 }
