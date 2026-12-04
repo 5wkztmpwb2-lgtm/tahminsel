@@ -4,7 +4,7 @@ export type MarketFamily =
   | "match_result" | "double_chance" | "half_time_full_time" | "half_result_and_btts"
   | "both_teams_to_score" | "goals" | "half_goals" | "other_score"
   | "corners" | "cards" | "offsides" | "shots" | "throw_ins" | "player"
-  | "fouls" | "passes" | "possession" | "goalkeeper_saves" | "var" | "goal_method" | "goal_time" | "odd_even" | "team_stats" | "team_goals" | "first_last_goal";
+  | "fouls" | "passes" | "possession" | "goalkeeper_saves" | "var" | "goal_method" | "goal_time" | "odd_even" | "team_stats" | "team_goals" | "first_last_goal" | "match_events" | "live_match";
 export interface RuleEvidence {
   bookmaker: Bookmaker; sourceUrl: string; checkedAt: string; sourceVersion?: string; notes?: string;
 }
