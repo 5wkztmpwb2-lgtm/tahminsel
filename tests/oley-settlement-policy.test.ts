@@ -5,8 +5,7 @@ const base={
  productScope:"confirmed_fixed_odds_iddaa" as const,
  scheduledMatchDate:"2026-12-04",
  matchCountryTimeZone:"Europe/Istanbul",
- evaluatedAt:"2026-12-06T00:00:00+03:00",
- marketFamily:"match_result" as const
+ evaluatedAt:"2026-12-06T00:00:00+03:00"
 };
 
 describe("Oley fixed-odds postponement and interruption policy",()=>{
@@ -26,12 +25,13 @@ describe("Oley fixed-odds postponement and interruption policy",()=>{
   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",evaluatedAt:"2026-12-05T12:00:00+03:00",selectionIrrevocablyDetermined:true}).status).toBe("settle_at_interruption");
   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",evaluatedAt:"2026-12-05T12:00:00+03:00",selectionIrrevocablyDetermined:false}).status).toBe("wait");
  });
- it("settles only match-result, double-chance and HFT families from a second-half interruption after expiry",()=>{
-  expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"second",marketFamily:"match_result"}).status).toBe("settle_at_interruption");
-  expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"second",marketFamily:"double_chance"}).status).toBe("settle_at_interruption");
-  expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"second",marketFamily:"half_time_full_time"}).status).toBe("settle_at_interruption");
-  expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"second",marketFamily:"goals"}).status).toBe("void_at_1_00");
-  expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"first",marketFamily:"match_result"}).status).toBe("void_at_1_00");
+ it("voids unresolved selections after the deadline regardless of whether interruption occurred in the first or second half",()=>{
+  for(const interruptionHalf of ["first","second"] as const) {
+   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf,selectionIrrevocablyDetermined:false}).status).toBe("void_at_1_00");
+  }
+ });
+ it("blocks unknown selection finality after the deadline instead of guessing",()=>{
+  expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted"}).status).toBe("blocked");
  });
  it("keeps restart-from-beginning, resumed and completed fixtures distinct",()=>{
   expect(decideOleyFixedOddsSettlement({...base,eventState:"restarted_from_beginning"}).status).toBe("settle_restarted_fixture_at_interruption_score");
