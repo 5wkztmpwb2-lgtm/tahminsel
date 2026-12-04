@@ -21,6 +21,29 @@ export function normalizeEuropeanHalfLine(raw:string|number):number|null {
  const line=typeof raw==="number"?raw:Number(raw.trim().replace(",", "."));
  return isEuropeanHalfLine(line)?line:null;
 }
+/** Parses source-provided integer or percentage thresholds without rounding or guessing. */
+export function normalizeDynamicThreshold(raw:string|number,policy:"integer_at_least"|"percentage_point"):number|null {
+ if(typeof raw==="number"){
+  if(!Number.isSafeInteger(raw))return null;
+  if(policy==="percentage_point" && (raw<0 || raw>100))return null;
+  return raw>=0?raw:null;
+ }
+ if(typeof raw!=="string" || raw.trim().length===0)return null;
+ const value=raw.trim().toLocaleLowerCase("tr-TR");
+ if(policy==="integer_at_least"){
+  const match=value.match(/^(?:en\\s+az\\s+)?(\\d+)(?:\\s*\\+|\\s+ve\\s+üzeri|\\s+üstü)?$/u);
+  if(!match?.[1])return null;
+  const parsed=Number(match[1]);
+  return Number.isSafeInteger(parsed)?parsed:null;
+ }
+ if(policy==="percentage_point"){
+  const match=value.match(/^(\\d{1,3})\\s*%?$/u);
+  if(!match?.[1])return null;
+  const parsed=Number(match[1]);
+  return Number.isInteger(parsed)&&parsed>=0&&parsed<=100?parsed:null;
+ }
+ return null;
+}
 /** Extracts exactly one half-point line from a source market label such as "2,5 Gol Alt/Üst". */
 export function extractEuropeanHalfLineFromMarketLabel(raw:string):number|null {
  if(typeof raw!=="string" || raw.trim().length===0)return null;
