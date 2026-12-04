@@ -15,6 +15,10 @@ describe("Nesine official UI reference mappings",()=>{
   expect(registry.resolve("nesine","Çifte Şans","1-2")).toMatchObject({status:"matched",marketId:"double-chance",selectionId:"12"});
   expect(registry.resolve("nesine","Çifte Şans","X-2")).toMatchObject({status:"matched",marketId:"double-chance",selectionId:"x2"});
  });
+ it("maps all official Nesine total-goal range outcomes",()=>{
+  const outcomes:readonly (readonly [string,string])[]=[["0-1","0-1"],["2-3","2-3"],["4-5","4-5"],["6+","6-plus"]];
+  for(const [raw,canonical] of outcomes) expect(registry.resolve("nesine","Toplam Gol",raw)).toMatchObject({status:"matched",marketId:"total-goals-range",selectionId:canonical});
+ });
  it("maps the exact Nesine 2.5-goal Alt/Üst labels with their separate line value",()=>{
   expect(registry.resolve("nesine","2,5 Gol","Alt",2.5)).toEqual({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
   expect(registry.resolve("nesine","2,5 Gol","Üst",2.5)).toEqual({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:2.5});
