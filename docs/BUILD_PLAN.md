@@ -23,6 +23,7 @@
 - [ ] Verify every market's raw feed labels separately for Nesine, İddaa, Bilyoner, Oley and Misli.
 - [x] Add a provider-neutral raw bookmaker snapshot capture boundary that preserves source event, timestamp, payload version, raw labels and odds; only exact verified mappings enter accepted output and all unknown/conflicted labels are quarantined.
 - [ ] Add exact operator-specific settlement evidence and void rules.
+- [x] Record the documented football postponement/interruption baseline for Nesine-hosted İddaa rules and Bilyoner, including the next-calendar-day (not rolling 24-hour) boundary and irrevocably-determined-selection exception; record Misli weekly-market voiding as a separate scoped rule. Oley and live settlement payload verification remain outstanding.
 - [ ] Add tests for cards, corners, offsides, shots, player participation, own goals, extra time, postponement and abandoned matches.
 - [ ] Do not release any mapping as production-verified until evidence-backed tests pass.
 
