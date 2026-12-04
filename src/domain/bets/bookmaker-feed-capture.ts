@@ -94,6 +94,12 @@ function validSourceUrl(value: unknown): value is string {
   } catch { return false; }
 }
 
+function sourceBookmakerMatches(value: string | undefined, bookmaker: Bookmaker): boolean {
+  if (value === undefined) return true;
+  const key = value.trim().toLowerCase();
+  return key === bookmaker;
+}
+
 function parseDecimalOdds(value: string | number): number | undefined {
   if (typeof value !== "string" && typeof value !== "number") return undefined;
   if (typeof value === "string" && !/^\d+(?:\.\d+)?$/.test(value.trim())) return undefined;
@@ -133,7 +139,10 @@ export function captureBookmakerSnapshot(
         return { status: "invalid_snapshot", reason: "A selection has an invalid name or odds value", accepted: [], quarantined: [] };
       }
 
-      const mapping = registry.resolve(snapshot.bookmaker, market.name, selection.name);
+      const sourceIdentityValid = sourceBookmakerMatches(market.sourceBookmakerKey, snapshot.bookmaker);
+      const mapping = sourceIdentityValid
+        ? registry.resolve(snapshot.bookmaker, market.name, selection.name)
+        : { status: "unknown" as const, reason: "Provider bookmaker key does not match the declared bookmaker" };
       const oddsDecimal = parseDecimalOdds(selection.odds);
       if (mapping.status !== "matched" || !mapping.marketId || !mapping.selectionId || oddsDecimal === undefined) {
         quarantined.push({
@@ -152,7 +161,7 @@ export function captureBookmakerSnapshot(
           ...(market.period !== undefined ? { period: market.period } : {}),
           ...(market.shape !== undefined ? { shape: market.shape } : {}),
           ...(market.line !== undefined ? { line: market.line } : {}),
-          reason: oddsDecimal === undefined ? "Odds must be a finite decimal price greater than 1" : mapping.reason ?? "No verified canonical mapping",
+          reason: !sourceIdentityValid ? "Provider bookmaker key does not match the declared bookmaker" : oddsDecimal === undefined ? "Odds must be a finite decimal price greater than 1" : mapping.reason ?? "No verified canonical mapping",
           mappingStatus: mapping.status
         });
         continue;
