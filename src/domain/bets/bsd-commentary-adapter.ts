@@ -45,7 +45,6 @@ const TYPES = new Set<BsdCommentaryType>([
   "yellow_card", "second_yellow_card", "red_card", "substitution", "var", "added_time",
   "shot_saved", "shot_missed", "shot_blocked", "shot_post", "corner", "offside"
 ]);
-const CARD_TYPES = new Set<BsdCommentaryType>(["yellow_card", "second_yellow_card", "red_card"]);
 
 function sameEvent(a: BsdCommentaryEvent, b: BsdCommentaryEvent): boolean {
   return a.id === b.id && a.type === b.type && a.side === b.side &&
@@ -55,9 +54,8 @@ function sameEvent(a: BsdCommentaryEvent, b: BsdCommentaryEvent): boolean {
 
 /**
  * Normalizes BSD commentary lines. Stable provider IDs are used for refresh de-duplication.
- * Corners are only counted when has_play_by_play is true; cards remain available without
- * play-by-play coverage. Rescinded cards remain in the event timeline but are excluded
- * from active card counts. Counts here are analysis counts, not bookmaker settlement.
+ * Corners are only counted when has_play_by_play is true. Commentary does not provide
+ * authoritative card settlement counts, so card counts remain unknown.
  */
 export function normalizeBsdCommentary(
   context: BsdCommentaryContext,
@@ -117,15 +115,14 @@ export function normalizeBsdCommentary(
 
   const events = [...eventsById.values()];
   const counts = {
-    corners: body.has_play_by_play ? { home: 0, away: 0 } : { home: null, away: null },
+    corners: body.has_play_by_play ? { home: 0 as number | null, away: 0 as number | null } : { home: null, away: null },
     cards: { home: null, away: null }
   };
   for (const event of events) {
-    if (event.side === null || event.rescinded) continue;
-    if (event.type === "corner" && body.has_play_by_play)
-      counts.corners[event.side] += 1;
+    if (event.side === null || event.rescinded || event.type !== "corner") continue;
+    const current = counts.corners[event.side];
+    if (current !== null) counts.corners[event.side] = current + 1;
   }
-
 
   return {
     status: "accepted",
