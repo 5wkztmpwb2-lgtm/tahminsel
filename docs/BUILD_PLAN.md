@@ -123,3 +123,11 @@
 - [x] Add European over/under player-stat settlement for first-half, second-half and full-time periods; secondary-only, incomplete, unknown, conflicted and invalid-line inputs fail closed. Tests and TypeScript checks passed in CI run `47375202405`.
 - [ ] Add event-level market-specific settlement definitions and official source evidence for player goals, cards, assists, passes, tackles, shots, saves and other supported player statistics.
 - [ ] Confirm every newly added player-market rule with focused tests and a green V2 quality workflow before treating the gate as complete.
+
+
+## Gate 3 — Expert engine contracts (2026-12-04)
+- [x] Define one versioned input contract shared by the goals/result, match-statistics and player-performance bots; inputs accept only selections whose market meaning has already been verified.
+- [x] Define a common per-market forecast output with explicit priced/insufficient-data/blocked states, probability bounds, confidence, source provenance and evidence references.
+- [x] Add fail-closed output validation for match identity, verified selection membership, duplicate forecasts, probability bounds and provenance requirements; focused tests added.
+- [ ] Verify the expert bot contract tests and TypeScript checks in the V2 quality workflow.
+- [ ] Implement the three specialist engines against this shared contract; do not allow them to reinterpret raw bookmaker labels independently.
