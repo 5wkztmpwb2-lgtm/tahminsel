@@ -22,7 +22,8 @@ connectionUrl.searchParams.delete("sslkey");
 const pool = new Pool({
   connectionString: connectionUrl.toString(),
   ssl: { ca, rejectUnauthorized: true },
-  max: 2,
+  // Keep one physical session so prepared statements cannot collide across clients.
+  max: 1,
   connectionTimeoutMillis: 15_000,
   idleTimeoutMillis: 10_000
 });
