@@ -19,7 +19,6 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"total-goals-over-under",family:"goals",labelTr:"Toplam Gol Alt/Üst (oran kaynağındaki çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"total-goals-range",family:"goals",labelTr:"Toplam Gol Sayısı (Aralığı)",verification:"unverified",selections:selections([["0-1","0–1 Gol"],["2-3","2–3 Gol"],["4-5","4–5 Gol"],["6-plus","6+ Gol"]])},
  {id:"first-half-goals-over-under",family:"half_goals",labelTr:"İlk Yarı Gol Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
- {id:"first-half-team-goals-special",family:"half_goals",labelTr:"İlk Yarı Gol Var 1 & 2 (kaynak etiketi ve kapsamı çözümlenecek)",verification:"unverified",selections:[binary("unresolved","Kaynak tanımı bekleniyor")]},
  {id:"second-half-goals-over-under",family:"half_goals",labelTr:"İkinci Yarı Gol Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"total-corners-over-under",family:"corners",labelTr:"Toplam Korner Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"first-half-corners-over-under",family:"corners",labelTr:"İlk Yarı Korner Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
