@@ -294,6 +294,37 @@ describe("goals and result bot", () => {
     });
   });
 
+  it("requires the model to cite evidence from both halves", () => {
+    const selection = {
+      marketId: "both-halves-btts", selectionId: "yes",
+      marketLabelTr: "Her iki yarı KG", selectionLabelTr: "Var",
+      semanticVersion: "1", period: "match" as const,
+    };
+    const observations = [
+      { ...baseInput.observations[0]!, period: "first_half" as const, evidenceId: "first-half" },
+      { ...baseInput.observations[0]!, period: "second_half" as const, evidenceId: "second-half" },
+    ];
+    const result = runGoalsAndResultBot({
+      ...baseInput, selections: [selection], observations,
+    }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: {
+        ...model,
+        supportedMarketIds: [selection.marketId],
+        predict: () => ({
+          probability: 0.52, confidence: "low",
+          rationaleCodes: ["one_half_only"],
+          evidenceIds: ["first-half"],
+        }),
+      },
+    });
+
+    expect(result.forecasts[0]).toMatchObject({
+      status: "blocked",
+      blockedReason: "both_halves_evidence_not_cited",
+    });
+  });
+
   it("ignores markets owned by other specialist bots", () => {
     const result = runGoalsAndResultBot(baseInput, {
       generatedAt: "2026-12-04T12:00:00.000Z",
