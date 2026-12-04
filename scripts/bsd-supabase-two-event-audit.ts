@@ -38,8 +38,7 @@ try {
 
   const result = await pool.query(
     `SELECT source_event_id, match_status, present_sections, coverage,
-       raw_record->'sectionFetchStatus' AS section_fetch_status,
-       jsonb_object_keys(raw_record->'sections') AS section_key
+       raw_record->'sectionFetchStatus' AS section_fetch_status
      FROM bsd_archive_events
      WHERE source_id = 'bsd' AND league_id = $1 AND season_id = $2
        AND source_event_id = ANY($3::bigint[])
