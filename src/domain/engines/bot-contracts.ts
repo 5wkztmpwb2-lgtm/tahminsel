@@ -41,6 +41,8 @@ export interface MeaningVerifiedSelection {
   selectionLabelTr: string;
   semanticVersion: string;
   period: ObservationPeriod;
+  /** Required for player markets; identifies the exact player whose line is being priced. */
+  playerSubjectId?: string;
 }
 
 export interface ExpertDataObservation {
