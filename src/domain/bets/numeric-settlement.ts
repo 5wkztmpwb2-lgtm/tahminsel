@@ -306,10 +306,30 @@ export function calculateGoalMethodCount(events:readonly GoalMethodEvent[],metho
 }
 
 
-export function settlePenaltyOccurs(events:readonly GoalMethodEvent[]):{status:"settled";winningSelectionId:"yes"|"no"}|{status:"invalid";reason:string} {
- const count=calculateGoalMethodCount(events,"penalty","full_time");
- if(!Number.isFinite(count))return {status:"invalid",reason:"Invalid or incomplete goal-method events"};
- return {status:"settled",winningSelectionId:count>0?"yes":"no"};
+export interface PenaltyAwardEvent {
+ id:string;
+ period:"first_half"|"second_half";
+ awarded:boolean;
+ occurredDuringMarketPeriod:boolean;
+ afterFinalWhistle:boolean;
+}
+function validPenaltyAwardEvents(events:readonly PenaltyAwardEvent[]):boolean {
+ if(!Array.isArray(events))return false;
+ const ids=new Set<string>();
+ return events.every(event=>{
+  if(!event||typeof event!=="object"||typeof event.id!=="string"||event.id.length===0||ids.has(event.id)||
+   !(event.period==="first_half"||event.period==="second_half")||
+   typeof event.awarded!=="boolean"||typeof event.occurredDuringMarketPeriod!=="boolean"||
+   typeof event.afterFinalWhistle!=="boolean")return false;
+  ids.add(event.id);
+  return true;
+ });
+}
+/** A penalty counts when awarded, whether scored or missed; a goal-method record alone is insufficient. */
+export function settlePenaltyOccurs(events:readonly PenaltyAwardEvent[]):{status:"settled";winningSelectionId:"yes"|"no"}|{status:"invalid";reason:string} {
+ if(!validPenaltyAwardEvents(events))return {status:"invalid",reason:"Invalid or incomplete penalty-award events"};
+ const occurred=events.some(event=>event.awarded&&event.occurredDuringMarketPeriod&&!event.afterFinalWhistle);
+ return {status:"settled",winningSelectionId:occurred?"yes":"no"};
 }
 export type OddEvenSide="odd"|"even";
 export type OddEvenPeriod="first_half"|"second_half"|"full_time";
