@@ -15,6 +15,7 @@ export type VerifiedCardSettlement =
       reason: string;
       cause: "unknown" | "conflicted" | "invalid";
       sourceIds?: string[];
+      outcome?: never;
     };
 
 /** Card-count markets settle from reconciled card events; card points remain a separate policy-based market. */
