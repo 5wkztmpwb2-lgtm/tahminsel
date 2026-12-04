@@ -210,4 +210,46 @@ describe("central decision engine", () => {
     expect(result).not.toHaveProperty("coupon");
     expect(result).not.toHaveProperty("expectedValue");
   });
+
+  it("marks each omitted specialist output explicitly and keeps the result partial", () => {
+    const result = runCentralDecisionEngine(input, [
+      output("goals-and-result", "match-result", "1"),
+      output("match-statistics", "total-corners-over-under", "over:8.5"),
+    ]);
+    expect(result.status).toBe("partial");
+    expect(result.candidates).toHaveLength(2);
+    expect(result.warnings).toContain("player-performance:missing_bot_output");
+  });
+
+  it("does not retain candidates from a bot duplicated later in the batch", () => {
+    const goalOutput = output("goals-and-result", "match-result", "1");
+    const result = runCentralDecisionEngine(input, [
+      goalOutput,
+      output("match-statistics", "total-corners-over-under", "over:8.5"),
+      goalOutput,
+    ]);
+    expect(result.candidates.some((candidate) => candidate.marketId === "match-result")).toBe(false);
+    expect(result.status).toBe("partial");
+  });
+
+  it("keeps partial and empty specialist responses from producing a ready result", () => {
+    const partial = {
+      ...output("goals-and-result", "match-result", "1"),
+      status: "partial" as const,
+    };
+    const empty = {
+      ...output("match-statistics", "total-corners-over-under", "over:8.5"),
+      forecasts: [],
+    };
+    const result = runCentralDecisionEngine(input, [
+      partial,
+      empty,
+      output("player-performance", "player-goals", "p1"),
+    ]);
+    expect(result.status).toBe("partial");
+    expect(result.warnings).toContain("goals-and-result:partial_output");
+    expect(result.warnings).toContain("match-statistics:empty_forecast_set");
+    expect(result.candidates).toHaveLength(2);
+  });
+
 });
