@@ -35,16 +35,26 @@ export function settleSecondHalfCornersOverUnder(s:CornerCountSnapshot,line:numb
 export type CardEventType="yellow"|"direct_red"|"second_yellow_red";
 export interface CardEvent {id:string;type:CardEventType;isPlayingParticipant:boolean;occurredDuringMarketPeriod:boolean;afterFinalWhistle:boolean}
 export interface CardPointPolicy {yellow:number;directRed:number;secondYellowRed:number}
-/** Card points are policy-injected because operator scoring rules can differ. */
-export function calculateCardPoints(events:readonly CardEvent[],policy:CardPointPolicy):number {
+function eligibleCardEvents(events:readonly CardEvent[]):CardEvent[] {
  const ids=new Set<string>();
- let points=0;
- for(const event of events){
-  if(ids.has(event.id)||!event.isPlayingParticipant||!event.occurredDuringMarketPeriod||event.afterFinalWhistle)continue;
+ return events.filter(event=>{
+  if(!event.id||ids.has(event.id)||!event.isPlayingParticipant||!event.occurredDuringMarketPeriod||event.afterFinalWhistle)return false;
   ids.add(event.id);
-  points+=event.type==="yellow"?policy.yellow:event.type==="direct_red"?policy.directRed:policy.secondYellowRed;
- }
- return points;
+  return true;
+ });
+}
+/** Counts distinct eligible card events; it does not convert cards into points. */
+export function calculateCardCount(events:readonly CardEvent[]):number {
+ return eligibleCardEvents(events).length;
+}
+/** Card points are policy-injected because operator scoring rules can differ. */
+export function isValidCardPointPolicy(policy:CardPointPolicy):boolean {
+ return [policy.yellow,policy.directRed,policy.secondYellowRed].every(value=>Number.isFinite(value)&&value>=0);
+}
+/** Returns NaN for an invalid operator policy so callers can fail closed. */
+export function calculateCardPoints(events:readonly CardEvent[],policy:CardPointPolicy):number {
+ if(!isValidCardPointPolicy(policy))return Number.NaN;
+ return eligibleCardEvents(events).reduce((sum,event)=>sum+(event.type==="yellow"?policy.yellow:event.type==="direct_red"?policy.directRed:policy.secondYellowRed),0);
 }
 
 export function settleTotalGoalsRange(homeGoals:number,awayGoals:number):{status:"settled";winningSelectionId:string}|{status:"invalid";reason:string} {
