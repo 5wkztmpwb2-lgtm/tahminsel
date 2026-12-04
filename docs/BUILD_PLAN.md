@@ -37,7 +37,9 @@
 - [x] Per-invocation hard API request budget reserves the worst-case endpoint count; no request is sent beyond the cap.
 - [x] Parse BSD RateLimit remaining-request metadata and stop archive ingestion/pagination before another call when the server reports zero daily quota.
 - [x] Add PostgreSQL-backed shared quota reservations and provider-header reconciliation across workers.
-- [x] Failed page/section requests leave the archive checkpoint unchanged; reruns resume from the same offset without blind automatic retries.
+- [x] Mandatory event/availability failures, quota exhaustion and HTTP 429 leave the archive checkpoint unchanged; no blind automatic retries.
+- [x] Optional section failures are isolated and persisted as explicit `failed` status while successful sections and the page checkpoint commit.
+- [ ] Add a scheduled repair worker that reloads archived events with failed sections and retries only those sections under the shared quota guard.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
 - [x] Concurrent checkpoint initialization uses insert-if-absent and reloads the authoritative row.
