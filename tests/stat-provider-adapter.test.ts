@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import {
+  normalizeStatProviderSnapshot,
+  type StatProviderMapping
+} from "../src/domain/bets/stat-provider-adapter.js";
+
+const mapping: StatProviderMapping = {
+  providerId: "sofascore",
+  metric: "corners",
+  definitionId: "sofascore-corners-v1",
+  authority: "secondary",
+  verification: "verified",
+  fields: {
+    firstHalf: "statistics.corners.firstHalf",
+    fullTime: "statistics.corners.total"
+  },
+  evidence: {
+    sourceUrl: "https://example.invalid/provider-schema",
+    checkedAt: "2026-12-04T12:00:00Z",
+    schemaVersion: "fixture-schema-1"
+  }
+};
+
+const context = {
+  sourceId: "sofascore-match-statistics",
+  matchId: "match-88",
+  fetchedAt: "2026-12-04T12:05:00Z",
+  completeness: "complete" as const
+};
+
+const payload = {
+  statistics: {
+    corners: {
+      firstHalf: 4,
+      total: 9
+    }
+  }
+};
+
+describe("evidence-gated statistic provider adapter", () => {
+  it("normalizes a documented metric mapping without changing its source identity", () => {
+    expect(normalizeStatProviderSnapshot(mapping, context, payload)).toEqual({
+      status: "accepted",
+      feed: {
+        sourceId: "sofascore-match-statistics",
+        matchId: "match-88",
+        authority: "secondary",
+        completeness: "complete",
+        fetchedAt: "2026-12-04T12:05:00Z",
+        metric: "corners",
+        definitionId: "sofascore-corners-v1",
+        unit: "count",
+        firstHalf: 4,
+        fullTime: 9
+      }
+    });
+  });
+
+  it("blocks unverified mappings even when the payload contains plausible values", () => {
+    expect(normalizeStatProviderSnapshot(
+      { ...mapping, verification: "unverified", evidence: undefined },
+      context,
+      payload
+    )).toMatchObject({ status: "blocked", cause: "unverified_mapping" });
+  });
+
+  it("requires checked HTTPS evidence and a schema version", () => {
+    expect(normalizeStatProviderSnapshot({
+      ...mapping,
+      evidence: { ...mapping.evidence!, sourceUrl: "http://example.invalid/schema" }
+    }, context, payload)).toMatchObject({ status: "blocked", cause: "unverified_mapping" });
+    expect(normalizeStatProviderSnapshot({
+      ...mapping,
+      evidence: { ...mapping.evidence!, schemaVersion: "" }
+    }, context, payload)).toMatchObject({ status: "blocked", cause: "unverified_mapping" });
+  });
+
+  it("does not coerce numeric strings or accept missing fields", () => {
+    expect(normalizeStatProviderSnapshot(mapping, context, {
+      statistics: { corners: { firstHalf: "4", total: 9 } }
+    })).toMatchObject({ status: "blocked", cause: "invalid_payload" });
+    expect(normalizeStatProviderSnapshot(mapping, context, {
+      statistics: { corners: { firstHalf: 4 } }
+    })).toMatchObject({ status: "blocked", cause: "invalid_payload" });
+  });
+
+  it("rejects inconsistent period totals and malformed field paths", () => {
+    expect(normalizeStatProviderSnapshot(mapping, context, {
+      statistics: { corners: { firstHalf: 5, total: 4 } }
+    })).toMatchObject({ status: "blocked", cause: "invalid_payload" });
+    expect(normalizeStatProviderSnapshot({
+      ...mapping,
+      fields: { firstHalf: "statistics..corners", fullTime: "statistics.corners.total" }
+    }, context, payload)).toMatchObject({ status: "blocked", cause: "invalid_mapping" });
+  });
+
+  it("keeps shots and shots on target as distinct metric definitions", () => {
+    const shots = {
+      ...mapping,
+      metric: "shots" as const,
+      definitionId: "sofascore-shots-v1"
+    };
+    const onTarget = {
+      ...mapping,
+      metric: "shots_on_target" as const,
+      definitionId: "sofascore-shots-on-target-v1"
+    };
+    expect(normalizeStatProviderSnapshot(shots, context, payload)).toMatchObject({
+      status: "accepted",
+      feed: { metric: "shots", definitionId: "sofascore-shots-v1" }
+    });
+    expect(normalizeStatProviderSnapshot(onTarget, context, payload)).toMatchObject({
+      status: "accepted",
+      feed: { metric: "shots_on_target", definitionId: "sofascore-shots-on-target-v1" }
+    });
+  });
+});
