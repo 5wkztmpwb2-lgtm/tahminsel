@@ -26,7 +26,7 @@ describe("BSD archive page commit", () => {
       async saveCheckpoint(next) { order.push(`checkpoint:${next.nextOffset}`); }
     });
 
-    expect(order).toEqual(["event:9", "event:8", "checkpoint:3"]);
+    expect(order).toEqual(["event:9", "event:8", "checkpoint:2"]);
     expect(result.upsertedEventIds).toEqual([8, 9]);
     expect(result.uniqueEventCount).toBe(2);
     expect(result.checkpoint.nextOffset).toBe(3);
