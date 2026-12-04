@@ -11,6 +11,27 @@ export function settleEuropeanOverUnder(actual:number,line:number,side:OverUnder
  return {status:"settled",outcome:win?"win":"loss"};
 }
 
+
+export interface CornerCountSnapshot {firstHalf:number;fullTime:number}
+function validCornerSnapshot(s:CornerCountSnapshot):boolean {
+ return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+}
+/** Full-time corner markets use the match's complete corner count. */
+export function settleFullTimeCornersOverUnder(s:CornerCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(!validCornerSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent corner-count snapshot"};
+ return settleEuropeanOverUnder(s.fullTime,line,side);
+}
+/** First-half corner markets use only corners recorded before half-time. */
+export function settleFirstHalfCornersOverUnder(s:CornerCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(!validCornerSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent corner-count snapshot"};
+ return settleEuropeanOverUnder(s.firstHalf,line,side);
+}
+/** Second-half corners are the full-time count minus the first-half count. */
+export function settleSecondHalfCornersOverUnder(s:CornerCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(!validCornerSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent corner-count snapshot"};
+ return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
+}
+
 export type CardEventType="yellow"|"direct_red"|"second_yellow_red";
 export interface CardEvent {id:string;type:CardEventType;isPlayingParticipant:boolean;occurredDuringMarketPeriod:boolean;afterFinalWhistle:boolean}
 export interface CardPointPolicy {yellow:number;directRed:number;secondYellowRed:number}
