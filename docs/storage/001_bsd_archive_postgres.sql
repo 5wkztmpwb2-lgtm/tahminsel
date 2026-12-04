@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS bsd_archive_events (
   CONSTRAINT bsd_archive_events_source_event_unique UNIQUE (source_id, source_event_id)
 );
 
+CREATE INDEX IF NOT EXISTS bsd_archive_events_league_season_idx
+  ON bsd_archive_events (league_id, season_id, source_event_id);
+
 CREATE INDEX IF NOT EXISTS bsd_archive_events_fetched_at_idx
   ON bsd_archive_events (fetched_at DESC);
 
