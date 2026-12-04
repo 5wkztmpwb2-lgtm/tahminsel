@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildMarketMappingReadiness } from "../src/domain/bets/mapping-readiness.js";
-import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/types.js";
+import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/types.js";
 
 const evidence = {
   bookmaker: "iddaa" as const,
