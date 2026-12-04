@@ -17,10 +17,10 @@ export interface PlayerMarketEligibilityInput {
  marketKind:PlayerMarketKind;
  matchState:PlayerMatchState;
  participation:PlayerParticipation;
- /** True only when the official event chronology confirms this player entered after the first goal. */
- enteredAfterFirstGoal?:boolean;
- /** True only when the official event chronology confirms this player was substituted off before the final goal. */
- substitutedOffBeforeLastGoal?:boolean;
+ /** Official event feed: whether this player was on the field when the first goal was scored. */
+ participatedAtFirstGoal?:boolean;
+ /** Official event feed: whether this player was on the field when the final goal was scored. */
+ onFieldAtLastGoal?:boolean;
 }
 
 /**
@@ -37,6 +37,9 @@ export function decidePlayerMarketEligibility(input:PlayerMarketEligibilityInput
  }
  if(input.phase==="pre_match") {
   if(input.matchState==="completed") return {status:"blocked",reason:"A pre-match selection cannot be newly assessed after completion"};
+  if(input.marketKind==="first_goal_scorer"||input.marketKind==="last_goal_scorer") {
+   return {status:"pending",reason:"First/last-goal player markets use event-specific participation conditions, not a blanket starting-XI rule"};
+  }
   if(input.participation==="starting_lineup") return {status:"eligible",reason:"The player was confirmed in the starting XI for a pre-match player market"};
   if(input.participation==="substitute_played"||input.participation==="not_appeared") {
    return {status:"void_at_1_00",reason:"Published pre-match player-market terms require the selected player to start in the first XI"};
@@ -48,22 +51,23 @@ export function decidePlayerMarketEligibility(input:PlayerMarketEligibilityInput
  }
  if(input.matchState==="in_progress") {
   if(input.participation==="starting_lineup"||input.participation==="substitute_played") {
-   if(input.marketKind==="first_goal_scorer"&&input.enteredAfterFirstGoal===true) {
-    return {status:"void_at_1_00",reason:"The player entered after the first goal had already been scored"};
-   }
    return {status:"eligible",reason:"The player has participated in the live match; live player-market rules do not require a starting-XI place"};
   }
   if(input.participation==="unknown") return {status:"blocked",reason:"Player participation is unknown; do not infer live-market eligibility"};
   return {status:"pending",reason:"The match is live and the selected player has not appeared yet; wait for participation or full-time"};
  }
  if(input.participation==="starting_lineup"||input.participation==="substitute_played") {
-  if(input.marketKind==="first_goal_scorer"&&input.enteredAfterFirstGoal===true) {
-   return {status:"void_at_1_00",reason:"The player entered after the first goal had already been scored"};
+  if(input.marketKind==="first_goal_scorer") {
+   if(input.participatedAtFirstGoal===true) return {status:"eligible",reason:"The player was on the field when the first goal was scored"};
+   if(input.participatedAtFirstGoal===false) return {status:"void_at_1_00",reason:"The player was not on the field when the first goal was scored"};
+   return {status:"blocked",reason:"Official first-goal and substitution chronology is required"};
   }
-  if(input.marketKind==="last_goal_scorer"&&input.substitutedOffBeforeLastGoal===true) {
-   return {status:"void_at_1_00",reason:"The player left the field before the final goal was scored"};
+  if(input.marketKind==="last_goal_scorer") {
+   if(input.onFieldAtLastGoal===true) return {status:"eligible",reason:"The player was on the field when the final goal was scored"};
+   if(input.onFieldAtLastGoal===false) return {status:"void_at_1_00",reason:"The player was not on the field when the final goal was scored"};
+   return {status:"blocked",reason:"Official final-goal and substitution chronology is required"};
   }
-  return {status:"eligible",reason:"The player participated and no documented first/last-goal invalidation condition was established"};
+  return {status:"eligible",reason:"The player participated and no documented invalidation condition was established"};
  }
  if(input.participation==="not_appeared") {
   return {status:"void_at_1_00",reason:"The selected player did not participate in the completed match"};
