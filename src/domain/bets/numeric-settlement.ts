@@ -12,9 +12,9 @@ export function settleEuropeanOverUnder(actual:number,line:number,side:OverUnder
 }
 
 
-export interface CornerCountSnapshot {firstHalf:number;fullTime:number}
+export interface CornerCountSnapshot {metric:"corners";firstHalf:number;fullTime:number}
 function validCornerSnapshot(s:CornerCountSnapshot):boolean {
- return !!s&&typeof s==="object"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+ return !!s&&typeof s==="object"&&s.metric==="corners"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
 }
 /** Full-time corner markets use the match's complete corner count. */
 export function settleFullTimeCornersOverUnder(s:CornerCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
