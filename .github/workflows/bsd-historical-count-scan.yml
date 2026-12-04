@@ -1,0 +1,155 @@
+name: BSD historical season match counts
+on:
+  push:
+    branches:
+      - v2-clean-start
+    paths:
+      - .github/workflows/bsd-historical-count-scan.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Count finished matches for every discovered league season
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFile, appendFile } from "node:fs/promises";
+
+          const token = process.env.BSD_API_KEY?.trim();
+          if (!token) throw new Error("BSD_API_KEY secret is missing or empty.");
+          const base = new URL("https://sports.bzzoiro.com/api/v2/");
+          const headers = { Authorization: `Token ${token}`, Accept: "application/json" };
+
+          async function get(path) {
+            const url = new URL(path, base);
+            if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) {
+              throw new Error("Refusing an out-of-scope BSD URL.");
+            }
+            const response = await fetch(url, { method: "GET", headers });
+            const payload = await response.json().catch(() => null);
+            if (!response.ok) {
+              const error = new Error(`BSD HTTP ${response.status} for ${url.pathname}`);
+              error.status = response.status;
+              throw error;
+            }
+            return { payload, remaining: response.headers.get("RateLimit-Remaining") };
+          }
+
+          const catalogue = await get("leagues/?limit=200&offset=0");
+          if (!catalogue.payload || !Array.isArray(catalogue.payload.results)) {
+            throw new Error("BSD league catalogue response is invalid.");
+          }
+
+          const seasonsToScan = [];
+          for (const league of catalogue.payload.results) {
+            const leagueId = Number(league.id);
+            if (!Number.isSafeInteger(leagueId) || leagueId <= 0) continue;
+            await new Promise((resolve) => setTimeout(resolve, 120));
+            const seasonResponse = await get(`leagues/${leagueId}/seasons/`);
+            const p = seasonResponse.payload;
+            const seasons = Array.isArray(p) ? p
+              : Array.isArray(p?.results) ? p.results
+              : Array.isArray(p?.seasons) ? p.seasons
+              : p && Number.isSafeInteger(Number(p.id)) ? [p] : null;
+            if (!seasons) throw new Error(`Season catalogue shape changed for league ${leagueId}.`);
+            for (const season of seasons) {
+              const seasonId = Number(season.id);
+              if (Number.isSafeInteger(seasonId) && seasonId > 0) {
+                seasonsToScan.push({
+                  league_id: leagueId,
+                  league_name: league.name ?? null,
+                  country: league.country ?? null,
+                  season_id: seasonId,
+                  season_name: season.name ?? null,
+                  season_year: season.year ?? null
+                });
+              }
+            }
+          }
+
+          const results = new Array(seasonsToScan.length);
+          let cursor = 0;
+          const concurrency = 5;
+          async function worker() {
+            while (true) {
+              const index = cursor++;
+              if (index >= seasonsToScan.length) return;
+              const item = seasonsToScan[index];
+              try {
+                await new Promise((resolve) => setTimeout(resolve, 350));
+                const path = `events/?league_id=${item.league_id}&season_id=${item.season_id}&status=finished&limit=1&offset=0`;
+                const response = await get(path);
+                const payload = response.payload;
+                if (!payload || !Number.isSafeInteger(payload.count) || !Array.isArray(payload.results)) {
+                  results[index] = { ...item, status: "unknown-response", finished_match_count: null };
+                } else {
+                  results[index] = {
+                    ...item,
+                    status: "ok",
+                    finished_match_count: payload.count,
+                    sample_event_returned: payload.results.length > 0
+                  };
+                }
+              } catch (error) {
+                results[index] = {
+                  ...item,
+                  status: error.status === 404 ? "not-found" : "request-error",
+                  http_status: error.status ?? null,
+                  finished_match_count: null
+                };
+              }
+            }
+          }
+
+          await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+          const successful = results.filter((x) => x.status === "ok");
+          const totalFinished = successful.reduce((sum, x) => sum + x.finished_match_count, 0);
+          const report = {
+            source: "BSD Football API v2",
+            query_status: "finished",
+            league_count: catalogue.payload.count ?? catalogue.payload.results.length,
+            season_count_scanned: results.length,
+            successful_season_counts: successful.length,
+            seasons_with_finished_matches: successful.filter((x) => x.finished_match_count > 0).length,
+            seasons_with_zero_finished_matches: successful.filter((x) => x.finished_match_count === 0).length,
+            failed_or_unknown_seasons: results.length - successful.length,
+            total_finished_match_records_across_seasons: totalFinished,
+            note: "Counts are per league-season. They are not deduplicated across overlapping competitions or seasons.",
+            seasons: results
+          };
+
+          await writeFile("bsd-historical-match-counts.json", JSON.stringify(report, null, 2));
+          const lines = [
+            "## BSD historical match-count scan",
+            "",
+            `- Leagues read: **${report.league_count}**`,
+            `- Seasons scanned: **${report.season_count_scanned}**`,
+            `- Successful counts: **${report.successful_season_counts}**`,
+            `- Seasons with finished matches: **${report.seasons_with_finished_matches}**`,
+            `- Seasons with zero finished matches: **${report.seasons_with_zero_finished_matches}**`,
+            `- Failed / unknown: **${report.failed_or_unknown_seasons}**`,
+            `- Finished match records (season totals): **${totalFinished}**`,
+            "",
+            "| Country | League | Season | Finished matches | Status |",
+            "|---|---|---|---:|---|",
+            ...results.map((x) => `| ${x.country ?? "—"} | ${x.league_name ?? x.league_id} | ${x.season_name ?? x.season_id} | ${x.finished_match_count ?? "—"} | ${x.status} |`),
+            "",
+            "Counts are metadata-only; no historical event details or odds were downloaded.",
+            "Overlapping league/season totals may contain the same event more than once."
+          ];
+          await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          console.log("BSD historical match-count scan completed.");
+          NODE
+      - name: Save historical count report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsd-historical-match-counts
+          path: bsd-historical-match-counts.json
+          if-no-files-found: error
+          retention-days: 30
