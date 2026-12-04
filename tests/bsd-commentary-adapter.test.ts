@@ -29,13 +29,13 @@ const payload = {
 };
 
 describe("BSD commentary adapter", () => {
-  it("normalizes card and corner events and excludes rescinded cards from active counts", () => {
+  it("normalizes commentary events and leaves card counts to the incidents feed", () => {
     const result = normalizeBsdCommentary(context, payload);
     expect(result.status).toBe("accepted");
     if (result.status !== "accepted") return;
     expect(result.feed.counts).toEqual({
       corners: { home: 1, away: 1 },
-      cards: { home: 1, away: 1 }
+      cards: { home: null, away: null }
     });
     expect(result.feed.events).toHaveLength(6);
     expect(result.feed.events.find(event => event.id === "card-2")?.rescinded).toBe(true);
@@ -49,11 +49,11 @@ describe("BSD commentary adapter", () => {
     expect(result.status).toBe("accepted");
     if (result.status !== "accepted") return;
     expect(result.feed.counts.corners).toEqual({ home: 0, away: 0 });
-    expect(result.feed.counts.cards).toEqual({ home: 1, away: 1 });
+    expect(result.feed.counts.cards).toEqual({ home: null, away: null });
     expect(result.feed.hasPlayByPlay).toBe(false);
   });
 
-  it("keeps card counts unknown when rescinded metadata is not supplied", () => {
+  it("keeps card counts unknown regardless of commentary card metadata", () => {
     const rows = payload.commentary.map(({ rescinded, ...row }) => row);
     const result = normalizeBsdCommentary(context, { ...payload, commentary: rows });
     expect(result.status).toBe("accepted");
