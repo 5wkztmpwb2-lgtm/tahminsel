@@ -47,6 +47,17 @@ export function settleFirstHalfExactOrOther(s:FootballScoreSnapshot,listed:Reado
  const exact=`${s.halfTimeHome}-${s.halfTimeAway}`;
  return {status:"settled",winningSelectionId:s.halfTimeHome>=3||s.halfTimeAway>=3||!listed.has(exact)?"other":exact};
 }
+/** Each team must score at least once in each half for its own selection to win. */
+export function settleHomeTeamScoresBothHalves(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const homeSecondHalf=s.fullTimeHome-s.halfTimeHome;
+ return {status:"settled",winningSelectionId:s.halfTimeHome>0&&homeSecondHalf>0?"yes":"no"};
+}
+export function settleAwayTeamScoresBothHalves(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const awaySecondHalf=s.fullTimeAway-s.halfTimeAway;
+ return {status:"settled",winningSelectionId:s.halfTimeAway>0&&awaySecondHalf>0?"yes":"no"};
+}
 export function settleBothTeamsScoreInBothHalves(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  const first=s.halfTimeHome>0&&s.halfTimeAway>0;
