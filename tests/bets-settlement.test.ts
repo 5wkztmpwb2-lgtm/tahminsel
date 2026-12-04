@@ -133,8 +133,8 @@ describe("score-based settlement outcomes",()=>{
  });
  it("settles all official total-goals range buckets",()=>{
   const cases:readonly [number,string][]=[[0,"0-1"],[1,"0-1"],[2,"2-3"],[3,"2-3"],[4,"4-5"],[5,"4-5"],[6,"6-plus"],[9,"6-plus"]];
-  for(const [total,expected] of cases) expect(settleTotalGoalsRange({halfTimeHome:0,halfTimeAway:0,fullTimeHome:total,fullTimeAway:0})).toEqual({status:"settled",winningSelectionId:expected});
-  expect(settleTotalGoalsRange(null as never).status).toBe("invalid");
+  for(const [total,expected] of cases) expect(settleTotalGoalsRange(total,0)).toEqual({status:"settled",winningSelectionId:expected});
+  expect(settleTotalGoalsRange(-1,0).status).toBe("invalid");
  });
  it("settles full-time total goals from the final score using European half lines",()=>{
   const score={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
