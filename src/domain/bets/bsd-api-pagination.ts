@@ -61,9 +61,10 @@ export async function fetchBsdCollectionPages<T>(
     const requestUrl = new URL(endpoint, "https://bsd.invalid");
     requestUrl.searchParams.set("limit", String(pageSize));
     requestUrl.searchParams.set("offset", String(nextOffset));
-    const path = `${requestUrl.pathname}${requestUrl.search}`;
-    const response = await client.get<BsdPagedResponse<T>>(path);
-    const page = response.data;
+    const requestPath: string = `${requestUrl.pathname}${requestUrl.search}`;
+    const response: { data: BsdPagedResponse<T>; rateLimit: string | null; rateLimitPolicy: string | null } =
+      await client.get<BsdPagedResponse<T>>(requestPath);
+    const page: BsdPagedResponse<T> = response.data;
     if (!page || !Number.isSafeInteger(page.count) || page.count < 0 || !Array.isArray(page.results)) {
       throw new Error("BSD list response must contain a valid count and results array");
     }
@@ -77,7 +78,7 @@ export async function fetchBsdCollectionPages<T>(
     lastRateLimit = response.rateLimit;
     rateLimitPolicy = response.rateLimitPolicy;
 
-    const candidate = nextOffset + page.results.length;
+    const candidate: number = nextOffset + page.results.length;
     if (page.results.length === 0 && candidate < totalCount) {
       throw new Error("BSD returned an empty page before the reported collection end");
     }
