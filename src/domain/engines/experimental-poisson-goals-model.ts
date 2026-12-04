@@ -114,11 +114,11 @@ function calculateProbability(
   let probability = 0;
 
   if (marketId === "match-result") {
-    if (selectionId !== "1" && selectionId !== "0" && selectionId !== "2") return null;
+    if (selectionId !== "1" && selectionId !== "X" && selectionId !== "2") return null;
     for (let h = 0; h <= MAX_GOALS; h += 1) {
       for (let a = 0; a <= MAX_GOALS; a += 1) {
         if ((selectionId === "1" && h > a) ||
-            (selectionId === "0" && h === a) ||
+            (selectionId === "X" && h === a) ||
             (selectionId === "2" && h < a)) {
           probability += home[h]! * away[a]!;
         }
