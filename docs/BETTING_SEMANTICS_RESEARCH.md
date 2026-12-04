@@ -76,3 +76,12 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - Stable commentary IDs are used for refresh de-duplication. Duplicate IDs with conflicting event data block normalization.
 - These are BSD analysis events and do not replace bookmaker-specific card/corner settlement definitions.
 - Evidence: https://sports.bzzoiro.com/docs/football/events/
+
+
+### BSD incidents: authoritative card timeline
+- Use `GET /api/v2/events/{id}/incidents/` for cards, not commentary. BSD documents seven incident types; the card type is generic and may carry `rescinded: true` when overturned.
+- Keep overturned cards in the audit timeline, but exclude them from active card totals. If any card row lacks an explicit rescinded boolean, or the fetched incident set is incomplete, active card totals remain unknown.
+- BSD documentation does not establish a stable incident ID or a validated yellow/red subtype in the incidents schema excerpt. The adapter therefore preserves an optional ID but does not infer card colour or invent stable identifiers.
+- Commentary remains the corner/shot/offside play-by-play source. Its card count is intentionally unavailable; the incidents adapter owns active-card counting.
+- The adapter's generic active-card total is an analysis count, not a bookmaker-specific settlement result.
+- Evidence: https://sports.bzzoiro.com/docs/football/events/
