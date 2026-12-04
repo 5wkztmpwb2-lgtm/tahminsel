@@ -8,6 +8,16 @@ const evidence=[{
  notes:"Resmî iddaa bülteninde yayımlanan tarihsel market ve seçim etiketleri; referans eşleştirme testi için."
 }];
 
+const firstHalfBttsEvidence=[{
+ bookmaker:"iddaa" as const,
+ sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-sonucu-ve-karsilikli-gol-7449",
+ checkedAt:"2026-12-05T00:00:00Z",
+ notes:"Resmî iddaa yardım sayfası ilk yarı sonucu + ilk yarı karşılıklı gol marketinin altı seçeneğini açıklar."
+}];
+const firstHalfBttsRow=(rawSelectionName:string,selectionId:string):SourceMarketLabel=>({
+ bookmaker:"iddaa",rawMarketName:"İlk Yarı Sonucu ve Karşılıklı Gol",rawSelectionName,
+ marketId:"first-half-result-and-btts",selectionId,verification:"verified",evidence:firstHalfBttsEvidence
+});
 const row=(rawMarketName:string,rawSelectionName:string,marketId:string,selectionId:string,line?:number):SourceMarketLabel=>({
  bookmaker:"iddaa",rawMarketName,rawSelectionName,marketId,selectionId,
  verification:"verified",evidence,...(line===undefined?{}:{line})
@@ -97,5 +107,11 @@ export const IDDAA_REFERENCE_MAPPINGS:readonly SourceMarketLabel[]=[
  row("İKİNCİ YARI SONUCU","0","second-half-result","X"),
  row("İKİNCİ YARI SONUCU","2","second-half-result","2"),
  row("TEK / ÇİFT","TEK","total-goals-odd-even","odd"),
- row("TEK / ÇİFT","ÇİFT","total-goals-odd-even","even")
+ row("TEK / ÇİFT","ÇİFT","total-goals-odd-even","even"),
+ firstHalfBttsRow("1 ve Var","1-yes"),
+ firstHalfBttsRow("1 ve Yok","1-no"),
+ firstHalfBttsRow("0 ve Var","X-yes"),
+ firstHalfBttsRow("0 ve Yok","X-no"),
+ firstHalfBttsRow("2 ve Var","2-yes"),
+ firstHalfBttsRow("2 ve Yok","2-no")
 ];
