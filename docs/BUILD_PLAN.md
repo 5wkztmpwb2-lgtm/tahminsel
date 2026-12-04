@@ -25,7 +25,9 @@
 ## Gate 2 — Data integrity
 - [x] Generic statistic provider adapter with source evidence and fail-closed unverified mappings.
 - [x] Team-side aggregation for count statistics with missing/null values blocked.
-- [ ] Verify BSD first-half raw field schema against an authenticated response before enabling candidate mappings.
+- [x] BSD stat field paths verified against published OpenAPI schema (full-time + first-half).
+- [x] BSD per-match statistics availability gate using `available.stats` and `stat_keys`.
+- [ ] Verify a live authenticated BSD response and compare it with the documented schema.
 - [ ] Implement production provider adapters for BSD, SofaScore, Livesport and Maçkolik with separate metric definition IDs.
 - [ ] Source adapters and per-field provenance for all match, odds and player data.
 - [ ] Match identity resolution, duplicate detection and source conflict handling.
