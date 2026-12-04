@@ -64,7 +64,7 @@ describe("card event source reconciliation", () => {
     expect(reconcile([{ ...official, completeness: "incomplete" }]).status).toBe("unknown");
     expect(reconcile([{ ...official, authority: "secondary" }]).status).toBe("unknown");
     expect(reconcile([{ ...official, events: [...events, events[0]!] }]).status).toBe("invalid");
-    expect(reconcile([{ ...official, events: [{ ...events[0]!, type: "unknown" as never }] }).status).toBe("invalid");
+    expect(reconcile([{ ...official, events: [{ ...events[0]!, type: "unknown" as never }] }]).status).toBe("invalid");
   });
 
   it("rejects wrong match IDs, duplicate source IDs and mismatched event definitions", () => {
