@@ -1,3 +1,4 @@
+import {settleEuropeanOverUnder, type OverUnderSide, type BinarySettlement} from "./numeric-settlement.js";
 export type ResultCode="1"|"X"|"2";
 export interface FootballScoreSnapshot {halfTimeHome:number;halfTimeAway:number;fullTimeHome:number;fullTimeAway:number}
 export type SettlementResult={status:"settled";winningSelectionId:string}|{status:"invalid";reason:string};
@@ -7,6 +8,17 @@ function valid(s:FootballScoreSnapshot):boolean {
 function result(h:number,a:number):ResultCode{return h>a?"1":h<a?"2":"X";}
 
 /** Full-time result and double chance use regulation time plus referee-added time only. */
+/** First-half goals are settled from the half-time score only. */
+export function settleFirstHalfGoalsOverUnder(s:FootballScoreSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ return settleEuropeanOverUnder(s.halfTimeHome+s.halfTimeAway,line,side);
+}
+/** Second-half goals exclude every goal scored before half-time. */
+export function settleSecondHalfGoalsOverUnder(s:FootballScoreSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const secondHalfGoals=(s.fullTimeHome-s.halfTimeHome)+(s.fullTimeAway-s.halfTimeAway);
+ return settleEuropeanOverUnder(secondHalfGoals,line,side);
+}
 export function settleMatchResult(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return {status:"settled",winningSelectionId:result(s.fullTimeHome,s.fullTimeAway)};
