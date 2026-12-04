@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {decideBilyonerFixedOddsSettlement,decideIddaaFixedOddsSettlement,decideNesineFixedOddsSettlement,decideOleyFixedOddsSettlement} from "../src/domain/bets/index.js";
+import {decideBilyonerFixedOddsSettlement,decideIddaaFixedOddsSettlement,decideMisliFixedOddsSettlement,decideNesineFixedOddsSettlement,decideOleyFixedOddsSettlement} from "../src/domain/bets/index.js";
 
 const base={
  productScope:"confirmed_fixed_odds_iddaa" as const,
@@ -55,5 +55,13 @@ describe("Nesine and direct İddaa fixed-odds wrappers",()=>{
   expect(decideNesineFixedOddsSettlement({...base,eventState:"interrupted",selectionIrrevocablyDetermined:false}).status).toBe("void_at_1_00");
   expect(decideIddaaFixedOddsSettlement({...base,eventState:"interrupted"}).status).toBe("blocked");
   expect(decideNesineFixedOddsSettlement({...base,eventState:"postponed",productScope:"other"}).status).toBe("blocked");
+ });
+});
+
+describe("Misli ordinary fixed-odds settlement wrapper",()=>{
+ it("uses the shared fixed-odds rule while weekly specials remain separate",()=>{
+  expect(decideMisliFixedOddsSettlement({...base,eventState:"postponed",evaluatedAt:"2026-12-06T00:00:00+03:00"}).status).toBe("void_at_1_00");
+  expect(decideMisliFixedOddsSettlement({...base,eventState:"interrupted",selectionIrrevocablyDetermined:false}).status).toBe("void_at_1_00");
+  expect(decideMisliFixedOddsSettlement({...base,eventState:"interrupted"}).status).toBe("blocked");
  });
 });
