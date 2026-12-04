@@ -144,6 +144,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"home-team-first-half-goals-over-under",family:"team_goals",labelTr:"Ev Sahibi İlk Yarı Gol Alt/Üst",verification:"unverified",selections:[]},
  {id:"away-team-first-half-goals-over-under",family:"team_goals",labelTr:"Deplasman İlk Yarı Gol Alt/Üst",verification:"unverified",selections:[]},
  {id:"first-half-double-chance",family:"double_chance",labelTr:"İlk Yarı Çifte Şans",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
+ {id:"second-half-double-chance",family:"double_chance",labelTr:"İkinci Yarı Çifte Şans",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
  {id:"match-result-and-btts",family:"both_teams_to_score",labelTr:"Maç Sonucu ve Karşılıklı Gol",verification:"unverified",selections:[]},
  {id:"total-goals-over-under-and-btts",family:"goals",labelTr:"Toplam Gol Alt/Üst ve Karşılıklı Gol",verification:"unverified",selections:[]},
  {id:"which-team-scores",family:"team_goals",labelTr:"Hangi Takım Gol Atar",verification:"unverified",selections:[]},
