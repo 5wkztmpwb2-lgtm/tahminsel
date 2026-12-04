@@ -381,7 +381,7 @@ export function settleTeamGoalsOverUnder(events:readonly TeamGoalEvent[],team:Go
  return settleEuropeanOverUnder(actual,line,side);
 }
 
-export type YesNoSelection="yes"|"no";
+
 /** Team-to-score means at least one goal credited to that team's official scoring side in the selected period. */
 export function settleTeamToScore(events:readonly TeamGoalEvent[],team:GoalScoringSide,period:TeamGoalCountPeriod,selection:YesNoSelection):BinarySettlement {
  if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
@@ -449,7 +449,7 @@ export function settleFirstOrLastGoalTeam(events:readonly TeamGoalEvent[],kind:F
   if(addedOrder!==0)return addedOrder;
   return a.sequence-b.sequence;
  });
- const chosen=kind==="first"?sorted[0]:sorted[sorted.length-1];
+ const chosen=(kind==="first"?sorted[0]:sorted[sorted.length-1])!;
  return {status:"settled",outcome:selection===chosen.scoringSide?"win":"loss"};
 }
 
