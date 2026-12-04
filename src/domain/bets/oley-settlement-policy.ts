@@ -112,3 +112,15 @@ export type BilyonerFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
 export function decideBilyonerFixedOddsSettlement(input:BilyonerFixedOddsSettlementInput):OleySettlementDecision {
   return decideSportotoFixedOddsSettlement(input);
 }
+
+/** Nesine wrapper: apply only to a listing verified as fixed-odds İddaa. */
+export type NesineFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
+export function decideNesineFixedOddsSettlement(input:NesineFixedOddsSettlementInput):OleySettlementDecision {
+  return decideSportotoFixedOddsSettlement(input);
+}
+
+/** Direct İddaa wrapper for the official Spor Toto fixed-odds game plan. */
+export type IddaaFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
+export function decideIddaaFixedOddsSettlement(input:IddaaFixedOddsSettlementInput):OleySettlementDecision {
+  return decideSportotoFixedOddsSettlement(input);
+}
