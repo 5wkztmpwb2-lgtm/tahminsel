@@ -345,10 +345,20 @@ export type FirstLastGoalSelection=GoalScoringSide|"no_goal";
 export type FirstLastGoalKind="first"|"last";
 export interface TeamGoalEvent {goalId:string;scoringSide:GoalScoringSide;matchMinute:number;addedTime?:number;period:"first_half"|"second_half";sequence:number}
 function validTeamGoalEvents(events:readonly TeamGoalEvent[]):boolean {
- const ids=new Set<string>();
+ const ids=new Map<string,TeamGoalEvent>();
  for(const event of events){
-  if(!event.goalId||ids.has(event.goalId))continue;
-  ids.add(event.goalId);
+  if(!event.goalId)return false;
+  const previous=ids.get(event.goalId);
+  if(previous){
+   const same=previous.scoringSide===event.scoringSide&&
+    previous.matchMinute===event.matchMinute&&
+    previous.addedTime===event.addedTime&&
+    previous.period===event.period&&
+    previous.sequence===event.sequence;
+   if(!same)return false;
+   continue;
+  }
+  ids.set(event.goalId,event);
   if((event.scoringSide!=="home"&&event.scoringSide!=="away")||
      !Number.isInteger(event.matchMinute)||event.matchMinute<1||event.matchMinute>90||
      (event.period!=="first_half"&&event.period!=="second_half")||
