@@ -54,8 +54,14 @@ export async function commitBsdArchivePage(
     throw new Error("Every event ID must be a positive safe integer");
   }
   const uniqueEvents = new Map<number, BsdArchivedEventInput>();
+  const alreadyProcessed = new Set(checkpoint.processedEventIds);
   for (const event of page.events) {
-    if (uniqueEvents.has(event.eventId)) continue;
+    if (uniqueEvents.has(event.eventId)) {
+      throw new Error(`BSD archive page contains duplicate event ID ${event.eventId}`);
+    }
+    if (alreadyProcessed.has(event.eventId)) {
+      throw new Error(`BSD archive page repeats previously processed event ID ${event.eventId}`);
+    }
     uniqueEvents.set(event.eventId, event);
   }
 
