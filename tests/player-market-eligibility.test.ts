@@ -40,8 +40,8 @@ describe("documented football player-market eligibility",()=>{
  it("requires the player to be on the field for the last goal",()=>{
   expect(decidePlayerMarketEligibility({...base,phase:"live",marketKind:"last_goal_scorer",matchState:"in_progress",participation:"substitute_played",currentlyOnField:true}).status).toBe("eligible");
   expect(decidePlayerMarketEligibility({...base,phase:"live",marketKind:"last_goal_scorer",matchState:"in_progress",participation:"substitute_played",currentlyOnField:false}).status).toBe("void_at_1_00");
-  expect(decidePlayerMarketEligibility({...base,marketKind:"last_goal_scorer",matchState:"completed",participation:"starting_lineup",onFieldAtLastGoal:false}).status).toBe("void_at_1_00");
-  expect(decidePlayerMarketEligibility({...base,marketKind:"last_goal_scorer",matchState:"completed",participation:"starting_lineup",onFieldAtLastGoal:true}).status).toBe("eligible");
+  expect(decidePlayerMarketEligibility({...base,phase:"live",marketKind:"last_goal_scorer",matchState:"completed",participation:"starting_lineup",onFieldAtLastGoal:false}).status).toBe("void_at_1_00");
+  expect(decidePlayerMarketEligibility({...base,phase:"live",marketKind:"last_goal_scorer",matchState:"completed",participation:"starting_lineup",onFieldAtLastGoal:true}).status).toBe("eligible");
  });
  it("blocks unknown live participation and unsupported pre-match assessment after completion",()=>{
   expect(decidePlayerMarketEligibility({...base,phase:"live",matchState:"in_progress",participation:"unknown"}).status).toBe("blocked");
