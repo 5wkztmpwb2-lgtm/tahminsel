@@ -52,6 +52,7 @@
 - [x] Checkpoint processed-event IDs use a normalized unique-key ledger instead of a growing JSONB array; restart validates ledger count against the committed offset.
 - [x] Structural node-postgres Pool adapter with client checkout, BEGIN/COMMIT/ROLLBACK and guaranteed release.
 - [x] Provider-neutral PostgreSQL setup runbook and rollback-safe SQL smoke test prepared.
+- [x] Supabase-specific PostgreSQL provisioning guide prepared; live project provisioning and connection verification remain external pending steps.
 - [ ] Provision PostgreSQL, configure DATABASE_URL securely, apply archive and quota schemas, and execute the live insert/read/rollback cycle.
 - [ ] Run the coverage/integrity report against the provisioned historical archive and reconcile any reported identity or payload-shape issues.
 - [ ] Configure the provider-defined quota-window key and bootstrap the first remaining-quota observation before parallel workers start.
