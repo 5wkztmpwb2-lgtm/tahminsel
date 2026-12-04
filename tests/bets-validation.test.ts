@@ -47,6 +47,12 @@ describe("production mapping gate", () => {
   it("accepts official bookmaker subdomains", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, sourceUrl: "https://help.iddaa.com/rules" }] }, catalog)).toEqual({ ready: true });
   });
+  it("rejects insecure HTTP even on the bookmaker's official domain", () => {
+    expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, sourceUrl: "http://www.iddaa.com/rules" }] }, catalog)).toMatchObject({
+      ready: false,
+      reason: "Evidence must use the bookmaker's official domain and a valid checked-at timestamp",
+    });
+  });
   it("detects raw source labels mapped to different canonical selections", () => {
     const conflicting: SourceMarketLabel[] = [mapping, { ...mapping, selectionId: "X" }];
     expect(findConflictingRawLabels(conflicting)).toHaveLength(2);
