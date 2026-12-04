@@ -32,7 +32,10 @@ const base: SharedExpertBotInput = {
       period: "full_time", authority: "official", completeness: "complete",
       sourceId: "official-player-feed", evidenceId: "player-evidence", observedAt: "2026-12-04T10:00:00Z" },
   ],
-  sources: [],
+  sources: [
+    { sourceId: "official-stats", status: "available", checkedAt: "2026-12-04T11:00:00Z" },
+    { sourceId: "official-player-feed", status: "available", checkedAt: "2026-12-04T11:00:00Z" },
+  ],
 };
 
 const model: ObservationBotModel = {
