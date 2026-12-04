@@ -469,3 +469,17 @@ describe("null snapshot runtime guards",()=>{
   expect(settleOddEven(nil,"full_time","even").status).toBe("invalid");
  });
 });
+
+describe("null event collection guards",()=>{
+ it("fails closed for null event lists and card policies",()=>{
+  const nil=null as any;
+  expect(calculateCardCount(nil)).toBe(Number.NaN);
+  expect(calculateCardCountForPeriod(nil,"full_time")).toBe(Number.NaN);
+  expect(calculateCardPoints(nil,{yellow:1,directRed:2,secondYellowRed:3})).toBe(Number.NaN);
+  expect(isValidCardPointPolicy(nil)).toBe(false);
+  expect(calculateGoalMethodCount(nil,"header","full_time")).toBe(Number.NaN);
+  expect(settleVarEventOccurred(nil,"check","full_time","yes").status).toBe("invalid");
+  expect(settleGoalInMinuteRange(nil,1,90,"yes").status).toBe("invalid");
+  expect(settleTeamToScore(nil,"home","full_time","yes").status).toBe("invalid");
+ });
+});
