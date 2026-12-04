@@ -55,7 +55,7 @@ try {
     oddsContainerType: Array.isArray(oddsRoot) ? "array" : typeof oddsRoot,
     oddsEntryCount,
     firstOddsEntryKeys: firstEntryKeys,
-    note: "Read-only Supabase query; no BSD API calls and no database writes. Odds values are not printed."
+    note: "Read-only Supabase query; no BSD API calls and no database writes. Raw odds values are intentionally not printed."
   }, null, 2));
 } finally {
   await pool.end();
