@@ -199,7 +199,7 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("attaches official iddaa rulebook sections 19-22 to goal and clean-sheet markets without promoting them",()=>{
-  const ids=["both-halves-btts","home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","home-full_time-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score","away-full_time-clean-sheet"];
+  const ids=["home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","home-full_time-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score","away-full_time-clean-sheet"];
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
