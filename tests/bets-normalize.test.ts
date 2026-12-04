@@ -3,9 +3,9 @@ import {normalizeBinaryYesNo,normalizeFirstHalfResultAndBttsSelection,normalizeF
 describe("source label normalization",()=>{
  it.each([["1/1","1-1"],["1/X","1-X"],["1/2","1-2"],["X/1","X-1"],["X/X","X-X"],["X/2","X-2"],["2/1","2-1"],["2/X","2-X"],["2/2","2-2"]])("normalizes explicit HFT draw labels %s", (raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("iddaa",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
  it.each([["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes Bilyoner's documented HFT zero alias %s",(raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("bilyoner",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
- it("allows only officially verified bookmaker-scoped HFT zero aliases",()=>{
-  expect(normalizeHalfTimeFullTimeSelection("misli","1/0").selectionId).toBe("1-X");
-  expect(normalizeHalfTimeFullTimeSelection("misli","0/0").selectionId).toBe("X-X");
+ it("does not infer raw feed aliases from rulebook notation alone",()=>{
+  expect(normalizeHalfTimeFullTimeSelection("misli","1/0").status).toBe("unknown");
+  expect(normalizeHalfTimeFullTimeSelection("misli","0/0").status).toBe("unknown");
   expect(normalizeHalfTimeFullTimeSelection("iddaa","1/0").status).toBe("unknown");
   expect(normalizeHalfTimeFullTimeSelection("nesine","0/1").status).toBe("unknown");
   expect(normalizeHalfTimeFullTimeSelection("oley","2/0").status).toBe("unknown");
