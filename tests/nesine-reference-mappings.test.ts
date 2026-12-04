@@ -15,6 +15,11 @@ describe("Nesine official UI reference mappings",()=>{
   expect(registry.resolve("nesine","Çifte Şans","1-2")).toMatchObject({status:"matched",marketId:"double-chance",selectionId:"12"});
   expect(registry.resolve("nesine","Çifte Şans","X-2")).toMatchObject({status:"matched",marketId:"double-chance",selectionId:"x2"});
  });
+ it("maps the exact Nesine 2.5-goal Alt/Üst labels with their separate line value",()=>{
+  expect(registry.resolve("nesine","2,5 Gol","Alt",2.5)).toEqual({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
+  expect(registry.resolve("nesine","2,5 Gol","Üst",2.5)).toEqual({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:2.5});
+  expect(registry.resolve("nesine","2,5 Gol","Alt",1.5).status).toBe("unknown");
+ });
  it("maps all nine exact HFT labels from the official Nesine program",()=>{
   const outcomes:readonly (readonly [string,string])[]=[["1/1","1-1"],["1/X","1-X"],["1/2","1-2"],["X/1","X-1"],["X/X","X-X"],["X/2","X-2"],["2/1","2-1"],["2/X","2-X"],["2/2","2-2"]];
   for(const [raw,canonical] of outcomes) expect(registry.resolve("nesine","İlk Yarı/Maç Sonucu",raw)).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:canonical});
