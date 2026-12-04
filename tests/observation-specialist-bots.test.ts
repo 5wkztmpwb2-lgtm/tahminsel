@@ -67,13 +67,30 @@ describe("statistics and player specialist bots", () => {
       { marketId: "first-half-shots-on-target-over-under", selectionId: "over:1.5",
         marketLabelTr: "İlk yarı isabetli şut", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
     ];
-    const result = runMatchStatisticsBot({ ...base, selections }, {
+    const observations = [
+      { ...base.observations[0]!, metric: "shots", period: "full_time" as const, evidenceId: "shots-full" },
+      { ...base.observations[0]!, metric: "shots", period: "first_half" as const, evidenceId: "shots-half" },
+    ];
+    const result = runMatchStatisticsBot({ ...base, selections, observations }, {
       generatedAt: "2026-12-04T12:00:00Z",
       model: { ...model, supportedMarketIds: selections.map(item => item.marketId), predict },
     });
     expect(result.forecasts.map(item => item.marketId)).toEqual(selections.map(item => item.marketId));
     expect(result.forecasts.every(item => item.status === "priced")).toBe(true);
     expect(predict).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not use a different metric or period as evidence for a statistic market", () => {
+    const predict = vi.fn(model.predict);
+    const result = runMatchStatisticsBot({
+      ...base,
+      observations: [
+        { ...base.observations[0]!, metric: "shots", evidenceId: "wrong-metric" },
+        { ...base.observations[0]!, period: "first_half", evidenceId: "wrong-period" },
+      ],
+    }, { generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict } });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result.forecasts[0]?.status).toBe("insufficient_data");
   });
 
   it("player bot only considers player markets and player observations", () => {
