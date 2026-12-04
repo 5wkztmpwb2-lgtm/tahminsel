@@ -38,7 +38,7 @@ function localIsoDate(instant:string,timeZone:string):string|null {
   }
 }
 
-export interface OleyFixedOddsSettlementInput {
+export interface SportotoFixedOddsSettlementInput {
   /** Must be explicitly confirmed as an Oley fixed-odds İddaa product. */
   productScope:"confirmed_fixed_odds_iddaa"|"other"|"unknown";
   eventState:OleyFixedOddsEventState;
@@ -54,7 +54,7 @@ export interface OleyFixedOddsSettlementInput {
  * Oley fixed-odds İddaa products. It decides the settlement route only; it does
  * not calculate a winning selection or replace the operator's official result feed.
  */
-export function decideOleyFixedOddsSettlement(input:OleyFixedOddsSettlementInput):OleySettlementDecision {
+export function decideSportotoFixedOddsSettlement(input:SportotoFixedOddsSettlementInput):OleySettlementDecision {
   if(input.productScope!=="confirmed_fixed_odds_iddaa") {
     return {status:"blocked",reason:"Oley product is not confirmed as a fixed-odds İddaa product"};
   }
@@ -99,4 +99,16 @@ export function decideOleyFixedOddsSettlement(input:OleyFixedOddsSettlementInput
     return {status:"blocked",reason:"Selection finality is unknown after the interruption deadline; official settlement evidence is required"};
   }
   return {status:"blocked",reason:"Unsupported event state"};
+}
+
+/** Oley wrapper: enable only after the listed product is confirmed as fixed-odds İddaa. */
+export type OleyFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
+export function decideOleyFixedOddsSettlement(input:OleyFixedOddsSettlementInput):OleySettlementDecision {
+  return decideSportotoFixedOddsSettlement(input);
+}
+
+/** Bilyoner wrapper: its help centre links to the same current Spor Toto İddaa plan. */
+export type BilyonerFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
+export function decideBilyonerFixedOddsSettlement(input:BilyonerFixedOddsSettlementInput):OleySettlementDecision {
+  return decideSportotoFixedOddsSettlement(input);
 }
