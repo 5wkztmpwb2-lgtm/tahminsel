@@ -74,5 +74,6 @@ describe("persistent BSD API quota guard", () => {
     const executor = { async query() { return { rows: [] }; } };
     expect(() => createPostgresBsdApiQuotaGuard(executor, { quotaWindowKey: " " })).toThrow(/quotaWindowKey/);
     expect(() => createPostgresBsdApiQuotaGuard(executor, { quotaWindowKey: "x", dailyLimit: 0 })).toThrow(/dailyLimit/);
+    expect(() => createPostgresBsdApiQuotaGuard(executor, { quotaWindowKey: "x", maxRequestsPerSecond: 26 })).toThrow(/maxRequestsPerSecond/);
   });
 });
