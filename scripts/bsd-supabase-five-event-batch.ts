@@ -11,9 +11,9 @@ if (!databaseUrl || !token) throw new Error("DATABASE_URL and BSD_API_KEY must b
 
 const leagueId = 3;
 const seasonId = 290;
-const startingOffsetRequired = 5;
-const targetOffset = 8;
-const initialEventIds = [319970, 319971, 319972, 319973, 319974];
+const startingOffsetRequired = 8;
+const targetOffset = 11;
+const initialEventIds = [319967, 319968, 319969, 319970, 319971, 319972, 319973, 319974];
 const ca = readFileSync(new URL("./certs/supabase-prod-ca-2021.crt", import.meta.url), "utf8");
 const connectionUrl = new URL(databaseUrl);
 for (const key of ["sslmode", "sslrootcert", "sslcert", "sslkey"]) connectionUrl.searchParams.delete(key);
@@ -62,13 +62,13 @@ try {
       checkpoint.expectedFinishedCount < targetOffset ||
       checkpoint.nextOffset !== startingOffsetRequired ||
       initialEventIds.some(id => !checkpoint.processedEventIds.includes(id))) {
-    throw new Error("Expected the exact five-event checkpoint; refusing duplicate or unrelated archive work.");
+    throw new Error("Expected the exact eight-event checkpoint; refusing duplicate or unrelated archive work.");
   }
 
   const quotaGuard = createPostgresBsdApiQuotaGuard(executor, {
     quotaWindowKey: `utc-${new Date().toISOString().slice(0, 10)}`,
     dailyLimit: 7500,
-    maxRequestsPerSecond: 2
+    maxRequestsPerSecond: 5
   });
   const api = createBsdApiClient({ token });
   const startingOffset = checkpoint.nextOffset;
@@ -96,7 +96,7 @@ try {
   if (!persistedCheckpoint || persistedCheckpoint.nextOffset !== targetOffset ||
       persistedCheckpoint.processedEventIds.length !== targetOffset ||
       addedEventIds.some(id => !persistedCheckpoint.processedEventIds.includes(id))) {
-    throw new Error("Final checkpoint and event ledger do not match the eight-event bounded sample.");
+    throw new Error("Final checkpoint and event ledger do not match the eleven-event bounded sample.");
   }
 
   const verify = await pool.query(
@@ -111,7 +111,7 @@ try {
   if (verify.rowCount !== targetOffset || verify.rows.length !== targetOffset ||
       verify.rows.some(row => row.match_status !== "finished" ||
         !Array.isArray(row.present_sections) || !row.present_sections.includes("event"))) {
-    throw new Error("Read-after-write verification failed for the complete eight-event archive sample.");
+    throw new Error("Read-after-write verification failed for the complete eleven-event archive sample.");
   }
 
   const integrity = await persistence.createCoverageAndIntegrityReport(leagueId, seasonId);
@@ -136,7 +136,7 @@ try {
       .map(row => ({ eventId: row.source_event_id, marketCount: row.odds_markets.length })),
     apiRequestsForNewEvents: totalApiRequests,
     integrityIssueCount: integrity.integrity.integrityIssueCount,
-    note: "At most three additional finished events; requires exact five-event checkpoint; no full-season import or schedule."
+    note: "At most three additional finished events; requires exact eight-event checkpoint; no full-season import or schedule."
   }, null, 2));
 } finally {
   await pool.end();
