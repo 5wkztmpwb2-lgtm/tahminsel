@@ -207,6 +207,21 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
  });
+ it("uses exact official iddaa options for match-result method and extra-time markets",()=>{
+  const cases=[
+   ["match-result-method","mac-sonucuna-nasil-ulasilir-269"],
+   ["extra-time-occurs","uzatma-olur-mu-270"],
+   ["extra-time-result","uzatmalari-kim-kazanir-275"],
+  ] as const;
+  for(const [id,urlPart] of cases){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
+   expect(market.verification).toBe("unverified");
+  }
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-method")?.selections.map(x=>x.id)).toEqual(["home-regular","home-extra-time","home-penalties","away-regular","away-extra-time","away-penalties"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-occurs")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-result")?.selections.map(x=>x.id)).toEqual(["1","X","2"]);
+ });
  it("uses official iddaa definitions for score, remaining-match, next-goal and event-time markets",()=>{
   const cases=[
    ["first-half-score","ilk-yari-skoru-7434"],
