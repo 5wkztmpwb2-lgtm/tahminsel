@@ -1,7 +1,7 @@
 import {settleEuropeanOverUnder, type OverUnderSide, type BinarySettlement} from "./numeric-settlement.js";
 export type ResultCode="1"|"X"|"2";
 export interface FootballScoreSnapshot {halfTimeHome:number;halfTimeAway:number;fullTimeHome:number;fullTimeAway:number}
-export type SettlementResult={status:"settled";winningSelectionId:string}|{status:"invalid";reason:string};
+export type SettlementResult={status:"settled";winningSelectionId:string}|{status:"invalid";reason:string;winningSelectionId?:never};
 function valid(s:FootballScoreSnapshot):boolean {
  return Object.values(s).every(v=>Number.isInteger(v)&&v>=0)&&s.fullTimeHome>=s.halfTimeHome&&s.fullTimeAway>=s.halfTimeAway;
 }
