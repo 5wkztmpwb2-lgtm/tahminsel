@@ -71,7 +71,7 @@ describe("production mapping gate", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, bookmaker: "bilyoner" }] }, catalog).ready).toBe(false);
   });
   it("rejects timestamps without an explicit timezone or ISO time", () => {
-    for (const checkedAt of ["2026-12-04", "2026-12-04T00:00:00", "2026-02-30T00:00:00Z", "2026-12-04T25:00:00Z", "2026-12-04T00:00:00+25:00", "yesterday"]) {
+    for (const checkedAt of ["2026-12-04", "2026-12-04T00:00:00", "2026-02-30T00:00:00Z", "2026-12-04T25:00:00Z", "2026-12-04T00:00:00+25:00", "2026-12-04T00:00:00+14:01", "yesterday"]) {
       expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, checkedAt }] }, catalog).ready).toBe(false);
     }
   });
