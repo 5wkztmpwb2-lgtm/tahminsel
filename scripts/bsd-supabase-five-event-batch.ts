@@ -11,7 +11,6 @@ if (!databaseUrl || !token) throw new Error("DATABASE_URL and BSD_API_KEY must b
 
 const leagueId = 3;
 const seasonId = 290;
-const startingOffsetRequired = 11;
 const targetOffset = 31;
 const initialEventIds = [319964, 319965, 319966, 319967, 319968, 319969, 319970, 319971, 319972, 319973, 319974];
 const ca = readFileSync(new URL("./certs/supabase-prod-ca-2021.crt", import.meta.url), "utf8");
@@ -60,9 +59,9 @@ try {
   const checkpoint = await persistence.loadCheckpoint(leagueId, seasonId);
   if (!checkpoint || checkpoint.pageSize !== 1 ||
       checkpoint.expectedFinishedCount < targetOffset ||
-      checkpoint.nextOffset !== startingOffsetRequired ||
+      checkpoint.nextOffset < 11 || checkpoint.nextOffset > targetOffset ||
       initialEventIds.some(id => !checkpoint.processedEventIds.includes(id))) {
-    throw new Error("Expected the exact eleven-event checkpoint; refusing duplicate or unrelated archive work.");
+    throw new Error("Expected the verified eleven-event baseline and a resumable offset through thirty-one; refusing unrelated archive work.");
   }
 
   const quotaGuard = createPostgresBsdApiQuotaGuard(executor, {
@@ -136,7 +135,7 @@ try {
       .map(row => ({ eventId: row.source_event_id, marketCount: row.odds_markets.length })),
     apiRequestsForNewEvents: totalApiRequests,
     integrityIssueCount: integrity.integrity.integrityIssueCount,
-    note: "At most twenty additional finished events; requires exact eleven-event checkpoint; no full-season import or schedule."
+    note: "Resumes from the current committed checkpoint and archives up to thirty-one finished events; no full-season import or schedule."
   }, null, 2));
 } finally {
   await pool.end();
