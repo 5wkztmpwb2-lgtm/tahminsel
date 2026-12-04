@@ -13,7 +13,7 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="away-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
  });
  it("preserves four distinct first-half and second-half BTTS outcomes",()=>expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-second-half-btts-combination")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]));
- it("verifies only markets backed by official operator sources",()=>{expect(HALF_TIME_FULL_TIME_MARKET.verification).toBe("verified");expect(HALF_TIME_FULL_TIME_MARKET.selections.every(x=>x.verification==="verified" && x.evidence.length>=2)).toBe(true);for(const m of INITIAL_MARKET_CATALOG.filter(x=>!["half-time-full-time","first-half-result","first-half-result-and-btts","first-second-half-btts-combination","match-result-and-btts","match-result","double-chance","both-teams-to-score","first-half-btts","second-half-btts","second-half-result","first-half-double-chance","second-half-double-chance","draw-no-bet","total-goals-over-under","total-goals-range","match-result-and-total-goals","first-half-goals-over-under","home-team-total-goals-over-under","away-team-total-goals-over-under","red-card-occurs","first-corner-team","most-corners-team","home-team-most-goals-half","away-team-most-goals-half","home-team-win-to-nil","away-team-win-to-nil","home-team-scores-both-halves","away-team-scores-both-halves","first-goal-team","most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","winning-margin","penalty-occurs","total-corners-range","first-half-corners-range","goal-method","corner-odd-even","first-half-score-odd-even","total-goals-odd-even","total-corners-over-under","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","first-half-corners-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"].includes(x.id))){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");} expect(FIRST_HALF_RESULT_AND_BTTS.verification).toBe("verified"); expect(FIRST_HALF_RESULT_AND_BTTS.selections.every(s=>s.verification==="verified" && s.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("ilk-yari-sonucu-ve-karsilikli-gol")))).toBe(true);
+ it("verifies only markets backed by official operator sources",()=>{expect(HALF_TIME_FULL_TIME_MARKET.verification).toBe("verified");expect(HALF_TIME_FULL_TIME_MARKET.selections.every(x=>x.verification==="verified" && x.evidence.length>=2)).toBe(true);for(const m of INITIAL_MARKET_CATALOG.filter(x=>!["half-time-full-time","first-half-result","first-half-result-and-btts","first-second-half-btts-combination","match-result-and-btts","match-result","double-chance","both-teams-to-score","first-half-btts","second-half-btts","second-half-result","first-half-double-chance","second-half-double-chance","draw-no-bet","total-goals-over-under","total-goals-range","match-result-and-total-goals","first-half-goals-over-under","home-team-total-goals-over-under","away-team-total-goals-over-under","red-card-occurs","total-cards-over-under","first-half-total-cards-over-under","home-team-cards-over-under","away-team-cards-over-under","first-corner-team","first-half-most-corners-team","most-corners-team","home-team-most-goals-half","away-team-most-goals-half","home-team-win-to-nil","away-team-win-to-nil","home-team-scores-both-halves","away-team-scores-both-halves","first-goal-team","most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","winning-margin","penalty-occurs","total-corners-range","first-half-corners-range","goal-method","corner-odd-even","first-half-score-odd-even","total-goals-odd-even","total-corners-over-under","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","first-half-corners-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"].includes(x.id))){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");} expect(FIRST_HALF_RESULT_AND_BTTS.verification).toBe("verified"); expect(FIRST_HALF_RESULT_AND_BTTS.selections.every(s=>s.verification==="verified" && s.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("ilk-yari-sonucu-ve-karsilikli-gol")))).toBe(true);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine")).toBe(true);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-second-half-btts-combination")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]);});
  it("scopes evidence to official sources and supports multiple bookmakers",()=>{
@@ -45,11 +45,26 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selections).toEqual([]);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
-  for(const id of ["team-shots","team-shots-on-target","team-possession","goalkeeper-saves","home-team-cards-over-under","away-team-cards-over-under","home-team-corners-over-under","away-team-corners-over-under","total-cards-over-under"]){
+  for(const id of ["team-shots","team-shots-on-target","team-possession","goalkeeper-saves","home-team-corners-over-under","away-team-corners-over-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+  for(const id of ["total-cards-over-under","first-half-total-cards-over-under","home-team-cards-over-under","away-team-cards-over-under"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("verified");
+   expect(market.linePolicy).toBe("european_half");
+   expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
+   expect(market.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+  }
+  for(const id of ["most-corners-team","first-half-most-corners-team"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("verified");
+   expect(market.selections.map(x=>x.id)).toEqual(["1","X","2"]);
+   expect(market.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
   const firstHalfCards=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-total-cards-over-under")!;
   const firstHalfCombo=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-result-and-total-goals")!;
@@ -57,12 +72,12 @@ describe("canonical betting vocabulary",()=>{
   expect(firstHalfCombo.linePolicy).toBe("european_half");
   expect(firstHalfCombo.selections.map(x=>x.id)).toEqual(["1-under","X-under","2-under","1-over","X-over","2-over"]);
   expect(firstHalfCombo.selections.every(x=>x.verification==="unverified")).toBe(true);
-  expect(firstHalfCards.verification).toBe("unverified");
+  expect(firstHalfCards.verification).toBe("verified");
   expect(firstHalfCards.selections.map(x=>x.id)).toEqual(["under","over"]);
-  expect(firstHalfCards.selections.every(x=>x.verification==="unverified")).toBe(true);
+  expect(firstHalfCards.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.sourceUrl.includes("ilk-yari-toplam-kart")))).toBe(true);
  });
  it("verifies iddaa bulletin evidence for mapped result, total and card markets",()=>{
-  for(const id of ["match-result","double-chance","match-result-and-total-goals","total-goals-over-under","first-half-goals-over-under","red-card-occurs","total-corners-over-under"]){
+  for(const id of ["match-result","double-chance","match-result-and-total-goals","total-goals-over-under","first-half-goals-over-under","red-card-occurs","total-cards-over-under","first-half-total-cards-over-under","home-team-cards-over-under","away-team-cards-over-under","total-corners-over-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
