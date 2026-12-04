@@ -15,7 +15,7 @@ describe("production bookmaker mapping registry", () => {
   it("keeps Nesine rulebook markets catalog-verified but unmapped until raw labels are captured",()=>{
     const readiness=getProductionMarketMappingReadiness(["nesine","iddaa"]);
     expect(readiness.find(row=>row.bookmaker==="nesine" && row.marketId==="match-result")).toMatchObject({catalogVerified:true,status:"missing",mappedSelectionIds:[]});
-    expect(readiness.find(row=>row.bookmaker==="iddaa" && row.marketId==="match-result")).toMatchObject({catalogVerified:false,status:"catalog_unverified"});
+    expect(readiness.find(row=>row.bookmaker==="iddaa" && row.marketId==="match-result")).toMatchObject({catalogVerified:true,status:"missing",mappedSelectionIds:[]});
     expect(readiness.find(row=>row.bookmaker==="nesine" && row.marketId==="goal-method")).toMatchObject({catalogVerified:true,status:"missing"});
   });
   it("keeps verified dynamic line semantics unmapped until exact Nesine labels are promoted",()=>{
