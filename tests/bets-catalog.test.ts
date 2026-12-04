@@ -173,6 +173,15 @@ describe("canonical betting vocabulary",()=>{
    expect(market?.selections.every(x=>x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
   }
  });
+ it("models first-half/second-half BTTS as four independent outcomes from the official iddaa definition",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")!;
+  expect(market.labelTr).toBe("İlk Yarıda / İkinci Yarıda Karşılıklı Gol");
+  expect(market.selections.map(x=>x.id)).toEqual(["yes-yes","yes-no","no-no","no-yes"]);
+  expect(market.selections.map(x=>x.labelTr)).toEqual(["Evet / Evet","Evet / Hayır","Hayır / Hayır","Hayır / Evet"]);
+  expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.endsWith("ilk-yarida-ikinci-yarida-karsilikli-gol-olur-35346"))).toBe(true);
+  expect(market.verification).toBe("unverified");
+  expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+ });
  it("uses the six defined first-half result + BTTS outcomes without an unresolved duplicate",()=>{
   expect(FIRST_HALF_RESULT_AND_BTTS.selections.map(x=>x.id)).toEqual(["1-yes","1-no","X-yes","X-no","2-yes","2-no"]);
   expect(INITIAL_MARKET_CATALOG.some(x=>x.id==="first-half-team-goals-special")).toBe(false);
