@@ -21,6 +21,16 @@ export function settleFullTimeCornersOverUnder(s:CornerCountSnapshot,line:number
  if(!validCornerSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent corner-count snapshot"};
  return settleEuropeanOverUnder(s.fullTime,line,side);
 }
+export function settleTotalCornersRange(s:CornerCountSnapshot):{status:"settled";winningSelectionId:string}|{status:"invalid";reason:string} {
+ if(!validCornerSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent corner-count snapshot"};
+ const total=s.fullTime;
+ return {status:"settled",winningSelectionId:total<=8?"0-8":total<=11?"9-11":"12-plus"};
+}
+export function settleFirstHalfCornersRange(s:CornerCountSnapshot):{status:"settled";winningSelectionId:string}|{status:"invalid";reason:string} {
+ if(!validCornerSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent corner-count snapshot"};
+ const total=s.firstHalf;
+ return {status:"settled",winningSelectionId:total<=4?"0-4":total<=6?"5-6":"7-plus"};
+}
 /** First-half corner markets use only corners recorded before half-time. */
 export function settleFirstHalfCornersOverUnder(s:CornerCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
  if(!validCornerSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent corner-count snapshot"};
