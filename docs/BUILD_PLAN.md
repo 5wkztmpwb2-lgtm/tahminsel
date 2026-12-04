@@ -27,6 +27,9 @@
 - [x] Team-side aggregation for count statistics with missing/null values blocked.
 - [x] BSD stat field paths verified against published OpenAPI schema (full-time + first-half).
 - [x] BSD per-match statistics availability gate using `available.stats` and `stat_keys`.
+- [x] Independent BSD shotmap event adapter for shot totals and shots on target.
+- [x] Preserve BSD aggregate stats and shotmap as separate definitions; do not reconcile known upstream discrepancies.
+- [ ] Verify stable shot-event identifiers and explicit period fields before enabling half-specific shot markets.
 - [ ] Verify a live authenticated BSD response and compare it with the documented schema.
 - [ ] Implement production provider adapters for BSD, SofaScore, Livesport and Maçkolik with separate metric definition IDs.
 - [ ] Source adapters and per-field provenance for all match, odds and player data.
