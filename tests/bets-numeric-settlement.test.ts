@@ -1,7 +1,7 @@
 import {describe,expect,it} from "vitest";
 import type {CardEvent} from "../src/domain/bets/numeric-settlement.js";
 import {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleFirstOrLastGoalTeamAndPeriod,settleFirstGoalTeam,settlePenaltyOccurs,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet,settleTeamHalfGoalPattern} from "../src/domain/bets/index.js";
-import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalCornersRange,settleFirstHalfCornersRange,settleTotalGoalsRange} from "../src/domain/bets/index.js";
+import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalCornersRange,settleFirstHalfCornersRange,settleMostCornersTeam,settleFirstCornerTeam,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter, integer, negative lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,2,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,-0.5,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
@@ -9,6 +9,20 @@ describe("European over/under settlement",()=>{
 });
 
 describe("period-specific corner over/under settlement",()=>{
+ it("settles the team with the most corners and ties",()=>{
+  expect(settleMostCornersTeam({metric:"corners",home:8,away:5})).toEqual({status:"settled",winningSelectionId:"1"});
+  expect(settleMostCornersTeam({metric:"corners",home:4,away:7})).toEqual({status:"settled",winningSelectionId:"2"});
+  expect(settleMostCornersTeam({metric:"corners",home:6,away:6})).toEqual({status:"settled",winningSelectionId:"X"});
+  expect(settleMostCornersTeam(null as never).status).toBe("invalid");
+ });
+ it("settles first corner team from strict event chronology and no-corner cases",()=>{
+  const events=[{id:"c1",team:"away" as const,period:"first_half" as const,matchMinute:12,sequence:1,occurredDuringMarketPeriod:true,afterFinalWhistle:false},{id:"c2",team:"home" as const,period:"first_half" as const,matchMinute:12,sequence:2,occurredDuringMarketPeriod:true,afterFinalWhistle:false}];
+  expect(settleFirstCornerTeam(events)).toEqual({status:"settled",winningSelectionId:"2"});
+  expect(settleFirstCornerTeam([])).toEqual({status:"settled",winningSelectionId:"none"});
+  expect(settleFirstCornerTeam([{...events[0]!,afterFinalWhistle:true}])).toEqual({status:"settled",winningSelectionId:"none"});
+  expect(settleFirstCornerTeam([events[0]!,{...events[0]!,id:"c3"}]).status).toBe("invalid");
+  expect(settleFirstCornerTeam(null as never).status).toBe("invalid");
+ });
  it("settles total and first-half corner range buckets",()=>{
   const fullCases:readonly [number,string][]=[[0,"0-8"],[8,"0-8"],[9,"9-11"],[11,"9-11"],[12,"12-plus"],[18,"12-plus"]];
   for(const [total,expected] of fullCases) expect(settleTotalCornersRange({metric:"corners",firstHalf:0,fullTime:total})).toEqual({status:"settled",winningSelectionId:expected});
