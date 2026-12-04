@@ -338,3 +338,44 @@ export function settleGoalInMinuteRange(events:readonly TimedGoalEvent[],startMi
  }
  return {status:"settled",outcome:(selection==="yes"?found:!found)?"win":"loss"};
 }
+
+
+export type GoalScoringSide="home"|"away";
+export type FirstLastGoalSelection=GoalScoringSide|"no_goal";
+export type FirstLastGoalKind="first"|"last";
+export interface TeamGoalEvent {goalId:string;scoringSide:GoalScoringSide;matchMinute:number;addedTime?:number;period:"first_half"|"second_half";sequence:number}
+function validTeamGoalEvents(events:readonly TeamGoalEvent[]):boolean {
+ const ids=new Set<string>();
+ for(const event of events){
+  if(!event.goalId||ids.has(event.goalId))continue;
+  ids.add(event.goalId);
+  if((event.scoringSide!=="home"&&event.scoringSide!=="away")||
+     !Number.isInteger(event.matchMinute)||event.matchMinute<1||event.matchMinute>90||
+     (event.period!=="first_half"&&event.period!=="second_half")||
+     (event.period==="first_half"&&event.matchMinute>45)||
+     (event.period==="second_half"&&event.matchMinute<46)||
+     (event.addedTime!==undefined&&(!Number.isInteger(event.addedTime)||event.addedTime<0))||
+     (event.addedTime!==undefined&&event.matchMinute!==45&&event.matchMinute!==90)||
+     !Number.isInteger(event.sequence)||event.sequence<0)return false;
+ }
+ return true;
+}
+/** Uses match period, displayed minute and provider event sequence; never guesses order from array position. */
+export function settleFirstOrLastGoalTeam(events:readonly TeamGoalEvent[],kind:FirstLastGoalKind,selection:FirstLastGoalSelection):BinarySettlement {
+ if(kind!=="first"&&kind!=="last")return {status:"invalid",reason:"Unknown first/last goal market"};
+ if(selection!=="home"&&selection!=="away"&&selection!=="no_goal")return {status:"invalid",reason:"Unknown scoring-team selection"};
+ if(!validTeamGoalEvents(events))return {status:"invalid",reason:"Invalid or inconsistent goal event data"};
+ const unique=events.filter((event,index)=>events.findIndex(other=>other.goalId===event.goalId)===index);
+ if(unique.length===0)return {status:"settled",outcome:selection==="no_goal"?"win":"loss"};
+ const sorted=[...unique].sort((a,b)=>{
+  const periodOrder=(a.period==="first_half"?0:1)-(b.period==="first_half"?0:1);
+  if(periodOrder!==0)return periodOrder;
+  const minuteOrder=a.matchMinute-b.matchMinute;
+  if(minuteOrder!==0)return minuteOrder;
+  const addedOrder=(a.addedTime??0)-(b.addedTime??0);
+  if(addedOrder!==0)return addedOrder;
+  return a.sequence-b.sequence;
+ });
+ const chosen=kind==="first"?sorted[0]:sorted[sorted.length-1];
+ return {status:"settled",outcome:selection===chosen.scoringSide?"win":"loss"};
+}
