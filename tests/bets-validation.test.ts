@@ -93,6 +93,14 @@ describe("production mapping gate", () => {
       reason: "Evidence must use the bookmaker's official domain and a valid checked-at timestamp",
     });
   });
+  it("rejects official evidence URLs containing query strings or fragments", () => {
+    for (const sourceUrl of [
+      "https://www.iddaa.com/rules?redirect=https://attacker.example",
+      "https://www.iddaa.com/rules#unverified-section",
+    ]) {
+      expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, sourceUrl }] }, catalog).ready).toBe(false);
+    }
+  });
   it("rejects official-looking URLs containing embedded credentials", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, sourceUrl: "https://attacker@www.iddaa.com/rules" }] }, catalog).ready).toBe(false);
   });
