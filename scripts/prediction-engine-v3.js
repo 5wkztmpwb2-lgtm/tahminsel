@@ -214,7 +214,7 @@
       if (!m || !scoreData) return null;
       return scoreData[Number(m[1])]?.[Number(m[2])] ?? null;
     }
-    if (/btts|karsilikli gol/.test(key + " " + name) && !/first_half_result_btts|first half result/.test(key + " " + name)) {
+    if (/btts|karsilikli gol/.test(key + " " + name) && rule?.type !== "firstHalfCombo" && !/first_half_result_btts|first half result/.test(key + " " + name)) {
       if (rule?.type === "bothHalvesBtts" || /both halves|her iki yari/.test(key + " " + name)) {
         const firstP = context.bttsFirst, secondP = context.bttsSecond;
         if (firstP === null || firstP === undefined || secondP === null || secondP === undefined) return null;
