@@ -35,10 +35,12 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   if (mapping.verification !== "verified" || market.verification !== "verified" || selection.verification !== "verified") {
     return { ready: false, reason: "Mapping, market, and selection must all be verified" };
   }
-  if (mapping.evidence.length === 0 || selection.evidence.length === 0) {
-    return { ready: false, reason: "Source evidence is required on mapping and selection" };
+  const marketEvidence = (market.evidence ?? []).filter((item) => item.bookmaker === mapping.bookmaker);
+  const selectionEvidence = selection.evidence.filter((item) => item.bookmaker === mapping.bookmaker);
+  if (mapping.evidence.length === 0 || marketEvidence.length === 0 || selectionEvidence.length === 0) {
+    return { ready: false, reason: "Bookmaker-specific evidence is required on mapping, market, and selection" };
   }
-  const evidence = [...mapping.evidence, ...selection.evidence];
+  const evidence = [...mapping.evidence, ...marketEvidence, ...selectionEvidence];
   if (evidence.some((item) =>
     !isOfficialBookmakerUrl(mapping.bookmaker, item.sourceUrl) ||
     !Number.isFinite(Date.parse(item.checkedAt)) ||
