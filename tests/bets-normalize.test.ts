@@ -19,6 +19,7 @@ describe("source label normalization",()=>{
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","X ve Yok").selectionId).toBe("X-no");
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","0-0").status).toBe("unknown");
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","2 ve Yok").selectionId).toBe("2-no");
+  expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","1+Var").selectionId).toBe("1-yes");
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","1 ve Var").selectionId).toBe("1-yes");
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner"," 1   ve   Var ").selectionId).toBe("1-yes");
   expect(normalizeFirstHalfResultAndBttsSelection("iddaa","0 ve Var").status).toBe("unknown");
