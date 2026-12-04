@@ -452,3 +452,33 @@ export function settleFirstOrLastGoalTeam(events:readonly TeamGoalEvent[],kind:F
  const chosen=kind==="first"?sorted[0]:sorted[sorted.length-1];
  return {status:"settled",outcome:selection===chosen.scoringSide?"win":"loss"};
 }
+
+export type FirstLastGoalTeamPeriodSelection=
+ | "home-first_half"|"home-second_half"
+ | "away-first_half"|"away-second_half"
+ | "no_goal";
+
+/** Settles first/last scorer together with the half, using official goal-event chronology. */
+export function settleFirstOrLastGoalTeamAndPeriod(
+ events:readonly TeamGoalEvent[],
+ kind:FirstLastGoalKind,
+ selection:FirstLastGoalTeamPeriodSelection
+):BinarySettlement {
+ if(kind!=="first"&&kind!=="last")return {status:"invalid",reason:"Unknown first/last goal market"};
+ if(!["home-first_half","home-second_half","away-first_half","away-second_half","no_goal"].includes(selection))return {status:"invalid",reason:"Unknown scoring-team and period selection"};
+ if(!validTeamGoalEvents(events))return {status:"invalid",reason:"Invalid or inconsistent goal event data"};
+ const unique=events.filter((event,index)=>events.findIndex(other=>other.goalId===event.goalId)===index);
+ if(unique.length===0)return {status:"settled",outcome:selection==="no_goal"?"win":"loss"};
+ const sorted=[...unique].sort((a,b)=>{
+  const periodOrder=(a.period==="first_half"?0:1)-(b.period==="first_half"?0:1);
+  if(periodOrder!==0)return periodOrder;
+  const minuteOrder=a.matchMinute-b.matchMinute;
+  if(minuteOrder!==0)return minuteOrder;
+  const addedOrder=(a.addedTime??0)-(b.addedTime??0);
+  if(addedOrder!==0)return addedOrder;
+  return a.sequence-b.sequence;
+ });
+ const chosen=kind==="first"?sorted[0]:sorted[sorted.length-1];
+ const winningSelection=`${chosen.scoringSide}-${chosen.period}`;
+ return {status:"settled",outcome:selection===winningSelection?"win":"loss"};
+}
