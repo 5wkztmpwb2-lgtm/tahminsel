@@ -36,7 +36,9 @@
 - [x] Bounded BSD archive ingestion worker: finished-event pages, availability-gated sections, provenance envelopes and checkpoint-last commits.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
-- [x] Structural node-postgres Pool adapter with client checkout, BEGIN/COMMIT/ROLLBACK and guaranteed release; database provisioning, credentials and live write verification remain pending.\n- [ ] Source adapters and per-field provenance for all match, odds and player data.
+- [x] Structural node-postgres Pool adapter with client checkout, BEGIN/COMMIT/ROLLBACK and guaranteed release.
+- [ ] Provision PostgreSQL, configure DATABASE_URL securely, apply the schema and verify a live insert/read/rollback cycle.
+- [ ] Source adapters and per-field provenance for all match, odds and player data.
 - [x] Stable BSD source-event upsert key; cross-provider match identity resolution and source conflict handling remain pending.
 - [ ] Odds/statistics completeness, freshness and plausibility checks.
 - [ ] Validate provider-specific shot and shots-on-target definitions; never merge non-equivalent metrics.
