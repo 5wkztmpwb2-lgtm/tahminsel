@@ -67,3 +67,12 @@ Research checked: 2026-12-04. This is a catalogue and rule research register, no
 - Operator-specific settlement edge cases (postponed, abandoned, void, extra time, own goals, player not starting, VAR corrections).
 - Priority markets' exact operator meanings and available lines.
 No prediction engine may consume a mapping marked unverified or conflicted.
+
+
+### BSD commentary event feed
+- `GET /api/v2/events/{id}/commentary/` publishes stable line IDs and documented event types including `yellow_card`, `second_yellow_card`, `red_card`, `corner`, `offside`, and shot events.
+- Corner and offside lines require `has_play_by_play: true`. Without play-by-play coverage, corners must remain unavailable; a missing corner line is not proof of zero.
+- Commentary documents card lines even without play-by-play coverage, but the published commentary field list does not guarantee a `rescinded` flag. Therefore the adapter preserves card timeline events but reports card counts as unknown unless every card line explicitly carries rescinded metadata. The incidents endpoint separately documents `rescinded: true`; a dedicated incidents adapter is still required before card counts can be considered fully verified.
+- Stable commentary IDs are used for refresh de-duplication. Duplicate IDs with conflicting event data block normalization.
+- These are BSD analysis events and do not replace bookmaker-specific card/corner settlement definitions.
+- Evidence: https://sports.bzzoiro.com/docs/football/events/
