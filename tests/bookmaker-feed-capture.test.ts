@@ -41,6 +41,13 @@ describe("raw bookmaker snapshot capture",()=>{
   const result=captureBookmakerSnapshot({...snapshot,payloadHash:"not-a-hash"},registry);
   expect(result.status).toBe("invalid_snapshot");
  });
+ it("quarantines a selection when provider bookmaker attribution conflicts with the declared operator",()=>{
+  const result=captureBookmakerSnapshot({...snapshot,markets:[{name:"Maç Sonucu",sourceBookmakerKey:"Nesine",selections:[{name:"1",odds:"2.15"}]}]},registry);
+  expect(result.status).toBe("captured");
+  if(result.status!=="captured")return;
+  expect(result.accepted).toHaveLength(0);
+  expect(result.quarantined[0]).toMatchObject({rawMarketName:"Maç Sonucu",rawSelectionName:"1",mappingStatus:"unknown",reason:"Provider bookmaker key does not match the declared bookmaker"});
+ });
  it("does not leak a verified label across bookmakers",()=>{
   const result=captureBookmakerSnapshot({...snapshot,bookmaker:"bilyoner"},registry);
   expect(result.status).toBe("captured");
