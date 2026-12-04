@@ -2,6 +2,8 @@ export interface BsdApiClientOptions {
   token: string;
   baseUrl?: string;
   fetcher?: typeof fetch;
+  /** Abort a stalled provider request rather than leaving an archive worker hanging indefinitely. */
+  timeoutMs?: number;
 }
 
 export interface BsdApiResponse<T> {
@@ -46,6 +48,8 @@ export function createBsdApiClient(options: BsdApiClientOptions) {
     throw new Error("BSD baseUrl must be the HTTPS Football v2 API root");
   }
   const fetcher = options.fetcher ?? fetch;
+  const timeoutMs = options.timeoutMs ?? 30_000;
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0) throw new Error("timeoutMs must be a positive safe integer");
 
   return {
     async get<T>(path: string): Promise<BsdApiResponse<T>> {
@@ -60,7 +64,8 @@ export function createBsdApiClient(options: BsdApiClientOptions) {
 
       const response = await fetcher(url, {
         method: "GET",
-        headers: { Authorization: `Token ${token}`, Accept: "application/json" }
+        headers: { Authorization: `Token ${token}`, Accept: "application/json" },
+        signal: AbortSignal.timeout(timeoutMs)
       });
       const raw = await response.text();
       let body: unknown = null;
