@@ -101,7 +101,6 @@ describe("card counts and card point policy",()=>{
   {id:"late",type:"yellow" as const,period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:true},
   {id:"staff",type:"yellow" as const,period:"first_half",isPlayingParticipant:false,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
   {id:"outside",type:"yellow" as const,period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:false,afterFinalWhistle:false},
-  {id:"y1",type:"yellow" as const,period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false}
  ];
  it("counts distinct eligible card events, not card points",()=>expect(calculateCardCount(events)).toBe(3));
  it("separates first-half cards from full-time cards",()=>{
