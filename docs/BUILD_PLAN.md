@@ -100,3 +100,4 @@
 
 - [x] Share the current Spor Toto fixed-odds settlement core between Oley and Bilyoner with explicit operator-specific entry points; both remain gated to confirmed fixed-odds İddaa products.
 - [ ] Verify Bilyoner player-market interrupted-match exceptions separately; do not assume generic match-market settlement covers player props.
+- [x] Expose the same current-plan fixed-odds settlement core through explicit Nesine and direct İddaa entry points; every wrapper remains blocked unless product scope is confirmed.
