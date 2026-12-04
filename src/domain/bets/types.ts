@@ -12,7 +12,7 @@ export interface CanonicalSelection {
   id: string; labelTr: string; verification: VerificationStatus; evidence: RuleEvidence[];
 }
 export interface CanonicalMarket {
-  id: string; family: MarketFamily; labelTr: string; selections: CanonicalSelection[]; verification: VerificationStatus;
+  id: string; family: MarketFamily; labelTr: string; selections: CanonicalSelection[]; verification: VerificationStatus; evidence?: RuleEvidence[];
 }
 export interface SourceMarketLabel {
   bookmaker: Bookmaker; rawMarketName: string; rawSelectionName: string;
