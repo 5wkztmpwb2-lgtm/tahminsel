@@ -4,7 +4,7 @@ import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/inde
 
 const evidence = { bookmaker: "iddaa" as const, sourceUrl: "https://www.iddaa.com/yardim/futbol", checkedAt: "2026-12-04T00:00:00Z" };
 const catalog: CanonicalMarket[] = [{
-  id: "match-result", family: "match_result", labelTr: "Maç Sonucu", verification: "verified",
+  id: "match-result", family: "match_result", labelTr: "Maç Sonucu", verification: "verified", evidence: [evidence],
   selections: [{ id: "1", labelTr: "1", verification: "verified", evidence: [evidence] }]
 }];
 const mapping: SourceMarketLabel = {
