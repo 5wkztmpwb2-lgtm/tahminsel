@@ -1,0 +1,68 @@
+# Tahminsel — Odds Provider Evaluation
+
+Checked: 2026-12-04
+Target branch: `v2-clean-start`
+
+## Decision
+
+**No external provider is approved yet as the production source for operator-specific Turkish bookmaker odds.**
+
+The first release of the Bahis Anlamlandırma Motoru must not infer that an odds aggregator's market dictionary is the same thing as Nesine, İddaa, Bilyoner, Oley or Misli's original feed labels. A provider is eligible for production mapping only after we capture an actual response and verify bookmaker identity, event identity, raw market ID/name, raw selection ID/name, timestamp and payload provenance.
+
+BSD remains useful for supported match analytics, historical event data and consensus odds. It is not evidence for operator-specific raw market mappings or HT/FT coverage; see `BETTING_SEMANTICS_RESEARCH.md`.
+
+## Candidate assessment
+
+| Provider | Verified public capability | Gap against Tahminsel requirements | Current decision |
+|---|---|---|---|
+| Euro365 Sports Odds API | REST + WebSocket; live and pre-match events; market/outcome dictionary; soccer market IDs include 1X2, BTTS, 1st-half 1X2, correct score and HT/FT-style market IDs; free sandbox key documented | Public docs do not establish that prices are attributable to Nesine/İddaa/Bilyoner/Oley/Misli or that original Turkish operator raw IDs/labels are preserved. Its current V1 settlement docs say HT/FT and stat-driven markets remain pending until later enrichment. | **Sandbox evaluation candidate only.** Do not authorize production mappings before vendor answers and raw payload capture. |
+| iSports API — Football Odds Pro | Documents 18-agency odds, 200+ bookmaker 1X2 odds, HT/FT and correct-score endpoints, and historical odds changes. | The published 18-agency list names international books (e.g. Bet365, Bwin, 1xBet) and does not establish Turkish operator coverage. Odds Pro is listed at USD 599/month. Some odds use Hong Kong format; conversion and line policy must be verified. | **Not approved as Turkish primary source.** Could be reconsidered only if vendor confirms the exact Turkish brands and raw labels in writing. |
+| API-Football / API-Sports | Prematch bookmaker/bet catalogues and odds; live odds endpoint; documented bookmaker and bet IDs. | Prematch odds are documented as retained for 7 days and updated every 3 hours; live odds disappear after matches and no history is stored in that endpoint. Public docs do not establish the required Turkish operators or full HT/FT/stat/player market coverage. | **Possible fixture/limited odds fallback, not primary feed.** |
+| Oranigo / public comparison pages | Publicly describes comparison of İddaa, Oley, Nesine, Bilyoner and Misli for 1X2, selected totals and BTTS. | Public methodology says updates occur every two hours; it is not a documented licensed API contract and does not expose the full market depth or raw feed payload needed for mapping validation. | **Research lead only; not an integration source.** |
+| TXODDS | Public legacy documentation describes a separate HT/FT match-odds feed. | Public document is old and does not prove current coverage, Turkish operator access, contract terms or raw source-label preservation. | **Enterprise enquiry only.** |
+
+## Non-negotiable vendor questions
+
+Before paying for a plan or writing a provider adapter, obtain written answers and a sample payload for:
+
+1. Do you cover the Turkish brands **Nesine, İddaa, Bilyoner, Oley and Misli** individually? Return exact bookmaker names/IDs and current coverage by league.
+2. Are prices bookmaker-specific, consensus/aggregated, or sourced from another book? Can each price be attributed to its original bookmaker?
+3. Does the raw response preserve the upstream market ID/name and selection ID/name, or does the provider normalize/translate them?
+4. Supply real examples for: 1X2, first-half result, BTTS, first-half-and-BTTS, HT/FT nine-way, correct score, corners, cards, shots, fouls, offsides, throw-ins and player markets.
+5. Are opening/current/closing odds and timestamped price changes retained? For how long? Are suspended, removed, settled and void states explicit?
+6. What are the Turkish league/fixture coverage, polling limits, update latency, historical backfill limits, SLA, data redistribution rights and total monthly cost?
+7. Can a sandbox or trial key return a real Turkish match payload without exposing credentials in client code?
+
+## Acceptance gate for a provider adapter
+
+A provider is not considered integrated merely because an HTTP request succeeds. The adapter must pass all of these gates:
+
+- Exact bookmaker identity is present and stable.
+- Raw event, market and selection identifiers/names are preserved.
+- Each raw response has a capture timestamp, sanitized HTTPS source reference and SHA-256 payload hash.
+- Unknown or changed market labels are quarantined; no fuzzy aliasing or cross-bookmaker mapping.
+- Sample payloads cover the agreed markets and Turkish competitions.
+- Odds format, line format, suspension state and update semantics are explicitly decoded and tested.
+- API quota, retry, outage and historical-archive behaviour are tested.
+- Contract/licence permits the intended storage, analysis and display use.
+
+## Implementation order
+
+1. Keep the provider-neutral raw-response capture adapter and exact-match mapping registry as the ingestion boundary.
+2. Obtain one genuine Turkish bookmaker payload from a provider or a licensed partner.
+3. Validate the payload and map one market end-to-end (start with 1X2 or a simple goal market); keep all unverified markets quarantined.
+4. Only after the source contract and sample pass, implement the provider-specific parser and integration tests.
+5. Expand market-by-market; do not enable predictions for a market until its meaning and source mapping are verified.
+
+## Sources
+
+- Euro365 API docs: https://api.euro365.bet/docs/ — event/odds endpoints, market dictionary, sandbox and WebSocket documentation. The docs list HT/FT-style market IDs but state that HT/FT settlement remains pending in V1.
+- iSports API Football Odds Pro: https://www.isportsapi.com/en/products/detail/football-api-product-54.html — product scope, published agency list, historical odds and listed price.
+- iSports API European Odds documentation: https://www.isportsapi.com/docs.html?id=44 — 200+ bookmaker 1X2 endpoint and bookmaker-specific company IDs.
+- API-Football documentation: https://www.api-football.com/documentation-v3 — bookmaker/bet catalogues and prematch/live odds retention/update notes.
+- Oranigo methodology: https://orandata.com/nasil-calisir — public description of five Turkish brands and limited market/update coverage.
+- TXODDS legacy feed guide: https://www.txodds.com/docs/TXODDS_TXAPI_Market_Odds_Feed_User_Guide.pdf — historical HT/FT feed reference; current availability must be reconfirmed.
+
+## Status
+
+Research shortlist created. **No provider key was added, no provider credentials were requested, and no production provider integration was claimed.**
