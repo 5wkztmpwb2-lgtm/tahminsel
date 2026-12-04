@@ -31,7 +31,7 @@ export interface BsdCommentaryFeed {
   hasPlayByPlay: boolean;
   events: BsdCommentaryEvent[];
   counts: {
-    corners: { home: number; away: number };
+    corners: { home: number | null; away: number | null };
     cards: { home: null; away: null };
   };
 }
@@ -117,7 +117,7 @@ export function normalizeBsdCommentary(
 
   const events = [...eventsById.values()];
   const counts = {
-    corners: { home: 0, away: 0 },
+    corners: body.has_play_by_play ? { home: 0, away: 0 } : { home: null, away: null },
     cards: { home: null, away: null }
   };
   for (const event of events) {
