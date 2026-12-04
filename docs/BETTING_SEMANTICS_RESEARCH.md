@@ -161,3 +161,21 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - This module decides the settlement route only. It does not invent scores, calculate a winning selection, or replace official event/settlement data. Missing product scope, invalid date/timezone or unsupported state blocks settlement.
 - Focused tests cover product-scope gating, the local calendar-day boundary, timezone conversion, irrevocably determined selections, second-half result-market exception, restart/resume/completion and invalid inputs.
 - This is an initial Oley fixed-odds rule-15 implementation, not proof of a live Oley settlement integration. Production activation still requires captured Oley feed/product identity and official settlement payload evidence.
+
+
+## Misli weekly special-market settlement scope (checked 2026-12-04)
+- Misli's published “Karşılaşma Özel Bahisleri” help page says weekly markets cover all fixtures in the relevant league/tournament week and are settled after all covered fixtures are completed.
+- If at least one covered fixture is postponed, cancelled or not completed within its scheduled period, all selections/markets whose outcomes are not yet determined are settled at odds 1.00.
+- Extra time and penalty shoot-outs are excluded for these weekly markets.
+- This is a special weekly-market rule only. It must not be applied to ordinary Misli single-match markets or to another operator's products.
+- Implementation: `src/domain/bets/misli-weekly-settlement-policy.ts` requires explicit confirmation of `confirmed_weekly_special` product scope. It distinguishes completed fixtures, postponed/cancelled/not-completed fixtures, already-determined selections, unresolved selections and unknown finality. Unknown scope/finality blocks settlement.
+- Source: Misli Help, “Karşılaşma Özel Bahisleri”, https://www.misli.com/misli-yardim-webview/karsilasma_ozel_bahisleri.
+- The helper decides the settlement route only. It does not determine the market winner, infer whether a selection is final, or replace the official settlement feed. Exact weekly market feed identity and settlement payloads remain unverified.
+
+## Bilyoner interrupted-match settlement wording — operator verification boundary (checked 2026-12-04)
+- Bilyoner's help page “Maç İptal Olur Veya Ertelenirse Kuponum Nasıl Değerlendirilir?” says postponed/cancelled matches are governed by the fixed-odds game rules; a match not played within the next calendar day (match-country local time) is void at 1.00. It defines the window as the end of the next calendar day, not a rolling 24 hours.
+- For interrupted matches, the page says that if the match is not played within the next calendar day, all bets are void at 1.00 except bets whose outcome was already determined at interruption; its explanation applies irrespective of whether interruption was in the first or second half.
+- The same page says a fixture restarted from the beginning is evaluated using the score at interruption, not the restarted match.
+- This public help wording does not expressly describe the second-half-started match-result/double-chance/HFT/handicap exception present in Spor Toto general rule 15 used as the scoped Oley fixed-odds baseline. Treat this as an operator wording/scope discrepancy; do not copy the Oley second-half exception into Bilyoner code until the applicable current Bilyoner product rules and official settlement evidence are reconciled.
+- Source: Bilyoner Help, https://yardim.bilyoner.com/hc/tr/articles/13884746983569-Ma%C3%A7-%C4%B0ptal-Olur-Veya-Ertelenirse-Kuponum-Nas%C4%B1l-De%C4%9Ferlendirilir.
+- Bilyoner's football-market help page separately defines player and match markets, but does not by itself verify the settlement payload or raw feed labels. Keep those unverified.
