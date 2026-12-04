@@ -29,12 +29,12 @@ describe("BSD API client", () => {
     expect(fetcher).toHaveBeenCalledOnce();
   });
 
-  it("rejects missing credentials, unsafe paths, and non-HTTPS API roots", () => {
+  it("rejects missing credentials, unsafe paths, and non-HTTPS API roots", async () => {
     expect(() => createBsdApiClient({ token: " " })).toThrow();
     expect(() => createBsdApiClient({ token: "x", baseUrl: "http://sports.bzzoiro.com/api/v2/" })).toThrow();
     const client = createBsdApiClient({ token: "x" });
-    expect(() => client.get("https://evil.example/events/")).toThrow();
-    expect(() => client.get("/../private")).toThrow();
+    await expect(client.get("https://evil.example/events/")).rejects.toThrow();
+    await expect(client.get("/../private")).rejects.toThrow();
   });
 
   it("exposes typed API errors", () => {
