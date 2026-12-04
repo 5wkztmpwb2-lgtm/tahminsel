@@ -2,7 +2,7 @@
   "updated_at": "2026-12-04T04:59:46.325Z",
   "source": "ESPN public soccer API",
   "description": "Tamamlanmış maçların kalıcı skor ve istatistik arşivi",
-  "total_matches": 1718,
+  "total_matches": 1719,
   "matches_with_statistics": 1329,
   "matches_waiting_for_statistics": 381,
   "matches": [
@@ -1737975,6 +1737975,42 @@
       "completed": true,
       "homeScore": 1,
       "awayScore": 1,
+      "winner": "draw",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "statistics": {
+        "available": false,
+        "statisticsStatus": "missing",
+        "source": null,
+        "teamStatistics": [],
+        "playerStatistics": [],
+        "playerEvents": []
+      }
+    },
+    {
+      "id": "mackolik-4428377",
+      "eventId": null,
+      "mackolikId": "4428377",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4428377",
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "league": "Norveç · Eliteserien",
+      "country": "Norveç",
+      "leagueName": "Eliteserien",
+      "leagueSlug": "nor.1",
+      "home": "Molde",
+      "away": "Viking",
+      "date": "2026-12-04T18:00:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 2,
+      "awayScore": 2,
       "winner": "draw",
       "halfTimeScore": {
         "home": 0,
