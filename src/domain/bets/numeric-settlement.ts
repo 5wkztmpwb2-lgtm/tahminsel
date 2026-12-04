@@ -161,14 +161,14 @@ export function isValidCardPointPolicy(policy:CardPointPolicy):boolean {
 }
 /** Calculates operator-defined card points for one period; full_time aggregates both halves. */
 export function calculateCardPointsForPeriod(events:readonly CardEvent[],policy:CardPointPolicy,period:CardMarketPeriod):number {
- if(!Array.isArray(events))return Number.NaN;
+ if(!validCardEventList(events))return Number.NaN;
  if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return Number.NaN;
  if(!isValidCardPointPolicy(policy))return Number.NaN;
  return eligibleCardEvents(events,period).reduce((sum,event)=>sum+(event.type==="yellow"?policy.yellow:event.type==="direct_red"?policy.directRed:policy.secondYellowRed),0);
 }
 /** Returns NaN for an invalid operator policy so callers can fail closed. */
 export function calculateCardPoints(events:readonly CardEvent[],policy:CardPointPolicy):number {
- if(!Array.isArray(events)||events.some(event=>!event||typeof event!=="object"))return Number.NaN;
+ if(!validCardEventList(events))return Number.NaN;
  if(!isValidCardPointPolicy(policy))return Number.NaN;
  return eligibleCardEvents(events).reduce((sum,event)=>sum+(event.type==="yellow"?policy.yellow:event.type==="direct_red"?policy.directRed:policy.secondYellowRed),0);
 }
