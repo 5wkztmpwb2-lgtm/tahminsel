@@ -1,9 +1,6 @@
 name: BSD league and season discovery
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - v2-clean-start
 permissions:
   contents: read
 jobs:
