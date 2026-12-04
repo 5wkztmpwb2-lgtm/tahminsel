@@ -20,7 +20,7 @@ export interface BsdArchivePersistence {
   /** Persist the checkpoint only after every event in the page has been upserted. */
   saveCheckpoint(checkpoint: BsdArchiveCheckpoint): Promise<void>;
   /** Optional atomic page commit, implemented by transaction-capable stores. */
-  commitPage?(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint): Promise<void>;
+  commitPage?(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint, expectedCheckpoint: BsdArchiveCheckpoint): Promise<void>;
 }
 
 export interface BsdArchivePageCommitResult {
@@ -67,7 +67,7 @@ export async function commitBsdArchivePage(
   });
 
   if (persistence.commitPage) {
-    await persistence.commitPage(records, nextCheckpoint);
+    await persistence.commitPage(records, nextCheckpoint, checkpoint);
   } else {
     for (const record of records) await persistence.upsertEvent(record);
     await persistence.saveCheckpoint(nextCheckpoint);
