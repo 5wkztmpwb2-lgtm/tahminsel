@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -153,5 +153,25 @@ describe("period-specific pass settlement",()=>{
  it("rejects invalid pass counts",()=>{
   expect(settlePassesOverUnder({...attempted,firstHalf:-1},"first_half",0.5,"over").status).toBe("invalid");
   expect(settlePassesOverUnder({...completed,fullTime:80},"full_time",0.5,"over").status).toBe("invalid");
+ });
+});
+
+
+describe("period-specific possession percentage settlement",()=>{
+ const s={
+  firstHalf:{home:56.5,away:43.5},
+  secondHalf:{home:48.5,away:51.5},
+  fullTime:{home:52.5,away:47.5}
+ };
+ it("settles possession using the requested team and period percentages",()=>{
+  expect(settlePossessionOverUnder(s,"first_half","home",55.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settlePossessionOverUnder(s,"second_half","away",50.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settlePossessionOverUnder(s,"full_time","home",52.5,"under")).toEqual({status:"settled",outcome:"loss"});
+ });
+ it("accepts decimal percentages and rejects invalid or inconsistent pairs",()=>{
+  expect(settlePossessionOverUnder({...s,firstHalf:{home:55.25,away:44.75}},"first_half","home",55.5,"under").status).toBe("settled");
+  expect(settlePossessionOverUnder({...s,firstHalf:{home:105,away:-5}},"first_half","home",50.5,"over").status).toBe("invalid");
+  expect(settlePossessionOverUnder({...s,secondHalf:{home:60,away:45}},"second_half","home",50.5,"over").status).toBe("invalid");
+  expect(settlePossessionOverUnder(s,"full_time","home",100.5,"over").status).toBe("invalid");
  });
 });
