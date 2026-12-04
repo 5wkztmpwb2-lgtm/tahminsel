@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPostgresBsdArchivePersistence } from "../src/domain/bets/bsd-postgres-archive-persistence.js";
+import { createPostgresBsdArchivePersistence, loadOrCreateBsdArchiveCheckpoint } from "../src/domain/bets/bsd-postgres-archive-persistence.js";
 import { createBsdArchivedEventRecord } from "../src/domain/bets/bsd-archive-record.js";
 import { createBsdArchiveCheckpoint } from "../src/domain/bets/bsd-archive-checkpoint.js";
 import { createBsdEventCoverageSnapshot } from "../src/domain/bets/bsd-data-coverage.js";
@@ -77,5 +77,39 @@ describe("PostgreSQL BSD archive persistence", () => {
       async query() { return { rows: [] }; }
     });
     await expect(persistence.loadCheckpoint(4, 2026)).resolves.toBeNull();
+  });
+
+  it("creates an initial checkpoint when the database has none", async () => {
+    const statements: string[] = [];
+    const persistence = createPostgresBsdArchivePersistence({
+      async query(sql) {
+        statements.push(sql);
+        return sql.includes("SELECT") ? { rows: [] } : {};
+      }
+    });
+    const checkpoint = await loadOrCreateBsdArchiveCheckpoint(persistence, {
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 3, pageSize: 2
+    });
+    expect(checkpoint.nextOffset).toBe(0);
+    expect(checkpoint.status).toBe("pending");
+    expect(statements).toHaveLength(2);
+    expect(statements[0]).toContain("SELECT");
+    expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoints");
+  });
+
+  it("refuses to resume when the upstream finished count has changed", async () => {
+    const persistence = createPostgresBsdArchivePersistence({
+      async query(sql) {
+        if (sql.includes("SELECT")) return { rows: [{
+          source_id: "bsd", league_id: 4, season_id: 2026,
+          expected_finished_count: 5, page_size: 2, next_offset: 2,
+          completed_pages: 1, processed_event_ids: [77, 78], status: "pending"
+        }] };
+        throw new Error("Unexpected write");
+      }
+    });
+    await expect(loadOrCreateBsdArchiveCheckpoint(persistence, {
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 6
+    })).rejects.toThrow("finished-match count changed");
   });
 });
