@@ -100,7 +100,9 @@ export async function ingestBsdArchivePage(
     };
 
     // Fetch independent sections only when BSD explicitly reports them as available.
-    if (available.stats === true || available.shotmap === true) {\n      sections.stats = await get<unknown>(`/events/${eventId}/stats/`);\n    }
+    if (available.stats === true || available.shotmap === true) {
+      sections.stats = await get<unknown>(`/events/${eventId}/stats/`);
+    }
     if (available.shotmap === true && sections.stats && typeof sections.stats === "object") {
       const stats = sections.stats as Record<string, unknown>;
       if (stats.shotmap !== undefined && stats.shotmap !== null) sections.shotmap = stats.shotmap;
