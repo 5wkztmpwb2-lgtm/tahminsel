@@ -276,7 +276,11 @@ assert.match(watchdogSource, /shouldDispatch\(health\.checkedAt, dataRuns, 20\)/
 assert.match(watchdogSource, /shouldDispatch\(live\.checkedAt, liveRuns, 10\)/, "Gözcü Maçkolik canlı akışının 10 dakikalık güncellik eşiğini denetlemeli.");
 assert.match(watchdogSource, /mackolik-live\.yml/, "Gözcü durmuş canlı akışı yeniden başlatabilmeli.");
 const systemStatusWorkflow = fs.readFileSync(".github/workflows/system-status.yml", "utf8");
-assert.ok(systemStatusWorkflow.includes('workflows: ["Tahminsel Otomatik Veri Güncelleme", "Tahminsel Otomatik Testler"]') && systemStatusWorkflow.includes("types: [completed]"), "Sistem durumu veri hattı ve otomatik testler tamamlandıktan sonra son sonuçlarla yeniden hesaplanmalı.");
+assert.ok(systemStatusWorkflow.includes("workflow_dispatch:") && !systemStatusWorkflow.includes("workflow_run:"),
+  "Sistem durumu ayrı bir yinelenen workflow olarak değil, manuel teşhis veya veri hattının tek commit'iyle güncellenmeli.");
+const updateDataWorkflow = fs.readFileSync(".github/workflows/update-data.yml", "utf8");
+assert.ok(updateDataWorkflow.includes("Sistem durumunu aynı veri kaydına dahil et"),
+  "Ana veri hattı sistem durumunu aynı atomik veri kaydına dahil etmeli.");
 
 for (const [index, source] of inlineScripts.entries()) {
   assert.doesNotThrow(

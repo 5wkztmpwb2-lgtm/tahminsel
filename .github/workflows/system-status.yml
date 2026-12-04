@@ -10,10 +10,6 @@ on:
       - ".github/workflows/system-status.yml"
       - "scripts/system-status.js"
       - "scripts/test-system-status.js"
-  workflow_run:
-    workflows: ["Tahminsel Otomatik Veri Güncelleme", "Tahminsel Otomatik Testler"]
-    types: [completed]
-    branches: [main]
 
 permissions:
   actions: read
