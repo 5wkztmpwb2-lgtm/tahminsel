@@ -86,7 +86,16 @@ export async function repairBsdArchiveSections(
         continue;
       }
       const remaining = parseBsdRateLimitRemaining(response.rateLimit);
-      await options.quotaGuard?.observeResponse(response.rateLimit);
+      let observationFailed = false;
+      try {
+        await options.quotaGuard?.observeResponse(response.rateLimit);
+      } catch (error) {
+        // The provider payload is already received: retain it even if quota-ledger
+        // reconciliation fails, then stop before issuing any further requests.
+        stopError = error;
+        stopAfterCurrentRecord = true;
+        observationFailed = true;
+      }
       record.sections[section] = response.data;
       record.sectionFetchStatus[section] = { state: "fetched" };
       repairedSections += 1;
@@ -99,6 +108,7 @@ export async function repairBsdArchiveSections(
         repairedSections += 1;
       }
       changed = true;
+      if (observationFailed) break;
       if (remaining === 0) {
         stopAfterCurrentRecord = true;
         break;
