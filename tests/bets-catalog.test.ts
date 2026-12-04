@@ -268,9 +268,10 @@ describe("canonical betting vocabulary",()=>{
  });
  it("blocks dynamic threshold markets that carry guessed static selections or omit their threshold policy",()=>{
   const original=INITIAL_MARKET_CATALOG.find(x=>x.id==="team-shots")!;
+  const missingThresholdPolicy=Object.fromEntries(Object.entries(original).filter(([key])=>key!=="thresholdPolicy")) as typeof original;
   const broken=[
    {...original,selections:[{id:"over",labelTr:"Üst",verification:"unverified" as const,evidence:[]}]},
-   {...original,thresholdPolicy:undefined},
+   missingThresholdPolicy,
   ];
   const issues=auditCanonicalMarketCatalog(broken);
   expect(issues.map(x=>x.code)).toContain("dynamic_market_has_static_selections");
