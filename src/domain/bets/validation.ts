@@ -2,6 +2,26 @@ import type { CanonicalMarket, SourceMarketLabel } from "./types.js";
 
 export interface MappingValidation { ready: boolean; reason?: string }
 
+const OFFICIAL_BOOKMAKER_DOMAINS: Readonly<Record<SourceMarketLabel["bookmaker"], string>> = {
+  nesine: "nesine.com",
+  iddaa: "iddaa.com",
+  bilyoner: "bilyoner.com",
+  oley: "oley.com",
+  misli: "misli.com",
+};
+
+function isOfficialBookmakerUrl(bookmaker: SourceMarketLabel["bookmaker"], sourceUrl: string): boolean {
+  try {
+    const url = new URL(sourceUrl);
+    const host = url.hostname.toLocaleLowerCase("en-US");
+    const domain = OFFICIAL_BOOKMAKER_DOMAINS[bookmaker];
+    return ["https:", "http:"].includes(url.protocol) &&
+      (host === domain || host.endsWith(`.${domain}`));
+  } catch {
+    return false;
+  }
+}
+
 /** Fail closed: no model may consume an unverified or unsupported mapping. */
 export function validateProductionMapping(mapping: SourceMarketLabel, catalog: readonly CanonicalMarket[]): MappingValidation {
   if (!mapping.rawMarketName.trim() || !mapping.rawSelectionName.trim()) {
@@ -18,12 +38,11 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
     return { ready: false, reason: "Source evidence is required on mapping and selection" };
   }
   const evidence = [...mapping.evidence, ...selection.evidence];
-  if (evidence.some((item) => {
-    try {
-      const url = new URL(item.sourceUrl);
-      return !["https:", "http:"].includes(url.protocol) || !Number.isFinite(Date.parse(item.checkedAt)) || item.bookmaker !== mapping.bookmaker;
-    } catch { return true; }
-  })) return { ready: false, reason: "Evidence URL or checked-at timestamp is invalid" };
+  if (evidence.some((item) =>
+    !isOfficialBookmakerUrl(mapping.bookmaker, item.sourceUrl) ||
+    !Number.isFinite(Date.parse(item.checkedAt)) ||
+    item.bookmaker !== mapping.bookmaker,
+  )) return { ready: false, reason: "Evidence must use the bookmaker's official domain and a valid checked-at timestamp" };
   return { ready: true };
 }
 
