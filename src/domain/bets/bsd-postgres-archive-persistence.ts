@@ -69,6 +69,7 @@ export function createPostgresBsdArchivePersistence(
   executor: BsdPostgresExecutor
 ): BsdArchivePersistence & {
   loadCheckpoint(leagueId: number, seasonId: number): Promise<BsdArchiveCheckpoint | null>;
+  commitPage(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint): Promise<void>;
 } {
   const upsertEvent = async (target: BsdPostgresExecutor, record: BsdArchivedEventRecord) => {
     await target.query(
