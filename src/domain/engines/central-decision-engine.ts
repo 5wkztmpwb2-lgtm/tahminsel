@@ -1,0 +1,124 @@
+import {
+  validateExpertBotOutput,
+  type ExpertBotOutput,
+  type ExpertBotId,
+  type ExpertForecast,
+  type SharedExpertBotInput,
+} from "./bot-contracts.js";
+
+export interface CentralDecisionCandidate {
+  marketId: string;
+  selectionId: string;
+  probability: number;
+  confidence: "low" | "medium" | "high";
+  contributingBots: readonly ExpertBotId[];
+  sourceIds: readonly string[];
+  evidenceIds: readonly string[];
+}
+
+export interface CentralDecisionResult {
+  contractVersion: "1";
+  matchId: string;
+  status: "ready" | "partial" | "blocked";
+  candidates: readonly CentralDecisionCandidate[];
+  rejected: readonly { botId: ExpertBotId; reason: string }[];
+  warnings: readonly string[];
+}
+
+const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
+  "goals-and-result": new Set([
+    "match-result", "double-chance", "half-time-full-time",
+    "first-half-result-and-btts", "both-teams-to-score", "first-half-btts",
+    "second-half-btts", "first-second-half-btts-combination", "both-halves-btts",
+    "first-half-score", "total-goals-over-under", "total-goals-range",
+    "first-half-goals-over-under", "second-half-goals-over-under",
+  ]),
+  "match-statistics": new Set([
+    "total-corners-over-under", "first-half-corners-over-under",
+    "total-cards-over-under", "first-half-offsides-over-under",
+    "total-offsides-over-under", "first-half-shots-over-under",
+    "total-shots-over-under", "shots-on-target-over-under",
+    "team-corners-over-under", "team-cards-over-under",
+  ]),
+  "player-performance": new Set([
+    "player-goals", "player-assists", "player-shots",
+    "player-shots-on-target", "player-passes", "player-tackles",
+    "player-cards", "player-offsides", "player-saves",
+    "first-goalscorer", "last-goalscorer",
+  ]),
+};
+
+/**
+ * The central engine is a consistency gate, not a probability model.
+ * It accepts only valid, provenance-backed forecasts from their owning bot.
+ * Odds are intentionally absent: this layer cannot construct a value bet or
+ * coupon until a separately verified price is supplied.
+ */
+export function runCentralDecisionEngine(
+  input: SharedExpertBotInput,
+  outputs: readonly ExpertBotOutput[],
+): CentralDecisionResult {
+  const rejected: { botId: ExpertBotId; reason: string }[] = [];
+  const warnings: string[] = [];
+  const seenBots = new Set<ExpertBotId>();
+  const candidates = new Map<string, CentralDecisionCandidate>();
+  const conflicts = new Set<string>();
+
+  for (const output of outputs) {
+    if (seenBots.has(output.botId)) {
+      rejected.push({ botId: output.botId, reason: "duplicate_bot_output" });
+      continue;
+    }
+    seenBots.add(output.botId);
+
+    const validation = validateExpertBotOutput(input, output);
+    if (!validation.valid) {
+      rejected.push({ botId: output.botId, reason: validation.errors.join(",") });
+      continue;
+    }
+    if (output.status !== "complete" && output.status !== "partial") {
+      warnings.push(`${output.botId}:no_usable_forecasts`);
+      continue;
+    }
+
+    for (const forecast of output.forecasts) {
+      if (forecast.status !== "priced") continue;
+      if (!OWNED_MARKETS[output.botId].has(forecast.marketId)) {
+        rejected.push({ botId: output.botId, reason: "market_outside_bot_ownership" });
+        continue;
+      }
+      const key = `${forecast.marketId}::${forecast.selectionId}`;
+      const existing = candidates.get(key);
+      if (existing) {
+        conflicts.add(key);
+        candidates.delete(key);
+        warnings.push(`duplicate_forecast_conflict:${key}`);
+        continue;
+      }
+      candidates.set(key, {
+        marketId: forecast.marketId,
+        selectionId: forecast.selectionId,
+        probability: forecast.probability!,
+        confidence: forecast.confidence!,
+        contributingBots: [output.botId],
+        sourceIds: forecast.sourceIds,
+        evidenceIds: forecast.evidenceIds,
+      });
+    }
+  }
+
+  for (const key of conflicts) candidates.delete(key);
+  const candidateList = [...candidates.values()];
+  const status = candidateList.length === 0 ? "blocked"
+    : rejected.length > 0 || warnings.length > 0 || outputs.length < 3 ? "partial"
+    : "ready";
+
+  return {
+    contractVersion: "1",
+    matchId: input.match.matchId,
+    status,
+    candidates: candidateList,
+    rejected,
+    warnings,
+  };
+}
