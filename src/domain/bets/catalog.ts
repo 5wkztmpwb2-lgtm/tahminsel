@@ -35,6 +35,7 @@ const verifiedIddaaBulletinSelections=(pairs:readonly (readonly [string,string])
 const verifiedFootballEvidence=[...nesineFootballProgramEvidence,...iddaaBulletinEvidence];
 const overUnderSelections=()=>selections([["under","Alt"],["over","Üst"]]);
 const matchResultAndOverUnderSelections=()=>selections([["1-under","1 & Alt"],["X-under","0 & Alt"],["2-under","2 & Alt"],["1-over","1 & Üst"],["X-over","0 & Üst"],["2-over","2 & Üst"]]);
+const firstHalfResultAndOverUnderSelections=()=>selections([["1-under","1 & Alt"],["X-under","0 & Alt"],["2-under","2 & Alt"],["1-over","1 & Üst"],["X-over","0 & Üst"],["2-over","2 & Üst"]]);
 const matchResultAndBttsSelections=()=>selections([["1-yes","1 & Var"],["X-yes","0 & Var"],["2-yes","2 & Var"],["1-no","1 & Yok"],["X-no","0 & Yok"],["2-no","2 & Yok"]]);
 const goalsOverUnderAndBttsSelections=()=>selections([["under-yes","Alt & Var"],["over-yes","Üst & Var"],["under-no","Alt & Yok"],["over-no","Üst & Yok"]]);
 const hftEvidence = [
@@ -78,9 +79,12 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"total-goals-over-under",family:"goals",labelTr:"Toplam Gol Alt/Üst (Avrupa yarım gol çizgileri)",verification:"verified",linePolicy:"european_half",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["under","Alt"],["over","Üst"]])},
  {id:"total-goals-range",family:"goals",labelTr:"Toplam Gol Sayısı (Aralığı)",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["0-1","0–1 Gol"],["2-3","2–3 Gol"],["4-5","4–5 Gol"],["6-plus","6+ Gol"]])},
  {id:"first-half-goals-over-under",family:"half_goals",labelTr:"İlk Yarı Gol Alt/Üst (Avrupa yarım gol çizgileri)",verification:"verified",linePolicy:"european_half",evidence:iddaaBulletinEvidence,selections:verifiedIddaaBulletinSelections([["under","Alt"],["over","Üst"]])},
+ {id:"first-half-result-and-total-goals",family:"half_goals",labelTr:"İlk Yarı Sonucu ve İlk Yarı Gol Alt/Üst",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,linePolicy:"european_half",selections:firstHalfResultAndOverUnderSelections()},
  {id:"second-half-goals-over-under",family:"half_goals",labelTr:"İkinci Yarı Gol Alt/Üst (çizgiler dinamik)",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
  {id:"total-corners-over-under",family:"corners",labelTr:"Toplam Korner Alt/Üst (Avrupa yarım çizgiler)",verification:"verified",linePolicy:"european_half",evidence:iddaaBulletinEvidence,selections:verifiedIddaaBulletinSelections([["under","Alt"],["over","Üst"]])},
  {id:"first-half-corners-over-under",family:"corners",labelTr:"İlk Yarı Korner Alt/Üst (çizgiler dinamik)",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
+ {id:"total-corner-handicap",family:"corners",labelTr:"Korner Handikap (kaynak handikapı ve seçenekleri bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"first-half-corner-handicap",family:"corners",labelTr:"İlk Yarı Korner Handikap (kaynak handikapı ve seçenekleri bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
  {id:"total-corners-range",family:"corners",labelTr:"Toplam Korner Aralığı",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["0-8","0–8"],["9-11","9–11"],["12-plus","12+"]])},
  {id:"first-half-corners-range",family:"corners",labelTr:"İlk Yarı Korner Aralığı",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["0-4","0–4"],["5-6","5–6"],["7-plus","7+"]])},
  {id:"total-cards-over-under",family:"cards",labelTr:"Toplam Kart Alt/Üst (çizgiler dinamik)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,linePolicy:"european_half",selections:overUnderSelections()},
@@ -227,6 +231,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"penalty-shootout-occurs",family:"match_events",labelTr:"Seri Penaltı Atışları Olur mu",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
  {id:"penalty-shootout-winner",family:"match_result",labelTr:"Seri Penaltı Atışlarını Hangi Takım Kazanır",verification:"unverified",selections:[]},
  {id:"remaining-match-result",family:"live_match",labelTr:"Maçın Kalanını Hangi Takım Kazanır",verification:"unverified",selections:[]},
+ {id:"remaining-first-half-result",family:"live_match",labelTr:"İlk Yarı Kalanını Kim Kazanır",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
  {id:"next-goal-player",family:"player",labelTr:"Sıradaki Golü Atan Oyuncu",verification:"unverified",selections:[]},
  {id:"anytime-goal-player",family:"player",labelTr:"Herhangi Bir Gol Atan Oyuncu",verification:"unverified",selections:[]},
  {id:"player-shots-over-under",family:"player",labelTr:"Oyuncu Şut Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
