@@ -69,6 +69,59 @@ describe("node-postgres executor adapter", () => {
     expect(released).toBe(1);
   });
 
+  it("holds a session advisory lock for the entire repair operation and releases it", async () => {
+    const statements: string[] = [];
+    let released = 0;
+    const executor = createBsdNodePostgresExecutor({
+      async query() { throw new Error("pool query not expected"); },
+      async connect() {
+        return {
+          async query(sql) {
+            statements.push(sql);
+            if (sql.includes("pg_try_advisory_lock")) return { rows: [{ acquired: true }] };
+            return { rows: [] };
+          },
+          release() { released++; }
+        };
+      }
+    });
+    let workRan = false;
+    const result = await executor.withAdvisoryLock!(1112757330, async () => {
+      workRan = true;
+      expect(statements).toHaveLength(1);
+      return "exclusive";
+    });
+    expect(result).toBe("exclusive");
+    expect(workRan).toBe(true);
+    expect(statements[0]).toContain("pg_try_advisory_lock");
+    expect(statements[1]).toContain("pg_advisory_unlock");
+    expect(released).toBe(1);
+  });
+
+  it("refuses a second repair worker when the advisory lock is already held", async () => {
+    const statements: string[] = [];
+    let released = 0;
+    const executor = createBsdNodePostgresExecutor({
+      async query() { throw new Error("pool query not expected"); },
+      async connect() {
+        return {
+          async query(sql) {
+            statements.push(sql);
+            return { rows: [{ acquired: false }] };
+          },
+          release() { released++; }
+        };
+      }
+    });
+    let workRan = false;
+    await expect(executor.withAdvisoryLock!(1112757330, async () => {
+      workRan = true;
+    })).rejects.toThrow("already running");
+    expect(workRan).toBe(false);
+    expect(statements).toHaveLength(1);
+    expect(released).toBe(1);
+  });
+
   it("delegates non-transaction queries to the pool", async () => {
     let receivedValues: unknown[] | undefined;
     const executor = createBsdNodePostgresExecutor({
