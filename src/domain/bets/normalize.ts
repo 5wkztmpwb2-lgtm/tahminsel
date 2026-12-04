@@ -22,6 +22,16 @@ export function normalizeMatchResultSelection(bookmaker:Bookmaker,raw:string):Ma
  const selectionId=key==="1"?"1":key==="2"?"2":key==="0"||key==="X"?"X":undefined;
  return selectionId?{status:"matched",marketId:"match-result",selectionId}:{status:"unknown",reason:"Unrecognized match-result selection: "+raw};
 }
+/** First-half result parser using the same canonical 1/X/2 identity as match result. */
+export function normalizeFirstHalfResultSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
+ const result=normalizeMatchResultSelection(bookmaker,raw);
+ return result.status==="matched"?{...result,marketId:"first-half-result"}:result;
+}
+/** Second-half result parser; the market is settled from second-half goals only. */
+export function normalizeSecondHalfResultSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
+ const result=normalizeMatchResultSelection(bookmaker,raw);
+ return result.status==="matched"?{...result,marketId:"second-half-result"}:result;
+}
 /** Syntactic double-chance parser. Draw aliases 0 and X share canonical selection IDs. */
 export function normalizeDoubleChanceSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
