@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createPostgresBsdArchivePersistence } from "../src/domain/bets/bsd-postgres-archive-persistence.js";
 import { createBsdArchivedEventRecord } from "../src/domain/bets/bsd-archive-record.js";
 import { createBsdArchiveCheckpoint } from "../src/domain/bets/bsd-archive-checkpoint.js";
+import { createBsdEventCoverageSnapshot } from "../src/domain/bets/bsd-data-coverage.js";
 
 describe("PostgreSQL BSD archive persistence", () => {
   it("upserts an event with its source, league-season and raw-section provenance", async () => {
@@ -13,10 +14,10 @@ describe("PostgreSQL BSD archive persistence", () => {
       eventId: 77, leagueId: 4, seasonId: 2026,
       fetchedAt: "2026-12-04T02:00:00Z",
       event: { id: 77, status: "finished" },
-      coverage: {
-        sourceId: "bsd", eventId: 77, matchStatus: "finished",
-        available: { stats: "available" }, statKeys: [], oddsMarkets: []
-      } as never,
+      coverage: createBsdEventCoverageSnapshot({
+        event_id: 77, status: "finished", available: { stats: true },
+        stat_keys: ["corners"], odds_markets: ["1x2"]
+      }),
       sections: { stats: { home: { corners: 3 } } }
     });
 
