@@ -17,7 +17,6 @@ interface BsdPostgresCheckpointRow {
   page_size: number | string;
   next_offset: number | string;
   completed_pages: number | string;
-  processed_event_ids: number[] | string;
   status: "pending" | "complete";
 }
 
@@ -30,9 +29,6 @@ function rowsFrom<T>(result: unknown): T[] {
 }
 
 function parseCheckpoint(row: BsdPostgresCheckpointRow): BsdArchiveCheckpoint {
-  const parsedIds: unknown = typeof row.processed_event_ids === "string"
-    ? JSON.parse(row.processed_event_ids)
-    : row.processed_event_ids;
   const checkpoint: BsdArchiveCheckpoint = {
     sourceId: "bsd",
     leagueId: Number(row.league_id),
@@ -41,7 +37,7 @@ function parseCheckpoint(row: BsdPostgresCheckpointRow): BsdArchiveCheckpoint {
     pageSize: Number(row.page_size),
     nextOffset: Number(row.next_offset),
     completedPages: Number(row.completed_pages),
-    processedEventIds: Array.isArray(parsedIds) ? parsedIds.map(Number) : [],
+    processedEventIds: [],
     status: row.status
   };
   if (!Number.isSafeInteger(checkpoint.leagueId) || checkpoint.leagueId <= 0 ||
@@ -51,12 +47,19 @@ function parseCheckpoint(row: BsdPostgresCheckpointRow): BsdArchiveCheckpoint {
       !Number.isSafeInteger(checkpoint.nextOffset) || checkpoint.nextOffset < 0 ||
       checkpoint.nextOffset > checkpoint.expectedFinishedCount ||
       !Number.isSafeInteger(checkpoint.completedPages) || checkpoint.completedPages < 0 ||
-      !Array.isArray(parsedIds) ||
-      checkpoint.processedEventIds.some(id => !Number.isSafeInteger(id) || id <= 0) ||
       !["pending", "complete"].includes(checkpoint.status)) {
     throw new Error("Stored BSD archive checkpoint is invalid");
   }
   return checkpoint;
+}
+
+function eventIdsFrom(result: unknown): number[] {
+  const rows = rowsFrom<{ event_id: number | string }>(result);
+  const ids = rows.map(row => Number(row.event_id));
+  if (ids.some(id => !Number.isSafeInteger(id) || id <= 0)) {
+    throw new Error("Stored BSD archive checkpoint event IDs are invalid");
+  }
+  return ids.sort((a, b) => a - b);
 }
 
 /**
@@ -103,21 +106,19 @@ export function createPostgresBsdArchivePersistence(
     await target.query(
       `INSERT INTO bsd_archive_checkpoints (
         source_id, league_id, season_id, expected_finished_count, page_size,
-        next_offset, completed_pages, processed_event_ids, status, updated_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, NOW())
+        next_offset, completed_pages, status, updated_at
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
       ON CONFLICT (source_id, league_id, season_id) DO UPDATE SET
         expected_finished_count = EXCLUDED.expected_finished_count,
         page_size = EXCLUDED.page_size,
         next_offset = EXCLUDED.next_offset,
         completed_pages = EXCLUDED.completed_pages,
-        processed_event_ids = EXCLUDED.processed_event_ids,
         status = EXCLUDED.status,
         updated_at = NOW()`,
       [
         checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId,
         checkpoint.expectedFinishedCount, checkpoint.pageSize, checkpoint.nextOffset,
-        checkpoint.completedPages, JSON.stringify(checkpoint.processedEventIds),
-        checkpoint.status
+        checkpoint.completedPages, checkpoint.status
       ]
     );
   };
@@ -130,7 +131,7 @@ export function createPostgresBsdArchivePersistence(
       }
       const result = await executor.query(
         `SELECT source_id, league_id, season_id, expected_finished_count, page_size,
-          next_offset, completed_pages, processed_event_ids, status
+          next_offset, completed_pages, status
         FROM bsd_archive_checkpoints
         WHERE source_id = 'bsd' AND league_id = $1 AND season_id = $2`,
         [leagueId, seasonId]
@@ -153,14 +154,13 @@ export function createPostgresBsdArchivePersistence(
       await executor.query(
         `INSERT INTO bsd_archive_checkpoints (
           source_id, league_id, season_id, expected_finished_count, page_size,
-          next_offset, completed_pages, processed_event_ids, status, updated_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, NOW())
+          next_offset, completed_pages, status, updated_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
         ON CONFLICT (source_id, league_id, season_id) DO NOTHING`,
         [
           checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId,
           checkpoint.expectedFinishedCount, checkpoint.pageSize, checkpoint.nextOffset,
-          checkpoint.completedPages, JSON.stringify(checkpoint.processedEventIds),
-          checkpoint.status
+          checkpoint.completedPages, checkpoint.status
         ]
       );
       const authoritative = await this.loadCheckpoint(checkpoint.leagueId, checkpoint.seasonId);
@@ -171,26 +171,41 @@ export function createPostgresBsdArchivePersistence(
     async commitPage(records, checkpoint, expectedCheckpoint) {
       const writePage = async (target: BsdPostgresExecutor) => {
         for (const record of records) await upsertEvent(target, record);
+        if (records.length > 0) {
+          const values: unknown[] = [];
+          const tuples = records.map((record, index) => {
+            const base = index * 4;
+            values.push(checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId, record.sourceEventId);
+            return `(${base + 1}, ${base + 2}, ${base + 3}, ${base + 4})`;
+          });
+          const ledgerResult = await target.query(
+            `INSERT INTO bsd_archive_checkpoint_events (source_id, league_id, season_id, event_id)
+            VALUES ${tuples.join(", ")}
+            ON CONFLICT (source_id, league_id, season_id, event_id) DO NOTHING
+            RETURNING event_id`,
+            values
+          );
+          if (rowsFrom<{ event_id: number | string }>(ledgerResult).length !== records.length) {
+            throw new Error("BSD archive page contains an event already committed in this league-season");
+          }
+        }
         const result = await target.query(
           `UPDATE bsd_archive_checkpoints SET
             expected_finished_count = $1,
             page_size = $2,
             next_offset = $3,
             completed_pages = $4,
-            processed_event_ids = $5::jsonb,
-            status = $6,
+            status = $5,
             updated_at = NOW()
-          WHERE source_id = $7 AND league_id = $8 AND season_id = $9
-            AND expected_finished_count = $10 AND page_size = $11
-            AND next_offset = $12 AND completed_pages = $13
-            AND processed_event_ids = $14::jsonb`,
+          WHERE source_id = $6 AND league_id = $7 AND season_id = $8
+            AND expected_finished_count = $9 AND page_size = $10
+            AND next_offset = $11 AND completed_pages = $12`,
           [
             checkpoint.expectedFinishedCount, checkpoint.pageSize, checkpoint.nextOffset,
-            checkpoint.completedPages, JSON.stringify(checkpoint.processedEventIds),
-            checkpoint.status, checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId,
+            checkpoint.completedPages, checkpoint.status,
+            checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId,
             expectedCheckpoint.expectedFinishedCount, expectedCheckpoint.pageSize,
-            expectedCheckpoint.nextOffset, expectedCheckpoint.completedPages,
-            JSON.stringify(expectedCheckpoint.processedEventIds)
+            expectedCheckpoint.nextOffset, expectedCheckpoint.completedPages
           ]
         );
         const affected = result && typeof result === "object" && "rowCount" in result
