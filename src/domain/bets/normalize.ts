@@ -31,13 +31,13 @@ export function normalizeDynamicThreshold(raw:string|number,policy:"integer_at_l
  if(typeof raw!=="string" || raw.trim().length===0)return null;
  const value=raw.trim().toLocaleLowerCase("tr-TR");
  if(policy==="integer_at_least"){
-  const match=value.match(/^(?:en\\s+az\\s+)?(\\d+)(?:\\s*\\+|\\s+ve\\s+üzeri|\\s+üstü)?$/u);
+  const match=value.match(/^(?:en\s+az\s+)?(\d+)(?:\s*\+|\s+ve\s+üzeri|\s+üstü)?$/u);
   if(!match?.[1])return null;
   const parsed=Number(match[1]);
   return Number.isSafeInteger(parsed)?parsed:null;
  }
  if(policy==="percentage_point"){
-  const match=value.match(/^(\\d{1,3})\\s*%?$/u);
+  const match=value.match(/^(\d{1,3})\s*%?$/u);
   if(!match?.[1])return null;
   const parsed=Number(match[1]);
   return Number.isInteger(parsed)&&parsed>=0&&parsed<=100?parsed:null;
