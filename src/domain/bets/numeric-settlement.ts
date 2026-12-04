@@ -381,6 +381,19 @@ export function settleTeamGoalsOverUnder(events:readonly TeamGoalEvent[],team:Go
  return settleEuropeanOverUnder(actual,line,side);
 }
 
+export type TeamGoalBand="0"|"1"|"2"|"3"|"4_plus";
+/** Exact team-goal buckets; 4_plus includes four or more goals. */
+export function settleTeamGoalBand(events:readonly TeamGoalEvent[],team:GoalScoringSide,period:TeamGoalCountPeriod,selection:TeamGoalBand):BinarySettlement {
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown team-goal period"};
+ if(!["0","1","2","3","4_plus"].includes(selection))return {status:"invalid",reason:"Unknown team-goal band"};
+ if(!validTeamGoalEvents(events))return {status:"invalid",reason:"Invalid or inconsistent goal event data"};
+ const unique=events.filter((event,index)=>events.findIndex(other=>other.goalId===event.goalId)===index);
+ const actual=unique.filter(event=>event.scoringSide===team&&(period==="full_time"||event.period===period)).length;
+ const outcome=selection==="4_plus"?actual>=4? "win":"loss":actual===Number(selection)?"win":"loss";
+ return {status:"settled",outcome};
+}
+
 /** Uses match period, displayed minute and provider event sequence; never guesses order from array position. */
 export function settleFirstOrLastGoalTeam(events:readonly TeamGoalEvent[],kind:FirstLastGoalKind,selection:FirstLastGoalSelection):BinarySettlement {
  if(kind!=="first"&&kind!=="last")return {status:"invalid",reason:"Unknown first/last goal market"};
