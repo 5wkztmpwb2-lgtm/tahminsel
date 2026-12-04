@@ -150,7 +150,7 @@ export function calculateCardCount(events:readonly CardEvent[]):number {
 }
 /** Counts eligible cards in one period; full_time aggregates both halves. */
 export function calculateCardCountForPeriod(events:readonly CardEvent[],period:CardMarketPeriod):number {
- if(!Array.isArray(events)||events.some(event=>!event||typeof event!=="object"))return Number.NaN;
+ if(!validCardEventList(events))return Number.NaN;
  if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return Number.NaN;
  return eligibleCardEvents(events,period).length;
 }
