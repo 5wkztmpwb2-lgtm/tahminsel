@@ -22,6 +22,21 @@ export function settleHalfTimeFullTime(s:FootballScoreSnapshot):SettlementResult
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return {status:"settled",winningSelectionId:`${result(s.halfTimeHome,s.halfTimeAway)}-${result(s.fullTimeHome,s.fullTimeAway)}`};
 }
+/** Full-match BTTS is based on both teams scoring at least once in regulation time. */
+export function settleFullTimeBtts(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ return {status:"settled",winningSelectionId:s.fullTimeHome>0&&s.fullTimeAway>0?"yes":"no"};
+}
+export function settleFirstHalfBtts(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ return {status:"settled",winningSelectionId:s.halfTimeHome>0&&s.halfTimeAway>0?"yes":"no"};
+}
+export function settleSecondHalfBtts(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const secondHalfHome=s.fullTimeHome-s.halfTimeHome;
+ const secondHalfAway=s.fullTimeAway-s.halfTimeAway;
+ return {status:"settled",winningSelectionId:secondHalfHome>0&&secondHalfAway>0?"yes":"no"};
+}
 export function settleFirstHalfResultAndBtts(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  const btts=s.halfTimeHome>0&&s.halfTimeAway>0?"yes":"no";
