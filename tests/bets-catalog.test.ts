@@ -17,6 +17,17 @@ describe("canonical betting vocabulary",()=>{
   expect(FIRST_HALF_RESULT_AND_BTTS.selections.map(x=>x.id)).toEqual(["1-yes","1-no","X-yes","X-no","2-yes","2-no"]);
   expect(INITIAL_MARKET_CATALOG.some(x=>x.id==="first-half-team-goals-special")).toBe(false);
  });
+ it("includes additional football markets listed in the official Nesine football program without inventing source selections",()=>{
+  const required=["handicap-match-result","match-result-and-total-goals","second-half-result","home-team-total-goals-over-under","away-team-total-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","first-half-double-chance","match-result-and-btts","total-goals-over-under-and-btts","which-team-scores","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","first-corner-team","home-team-corners-over-under","away-team-corners-over-under","home-team-cards-over-under","away-team-cards-over-under","red-card-occurs","next-goal-team","first-goal-player","last-goal-player"];
+  for(const id of required){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
+   expect(market).toBeDefined();
+   expect(market?.verification).toBe("unverified");
+  }
+  for(const id of ["handicap-match-result","match-result-and-total-goals","second-half-result","first-half-double-chance","match-result-and-btts","total-goals-over-under-and-btts","first-corner-team","next-goal-team","first-goal-player","last-goal-player"]){
+   expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.selections).toEqual([]);
+  }
+ });
  it("does not fabricate +6 goals semantics or fixed market lines",()=>{
   const goalsRange=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-range");
   expect(goalsRange?.selections.map(x=>x.id)).toEqual(["0-1","2-3","4-5","6-plus"]);
