@@ -48,7 +48,7 @@ describe("BSD commentary adapter", () => {
     });
     expect(result.status).toBe("accepted");
     if (result.status !== "accepted") return;
-    expect(result.feed.counts.corners).toEqual({ home: 0, away: 0 });
+    expect(result.feed.counts.corners).toEqual({ home: null, away: null });
     expect(result.feed.counts.cards).toEqual({ home: null, away: null });
     expect(result.feed.hasPlayByPlay).toBe(false);
   });
