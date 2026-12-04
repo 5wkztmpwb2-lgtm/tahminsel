@@ -38,6 +38,15 @@ describe("production mapping gate", () => {
   it("rejects malformed evidence timestamps", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, checkedAt: "not-a-date" }] }, catalog).ready).toBe(false);
   });
+  it("rejects evidence URLs hosted outside the named bookmaker's official domain", () => {
+    expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, sourceUrl: "https://example.com/iddaa/rules" }] }, catalog)).toMatchObject({
+      ready: false,
+      reason: "Evidence must use the bookmaker's official domain and a valid checked-at timestamp",
+    });
+  });
+  it("accepts official bookmaker subdomains", () => {
+    expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, sourceUrl: "https://help.iddaa.com/rules" }] }, catalog)).toEqual({ ready: true });
+  });
   it("detects raw source labels mapped to different canonical selections", () => {
     const conflicting: SourceMarketLabel[] = [mapping, { ...mapping, selectionId: "X" }];
     expect(findConflictingRawLabels(conflicting)).toHaveLength(2);
