@@ -19,6 +19,28 @@ function archived(): BsdArchivedEventRecord {
 }
 
 describe("BSD archive section repair", () => {
+  it("executes PostgreSQL-backed repairs inside the exclusive worker lock", async () => {
+    const stored = archived();
+    let lockCalls = 0;
+    let apiCalls = 0;
+    const result = await repairBsdArchiveSections({
+      async get<T>() {
+        apiCalls++;
+        return { data: { markets: ["1X2"] } as T, rateLimit: null, rateLimitPolicy: null };
+      }
+    }, {
+      async listEventsWithFailedSections() { return [stored]; },
+      async upsertEvent() {},
+      async runRepairExclusive<T>(work: () => Promise<T>) {
+        lockCalls++;
+        return work();
+      }
+    });
+    expect(lockCalls).toBe(1);
+    expect(apiCalls).toBe(1);
+    expect(result.repairedSections).toBe(1);
+  });
+
   it("requests only failed sections and preserves already fetched data", async () => {
     const stored = archived();
     const calls: string[] = [];
