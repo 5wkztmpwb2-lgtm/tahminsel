@@ -11,8 +11,8 @@ const base={
 
 describe("Oley fixed-odds postponement and interruption policy",()=>{
  it("blocks products whose Spor Toto fixed-odds scope is not confirmed",()=>{
-  expect(decideOleyFixedOddsSettlement({...base,productScope:"unknown"}).status).toBe("blocked");
-  expect(decideOleyFixedOddsSettlement({...base,productScope:"other"}).status).toBe("blocked");
+  expect(decideOleyFixedOddsSettlement({...base,eventState:"postponed",productScope:"unknown"}).status).toBe("blocked");
+  expect(decideOleyFixedOddsSettlement({...base,eventState:"postponed",productScope:"other"}).status).toBe("blocked");
  });
  it("uses the end of the next match-country calendar day, not a rolling 24-hour period",()=>{
   expect(decideOleyFixedOddsSettlement({...base,eventState:"postponed",evaluatedAt:"2026-12-05T23:59:59+03:00"}).status).toBe("wait");
