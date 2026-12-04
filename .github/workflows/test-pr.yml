@@ -26,6 +26,8 @@ jobs:
         run: node scripts/test-iddaa-market-odds.js
       - name: Sistem durumu testleri
         run: node scripts/test-system-status.js
+      - name: Büyük JSON veri dosyalarını kompaktlaştırma testi
+        run: node scripts/test-compact-large-data-json.js
       - name: Veri şeması ve sağlayıcı sağlık doğrulaması
         run: node scripts/test-validate-data.js
       - name: V3 tahmin motoru testleri
