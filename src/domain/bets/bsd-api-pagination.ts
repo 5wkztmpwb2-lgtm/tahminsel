@@ -1,0 +1,88 @@
+export interface BsdPagedResponse<T> {
+  count: number;
+  next: string | null;
+  previous?: string | null;
+  results: T[];
+}
+
+export interface BsdPageClient {
+  get<T>(path: string): Promise<{ data: T; rateLimit: string | null; rateLimitPolicy: string | null }>;
+}
+
+export interface BsdCollectionScanOptions {
+  pageSize?: number;
+  maxPages: number;
+  startOffset?: number;
+}
+
+export interface BsdCollectionScanResult<T> {
+  results: T[];
+  totalCount: number;
+  pagesFetched: number;
+  nextOffset: number | null;
+  truncated: boolean;
+  lastRateLimit: string | null;
+  rateLimitPolicy: string | null;
+}
+
+/**
+ * Reads a bounded number of pages from a BSD list endpoint.
+ * The caller controls maxPages to keep historical scans within API quota.
+ * It follows BSD count/results pagination and does not fetch unbounded pages.
+ */
+export async function fetchBsdCollectionPages<T>(
+  client: BsdPageClient,
+  endpoint: string,
+  options: BsdCollectionScanOptions
+): Promise<BsdCollectionScanResult<T>> {
+  const pageSize = options.pageSize ?? 200;
+  const startOffset = options.startOffset ?? 0;
+  if (!endpoint.startsWith("/") || endpoint.startsWith("//") || endpoint.includes("..") || endpoint.includes("#")) {
+    throw new Error("endpoint must be a safe absolute BSD API path");
+  }
+  if (!Number.isSafeInteger(pageSize) || pageSize <= 0 || pageSize > 200) {
+    throw new Error("pageSize must be between 1 and 200");
+  }
+  if (!Number.isSafeInteger(options.maxPages) || options.maxPages <= 0) {
+    throw new Error("maxPages must be a positive safe integer");
+  }
+  if (!Number.isSafeInteger(startOffset) || startOffset < 0) {
+    throw new Error("startOffset must be a non-negative safe integer");
+  }
+
+  const results: T[] = [];
+  let totalCount = 0;
+  let pagesFetched = 0;
+  let nextOffset: number | null = startOffset;
+  let lastRateLimit: string | null = null;
+  let rateLimitPolicy: string | null = null;
+
+  while (nextOffset !== null && pagesFetched < options.maxPages) {
+    const separator = endpoint.includes("?") ? "&" : "?";
+    const path = `${endpoint}${separator}limit=${pageSize}&offset=${nextOffset}`;
+    const response = await client.get<BsdPagedResponse<T>>(path);
+    const page = response.data;
+    if (!page || !Number.isSafeInteger(page.count) || page.count < 0 || !Array.isArray(page.results)) {
+      throw new Error("BSD list response must contain a valid count and results array");
+    }
+    if (page.results.length > pageSize) throw new Error("BSD returned more results than requested");
+    totalCount = page.count;
+    results.push(...page.results);
+    pagesFetched += 1;
+    lastRateLimit = response.rateLimit;
+    rateLimitPolicy = response.rateLimitPolicy;
+
+    const candidate = nextOffset + page.results.length;
+    nextOffset = page.results.length === 0 || candidate >= totalCount ? null : candidate;
+  }
+
+  return {
+    results,
+    totalCount,
+    pagesFetched,
+    nextOffset,
+    truncated: nextOffset !== null,
+    lastRateLimit,
+    rateLimitPolicy
+  };
+}
