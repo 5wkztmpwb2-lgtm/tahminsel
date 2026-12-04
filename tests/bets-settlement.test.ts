@@ -1,7 +1,22 @@
 import {describe,expect,it} from "vitest";
-import {settleMatchResult,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
+import {settleMatchResult,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
 
 
+describe("period-specific double chance",()=>{
+ it("settles first-half double chance from the half-time score",()=>{
+  expect(settleFirstHalfDoubleChance({halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:2})).toEqual({status:"settled",winningSelectionIds:["1x","12"]});
+  expect(settleFirstHalfDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:2})).toEqual({status:"settled",winningSelectionIds:["1x","x2"]});
+ });
+ it("settles second-half double chance from second-half goals only",()=>{
+  expect(settleSecondHalfDoubleChance({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0})).toEqual({status:"settled",winningSelectionIds:["1x","12"]});
+  expect(settleSecondHalfDoubleChance({halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:2})).toEqual({status:"settled",winningSelectionIds:["x2","12"]});
+  expect(settleSecondHalfDoubleChance({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:2})).toEqual({status:"settled",winningSelectionIds:["1x","x2"]});
+ });
+ it("rejects invalid snapshots for period-specific double chance",()=>{
+  expect(settleFirstHalfDoubleChance(null as never).status).toBe("invalid");
+  expect(settleSecondHalfDoubleChance(null as never).status).toBe("invalid");
+ });
+});
 describe("half result, draw-no-bet and half-win markets",()=>{
  it("settles first-half and second-half results independently",()=>{
   const score={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:2};
