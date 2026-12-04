@@ -48,7 +48,7 @@ jobs:
             const report = {status:"success", readOnly:true, checkpoints:rows};
             console.log(JSON.stringify(report,null,2));
             await import("node:fs/promises").then(({appendFile})=>appendFile(process.env.GITHUB_STEP_SUMMARY,
-              ["## BSD archive progress (read-only)","", "| League | Season | Checkpoint | Expected | Archived | Finished | Status | Updated |","|---:|---:|---:|---:|---:|---:|---|---|",
+              ["## BSD archive progress (read-only; automatic checkpoint verification)","", "| League | Season | Checkpoint | Expected | Archived | Finished | Status | Updated |","|---:|---:|---:|---:|---:|---:|---|---|",
               ...rows.map(x=>`| ${x.league_id} | ${x.season_id} | ${x.next_offset} | ${x.expected_finished_count} | ${x.archived_count} | ${x.finished_count} | ${x.status} | ${x.updated_at} |`)].join("\n")+"\n"));
           } finally { await pool.end(); }
           NODE
