@@ -1,5 +1,5 @@
 import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "./types.js";
-import { findConflictingRawLabels, validateProductionMapping } from "./validation.js";
+import { findConflictingRawLabels, hasVerifiedCatalogEvidence, validateProductionMapping } from "./validation.js";
 
 export type MappingReadiness = "ready" | "partial" | "missing" | "unverified" | "conflicted" | "catalog_unverified";
 
@@ -42,12 +42,7 @@ export function buildMarketMappingReadiness(
       const missingSelectionIds = requiredSelectionIds.filter((id) => !mappedSelectionIds.includes(id));
       const invalidMappingCount = sourceRows.length - validRows.length;
       let status: MappingReadiness;
-      const catalogVerified = market.verification === "verified" &&
-        (market.evidence ?? []).some((item) => item.bookmaker === bookmaker) &&
-        market.selections.every((selection) =>
-          selection.verification === "verified" &&
-          selection.evidence.some((item) => item.bookmaker === bookmaker),
-        );
+      const catalogVerified = hasVerifiedCatalogEvidence(market, bookmaker);
 
       // Surface source-label conflicts even while catalog semantics remain unverified.
       if (conflictRows.length > 0) {
