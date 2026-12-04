@@ -36,7 +36,7 @@ export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[])
     destinations.set(key, set);
   }
   return mappings.filter((mapping) => {
-    const key = [mapping.bookmaker, mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR"),
+    const key = [mapping.bookmaker, mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "),
       mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " ")].join("::");
     return (destinations.get(key)?.size ?? 0) > 1;
   });
