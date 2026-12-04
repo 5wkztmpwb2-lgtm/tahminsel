@@ -94,3 +94,13 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - Commentary remains the corner/shot/offside play-by-play source. Its card count is intentionally unavailable; the incidents adapter owns active-card counting.
 - The adapter's generic active-card total is an analysis count, not a bookmaker-specific settlement result.
 - Evidence: https://sports.bzzoiro.com/docs/football/events/
+
+
+## Misli official football rulebook — additional scoped findings (checked 2026-12-04)
+- Misli's published official game rules define match result and first-half result separately. Match result is based on normal time; extra time and penalty shootouts are excluded unless the programme explicitly offers a separate extra-time/penalty market. First-half result includes referee-added time.
+- The second-half result is evaluated independently of the first-half score. The canonical model must therefore treat second-half result as a period-only outcome, not as the full-time score minus an inferred half-time score unless both source scores are complete and consistent.
+- Misli's official rules describe HFT as the combination of the first-half result and match result. The rulebook's notation uses 1 / 0 / 2 in result descriptions, where 0 is the draw in this explicitly defined result context. This is evidence for Misli's official rulebook semantics, but it does not prove that every Misli live-feed raw selection label uses the same spelling or separators; exact feed aliases remain unverified until sampled from the feed.
+- Misli's official football rulebook describes BTTS for first half, second half, full match or a quarter, and explicitly excludes own goals for this market. This is a bookmaker-specific settlement distinction and must not be silently applied to another operator's BTTS market.
+- The official rulebook also defines first-half/second-half and full-time double chance, draw-no-bet/refund, clean-sheet wins, and highest-scoring half as distinct markets. These must not be collapsed into match-result or HFT aliases.
+- Sources: https://www.misli.com/oyun_kurallari.pdf (football rules, including match result, first-half result, second-half result, HFT and BTTS); https://www.misli.com/misli-yardim-webview/karsilasma_ozel_bahisleri (Misli-specific special markets and their 90-minute/added-time scope).
+- These findings are rulebook-level evidence only. The exact Misli feed market names, selection labels, settlement payloads, and version currently used by the app remain to be captured and verified. Do not enable production mappings from these findings alone.
