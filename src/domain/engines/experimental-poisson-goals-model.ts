@@ -41,14 +41,6 @@ function deriveGoalRates(context: GoalResultModelContext): GoalRates | null {
     return null;
   }
 
-  const history = context.observations.filter((observation) =>
-    observation.matchId !== matchId &&
-    Number.isFinite(Date.parse(observation.observedAt)) &&
-    Date.parse(observation.observedAt) < kickoffMs &&
-    isEligibleGoalObservation(observation, homeTeamId) ||
-    false,
-  );
-
   const validHistory = context.observations.filter((observation) => {
     const observedAt = Date.parse(observation.observedAt);
     return observation.matchId !== matchId &&
@@ -61,10 +53,18 @@ function deriveGoalRates(context: GoalResultModelContext): GoalRates | null {
       observation.evidenceId.trim().length > 0;
   });
 
-  const teamValues = (teamId: string, metric: string) => validHistory
-    .filter((item) => item.subjectId === teamId && item.metric === metric)
-    .sort((a, b) => Date.parse(b.observedAt) - Date.parse(a.observedAt))
-    .slice(0, 10);
+  const teamValues = (teamId: string, metric: string) => {
+    const seenMatches = new Set<string>();
+    return validHistory
+      .filter((item) => item.subjectId === teamId && item.metric === metric)
+      .sort((a, b) => Date.parse(b.observedAt) - Date.parse(a.observedAt))
+      .filter((item) => {
+        if (seenMatches.has(item.matchId)) return false;
+        seenMatches.add(item.matchId);
+        return true;
+      })
+      .slice(0, 10);
+  };
 
   const homeScored = teamValues(homeTeamId, GOALS_FOR);
   const homeConceded = teamValues(homeTeamId, GOALS_AGAINST);
