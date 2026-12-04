@@ -1,62 +1,39 @@
 # Betting semantics research log
+Research checked: 2026-12-04. This is a catalogue and rule research register, not proof that every operator's live feed has been mapped. All entries remain non-production until the operator-specific raw labels and full settlement rules are evidenced.
 
-Research date: 2026-12-04
+## Official source findings
+- Bilyoner football rules/help: https://yardim.bilyoner.com/hc/tr/articles/14820679057937-Futbol-Bahisleri-Nelerdir
+  - Corner count excludes awarded-but-not-taken corners; a retaken corner counts once. Lists full-match and first-half corner bands, totals and team-most-corners markets.
+  - Player markets include player card, goal/assist, passes, fouls, shots, shots on target and offsides; participation/starting-XI and extra-time rules differ by market.
+  - Card points: yellow=1, direct red=2, second-yellow red=3 total points with the second yellow not counted separately; non-playing personnel and post-match cards excluded for relevant team card points markets.
+  - Shot and shot-on-target are not interchangeable. A post or crossbar hit that is not a goal is not a shot on target in the cited definition.
+- İddaa football catalogue: https://www.iddaa.com/yardim/futbol
+  - Lists match result, double chance, first-half result, HFT, first-half score, goals, corners, cards, shots, offsides, throw-ins, goalkeeper saves, possession, fouls, passes and team-level markets.
+- İddaa corner totals rules: https://www.iddaa.com/yardim/futbol/detay/korner-sayisi-a-u-263
+  - Uses corners taken during 90 minutes plus referee-added time; awarded but untaken corners are excluded; a retaken corner counts once.
+- İddaa player markets: https://www.iddaa.com/yardim/futbol/detay/oyuncu-bahisleri-17034
+  - Player-specific markets have special starting-XI, participation, time-window and event-definition rules; these cannot be generalized from one player market to another.
+- Bilyoner new market catalogue: https://yardim.bilyoner.com/hc/tr/articles/20499263696017-Yeni-Bahis-Marketleri
+  - Lists newer goalkeeper-save and VAR-review markets, showing the catalogue changes over time.
+- Nesine football catalogue: https://www.nesine.com/iddaa/futbol
+  - Catalogue presence only; not complete settlement evidence.
+- Official İddaa rules PDF: https://cdnsc.nesine.com/10847526127/www/docs/Iddaa_Oyun_Kurallari.pdf
+  - Rule-specific scope includes normal time, added time, extra time, penalties and own-goal treatment. Do not assume one rule applies to every market.
 
-This file records source-backed findings. It is not a complete rulebook. A market remains non-production until the exact operator wording, settlement conditions, void rules, and raw feed labels have been checked.
+## Canonical modeling rules
+- Internal draw outcome is X. Map source 0 to X only within a verified result market.
+- HFT is nine distinct combinations. First-half result + first-half BTTS is a different six-outcome market.
+- First-half exact score/Other, half-specific totals, second-half BTTS, both-halves BTTS, and team-to-score-in-both-halves are separate markets.
+- Corners awarded and corners taken differ. A retaken corner counts once in the cited rules.
+- Cards need a typed event model (yellow, direct red, second-yellow red) and separate count/points settlement.
+- Shots, shots on target, goalkeeper saves, offsides, fouls, passes, throw-ins and possession are separate statistical event families.
+- Player markets require per-market participation, starting-XI, time-window, extra-time, own-goal, and event-definition metadata.
+- Asian quarter lines are excluded from the user-required European line catalogue; never silently convert a quarter line to a half line.
+- The +6 goals label must not be inferred: store exact operator selection text and formal threshold after source verification.
 
-## Official sources reviewed
-
-1. Bilyoner — “Futbol Bahisleri Nelerdir?”
-   https://yardim.bilyoner.com/hc/tr/articles/14820679057937-Futbol-Bahisleri-Nelerdir
-   Findings:
-   - Defines match result as the 90-minute result.
-   - Defines total-goals over/under by the selected line.
-   - Defines BTTS as both teams scoring / at least one team not scoring.
-   - Defines first-half result and second-half result.
-   - Defines first-half/full-time as a nine-outcome combination; its displayed draw code is 0 (for example 1/0), not X.
-   - Provides additional player-market participation and settlement conditions. Those must be stored per market rather than generalized.
-
-2. iddaa.com — football help pages
-   https://www.iddaa.com/yardim/futbol
-   https://www.iddaa.com/yardim/futbol/detay/ilk-yari-sonucu-ve-alti-ustu-7447
-   Findings:
-   - The market catalogue includes first-half BTTS, second-half BTTS, half-time/full-time, first-half score, corners, cards, offsides, shots, throw-ins and other markets.
-   - A combined first-half result + first-half goals market requires both component predictions to succeed, according to its help explanation.
-
-3. Nesine — football betting catalogue
-   https://www.nesine.com/iddaa/futbol
-   Findings:
-   - Public catalogue lists match result, handicap, double chance, total goals, BTTS, first-half/full-time, first-half/double-chance and additional market families.
-   - This catalogue is evidence of market availability, not sufficient evidence for every settlement condition.
-
-4. Official İddaa game rules PDF hosted by Nesine
-   https://cdnsc.nesine.com/10847526127/www/docs/Iddaa_Oyun_Kurallari.pdf
-   Findings:
-   - Football market definitions include match result, first-half result, second-half result, half-time/full-time, double chance, BTTS, and more.
-   - The rulebook distinguishes normal time, added time, extra time, and penalty shootouts by market; these distinctions must be represented explicitly.
-   - BTTS can be scoped to first half, second half, full match, or a specified period. Own goals are excluded for the cited BTTS rule.
-   - Double chance outcomes are explicitly defined as 1-or-0, 0-or-2, and 1-or-2.
-
-5. Bilyoner — “Yeni Bahis Marketleri”
-   https://yardim.bilyoner.com/hc/tr/articles/20499263696017-Yeni-Bahis-Marketleri
-   Findings:
-   - Confirms the catalogue continues to expand; market discovery must be dynamic and not limited to a fixed small list.
-
-## Implementation decisions
-
-- Canonical draw outcome is represented internally as `X`; source adapters may map the operator's `0` label to it only when the specific market and operator are verified.
-- Half-time/full-time has nine canonical combinations: 1/1, 1/X, 1/2, X/1, X/X, X/2, 2/1, 2/X, 2/2.
-- A market's display label is not its settlement rule. Each mapping must carry source evidence and a verification status.
-- Normal time, added time, extra time, penalty shootouts, own-goal handling, abandoned/postponed-match handling, and player participation conditions are market-specific dimensions.
-- Do not infer “both halves BTTS” from ordinary full-match BTTS. They are separate conditions.
-- Do not infer the exact meaning of “+6 goals” from the display label alone; verify whether it means 6+, a strict over line, or a named total-goals band in the relevant operator feed and rules.
-
-## Still unverified / work remaining
-
-- Exact raw market and selection labels for Nesine, İddaa, Bilyoner, Oley, and Misli feeds.
-- Operator-specific settlement differences and any special market terms.
-- Oley and Misli primary rule documentation.
-- The exact settlement definition of the user's priority markets: first-half BTTS, first-half other score, both halves BTTS, first-half goal 1 & 2, and +6 goals.
-- Automated examples for wins, losses, voids, postponements, abandoned matches, own goals, and extra time.
-
-No prediction engine may consume a market mapping while its status is `unverified` or `conflicted`.
+## Unverified
+- Oley and Misli official rules/market help pages.
+- Exact raw market/selection labels for all five operators and the actual live feed adapters.
+- Operator-specific settlement edge cases (postponed, abandoned, void, extra time, own goals, player not starting, VAR corrections).
+- Priority markets' exact operator meanings and available lines.
+No prediction engine may consume a mapping marked unverified or conflicted.
