@@ -1,0 +1,83 @@
+import { describe, expect, it } from "vitest";
+import { buildMarketMappingReadiness } from "../src/domain/bets/mapping-readiness.js";
+import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/types.js";
+
+const evidence = {
+  bookmaker: "iddaa" as const,
+  sourceUrl: "https://www.iddaa.com/yardim/futbol",
+  checkedAt: "2026-12-04T00:00:00Z",
+};
+const catalog: CanonicalMarket[] = [{
+  id: "match-result",
+  family: "match_result",
+  labelTr: "Maç Sonucu",
+  verification: "verified",
+  selections: [
+    { id: "1", labelTr: "Ev sahibi", verification: "verified", evidence: [evidence] },
+    { id: "X", labelTr: "Beraberlik", verification: "verified", evidence: [evidence] },
+    { id: "2", labelTr: "Deplasman", verification: "verified", evidence: [evidence] },
+  ],
+}];
+const row = (rawSelectionName: string, selectionId: string): SourceMarketLabel => ({
+  bookmaker: "iddaa",
+  rawMarketName: "Maç Sonucu",
+  rawSelectionName,
+  marketId: "match-result",
+  selectionId,
+  verification: "verified",
+  evidence: [evidence],
+});
+
+describe("market mapping readiness audit", () => {
+  it("reports absent operator mappings as missing", () => {
+    const report = buildMarketMappingReadiness(catalog, [], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "missing",
+      missingSelectionIds: ["1", "2", "X"],
+      mappedSelectionIds: [],
+    });
+  });
+
+  it("reports partial coverage without treating it as production-ready", () => {
+    const report = buildMarketMappingReadiness(catalog, [row("1", "1")], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "partial",
+      mappedSelectionIds: ["1"],
+      missingSelectionIds: ["2", "X"],
+    });
+  });
+
+  it("reports ready only when every canonical outcome has verified source evidence", () => {
+    const report = buildMarketMappingReadiness(catalog, [
+      row("1", "1"), row("0", "X"), row("2", "2"),
+    ], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "ready",
+      mappedSelectionIds: ["1", "2", "X"],
+      missingSelectionIds: [],
+      invalidMappingCount: 0,
+      conflictCount: 0,
+    });
+  });
+
+  it("marks conflicting raw labels as conflicted", () => {
+    const report = buildMarketMappingReadiness(catalog, [
+      row("1", "1"), row("1", "X"), row("0", "X"), row("2", "2"),
+    ], ["iddaa"]);
+    expect(report[0]).toMatchObject({ status: "conflicted", conflictCount: 2 });
+  });
+
+  it("keeps the entire market blocked when canonical semantics are unverified", () => {
+    const unverified = catalog.map((market) => ({
+      ...market,
+      verification: "unverified" as const,
+      selections: market.selections.map((selection) => ({
+        ...selection, verification: "unverified" as const, evidence: [],
+      })),
+    }));
+    const report = buildMarketMappingReadiness(unverified, [
+      row("1", "1"), row("0", "X"), row("2", "2"),
+    ], ["iddaa"]);
+    expect(report[0]?.status).toBe("catalog_unverified");
+  });
+});
