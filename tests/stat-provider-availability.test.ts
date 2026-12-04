@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { checkBsdStatAvailability } from "../src/domain/bets/stat-provider-availability.js";
+import { checkBsdShotmapAvailability, checkBsdStatAvailability } from "../src/domain/bets/stat-provider-availability.js";
 
 const available = {
   event_id: 223510,
   status: "finished",
-  available: { stats: true },
+  available: { stats: true, shotmap: true },
   stat_keys: ["corners", "total_shots", "shots_on_target", "yellow_cards"],
   odds_markets: ["1x2"]
 };
@@ -20,6 +20,17 @@ describe("BSD per-match statistic availability", () => {
     expect(checkBsdStatAvailability(available, 223510, "shots_on_target")).toEqual({
       status: "available", statKey: "shots_on_target"
     });
+  });
+
+  it("checks shotmap availability independently from aggregate stats", () => {
+    expect(checkBsdShotmapAvailability(available, 223510)).toEqual({ status: "available" });
+    expect(checkBsdShotmapAvailability({
+      ...available, available: { stats: true, shotmap: false }
+    }, 223510)).toMatchObject({ status: "unavailable" });
+    expect(checkBsdShotmapAvailability({
+      ...available, available: { stats: true }
+    }, 223510)).toMatchObject({ status: "unknown" });
+    expect(checkBsdShotmapAvailability(available, 999)).toMatchObject({ status: "unknown" });
   });
 
   it("does not confuse an unreported statistic with a zero count", () => {
