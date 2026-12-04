@@ -36,6 +36,8 @@
 - [x] Bounded BSD archive ingestion worker: finished-event pages, availability-gated sections, provenance envelopes and checkpoint-last commits.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
+- [x] Concurrent checkpoint initialization uses insert-if-absent and reloads the authoritative row.
+- [x] Archive page commits use checkpoint compare-and-swap; stale workers cannot overwrite progress and transactional event writes roll back on conflict.
 - [x] Structural node-postgres Pool adapter with client checkout, BEGIN/COMMIT/ROLLBACK and guaranteed release.
 - [x] Provider-neutral PostgreSQL setup runbook and rollback-safe SQL smoke test prepared.
 - [ ] Provision PostgreSQL, configure DATABASE_URL securely, apply the schema and execute the live insert/read/rollback cycle.
