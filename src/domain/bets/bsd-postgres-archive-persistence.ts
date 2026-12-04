@@ -10,6 +10,7 @@ export interface BsdPostgresExecutor {
   query(sql: string, values?: readonly unknown[]): Promise<unknown>;
   /** Optional transaction boundary supplied by a pool/client adapter. */
   transaction?<T>(work: (transactionExecutor: BsdPostgresExecutor) => Promise<T>): Promise<T>;
+  withAdvisoryLock?<T>(lockKey: number, work: () => Promise<T>): Promise<T>;
 }
 
 interface BsdPostgresCheckpointRow {
@@ -78,6 +79,7 @@ export function createPostgresBsdArchivePersistence(
   commitPage(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint, expectedCheckpoint: BsdArchiveCheckpoint): Promise<void>;
   createCheckpointIfAbsent(checkpoint: BsdArchiveCheckpoint): Promise<BsdArchiveCheckpoint>;
   listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
+  runRepairExclusive<T>(work: () => Promise<T>): Promise<T>;
   createCoverageAndIntegrityReport(leagueId: number, seasonId: number): Promise<BsdArchiveDatabaseReport>;
 } {
   const upsertEvent = async (target: BsdPostgresExecutor, record: BsdArchivedEventRecord) => {
@@ -129,6 +131,13 @@ export function createPostgresBsdArchivePersistence(
   };
 
   return {
+    async runRepairExclusive<T>(work: () => Promise<T>): Promise<T> {
+      if (!executor.withAdvisoryLock) {
+        throw new Error("BSD archive repair requires a session advisory-lock capable PostgreSQL executor");
+      }
+      return executor.withAdvisoryLock(1112757330, work);
+    },
+
     async loadCheckpoint(leagueId, seasonId) {
       if (!Number.isSafeInteger(leagueId) || leagueId <= 0 ||
           !Number.isSafeInteger(seasonId) || seasonId <= 0) {
