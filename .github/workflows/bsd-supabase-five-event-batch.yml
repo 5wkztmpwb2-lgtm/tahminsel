@@ -9,6 +9,10 @@ on:
       - ".github/workflows/bsd-supabase-five-event-batch.yml"
   workflow_dispatch:
 
+concurrency:
+  group: bsd-archive-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
