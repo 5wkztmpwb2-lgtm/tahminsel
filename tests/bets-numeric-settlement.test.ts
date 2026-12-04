@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -173,5 +173,21 @@ describe("period-specific possession percentage settlement",()=>{
   expect(settlePossessionOverUnder({...s,firstHalf:{home:105,away:-5}},"first_half","home",50.5,"over").status).toBe("invalid");
   expect(settlePossessionOverUnder({...s,secondHalf:{home:60,away:45}},"second_half","home",50.5,"over").status).toBe("invalid");
   expect(settlePossessionOverUnder(s,"full_time","home",100.5,"over").status).toBe("invalid");
+ });
+});
+
+
+describe("period-specific goalkeeper saves settlement",()=>{
+ const s={metric:"goalkeeper_saves" as const,firstHalf:{home:2,away:3},fullTime:{home:5,away:7}};
+ it("settles each team's saves independently in each period",()=>{
+  expect(settleGoalkeeperSavesOverUnder(s,"first_half","home",1.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleGoalkeeperSavesOverUnder(s,"second_half","away",3.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleGoalkeeperSavesOverUnder(s,"full_time","home",4.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleGoalkeeperSavesOverUnder(s,"second_half","home",2.5,"over")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects invalid counts and never accepts a different metric",()=>{
+  expect(settleGoalkeeperSavesOverUnder({...s,firstHalf:{home:-1,away:3}},"first_half","home",0.5,"over").status).toBe("invalid");
+  expect(settleGoalkeeperSavesOverUnder({...s,fullTime:{home:1,away:7}},"full_time","home",0.5,"over").status).toBe("invalid");
+  expect(settleGoalkeeperSavesOverUnder({...s,metric:"shots_on_target" as "goalkeeper_saves"},"full_time","home",0.5,"over").status).toBe("invalid");
  });
 });
