@@ -226,7 +226,7 @@ describe("canonical betting vocabulary",()=>{
   }
   for(const id of ["team-goal-kicks","total-goal-kicks"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market).toMatchObject({verification:"unverified",timeScope:"regulation_90_plus_stoppage",selectionModel:id==="team-goal-kicks"?"team_threshold":"match_threshold",thresholdPolicy:"integer_at_least",selections:[]});
+   expect(market).toMatchObject({verification:"unverified",timeScope:"regulation_90_plus_stoppage",selectionModel:id==="team-goal-kicks"?"team_or_total_threshold":"match_threshold",thresholdPolicy:"integer_at_least",selections:[]});
    expect(market.evidence?.some(e=>e.sourceUrl.includes("takim-kale-vurusu"))).toBe(true);
   }
   const indexOnly=["team-tackles","team-interceptions"];
@@ -256,7 +256,7 @@ describe("canonical betting vocabulary",()=>{
    ["total-offsides-over-under","match_threshold","integer_at_least"],
    ["team-throw-ins","team_threshold","integer_at_least"],
    ["total-throw-ins","match_threshold","integer_at_least"],
-   ["team-goal-kicks","team_threshold","integer_at_least"],
+   ["team-goal-kicks","team_or_total_threshold","integer_at_least"],
    ["total-goal-kicks","match_threshold","integer_at_least"],
    ["team-possession","percentage_threshold","percentage_point"],
    ["goalkeeper-saves","match_threshold","integer_at_least"],
