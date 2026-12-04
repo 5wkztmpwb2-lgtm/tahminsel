@@ -35,10 +35,9 @@ const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
   ]),
   "match-statistics": new Set([
     "total-corners-over-under", "first-half-corners-over-under",
-    "total-cards-over-under", "first-half-offsides-over-under",
-    "total-offsides-over-under", "first-half-shots-over-under",
-    "total-shots-over-under", "shots-on-target-over-under",
-    "team-corners-over-under", "team-cards-over-under",
+    "first-half-shots-over-under", "total-shots-over-under",
+    "total-shots-on-target-over-under", "first-half-shots-on-target-over-under",
+    "team-shots", "team-shots-on-target",
   ]),
   "player-performance": new Set([
     "player-goals", "player-assists", "player-shots",
