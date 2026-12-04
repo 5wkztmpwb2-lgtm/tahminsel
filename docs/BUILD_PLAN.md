@@ -32,8 +32,8 @@
 - [ ] Verify stable shot-event identifiers and explicit period fields before enabling half-specific shot markets.
 - [ ] Verify a live authenticated BSD response and compare it with the documented schema.
 - [ ] Implement production provider adapters for BSD, SofaScore, Livesport and Maçkolik with separate metric definition IDs.
-- [ ] Source adapters and per-field provenance for all match, odds and player data.
-- [ ] Match identity resolution, duplicate detection and source conflict handling.
+- [x] BSD archive envelope with stable source:event identity, fetch timestamp, section presence and coverage provenance.\n- [ ] Source adapters and per-field provenance for all match, odds and player data.
+- [x] Stable BSD source-event upsert key; cross-provider match identity resolution and source conflict handling remain pending.
 - [ ] Odds/statistics completeness, freshness and plausibility checks.
 - [ ] Validate provider-specific shot and shots-on-target definitions; never merge non-equivalent metrics.
 - [ ] Completed-match archive lifecycle (retain all available match, stats and market data).
