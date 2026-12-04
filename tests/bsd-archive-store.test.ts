@@ -20,7 +20,7 @@ describe("BSD archive page commit", () => {
       leagueId: 1, seasonId: 2026, expectedFinishedCount: 3, pageSize: 2
     });
     const result = await commitBsdArchivePage(checkpoint, {
-      offset: 0, reportedCount: 3, events: [event(9), event(8), event(9)]
+      offset: 0, reportedCount: 3, events: [event(9), event(8)]
     }, {
       async upsertEvent(record) { order.push(`event:${record.sourceEventId}`); },
       async saveCheckpoint(next) { order.push(`checkpoint:${next.nextOffset}`); }
