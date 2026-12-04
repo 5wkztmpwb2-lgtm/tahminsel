@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -205,5 +205,26 @@ describe("period-specific throw-in settlement",()=>{
   expect(settleThrowInsOverUnder({...s,firstHalf:-1},"first_half",0.5,"over").status).toBe("invalid");
   expect(settleThrowInsOverUnder({...s,fullTime:12},"full_time",0.5,"over").status).toBe("invalid");
   expect(settleThrowInsOverUnder({...s,metric:"corners" as "throw_ins"},"full_time",0.5,"over").status).toBe("invalid");
+ });
+});
+
+
+describe("goal method event classification",()=>{
+ const events=[
+  {goalId:"g1",method:"header" as const,period:"first_half" as const},
+  {goalId:"g2",method:"right_foot" as const,period:"second_half" as const},
+  {goalId:"g3",method:"own_goal" as const,period:"second_half" as const},
+  {goalId:"g1",method:"header" as const,period:"first_half" as const}
+ ];
+ it("counts canonical goal methods separately by half and full time",()=>{
+  expect(calculateGoalMethodCount(events,"header","first_half")).toBe(1);
+  expect(calculateGoalMethodCount(events,"right_foot","second_half")).toBe(1);
+  expect(calculateGoalMethodCount(events,"own_goal","full_time")).toBe(1);
+  expect(calculateGoalMethodCount(events,"left_foot","full_time")).toBe(0);
+ });
+ it("ignores duplicate goal IDs and rejects unknown method or period values",()=>{
+  expect(calculateGoalMethodCount(events,"header","full_time")).toBe(1);
+  expect(calculateGoalMethodCount([{goalId:"g4",method:"unknown" as "header",period:"first_half"}],"header","full_time")).toBe(Number.NaN);
+  expect(calculateGoalMethodCount(events,"header","extra" as "full_time")).toBe(Number.NaN);
  });
 });
