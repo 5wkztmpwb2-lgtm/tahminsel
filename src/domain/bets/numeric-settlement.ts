@@ -189,3 +189,26 @@ export function arePassCountsConsistent(attempted:PassCountSnapshot,completed:Pa
  if(!validPassSnapshot(attempted)||!validPassSnapshot(completed)||!validPassSnapshot(failed))return false;
  return attempted.firstHalf===completed.firstHalf+failed.firstHalf&&attempted.fullTime===completed.fullTime+failed.fullTime;
 }
+
+
+export type PossessionPeriod="first_half"|"second_half"|"full_time";
+export type PossessionTeam="home"|"away";
+export interface PossessionSnapshot {
+ firstHalf:{home:number;away:number};
+ secondHalf:{home:number;away:number};
+ fullTime:{home:number;away:number};
+}
+function validPossessionPair(pair:{home:number;away:number}):boolean {
+ return Number.isFinite(pair.home)&&Number.isFinite(pair.away)&&pair.home>=0&&pair.home<=100&&pair.away>=0&&pair.away<=100&&Math.abs(pair.home+pair.away-100)<=1.5;
+}
+function validPossessionSnapshot(s:PossessionSnapshot):boolean {
+ return validPossessionPair(s.firstHalf)&&validPossessionPair(s.secondHalf)&&validPossessionPair(s.fullTime);
+}
+/** Possession is a percentage, not an event count. Each period must come from its own provider value. */
+export function settlePossessionOverUnder(s:PossessionSnapshot,period:PossessionPeriod,team:PossessionTeam,line:number,side:OverUnderSide):BinarySettlement {
+ if(!validPossessionSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent possession percentages"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown possession period"};
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown possession team"};
+ if(!Number.isFinite(line)||line<0||line>100||!Number.isInteger(line*2)||line*2%2===0)return {status:"invalid",reason:"Possession line must be a valid half-point percentage from 0.5 to 99.5"};
+ return settleEuropeanOverUnder(s[period][team],line,side);
+}
