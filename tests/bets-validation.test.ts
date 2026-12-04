@@ -23,6 +23,12 @@ describe("production mapping gate", () => {
     expect(validateProductionMapping({ ...mapping, marketId: "missing" }, catalog).ready).toBe(false);
     expect(validateProductionMapping({ ...mapping, selectionId: "missing" }, catalog).ready).toBe(false);
   });
+  it("blocks empty raw source labels", () => {
+    expect(validateProductionMapping({ ...mapping, rawMarketName: "  " }, catalog)).toEqual({
+      ready: false, reason: "Raw source market and selection labels are required"
+    });
+    expect(validateProductionMapping({ ...mapping, rawSelectionName: "" }, catalog).ready).toBe(false);
+  });
   it("blocks mappings without source evidence", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [] }, catalog).ready).toBe(false);
   });
