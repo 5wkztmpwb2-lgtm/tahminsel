@@ -1,0 +1,40 @@
+import type { CanonicalMarket, MarketFamily } from "./types.js";
+
+export type MarketUiCategory =
+ | "general"
+ | "new"
+ | "side"
+ | "over_under"
+ | "goals"
+ | "corners_cards"
+ | "score"
+ | "player_special"
+ | "team";
+
+const TEAM_FAMILIES: readonly MarketFamily[] = [
+ "team_stats","team_goals","shots","offsides","throw_ins","fouls",
+ "passes","possession","goalkeeper_saves"
+];
+
+/** Maps canonical markets to the Nesine-style tabs. "New" is only assigned when the source explicitly flags a market as new. */
+export function getMarketUiCategory(
+ market: Pick<CanonicalMarket,"id"|"family">,
+ isNewFromSource = false,
+): MarketUiCategory {
+ if(!market || typeof market.id!=="string" || typeof market.family!=="string") return "general";
+ if(isNewFromSource) return "new";
+ if(["match_result","double_chance","half_time_full_time"].includes(market.family)) return "side";
+ if(market.family==="other_score") return "score";
+ if(market.family==="corners" || market.family==="cards") return "corners_cards";
+ if(market.family==="player") return "player_special";
+ if(TEAM_FAMILIES.includes(market.family)) return "team";
+ if(market.family==="half_goals") return "over_under";
+ if(market.family==="goals") {
+  return /over-under|odd-even/.test(market.id) ? "over_under" : "goals";
+ }
+ if(market.family==="odd_even") {
+  return /corner|card/.test(market.id) ? "corners_cards" : "over_under";
+ }
+ if(["half_result_and_btts","both_teams_to_score","goal_method","goal_time","first_last_goal"].includes(market.family)) return "goals";
+ return "general";
+}
