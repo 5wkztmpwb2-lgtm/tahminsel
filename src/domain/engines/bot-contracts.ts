@@ -184,6 +184,12 @@ export function validateExpertBotOutput(
           if (citedSources.some((sourceId) => unavailableSources.has(sourceId))) {
             errors.push("priced_forecast_source_unavailable");
           }
+          const degradedSources = new Set(
+            input.sources.filter((source) => source.status === "degraded").map((source) => source.sourceId),
+          );
+          if (citedSources.some((sourceId) => degradedSources.has(sourceId))) {
+            errors.push("priced_forecast_source_degraded");
+          }
         }
       }
       if (forecast.blockedReason !== undefined) errors.push("priced_forecast_has_blocked_reason");
