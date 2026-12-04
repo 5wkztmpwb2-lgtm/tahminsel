@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   reconcileCardEventFeeds,
   settleVerifiedCardCountOverUnder,
-  settleVerifiedCardPointsOverUnder
+  settleVerifiedCardPointsOverUnder,
+  settleVerifiedIddaaCardCountOverUnder
 } from "../src/domain/bets/index.js";
 import type { CardEventFeed } from "../src/domain/bets/index.js";
 
@@ -108,4 +109,16 @@ describe("card event source reconciliation", () => {
       expect(settleVerifiedCardCountOverUnder(result, "full_time", 1.5, "over").status).toBe("blocked");
     }
   });
+
+  it("settles iddaa card-count markets with the official 1/2/2 yellow-red weighting",()=>{
+    const accepted=reconcile([official]);
+    expect(settleVerifiedIddaaCardCountOverUnder(accepted,"first_half",0.5,"over"))
+      .toMatchObject({status:"settled",outcome:"win",period:"first_half"});
+    expect(settleVerifiedIddaaCardCountOverUnder(accepted,"second_half",1.5,"over"))
+      .toMatchObject({status:"settled",outcome:"win",period:"second_half"});
+    expect(settleVerifiedIddaaCardCountOverUnder(accepted,"full_time",2.5,"over"))
+      .toMatchObject({status:"settled",outcome:"win",period:"full_time"});
+    expect(settleVerifiedIddaaCardCountOverUnder(accepted,"full_time",3.5,"under").outcome).toBe("win");
+  });
+
 });
