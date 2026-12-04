@@ -34,6 +34,8 @@
 - [ ] Implement production provider adapters for BSD, SofaScore, Livesport and Maçkolik with separate metric definition IDs.
 - [x] BSD archive envelope with stable source:event identity, fetch timestamp, section presence and coverage provenance.
 - [x] Bounded BSD archive ingestion worker: finished-event pages, availability-gated sections, provenance envelopes and checkpoint-last commits.
+- [x] Per-invocation hard API request budget reserves the worst-case endpoint count; no request is sent beyond the cap.
+- [x] Failed page/section requests leave the archive checkpoint unchanged; reruns resume from the same offset without blind automatic retries.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
 - [x] Concurrent checkpoint initialization uses insert-if-absent and reloads the authoritative row.
