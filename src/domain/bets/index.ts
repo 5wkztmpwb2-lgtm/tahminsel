@@ -21,6 +21,7 @@ export * from "./bsd-archive-scan.js";
 export * from "./bsd-archive-checkpoint.js";
 export * from "./bsd-archive-record.js";
 export * from "./bsd-archive-store.js";
+export * from "./bsd-archive-ingest.js";
 export * from "./bsd-league-catalog.js";
 export * from "./bsd-data-coverage.js";
 export * from "./bsd-archive-coverage-report.js";
