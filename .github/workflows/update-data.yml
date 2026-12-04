@@ -19,6 +19,7 @@ on:
       - "scripts/iddaa-market-odds.js"
       - "scripts/bilyoner-market-odds.js"
       - "scripts/record-provider-health.js"
+      - "scripts/compact-large-data-json.js"
       - "scripts/the-odds-api.js"
       - "scripts/report-market-counts.js"
       - "scripts/enrich-bsd-league-stats.js"
@@ -136,6 +137,8 @@ jobs:
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Büyük JSON veri dosyalarını kompaktlaştır
+        run: node scripts/compact-large-data-json.js
       - name: Güncel verileri, oranları ve arşivi tek seferde kaydet
         run: |
           git config user.name "github-actions[bot]"
