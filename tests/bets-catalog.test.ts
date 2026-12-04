@@ -245,6 +245,24 @@ describe("canonical betting vocabulary",()=>{
   }
  });
 
+
+ it("uses exact iddaa definitions for first-half, home/away total goals and both-halves team scoring",()=>{
+  const cases=[
+   ["first-half-goals-over-under","ilk-yari-toplam-gol-alt-ust-6599"],
+   ["home-team-total-goals-over-under","ev-sahibi-a-u-245"],
+   ["away-team-total-goals-over-under","deplasman-a-u-246"],
+   ["home-team-score-half-pattern","ev-sahibi-her-iki-yarida-da-gol-atar-35341"],
+   ["away-team-score-half-pattern","deplasman-her-iki-yarida-da-gol-atar-35342"]
+  ] as const;
+  for(const [id,urlPart] of cases){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
+   if(id.endsWith("score-half-pattern")){
+    expect(market.verification).toBe("unverified");
+    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+   }
+  }
+ });
  it("does not reuse full-match stat definitions as proof for half-specific markets",()=>{
   for(const id of ["first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-team-possession","second-half-team-possession","first-half-goalkeeper-saves","second-half-goalkeeper-saves"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
