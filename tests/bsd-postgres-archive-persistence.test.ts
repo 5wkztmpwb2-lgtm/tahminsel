@@ -21,6 +21,27 @@ const record = (eventId = 77) => createBsdArchivedEventRecord({
 });
 
 describe("PostgreSQL BSD archive persistence", () => {
+  it("routes repair reads through the dedicated advisory-lock connection", async () => {
+    const lockedQueries: string[] = [];
+    const persistence = createPostgresBsdArchivePersistence({
+      async query() { throw new Error("pool-level query must not be used while repair lock is held"); },
+      async withAdvisoryLock(lockKey, work) {
+        expect(lockKey).toBe(1112757330);
+        return work({
+          async query(sql) {
+            lockedQueries.push(sql);
+            return { rows: [] };
+          }
+        });
+      }
+    });
+    await persistence.runRepairExclusive!(async lockedPersistence => {
+      await lockedPersistence.listEventsWithFailedSections(10);
+    });
+    expect(lockedQueries).toHaveLength(1);
+    expect(lockedQueries[0]).toContain("FROM bsd_archive_events");
+  });
+
   it("upserts an event with source, league-season and raw-section provenance", async () => {
     const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
     const persistence = createPostgresBsdArchivePersistence({
