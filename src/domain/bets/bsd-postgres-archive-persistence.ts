@@ -10,7 +10,7 @@ export interface BsdPostgresExecutor {
   query(sql: string, values?: readonly unknown[]): Promise<unknown>;
   /** Optional transaction boundary supplied by a pool/client adapter. */
   transaction?<T>(work: (transactionExecutor: BsdPostgresExecutor) => Promise<T>): Promise<T>;
-  withAdvisoryLock?<T>(lockKey: number, work: () => Promise<T>): Promise<T>;
+  withAdvisoryLock?<T>(lockKey: number, work: (lockedExecutor: BsdPostgresExecutor) => Promise<T>): Promise<T>;
 }
 
 interface BsdPostgresCheckpointRow {
@@ -134,7 +134,7 @@ export function createPostgresBsdArchivePersistence(
     );
   };
 
-  const persistence = {
+  const persistence: ReturnType<typeof createPostgresBsdArchivePersistence> = {
     runRepairExclusive: repairLockEnabled
       ? async <T>(work: (lockedPersistence: {
           listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
