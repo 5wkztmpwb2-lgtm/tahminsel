@@ -11,12 +11,12 @@ export function settleMatchResult(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return {status:"settled",winningSelectionId:result(s.fullTimeHome,s.fullTimeAway)};
 }
-export function settleDoubleChance(s:FootballScoreSnapshot):SettlementResult {
+export type MultiSettlementResult={status:"settled";winningSelectionIds:string[]}|{status:"invalid";reason:string};
+export function settleDoubleChance(s:FootballScoreSnapshot):MultiSettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  const outcome=result(s.fullTimeHome,s.fullTimeAway);
- const winningSelectionId=outcome==="1"?"1x":outcome==="X"?"1x":"";
- const selection=outcome==="2"?"x2":outcome==="X"?"x2":outcome==="1"?"12":"";
- return {status:"settled",winningSelectionId:selection || winningSelectionId};
+ const winningSelectionIds=outcome==="1"?["1x","12"]:outcome==="X"?["1x","x2"]:["x2","12"];
+ return {status:"settled",winningSelectionIds};
 }
 export function settleHalfTimeFullTime(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
