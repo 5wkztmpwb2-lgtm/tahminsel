@@ -44,6 +44,26 @@ describe("BSD shotmap adapter", () => {
     ]);
   });
 
+  it("excludes shoot-out attempts and preserves measured versus estimated xG provenance", () => {
+    const result = normalizeBsdShotmap(context, {
+      shotmap: [
+        { ...payload.shotmap[0], xg_estimated: false, sit: "assisted" },
+        { ...payload.shotmap[1], xg: null, xgot: null, xg_estimated: null, sit: "open-play" },
+        { ...payload.shotmap[2], min: 121, sit: "shootout", xg: null, xgot: null }
+      ]
+    });
+    expect(result.status).toBe("accepted");
+    if (result.status !== "accepted") return;
+    expect(result.feed.excludedShootoutAttempts).toBe(1);
+    expect(result.feed.shots).toHaveLength(2);
+    expect(result.feed.counts).toEqual({
+      home: { shots: 1, shotsOnTarget: 1 },
+      away: { shots: 1, shotsOnTarget: 1 }
+    });
+    expect(result.feed.shots.map(shot => shot.xgEstimated)).toEqual([false, null]);
+    expect(result.feed.shots.map(shot => shot.situation)).toEqual(["assisted", "open-play"]);
+  });
+
   it("keeps an empty shotmap as zero events only when the payload explicitly supplies an empty array", () => {
     expect(normalizeBsdShotmap(context, { shotmap: [] })).toMatchObject({
       status: "accepted",
