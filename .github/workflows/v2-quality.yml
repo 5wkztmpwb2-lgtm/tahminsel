@@ -4,6 +4,7 @@ on:
     branches: ["v2-clean-start"]
   pull_request:
     branches: ["v2-clean-start"]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -33,3 +34,18 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm run typecheck
+
+  supabase-smoke-test:
+    if: ${{ github.event_name == 'workflow_dispatch' && secrets.DATABASE_URL != '' }}
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      PGSSLMODE: require
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply idempotent archive schema and quota ledger
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/001_bsd_archive_postgres.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/004_bsd_api_quota_ledger.sql
+      - name: Run rollback-safe live database smoke test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/002_bsd_archive_smoke_test.sql
