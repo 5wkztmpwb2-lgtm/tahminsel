@@ -43,7 +43,7 @@ const baseInput: SharedExpertBotInput = {
   ],
   observations: [{
     observationId: "obs-1",
-    matchId: "match-1",
+    matchId: "past-match-1",
     subjectId: "home",
     metricDefinitionId: "team-goals-v1",
     metric: "goals",
