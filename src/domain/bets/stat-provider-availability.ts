@@ -16,7 +16,11 @@ export type BsdStatAvailability =
 const BSD_STAT_KEY: Record<ReconciledStatMetric, string> = {
   corners: "corners",
   shots: "total_shots",
-  shots_on_target: "shots_on_target"
+  shots_on_target: "shots_on_target",
+  fouls: "fouls",
+  yellow_cards: "yellow_cards",
+  red_cards: "red_cards",
+  offsides: "offsides"
 };
 
 /**
