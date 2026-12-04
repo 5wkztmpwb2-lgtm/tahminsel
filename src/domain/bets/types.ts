@@ -13,11 +13,15 @@ export interface CanonicalSelection {
 }
 export interface CanonicalMarket {
   id: string; family: MarketFamily; labelTr: string; selections: CanonicalSelection[]; verification: VerificationStatus; evidence?: RuleEvidence[];
+  /** Dynamic European half-goal/corner/card/stat lines are passed separately from the selection identity. */
+  linePolicy?: "european_half";
 }
 export interface SourceMarketLabel {
   bookmaker: Bookmaker; rawMarketName: string; rawSelectionName: string;
   marketId: string; selectionId: string; verification: VerificationStatus; evidence: RuleEvidence[];
+  /** Optional exact line for a line-specific source mapping; omitted for reusable Alt/Üst mappings. */
+  line?: number;
 }
 export interface MarketMappingResult {
-  status: "matched" | "unknown" | "conflicted"; marketId?: string; selectionId?: string; reason?: string;
+  status: "matched" | "unknown" | "conflicted"; marketId?: string; selectionId?: string; line?: number; reason?: string;
 }
