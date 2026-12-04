@@ -80,6 +80,25 @@ describe("score-based settlement outcomes",()=>{
   expect(settleSecondHalfGoalsOverUnder(invalid,0.5,"over").status).toBe("invalid");
  });
  it("settles first-half result plus BTTS",()=>expect(settleFirstHalfResultAndBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"X-yes"}));
+ it("cross-checks all six first-half result + first-half BTTS outcomes against half-time scores",()=>{
+  const cases=[
+   [{halfTimeHome:2,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1},"1-yes"],
+   [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0},"1-no"],
+   [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:1,fullTimeAway:1},"X-yes"],
+   [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:0},"X-no"],
+   [{halfTimeHome:1,halfTimeAway:2,fullTimeHome:1,fullTimeAway:2},"2-yes"],
+   [{halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:1},"2-no"]
+  ] as const;
+  for(const [score,expected] of cases){
+   expect(settleFirstHalfResultAndBtts(score)).toEqual({status:"settled",winningSelectionId:expected});
+  }
+  expect(new Set(cases.map(([score])=>settleFirstHalfResultAndBtts(score).winningSelectionId)).size).toBe(6);
+ });
+ it("rejects invalid first-half result + BTTS score snapshots",()=>{
+  expect(settleFirstHalfResultAndBtts({halfTimeHome:-1,halfTimeAway:0,fullTimeHome:0,fullTimeAway:0}).status).toBe("invalid");
+  expect(settleFirstHalfResultAndBtts({halfTimeHome:0.5,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0}).status).toBe("invalid");
+  expect(settleFirstHalfResultAndBtts({halfTimeHome:2,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0}).status).toBe("invalid");
+ });
  it("maps every first-half score with either side reaching three goals to Other",()=>{
   const scores=[
    {halfTimeHome:3,halfTimeAway:0,fullTimeHome:3,fullTimeAway:0},
