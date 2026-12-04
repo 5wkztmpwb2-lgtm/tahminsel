@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {decideOleyFixedOddsSettlement} from "../src/domain/bets/index.js";
+import {decideBilyonerFixedOddsSettlement,decideOleyFixedOddsSettlement} from "../src/domain/bets/index.js";
 
 const base={
  productScope:"confirmed_fixed_odds_iddaa" as const,
@@ -39,5 +39,13 @@ describe("Oley fixed-odds postponement and interruption policy",()=>{
  it("blocks invalid dates and timezones rather than guessing",()=>{
   expect(decideOleyFixedOddsSettlement({...base,eventState:"postponed",scheduledMatchDate:"04/12/2026"}).status).toBe("blocked");
   expect(decideOleyFixedOddsSettlement({...base,eventState:"postponed",matchCountryTimeZone:"Mars/Olympus"}).status).toBe("blocked");
+ });
+});
+
+describe("Bilyoner fixed-odds settlement wrapper",()=>{
+ it("uses the current shared Spor Toto calendar-day and interruption rules",()=>{
+  expect(decideBilyonerFixedOddsSettlement({...base,eventState:"postponed",evaluatedAt:"2026-12-06T00:00:00+03:00"}).status).toBe("void_at_1_00");
+  expect(decideBilyonerFixedOddsSettlement({...base,eventState:"interrupted",selectionIrrevocablyDetermined:false}).status).toBe("void_at_1_00");
+  expect(decideBilyonerFixedOddsSettlement({...base,eventState:"interrupted"}).status).toBe("blocked");
  });
 });
