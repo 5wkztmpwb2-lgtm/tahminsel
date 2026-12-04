@@ -38,6 +38,12 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-and-total-goals")?.selections.map(x=>x.id)).toEqual(["1-under","X-under","2-under","1-over","X-over","2-over"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")?.selections.map(x=>x.id)).toEqual(["under-yes","over-yes","under-no","over-no"]);
  });
+ it("verifies iddaa bulletin evidence for mapped result, total and card markets",()=>{
+  for(const id of ["match-result","double-chance","match-result-and-total-goals","total-goals-over-under","first-half-goals-over-under","red-card-occurs","total-corners-over-under"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+  }
+ });
  it("verifies the four official Nesine total-goal range selections",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-range")!;
   expect(market.verification).toBe("verified");
