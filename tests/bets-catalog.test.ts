@@ -222,6 +222,39 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-occurs")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-result")?.selections.map(x=>x.id)).toEqual(["1","X","2"]);
  });
+
+ it("attaches official source evidence to additional market definitions without falsely verifying them",()=>{
+  const evidenceByMarket:Record<string,string>={
+   "second-half-goals-over-under":"iddaa-oyun-kurallari.pdf",
+   "first-half-offsides-over-under":"karsilasma-ozel-bahisleri-20393",
+   "first-half-shots-over-under":"karsilasma-ozel-bahisleri-20393",
+   "first-half-shots-on-target-over-under":"karsilasma-ozel-bahisleri-20393",
+   "first-half-throw-ins":"karsilasma-ozel-bahisleri-20393",
+   "second-half-throw-ins":"karsilasma-ozel-bahisleri-20393",
+   "first-half-fouls-committed":"karsilasma-ozel-bahisleri-20393",
+   "second-half-fouls-committed":"karsilasma-ozel-bahisleri-20393",
+   "first-half-team-possession":"karsilasma-ozel-bahisleri-20393",
+   "second-half-team-possession":"karsilasma-ozel-bahisleri-20393",
+   "first-half-goalkeeper-saves":"karsilasma-ozel-bahisleri-20393",
+   "second-half-goalkeeper-saves":"karsilasma-ozel-bahisleri-20393",
+   "var-review":"karsilasma-ozel-bahisleri-20393",
+   "most-cards-team":"iddaa-oyun-kurallari.pdf",
+   "total-penalties-over-under":"iddaa-oyun-kurallari.pdf",
+   "kickoff-team":"iddaa-oyun-kurallari.pdf",
+   "added-time-minutes":"iddaa-oyun-kurallari.pdf",
+   "extra-time-goals-over-under":"iddaa-oyun-kurallari.pdf",
+   "penalty-shootout-occurs":"iddaa-oyun-kurallari.pdf",
+   "penalty-shootout-winner":"iddaa-oyun-kurallari.pdf",
+   "handicap-match-result":"iddaa-oyun-kurallari.pdf"
+  };
+  for(const [id,urlPart] of Object.entries(evidenceByMarket)){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toBeDefined();
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
+   expect(market.verification).toBe("unverified");
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+ });
  it("uses official iddaa definitions for score, remaining-match, next-goal and event-time markets",()=>{
   const cases=[
    ["first-half-score","ilk-yari-skoru-7434"],
