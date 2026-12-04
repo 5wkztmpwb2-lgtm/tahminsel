@@ -6,6 +6,7 @@
 - [x] Six first-half result + first-half BTTS outcomes, kept separate from HFT.
 - [x] Four first-half/second-half BTTS combination outcomes, including Evet/Evet.
 - [x] Explicit unknown handling for unsupported labels and 0/X normalization helper.
+- [x] Strict normalizers for six-way first-half result + BTTS and four-way half-by-half BTTS.
 - [x] Score-based HFT and first-half combination settlement functions.
 - [x] First-half exact score/Other and both-halves BTTS settlement helpers.
 - [x] Initial catalogue across result, double chance, goals, half goals, BTTS, corners, cards, offsides and shots.
