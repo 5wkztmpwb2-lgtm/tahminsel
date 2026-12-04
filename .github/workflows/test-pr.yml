@@ -22,6 +22,8 @@ jobs:
         run: node scripts/test-bet-market-rules.js
       - name: Bahis sağlayıcı sağlık testleri
         run: node scripts/test-record-provider-health.js
+      - name: Büyük JSON dosyası sıkıştırma ve veri koruma testleri
+        run: node scripts/test-compact-large-data.js
       - name: IDDAA kısmi hata ve toparlanma testleri
         run: node scripts/test-iddaa-market-odds.js
       - name: Sistem durumu testleri
