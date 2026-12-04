@@ -66,3 +66,18 @@ A provider is not considered integrated merely because an HTTP request succeeds.
 ## Status
 
 Research shortlist created. **No provider key was added, no provider credentials were requested, and no production provider integration was claimed.**
+
+
+## Additional candidate check — Odds-API.io (2026-12-04)
+
+The provider's public bookmaker directory currently lists **Iddaa** as an exact bookmaker key and has a dedicated Iddaa landing page. That page advertises pre-match/live prices and moneyline, spreads, totals, team totals and halftime markets, but it explicitly says the service is **not affiliated with Iddaa** and aggregates publicly displayed odds. Its sample payload demonstrates bookmaker attribution under the `Iddaa` key, but it does not establish original raw upstream market IDs/selection IDs or all required market coverage.
+
+A search of the provider's public all-bookmakers directory found no exact entries for **Nesine, Bilyoner, Misli or Oley** at the time checked. Therefore:
+- Odds-API.io is a **specific Iddaa-only trial candidate**, not a five-operator solution.
+- Do not map its normalized market names directly into the production registry.
+- Before trial integration, request a real Turkish fixture payload including HFT, first-half markets, goals, corners/cards and the exact raw bookmaker/market/outcome identifiers. Confirm commercial storage/display rights and the actual plan limits.
+- Keep Nesine, Bilyoner, Misli and Oley unsupported until individually confirmed by a provider's live catalogue and sample response.
+
+Sources:
+- Provider's current bookmaker catalogue (last updated 4 Dec 2026): https://odds-api.io/sportsbooks
+- Dedicated Iddaa page and sample response / non-affiliation disclosure: https://odds-api.io/sportsbooks/iddaa
