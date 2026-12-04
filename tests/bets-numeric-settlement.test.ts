@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -189,5 +189,21 @@ describe("period-specific goalkeeper saves settlement",()=>{
   expect(settleGoalkeeperSavesOverUnder({...s,firstHalf:{home:-1,away:3}},"first_half","home",0.5,"over").status).toBe("invalid");
   expect(settleGoalkeeperSavesOverUnder({...s,fullTime:{home:1,away:7}},"full_time","home",0.5,"over").status).toBe("invalid");
   expect(settleGoalkeeperSavesOverUnder({...s,metric:"shots_on_target" as "goalkeeper_saves"},"full_time","home",0.5,"over").status).toBe("invalid");
+ });
+});
+
+
+describe("period-specific throw-in settlement",()=>{
+ const s={metric:"throw_ins" as const,firstHalf:14,fullTime:29};
+ it("settles first-half, second-half and full-time throw-ins separately",()=>{
+  expect(settleThrowInsOverUnder(s,"first_half",13.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleThrowInsOverUnder(s,"second_half",14.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleThrowInsOverUnder(s,"second_half",15.5,"over")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleThrowInsOverUnder(s,"full_time",28.5,"over")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects invalid counts and cross-metric inputs",()=>{
+  expect(settleThrowInsOverUnder({...s,firstHalf:-1},"first_half",0.5,"over").status).toBe("invalid");
+  expect(settleThrowInsOverUnder({...s,fullTime:12},"full_time",0.5,"over").status).toBe("invalid");
+  expect(settleThrowInsOverUnder({...s,metric:"corners" as "throw_ins"},"full_time",0.5,"over").status).toBe("invalid");
  });
 });
