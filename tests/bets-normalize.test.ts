@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {normalizeBinaryYesNo,normalizeDoubleChanceSelection,normalizeDrawNoBetSelection,normalizeFirstHalfDoubleChanceSelection,normalizeFirstHalfResultSelection,normalizeSecondHalfResultSelection,normalizeMatchResultSelection,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
+import {normalizeBinaryYesNo,normalizeDoubleChanceSelection,normalizeDrawNoBetSelection,normalizeFirstHalfDoubleChanceSelection,normalizeSecondHalfDoubleChanceSelection,normalizeFirstHalfResultSelection,normalizeSecondHalfResultSelection,normalizeMatchResultSelection,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("source label normalization",()=>{
  it("normalizes first-half and second-half result markets without mixing market identities",()=>{
   expect(normalizeFirstHalfResultSelection("nesine","0")).toEqual({status:"matched",marketId:"first-half-result",selectionId:"X"});
@@ -12,6 +12,10 @@ describe("source label normalization",()=>{
  it("keeps first-half double chance separate from full-time double chance",()=>{
   expect(normalizeFirstHalfDoubleChanceSelection("nesine","1/0")).toEqual({status:"matched",marketId:"first-half-double-chance",selectionId:"1x"});
   expect(normalizeFirstHalfDoubleChanceSelection("iddaa","X/2").selectionId).toBe("x2");
+ });
+ it("keeps second-half double chance separate from the other periods",()=>{
+  expect(normalizeSecondHalfDoubleChanceSelection("nesine","0/2")).toEqual({status:"matched",marketId:"second-half-double-chance",selectionId:"x2"});
+  expect(normalizeSecondHalfDoubleChanceSelection("bilyoner","1/X").selectionId).toBe("1x");
  });
  it("normalizes draw-no-bet home and away selections but rejects a draw",()=>{
   expect(normalizeDrawNoBetSelection("nesine","1")).toEqual({status:"matched",marketId:"draw-no-bet",selectionId:"1"});
@@ -94,6 +98,7 @@ describe("source label normalization",()=>{
   expect(normalizeFirstHalfResultSelection("iddaa",null as never).status).toBe("unknown");
   expect(normalizeSecondHalfResultSelection("iddaa",null as never).status).toBe("unknown");
   expect(normalizeFirstHalfDoubleChanceSelection("iddaa",null as never).status).toBe("unknown");
+  expect(normalizeSecondHalfDoubleChanceSelection("iddaa",null as never).status).toBe("unknown");
   expect(normalizeDrawNoBetSelection("iddaa",null as never).status).toBe("unknown");
  });
  it("rejects ambiguous market labels",()=>{expect(normalizeBinaryYesNo("Olabilir")).toBeNull();expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","1 & 2").status).toBe("unknown");});
