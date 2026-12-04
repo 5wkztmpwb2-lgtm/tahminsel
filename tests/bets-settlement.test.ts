@@ -166,7 +166,7 @@ describe("exhaustive half-time/full-time and first-half combined outcomes",()=>{
   [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:1,fullTimeAway:1},"X-yes"],
   [{halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:2},"2-no"],
   [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0},"X-no"],
-  [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:0,fullTimeAway:1},"1-no"]
+  [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1},"1-no"]
  ] as const)("settles first-half result + BTTS outcome %s", (score,expected)=>{
   expect(settleFirstHalfResultAndBtts(score)).toEqual({status:"settled",winningSelectionId:expected});
  });
