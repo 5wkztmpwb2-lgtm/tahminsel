@@ -29,6 +29,11 @@ function isBookmaker(value: unknown): value is SourceMarketLabel["bookmaker"] {
   return typeof value === "string" && Object.prototype.hasOwnProperty.call(OFFICIAL_BOOKMAKER_DOMAINS, value);
 }
 
+function isIsoTimestamp(value: string): boolean {
+  return /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/.test(value) &&
+    Number.isFinite(Date.parse(value));
+}
+
 function isEvidenceRecord(value: unknown): value is EvidenceRecord {
   if (typeof value !== "object" || value === null) return false;
   const item = value as Record<string, unknown>;
@@ -87,7 +92,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   const evidence = [...mapping.evidence, ...marketEvidence, ...selectionEvidence];
   if (evidence.some((item: EvidenceRecord) =>
     !isOfficialBookmakerUrl(mapping.bookmaker, item.sourceUrl) ||
-    !Number.isFinite(Date.parse(item.checkedAt)) ||
+    !isIsoTimestamp(item.checkedAt) ||
     item.bookmaker !== mapping.bookmaker,
   )) return { ready: false, reason: "Evidence must use the bookmaker's official domain and a valid checked-at timestamp" };
   return { ready: true };
@@ -133,7 +138,7 @@ export function hasVerifiedCatalogEvidence(
   const marketEvidence = (market.evidence ?? []).filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
   if (marketEvidence.length === 0) return false;
   return marketEvidence.every((item: EvidenceRecord) =>
-    isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && Number.isFinite(Date.parse(item.checkedAt))
+    isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
   ) && market.selections.every((selection) =>
     typeof selection === "object" && selection !== null &&
     selection.verification === "verified" && isEvidenceList(selection.evidence) &&
