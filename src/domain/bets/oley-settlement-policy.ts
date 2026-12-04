@@ -1,4 +1,4 @@
-export type OleyFixedOddsEventState =
+export type SportotoFixedOddsEventState =
   | "postponed"
   | "cancelled"
   | "interrupted"
@@ -6,7 +6,7 @@ export type OleyFixedOddsEventState =
   | "resumed"
   | "completed";
 
-export type OleySettlementDecision =
+export type SportotoSettlementDecision =
   | {status:"wait"; reason:string; deadlineLocalDate:string}
   | {status:"void_at_1_00"; reason:string; deadlineLocalDate:string}
   | {status:"settle_at_interruption"; reason:string; deadlineLocalDate:string}
@@ -39,9 +39,9 @@ function localIsoDate(instant:string,timeZone:string):string|null {
 }
 
 export interface SportotoFixedOddsSettlementInput {
-  /** Must be explicitly confirmed as an Oley fixed-odds İddaa product. */
+  /** Must be explicitly confirmed as a fixed-odds İddaa product governed by this plan. */
   productScope:"confirmed_fixed_odds_iddaa"|"other"|"unknown";
-  eventState:OleyFixedOddsEventState;
+  eventState:SportotoFixedOddsEventState;
   scheduledMatchDate:string;
   matchCountryTimeZone:string;
   evaluatedAt:string;
@@ -51,12 +51,12 @@ export interface SportotoFixedOddsSettlementInput {
 
 /**
  * Applies the current Spor Toto fixed-odds game-plan general rules to confirmed
- * Oley fixed-odds İddaa products. It decides the settlement route only; it does
+ * confirmed fixed-odds İddaa products. It decides the settlement route only; it does
  * not calculate a winning selection or replace the operator's official result feed.
  */
-export function decideSportotoFixedOddsSettlement(input:SportotoFixedOddsSettlementInput):OleySettlementDecision {
+export function decideSportotoFixedOddsSettlement(input:SportotoFixedOddsSettlementInput):SportotoSettlementDecision {
   if(input.productScope!=="confirmed_fixed_odds_iddaa") {
-    return {status:"blocked",reason:"Oley product is not confirmed as a fixed-odds İddaa product"};
+    return {status:"blocked",reason:"Product is not confirmed as a fixed-odds İddaa product governed by the Spor Toto plan"};
   }
   const nextDay=nextIsoDate(input.scheduledMatchDate);
   const currentLocalDate=localIsoDate(input.evaluatedAt,input.matchCountryTimeZone);
@@ -103,7 +103,7 @@ export function decideSportotoFixedOddsSettlement(input:SportotoFixedOddsSettlem
 
 /** Oley wrapper: enable only after the listed product is confirmed as fixed-odds İddaa. */
 export type OleyFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
-export function decideOleyFixedOddsSettlement(input:OleyFixedOddsSettlementInput):OleySettlementDecision {
+export function decideOleyFixedOddsSettlement(input:OleyFixedOddsSettlementInput):SportotoSettlementDecision {
   return decideSportotoFixedOddsSettlement(input);
 }
 
@@ -130,3 +130,7 @@ export type MisliFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
 export function decideMisliFixedOddsSettlement(input:MisliFixedOddsSettlementInput):OleySettlementDecision {
   return decideSportotoFixedOddsSettlement(input);
 }
+
+/** Backwards-compatible Oley type aliases. */
+export type OleyFixedOddsEventState=SportotoFixedOddsEventState;
+export type OleySettlementDecision=SportotoSettlementDecision;
