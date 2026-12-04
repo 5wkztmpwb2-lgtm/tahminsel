@@ -34,7 +34,7 @@ export function normalizeFirstHalfResultAndBttsSelection(bookmaker:Bookmaker,raw
 /** Bilyoner-specific four-way first/second-half BTTS market parser. */
 export function normalizeFirstSecondHalfBttsSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  if(bookmaker!=="bilyoner")return {status:"unknown",reason:"This four-way market parser is currently verified only for Bilyoner"};
- const parts=raw.trim().toLocaleLowerCase("tr-TR").split(/[\\/|]+|\\s+ve\\s+/).map(x=>x.trim());
+ const parts=raw.trim().toLocaleLowerCase("tr-TR").split(/[\\/|]+|\s+ve\s+/).map(x=>x.trim());
  if(parts.length!==2)return {status:"unknown",reason:"Unrecognized first/second-half BTTS selection: "+raw};
  const yesNo=(x:string)=>["evet","var","yes"].includes(x)?"yes":["hayır","hayir","yok","no"].includes(x)?"no":null;
  const first=yesNo(parts[0]!);const second=yesNo(parts[1]!);
