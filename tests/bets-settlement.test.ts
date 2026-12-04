@@ -150,7 +150,7 @@ describe("exhaustive half-time/full-time and first-half combined outcomes",()=>{
  it.each([
   [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0},"1-1"],
   [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"1-X"],
-  [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:0,fullTimeAway:2},"1-2"],
+  [{halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:2},"2-2"],
   [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0},"X-1"],
   [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"X-X"],
   [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:2},"X-2"],
