@@ -63,6 +63,34 @@ describe("market mapping readiness audit", () => {
     });
   });
 
+  it("rejects selection evidence with missing timezone or invalid calendar dates", () => {
+    for (const checkedAt of ["2026-12-04T00:00:00", "2026-02-30T00:00:00Z", "2026-12-04"]) {
+      const invalidCatalog = catalog.map((market) => ({
+        ...market,
+        selections: market.selections.map((selection, index) => ({
+          ...selection,
+          evidence: index === 0 ? [{ ...evidence, checkedAt }] : selection.evidence,
+        })),
+      }));
+      const report = buildMarketMappingReadiness(invalidCatalog, [], ["iddaa"]);
+      expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
+    }
+  });
+
+  it("rejects mixed valid and invalid evidence instead of accepting one valid record", () => {
+    const mixedCatalog = catalog.map((market) => ({
+      ...market,
+      selections: market.selections.map((selection, index) => ({
+        ...selection,
+        evidence: index === 0
+          ? [evidence, { ...evidence, checkedAt: "2026-12-04T00:00:00" }]
+          : selection.evidence,
+      })),
+    }));
+    const report = buildMarketMappingReadiness(mixedCatalog, [], ["iddaa"]);
+    expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
+  });
+
   it("reports absent operator mappings as missing", () => {
     const report = buildMarketMappingReadiness(catalog, [], ["iddaa"]);
     expect(report[0]).toMatchObject({
