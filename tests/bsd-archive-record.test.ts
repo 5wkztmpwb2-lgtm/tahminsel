@@ -20,6 +20,7 @@ describe("BSD archive record", () => {
     expect(record.presentSections).toEqual(["event", "odds", "stats"]);
     expect(record.sections.stats).toEqual({ shots: 8 });
     expect(record.sections.odds).toEqual([]);
+    expect(record.sectionFetchStatus).toEqual({});
   });
 
   it("omits null sections rather than storing them as fetched data", () => {
