@@ -22,7 +22,9 @@ describe("source label normalization",()=>{
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","1+Var").selectionId).toBe("1-yes");
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","1 ve Var").selectionId).toBe("1-yes");
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner"," 1   ve   Var ").selectionId).toBe("1-yes");
-  expect(normalizeFirstHalfResultAndBttsSelection("iddaa","0 ve Var").status).toBe("unknown");
+  expect(normalizeFirstHalfResultAndBttsSelection("iddaa","0 ve Var").selectionId).toBe("X-yes");
+  expect(normalizeFirstHalfResultAndBttsSelection("nesine","0 ve Yok").selectionId).toBe("X-no");
+  expect(normalizeFirstHalfResultAndBttsSelection("misli","X ve Var").selectionId).toBe("X-yes");
  });
  it("normalizes the four Bilyoner first/second-half BTTS selections",()=>{
   expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Evet / Evet").selectionId).toBe("yes-yes");
