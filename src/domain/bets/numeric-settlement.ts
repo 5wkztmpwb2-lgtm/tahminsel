@@ -273,3 +273,20 @@ export function calculateGoalMethodCount(events:readonly GoalMethodEvent[],metho
  }
  return count;
 }
+
+
+export type OddEvenSide="odd"|"even";
+export type OddEvenPeriod="first_half"|"second_half"|"full_time";
+export interface OddEvenCountSnapshot {metric:"goals"|"corners";firstHalf:number;fullTime:number}
+function validOddEvenSnapshot(s:OddEvenCountSnapshot):boolean {
+ return (s.metric==="goals"||s.metric==="corners")&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+}
+/** Parity applies to the numeric event total, never to a score string (e.g. 1-0). */
+export function settleOddEven(s:OddEvenCountSnapshot,period:OddEvenPeriod,selection:OddEvenSide):BinarySettlement {
+ if(!validOddEvenSnapshot(s))return {status:"invalid",reason:"Invalid odd/even count snapshot"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown odd/even period"};
+ if(selection!=="odd"&&selection!=="even")return {status:"invalid",reason:"Unknown odd/even selection"};
+ const total=period==="first_half"?s.firstHalf:period==="second_half"?s.fullTime-s.firstHalf:s.fullTime;
+ const isOdd=total%2===1;
+ return {status:"settled",outcome:(selection==="odd"?isOdd:!isOdd)?"win":"loss"};
+}
