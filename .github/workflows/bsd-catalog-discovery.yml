@@ -24,7 +24,7 @@ jobs:
           const headers = { Authorization: `Token ${token}`, Accept: "application/json" };
 
           async function get(path) {
-            const url = new URL(path.replace(/^\\//, ""), base);
+            const url = new URL(path, base);
             if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) {
               throw new Error("Refusing an out-of-scope BSD URL.");
             }
@@ -146,7 +146,7 @@ jobs:
             "This is catalogue discovery only; historical match data has not been downloaded.",
             "Credentials and raw response bodies are not printed."
           ];
-          await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\\n") + "\\n");
+          await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
           console.log("BSD league and season metadata discovery completed.");
           NODE
       - name: Save discovery report
