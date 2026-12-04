@@ -220,6 +220,18 @@ export function runGoalsAndResultBot(
     const citedObservations = eligibleObservations.filter((item) =>
       evidenceIds.includes(item.evidenceId),
     );
+    if (requiresBothHalves) {
+      const citedFirstHalf = citedObservations.some((item) => item.period === "first_half");
+      const citedSecondHalf = citedObservations.some((item) => item.period === "second_half");
+      if (!citedFirstHalf || !citedSecondHalf) {
+        forecasts.push(blockedForecast(
+          selection.marketId,
+          selection.selectionId,
+          "both_halves_evidence_not_cited",
+        ));
+        continue;
+      }
+    }
     const sourceIds = [...new Set(citedObservations.map((item) => item.sourceId))];
 
     forecasts.push({
