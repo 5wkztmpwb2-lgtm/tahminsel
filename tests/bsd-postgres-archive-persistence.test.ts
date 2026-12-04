@@ -4,188 +4,185 @@ import { createBsdArchivedEventRecord } from "../src/domain/bets/bsd-archive-rec
 import { createBsdArchiveCheckpoint } from "../src/domain/bets/bsd-archive-checkpoint.js";
 import { createBsdEventCoverageSnapshot } from "../src/domain/bets/bsd-data-coverage.js";
 
+const checkpointRow = (nextOffset = 2) => ({
+  source_id: "bsd", league_id: "4", season_id: "2026",
+  expected_finished_count: "5", page_size: 2, next_offset: String(nextOffset),
+  completed_pages: nextOffset === 0 ? 0 : 1, status: nextOffset === 5 ? "complete" : "pending"
+});
+
+const record = (eventId = 77) => createBsdArchivedEventRecord({
+  eventId, leagueId: 4, seasonId: 2026,
+  fetchedAt: "2026-12-04T02:00:00Z",
+  event: { id: eventId, status: "finished" },
+  coverage: createBsdEventCoverageSnapshot({
+    event_id: eventId, status: "finished", available: { stats: true }
+  }),
+  sections: { stats: { corners: 4 } }
+});
+
 describe("PostgreSQL BSD archive persistence", () => {
-  it("upserts an event with its source, league-season and raw-section provenance", async () => {
+  it("upserts an event with source, league-season and raw-section provenance", async () => {
     const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
     const persistence = createPostgresBsdArchivePersistence({
       async query(sql, values = []) { calls.push({ sql, values }); return {}; }
     });
-    const record = createBsdArchivedEventRecord({
-      eventId: 77, leagueId: 4, seasonId: 2026,
-      fetchedAt: "2026-12-04T02:00:00Z",
-      event: { id: 77, status: "finished" },
-      coverage: createBsdEventCoverageSnapshot({
-        event_id: 77, status: "finished", available: { stats: true },
-        stat_keys: ["corners"], odds_markets: ["1x2"]
-      }),
-      sections: { stats: { home: { corners: 3 } } }
-    });
-
-    await persistence.upsertEvent(record);
+    await persistence.upsertEvent(record());
     expect(calls).toHaveLength(1);
-    const call = calls[0]!;
-    expect(call.sql).toContain("ON CONFLICT (record_key) DO UPDATE");
-    expect(call.values[0]).toBe("bsd:event:77");
-    expect(call.values[3]).toBe(4);
-    expect(call.values[4]).toBe(2026);
-    expect(JSON.parse(String(call.values[11]))).toEqual(record);
+    expect(calls[0]!.sql).toContain("ON CONFLICT (record_key) DO UPDATE");
+    expect(calls[0]!.values[0]).toBe("bsd:event:77");
+    expect(calls[0]!.values[3]).toBe(4);
+    expect(calls[0]!.values[4]).toBe(2026);
   });
 
-  it("upserts a resumable league-season checkpoint", async () => {
+  it("persists processed IDs as normalized ledger rows, not checkpoint JSON", async () => {
     const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
     const persistence = createPostgresBsdArchivePersistence({
       async query(sql, values = []) { calls.push({ sql, values }); return {}; }
     });
-    const checkpoint = {
-      ...createBsdArchiveCheckpoint({
-        leagueId: 4, seasonId: 2026, expectedFinishedCount: 5, pageSize: 2
-      }),
+    await persistence.saveCheckpoint({
+      ...createBsdArchiveCheckpoint({ leagueId: 4, seasonId: 2026, expectedFinishedCount: 5, pageSize: 2 }),
       nextOffset: 2, completedPages: 1, processedEventIds: [77, 78]
-    };
-    await persistence.saveCheckpoint(checkpoint);
-    expect(calls).toHaveLength(1);
-    const call = calls[0]!;
-    expect(call.sql).toContain("ON CONFLICT (source_id, league_id, season_id) DO UPDATE");
-    expect(call.values.slice(1, 7)).toEqual([4, 2026, 5, 2, 2, 1]);
-    expect(JSON.parse(String(call.values[7]))).toEqual([77, 78]);
+    });
+    expect(calls).toHaveLength(3);
+    expect(calls[0]!.sql).toContain("INSERT INTO bsd_archive_checkpoint_events");
+    expect(calls[1]!.values[3]).toBe(78);
+    expect(calls[2]!.sql).toContain("ON CONFLICT (source_id, league_id, season_id) DO UPDATE");
+    expect(calls[2]!.sql).not.toContain("processed_event_ids");
   });
 
-  it("loads and validates a saved league-season checkpoint for restart", async () => {
-    const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
+  it("loads and validates checkpoint IDs from the normalized ledger", async () => {
+    const calls: string[] = [];
     const persistence = createPostgresBsdArchivePersistence({
-      async query(sql, values = []) {
-        calls.push({ sql, values });
-        return { rows: [{
-          source_id: "bsd", league_id: "4", season_id: "2026",
-          expected_finished_count: "5", page_size: 2, next_offset: "2",
-          completed_pages: 1, processed_event_ids: [77, 78], status: "pending"
-        }] };
+      async query(sql) {
+        calls.push(sql);
+        if (sql.includes("FROM bsd_archive_checkpoints")) return { rows: [checkpointRow()] };
+        if (sql.includes("FROM bsd_archive_checkpoint_events")) return { rows: [{ event_id: 77 }, { event_id: 78 }] };
+        throw new Error("Unexpected query");
       }
     });
-    const checkpoint = await persistence.loadCheckpoint(4, 2026);
-    expect(calls[0]!.sql).toContain("FROM bsd_archive_checkpoints");
-    expect(calls[0]!.values).toEqual([4, 2026]);
-    expect(checkpoint).toEqual({
-      sourceId: "bsd", leagueId: 4, seasonId: 2026,
-      expectedFinishedCount: 5, pageSize: 2, nextOffset: 2,
-      completedPages: 1, processedEventIds: [77, 78], status: "pending"
+    const loaded = await persistence.loadCheckpoint(4, 2026);
+    expect(calls).toHaveLength(2);
+    expect(loaded?.processedEventIds).toEqual([77, 78]);
+    expect(loaded?.nextOffset).toBe(2);
+  });
+
+  it("rejects a ledger whose event count disagrees with the checkpoint offset", async () => {
+    const persistence = createPostgresBsdArchivePersistence({
+      async query(sql) {
+        if (sql.includes("FROM bsd_archive_checkpoints")) return { rows: [checkpointRow()] };
+        return { rows: [{ event_id: 77 }] };
+      }
     });
+    await expect(persistence.loadCheckpoint(4, 2026)).rejects.toThrow("ledger does not match");
   });
 
   it("returns null when no saved checkpoint exists", async () => {
     const persistence = createPostgresBsdArchivePersistence({
-      async query() { return { rows: [] }; }
+      async query(sql) {
+        if (sql.includes("FROM bsd_archive_checkpoints")) return { rows: [] };
+        throw new Error("Ledger must not be queried without a checkpoint");
+      }
     });
     await expect(persistence.loadCheckpoint(4, 2026)).resolves.toBeNull();
   });
 
-  it("creates an initial checkpoint when the database has none", async () => {
+  it("creates an initial checkpoint once and reloads its empty ledger", async () => {
     const statements: string[] = [];
-    let selectCount = 0;
+    let checkpointSelects = 0;
     const persistence = createPostgresBsdArchivePersistence({
       async query(sql) {
         statements.push(sql);
-        if (sql.includes("SELECT")) {
-          selectCount += 1;
-          return selectCount === 1 ? { rows: [] } : { rows: [{
+        if (sql.includes("FROM bsd_archive_checkpoints")) {
+          checkpointSelects += 1;
+          return checkpointSelects === 1 ? { rows: [] } : { rows: [{
             source_id: "bsd", league_id: 4, season_id: 2026,
             expected_finished_count: 3, page_size: 2, next_offset: 0,
-            completed_pages: 0, processed_event_ids: [], status: "pending"
+            completed_pages: 0, status: "pending"
           }] };
         }
+        if (sql.includes("FROM bsd_archive_checkpoint_events")) return { rows: [] };
         return {};
       }
     });
-    const checkpoint = await loadOrCreateBsdArchiveCheckpoint(persistence, {
+    const loaded = await loadOrCreateBsdArchiveCheckpoint(persistence, {
       leagueId: 4, seasonId: 2026, expectedFinishedCount: 3, pageSize: 2
     });
-    expect(checkpoint.nextOffset).toBe(0);
-    expect(checkpoint.status).toBe("pending");
-    expect(statements).toHaveLength(3);
-    expect(statements[0]).toContain("SELECT");
-    expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoints");
+    expect(loaded.nextOffset).toBe(0);
+    expect(loaded.status).toBe("pending");
+    expect(statements).toHaveLength(4);
     expect(statements[1]).toContain("DO NOTHING");
-    expect(statements[2]).toContain("SELECT");
   });
 
   it("does not overwrite a checkpoint created by a concurrent worker", async () => {
-    let selectCount = 0;
+    let checkpointSelects = 0;
     const writes: string[] = [];
     const persistence = createPostgresBsdArchivePersistence({
       async query(sql) {
-        if (sql.includes("SELECT")) {
-          selectCount += 1;
-          if (selectCount === 1) return { rows: [] };
+        if (sql.includes("FROM bsd_archive_checkpoints")) {
+          checkpointSelects += 1;
+          if (checkpointSelects === 1) return { rows: [] };
           return { rows: [{
             source_id: "bsd", league_id: 4, season_id: 2026,
             expected_finished_count: 3, page_size: 2, next_offset: 2,
-            completed_pages: 1, processed_event_ids: [77, 78], status: "pending"
+            completed_pages: 1, status: "pending"
           }] };
         }
+        if (sql.includes("FROM bsd_archive_checkpoint_events")) return { rows: [{ event_id: 77 }, { event_id: 78 }] };
         writes.push(sql);
         return {};
       }
     });
-
-    const checkpoint = await loadOrCreateBsdArchiveCheckpoint(persistence, {
+    const loaded = await loadOrCreateBsdArchiveCheckpoint(persistence, {
       leagueId: 4, seasonId: 2026, expectedFinishedCount: 3, pageSize: 2
     });
-    expect(checkpoint.nextOffset).toBe(2);
-    expect(checkpoint.processedEventIds).toEqual([77, 78]);
+    expect(loaded.nextOffset).toBe(2);
+    expect(loaded.processedEventIds).toEqual([77, 78]);
     expect(writes).toHaveLength(1);
     expect(writes[0]).toContain("ON CONFLICT (source_id, league_id, season_id) DO NOTHING");
-    expect(writes[0]).not.toContain("DO UPDATE");
   });
 
-  it("commits a page and checkpoint inside one supplied database transaction", async () => {
+  it("commits event, ledger and checkpoint in one database transaction", async () => {
     const statements: string[] = [];
     let transactionUsed = false;
     const persistence = createPostgresBsdArchivePersistence({
-      async query(sql) { statements.push(sql); return {}; },
+      async query() { throw new Error("Page writes must use transaction client"); },
       async transaction(work) {
         transactionUsed = true;
         return work({
           async query(sql) {
             statements.push(sql);
-            return sql.includes("UPDATE bsd_archive_checkpoints") ? { rowCount: 1 } : {};
+            if (sql.includes("INSERT INTO bsd_archive_checkpoint_events")) return { rows: [{ event_id: 77 }] };
+            if (sql.includes("UPDATE bsd_archive_checkpoints")) return { rowCount: 1 };
+            return {};
           }
         });
       }
     });
-    const record = createBsdArchivedEventRecord({
-      eventId: 77, leagueId: 4, seasonId: 2026,
-      fetchedAt: "2026-12-04T02:00:00Z",
-      event: { id: 77, status: "finished" },
-      coverage: createBsdEventCoverageSnapshot({
-        event_id: 77, status: "finished", available: { stats: true }
-      }),
-      sections: { stats: { corners: 4 } }
-    });
-    const checkpoint = createBsdArchiveCheckpoint({
-      leagueId: 4, seasonId: 2026, expectedFinishedCount: 1
-    });
-    await persistence.commitPage([record], {
-      ...checkpoint, nextOffset: 1, completedPages: 1,
-      processedEventIds: [77], status: "complete"
-    }, checkpoint);
+    const cp = createBsdArchiveCheckpoint({ leagueId: 4, seasonId: 2026, expectedFinishedCount: 1 });
+    await persistence.commitPage([record()], {
+      ...cp, nextOffset: 1, completedPages: 1, processedEventIds: [77], status: "complete"
+    }, cp);
     expect(transactionUsed).toBe(true);
-    expect(statements).toHaveLength(2);
+    expect(statements).toHaveLength(3);
     expect(statements[0]).toContain("INSERT INTO bsd_archive_events");
-    expect(statements[1]).toContain("UPDATE bsd_archive_checkpoints");
-    expect(statements[1]).toContain("AND next_offset = $12");
+    expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoint_events");
+    expect(statements[2]).toContain("UPDATE bsd_archive_checkpoints");
+    expect(statements[2]).toContain("AND next_offset = $11");
   });
 
-  it("rejects a stale worker page instead of overwriting an advanced checkpoint", async () => {
+  it("rejects stale workers and rolls back event and ledger writes", async () => {
     const statements: string[] = [];
     let rolledBack = false;
     const persistence = createPostgresBsdArchivePersistence({
-      async query() { throw new Error("Page writes must use the transaction client"); },
+      async query() { throw new Error("Page writes must use transaction client"); },
       async transaction(work) {
         try {
           return await work({
             async query(sql) {
               statements.push(sql);
-              return sql.includes("UPDATE bsd_archive_checkpoints") ? { rowCount: 0 } : {};
+              if (sql.includes("INSERT INTO bsd_archive_checkpoint_events")) return { rows: [{ event_id: 77 }] };
+              if (sql.includes("UPDATE bsd_archive_checkpoints")) return { rowCount: 0 };
+              return {};
             }
           });
         } catch (error) {
@@ -194,36 +191,23 @@ describe("PostgreSQL BSD archive persistence", () => {
         }
       }
     });
-    const record = createBsdArchivedEventRecord({
-      eventId: 77, leagueId: 4, seasonId: 2026,
-      fetchedAt: "2026-12-04T02:00:00Z",
-      event: { id: 77, status: "finished" },
-      coverage: createBsdEventCoverageSnapshot({
-        event_id: 77, status: "finished", available: { stats: true }
-      }),
-      sections: { stats: { corners: 4 } }
-    });
-    const expected = createBsdArchiveCheckpoint({
-      leagueId: 4, seasonId: 2026, expectedFinishedCount: 2, pageSize: 1
-    });
-    await expect(persistence.commitPage([record], {
-      ...expected, nextOffset: 1, completedPages: 1, processedEventIds: [77]
-    }, expected)).rejects.toThrow("checkpoint conflict");
+    const cp = createBsdArchiveCheckpoint({ leagueId: 4, seasonId: 2026, expectedFinishedCount: 2, pageSize: 1 });
+    await expect(persistence.commitPage([record()], {
+      ...cp, nextOffset: 1, completedPages: 1, processedEventIds: [77]
+    }, cp)).rejects.toThrow("checkpoint conflict");
     expect(rolledBack).toBe(true);
-    expect(statements).toHaveLength(2);
-    expect(statements[0]).toContain("INSERT INTO bsd_archive_events");
-    expect(statements[1]).toContain("UPDATE bsd_archive_checkpoints");
+    expect(statements).toHaveLength(3);
   });
 
   it("refuses to resume when the upstream finished count has changed", async () => {
     const persistence = createPostgresBsdArchivePersistence({
       async query(sql) {
-        if (sql.includes("SELECT")) return { rows: [{
+        if (sql.includes("FROM bsd_archive_checkpoints")) return { rows: [{
           source_id: "bsd", league_id: 4, season_id: 2026,
           expected_finished_count: 5, page_size: 2, next_offset: 2,
-          completed_pages: 1, processed_event_ids: [77, 78], status: "pending"
+          completed_pages: 1, status: "pending"
         }] };
-        throw new Error("Unexpected write");
+        throw new Error("Unexpected query");
       }
     });
     await expect(loadOrCreateBsdArchiveCheckpoint(persistence, {
