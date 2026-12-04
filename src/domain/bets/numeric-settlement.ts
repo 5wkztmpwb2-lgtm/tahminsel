@@ -306,6 +306,11 @@ export function calculateGoalMethodCount(events:readonly GoalMethodEvent[],metho
 }
 
 
+export function settlePenaltyOccurs(events:readonly GoalMethodEvent[]):{status:"settled";winningSelectionId:"yes"|"no"}|{status:"invalid";reason:string} {
+ const count=calculateGoalMethodCount(events,"penalty","full_time");
+ if(!Number.isFinite(count))return {status:"invalid",reason:"Invalid or incomplete goal-method events"};
+ return {status:"settled",winningSelectionId:count>0?"yes":"no"};
+}
 export type OddEvenSide="odd"|"even";
 export type OddEvenPeriod="first_half"|"second_half"|"full_time";
 export interface OddEvenCountSnapshot {metric:"goals"|"corners";firstHalf:number;fullTime:number}
@@ -489,6 +494,15 @@ export function settleFirstOrLastGoalTeam(events:readonly TeamGoalEvent[],kind:F
  return {status:"settled",outcome:selection===chosen.scoringSide?"win":"loss"};
 }
 
+export function settleFirstGoalTeam(events:readonly TeamGoalEvent[]):{status:"settled";winningSelectionId:"1"|"2"|"none"}|{status:"invalid";reason:string} {
+ const selections:[FirstLastGoalSelection,"1"|"2"|"none"][]=[["home","1"],["away","2"],["no_goal","none"]];
+ for(const [selection,winningSelectionId] of selections){
+  const result=settleFirstOrLastGoalTeam(events,"first",selection);
+  if(result.status==="invalid")return {status:"invalid",reason:result.reason};
+  if(result.outcome==="win")return {status:"settled",winningSelectionId};
+ }
+ return {status:"invalid",reason:"First-goal outcome could not be resolved"};
+}
 export type FirstLastGoalTeamPeriodSelection=
  | "home-first_half"|"home-second_half"
  | "away-first_half"|"away-second_half"
