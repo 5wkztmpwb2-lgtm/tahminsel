@@ -481,5 +481,10 @@ describe("null event collection guards",()=>{
   expect(settleVarEventOccurred(nil,"check","full_time","yes").status).toBe("invalid");
   expect(settleGoalInMinuteRange(nil,1,90,"yes").status).toBe("invalid");
   expect(settleTeamToScore(nil,"home","full_time","yes").status).toBe("invalid");
+  expect(calculateCardCount([nil])).toBe(0);
+  expect(calculateGoalMethodCount([nil],"header","full_time")).toBe(Number.NaN);
+  expect(settleVarEventOccurred([nil],"check","full_time","yes").status).toBe("invalid");
+  expect(settleGoalInMinuteRange([nil],1,90,"yes").status).toBe("invalid");
+  expect(settleTeamToScore([nil],"home","full_time","yes").status).toBe("invalid");
  });
 });
