@@ -17,6 +17,7 @@ function isOfficialBookmakerUrl(bookmaker: SourceMarketLabel["bookmaker"], sourc
     const domain = OFFICIAL_BOOKMAKER_DOMAINS[bookmaker];
     return url.protocol === "https:" &&
       url.username.length === 0 && url.password.length === 0 && url.port.length === 0 &&
+      url.search.length === 0 && url.hash.length === 0 &&
       (host === domain || host.endsWith(`.${domain}`));
   } catch {
     return false;
