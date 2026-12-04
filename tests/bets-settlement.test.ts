@@ -189,4 +189,10 @@ describe("exhaustive half-time/full-time and first-half combined outcomes",()=>{
  ] as const)("settles first-half result + BTTS outcome %s", (score,expected)=>{
   expect(settleFirstHalfResultAndBtts(score)).toEqual({status:"settled",winningSelectionId:expected});
  });
+ it("returns invalid for null or non-object score snapshots",()=>{
+  expect(settleMatchResult(null as never).status).toBe("invalid");
+  expect(settleHalfTimeFullTime(null as never).status).toBe("invalid");
+  expect(settleFirstHalfGoalsOverUnder(null as never,0.5,"over").status).toBe("invalid");
+ });
+
 });
