@@ -88,7 +88,9 @@ describe("central decision engine", () => {
       forecasts: [...conflictingOutput.forecasts, ...conflictingOutput.forecasts],
     }]);
     expect(conflict.candidates).toHaveLength(0);
-    expect(conflict.rejected).toContainEqual({ botId: "goals-and-result", reason: "duplicate_bot_output" });
+    expect(conflict.rejected).toContainEqual({
+      botId: "goals-and-result", reason: "duplicate_forecast",
+    });
   });
 
   it("does not claim a coupon or value bet because odds are not part of this contract", () => {
