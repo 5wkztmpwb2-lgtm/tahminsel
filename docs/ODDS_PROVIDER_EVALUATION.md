@@ -122,3 +122,53 @@ Sources:
 - API docs index and endpoint/plan notes: https://docs.odds-api.io/llms.txt
 - API documentation overview: https://docs.odds-api.io/
 - Iddaa-specific market and live-status page: https://odds-api.io/sportsbooks/iddaa
+
+## Canonical catalogue comparison — Odds-API.io football market dictionary (2026-12-04)
+
+Source page currently reports **146 football market names**, 145 marked pre-match and 114 in-play. The public catalogue is a provider-wide normalized dictionary; it is not proof that every listed market is offered by the Iddaa bookmaker on Turkish fixtures. The dedicated Iddaa coverage page and a real event response remain the only acceptable evidence for Iddaa-specific availability.
+
+### Direct/close semantic matches in the provider-wide football catalogue
+
+| Tahminsel canonical family/market | Odds-API.io catalogue name(s) | Assessment |
+|---|---|---|
+| Maç sonucu | `ML` | Close match; moneyline shape must be decoded and three-way draw confirmed for the target book/event. |
+| Çifte şans | `Double Chance` | Direct semantic match; confirm outcome labels in event payload. |
+| Maç toplam gol | `Totals`, `Goals Over/Under` | Line markets; keep European-line policy and source line values separate. |
+| KG Var/Yok | `Both Teams To Score` | Direct semantic match. |
+| İlk yarı sonucu | `ML HT` | Close match; confirm 1/X/2 selection shape. |
+| İlk yarı KG | `Both Teams To Score HT` | Direct semantic match for the binary first-half BTTS market. |
+| İlk yarı gol alt/üst | `Totals HT` | Direct semantic match as a line market. |
+| İlk Yarı / Maç Sonucu (HFT) | `Half Time / Full Time` | Market exists; provider documents `labelled` shape. Must validate all nine labels and their order against a real Iddaa event payload; no production mapping yet. |
+| İlk yarı doğru skor | `Correct Score HT` | Direct semantic match; selection labels require capture. |
+| İlk yarı korner | `1st Half Corners`, `Corners Totals HT`, `Corners Spread HT` | Related but not interchangeable; distinguish total, spread and any three-way whole-line semantics. |
+| Maç korner | `Corners Totals`, `Corners`, `Corners Spread`, `Alternative Corners` | Related market variants; exact settlement/line semantics must remain separate. |
+| Kart | `Bookings Totals`, `Bookings Spread`, `Bookings Totals Home/Away` | Related card-count markets; do not assume these equal card-points markets. |
+| Ofsayt | `Total Offsides`, `Total Offsides Home/Away`, `Most Offsides 3-Way` | Related match/team markets; no half-specific offsides market appears in the published first-half list. |
+| Şut / isabetli şut | `Total Shots`, `Total Shots on Target`, team variants, `Most Shots` | Related match/team totals; player variants are separate labelled markets. |
+| Faul | `Total Fouls`, team variants, `Most Fouls 3-Way` | Related match/team markets. |
+| Kaleci kurtarışı | `Goalkeeper Saves`, home/away variants | Related match/team markets. |
+| Takım gol sayısı | `Team Total Home/Away`, `Home/Away Team Exact Goals` | Related markets, but line versus exact-count labelled shape differs. |
+| Oyuncu performansı | `Player Props`, `Player Cards`, `Player Fouls`, `Player Offsides`, `Player Passes`, `Player Shots`, `Player Shots on Target`, `Player To Assist`, `Player To Score or Assist`, `Player to be Booked` | Broad player-market families exist in the global catalogue; target bookmaker/league availability and player label semantics are unverified. |
+
+### Gaps or non-equivalent markets
+
+- **First-half result + first-half BTTS (six-way 1/X/2 × Var/Yok):** no dedicated combined market name appears. `ML HT` plus `Both Teams To Score HT` are two separate prices and cannot be multiplied or combined to reconstruct the six joint outcome prices. Keep this canonical market unsupported unless a true combined market is returned.
+- **First-half / second-half BTTS four-way combination:** no dedicated combined market appears. `Both Teams To Score HT` and `Both Teams To Score 2H` are separate binary markets, not a four-way joint price.
+- **Second-half result + BTTS and HFT variant combinations:** no direct canonical combined market identified beyond HFT itself.
+- **Throw-ins:** no throw-in market appears in the published football catalogue.
+- **Half-specific offsides, shots, fouls, passes, possession and goalkeeper saves:** the published first-half section does not list these as dedicated period markets. Do not infer a period from a match-total market.
+- **Card points:** `Bookings Totals` is not proof of the operator's card-point settlement (yellow/red/second-yellow weighting). Keep count and points as distinct canonical definitions.
+- **Player exact settlement rules:** a `Player Props` or named player market in the global catalogue does not establish starting-XI, participation, extra-time, void or event-definition rules.
+
+### Response shape and mapping boundary
+
+The catalogue defines normalized response shapes: `moneyline`, `line`, `outcomes`, `yesno`, and `labelled`. In particular, HFT is `labelled` (one row per selection); totals and corners are generally `line`; BTTS is `yesno`. The documentation says the same normalized market names are used across bookmakers. This is useful for a parser of the aggregator's schema, but it is **not the raw upstream operator label/ID** required by Tahminsel's strict source-mapping registry. The `label` values for HFT and correct score must be captured and verified, not guessed.
+
+### Decision after comparison
+
+1. The provider-wide catalogue has useful overlap for core match, first-half, HFT, corner, booking, shots, offsides, fouls, goalkeeper-save and player market families.
+2. It does not cover every Tahminsel canonical market; notably the six-way first-half-result-plus-BTTS combination and throw-ins were not found as dedicated market names.
+3. None of these global catalogue matches upgrades Odds-API.io to an approved Iddaa feed. The Iddaa page's own coverage and a real Turkish fixture response must be checked market by market.
+4. Keep all mappings unverified until a captured Iddaa payload supplies bookmaker identity, event ID, market/selection identifiers and labels, timestamps and provenance. No code integration or credentials added from this catalogue comparison alone.
+
+Source: https://odds-api.io/markets/football (catalogue states 146 football market names; last updated 4 December 2026).
