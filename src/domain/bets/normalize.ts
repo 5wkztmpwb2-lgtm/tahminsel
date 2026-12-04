@@ -74,14 +74,13 @@ export function normalizeSecondHalfDoubleChanceSelection(bookmaker:Bookmaker,raw
  const result=normalizeDoubleChanceSelection(bookmaker,raw);
  return result.status==="matched"?{...result,marketId:"second-half-double-chance"}:result;
 }
-/** Syntactic HFT parser. Zero-draw aliases are enabled only for operators whose official rules publish 0 for a draw. */
+/** Syntactic HFT parser. Both 0 and X normalize to canonical X; production acceptance remains registry-gated. */
 export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
   return {status:"unknown",reason:"Invalid bookmaker or HFT selection label"};
  }
  const key=raw.trim().toUpperCase().replace(/\s+/g,"");
- const supportsZeroDraw=bookmaker==="nesine"||bookmaker==="iddaa"||bookmaker==="bilyoner";
- const selectionId=HFT[key]??(supportsZeroDraw?ZERO_DRAW_HFT[key]:undefined);
+ const selectionId=HFT[key]??ZERO_DRAW_HFT[key];
  return selectionId?{status:"matched",marketId:"half-time-full-time",selectionId}:{status:"unknown",reason:"Unrecognized HFT selection for "+bookmaker+": "+raw};
 }
 export function normalizeBinaryYesNo(raw:string):"yes"|"no"|null {
