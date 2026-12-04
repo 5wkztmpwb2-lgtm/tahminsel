@@ -1,0 +1,120 @@
+name: BSD recent historical coverage sample
+on:
+  push:
+    branches:
+      - v2-clean-start
+    paths:
+      - .github/workflows/bsd-recent-historical-coverage.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Measure recent-season match availability
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFile, appendFile } from "node:fs/promises";
+          const token = process.env.BSD_API_KEY?.trim();
+          if (!token) throw new Error("BSD_API_KEY secret is missing or empty.");
+          const base = new URL("https://sports.bzzoiro.com/api/v2/");
+          const headers = { Authorization: `Token ${token}`, Accept: "application/json" };
+          let lastRequestAt = 0;
+          async function get(path) {
+            const wait = Math.max(0, 400 - (Date.now() - lastRequestAt));
+            if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+            lastRequestAt = Date.now();
+            const url = new URL(path, base);
+            if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) throw new Error("Unsafe BSD URL.");
+            const response = await fetch(url, { method: "GET", headers });
+            const payload = await response.json().catch(() => null);
+            if (!response.ok) { const e = new Error(`BSD HTTP ${response.status}`); e.status = response.status; throw e; }
+            return payload;
+          }
+          const catalogue = await get("leagues/?limit=200&offset=0");
+          if (!Array.isArray(catalogue?.results)) throw new Error("Invalid league catalogue.");
+          const seasons = [];
+          for (const league of catalogue.results) {
+            const leagueId = Number(league.id);
+            if (!Number.isSafeInteger(leagueId) || leagueId <= 0) continue;
+            try {
+              const p = await get(`leagues/${leagueId}/seasons/`);
+              const rows = Array.isArray(p) ? p : Array.isArray(p?.results) ? p.results : Array.isArray(p?.seasons) ? p.seasons : p && Number.isSafeInteger(Number(p.id)) ? [p] : [];
+              for (const s of rows) {
+                const seasonId = Number(s.id);
+                if (Number.isSafeInteger(seasonId) && seasonId > 0) seasons.push({
+                  league_id: leagueId, league_name: league.name ?? null, country: league.country ?? null,
+                  season_id: seasonId, season_name: s.name ?? null, season_year: Number(s.year) || 0
+                });
+              }
+            } catch (e) { console.log(`Season list failed for league ${leagueId}: HTTP ${e.status ?? "unknown"}`); }
+          }
+          seasons.sort((a,b) => b.season_year-a.season_year || b.season_id-a.season_id);
+          const selected = seasons.slice(0, 32);
+          const seasonRows = [];
+          for (const s of selected) {
+            try {
+              const p = await get(`events/?league_id=${s.league_id}&season_id=${s.season_id}&status=finished&limit=10&offset=0`);
+              seasonRows.push({ ...s, status: Array.isArray(p?.results) ? "ok" : "invalid", finished_match_count: p?.count ?? null,
+                event_ids: Array.isArray(p?.results) ? p.results.map(e => Number(e.id)).filter(Number.isSafeInteger) : [] });
+            } catch (e) { seasonRows.push({ ...s, status: "request-error", http_status: e.status ?? null, event_ids: [] }); }
+          }
+          const ids = [...new Set(seasonRows.flatMap(s => s.event_ids).filter(id => id > 0))];
+          const results = [];
+          let cursor = 0;
+          async function worker() {
+            while (true) {
+              const i = cursor++;
+              if (i >= ids.length) return;
+              const eventId = ids[i];
+              try {
+                const p = await get(`events/${eventId}/availability/`);
+                if (!p || Number(p.event_id) !== eventId || typeof p.available !== "object") {
+                  results.push({ event_id: eventId, status: "invalid" }); continue;
+                }
+                results.push({ event_id: eventId, status: "ok", lineup_status: p.lineup_status ?? null,
+                  available: p.available, stat_keys: Array.isArray(p.stat_keys) ? p.stat_keys : [],
+                  odds_markets: Array.isArray(p.odds_markets) ? p.odds_markets : [] });
+              } catch (e) { results.push({ event_id: eventId, status: "request-error", http_status: e.status ?? null }); }
+            }
+          }
+          await Promise.all(Array.from({length: 3}, worker));
+          const valid = results.filter(r => r.status === "ok");
+          const flags = {}, statCounts = {}, oddsCounts = {}, lineups = {};
+          for (const r of valid) {
+            for (const [k,v] of Object.entries(r.available)) {
+              const x = flags[k] ?? (flags[k] = {true:0,false:0,unknown:0});
+              if (v === true) x.true++; else if (v === false) x.false++; else x.unknown++;
+            }
+            for (const k of r.stat_keys) statCounts[k] = (statCounts[k] ?? 0)+1;
+            for (const k of r.odds_markets) oddsCounts[k] = (oddsCounts[k] ?? 0)+1;
+            const k = r.lineup_status ?? "unknown"; lineups[k] = (lineups[k] ?? 0)+1;
+          }
+          const report = { source:"BSD Football API v2", method:"32 most recent catalogue seasons, up to 10 finished matches per season",
+            catalogue_seasons:seasons.length, sampled_seasons:selected.length, event_records:seasonRows.reduce((n,s)=>n+s.event_ids.length,0),
+            unique_event_ids:ids.length, availability_successes:valid.length, availability_failures:results.length-valid.length,
+            availability_flag_totals:flags, lineup_status_totals:lineups, stat_key_event_counts:statCounts,
+            odds_market_event_counts:oddsCounts, seasons:seasonRows, events:results };
+          await writeFile("bsd-recent-historical-coverage.json", JSON.stringify(report,null,2));
+          const summary = ["## BSD recent historical coverage sample","",
+            `- Catalogue seasons: **${report.catalogue_seasons}**`,
+            `- Recent seasons sampled: **${report.sampled_seasons}**`,
+            `- Event records / unique IDs: **${report.event_records} / ${report.unique_event_ids}**`,
+            `- Availability successes / failures: **${report.availability_successes} / ${report.availability_failures}**`,"",
+            "| Data area | Available | Unavailable | Unknown |","|---|---:|---:|---:|",
+            ...Object.entries(flags).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>`| ${k} | ${v.true} | ${v.false} | ${v.unknown} |`),"",
+            "This is a bounded recent-season sample, not a guarantee of full historical coverage."];
+          await appendFile(process.env.GITHUB_STEP_SUMMARY, summary.join("\n")+"\n");
+          console.log("BSD recent historical coverage sample completed.");
+          NODE
+      - name: Save recent coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsd-recent-historical-coverage
+          path: bsd-recent-historical-coverage.json
+          if-no-files-found: error
+          retention-days: 30
