@@ -23,6 +23,7 @@ export class BettingMappingRegistry {
    key(m.bookmaker,m.rawMarketName,m.rawSelectionName)===key(bookmaker,rawMarketName,rawSelectionName)
   );
   if(candidates.length===0)return {status:"unknown",reason:"No exact source-specific mapping exists"};
+  if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   const exactLine=line===undefined?[]:candidates.filter(m=>m.line===line);
   const generic=candidates.filter(m=>m.line===undefined);
   const matching=exactLine.length>0?exactLine:generic;
