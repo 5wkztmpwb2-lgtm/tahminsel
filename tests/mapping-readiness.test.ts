@@ -50,6 +50,19 @@ describe("market mapping readiness audit", () => {
     expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
   });
 
+  it("fails closed on malformed catalog evidence without throwing", () => {
+    const malformed = [{
+      ...catalog[0],
+      evidence: [null],
+      selections: [{ ...catalog[0].selections[0], evidence: null }],
+    }] as unknown as CanonicalMarket[];
+    expect(() => buildMarketMappingReadiness(malformed, [], ["iddaa"])).not.toThrow();
+    expect(buildMarketMappingReadiness(malformed, [], ["iddaa"])[0]).toMatchObject({
+      catalogVerified: false,
+      status: "catalog_unverified",
+    });
+  });
+
   it("reports absent operator mappings as missing", () => {
     const report = buildMarketMappingReadiness(catalog, [], ["iddaa"]);
     expect(report[0]).toMatchObject({
