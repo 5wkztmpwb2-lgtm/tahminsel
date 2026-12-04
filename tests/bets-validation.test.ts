@@ -44,6 +44,15 @@ describe("production mapping gate", () => {
     });
     expect(validateProductionMapping({ ...mapping, rawSelectionName: "" }, catalog).ready).toBe(false);
   });
+  it("rejects unsupported bookmaker identifiers before evidence lookup", () => {
+    expect(validateProductionMapping({ ...mapping, bookmaker: "unknown" as SourceMarketLabel["bookmaker"] }, catalog)).toEqual({
+      ready: false, reason: "Mapping or catalog data is malformed"
+    });
+  });
+  it("rejects evidence records with unsupported bookmaker identifiers", () => {
+    const malformed = [{ ...evidence, bookmaker: "unknown" }];
+    expect(validateProductionMapping({ ...mapping, evidence: malformed as SourceMarketLabel["evidence"] }, catalog).ready).toBe(false);
+  });
   it("blocks mappings without source evidence", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [] }, catalog).ready).toBe(false);
   });
