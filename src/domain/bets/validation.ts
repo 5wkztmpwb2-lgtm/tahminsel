@@ -23,17 +23,39 @@ function isOfficialBookmakerUrl(bookmaker: SourceMarketLabel["bookmaker"], sourc
   }
 }
 
-/** Fail closed: bookmaker-scoped proof is mandatory at market, outcome, and raw-label levels. */
+function isEvidenceRecord(value: unknown): value is { bookmaker: SourceMarketLabel["bookmaker"]; sourceUrl: string; checkedAt: string } {
+  if (typeof value !== "object" || value === null) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.bookmaker === "string" &&
+    typeof item.sourceUrl === "string" &&
+    typeof item.checkedAt === "string";
+}
+
+function isEvidenceList(value: unknown): value is Array<{ bookmaker: SourceMarketLabel["bookmaker"]; sourceUrl: string; checkedAt: string }> {
+  return Array.isArray(value) && value.every(isEvidenceRecord);
+}
+
+/** Fail closed: malformed runtime data is rejected before any nested access. */
 export function validateProductionMapping(mapping: SourceMarketLabel, catalog: readonly CanonicalMarket[]): MappingValidation {
+  if (typeof mapping !== "object" || mapping === null ||
+      typeof mapping.rawMarketName !== "string" || typeof mapping.rawSelectionName !== "string" ||
+      typeof mapping.marketId !== "string" || typeof mapping.selectionId !== "string" ||
+      typeof mapping.bookmaker !== "string" || !isEvidenceList(mapping.evidence) ||
+      !Array.isArray(catalog)) {
+    return { ready: false, reason: "Mapping or catalog data is malformed" };
+  }
   if (!mapping.rawMarketName.trim() || !mapping.rawSelectionName.trim()) {
     return { ready: false, reason: "Raw source market and selection labels are required" };
   }
-  const market = catalog.find((item) => item.id === mapping.marketId);
-  if (!market) return { ready: false, reason: "Canonical market does not exist" };
-  const selection = market.selections.find((item) => item.id === mapping.selectionId);
-  if (!selection) return { ready: false, reason: "Canonical selection does not exist in market" };
+  const market = catalog.find((item) => item && item.id === mapping.marketId);
+  if (!market || !Array.isArray(market.selections)) return { ready: false, reason: "Canonical market does not exist or is malformed" };
+  const selection = market.selections.find((item) => item && item.id === mapping.selectionId);
+  if (!selection || !isEvidenceList(selection.evidence)) return { ready: false, reason: "Canonical selection does not exist or is malformed" };
   if (mapping.verification !== "verified" || market.verification !== "verified" || selection.verification !== "verified") {
     return { ready: false, reason: "Mapping, market, and selection must all be verified" };
+  }
+  if (market.evidence !== undefined && !isEvidenceList(market.evidence)) {
+    return { ready: false, reason: "Canonical market evidence is malformed" };
   }
   const marketEvidence = (market.evidence ?? []).filter((item) => item.bookmaker === mapping.bookmaker);
   const selectionEvidence = selection.evidence.filter((item) => item.bookmaker === mapping.bookmaker);
