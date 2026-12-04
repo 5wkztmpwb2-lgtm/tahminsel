@@ -134,6 +134,17 @@ function marketCategoryName(config, line) {
   let name = String(config?.n || "").replace(/\{0\}/g, line == null ? "" : String(line)).replace(/\{h\}/g, line == null ? "" : String(line)).trim();
   return name || "İddaa Bahis " + (config?.mst || "Pazar");
 }
+function clearProviderFailures(odds, sourceProvider) {
+  if (!Array.isArray(odds.failures)) odds.failures = [];
+  odds.failures = odds.failures.filter(row => row.sourceProvider !== sourceProvider);
+  return odds.failures;
+}
+function recordProviderFailure(odds, sourceProvider, failure) {
+  if (!Array.isArray(odds.failures)) odds.failures = [];
+  const row = { ...failure, sourceProvider };
+  odds.failures.push(row);
+  return row;
+}
 function mapOutcome(name, key, home, away) {
   const value = String(name || "").trim();
   if (key === "h2h_3_way") {
@@ -161,6 +172,8 @@ async function main() {
   const competitionMap = new Map((Array.isArray(competitions) ? competitions : []).map(item => [Number(item.i), item]));
   const latest = read(LATEST_PATH, { matches: [] });
   const odds = read(ODDS_PATH, { results: [], failures: [] });
+  // A successful run replaces stale IDDAA failures; fresh per-event failures are re-added below.
+  clearProviderFailures(odds, "iddaa");
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
   const resultMap = new Map((odds.results || []).map(row => [row.sourceProvider + "|" + row.eventId, row]));
   const now = Date.now();
@@ -235,6 +248,13 @@ async function main() {
       const detail = await getJSON(BASE + "/event/" + encodeURIComponent(event.i));
       if (Array.isArray(detail?.m)) eventMarkets = detail.m;
     } catch (error) {
+      recordProviderFailure(odds, "iddaa", {
+        eventId,
+        match: event.hn + " - " + event.an,
+        attemptedAt: new Date().toISOString(),
+        error: error.message,
+        fallbackUsed: eventMarkets.length > 0
+      });
       console.log("iddaa detay pazarı alınamadı:", event.hn, "-", event.an, error.message);
     }
     const markets = [];
@@ -307,4 +327,4 @@ async function main() {
   if (metadataDiagnostics.length) console.log("IDDAA ÜLKE/LİG ALANI TEŞHİS ÖRNEKLERİ:", JSON.stringify(metadataDiagnostics, null, 2));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exit(1); });
-module.exports = { normalize, marketKey, mapOutcome, countryOfCompetition };
+module.exports = { normalize, marketKey, mapOutcome, countryOfCompetition, clearProviderFailures, recordProviderFailure };
