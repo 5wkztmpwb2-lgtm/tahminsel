@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { runGoalsAndResultBot, type GoalResultModel } from "../src/domain/engines/goals-and-result-bot.js";
+import { runGoalsAndResultBot, type GoalResultModel, type GoalResultModelContext } from "../src/domain/engines/goals-and-result-bot.js";
 import type { SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
 
 const baseInput: SharedExpertBotInput = {
@@ -159,12 +159,15 @@ describe("goals and result bot", () => {
 
 
   it("does not pass same-match or post-kickoff observations to the model", () => {
-    const predict = vi.fn(() => ({
-      probability: 0.5,
-      confidence: "low" as const,
-      rationaleCodes: ["signal"],
-      evidenceIds: ["evidence-1"],
-    }));
+    const predict = vi.fn((context: GoalResultModelContext) => {
+      expect(context.observations).toHaveLength(1);
+      return {
+        probability: 0.5,
+        confidence: "low" as const,
+        rationaleCodes: ["signal"],
+        evidenceIds: ["evidence-1"],
+      };
+    });
     const future = {
       ...baseInput.observations[0]!,
       matchId: "future-match",
@@ -185,7 +188,6 @@ describe("goals and result bot", () => {
     });
 
     expect(predict).toHaveBeenCalledTimes(2);
-    expect(predict.mock.calls[0]?.[0].observations).toHaveLength(1);
     expect(result.forecasts.every((item) => item.status === "priced")).toBe(true);
   });
 
