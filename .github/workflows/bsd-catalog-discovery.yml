@@ -54,9 +54,12 @@ jobs:
             const seasonsPayload = await get(`/api/v2/leagues/${league.id}/seasons/`);
             const seasons = Array.isArray(seasonsPayload)
               ? seasonsPayload
-              : Array.isArray(seasonsPayload?.results) ? seasonsPayload.results : null;
+              : Array.isArray(seasonsPayload?.results) ? seasonsPayload.results
+              : Array.isArray(seasonsPayload?.seasons) ? seasonsPayload.seasons : null;
             if (!seasons) {
-              throw new Error(`Unexpected seasons response shape for league ${league.id}.`);
+              const shape = seasonsPayload && typeof seasonsPayload === "object" ? Object.keys(seasonsPayload).join(",") : typeof seasonsPayload;
+              throw new Error(`Unexpected seasons response shape for league ${league.id}; top-level shape: ${shape}.`);
+            }
             }
             samples.push({
               league_id: league.id,
