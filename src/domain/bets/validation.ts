@@ -75,20 +75,29 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
 
 /** Detect one raw operator label being assigned to multiple canonical outcomes. */
 export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[]): SourceMarketLabel[] {
+  if (!Array.isArray(mappings)) return [];
+  const validMappings = mappings.filter((mapping): mapping is SourceMarketLabel =>
+    typeof mapping === "object" && mapping !== null &&
+    ["nesine", "iddaa", "bilyoner", "oley", "misli"].includes(mapping.bookmaker) &&
+    typeof mapping.rawMarketName === "string" && mapping.rawMarketName.trim().length > 0 &&
+    typeof mapping.rawSelectionName === "string" && mapping.rawSelectionName.trim().length > 0 &&
+    typeof mapping.marketId === "string" && mapping.marketId.length > 0 &&
+    typeof mapping.selectionId === "string" && mapping.selectionId.length > 0,
+  );
+  const keyOf = (mapping: SourceMarketLabel): string => [
+    mapping.bookmaker,
+    mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " "),
+    mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " "),
+  ].join("::");
   const destinations = new Map<string, Set<string>>();
-  for (const mapping of mappings) {
-    const key = [mapping.bookmaker, mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "),
-      mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ")].join("::");
+  for (const mapping of validMappings) {
+    const key = keyOf(mapping);
     const destination = `${mapping.marketId}::${mapping.selectionId}`;
     const set = destinations.get(key) ?? new Set<string>();
     set.add(destination);
     destinations.set(key, set);
   }
-  return mappings.filter((mapping) => {
-    const key = [mapping.bookmaker, mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "),
-      mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ")].join("::");
-    return (destinations.get(key)?.size ?? 0) > 1;
-  });
+  return validMappings.filter((mapping) => (destinations.get(keyOf(mapping))?.size ?? 0) > 1);
 }
 
 
