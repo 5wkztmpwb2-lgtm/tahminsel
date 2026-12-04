@@ -64,7 +64,7 @@ describe("PostgreSQL BSD archive persistence", () => {
           async query(sql, values = []) {
             calls.push({ sql, values });
             if (sql.includes("INSERT INTO bsd_archive_checkpoint_events")) {
-              const eventId = values[3];
+              const eventId = Number(sql.match(/, (\\d+)\\)\\s*ON CONFLICT/)?.[1]);
               return { rows: [{ event_id: eventId }] };
             }
             return {};
@@ -78,7 +78,7 @@ describe("PostgreSQL BSD archive persistence", () => {
     });
     expect(calls).toHaveLength(3);
     expect(calls[0]!.sql).toContain("INSERT INTO bsd_archive_checkpoint_events");
-    expect(calls[1]!.values[3]).toBe(78);
+    expect(calls[1]!.sql).toContain("('bsd', 4, 2026, 78)");
     expect(calls[2]!.sql).toContain("ON CONFLICT (source_id, league_id, season_id) DO UPDATE");
     expect(calls[2]!.sql).not.toContain("processed_event_ids");
   });
