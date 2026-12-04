@@ -45,6 +45,8 @@ export async function repairBsdArchiveSections(
   const records = await persistence.listEventsWithFailedSections(limit);
   let apiRequests = 0;
   let repairedSections = 0;
+  let stopAfterCurrentRecord = false;
+  let stopError: unknown;
   const repairedEventIds: number[] = [];
 
   for (const stored of records) {
@@ -59,14 +61,28 @@ export async function repairBsdArchiveSections(
       const section = rawSection as Exclude<BsdArchiveSection, "event">;
       const endpoint = endpoints[section];
       if (!endpoint) continue;
-      if (apiRequests >= maxApiRequests) break;
-      await options.quotaGuard?.reserveRequest();
+      if (apiRequests >= maxApiRequests) {
+        stopAfterCurrentRecord = true;
+        break;
+      }
+      try {
+        await options.quotaGuard?.reserveRequest();
+      } catch (error) {
+        // Persist any sections already repaired on this event before surfacing the stop condition.
+        stopError = error;
+        stopAfterCurrentRecord = true;
+        break;
+      }
       apiRequests += 1;
       let response: BsdApiResponse<unknown>;
       try {
         response = await api.get<unknown>(`/events/${record.sourceEventId}/${endpoint}/`);
       } catch (error) {
-        if (error instanceof BsdApiError && error.status === 429) throw error;
+        if (error instanceof BsdApiError && error.status === 429) {
+          stopError = error;
+          stopAfterCurrentRecord = true;
+          break;
+        }
         continue;
       }
       const remaining = parseBsdRateLimitRemaining(response.rateLimit);
@@ -83,7 +99,10 @@ export async function repairBsdArchiveSections(
         repairedSections += 1;
       }
       changed = true;
-      if (remaining === 0) break;
+      if (remaining === 0) {
+        stopAfterCurrentRecord = true;
+        break;
+      }
     }
     if (changed) {
       record.fetchedAt = fetchedAt;
@@ -91,8 +110,10 @@ export async function repairBsdArchiveSections(
       await persistence.upsertEvent(record);
       repairedEventIds.push(record.sourceEventId);
     }
-    if (apiRequests >= maxApiRequests) break;
+    if (stopAfterCurrentRecord || apiRequests >= maxApiRequests) break;
   }
+
+  if (stopError !== undefined) throw stopError;
 
   return {
     inspectedEvents: records.length,
