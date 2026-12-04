@@ -81,4 +81,17 @@ describe("production mapping gate", () => {
   it("does not flag repeated identical mappings", () => {
     expect(findConflictingRawLabels([mapping, mapping])).toHaveLength(0);
   });
+  it("rejects malformed runtime mapping objects without throwing", () => {
+    expect(() => validateProductionMapping(null as unknown as SourceMarketLabel, catalog)).not.toThrow();
+    expect(validateProductionMapping(null as unknown as SourceMarketLabel, catalog).ready).toBe(false);
+    expect(validateProductionMapping({ ...mapping, evidence: null as unknown as SourceMarketLabel["evidence"] }, catalog).ready).toBe(false);
+  });
+  it("rejects malformed canonical evidence collections without throwing", () => {
+    const malformedMarket = [{ ...catalog[0], evidence: [null] }] as unknown as CanonicalMarket[];
+    const malformedSelection = [{ ...catalog[0], selections: [{ ...catalog[0].selections[0], evidence: null }] }] as unknown as CanonicalMarket[];
+    expect(() => validateProductionMapping(mapping, malformedMarket)).not.toThrow();
+    expect(validateProductionMapping(mapping, malformedMarket).ready).toBe(false);
+    expect(() => validateProductionMapping(mapping, malformedSelection)).not.toThrow();
+    expect(validateProductionMapping(mapping, malformedSelection).ready).toBe(false);
+  });
 });
