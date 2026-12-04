@@ -1,6 +1,13 @@
 import {describe,expect,it} from "vitest";
-import {normalizeBinaryYesNo,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
+import {normalizeBinaryYesNo,normalizeDoubleChanceSelection,normalizeMatchResultSelection,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("source label normalization",()=>{
+ it.each([["1","1"],["0","X"],["X","X"],["2","2"]])("normalizes match result token %s", (raw,expected)=>expect(normalizeMatchResultSelection("nesine",raw)).toEqual({status:"matched",marketId:"match-result",selectionId:expected}));
+ it.each([["1/0","1x"],["1/X","1x"],["1 veya 0","1x"],["0/2","x2"],["X/2","x2"],["0 veya 2","x2"],["1/2","12"],["1 veya 2","12"]])("normalizes double-chance token %s", (raw,expected)=>expect(normalizeDoubleChanceSelection("iddaa",raw)).toEqual({status:"matched",marketId:"double-chance",selectionId:expected}));
+ it("rejects unknown match-result and double-chance selections",()=>{
+  expect(normalizeMatchResultSelection("iddaa","3").status).toBe("unknown");
+  expect(normalizeDoubleChanceSelection("iddaa","1/1").status).toBe("unknown");
+  expect(normalizeDoubleChanceSelection("invalid" as never,"1/X").status).toBe("unknown");
+ });
  it.each([["1/1","1-1"],["1/X","1-X"],["1/2","1-2"],["X/1","X-1"],["X/X","X-X"],["X/2","X-2"],["2/1","2-1"],["2/X","2-X"],["2/2","2-2"]])("normalizes explicit HFT draw labels %s", (raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("iddaa",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
  it.each([["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes official HFT zero alias %s for iddaa",(raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("iddaa",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
  it.each([["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes official HFT zero alias %s for Bilyoner",(raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("bilyoner",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
