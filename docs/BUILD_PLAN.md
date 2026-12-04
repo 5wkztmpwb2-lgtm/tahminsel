@@ -129,8 +129,8 @@
 - [x] Define one versioned input contract shared by the goals/result, match-statistics and player-performance bots; inputs accept only selections whose market meaning has already been verified.
 - [x] Define a common per-market forecast output with explicit priced/insufficient-data/blocked states, probability bounds, confidence, source provenance and evidence references.
 - [x] Add fail-closed output validation for match identity, verified selection membership, duplicate forecasts, probability bounds and provenance requirements; focused tests added.
-- [ ] Verify the expert bot contract tests and TypeScript checks in the V2 quality workflow.
-- [ ] Implement the three specialist engines against this shared contract; do not allow them to reinterpret raw bookmaker labels independently.
+- [x] Verify the expert bot contract tests and TypeScript checks in the V2 quality workflow; latest specialist-bot tests and typecheck passed in run `47415920156`.
+- [x] Implement all three specialist engine execution boundaries against this shared contract; raw bookmaker labels cannot be reinterpreted by the bots. The statistics and player engines require complete official observations, evidence provenance and a validated model.
 
 - [x] Add the first Goals and Match Result expert-bot boundary on the shared versioned contract; only canonical meaning-verified selections owned by this bot are considered.
 - [x] Require an explicitly validated model before pricing; experimental/unavailable models, unsupported markets, missing complete official observations, invalid provenance and model execution failures fail closed.
