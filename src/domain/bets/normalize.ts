@@ -19,7 +19,7 @@ export function normalizeBinaryYesNo(raw:string):"yes"|"no"|null {
  if(["yok","hayır","hayir","no"].includes(key))return "no";
  return null;
 }
-/** Source-scoped parser for Bilyoner's six-way first-half result + first-half BTTS market. */
+/** Syntactic parser for the six-way first-half result + first-half BTTS market. This does not authorize a source mapping; production acceptance is gated by BettingMappingRegistry. */
 export function normalizeFirstHalfResultAndBttsSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  const value=raw.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g," ").replace(/\+/g," ve ");
  const match=value.match(/^(1|0|x|2) ve (var|yok|evet|hayır|hayir)$/);
