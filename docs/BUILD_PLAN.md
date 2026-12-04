@@ -44,7 +44,8 @@
 - [x] Run archive section repair and shared quota-ledger integration tests against an ephemeral PostgreSQL 16 service in CI.
 - [x] Generate league-season coverage and data-integrity summaries directly from PostgreSQL JSONB archive records; validate identity, payload shape, failed-section counts and market/stat availability.
 - [ ] Schedule the repair worker in production and verify a live PostgreSQL repair cycle, including provider 429 handling.
-- [ ] Keep repair execution single-worker until a database-level claim/lease mechanism is implemented; serialize any future scheduled runs.
+- [x] Serialize BSD section repair workers across processes with a PostgreSQL session advisory lock; lock is held on a dedicated checked-out connection for the full bounded repair run and released in `finally`.
+- [ ] Schedule the repair worker in production only after live PostgreSQL connection, quota-window bootstrap and lock behavior are verified.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
 - [x] Concurrent checkpoint initialization uses insert-if-absent and reloads the authoritative row.
