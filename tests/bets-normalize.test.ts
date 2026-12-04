@@ -11,6 +11,7 @@ describe("source label normalization",()=>{
   expect(normalizeHalfTimeFullTimeSelection("oley","2/0").status).toBe("unknown");
  });
  it("does not guess unknown HFT labels",()=>expect(normalizeHalfTimeFullTimeSelection("bilyoner","1/3").status).toBe("unknown"));
+ it("normalizes whitespace around HFT separators",()=>expect(normalizeHalfTimeFullTimeSelection("iddaa"," 1 / 1 ").selectionId).toBe("1-1"));
  it.each([["Var","yes"],["Evet","yes"],["Yok","no"],["Hayır","no"]])("normalizes binary label %s",(raw,expected)=>expect(normalizeBinaryYesNo(raw)).toBe(expected));
  it("normalizes six first-half result + BTTS selections with bookmaker context",()=>{
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","0 ve Var").selectionId).toBe("X-yes");
@@ -19,6 +20,7 @@ describe("source label normalization",()=>{
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","0-0").status).toBe("unknown");
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","2 ve Yok").selectionId).toBe("2-no");
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","1 ve Var").selectionId).toBe("1-yes");
+  expect(normalizeFirstHalfResultAndBttsSelection("bilyoner"," 1   ve   Var ").selectionId).toBe("1-yes");
   expect(normalizeFirstHalfResultAndBttsSelection("iddaa","0 ve Var").status).toBe("unknown");
  });
  it("normalizes the four Bilyoner first/second-half BTTS selections",()=>{
