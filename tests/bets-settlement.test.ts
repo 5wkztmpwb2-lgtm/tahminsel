@@ -115,7 +115,7 @@ describe("score-based settlement outcomes",()=>{
  it("settles which half has more goals, including ties",()=>{
   expect(settleMostGoalsHalf({halfTimeHome:2,halfTimeAway:0,fullTimeHome:3,fullTimeAway:0}).winningSelectionId).toBe("first_half");
   expect(settleMostGoalsHalf({halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:2}).winningSelectionId).toBe("second_half");
-  expect(settleMostGoalsHalf({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1}).winningSelectionId).toBe("equal");
+  expect(settleMostGoalsHalf({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0}).winningSelectionId).toBe("equal");
   expect(settleMostGoalsHalf(null as never).status).toBe("invalid");
  });
  it("settles all six match result and BTTS combinations from the final score",()=>{
