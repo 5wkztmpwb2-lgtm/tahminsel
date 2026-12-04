@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet,settleTeamHalfGoalPattern} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -294,6 +294,32 @@ describe("inclusive goal-minute interval settlement",()=>{
 
 
 
+
+
+describe("team first/second-half goal patterns",()=>{
+ const events=[
+  {goalId:"h1",scoringSide:"home" as const,matchMinute:20,period:"first_half" as const,sequence:1},
+  {goalId:"a2",scoringSide:"away" as const,matchMinute:55,period:"second_half" as const,sequence:2},
+  {goalId:"h3",scoringSide:"home" as const,matchMinute:70,period:"second_half" as const,sequence:3}
+ ];
+ it("settles scoring patterns in first-half then second-half order",()=>{
+  expect(settleTeamHalfGoalPattern(events,"home","scored","yes_yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamHalfGoalPattern(events,"away","scored","no_yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamHalfGoalPattern(events,"away","scored","yes_no")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleTeamHalfGoalPattern([],"home","scored","no_no")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("settles conceded-goal patterns independently from scoring patterns",()=>{
+  expect(settleTeamHalfGoalPattern(events,"home","conceded","no_yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamHalfGoalPattern(events,"away","conceded","yes_no")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamHalfGoalPattern(events,"home","conceded","yes_yes")).toEqual({status:"settled",outcome:"loss"});
+ });
+ it("rejects unknown team, metric, pattern and inconsistent events",()=>{
+  expect(settleTeamHalfGoalPattern(events,"draw" as "home","scored","yes_yes").status).toBe("invalid");
+  expect(settleTeamHalfGoalPattern(events,"home","other" as "scored","yes_yes").status).toBe("invalid");
+  expect(settleTeamHalfGoalPattern(events,"home","scored","yes_no_no" as "yes_yes").status).toBe("invalid");
+  expect(settleTeamHalfGoalPattern([events[0],{...events[0],scoringSide:"away"}],"home","scored","yes_no").status).toBe("invalid");
+ });
+});
 
 describe("team scoring and clean sheet settlement",()=>{
  const events=[
