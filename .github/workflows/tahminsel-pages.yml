@@ -1,0 +1,44 @@
+name: Tahminsel V2 Pages
+
+on:
+  push:
+    branches:
+      - v2-clean-start
+    paths:
+      - index.html
+      - .github/workflows/tahminsel-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tahminsel-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout V2 branch
+        uses: actions/checkout@v4
+        with:
+          ref: v2-clean-start
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare dashboard-only site
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+      - name: Upload dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
