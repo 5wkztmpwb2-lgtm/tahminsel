@@ -30,6 +30,12 @@ const row = (rawSelectionName: string, selectionId: string): SourceMarketLabel =
 });
 
 describe("market mapping readiness audit", () => {
+  it("emits one readiness row per bookmaker when inputs contain duplicates", () => {
+    const report = buildMarketMappingReadiness(catalog, [], ["iddaa", "iddaa", "bilyoner", "bilyoner"]);
+    expect(report).toHaveLength(2);
+    expect(report.map((item) => item.bookmaker)).toEqual(["iddaa", "bilyoner"]);
+  });
+
   it("does not reuse one bookmaker's catalog evidence for another bookmaker", () => {
     const report = buildMarketMappingReadiness(catalog, [], ["iddaa", "bilyoner"]);
     expect(report.find((item) => item.bookmaker === "iddaa")?.catalogVerified).toBe(true);
