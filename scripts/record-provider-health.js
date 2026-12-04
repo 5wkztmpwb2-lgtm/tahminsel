@@ -62,8 +62,9 @@ function buildProviderHealth({ outcomes = {}, odds = {}, previous = {}, now = ne
     } else if (stepOutcome === "failure" || stepOutcome === "cancelled" || stepOutcome === "timed_out") {
       status = "warning";
     }
-    // Partial data must not hide an explicit provider-side collection failure.
+    // Partial data or unrecognized provider markets must never be reported as fully healthy.
     if (failure) status = "warning";
+    if (Number(meta.unrecognizedMarkets || 0) > 0) status = "warning";
     const detail = [
       counts.matches + " maç",
       counts.markets + " pazar",
