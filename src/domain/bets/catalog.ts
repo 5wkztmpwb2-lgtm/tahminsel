@@ -23,5 +23,17 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"first-half-corners-over-under",family:"corners",labelTr:"İlk Yarı Korner Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"total-cards-over-under",family:"cards",labelTr:"Toplam Kart Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"total-offsides-over-under",family:"offsides",labelTr:"Toplam Ofsayt Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
- {id:"total-shots-over-under",family:"shots",labelTr:"Toplam Şut Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]}
+ {id:"total-shots-over-under",family:"shots",labelTr:"Toplam Şut Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"team-shots",family:"team_stats",labelTr:"Takım Toplam Şut (kaynak tanımı/çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"team-shots-on-target",family:"team_stats",labelTr:"Takım İsabetli Şut (kaynak tanımı/çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"total-throw-ins",family:"throw_ins",labelTr:"Toplam Taç Atışı (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"total-fouls",family:"fouls",labelTr:"Toplam Faul (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"total-passes",family:"passes",labelTr:"Toplam Pas (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"team-possession",family:"possession",labelTr:"Takım Topa Sahip Olma (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"goalkeeper-saves",family:"goalkeeper_saves",labelTr:"Kaleci Kurtarışları (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"total-cards-points",family:"cards",labelTr:"Kart Ceza Puanı (kaynak puanlama kuralı doğrulanacak)",verification:"unverified",selections:[]},
+ {id:"var-review",family:"var",labelTr:"VAR Monitör İncelemesi (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"goal-method",family:"goal_method",labelTr:"Golün Atılış Şekli (kaynak seçenekleri dinamik)",verification:"unverified",selections:[]},
+ {id:"corner-odd-even",family:"odd_even",labelTr:"Korner Tek/Çift",verification:"unverified",selections:[]},
+ {id:"first-half-score-odd-even",family:"odd_even",labelTr:"İlk Yarı Skoru Tek/Çift",verification:"unverified",selections:[]}
 ];
