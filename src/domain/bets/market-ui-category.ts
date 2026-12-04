@@ -45,7 +45,9 @@ export function getMarketUiCategory(
   return /over-under|odd-even/.test(market.id) ? "over_under" : "goals";
  }
  if(market.family==="odd_even") {
-  return /corner|card/.test(market.id) ? "corners_cards" : "over_under";
+  if(/corner|card/.test(market.id)) return "corners_cards";
+  if(/^(home|away)-team/.test(market.id)) return "team";
+  return "over_under";
  }
  if(["half_result_and_btts","both_teams_to_score","goal_method","goal_time","first_last_goal"].includes(market.family)) return "goals";
  return "general";
