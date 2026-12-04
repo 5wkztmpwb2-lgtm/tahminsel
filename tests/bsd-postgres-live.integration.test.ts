@@ -45,6 +45,12 @@ postgresDescribe("live PostgreSQL BSD archive integration", () => {
 
     const listed = await persistence.listEventsWithFailedSections(10);
     expect(listed.map(record => record.sourceEventId)).toContain(eventId);
+    const beforeRepair = await persistence.createCoverageAndIntegrityReport(10, 2026);
+    expect(beforeRepair.coverage.uniqueMatchCount).toBe(1);
+    expect(beforeRepair.integrity.archivedRecordCount).toBe(1);
+    expect(beforeRepair.integrity.eventsWithFailedSections).toBe(1);
+    expect(beforeRepair.integrity.failedSectionCount).toBe(1);
+    expect(beforeRepair.integrity.integrityIssueCount).toBe(0);
 
     const result = await repairBsdArchiveSections({
       async get<T>(path: string) {
@@ -64,6 +70,12 @@ postgresDescribe("live PostgreSQL BSD archive integration", () => {
     expect(stored.rows[0].raw_record.sectionFetchStatus.odds.state).toBe("fetched");
     expect(stored.rows[0].sections.odds.markets).toEqual(["1X2", "btts"]);
     expect(stored.rows[0].sections.stats).toEqual({ shots: 3 });
+    const afterRepair = await persistence.createCoverageAndIntegrityReport(10, 2026);
+    expect(afterRepair.coverage.uniqueMatchCount).toBe(1);
+    expect(afterRepair.coverage.availabilityTotals.odds).toEqual({ available: 1, unavailable: 0, unknown: 0 });
+    expect(afterRepair.integrity.eventsWithFailedSections).toBe(0);
+    expect(afterRepair.integrity.failedSectionCount).toBe(0);
+    expect(afterRepair.integrity.integrityIssueCount).toBe(0);
   });
 
   it("enforces the shared quota ledger with PostgreSQL atomic reservations", async () => {
