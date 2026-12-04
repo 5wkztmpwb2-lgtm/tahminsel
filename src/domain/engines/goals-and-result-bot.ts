@@ -127,8 +127,19 @@ export function runGoalsAndResultBot(
     const kickoffMs = Date.parse(input.match.kickoffAt);
     const eligibleObservations = input.observations.filter((observation) => {
       const observedAtMs = Date.parse(observation.observedAt);
+      const goalMetric = observation.metric === "goals" ||
+        observation.metric === "team_goals_scored" ||
+        observation.metric === "team_goals_conceded";
+      const teamSubject = observation.subjectId === input.match.homeTeamId ||
+        observation.subjectId === input.match.awayTeamId;
+      const periodMatches = selection.period === "first_half"
+        ? observation.period === "first_half"
+        : selection.period === "second_half"
+          ? observation.period === "second_half"
+          : observation.period === "full_time" || observation.period === "match";
       return observation.matchId !== input.match.matchId &&
         observation.matchId.trim().length > 0 &&
+        teamSubject && goalMetric && periodMatches &&
         observation.authority === "official" &&
         observation.completeness === "complete" &&
         Number.isFinite(observation.value) &&
@@ -137,7 +148,8 @@ export function runGoalsAndResultBot(
         Number.isFinite(kickoffMs) &&
         observedAtMs < kickoffMs &&
         observation.sourceId.trim().length > 0 &&
-        observation.evidenceId.trim().length > 0;
+        observation.evidenceId.trim().length > 0 &&
+        observation.metricDefinitionId.trim().length > 0;
     });
 
     if (eligibleObservations.length === 0) {
