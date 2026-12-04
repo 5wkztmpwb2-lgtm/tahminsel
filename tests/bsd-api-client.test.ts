@@ -42,4 +42,13 @@ describe("BSD API client", () => {
     expect(error).toBeInstanceOf(Error);
     expect(error.status).toBe(401);
   });
+
+  it("parses BSD remaining quota metadata without guessing when absent", async () => {
+    const { parseBsdRateLimitRemaining } = await import("../src/domain/bets/bsd-api-client.js");
+    expect(parseBsdRateLimitRemaining('"football";r=7000;t=600')).toBe(7000);
+    expect(parseBsdRateLimitRemaining("remaining=0")).toBe(0);
+    expect(parseBsdRateLimitRemaining(null)).toBeNull();
+    expect(parseBsdRateLimitRemaining("unrecognized")).toBeNull();
+  });
+
 });
