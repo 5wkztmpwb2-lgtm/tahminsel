@@ -57,18 +57,71 @@ describe("BSD archive section repair", () => {
     expect(result.apiRequests).toBe(1);
   });
 
-  it("propagates HTTP 429 so the scheduled runner can stop", async () => {
+  it("propagates HTTP 429 after persisting earlier successful sections for the same event", async () => {
     const stored = archived();
+    stored.sectionFetchStatus.lineups = { state: "failed", reason: "provider_request_failed" };
     let writes = 0;
+    let saved: BsdArchivedEventRecord | undefined;
+    let calls = 0;
+    const { BsdApiError } = await import("../src/domain/bets/bsd-api-client.js");
     await expect(repairBsdArchiveSections({
       async get<T>() {
-        const { BsdApiError } = await import("../src/domain/bets/bsd-api-client.js");
+        calls++;
+        if (calls === 1) return { data: { markets: ["1X2"] } as T, rateLimit: 'r=2', rateLimitPolicy: null };
         throw new BsdApiError("rate limited", 429, 60, null);
       }
     }, {
       async listEventsWithFailedSections() { return [stored]; },
-      async upsertEvent() { writes++; }
+      async upsertEvent(record) { writes++; saved = record; }
     })).rejects.toThrow("rate limited");
-    expect(writes).toBe(0);
+    expect(writes).toBe(1);
+    expect(saved?.sectionFetchStatus.odds).toEqual({ state: "fetched" });
+    expect(saved?.sectionFetchStatus.lineups?.state).toBe("failed");
+  });
+
+  it("stops all later event requests when the provider reports zero remaining quota", async () => {
+    const first = archived();
+    const second = { ...archived(), sourceEventId: 43, recordKey: "bsd:event:43" };
+    const calls: string[] = [];
+    const saved: number[] = [];
+    const result = await repairBsdArchiveSections({
+      async get<T>(path: string) {
+        calls.push(path);
+        return { data: { markets: ["1X2"] } as T, rateLimit: "r=0", rateLimitPolicy: null };
+      }
+    }, {
+      async listEventsWithFailedSections() { return [first, second]; },
+      async upsertEvent(record) { saved.push(record.sourceEventId); }
+    });
+    expect(calls).toEqual(["/events/42/odds/"]);
+    expect(saved).toEqual([42]);
+    expect(result.apiRequests).toBe(1);
+    expect(result.repairedEventIds).toEqual([42]);
+    expect(result.repairedSections).toBe(1);
+    expect(result.stillFailedSections).toBe(1);
+  });
+
+  it("persists prior repairs before propagating a quota reservation refusal", async () => {
+    const stored = archived();
+    stored.sectionFetchStatus.lineups = { state: "failed", reason: "provider_request_failed" };
+    let reservations = 0;
+    let saved: BsdArchivedEventRecord | undefined;
+    const { BsdApiError } = await import("../src/domain/bets/bsd-api-client.js");
+    await expect(repairBsdArchiveSections({
+      async get<T>() { return { data: { markets: ["1X2"] } as T, rateLimit: null, rateLimitPolicy: null }; }
+    }, {
+      async listEventsWithFailedSections() { return [stored]; },
+      async upsertEvent(record) { saved = record; }
+    }, {
+      quotaGuard: {
+        async reserveRequest() {
+          reservations++;
+          if (reservations === 2) throw new BsdApiError("quota exhausted", 429, null, null);
+        },
+        async observeResponse() {}
+      }
+    })).rejects.toThrow("quota exhausted");
+    expect(saved?.sectionFetchStatus.odds).toEqual({ state: "fetched" });
+    expect(saved?.sectionFetchStatus.lineups?.state).toBe("failed");
   });
 });
