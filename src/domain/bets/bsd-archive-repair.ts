@@ -8,6 +8,7 @@ export interface BsdArchiveRepairApi {
 export interface BsdArchiveRepairPersistence {
   listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
   upsertEvent(record: BsdArchivedEventRecord): Promise<void>;
+  runRepairExclusive?<T>(work: () => Promise<T>): Promise<T>;
 }
 export interface BsdArchiveRepairOptions {
   limit?: number;
@@ -30,7 +31,7 @@ const endpoints: Partial<Record<Exclude<BsdArchiveSection, "event">, string>> = 
 };
 
 /** Re-fetches only failed sections; it never changes archive page checkpoints. */
-export async function repairBsdArchiveSections(
+async function repairBsdArchiveSectionsUnlocked(
   api: BsdArchiveRepairApi,
   persistence: BsdArchiveRepairPersistence,
   options: BsdArchiveRepairOptions = {}
@@ -134,4 +135,21 @@ export async function repairBsdArchiveSections(
     apiRequests,
     repairedEventIds
   };
+}
+
+/**
+ * Runs repair under a PostgreSQL session advisory lock when the persistence
+ * adapter supports it. This serializes independent workers across processes.
+ * Test/in-memory adapters may omit the lock capability explicitly.
+ */
+export async function repairBsdArchiveSections(
+  api: BsdArchiveRepairApi,
+  persistence: BsdArchiveRepairPersistence,
+  options: BsdArchiveRepairOptions = {}
+): Promise<BsdArchiveRepairResult> {
+  if (persistence.runRepairExclusive) {
+    return persistence.runRepairExclusive(() =>
+      repairBsdArchiveSectionsUnlocked(api, persistence, options));
+  }
+  return repairBsdArchiveSectionsUnlocked(api, persistence, options);
 }
