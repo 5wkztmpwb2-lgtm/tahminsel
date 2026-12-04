@@ -26,8 +26,22 @@ const input: SharedExpertBotInput = {
     semanticVersion: "1",
     period: "match",
   }],
-  observations: [],
-  sources: [],
+  observations: [{
+    observationId: "observation-1",
+    matchId: "past-match",
+    subjectId: "home",
+    metricDefinitionId: "team-goals-v1",
+    metric: "goals",
+    value: 2,
+    unit: "goals",
+    period: "full_time",
+    authority: "official",
+    completeness: "complete",
+    sourceId: "official-feed",
+    evidenceId: "evidence-1",
+    observedAt: "2026-12-04T10:00:00.000Z",
+  }],
+  sources: [{ sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T11:00:00.000Z" }],
 };
 
 const output: ExpertBotOutput = {
@@ -52,6 +66,31 @@ const output: ExpertBotOutput = {
 describe("expert bot contracts", () => {
   it("accepts a priced forecast for a meaning-verified selection", () => {
     expect(validateExpertBotOutput(input, output)).toEqual({ valid: true });
+  });
+
+  it("rejects evidence that is not backed by eligible observations in the shared input", () => {
+    const result = validateExpertBotOutput(input, {
+      ...output,
+      forecasts: [{ ...output.forecasts[0]!, evidenceIds: ["fabricated-evidence"] }],
+    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("priced_forecast_evidence_not_in_input");
+  });
+
+  it("rejects source IDs that do not match the cited evidence and unavailable sources", () => {
+    const wrongSource = validateExpertBotOutput(input, {
+      ...output,
+      forecasts: [{ ...output.forecasts[0]!, sourceIds: ["another-feed"] }],
+    });
+    expect(wrongSource.valid).toBe(false);
+    if (!wrongSource.valid) expect(wrongSource.errors).toContain("priced_forecast_source_mismatch");
+
+    const unavailable = validateExpertBotOutput({
+      ...input,
+      sources: [{ sourceId: "official-feed", status: "unavailable", checkedAt: "2026-12-04T11:00:00.000Z" }],
+    }, output);
+    expect(unavailable.valid).toBe(false);
+    if (!unavailable.valid) expect(unavailable.errors).toContain("priced_forecast_source_unavailable");
   });
 
   it("rejects selections that did not pass the meaning engine", () => {
