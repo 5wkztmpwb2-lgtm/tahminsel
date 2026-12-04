@@ -77,6 +77,10 @@ function runObservationBot(
       continue;
     }
     const kickoffMs = Date.parse(input.match.kickoffAt);
+    if (requirePlayerSubject && (!selection.playerSubjectId || !selection.playerSubjectId.trim())) {
+      forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_identity_not_verified"));
+      continue;
+    }
     const observations = input.observations.filter((item) => {
       const observedAt = Date.parse(item.observedAt);
       const validSubject = requirePlayerSubject
