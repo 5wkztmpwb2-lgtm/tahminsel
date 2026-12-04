@@ -53,6 +53,15 @@ describe("BSD commentary adapter", () => {
     expect(result.feed.hasPlayByPlay).toBe(false);
   });
 
+  it("keeps card counts unknown when rescinded metadata is not supplied", () => {
+    const rows = payload.commentary.map(({ rescinded, ...row }) => row);
+    const result = normalizeBsdCommentary(context, { ...payload, commentary: rows });
+    expect(result.status).toBe("accepted");
+    if (result.status !== "accepted") return;
+    expect(result.feed.counts.cards).toEqual({ home: null, away: null });
+    expect(result.feed.counts.corners).toEqual({ home: 1, away: 1 });
+  });
+
   it("de-duplicates stable IDs and blocks conflicting duplicate IDs", () => {
     const duplicate = payload.commentary[0];
     const accepted = normalizeBsdCommentary(context, {
