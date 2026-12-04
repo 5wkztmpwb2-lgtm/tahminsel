@@ -1,39 +1,39 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T00:16:48.495Z",
+  "generatedAt": "2026-12-04T00:20:30.516Z",
   "overallStatus": "unknown",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-03T23:53:21.397Z",
+      "updatedAt": "2026-12-04T00:19:04.734Z",
       "maxAgeHours": 0.5,
       "status": "success",
-      "ageMinutes": 23
+      "ageMinutes": 1
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-03T23:53:51.069Z",
+      "updatedAt": "2026-12-04T00:19:26.393Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 23
+      "ageMinutes": 1
     },
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-03T23:55:06.457Z",
+      "updatedAt": "2026-12-04T00:20:16.656Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 22
+      "ageMinutes": 0
     },
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-03T23:55:18.352Z",
+      "updatedAt": "2026-12-04T00:20:23.761Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 22
+      "ageMinutes": 0
     }
   ],
   "sources": [
@@ -41,60 +41,96 @@
       "id": "mackolik",
       "label": "Maçkolik ana maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-03T23:53:03.933Z",
+      "checkedAt": "2026-12-04T00:18:53.237Z",
       "detail": "996 maç eşleştirildi."
     },
     {
       "id": "fallback",
       "label": "ESPN + BSD yedek kaynakları",
       "status": "success",
-      "checkedAt": "2026-12-03T23:52:00.363Z",
+      "checkedAt": "2026-12-04T00:18:09.674Z",
       "detail": "ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı"
     },
     {
       "id": "odds_nesine",
       "label": "Nesine bahis sağlayıcısı",
-      "status": "unknown",
-      "checkedAt": null,
-      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+      "status": "success",
+      "checkedAt": "2026-12-04T00:19:27.773Z",
+      "detail": "1449 maç · 43359 pazar · 179651 seçenek · 968 beklenen maç · çalışma: success"
     },
     {
       "id": "odds_bsd",
-      "label": "Bsd bahis sağlayıcısı",
-      "status": "unknown",
-      "checkedAt": null,
-      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+      "label": "BSD bahis sağlayıcısı",
+      "status": "success",
+      "checkedAt": "2026-12-04T00:19:27.773Z",
+      "detail": "245 maç · 3126 pazar · 6692 seçenek · 196 beklenen maç · çalışma: success · 4 maçta oran bekleniyor · 621 pazar anlamlandırma incelemesinde"
     },
     {
       "id": "odds_iddaa",
-      "label": "Iddaa bahis sağlayıcısı",
-      "status": "unknown",
-      "checkedAt": null,
-      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+      "label": "İddaa bahis sağlayıcısı",
+      "status": "success",
+      "checkedAt": "2026-12-04T00:19:27.773Z",
+      "detail": "811 maç · 13282 pazar · 37170 seçenek · 475 beklenen maç · çalışma: success"
     },
     {
       "id": "odds_bilyoner",
       "label": "Bilyoner bahis sağlayıcısı",
-      "status": "unknown",
-      "checkedAt": null,
-      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+      "status": "success",
+      "checkedAt": "2026-12-04T00:19:27.773Z",
+      "detail": "682 maç · 3177 pazar · 11909 seçenek · 964 beklenen maç · çalışma: success"
     },
     {
       "id": "odds_oley",
       "label": "Oley bahis sağlayıcısı",
       "status": "unknown",
-      "checkedAt": null,
-      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+      "checkedAt": "2026-12-04T00:19:27.773Z",
+      "detail": "0 maç · 0 pazar · 0 seçenek · 0 beklenen maç · çalışma: sonuç yok · collector etkin değil; kaynak doğrulanmadı"
     },
     {
       "id": "odds_misli",
       "label": "Misli bahis sağlayıcısı",
       "status": "unknown",
-      "checkedAt": null,
-      "detail": "Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı."
+      "checkedAt": "2026-12-04T00:19:27.773Z",
+      "detail": "0 maç · 0 pazar · 0 seçenek · 0 beklenen maç · çalışma: sonuç yok · collector etkin değil; kaynak doğrulanmadı"
     }
   ],
   "operations": [
+    {
+      "id": 47235385845,
+      "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
+      "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
+      "branch": "main",
+      "event": "workflow_dispatch",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-12-04T00:20:13Z",
+      "updatedAt": "2026-12-04T00:20:17Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47235385845"
+    },
+    {
+      "id": 47235322785,
+      "name": "Tahminsel Veri Güncellik Gözcüsü",
+      "label": "Tahminsel Veri Güncellik Gözcüsü",
+      "branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-04T00:19:47Z",
+      "updatedAt": "2026-12-04T00:20:16Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47235322785"
+    },
+    {
+      "id": 47234913512,
+      "name": "pages build and deployment",
+      "label": "pages build and deployment",
+      "branch": "main",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-04T00:16:52Z",
+      "updatedAt": "2026-12-04T00:17:57Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47234913512"
+    },
     {
       "id": 47234557578,
       "name": "Tahminsel Otomatik Veri Güncelleme",
@@ -130,19 +166,7 @@
       "createdAt": "2026-12-04T00:14:27Z",
       "updatedAt": "2026-12-04T00:16:04Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47234557337"
-    },
-    {
-      "id": 47234556192,
-      "name": "pages build and deployment",
-      "label": "pages build and deployment",
-      "branch": "main",
-      "event": "dynamic",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-04T00:14:26Z",
-      "updatedAt": "2026-12-04T00:15:33Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47234556192"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-03T23:53:21.397Z\",\"success\"],[\"odds\",\"2026-12-03T23:53:51.069Z\",\"success\"],[\"bot\",\"2026-12-03T23:55:06.457Z\",\"success\"],[\"coupons\",\"2026-12-03T23:55:18.352Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-03T23:53:03.933Z\",\"996 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-03T23:52:00.363Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"],[\"odds_nesine\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_bsd\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_iddaa\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_bilyoner\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_oley\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"],[\"odds_misli\",\"unknown\",null,\"Sağlayıcı sağlık kaydı bulunamadı; kaynak doğrulanmadı.\"]],\"operations\":[[47234557578,\"pending\",null,\"2026-12-04T00:14:28Z\"],[47234557456,\"completed\",\"success\",\"2026-12-04T00:15:01Z\"],[47234557337,\"completed\",\"success\",\"2026-12-04T00:16:04Z\"],[47234556192,\"completed\",\"success\",\"2026-12-04T00:15:33Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-04T00:19:04.734Z\",\"success\"],[\"odds\",\"2026-12-04T00:19:26.393Z\",\"success\"],[\"bot\",\"2026-12-04T00:20:16.656Z\",\"success\"],[\"coupons\",\"2026-12-04T00:20:23.761Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-04T00:18:53.237Z\",\"996 maç eşleştirildi.\"],[\"fallback\",\"success\",\"2026-12-04T00:18:09.674Z\",\"ESPN: 2745 istekte 0 hata · BSD: kimlik doğrulama ve fikstür uç noktası başarılı\"],[\"odds_nesine\",\"success\",\"2026-12-04T00:19:27.773Z\",\"1449 maç · 43359 pazar · 179651 seçenek · 968 beklenen maç · çalışma: success\"],[\"odds_bsd\",\"success\",\"2026-12-04T00:19:27.773Z\",\"245 maç · 3126 pazar · 6692 seçenek · 196 beklenen maç · çalışma: success · 4 maçta oran bekleniyor · 621 pazar anlamlandırma incelemesinde\"],[\"odds_iddaa\",\"success\",\"2026-12-04T00:19:27.773Z\",\"811 maç · 13282 pazar · 37170 seçenek · 475 beklenen maç · çalışma: success\"],[\"odds_bilyoner\",\"success\",\"2026-12-04T00:19:27.773Z\",\"682 maç · 3177 pazar · 11909 seçenek · 964 beklenen maç · çalışma: success\"],[\"odds_oley\",\"unknown\",\"2026-12-04T00:19:27.773Z\",\"0 maç · 0 pazar · 0 seçenek · 0 beklenen maç · çalışma: sonuç yok · collector etkin değil; kaynak doğrulanmadı\"],[\"odds_misli\",\"unknown\",\"2026-12-04T00:19:27.773Z\",\"0 maç · 0 pazar · 0 seçenek · 0 beklenen maç · çalışma: sonuç yok · collector etkin değil; kaynak doğrulanmadı\"]],\"operations\":[[47235385845,\"pending\",null,\"2026-12-04T00:20:17Z\"],[47235322785,\"completed\",\"success\",\"2026-12-04T00:20:16Z\"],[47234913512,\"completed\",\"success\",\"2026-12-04T00:17:57Z\"],[47234557578,\"pending\",null,\"2026-12-04T00:14:28Z\"],[47234557456,\"completed\",\"success\",\"2026-12-04T00:15:01Z\"],[47234557337,\"completed\",\"success\",\"2026-12-04T00:16:04Z\"]]}"
 }
