@@ -5,7 +5,6 @@ export type VerificationStatus = "unverified" | "verified" | "conflicted";
 export type MarketFamily =
   | "match_result"
   | "half_time_full_time"
-  | "half_result_and_btts"
   | "both_teams_to_score"
   | "goals"
   | "half_goals"
