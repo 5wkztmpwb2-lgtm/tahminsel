@@ -68,7 +68,7 @@ describe("statistics and player specialist bots", () => {
         marketLabelTr: "İlk yarı isabetli şut", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
     ];
     const observations = [
-      { ...base.observations[0]!, metric: "shots", metricDefinitionId: "shots-v1", period: "full_time" as const, evidenceId: "shots-full" },
+      { ...base.observations[0]!, metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "full_time" as const, evidenceId: "shots-on-target-full" },
       { ...base.observations[0]!, metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "first_half" as const, evidenceId: "shots-on-target-half" },
     ];
     const result = runMatchStatisticsBot({ ...base, selections, observations }, {
