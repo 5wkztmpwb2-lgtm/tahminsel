@@ -1,4 +1,4 @@
-import { parseBsdRateLimitRemaining, type BsdApiResponse } from "./bsd-api-client.js";
+import { BsdApiError, parseBsdRateLimitRemaining, type BsdApiResponse } from "./bsd-api-client.js";
 import type { BsdArchiveCheckpoint } from "./bsd-archive-checkpoint.js";
 import type { BsdApiQuotaGuard } from "./bsd-api-quota-guard.js";
 import { createBsdEventCoverageSnapshot, type BsdAvailabilityPayload } from "./bsd-data-coverage.js";
@@ -104,26 +104,67 @@ export async function ingestBsdArchivePage(
 
     const available = availability.available;
     const sections: Record<string, unknown> = {};
-    const fetchSection = async (key: string, path: string) => {
-      if (available[key] === true) sections[key] = await get<unknown>(`/events/${eventId}/${path}/`);
+    const sectionFetchStatus: Record<string, { state: "fetched" | "unavailable" | "unknown" | "failed"; reason?: string }> = {};
+
+    const optionalFetch = async (key: string, path: string, isAvailable: boolean | null | undefined) => {
+      if (isAvailable === false) {
+        sectionFetchStatus[key] = { state: "unavailable" };
+        return;
+      }
+      if (isAvailable !== true) {
+        sectionFetchStatus[key] = { state: "unknown", reason: "availability_not_confirmed" };
+        return;
+      }
+      // Quota reservations and request-budget checks remain fatal and outside the
+      // recoverable provider-section failure boundary.
+      if (remainingDailyQuota === 0) throw new Error("BSD daily API quota exhausted; archive checkpoint was not advanced");
+      if (apiRequests >= maxApiRequests) throw new Error("BSD API request budget exceeded");
+      await options.quotaGuard?.reserveRequest();
+      let response: BsdApiResponse<unknown>;
+      try {
+        response = await api.get<unknown>(`/events/${eventId}/${path}/`);
+        apiRequests += 1;
+      } catch (error) {
+        if (error instanceof BsdApiError && error.status === 429) throw error;
+        sectionFetchStatus[key] = { state: "failed", reason: "provider_request_failed" };
+        return;
+      }
+      remainingDailyQuota = parseBsdRateLimitRemaining(response.rateLimit);
+      await options.quotaGuard?.observeResponse(response.rateLimit);
+      sections[key] = response.data;
+      sectionFetchStatus[key] = { state: "fetched" };
     };
 
-    // Fetch independent sections only when BSD explicitly reports them as available.
-    if (available.stats === true || available.shotmap === true) {
-      sections.stats = await get<unknown>(`/events/${eventId}/stats/`);
+    // Each optional section is isolated. A transient failure is recorded and does
+    // not prevent successfully fetched sections or the page checkpoint from committing.
+    await optionalFetch("stats", "stats", available.stats === true || available.shotmap === true
+      ? true : available.stats === false && available.shotmap === false ? false : undefined);
+
+    if (available.shotmap === true) {
+      const stats = sections.stats;
+      if (stats && typeof stats === "object" &&
+          (stats as Record<string, unknown>).shotmap !== undefined &&
+          (stats as Record<string, unknown>).shotmap !== null) {
+        sections.shotmap = (stats as Record<string, unknown>).shotmap;
+        sectionFetchStatus.shotmap = { state: "fetched" };
+      } else {
+        sectionFetchStatus.shotmap = {
+          state: "failed",
+          reason: sectionFetchStatus.stats?.state === "failed" ? "dependent_stats_request_failed" : "missing_from_stats_response"
+        };
+      }
+    } else if (available.shotmap === false) {
+      sectionFetchStatus.shotmap = { state: "unavailable" };
+    } else {
+      sectionFetchStatus.shotmap = { state: "unknown", reason: "availability_not_confirmed" };
     }
-    if (available.shotmap === true && sections.stats && typeof sections.stats === "object") {
-      const stats = sections.stats as Record<string, unknown>;
-      if (stats.shotmap !== undefined && stats.shotmap !== null) sections.shotmap = stats.shotmap;
-    }
-    await fetchSection("lineups", "lineups");
-    await fetchSection("incidents", "incidents");
-    if (detail.has_play_by_play === true) {
-      sections.commentary = await get<unknown>(`/events/${eventId}/commentary/`);
-    }
-    await fetchSection("player_stats", "player-stats");
-    await fetchSection("odds", "odds");
-    await fetchSection("heatmaps", "heatmaps");
+
+    await optionalFetch("lineups", "lineups", available.lineups);
+    await optionalFetch("incidents", "incidents", available.incidents);
+    await optionalFetch("commentary", "commentary", detail.has_play_by_play === true ? true : detail.has_play_by_play === false ? false : undefined);
+    await optionalFetch("playerStats", "player-stats", available.player_stats);
+    await optionalFetch("odds", "odds", available.odds);
+    await optionalFetch("heatmaps", "heatmaps", available.heatmaps);
 
     archivedEvents.push({
       eventId,
@@ -141,7 +182,8 @@ export async function ingestBsdArchivePage(
         shotmap: sections.shotmap,
         odds: sections.odds,
         heatmaps: sections.heatmaps
-      }
+      },
+      sectionFetchStatus
     });
   }
 
