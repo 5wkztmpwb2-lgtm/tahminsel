@@ -1,4 +1,5 @@
 import type { Bookmaker, MarketMappingResult } from "./types.js";
+import { isEuropeanHalfLine } from "./validation.js";
 
 const HFT: Record<string,string> = {
  "1/1":"1-1","1/X":"1-X","1/2":"1-2",
@@ -13,6 +14,21 @@ const ZERO_DRAW_HFT: Record<string,string> = {
  "1/0":"1-X","0/1":"X-1","0/0":"X-X","0/2":"X-2","2/0":"2-X"
 };
 
+/** Parses decimal-comma or decimal-point lines and rejects integer/Asian quarter lines. */
+export function normalizeEuropeanHalfLine(raw:string|number):number|null {
+ if(typeof raw!=="string" && typeof raw!=="number")return null;
+ if(typeof raw==="string" && !/^\\d+(?:[.,]\\d+)?$/.test(raw.trim()))return null;
+ const line=typeof raw==="number"?raw:Number(raw.trim().replace(",", "."));
+ return isEuropeanHalfLine(line)?line:null;
+}
+/** Syntactic Alt/Üst selection parser; source-specific production use remains registry-gated. */
+export function normalizeOverUnderSelection(raw:string):"under"|"over"|null {
+ if(typeof raw!=="string" || raw.trim().length===0)return null;
+ const key=raw.trim().toLocaleLowerCase("tr-TR");
+ if(key==="alt" || key==="under")return "under";
+ if(key==="üst" || key==="ust" || key==="over")return "over";
+ return null;
+}
 /** Canonical match-result parser. Both feed tokens 0 and X resolve to the same draw ID; production authorization remains registry-gated. */
 export function normalizeMatchResultSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
