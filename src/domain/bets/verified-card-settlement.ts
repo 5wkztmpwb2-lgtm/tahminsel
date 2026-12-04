@@ -1,5 +1,5 @@
 import type { CardEventReconciliation } from "./card-event-reconciliation.js";
-import { calculateCardCountForPeriod, calculateCardPointsForPeriod, isValidCardPointPolicy, settleEuropeanOverUnder } from "./numeric-settlement.js";
+import { IDDAA_CARD_COUNT_POLICY, calculateCardCountForPeriod, calculateCardPointsForPeriod, isValidCardPointPolicy, settleEuropeanOverUnder } from "./numeric-settlement.js";
 import type { CardMarketPeriod, CardPointPolicy, OverUnderSide } from "./numeric-settlement.js";
 
 export type VerifiedCardSettlement =
@@ -127,4 +127,15 @@ export function settleVerifiedCardPointsOverUnder(
     sourceIds: reconciliation.sourceIds,
     confidence: reconciliation.confidence
   };
+}
+
+
+/** Settles iddaa total-card markets using the operator-published yellow/red scoring rule. */
+export function settleVerifiedIddaaCardCountOverUnder(
+ reconciliation:CardEventReconciliation,
+ period:CardMarketPeriod,
+ line:number,
+ side:OverUnderSide
+):VerifiedCardSettlement {
+ return settleVerifiedCardPointsOverUnder(reconciliation,period,IDDAA_CARD_COUNT_POLICY,line,side);
 }
