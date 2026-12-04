@@ -9,8 +9,9 @@ describe("canonical betting vocabulary",()=>{
  });
  it("does not claim unverified markets are verified",()=>{for(const m of INITIAL_MARKET_CATALOG){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");}});
  it("does not fabricate +6 goals semantics or fixed market lines",()=>{
-  const plusSix=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-6-plus");
-  expect(plusSix?.selections[0]?.id).toBe("unresolved");
+  const goalsRange=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-range");
+  expect(goalsRange?.selections.map(x=>x.id)).toEqual(["0-1","2-3","4-5","6-plus"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-team-goals-special")?.selections[0]?.id).toBe("unresolved");
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under")?.selections).toEqual([]);
  });
 });
