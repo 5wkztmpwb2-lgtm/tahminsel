@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
+import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter, integer, negative lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,2,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,-0.5,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
@@ -35,6 +35,21 @@ describe("total goals range",()=>{
  });
  it("rejects invalid score values",()=>expect(settleTotalGoalsRange(-1,2).status).toBe("invalid"));
 });
+describe("period-specific offside over/under settlement",()=>{
+ const s={firstHalf:2,fullTime:5};
+ it("keeps first-half, second-half and full-time offside counts separate",()=>{
+  expect(settleFirstHalfOffsidesOverUnder(s,1.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfOffsidesOverUnder(s,2.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfOffsidesOverUnder(s,3.5,"over")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleFullTimeOffsidesOverUnder(s,4.5,"over")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects negative, fractional or inconsistent offside counts",()=>{
+  expect(settleFirstHalfOffsidesOverUnder({firstHalf:-1,fullTime:2},0.5,"over").status).toBe("invalid");
+  expect(settleSecondHalfOffsidesOverUnder({firstHalf:2.5,fullTime:4},0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeOffsidesOverUnder({firstHalf:5,fullTime:4},0.5,"over").status).toBe("invalid");
+ });
+});
+
 describe("card counts and card point policy",()=>{
  const events=[
   {id:"y1",type:"yellow" as const,period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
