@@ -10,6 +10,13 @@ const nesineFootballRulesEvidence = [{
 const binary=(id:string,labelTr:string)=>({id,labelTr,...u});
 const selections=(pairs:readonly (readonly [string,string])[])=>pairs.map(([id,labelTr])=>({id,labelTr,...u}));
 const verifiedIddaaSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballRulesEvidence}));
+const nesineFootballProgramEvidence = [{
+ bookmaker:"nesine" as const,
+ sourceUrl:"https://www.nesine.com/iddaa/futbol",
+ checkedAt:"2026-12-05T00:00:00Z",
+ notes:"Nesine resmî futbol programı toplam gol Alt/Üst çizgilerini ve Alt/Üst seçeneklerini gösterir."
+}];
+const verifiedNesineSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballProgramEvidence}));
 const hftEvidence = [
  {bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-mac-sonucu-244",checkedAt:"2026-12-05T00:00:00Z",notes:"Resmî yardım sayfası dokuz İY/MS kombinasyonunu tek tek tanımlar."},
  {bookmaker:"bilyoner" as const,sourceUrl:"https://yardim.bilyoner.com/hc/tr/articles/22942299548049-%C4%B0lk-Yar%C4%B1-Ma%C3%A7-Sonucu",checkedAt:"2026-12-05T00:00:00Z",sourceVersion:"28 Şubat 2024",notes:"Resmî ve doğrudan İY/MS yardım sayfası dokuz kombinasyonun tamamını 0 beraberlik gösterimiyle tanımlar."},
@@ -47,7 +54,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"home-team-scores-both-halves",family:"goals",labelTr:"Ev Sahibi Her İki Yarıda Gol Atar",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
  {id:"away-team-scores-both-halves",family:"goals",labelTr:"Deplasman Her İki Yarıda Gol Atar",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
  {id:"first-half-score",family:"other_score",labelTr:"İlk Yarı Skoru",verification:"unverified",selections:selections([["0-0","0-0"],["1-0","1-0"],["0-1","0-1"],["1-1","1-1"],["2-0","2-0"],["0-2","0-2"],["2-1","2-1"],["1-2","1-2"],["2-2","2-2"],["other","Diğer"]])},
- {id:"total-goals-over-under",family:"goals",labelTr:"Toplam Gol Alt/Üst (oran kaynağındaki çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"total-goals-over-under",family:"goals",labelTr:"Toplam Gol Alt/Üst (Avrupa yarım gol çizgileri)",verification:"verified",linePolicy:"european_half",evidence:nesineFootballProgramEvidence,selections:verifiedNesineSelections([["under","Alt"],["over","Üst"]])},
  {id:"total-goals-range",family:"goals",labelTr:"Toplam Gol Sayısı (Aralığı)",verification:"unverified",selections:selections([["0-1","0–1 Gol"],["2-3","2–3 Gol"],["4-5","4–5 Gol"],["6-plus","6+ Gol"]])},
  {id:"first-half-goals-over-under",family:"half_goals",labelTr:"İlk Yarı Gol Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"second-half-goals-over-under",family:"half_goals",labelTr:"İkinci Yarı Gol Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
