@@ -51,7 +51,7 @@ export interface SportotoFixedOddsSettlementInput {
 
 /**
  * Applies the current Spor Toto fixed-odds game-plan general rules to confirmed
- * confirmed fixed-odds İddaa products. It decides the settlement route only; it does
+ * fixed-odds İddaa products. It decides the settlement route only; it does
  * not calculate a winning selection or replace the operator's official result feed.
  */
 export function decideSportotoFixedOddsSettlement(input:SportotoFixedOddsSettlementInput):SportotoSettlementDecision {
@@ -109,7 +109,7 @@ export function decideOleyFixedOddsSettlement(input:OleyFixedOddsSettlementInput
 
 /** Bilyoner wrapper: its help centre links to the same current Spor Toto İddaa plan. */
 export type BilyonerFixedOddsSettlementInput=SportotoFixedOddsSettlementInput;
-export function decideBilyonerFixedOddsSettlement(input:BilyonerFixedOddsSettlementInput):OleySettlementDecision {
+export function decideBilyonerFixedOddsSettlement(input:BilyonerFixedOddsSettlementInput):SportotoSettlementDecision {
   return decideSportotoFixedOddsSettlement(input);
 }
 
