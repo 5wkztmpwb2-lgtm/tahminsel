@@ -1,6 +1,17 @@
 import {describe,expect,it} from "vitest";
 import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
+ it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
+  const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","team-possession","goalkeeper-saves","player-shots-over-under","player-shots-on-target-over-under","player-fouls-over-under","player-fouls-won-over-under","player-assists-over-under","player-accurate-passes-over-under","player-offsides-over-under","player-tackles-over-under","player-passes"];
+  for(const id of ids){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.selectionModel).toBeDefined();
+   expect(market.selections).toEqual([]);
+   expect(market.selectionTemplates?.length).toBeGreaterThan(0);
+   expect(market.selectionTemplates?.every(x=>x.verification==="unverified" && x.evidence.length===0)).toBe(true);
+  }
+  expect(auditCanonicalMarketCatalog(INITIAL_MARKET_CATALOG).filter(x=>x.code==="dynamic_market_missing_selection_templates")).toEqual([]);
+ });
  it("keeps canonical market IDs globally unique",()=>expect(new Set(INITIAL_MARKET_CATALOG.map(x=>x.id)).size).toBe(INITIAL_MARKET_CATALOG.length));
  it("contains all nine HFT outcomes",()=>expect(HALF_TIME_FULL_TIME_MARKET.selections.map(x=>x.id)).toEqual(["1-1","1-X","1-2","X-1","X-X","X-2","2-1","2-X","2-2"]));
  it("keeps first-half result + first-half BTTS separate with six outcomes",()=>expect(FIRST_HALF_RESULT_AND_BTTS.selections).toHaveLength(6));

@@ -17,6 +17,8 @@ export interface CanonicalMarket {
   linePolicy?: "european_half";
   /** Explicit operator settlement semantics; never inferred from a market label. */
   settlementPolicy?: "iddaa_card_count";
+  /** Reusable semantic outcomes for dynamic thresholds; the numeric threshold arrives separately per source option. */
+  selectionTemplates?: CanonicalSelection[];
   /** Dynamic operator choices (team/total thresholds, percentages or handicaps) are not fabricated as static outcomes. */
   selectionModel?: "team_or_total_threshold" | "team_threshold" | "match_threshold" | "percentage_threshold" | "player_threshold";
   thresholdPolicy?: "integer_at_least" | "percentage_point";
@@ -26,9 +28,11 @@ export interface CanonicalMarket {
 export interface SourceMarketLabel {
   bookmaker: Bookmaker; rawMarketName: string; rawSelectionName: string;
   marketId: string; selectionId: string; verification: VerificationStatus; evidence: RuleEvidence[];
-  /** Optional exact line for a line-specific source mapping; omitted for reusable Alt/Üst mappings. */
+  /** Optional exact European half line for line-based markets. */
   line?: number;
+  /** Dynamic numeric threshold for threshold-model markets; never treated as an Asian/European line. */
+  threshold?: number;
 }
 export interface MarketMappingResult {
-  status: "matched" | "unknown" | "conflicted"; marketId?: string; selectionId?: string; line?: number; reason?: string;
+  status: "matched" | "unknown" | "conflicted"; marketId?: string; selectionId?: string; line?: number; threshold?: number; reason?: string;
 }

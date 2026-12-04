@@ -1,5 +1,5 @@
 import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "./types.js";
-import { auditCanonicalMarketCatalog, findConflictingRawLabels, hasVerifiedCatalogEvidence, validateProductionMapping } from "./validation.js";
+import { auditCanonicalMarketCatalog, findConflictingRawLabels, getCanonicalMarketSelections, hasVerifiedCatalogEvidence, validateProductionMapping } from "./validation.js";
 
 export type MappingReadiness = "ready" | "partial" | "missing" | "unverified" | "conflicted" | "catalog_unverified";
 
@@ -29,6 +29,7 @@ export function buildMarketMappingReadiness(
     ? catalog.filter((market): market is CanonicalMarket =>
         typeof market === "object" && market !== null &&
         typeof market.id === "string" && Array.isArray(market.selections) &&
+        (market.selectionModel === undefined || Array.isArray(market.selectionTemplates)) &&
         market.selections.every((selection: CanonicalMarket["selections"][number]) =>
           typeof selection === "object" && selection !== null &&
           typeof selection.id === "string"
@@ -70,7 +71,7 @@ export function buildMarketMappingReadiness(
         validateProductionMapping(row, safeCatalog).ready,
       );
       const mappedSelectionIds = [...new Set(validRows.map((row) => row.selectionId))].sort();
-      const requiredSelectionIds = market.selections.map((selection) => selection.id).sort();
+      const requiredSelectionIds = getCanonicalMarketSelections(market).map((selection) => selection.id).sort();
       const missingSelectionIds = requiredSelectionIds.filter((id) => !mappedSelectionIds.includes(id));
       const invalidMappingCount = sourceRows.length - validRows.length;
       let status: MappingReadiness;

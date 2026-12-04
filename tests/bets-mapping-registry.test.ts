@@ -42,6 +42,35 @@ describe("exact bookmaker mapping registry",()=>{
   expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",1.5).status).toBe("matched");
   expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",2.5).status).toBe("matched");
  });
+ it("resolves dynamic integer and percentage thresholds through reusable selection templates",()=>{
+  const dynamic:CanonicalMarket={
+   id:"dynamic-shots",family:"shots",labelTr:"Toplam Şut Alt/Üst",verification:"verified",
+   selectionModel:"match_threshold",thresholdPolicy:"integer_at_least",selections:[],evidence:[ev],
+   selectionTemplates:[
+    {id:"under",labelTr:"Alt",verification:"verified",evidence:[ev]},
+    {id:"over",labelTr:"Üst",verification:"verified",evidence:[ev]}
+   ]
+  };
+  const rows:SourceMarketLabel[]=["under","over"].map(selectionId=>({
+   bookmaker:"iddaa",rawMarketName:"Toplam Şut",rawSelectionName:selectionId==="under"?"Alt":"Üst",
+   marketId:"dynamic-shots",selectionId,threshold:12,verification:"verified",evidence:[ev]
+  }));
+  const registry=new BettingMappingRegistry(rows,[dynamic]);
+  expect(registry.resolve("iddaa","Toplam Şut","Alt").status).toBe("unknown");
+  expect(registry.resolve("iddaa","Toplam Şut","Alt",undefined,12)).toEqual({status:"matched",marketId:"dynamic-shots",selectionId:"under",threshold:12});
+  expect(registry.resolve("iddaa","Toplam Şut","Alt",undefined,12.5).status).toBe("unknown");
+  expect(registry.resolve("iddaa","Toplam Şut","Alt",undefined,13).status).toBe("unknown");
+ });
+ it("rejects dynamic threshold mappings when templates or threshold evidence are incomplete",()=>{
+  const dynamic:CanonicalMarket={
+   id:"dynamic-shots",family:"shots",labelTr:"Toplam Şut Alt/Üst",verification:"verified",
+   selectionModel:"match_threshold",thresholdPolicy:"integer_at_least",selections:[],evidence:[ev],
+   selectionTemplates:[{id:"under",labelTr:"Alt",verification:"verified",evidence:[ev]}]
+  };
+  const row:SourceMarketLabel={bookmaker:"iddaa",rawMarketName:"Toplam Şut",rawSelectionName:"Alt",marketId:"dynamic-shots",selectionId:"under",threshold:12,verification:"verified",evidence:[ev]};
+  expect(new BettingMappingRegistry([row],[dynamic]).resolve("iddaa","Toplam Şut","Alt",undefined,12).status).toBe("matched");
+  expect(new BettingMappingRegistry([{...row,threshold:12.5}],[dynamic]).resolve("iddaa","Toplam Şut","Alt",undefined,12.5).status).toBe("unknown");
+ });
  it("rejects line values on markets without an explicit dynamic-line policy",()=>{
   const registry=new BettingMappingRegistry([row], [market]);
   expect(registry.resolve("iddaa","Maç Sonucu","1",1.5).status).toBe("unknown");

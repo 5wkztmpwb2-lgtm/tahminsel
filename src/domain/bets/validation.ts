@@ -89,8 +89,19 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   if (mapping.line !== undefined && (!isEuropeanHalfLine(mapping.line) || market.linePolicy !== "european_half")) {
     return { ready: false, reason: "Mapping line must follow the canonical European half-line policy" };
   }
-  if (!Array.isArray(market.selections)) return { ready: false, reason: "Canonical market does not exist or is malformed" };
-  const matchingSelections = market.selections.filter((item: CanonicalMarket["selections"][number]) =>
+  const dynamic = market.selectionModel !== undefined;
+  if (dynamic) {
+    if (mapping.line !== undefined || !Number.isFinite(mapping.threshold) ||
+        (market.thresholdPolicy === "integer_at_least" && (!Number.isInteger(mapping.threshold) || mapping.threshold! < 0)) ||
+        (market.thresholdPolicy === "percentage_point" && (!Number.isInteger(mapping.threshold) || mapping.threshold! < 0 || mapping.threshold! > 100))) {
+      return { ready: false, reason: "Dynamic market requires a valid numeric threshold matching its threshold policy" };
+    }
+  } else if (mapping.threshold !== undefined) {
+    return { ready: false, reason: "Static market does not accept a dynamic threshold" };
+  }
+  const canonicalSelections = dynamic ? market.selectionTemplates : market.selections;
+  if (!Array.isArray(canonicalSelections)) return { ready: false, reason: "Canonical selection definitions are malformed" };
+  const matchingSelections = canonicalSelections.filter((item: CanonicalMarket["selections"][number]) =>
     typeof item === "object" && item !== null && item.id === mapping.selectionId
   );
   if (matchingSelections.length !== 1) {
@@ -148,22 +159,30 @@ export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[])
 }
 
 
+/** Returns the finite outcomes or reusable dynamic outcome templates for a market. */
+export function getCanonicalMarketSelections(market: CanonicalMarket): readonly CanonicalSelection[] {
+  return market.selectionModel !== undefined ? (market.selectionTemplates ?? []) : market.selections;
+}
+
 /** Checks that market and every selection carry valid bookmaker-specific official evidence. */
 export function hasVerifiedCatalogEvidence(
   market: CanonicalMarket,
   bookmaker: SourceMarketLabel["bookmaker"],
 ): boolean {
   if (typeof market !== "object" || market === null ||
-      market.verification !== "verified" || !Array.isArray(market.selections) ||
-      market.selections.length === 0 ||
-      market.selections.some((selection) => typeof selection.id !== "string" || !selection.id.trim()) ||
-      new Set(market.selections.map((selection) => selection.id)).size !== market.selections.length ||
+      market.verification !== "verified" ||
+      (market.selectionModel === undefined && !Array.isArray(market.selections)) ||
+      (market.selectionModel !== undefined && (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0 || market.selections.length !== 0)) ||
       (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
+  const canonicalSelections = market.selectionModel !== undefined ? market.selectionTemplates! : market.selections;
+  if (canonicalSelections.length === 0 ||
+      canonicalSelections.some((selection) => typeof selection.id !== "string" || !selection.id.trim()) ||
+      new Set(canonicalSelections.map((selection) => selection.id)).size !== canonicalSelections.length) return false;
   const marketEvidence = (market.evidence ?? []).filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
   if (marketEvidence.length === 0) return false;
   return marketEvidence.every((item: EvidenceRecord) =>
     isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
-  ) && market.selections.every((selection) => {
+  ) && canonicalSelections.every((selection) => {
     if (typeof selection !== "object" || selection === null ||
         selection.verification !== "verified" || !isEvidenceList(selection.evidence)) return false;
     const selectionEvidence = selection.evidence.filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
@@ -176,7 +195,7 @@ export function hasVerifiedCatalogEvidence(
 
 export type CatalogAuditIssueCode =
   | "invalid_market_identity" | "duplicate_market_id" | "invalid_market_verification"
-  | "verified_market_missing_evidence" | "verified_market_missing_selections"
+  | "verified_market_missing_evidence" | "verified_market_missing_selections" | "dynamic_market_missing_selection_templates"
   | "duplicate_selection_id" | "invalid_selection_identity" | "invalid_selection_verification"
   | "verified_selection_missing_evidence" | "invalid_line_policy" | "invalid_settlement_policy" | "invalid_selection_model" | "invalid_threshold_policy" | "dynamic_market_has_static_selections" | "dynamic_market_missing_threshold_policy" | "invalid_time_scope" | "invalid_official_evidence";
 
@@ -230,6 +249,11 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
       if (market.thresholdPolicy === undefined) {
         issues.push({ code: "dynamic_market_missing_threshold_policy", marketId, message: "Dynamic threshold market requires an explicit threshold policy" });
       }
+      if (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0) {
+        issues.push({ code: "dynamic_market_missing_selection_templates", marketId, message: "Dynamic threshold market requires reusable semantic selection templates" });
+      }
+    } else if (market.selectionTemplates !== undefined) {
+      issues.push({ code: "dynamic_market_missing_selection_templates", marketId, message: "Static market cannot declare dynamic selection templates" });
     }
     if (market.timeScope !== undefined && !["regulation_90_plus_stoppage", "first_half_plus_stoppage", "regulation_plus_extra_time", "regulation_plus_extra_time_and_shootout"].includes(market.timeScope)) {
       issues.push({ code: "invalid_time_scope", marketId, message: "Market time scope is unsupported" });
@@ -244,19 +268,21 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
       if (!isVerifiedOfficialEvidenceList(market.evidence)) {
         issues.push({ code: "verified_market_missing_evidence", marketId, message: "Verified market requires valid official market evidence" });
       }
-      if (!Array.isArray(market.selections) || market.selections.length === 0) {
-        issues.push({ code: "verified_market_missing_selections", marketId, message: "Verified market requires at least one canonical selection" });
+      const verifiedSelections = market.selectionModel !== undefined ? market.selectionTemplates : market.selections;
+      if (!Array.isArray(verifiedSelections) || verifiedSelections.length === 0) {
+        issues.push({ code: "verified_market_missing_selections", marketId, message: "Verified market requires at least one canonical selection definition" });
         continue;
       }
     }
-    if (!Array.isArray(market.selections)) continue;
+    const selectionDefinitions = market.selectionModel !== undefined ? market.selectionTemplates : market.selections;
+    if (!Array.isArray(selectionDefinitions)) continue;
     const selectionCounts = new Map<string, number>();
-    for (const selection of market.selections) {
+    for (const selection of selectionDefinitions) {
       if (typeof selection === "object" && selection !== null && typeof selection.id === "string" && selection.id.trim()) {
         selectionCounts.set(selection.id, (selectionCounts.get(selection.id) ?? 0) + 1);
       }
     }
-    for (const selection of market.selections) {
+    for (const selection of selectionDefinitions) {
       if (typeof selection !== "object" || selection === null || typeof selection.id !== "string" ||
           !selection.id.trim() || typeof selection.labelTr !== "string" || !selection.labelTr.trim()) {
         issues.push({ code: "invalid_selection_identity", marketId, message: "Selection ID and Turkish label are required" });
