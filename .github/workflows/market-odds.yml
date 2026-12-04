@@ -56,6 +56,8 @@ jobs:
         run: node scripts/validate-data.js data
       - name: İstemci veri paketini üret
         run: node scripts/build-client-data.js
+      - name: Büyük JSON veri dosyalarını kompaktlaştır
+        run: node scripts/compact-large-data-json.js
       - name: Oranları ve pazarları kaydet
         run: |
           git config user.name "github-actions[bot]"

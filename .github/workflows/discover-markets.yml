@@ -48,6 +48,8 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
       - name: Maç başına benzersiz bahis seçeneklerini raporla
         run: node scripts/report-market-counts.js
+      - name: Büyük JSON veri dosyalarını kompaktlaştır
+        run: node scripts/compact-large-data-json.js
       - name: Oranları ve pazarları kaydet
         run: |
           git config user.name "github-actions[bot]"
