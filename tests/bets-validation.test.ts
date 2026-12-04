@@ -88,7 +88,7 @@ describe("production mapping gate", () => {
   });
   it("rejects malformed canonical evidence collections without throwing", () => {
     const malformedMarket = [{ ...catalog[0], evidence: [null] }] as unknown as CanonicalMarket[];
-    const malformedSelection = [{ ...catalog[0], selections: [{ ...catalog[0].selections[0], evidence: null }] }] as unknown as CanonicalMarket[];
+    const malformedSelection = [{ ...catalog[0], selections: [{ ...catalog[0]!.selections[0]!, evidence: null }] }] as unknown as CanonicalMarket[];
     expect(() => validateProductionMapping(mapping, malformedMarket)).not.toThrow();
     expect(validateProductionMapping(mapping, malformedMarket).ready).toBe(false);
     expect(() => validateProductionMapping(mapping, malformedSelection)).not.toThrow();
