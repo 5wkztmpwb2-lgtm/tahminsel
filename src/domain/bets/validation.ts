@@ -66,3 +66,25 @@ export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[])
     return (destinations.get(key)?.size ?? 0) > 1;
   });
 }
+
+
+/** Checks that market and every selection carry valid bookmaker-specific official evidence. */
+export function hasVerifiedCatalogEvidence(
+  market: CanonicalMarket,
+  bookmaker: SourceMarketLabel["bookmaker"],
+): boolean {
+  if (market.verification !== "verified") return false;
+  const marketEvidence = (market.evidence ?? []).filter(item => item.bookmaker === bookmaker);
+  if (marketEvidence.length === 0) return false;
+  if (market.selections.length === 0) return false;
+  return marketEvidence.every(item =>
+    isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && Number.isFinite(Date.parse(item.checkedAt))
+  ) && market.selections.every(selection =>
+    selection.verification === "verified" &&
+    selection.evidence.some(item =>
+      item.bookmaker === bookmaker &&
+      isOfficialBookmakerUrl(bookmaker, item.sourceUrl) &&
+      Number.isFinite(Date.parse(item.checkedAt))
+    )
+  );
+}
