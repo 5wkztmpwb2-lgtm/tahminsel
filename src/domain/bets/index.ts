@@ -45,4 +45,5 @@ export * from "./player-observation-reconciliation.js";
 export * from "./verified-player-stat-settlement.js";
 export * from "../engines/bot-contracts.js";
 export * from "./mapping-readiness.js";
+export * from "./market-ui-category.js";
 export * from "./production-mappings.js";
