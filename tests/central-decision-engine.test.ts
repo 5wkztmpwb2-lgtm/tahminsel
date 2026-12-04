@@ -17,7 +17,36 @@ const input: SharedExpertBotInput = {
     { marketId: "player-goals", selectionId: "p1", marketLabelTr: "Oyuncu Golü",
       selectionLabelTr: "Gol atar", semanticVersion: "1", period: "match" },
   ],
-  observations: [], sources: [],
+  observations: [
+    {
+      observationId: "obs-goals", matchId: "past-goals", subjectId: "home",
+      metricDefinitionId: "goals-v1", metric: "goals", value: 2, unit: "count",
+      period: "full_time", authority: "official", completeness: "complete",
+      sourceId: "source-goals-and-result", evidenceId: "evidence-goals-and-result",
+      observedAt: "2026-12-04T10:00:00Z",
+    },
+    {
+      observationId: "obs-stats", matchId: "past-stats", subjectId: "home",
+      metricDefinitionId: "corners-v1", metric: "corners", value: 5, unit: "count",
+      period: "full_time", authority: "official", completeness: "complete",
+      sourceId: "source-match-statistics", evidenceId: "evidence-match-statistics",
+      observedAt: "2026-12-04T10:00:00Z",
+    },
+    {
+      observationId: "obs-player", matchId: "past-player", subjectId: "p1",
+      metricDefinitionId: "player-goals-v1", metric: "goals", value: 1, unit: "count",
+      period: "full_time", authority: "official", completeness: "complete",
+      sourceId: "source-player-performance", evidenceId: "evidence-player-performance",
+      observedAt: "2026-12-04T10:00:00Z",
+    },
+  ],
+  sources: [
+    "goals-and-result", "match-statistics", "player-performance",
+  ].map((botId) => ({
+    sourceId: `source-${botId}` as const,
+    status: "available" as const,
+    checkedAt: "2026-12-04T11:00:00Z",
+  })),
 };
 
 function output(
