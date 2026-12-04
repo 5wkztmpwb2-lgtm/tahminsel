@@ -23,7 +23,9 @@ function isOfficialBookmakerUrl(bookmaker: SourceMarketLabel["bookmaker"], sourc
   }
 }
 
-function isEvidenceRecord(value: unknown): value is { bookmaker: SourceMarketLabel["bookmaker"]; sourceUrl: string; checkedAt: string } {
+type EvidenceRecord = { bookmaker: SourceMarketLabel["bookmaker"]; sourceUrl: string; checkedAt: string };
+
+function isEvidenceRecord(value: unknown): value is EvidenceRecord {
   if (typeof value !== "object" || value === null) return false;
   const item = value as Record<string, unknown>;
   return typeof item.bookmaker === "string" &&
@@ -31,7 +33,7 @@ function isEvidenceRecord(value: unknown): value is { bookmaker: SourceMarketLab
     typeof item.checkedAt === "string";
 }
 
-function isEvidenceList(value: unknown): value is Array<{ bookmaker: SourceMarketLabel["bookmaker"]; sourceUrl: string; checkedAt: string }> {
+function isEvidenceList(value: unknown): value is EvidenceRecord[] {
   return Array.isArray(value) && value.every(isEvidenceRecord);
 }
 
@@ -99,14 +101,14 @@ export function hasVerifiedCatalogEvidence(
       market.verification !== "verified" || !Array.isArray(market.selections) ||
       market.selections.length === 0 ||
       (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
-  const marketEvidence = (market.evidence ?? []).filter(item => item.bookmaker === bookmaker);
+  const marketEvidence = (market.evidence ?? []).filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
   if (marketEvidence.length === 0) return false;
-  return marketEvidence.every(item =>
+  return marketEvidence.every((item: EvidenceRecord) =>
     isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && Number.isFinite(Date.parse(item.checkedAt))
-  ) && market.selections.every(selection =>
+  ) && market.selections.every((selection) =>
     typeof selection === "object" && selection !== null &&
     selection.verification === "verified" && isEvidenceList(selection.evidence) &&
-    selection.evidence.some(item =>
+    selection.evidence.some((item: EvidenceRecord) =>
       item.bookmaker === bookmaker &&
       isOfficialBookmakerUrl(bookmaker, item.sourceUrl) &&
       Number.isFinite(Date.parse(item.checkedAt))
