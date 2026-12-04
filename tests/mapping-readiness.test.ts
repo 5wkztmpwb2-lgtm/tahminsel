@@ -30,6 +30,13 @@ const row = (rawSelectionName: string, selectionId: string): SourceMarketLabel =
 });
 
 describe("market mapping readiness audit", () => {
+  it("does not reuse one bookmaker's catalog evidence for another bookmaker", () => {
+    const report = buildMarketMappingReadiness(catalog, [], ["iddaa", "bilyoner"]);
+    expect(report.find((item) => item.bookmaker === "iddaa")?.catalogVerified).toBe(true);
+    expect(report.find((item) => item.bookmaker === "bilyoner")?.catalogVerified).toBe(false);
+    expect(report.find((item) => item.bookmaker === "bilyoner")?.status).toBe("catalog_unverified");
+  });
+
   it("reports absent operator mappings as missing", () => {
     const report = buildMarketMappingReadiness(catalog, [], ["iddaa"]);
     expect(report[0]).toMatchObject({
