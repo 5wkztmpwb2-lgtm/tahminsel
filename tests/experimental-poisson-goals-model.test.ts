@@ -119,6 +119,25 @@ describe("experimental Poisson goals model", () => {
     })).toBeNull();
   });
 
+  it("rejects conflicting values recorded for the same historical team metric and match", () => {
+    const model = createExperimentalPoissonGoalsModel();
+    const context = buildContext();
+    const firstHomeGoals = context.observations.find((item) =>
+      item.subjectId === "home" && item.metric === "team_goals_scored",
+    )!;
+    const conflict = {
+      ...firstHomeGoals,
+      observationId: "conflicting-duplicate",
+      evidenceId: "conflicting-evidence",
+      value: firstHomeGoals.value + 1,
+    };
+
+    expect(model.predict({
+      ...context,
+      observations: [...context.observations, conflict],
+    })).toBeNull();
+  });
+
   it("does not use observations recorded after kickoff", () => {
     const model = createExperimentalPoissonGoalsModel();
     const context = buildContext();
