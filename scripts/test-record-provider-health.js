@@ -76,6 +76,26 @@ assert.equal(partialFailure.providers.nesine.matches, 1);
 assert.equal(partialFailure.providers.nesine.status, "warning",
   "Kısmi veri başarısı, aynı sağlayıcıdaki açık toplama hatasını gizlememeli.");
 
+const bsdPartialFailure = buildProviderHealth({
+  odds: {...odds, failures:[{sourceProvider:"BSD",eventId:"bsd-42",error:"HTTP 502 Bad Gateway"}]},
+  outcomes: {BSD_OUTCOME:"success"},
+  now: new Date("2026-12-04T00:05:00Z")
+});
+assert.equal(bsdPartialFailure.providers.bsd.status, "warning",
+  "BSD kısmi API hataları sağlayıcı sağlık ekranında görünmeli.");
+
+const bsdPendingOdds = buildProviderHealth({
+  odds: {
+    ...odds,
+    failures:[{eventId:"bsd-pending",error:"BSD henüz bu maç için oran yayımlamadı."}],
+    bsd:{fetchedAt:"2026-12-04T00:05:00Z",attemptedMatches:10,pendingMatches:2}
+  },
+  outcomes: {BSD_OUTCOME:"success"},
+  now: new Date("2026-12-04T00:05:00Z")
+});
+assert.equal(bsdPendingOdds.providers.bsd.status, "success",
+  "Oranı henüz açılmamış maçlar gerçek BSD API arızası sayılmamalı.");
+
 const emptySuccess = buildProviderHealth({
   odds: {results:[],failures:[],nesine:{fetchedAt:"2026-12-04T00:30:00Z",footballEvents:4}},
   outcomes: {NESINE_OUTCOME:"success"},
