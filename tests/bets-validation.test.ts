@@ -26,9 +26,19 @@ describe("production mapping gate", () => {
   it("blocks mappings without source evidence", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [] }, catalog).ready).toBe(false);
   });
+  it("rejects evidence attributed to a different bookmaker", () => {
+    expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, bookmaker: "bilyoner" }] }, catalog).ready).toBe(false);
+  });
+  it("rejects malformed evidence timestamps", () => {
+    expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, checkedAt: "not-a-date" }] }, catalog).ready).toBe(false);
+  });
   it("detects raw source labels mapped to different canonical selections", () => {
     const conflicting: SourceMarketLabel[] = [mapping, { ...mapping, selectionId: "X" }];
     expect(findConflictingRawLabels(conflicting)).toHaveLength(2);
+  });
+  it("detects conflicts despite case and repeated whitespace differences", () => {
+    const variant: SourceMarketLabel = { ...mapping, rawMarketName: "maç   sonucu", selectionId: "X" };
+    expect(findConflictingRawLabels([mapping, variant])).toHaveLength(2);
   });
   it("does not flag repeated identical mappings", () => {
     expect(findConflictingRawLabels([mapping, mapping])).toHaveLength(0);
