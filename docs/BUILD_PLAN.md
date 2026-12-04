@@ -119,5 +119,7 @@
 - [x] Add operator-, market- and phase-specific 90-minute versus 90-minutes-plus-extra-time profiles for the player markets explicitly covered by current Iddaa and Bilyoner help pages.
 - [x] Exclude penalty shootouts from both documented player-market time scopes.
 - [ ] Verify current Nesine, Oley and Misli player-market terms before enabling their profiles.
-- [ ] Extend event-level settlement and official data reconciliation for player goals, cards, assists, passes, tackles, shots, saves and other supported player statistics.
+- [x] Add generic player-statistic reconciliation for exact match/player/metric-definition identity, complete official-source gating, conflict detection and cumulative first-half/full-time counts; derive second-half counts only by full-time minus first-half.
+- [x] Add European over/under player-stat settlement for first-half, second-half and full-time periods; secondary-only, incomplete, unknown, conflicted and invalid-line inputs fail closed. Tests and TypeScript checks passed in CI run `47375202405`.
+- [ ] Add event-level market-specific settlement definitions and official source evidence for player goals, cards, assists, passes, tackles, shots, saves and other supported player statistics.
 - [ ] Confirm every newly added player-market rule with focused tests and a green V2 quality workflow before treating the gate as complete.
