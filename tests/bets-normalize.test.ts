@@ -3,12 +3,12 @@ import {normalizeBinaryYesNo,normalizeFirstHalfResultAndBttsSelection,normalizeF
 describe("source label normalization",()=>{
  it.each([["1/1","1-1"],["1/X","1-X"],["1/2","1-2"],["X/1","X-1"],["X/X","X-X"],["X/2","X-2"],["2/1","2-1"],["2/X","2-X"],["2/2","2-2"]])("normalizes explicit HFT draw labels %s", (raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("iddaa",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
  it.each([["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes HFT zero alias %s",(raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("bilyoner",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
- it("normalizes 0 and X as the same HFT draw token across all supported feeds",()=>{
-  const bookmakers=["nesine","iddaa","bilyoner","oley","misli"] as const;
-  const aliases=[["1/0","1-X"],["0/1","X-1"],["0/0","X-X"],["0/2","X-2"],["2/0","2-X"]] as const;
-  for(const bookmaker of bookmakers){
-   for(const [raw,selectionId] of aliases){
-    expect(normalizeHalfTimeFullTimeSelection(bookmaker,raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId});
+ it("accepts HFT zero aliases only for the source with official notation evidence",()=>{
+  const aliases=["1/0","0/1","0/0","0/2","2/0"];
+  for(const raw of aliases){
+   expect(normalizeHalfTimeFullTimeSelection("bilyoner",raw).status).toBe("matched");
+   for(const bookmaker of ["nesine","iddaa","oley","misli"] as const){
+    expect(normalizeHalfTimeFullTimeSelection(bookmaker,raw).status).toBe("unknown");
    }
   }
  });
