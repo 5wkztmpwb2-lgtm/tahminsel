@@ -12,6 +12,7 @@ describe("source label normalization",()=>{
  });
  it.each([["Alt","under"],["Altı","under"],["Under","under"],["Üst","over"],["Üstü","over"],["Ust","over"],["Over","over"]] as const)("normalizes Alt/Üst label %s",(raw,expected)=>expect(normalizeOverUnderSelection(raw)).toBe(expected));
  it("rejects unknown Alt/Üst labels",()=>expect(normalizeOverUnderSelection("Push")).toBeNull());
+ it("normalizes official E/H binary aliases",()=>{expect(normalizeBinaryYesNo("E")).toBe("yes");expect(normalizeBinaryYesNo("H")).toBe("no");});
  it("normalizes first-half and second-half result markets without mixing market identities",()=>{
   expect(normalizeFirstHalfResultSelection("nesine","0")).toEqual({status:"matched",marketId:"first-half-result",selectionId:"X"});
   expect(normalizeFirstHalfResultSelection("iddaa","X").selectionId).toBe("X");
