@@ -7,9 +7,9 @@ const evidence=[{
  notes:"Nesine resmî futbol programında görülen operatör arayüzü market ve seçim etiketleri."
 }];
 
-const row=(rawMarketName:string,rawSelectionName:string,marketId:string,selectionId:string):SourceMarketLabel=>({
+const row=(rawMarketName:string,rawSelectionName:string,marketId:string,selectionId:string,line?:number):SourceMarketLabel=>({
  bookmaker:"nesine",rawMarketName,rawSelectionName,marketId,selectionId,
- verification:"verified",evidence
+ verification:"verified",evidence,...(line===undefined?{}:{line})
 });
 
 /** Test-only reference mappings captured from the public Nesine football program; never imported by the production registry. */
@@ -20,6 +20,8 @@ export const NESINE_REFERENCE_MAPPINGS:readonly SourceMarketLabel[]=[
  row("Çifte Şans","1-X","double-chance","1x"),
  row("Çifte Şans","1-2","double-chance","12"),
  row("Çifte Şans","X-2","double-chance","x2"),
+ row("2,5 Gol","Alt","total-goals-over-under","under",2.5),
+ row("2,5 Gol","Üst","total-goals-over-under","over",2.5),
  row("İlk Yarı/Maç Sonucu","1/1","half-time-full-time","1-1"),
  row("İlk Yarı/Maç Sonucu","1/X","half-time-full-time","1-X"),
  row("İlk Yarı/Maç Sonucu","1/2","half-time-full-time","1-2"),
