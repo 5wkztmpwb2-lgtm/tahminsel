@@ -7,6 +7,56 @@ export interface BsdPostgresExecutor {
   query(sql: string, values?: readonly unknown[]): Promise<unknown>;
 }
 
+interface BsdPostgresCheckpointRow {
+  source_id: string;
+  league_id: number | string;
+  season_id: number | string;
+  expected_finished_count: number | string;
+  page_size: number | string;
+  next_offset: number | string;
+  completed_pages: number | string;
+  processed_event_ids: number[] | string;
+  status: "pending" | "complete";
+}
+
+function rowsFrom<T>(result: unknown): T[] {
+  if (!result || typeof result !== "object" || !("rows" in result) ||
+      !Array.isArray((result as { rows: unknown }).rows)) {
+    throw new Error("PostgreSQL executor must return a { rows } query result");
+  }
+  return (result as { rows: T[] }).rows;
+}
+
+function parseCheckpoint(row: BsdPostgresCheckpointRow): BsdArchiveCheckpoint {
+  const parsedIds: unknown = typeof row.processed_event_ids === "string"
+    ? JSON.parse(row.processed_event_ids)
+    : row.processed_event_ids;
+  const checkpoint: BsdArchiveCheckpoint = {
+    sourceId: "bsd",
+    leagueId: Number(row.league_id),
+    seasonId: Number(row.season_id),
+    expectedFinishedCount: Number(row.expected_finished_count),
+    pageSize: Number(row.page_size),
+    nextOffset: Number(row.next_offset),
+    completedPages: Number(row.completed_pages),
+    processedEventIds: Array.isArray(parsedIds) ? parsedIds.map(Number) : [],
+    status: row.status
+  };
+  if (!Number.isSafeInteger(checkpoint.leagueId) || checkpoint.leagueId <= 0 ||
+      !Number.isSafeInteger(checkpoint.seasonId) || checkpoint.seasonId <= 0 ||
+      !Number.isSafeInteger(checkpoint.expectedFinishedCount) || checkpoint.expectedFinishedCount < 0 ||
+      !Number.isSafeInteger(checkpoint.pageSize) || checkpoint.pageSize < 1 || checkpoint.pageSize > 200 ||
+      !Number.isSafeInteger(checkpoint.nextOffset) || checkpoint.nextOffset < 0 ||
+      checkpoint.nextOffset > checkpoint.expectedFinishedCount ||
+      !Number.isSafeInteger(checkpoint.completedPages) || checkpoint.completedPages < 0 ||
+      !Array.isArray(parsedIds) ||
+      checkpoint.processedEventIds.some(id => !Number.isSafeInteger(id) || id <= 0) ||
+      !["pending", "complete"].includes(checkpoint.status)) {
+    throw new Error("Stored BSD archive checkpoint is invalid");
+  }
+  return checkpoint;
+}
+
 /**
  * PostgreSQL persistence adapter.
  * The caller supplies an authenticated database executor; this module never reads
@@ -15,9 +65,29 @@ export interface BsdPostgresExecutor {
  */
 export function createPostgresBsdArchivePersistence(
   executor: BsdPostgresExecutor
-): BsdArchivePersistence {
+): BsdArchivePersistence & {
+  loadCheckpoint(leagueId: number, seasonId: number): Promise<BsdArchiveCheckpoint | null>;
+} {
   return {
-    async upsertEvent(record: BsdArchivedEventRecord): Promise<void> {
+    async loadCheckpoint(leagueId, seasonId) {
+      if (!Number.isSafeInteger(leagueId) || leagueId <= 0 ||
+          !Number.isSafeInteger(seasonId) || seasonId <= 0) {
+        throw new Error("leagueId and seasonId must be positive safe integers");
+      }
+      const result = await executor.query(
+        `SELECT source_id, league_id, season_id, expected_finished_count, page_size,
+          next_offset, completed_pages, processed_event_ids, status
+        FROM bsd_archive_checkpoints
+        WHERE source_id = 'bsd' AND league_id = $1 AND season_id = $2`,
+        [leagueId, seasonId]
+      );
+      const found = rowsFrom<BsdPostgresCheckpointRow>(result);
+      if (found.length === 0) return null;
+      if (found.length !== 1) throw new Error("Duplicate BSD archive checkpoints returned");
+      return parseCheckpoint(found[0]!);
+    },
+
+    async upsertEvent(record) {
       await executor.query(
         `INSERT INTO bsd_archive_events (
           record_key, source_id, source_event_id, league_id, season_id,
@@ -44,7 +114,7 @@ export function createPostgresBsdArchivePersistence(
       );
     },
 
-    async saveCheckpoint(checkpoint: BsdArchiveCheckpoint): Promise<void> {
+    async saveCheckpoint(checkpoint) {
       await executor.query(
         `INSERT INTO bsd_archive_checkpoints (
           source_id, league_id, season_id, expected_finished_count, page_size,
