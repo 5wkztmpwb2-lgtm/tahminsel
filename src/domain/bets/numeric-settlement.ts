@@ -165,3 +165,27 @@ export function settleTotalGoalsRange(homeGoals:number,awayGoals:number):{status
  const winningSelectionId=total<=1?"0-1":total<=3?"2-3":total<=5?"4-5":"6-plus";
  return {status:"settled",winningSelectionId};
 }
+
+
+export interface PassCountSnapshot {
+ metric:"passes_attempted"|"passes_completed"|"passes_failed";
+ firstHalf:number;
+ fullTime:number;
+}
+function validPassSnapshot(s:PassCountSnapshot):boolean {
+ return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+}
+function passValueForPeriod(s:PassCountSnapshot,period:"first_half"|"second_half"|"full_time"):number {
+ return period==="first_half"?s.firstHalf:period==="second_half"?s.fullTime-s.firstHalf:s.fullTime;
+}
+/** Pass attempts, completions and failures are separate metrics. */
+export function settlePassesOverUnder(s:PassCountSnapshot,period:"first_half"|"second_half"|"full_time",line:number,side:OverUnderSide):BinarySettlement {
+ if(!["passes_attempted","passes_completed","passes_failed"].includes(s.metric)||!validPassSnapshot(s))return {status:"invalid",reason:"Invalid pass-count snapshot"};
+ return settleEuropeanOverUnder(passValueForPeriod(s,period),line,side);
+}
+/** Checks that completed + failed passes reconcile to attempts for each half and full time. */
+export function arePassCountsConsistent(attempted:PassCountSnapshot,completed:PassCountSnapshot,failed:PassCountSnapshot):boolean {
+ if(attempted.metric!=="passes_attempted"||completed.metric!=="passes_completed"||failed.metric!=="passes_failed")return false;
+ if(!validPassSnapshot(attempted)||!validPassSnapshot(completed)||!validPassSnapshot(failed))return false;
+ return attempted.firstHalf===completed.firstHalf+failed.firstHalf&&attempted.fullTime===completed.fullTime+failed.fullTime;
+}
