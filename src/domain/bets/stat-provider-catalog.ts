@@ -11,7 +11,7 @@ const bsdEvidence = {
   notes: "OpenAPI defines _StatsByPeriodV2Schema.first_half as home/away _SideStatsV2Schema objects; _SideStatsV2Schema explicitly declares corner_kicks, total_shots and shots_on_target as nullable integers. Runtime null/missing values remain blocked."
 } as const;
 
-export const BSD_STAT_MAPPING_CANDIDATES: readonly StatProviderMapping[] = [
+export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
   {
     providerId: "sports_bzzoiro",
     metric: "corners",
@@ -51,6 +51,6 @@ export const BSD_STAT_MAPPING_CANDIDATES: readonly StatProviderMapping[] = [
 ];
 
 /** Returns a schema-verified mapping; runtime payload validation is still mandatory. */
-export function getBsdStatStatMapping(metric: StatProviderMapping["metric"]): StatProviderMapping | undefined {
-  return BSD_STAT_MAPPING_CANDIDATES.find(mapping => mapping.metric === metric);
+export function getBsdStatMapping(metric: StatProviderMapping["metric"]): StatProviderMapping | undefined {
+  return BSD_STAT_MAPPINGS.find(mapping => mapping.metric === metric);
 }
