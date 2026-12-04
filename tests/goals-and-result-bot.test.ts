@@ -264,6 +264,36 @@ describe("goals and result bot", () => {
     expect(result.forecasts[0]?.status).toBe("priced");
   });
 
+  it("refuses both-halves BTTS pricing when either half has no evidence", () => {
+    const selection = {
+      marketId: "both-halves-btts", selectionId: "yes",
+      marketLabelTr: "Her iki yarı KG", selectionLabelTr: "Var",
+      semanticVersion: "1", period: "match" as const,
+    };
+    const predict = vi.fn(() => ({
+      probability: 0.52, confidence: "low" as const,
+      rationaleCodes: ["both_halves_history"], evidenceIds: ["evidence-1"],
+    }));
+    const result = runGoalsAndResultBot({
+      ...baseInput,
+      selections: [selection],
+      observations: [{
+        ...baseInput.observations[0]!,
+        period: "first_half" as const,
+        evidenceId: "first-half-only",
+      }],
+    }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+
+    expect(predict).not.toHaveBeenCalled();
+    expect(result.forecasts[0]).toMatchObject({
+      status: "insufficient_data",
+      rationaleCodes: ["both_halves_evidence_required"],
+    });
+  });
+
   it("ignores markets owned by other specialist bots", () => {
     const result = runGoalsAndResultBot(baseInput, {
       generatedAt: "2026-12-04T12:00:00.000Z",
