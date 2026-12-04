@@ -56,7 +56,7 @@ const baseInput: SharedExpertBotInput = {
     evidenceId: "evidence-1",
     observedAt: "2026-12-04T10:00:00.000Z",
   }],
-  sources: [],
+  sources: [{ sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T11:00:00.000Z" }],
 };
 
 const model: GoalResultModel = {
