@@ -29,7 +29,7 @@ export function buildMarketMappingReadiness(
     ? catalog.filter((market): market is CanonicalMarket =>
         typeof market === "object" && market !== null &&
         typeof market.id === "string" && Array.isArray(market.selections) &&
-        market.selections.every((selection) =>
+        market.selections.every((selection: CanonicalMarket["selections"][number]) =>
           typeof selection === "object" && selection !== null &&
           typeof selection.id === "string"
         ),
@@ -62,7 +62,7 @@ export function buildMarketMappingReadiness(
       );
       const conflictRows = sourceRows.filter((row) => conflicts.includes(row));
       const validRows = sourceRows.filter((row) =>
-        validateProductionMapping(row, catalog).ready,
+        validateProductionMapping(row, safeCatalog).ready,
       );
       const mappedSelectionIds = [...new Set(validRows.map((row) => row.selectionId))].sort();
       const requiredSelectionIds = market.selections.map((selection) => selection.id).sort();
