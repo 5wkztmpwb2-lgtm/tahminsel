@@ -1,3 +1,9 @@
+import { runGoalsAndResultBot, type GoalsAndResultBotOptions } from "./goals-and-result-bot.js";
+import {
+  runMatchStatisticsBot,
+  runPlayerPerformanceBot,
+  type ObservationBotOptions,
+} from "./observation-specialist-bots.js";
 import {
   validateExpertBotOutput,
   type ExpertBotOutput,
@@ -125,4 +131,29 @@ export function runCentralDecisionEngine(
     rejected,
     warnings,
   };
+}
+
+
+export interface ExpertPredictionPipelineOptions {
+  goalsAndResult: GoalsAndResultBotOptions;
+  matchStatistics: ObservationBotOptions;
+  playerPerformance: ObservationBotOptions;
+}
+
+/**
+ * Runs all three specialist bots against the same meaning-verified input,
+ * then sends their outputs through the central provenance/ownership gate.
+ * Missing or uncalibrated specialist models remain visible as blocked or
+ * insufficient forecasts; the pipeline never substitutes another bot.
+ */
+export function runExpertPredictionPipeline(
+  input: SharedExpertBotInput,
+  options: ExpertPredictionPipelineOptions,
+): CentralDecisionResult {
+  const outputs: ExpertBotOutput[] = [
+    runGoalsAndResultBot(input, options.goalsAndResult),
+    runMatchStatisticsBot(input, options.matchStatistics),
+    runPlayerPerformanceBot(input, options.playerPerformance),
+  ];
+  return runCentralDecisionEngine(input, outputs);
 }
