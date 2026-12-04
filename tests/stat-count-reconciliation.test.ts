@@ -67,12 +67,25 @@ describe("metric-scoped statistic reconciliation", () => {
     expect(reconcile([{ ...official, fullTime: -1 }]).status).toBe("invalid");
   });
 
-  it("never mixes corners, shots, shots on target or incompatible provider definitions", () => {
+  it("never mixes corners, shots, cards, fouls, offsides or incompatible provider definitions", () => {
     expect(reconcile([{ ...official, metric: "shots" }]).status).toBe("invalid");
     expect(reconcile([{ ...official, metric: "shots_on_target" }]).status).toBe("invalid");
+    expect(reconcile([{ ...official, metric: "fouls" }]).status).toBe("invalid");
+    expect(reconcile([{ ...official, metric: "yellow_cards" }]).status).toBe("invalid");
+    expect(reconcile([{ ...official, metric: "red_cards" }]).status).toBe("invalid");
+    expect(reconcile([{ ...official, metric: "offsides" }]).status).toBe("invalid");
     expect(reconcile([{ ...official, definitionId: "another-provider-definition" }]).status).toBe("invalid");
   });
 
+  it("reconciles and settles each newly supported BSD count metric independently",()=>{
+    for(const metric of ["fouls","yellow_cards","red_cards","offsides"] as const){
+      const definitionId=`bsd-${metric}-count-v2`;
+      const feed:StatCountFeed={...official,metric,definitionId,firstHalf:2,fullTime:5};
+      const result=reconcileStatCountFeeds("match-42",metric,definitionId,[feed]);
+      expect(result).toMatchObject({status:"accepted",metric,definitionId,firstHalf:2,fullTime:5});
+      expect(settleVerifiedStatOverUnder(result,"full_time",4.5,"over")).toMatchObject({status:"settled",metric,period:"full_time"});
+    }
+  });
   it("settles first-half, second-half and full-time markets only from accepted data", () => {
     const accepted = reconcile([official]);
     expect(settleVerifiedStatOverUnder(accepted, "first_half", 3.5, "over")).toMatchObject({
