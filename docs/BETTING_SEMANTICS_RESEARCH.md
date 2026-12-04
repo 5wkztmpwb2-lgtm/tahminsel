@@ -72,7 +72,7 @@ These references establish market meaning/catalogue definitions only. They do no
 - Source mapping is exact-match and bookmaker-scoped; no fuzzy aliases or cross-operator label leakage. Unverified labels fail closed.
 
 ## Unverified
-- Oley and Misli official rules/market help pages.
+- Oley's exact feed labels, product-to-rulebook scope and settlement payloads; Misli exact raw feed labels and settlement payloads.
 - Exact raw market/selection labels for all five operators and the actual live feed adapters.
 - Operator-specific settlement edge cases (postponed, abandoned, void, extra time, own goals, player not starting, VAR corrections).
 - Priority markets' exact operator meanings and available lines.
@@ -122,7 +122,7 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - Corner totals count corners actually taken, not awarded-but-unused corners; a retaken corner counts once. This is an important settlement rule for the corner event model.
 - Official source: https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf (football clauses 2–5, 21, 22 and corner clauses 22–28). Nesine's catalogue confirms market availability, including first-half result + BTTS, first-half BTTS and first-half result and goals as distinct offerings: https://www.nesine.com/iddaa/futbol.
 - This evidence supports the official İddaa game-plan semantics surfaced through Nesine. It does not prove that Nesine's proprietary odds feed uses identical raw market labels, aliases or every special-market settlement; capture and verify those separately.
-- Oley's official public “about” page confirms the operator identity only; no official Oley football settlement document or exact feed label has yet been verified. Do not inherit Nesine/İddaa rules for Oley without evidence.
+- Oley's official public contract points to Spor Toto rules for offered games; see the later Oley-specific rule-source section. This does not verify exact Oley feed labels or proprietary settlement payloads.
 
 
 ## Oley official contract and rule-source boundary (checked 2026-12-04)
