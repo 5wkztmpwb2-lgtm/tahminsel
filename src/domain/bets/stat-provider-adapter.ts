@@ -15,8 +15,8 @@ export interface StatProviderMapping {
   authority: "official" | "secondary";
   verification: "verified" | "unverified";
   fields: {
-    firstHalf: string;
-    fullTime: string;
+    firstHalf: string | readonly string[];
+    fullTime: string | readonly string[];
   };
   evidence?: {
     sourceUrl: string;
@@ -55,6 +55,14 @@ function readNumericPath(payload: unknown, path: string): number | undefined {
     : undefined;
 }
 
+function readNumericPaths(payload: unknown, paths: string | readonly string[]): number | undefined {
+  const list = typeof paths === "string" ? [paths] : paths;
+  if (!Array.isArray(list) || list.length === 0) return undefined;
+  const values = list.map(path => readNumericPath(payload, path));
+  if (values.some(value => value === undefined)) return undefined;
+  return (values as number[]).reduce((sum, value) => sum + value, 0);
+}
+
 function validEvidence(mapping: StatProviderMapping): boolean {
   const evidence = mapping.evidence;
   if (!evidence || typeof evidence.sourceUrl !== "string" ||
@@ -83,7 +91,9 @@ export function normalizeStatProviderSnapshot(
       !["corners", "shots", "shots_on_target"].includes(mapping.metric) ||
       typeof mapping.definitionId !== "string" || !mapping.definitionId.trim() ||
       (mapping.authority !== "official" && mapping.authority !== "secondary") ||
-      !mapping.fields || !validPath(mapping.fields.firstHalf) || !validPath(mapping.fields.fullTime))
+      !mapping.fields ||
+      !(typeof mapping.fields.firstHalf === "string" ? validPath(mapping.fields.firstHalf) : Array.isArray(mapping.fields.firstHalf) && mapping.fields.firstHalf.length > 0 && mapping.fields.firstHalf.every(validPath)) ||
+      !(typeof mapping.fields.fullTime === "string" ? validPath(mapping.fields.fullTime) : Array.isArray(mapping.fields.fullTime) && mapping.fields.fullTime.length > 0 && mapping.fields.fullTime.every(validPath)))
     return { status: "blocked", cause: "invalid_mapping", reason: "Provider metric mapping is malformed" };
 
   if (mapping.verification !== "verified" || !validEvidence(mapping))
@@ -93,8 +103,8 @@ export function normalizeStatProviderSnapshot(
       reason: "Provider field mapping requires checked source documentation and a schema version"
     };
 
-  const firstHalf = readNumericPath(payload, mapping.fields.firstHalf);
-  const fullTime = readNumericPath(payload, mapping.fields.fullTime);
+  const firstHalf = readNumericPaths(payload, mapping.fields.firstHalf);
+  const fullTime = readNumericPaths(payload, mapping.fields.fullTime);
   if (firstHalf === undefined || fullTime === undefined || fullTime < firstHalf)
     return {
       status: "blocked",
