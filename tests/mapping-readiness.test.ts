@@ -54,7 +54,7 @@ describe("market mapping readiness audit", () => {
     const malformed = [{
       ...catalog[0],
       evidence: [null],
-      selections: [{ ...catalog[0].selections[0], evidence: null }],
+      selections: [{ ...catalog[0]!.selections[0]!, evidence: null }],
     }] as unknown as CanonicalMarket[];
     expect(() => buildMarketMappingReadiness(malformed, [], ["iddaa"])).not.toThrow();
     expect(buildMarketMappingReadiness(malformed, [], ["iddaa"])[0]).toMatchObject({
