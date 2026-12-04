@@ -81,10 +81,19 @@ describe("PostgreSQL BSD archive persistence", () => {
 
   it("creates an initial checkpoint when the database has none", async () => {
     const statements: string[] = [];
+    let selectCount = 0;
     const persistence = createPostgresBsdArchivePersistence({
       async query(sql) {
         statements.push(sql);
-        return sql.includes("SELECT") ? { rows: [] } : {};
+        if (sql.includes("SELECT")) {
+          selectCount += 1;
+          return selectCount === 1 ? { rows: [] } : { rows: [{
+            source_id: "bsd", league_id: 4, season_id: 2026,
+            expected_finished_count: 3, page_size: 2, next_offset: 0,
+            completed_pages: 0, processed_event_ids: [], status: "pending"
+          }] };
+        }
+        return {};
       }
     });
     const checkpoint = await loadOrCreateBsdArchiveCheckpoint(persistence, {
