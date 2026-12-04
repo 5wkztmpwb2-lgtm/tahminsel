@@ -23,6 +23,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"total-corners-over-under",family:"corners",labelTr:"Toplam Korner Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"first-half-corners-over-under",family:"corners",labelTr:"İlk Yarı Korner Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"total-cards-over-under",family:"cards",labelTr:"Toplam Kart Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
+ {id:"first-half-offsides-over-under",family:"offsides",labelTr:"İlk Yarı Ofsayt Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"total-offsides-over-under",family:"offsides",labelTr:"Toplam Ofsayt Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"total-shots-over-under",family:"shots",labelTr:"Toplam Şut Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"team-shots",family:"team_stats",labelTr:"Takım Toplam Şut (kaynak tanımı/çizgiler dinamik)",verification:"unverified",selections:[]},
