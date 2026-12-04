@@ -26,7 +26,8 @@ function isEligibleGoalObservation(
     observation.authority === "official" &&
     observation.completeness === "complete" &&
     Number.isInteger(observation.value) &&
-    observation.value >= 0;
+    observation.value >= 0 &&
+    observation.value <= 20;
 }
 
 function mean(values: readonly number[]): number | null {
