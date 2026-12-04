@@ -166,4 +166,26 @@ describe("canonical betting vocabulary",()=>{
   }
  });
 
+
+ it("attaches direct iddaa definitions to statistical markets without promoting unsupported lines",()=>{
+  const directlyDocumented=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","goalkeeper-saves","team-throw-ins","total-throw-ins","team-possession","referee-var-review-count-over-under","woodwork-count"];
+  for(const id of directlyDocumented){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
+   expect(market).toBeDefined();
+   expect(market?.verification).toBe("unverified");
+   expect(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("karsilasma-ozel-bahisleri"))).toBe(true);
+  }
+  const indexOnly=["team-goal-kicks","team-tackles","team-interceptions"];
+  for(const id of indexOnly){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
+   expect(market?.verification).toBe("unverified");
+   expect(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl==="https://www.iddaa.com/yardim/futbol")).toBe(true);
+  }
+  for(const id of ["first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-offsides-over-under","first-half-goalkeeper-saves","first-half-throw-ins","first-half-fouls-committed","first-half-team-possession"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
+   expect(market?.verification).toBe("unverified");
+   expect(market?.evidence?.some(e=>e.sourceUrl.includes("karsilasma-ozel-bahisleri"))).toBe(false);
+  }
+ });
+
 });
