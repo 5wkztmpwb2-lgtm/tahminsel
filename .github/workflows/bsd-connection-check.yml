@@ -1,4 +1,5 @@
 name: BSD API connection check
+# Push trigger enables a credential check after repository changes.
 on:
   push:
     branches: ["v2-clean-start"]
