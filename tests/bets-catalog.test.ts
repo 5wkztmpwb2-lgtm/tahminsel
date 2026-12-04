@@ -189,6 +189,15 @@ describe("canonical betting vocabulary",()=>{
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.selections).toEqual([]);
   }
  });
+ it("attaches official iddaa rulebook sections 19-22 to goal and clean-sheet markets without promoting them",()=>{
+  const ids=["both-halves-btts","home-team-first-half-goals","away-team-first-half-goals","home-team-second-half-goals","away-team-second-half-goals","home-team-total-goals","away-team-total-goals","home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","home-full_time-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score","away-full_time-clean-sheet"];
+  for(const id of ids){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl==="https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf")).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+ });
  it("does not fabricate +6 goals semantics or fixed market lines",()=>{
   const goalsRange=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-range");
   expect(goalsRange?.selections.map(x=>x.id)).toEqual(["0-1","2-3","4-5","6-plus"]);
