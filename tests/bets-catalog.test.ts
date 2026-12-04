@@ -21,6 +21,7 @@ describe("canonical betting vocabulary",()=>{
   expect(hasVerifiedCatalogEvidence(match,"iddaa")).toBe(false);
   expect(hasVerifiedCatalogEvidence(hft,"iddaa")).toBe(true);
   expect(hasVerifiedCatalogEvidence(hft,"bilyoner")).toBe(true);
+  expect(hasVerifiedCatalogEvidence(hft,"nesine")).toBe(true);
  });
  it("uses iddaa 0 as the displayed draw while retaining canonical X",()=>{
   const match=INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result");
