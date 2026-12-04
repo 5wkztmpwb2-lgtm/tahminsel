@@ -219,6 +219,7 @@ describe("PostgreSQL BSD archive persistence", () => {
           expected_finished_count: 5, page_size: 2, next_offset: 2,
           completed_pages: 1, status: "pending"
         }] };
+        if (sql.includes("FROM bsd_archive_checkpoint_events")) return { rows: [{ event_id: 77 }, { event_id: 78 }] };
         throw new Error("Unexpected query");
       }
     });
