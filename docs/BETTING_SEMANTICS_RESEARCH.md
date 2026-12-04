@@ -40,7 +40,7 @@ Research checked: 2026-12-04. This is a catalogue and rule research register, no
 - Player markets require per-market participation, starting-XI, time-window, extra-time, own-goal, and event-definition metadata.
 - Asian quarter lines are excluded from the user-required European line catalogue; never silently convert a quarter line to a half line.
 - Total goals range is a four-way market: 0–1, 2–3, 4–5, 6+. Six goals belongs to 6+; this is not an over-6.5 or over-6 selection. Source evidence: https://www.iddaa.com/yardim/futbol/detay/toplam-gol-sayisi-241 and Bilyoner football rules https://yardim.bilyoner.com/hc/tr/articles/14820679057937-Futbol-Bahisleri-Nelerdir.
-- The user-priority label “İlk Yarı Gol Var 1 & 2” remains unresolved until its exact operator display name, selection options and period/team scope are obtained. No prediction or mapping may use it yet.
+- The user supplied the definition for “İlk Yarı Gol Var 1 & 2”: it is modeled as the six-outcome first-half result + first-half BTTS market (1/X/2 × Var/Yok). The draw is canonicalized to X internally; source 0 is converted only in this result-market context. The duplicate unresolved placeholder was removed from the catalogue. Exact operator feed labels still require bookmaker-specific evidence before production mapping.
 - Source mapping is exact-match and bookmaker-scoped; no fuzzy aliases or cross-operator label leakage. Unverified labels fail closed.
 
 ## Unverified
