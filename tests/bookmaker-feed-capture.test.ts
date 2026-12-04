@@ -25,7 +25,7 @@ describe("raw bookmaker snapshot capture",()=>{
   expect(result.status).toBe("captured");
   if(result.status!=="captured")return;
   expect(result.accepted).toHaveLength(0);
-  expect(result.quarantined[0]).toMatchObject({rawSelectionName:"1",rawOdds:"suspended",reason:"Odds must be a finite decimal price greater than 1"});
+  expect(result.quarantined[0]).toMatchObject({rawSelectionName:"1",rawOdds:"suspended",reason:"Aggregator-normalized labels are not operator-native evidence"});
  });
  it("rejects malformed snapshot identity before processing selections",()=>{
   const result=captureBookmakerSnapshot({...snapshot,sourceEventId:" "},registry);
