@@ -17,6 +17,9 @@ export interface CanonicalMarket {
   linePolicy?: "european_half";
   /** Explicit operator settlement semantics; never inferred from a market label. */
   settlementPolicy?: "iddaa_card_count";
+  /** Dynamic operator choices (team/total thresholds, percentages or handicaps) are not fabricated as static outcomes. */
+  selectionModel?: "team_or_total_threshold" | "team_threshold" | "match_threshold" | "percentage_threshold";
+  thresholdPolicy?: "integer_at_least" | "percentage_point";
 }
 export interface SourceMarketLabel {
   bookmaker: Bookmaker; rawMarketName: string; rawSelectionName: string;
