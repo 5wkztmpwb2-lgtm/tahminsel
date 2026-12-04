@@ -191,6 +191,44 @@ describe("goals and result bot", () => {
     expect(result.forecasts.every((item) => item.status === "priced")).toBe(true);
   });
 
+  it("filters goal evidence to team goal metrics and the selection period", () => {
+    const selection = {
+      marketId: "first-half-goals-over-under", selectionId: "over:0.5",
+      marketLabelTr: "İlk yarı gol", selectionLabelTr: "Üst 0.5",
+      semanticVersion: "1", period: "first_half" as const,
+    };
+    const firstHalfGoal = {
+      ...baseInput.observations[0]!, metric: "team_goals_scored",
+      metricDefinitionId: "team-goals-first-half-v1", period: "first_half" as const,
+      evidenceId: "first-half-goal",
+    };
+    const fullTimeGoal = {
+      ...baseInput.observations[0]!, evidenceId: "full-time-goal",
+    };
+    const irrelevantCorners = {
+      ...baseInput.observations[0]!, metric: "corners",
+      metricDefinitionId: "corners-v1", evidenceId: "corners-evidence",
+    };
+    const predict = vi.fn((context: GoalResultModelContext) => {
+      expect(context.observations.map(item => item.evidenceId)).toEqual(["first-half-goal"]);
+      return {
+        probability: 0.55, confidence: "low" as const,
+        rationaleCodes: ["first_half_goal_history"],
+        evidenceIds: ["first-half-goal"],
+      };
+    });
+    const result = runGoalsAndResultBot({
+      ...baseInput,
+      selections: [selection],
+      observations: [firstHalfGoal, fullTimeGoal, irrelevantCorners],
+    }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+    expect(result.forecasts[0]).toMatchObject({ status: "priced", evidenceIds: ["first-half-goal"] });
+    expect(predict).toHaveBeenCalledTimes(1);
+  });
+
   it("ignores markets owned by other specialist bots", () => {
     const result = runGoalsAndResultBot(baseInput, {
       generatedAt: "2026-12-04T12:00:00.000Z",
