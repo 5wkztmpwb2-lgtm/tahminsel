@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import { ingestBsdArchivePage } from "../src/domain/bets/bsd-archive-ingest.js";
+import { createBsdArchiveCheckpoint } from "../src/domain/bets/bsd-archive-checkpoint.js";
+
+describe("BSD archive ingestion", () => {
+  it("fetches only available sections and commits events before the checkpoint", async () => {
+    const requests: string[] = [];
+    const writes: string[] = [];
+    const api = {
+      async get<T>(path: string) {
+        requests.push(path);
+        const values: Record<string, unknown> = {
+          "/events/?league_id=4&season_id=2026&status=finished&limit=1&offset=0": {
+            count: 1, results: [{ id: 77, status: "finished" }]
+          },
+          "/events/77/": { id: 77, status: "finished", has_play_by_play: true },
+          "/events/77/availability/": {
+            event_id: 77, status: "finished",
+            available: { stats: true, lineups: false, incidents: true, shotmap: true,
+              player_stats: true, odds: true, heatmaps: false },
+            stat_keys: ["corner_kicks"], odds_markets: ["1x2"]
+          },
+          "/events/77/stats/": { home: { total_shots: 4 }, shotmap: [{ id: "s1" }] },
+          "/events/77/incidents/": { incidents: [{ id: "i1" }] },
+          "/events/77/commentary/": { commentary: [{ id: "c1" }] },
+          "/events/77/player-stats/": { players: [{ player_id: 9 }] },
+          "/events/77/odds/": { markets: [{ market: "1x2" }] }
+        };
+        if (!(path in values)) throw new Error(`Unexpected request: ${path}`);
+        return { data: values[path] as T, rateLimit: null, rateLimitPolicy: null };
+      }
+    };
+    const checkpoint = createBsdArchiveCheckpoint({
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 1, pageSize: 2
+    });
+    const result = await ingestBsdArchivePage(checkpoint, api, {
+      async upsertEvent(record) {
+        writes.push(`event:${record.sourceEventId}`);
+        expect(record.presentSections).toContain("shotmap");
+        expect(record.presentSections).toContain("playerStats");
+        expect(record.presentSections).not.toContain("lineups");
+        expect(record.sections.shotmap).toEqual([{ id: "s1" }]);
+      },
+      async saveCheckpoint(next) { writes.push(`checkpoint:${next.nextOffset}`); }
+    }, { maxEvents: 1, maxApiRequests: 10, fetchedAt: "2026-12-04T02:00:00Z" });
+
+    expect(result.eventCount).toBe(1);
+    expect(result.apiRequests).toBe(8);
+    expect(result.checkpoint.status).toBe("complete");
+    expect(writes).toEqual(["event:77", "checkpoint:1"]);
+    expect(requests).not.toContain("/events/77/lineups/");
+    expect(requests).not.toContain("/events/77/heatmaps/");
+  });
+
+  it("does not persist a page when an available section cannot be fetched", async () => {
+    const checkpoint = createBsdArchiveCheckpoint({
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 1, pageSize: 1
+    });
+    let writes = 0;
+    const api = {
+      async get<T>(path: string) {
+        const values: Record<string, unknown> = {
+          "/events/?league_id=4&season_id=2026&status=finished&limit=1&offset=0": {
+            count: 1, results: [{ id: 77 }]
+          },
+          "/events/77/": { id: 77, status: "finished" },
+          "/events/77/availability/": {
+            event_id: 77, status: "finished", available: { stats: true }
+          }
+        };
+        if (!(path in values)) throw new Error("upstream section failed");
+        return { data: values[path] as T, rateLimit: null, rateLimitPolicy: null };
+      }
+    };
+    await expect(ingestBsdArchivePage(checkpoint, api, {
+      async upsertEvent() { writes++; },
+      async saveCheckpoint() { writes++; }
+    }, { maxEvents: 1, maxApiRequests: 10 })).rejects.toThrow("upstream section failed");
+    expect(writes).toBe(0);
+    expect(checkpoint.nextOffset).toBe(0);
+  });
+});
