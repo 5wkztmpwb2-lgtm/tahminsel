@@ -20,6 +20,21 @@ export function settleSecondHalfGoalsOverUnder(s:FootballScoreSnapshot,line:numb
  const secondHalfGoals=(s.fullTimeHome-s.halfTimeHome)+(s.fullTimeAway-s.halfTimeAway);
  return settleEuropeanOverUnder(secondHalfGoals,line,side);
 }
+export function settleFirstHalfResult(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ return {status:"settled",winningSelectionId:result(s.halfTimeHome,s.halfTimeAway)};
+}
+export function settleSecondHalfResult(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ return {status:"settled",winningSelectionId:result(s.fullTimeHome-s.halfTimeHome,s.fullTimeAway-s.halfTimeAway)};
+}
+export type DrawNoBetSettlementResult={status:"settled";winningSelectionId:"1"|"2"}|{status:"void";reason:string}|{status:"invalid";reason:string};
+/** Draw refunds the stake; only a home or away win settles a selection. */
+export function settleDrawNoBet(s:FootballScoreSnapshot):DrawNoBetSettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const outcome=result(s.fullTimeHome,s.fullTimeAway);
+ return outcome==="X"?{status:"void",reason:"Draw: stake refunded"}:{status:"settled",winningSelectionId:outcome};
+}
 export function settleMatchResult(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return {status:"settled",winningSelectionId:result(s.fullTimeHome,s.fullTimeAway)};
@@ -50,6 +65,30 @@ export function settleTeamGoalsAndMatchResult(s:FootballScoreSnapshot,team:"home
  return {status:"settled",winningSelectionId:`${goals}-${result(s.fullTimeHome,s.fullTimeAway)}`};
 }
 /** A clean-sheet win requires the selected team to win and concede zero goals. */
+export function settleHomeTeamWinsBothHalves(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const first=s.halfTimeHome>s.halfTimeAway;
+ const second=s.fullTimeHome-s.halfTimeHome>s.fullTimeAway-s.halfTimeAway;
+ return {status:"settled",winningSelectionId:first&&second?"yes":"no"};
+}
+export function settleAwayTeamWinsBothHalves(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const first=s.halfTimeAway>s.halfTimeHome;
+ const second=s.fullTimeAway-s.halfTimeAway>s.fullTimeHome-s.halfTimeHome;
+ return {status:"settled",winningSelectionId:first&&second?"yes":"no"};
+}
+export function settleHomeTeamWinsAtLeastOneHalf(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const first=s.halfTimeHome>s.halfTimeAway;
+ const second=s.fullTimeHome-s.halfTimeHome>s.fullTimeAway-s.halfTimeAway;
+ return {status:"settled",winningSelectionId:first||second?"yes":"no"};
+}
+export function settleAwayTeamWinsAtLeastOneHalf(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const first=s.halfTimeAway>s.halfTimeHome;
+ const second=s.fullTimeAway-s.halfTimeAway>s.fullTimeHome-s.halfTimeHome;
+ return {status:"settled",winningSelectionId:first||second?"yes":"no"};
+}
 export function settleTeamWinToNil(s:FootballScoreSnapshot,team:"home"|"away"):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
