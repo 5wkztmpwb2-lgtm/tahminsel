@@ -9,6 +9,7 @@ describe("exact bookmaker mapping registry",()=>{
  it("does not fuzzy-match labels",()=>expect(new BettingMappingRegistry([row],[market]).resolve("iddaa","Maç Sonuç","1").status).toBe("unknown"));
  it("keeps unverified rows out of production",()=>expect(new BettingMappingRegistry([{...row,verification:"unverified"}],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("unknown"));
  it("detects conflicting exact mappings",()=>{const other:SourceMarketLabel={...row,selectionId:"X"};expect(new BettingMappingRegistry([row,other],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("conflicted");});
+ it("detects conflicts even when raw labels differ only by whitespace",()=>{const other:SourceMarketLabel={...row,rawMarketName:"Maç   Sonucu",selectionId:"X"};expect(new BettingMappingRegistry([row,other],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("conflicted");});
 
  it("keeps every HFT outcome blocked until its canonical market and selection are verified",()=>{
   const hft:CanonicalMarket={
