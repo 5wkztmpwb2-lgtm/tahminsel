@@ -17,7 +17,7 @@ describe("team goals, full-time result, margin and win-to-nil",()=>{
  it("requires both a win and zero conceded goals for win-to-nil",()=>{
   expect(settleTeamWinToNil({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0},"home")).toEqual({status:"settled",winningSelectionId:"yes"});
   expect(settleTeamWinToNil({halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"home")).toEqual({status:"settled",winningSelectionId:"no"});
-  expect(settleTeamWinToNil({halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:2},"away")).toEqual({status:"settled",winningSelectionId:"no"});
+  expect(settleTeamWinToNil({halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:2},"away")).toEqual({status:"settled",winningSelectionId:"yes"});
  });
  it("rejects invalid scores and team identifiers",()=>{
   const score={halfTimeHome:2,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0};
@@ -34,7 +34,7 @@ describe("team goals, full-time result, margin and win-to-nil",()=>{
 describe("team half-goal pattern with full-time result",()=>{
  it("combines each team's half pattern with the canonical 1/X/2 match result",()=>{
   expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1},"home","scored")).toEqual({status:"settled",winningSelectionId:"yes-yes-1"});
-  expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:0,halfTimeAway:1,fullTimeHome:1,fullTimeAway:2},"away","scored")).toEqual({status:"settled",winningSelectionId:"no-yes-2"});
+  expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:0,halfTimeAway:1,fullTimeHome:1,fullTimeAway:2},"away","scored")).toEqual({status:"settled",winningSelectionId:"yes-yes-2"});
   expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:0},"home","conceded")).toEqual({status:"settled",winningSelectionId:"no-no-X"});
   expect(settleTeamHalfGoalsAndMatchResult({halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"home","conceded")).toEqual({status:"settled",winningSelectionId:"no-yes-X"});
  });
@@ -79,7 +79,7 @@ describe("score-based settlement outcomes",()=>{
   expect(settleFirstHalfGoalsOverUnder(invalid,0.5,"over").status).toBe("invalid");
   expect(settleSecondHalfGoalsOverUnder(invalid,0.5,"over").status).toBe("invalid");
  });
- it("settles first-half result plus BTTS",()=>expect(settleFirstHalfResultAndBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"1-yes"}));
+ it("settles first-half result plus BTTS",()=>expect(settleFirstHalfResultAndBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"X-yes"}));
  it("maps every first-half score with either side reaching three goals to Other",()=>{
   const scores=[
    {halfTimeHome:3,halfTimeAway:0,fullTimeHome:3,fullTimeAway:0},
@@ -127,14 +127,14 @@ describe("score-based settlement outcomes",()=>{
  it("settles first-half and second-half BTTS as four distinct outcomes",()=>{
   expect(settleFirstAndSecondHalfBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:2}).winningSelectionId).toBe("yes-yes");
   expect(settleFirstAndSecondHalfBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1}).winningSelectionId).toBe("yes-no");
-  expect(settleFirstAndSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1}).winningSelectionId).toBe("no-yes");
+  expect(settleFirstAndSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1}).winningSelectionId).toBe("no-no");
   expect(settleFirstAndSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0}).winningSelectionId).toBe("no-no");
  });
  it("cross-checks the four half-by-half BTTS combinations against both-halves BTTS",()=>{
   const cases=[
    [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:2},"yes-yes","yes"],
    [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1},"yes-no","no"],
-   [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"no-yes","no"],
+   [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"no-no","no"],
    [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0},"no-no","no"]
   ] as const;
   for(const [score,combined,bothHalves] of cases){
