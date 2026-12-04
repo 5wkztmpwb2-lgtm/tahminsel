@@ -51,7 +51,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   }
   const market = catalog.find((item) => item && item.id === mapping.marketId);
   if (!market || !Array.isArray(market.selections)) return { ready: false, reason: "Canonical market does not exist or is malformed" };
-  const selection = market.selections.find((item) => item && item.id === mapping.selectionId);
+  const selection = market.selections.find((item: CanonicalMarket["selections"][number]) => item && item.id === mapping.selectionId);
   if (!selection || !isEvidenceList(selection.evidence)) return { ready: false, reason: "Canonical selection does not exist or is malformed" };
   if (mapping.verification !== "verified" || market.verification !== "verified" || selection.verification !== "verified") {
     return { ready: false, reason: "Mapping, market, and selection must all be verified" };
