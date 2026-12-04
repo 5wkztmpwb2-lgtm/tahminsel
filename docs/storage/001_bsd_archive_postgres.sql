@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS bsd_archive_checkpoints (
 -- Persistence adapter contract:
 -- 1) Upsert each event by record_key (or source_id + source_event_id).
 -- 2) Only after every event upsert succeeds, upsert the checkpoint.
--- 3) Prefer one database transaction for the event batch + checkpoint.
--- 4) If the transaction is unavailable, idempotent event upserts make a retry safe;
+-- 3) The adapter uses the executor's transaction callback when one is supplied,
+--    committing the event batch and checkpoint atomically.
+-- 4) Without transaction support, idempotent event upserts make a retry safe;
 --    never advance the checkpoint before the event writes complete.
