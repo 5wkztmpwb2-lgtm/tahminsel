@@ -70,6 +70,7 @@ export function createPostgresBsdArchivePersistence(
 ): BsdArchivePersistence & {
   loadCheckpoint(leagueId: number, seasonId: number): Promise<BsdArchiveCheckpoint | null>;
   commitPage(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint): Promise<void>;
+  createCheckpointIfAbsent(checkpoint: BsdArchiveCheckpoint): Promise<BsdArchiveCheckpoint>;
 } {
   const upsertEvent = async (target: BsdPostgresExecutor, record: BsdArchivedEventRecord) => {
     await target.query(
@@ -148,6 +149,25 @@ export function createPostgresBsdArchivePersistence(
       await saveCheckpoint(executor, checkpoint);
     },
 
+    async createCheckpointIfAbsent(checkpoint) {
+      await executor.query(
+        `INSERT INTO bsd_archive_checkpoints (
+          source_id, league_id, season_id, expected_finished_count, page_size,
+          next_offset, completed_pages, processed_event_ids, status, updated_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, NOW())
+        ON CONFLICT (source_id, league_id, season_id) DO NOTHING`,
+        [
+          checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId,
+          checkpoint.expectedFinishedCount, checkpoint.pageSize, checkpoint.nextOffset,
+          checkpoint.completedPages, JSON.stringify(checkpoint.processedEventIds),
+          checkpoint.status
+        ]
+      );
+      const authoritative = await this.loadCheckpoint(checkpoint.leagueId, checkpoint.seasonId);
+      if (!authoritative) throw new Error("BSD archive checkpoint initialization did not create or find a row");
+      return authoritative;
+    },
+
     async commitPage(records, checkpoint) {
       const writePage = async (target: BsdPostgresExecutor) => {
         for (const record of records) await upsertEvent(target, record);
@@ -184,7 +204,13 @@ export async function loadOrCreateBsdArchiveCheckpoint(
     }
     return existing;
   }
-  const checkpoint = createBsdArchiveCheckpoint(input);
-  await persistence.saveCheckpoint(checkpoint);
-  return checkpoint;
+  const initial = createBsdArchiveCheckpoint(input);
+  const authoritative = await persistence.createCheckpointIfAbsent(initial);
+  if (authoritative.expectedFinishedCount !== input.expectedFinishedCount) {
+    throw new Error("BSD finished-match count changed; reconcile the archive before resuming");
+  }
+  if (input.pageSize !== undefined && authoritative.pageSize !== input.pageSize) {
+    throw new Error("Stored BSD checkpoint page size differs from the requested page size");
+  }
+  return authoritative;
 }
