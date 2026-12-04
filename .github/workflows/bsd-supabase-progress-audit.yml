@@ -1,0 +1,52 @@
+name: BSD Supabase archive progress audit
+on:
+  push:
+    branches:
+      - v2-clean-start
+    paths:
+      - .github/workflows/bsd-supabase-progress-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout v2-clean-start
+        uses: actions/checkout@v4
+        with:
+          ref: v2-clean-start
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install PostgreSQL client
+        run: npm install --no-save pg
+      - name: Audit archive progress without writing
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          import { Pool } from "pg";
+          const url = process.env.DATABASE_URL?.trim();
+          if (!url) throw new Error("DATABASE_URL secret missing.");
+          const ca = readFileSync("scripts/certs/supabase-prod-ca-2021.crt", "utf8");
+          const u = new URL(url);
+          for (const k of ["sslmode","sslrootcert","sslcert","sslkey"]) u.searchParams.delete(k);
+          const pool = new Pool({ connectionString:u.toString(), ssl:{ca,rejectUnauthorized:true}, max:1, connectionTimeoutMillis:15000 });
+          try {
+            const cp = await pool.query(`SELECT league_id, season_id, expected_finished_count, next_offset, completed_pages, status, updated_at FROM bsd_archive_checkpoints WHERE source_id='bsd' ORDER BY updated_at DESC LIMIT 10`);
+            const rows = [];
+            for (const x of cp.rows) {
+              const count = await pool.query(`SELECT COUNT(*)::int AS archived_count, COUNT(*) FILTER (WHERE match_status='finished')::int AS finished_count FROM bsd_archive_events WHERE source_id='bsd' AND league_id=$1 AND season_id=$2`, [x.league_id,x.season_id]);
+              rows.push({...x, ...count.rows[0]});
+            }
+            const report = {status:"success", readOnly:true, checkpoints:rows};
+            console.log(JSON.stringify(report,null,2));
+            await import("node:fs/promises").then(({appendFile})=>appendFile(process.env.GITHUB_STEP_SUMMARY,
+              ["## BSD archive progress (read-only)","", "| League | Season | Checkpoint | Expected | Archived | Finished | Status | Updated |","|---:|---:|---:|---:|---:|---:|---|---|",
+              ...rows.map(x=>`| ${x.league_id} | ${x.season_id} | ${x.next_offset} | ${x.expected_finished_count} | ${x.archived_count} | ${x.finished_count} | ${x.status} | ${x.updated_at} |`)].join("\n")+"\n"));
+          } finally { await pool.end(); }
+          NODE
