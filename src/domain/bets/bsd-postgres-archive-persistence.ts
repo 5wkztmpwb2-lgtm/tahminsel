@@ -1,4 +1,4 @@
-import type { BsdArchiveCheckpoint } from "./bsd-archive-checkpoint.js";
+import { createBsdArchiveCheckpoint, type BsdArchiveCheckpoint } from "./bsd-archive-checkpoint.js";
 import type { BsdArchivePersistence } from "./bsd-archive-store.js";
 import type { BsdArchivedEventRecord } from "./bsd-archive-record.js";
 
@@ -137,4 +137,34 @@ export function createPostgresBsdArchivePersistence(
       );
     }
   };
+}
+
+
+/**
+ * Loads an existing durable checkpoint or creates the initial one exactly once.
+ * A changed upstream finished-match count is rejected rather than silently
+ * resuming against a shifted pagination catalogue.
+ */
+export async function loadOrCreateBsdArchiveCheckpoint(
+  persistence: ReturnType<typeof createPostgresBsdArchivePersistence>,
+  input: {
+    leagueId: number;
+    seasonId: number;
+    expectedFinishedCount: number;
+    pageSize?: number;
+  }
+): Promise<BsdArchiveCheckpoint> {
+  const existing = await persistence.loadCheckpoint(input.leagueId, input.seasonId);
+  if (existing) {
+    if (existing.expectedFinishedCount !== input.expectedFinishedCount) {
+      throw new Error("BSD finished-match count changed; reconcile the archive before resuming");
+    }
+    if (input.pageSize !== undefined && existing.pageSize !== input.pageSize) {
+      throw new Error("Stored BSD checkpoint page size differs from the requested page size");
+    }
+    return existing;
+  }
+  const checkpoint = createBsdArchiveCheckpoint(input);
+  await persistence.saveCheckpoint(checkpoint);
+  return checkpoint;
 }
