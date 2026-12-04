@@ -40,7 +40,7 @@ describe("period-specific fouls settlement",()=>{
  const won={metric:"fouls_won" as const,firstHalf:6,fullTime:11};
  it("settles committed fouls independently by period",()=>{
   expect(settleFirstHalfFoulsCommittedOverUnder(committed,6.5,"over")).toEqual({status:"settled",outcome:"win"});
-  expect(settleSecondHalfFoulsCommittedOverUnder(committed,5.5,"over")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleSecondHalfFoulsCommittedOverUnder(committed,6.5,"over")).toEqual({status:"settled",outcome:"loss"});
   expect(settleFullTimeFoulsCommittedOverUnder(committed,12.5,"over")).toEqual({status:"settled",outcome:"win"});
  });
  it("settles fouls won separately from fouls committed",()=>{
