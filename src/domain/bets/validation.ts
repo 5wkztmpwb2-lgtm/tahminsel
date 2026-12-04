@@ -41,7 +41,8 @@ function isIsoTimestamp(value: string): boolean {
   calendar.setUTCFullYear(year, month - 1, day);
   calendar.setUTCHours(0, 0, 0, 0);
   if (calendar.getUTCFullYear() !== year || calendar.getUTCMonth() !== month - 1 || calendar.getUTCDate() !== day) return false;
-  if (zone !== "Z" && (Number(offsetHourText) > 23 || Number(offsetMinuteText) > 59)) return false;
+  if (zone !== "Z" && (Number(offsetHourText) > 14 || Number(offsetMinuteText) > 59 ||
+      (Number(offsetHourText) === 14 && Number(offsetMinuteText) !== 0))) return false;
   return Number.isFinite(Date.parse(value));
 }
 
