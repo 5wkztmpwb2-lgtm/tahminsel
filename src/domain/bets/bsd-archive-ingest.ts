@@ -178,7 +178,7 @@ export async function ingestBsdArchivePage(
         lineups: sections.lineups,
         incidents: sections.incidents,
         commentary: sections.commentary,
-        playerStats: sections.player_stats,
+        playerStats: sections.playerStats,
         shotmap: sections.shotmap,
         odds: sections.odds,
         heatmaps: sections.heatmaps
