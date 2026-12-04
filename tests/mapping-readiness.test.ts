@@ -91,6 +91,22 @@ describe("market mapping readiness audit", () => {
     expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
   });
 
+  it("does not report duplicate canonical market IDs as verified", () => {
+    const duplicate = [...catalog, { ...catalog[0]!, labelTr: "Duplicate market" }];
+    const report = buildMarketMappingReadiness(duplicate, [], ["iddaa"]);
+    expect(report).toHaveLength(2);
+    expect(report.every((item) => item.catalogVerified === false && item.status === "catalog_unverified")).toBe(true);
+  });
+
+  it("does not report duplicate canonical selection IDs as verified", () => {
+    const duplicate: CanonicalMarket[] = [{
+      ...catalog[0]!,
+      selections: [...catalog[0]!.selections, { ...catalog[0]!.selections[0]!, labelTr: "Duplicate selection" }],
+    }];
+    const report = buildMarketMappingReadiness(duplicate, [], ["iddaa"]);
+    expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
+  });
+
   it("reports absent operator mappings as missing", () => {
     const report = buildMarketMappingReadiness(catalog, [], ["iddaa"]);
     expect(report[0]).toMatchObject({
