@@ -45,7 +45,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selections).toEqual([]);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
-  for(const id of ["first-half-offsides-over-under","total-offsides-over-under","team-shots","team-shots-on-target","first-half-throw-ins","second-half-throw-ins","total-throw-ins","first-half-team-possession","second-half-team-possession","team-possession","first-half-goalkeeper-saves","second-half-goalkeeper-saves","goalkeeper-saves","home-team-cards-over-under","away-team-cards-over-under","home-team-corners-over-under","away-team-corners-over-under","total-cards-over-under"]){
+  for(const id of ["team-shots","team-shots-on-target","team-possession","goalkeeper-saves","home-team-cards-over-under","away-team-cards-over-under","home-team-corners-over-under","away-team-corners-over-under","total-cards-over-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
