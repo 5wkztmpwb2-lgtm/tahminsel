@@ -23,9 +23,14 @@
 - [ ] Do not release any mapping as production-verified until evidence-backed tests pass.
 
 ## Gate 2 — Data integrity
-- [ ] Source adapters and per-field provenance.
+- [x] Generic statistic provider adapter with source evidence and fail-closed unverified mappings.
+- [x] Team-side aggregation for count statistics with missing/null values blocked.
+- [ ] Verify BSD first-half raw field schema against an authenticated response before enabling candidate mappings.
+- [ ] Implement production provider adapters for BSD, SofaScore, Livesport and Maçkolik with separate metric definition IDs.
+- [ ] Source adapters and per-field provenance for all match, odds and player data.
 - [ ] Match identity resolution, duplicate detection and source conflict handling.
 - [ ] Odds/statistics completeness, freshness and plausibility checks.
+- [ ] Validate provider-specific shot and shots-on-target definitions; never merge non-equivalent metrics.
 - [ ] Completed-match archive lifecycle (retain all available match, stats and market data).
 
 ## Gate 3 — Expert engines
