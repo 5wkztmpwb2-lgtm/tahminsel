@@ -31,5 +31,18 @@ describe("score-based settlement outcomes",()=>{
   expect(settleFirstAndSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1}).winningSelectionId).toBe("no-yes");
   expect(settleFirstAndSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0}).winningSelectionId).toBe("no-no");
  });
+ it("cross-checks the four half-by-half BTTS combinations against both-halves BTTS",()=>{
+  const cases=[
+   [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:2},"yes-yes","yes"],
+   [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1},"yes-no","no"],
+   [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"no-yes","no"],
+   [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0},"no-no","no"]
+  ] as const;
+  for(const [score,combined,bothHalves] of cases){
+   expect(settleFirstAndSecondHalfBtts(score).winningSelectionId).toBe(combined);
+   expect(settleBothTeamsScoreInBothHalves(score).winningSelectionId).toBe(bothHalves);
+   expect(settleBothTeamsScoreInBothHalves(score).winningSelectionId).toBe(combined==="yes-yes"?"yes":"no");
+  }
+ });
  it("rejects inconsistent score snapshots",()=>expect(settleHalfTimeFullTime({halfTimeHome:2,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0}).status).toBe("invalid"));
 });
