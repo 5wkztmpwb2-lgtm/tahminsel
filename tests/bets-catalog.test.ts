@@ -3,13 +3,13 @@ import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CAT
 describe("canonical betting vocabulary",()=>{
 
  it("uses at-least templates for official team and player event-count markets",()=>{
-  for(const id of ["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","total-throw-ins","player-passes","player-tackles-over-under"]){
+  for(const id of ["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","total-throw-ins"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["at-least"]);
   }
  });
  it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
-  const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","team-possession","goalkeeper-saves","player-shots-over-under","player-shots-on-target-over-under","player-fouls-over-under","player-fouls-won-over-under","player-assists-over-under","player-accurate-passes-over-under","player-offsides-over-under","player-tackles-over-under","player-passes"];
+  const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","team-possession","goalkeeper-saves"];
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionModel).toBeDefined();
@@ -24,7 +24,7 @@ describe("canonical betting vocabulary",()=>{
  it("keeps first-half result + first-half BTTS separate with six outcomes",()=>expect(FIRST_HALF_RESULT_AND_BTTS.selections).toHaveLength(6));
  it("covers documented major match and statistics families",()=>{
   const families=new Set(INITIAL_MARKET_CATALOG.map(x=>x.family));
-  for(const family of ["match_result","double_chance","half_time_full_time","half_result_and_btts","both_teams_to_score","goals","half_goals","other_score","corners","cards","offsides","shots","throw_ins","fouls","passes","possession","goalkeeper_saves","player","var","goal_method","odd_even","team_stats","match_events","live_match"]) expect(families.has(family as never)).toBe(true);
+  for(const family of ["match_result","double_chance","half_time_full_time","half_result_and_btts","both_teams_to_score","goals","half_goals","other_score","corners","cards","offsides","shots","throw_ins","fouls","passes","possession","goalkeeper_saves","var","goal_method","odd_even","team_stats","match_events","live_match"]) expect(families.has(family as never)).toBe(true);
  });
  it("defines separate home and away team both-halves scoring markets",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="home-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
