@@ -18,6 +18,8 @@ const nesineFootballProgramEvidence = [{
 }];
 const verifiedNesineSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballProgramEvidence}));
 const overUnderSelections=()=>selections([["under","Alt"],["over","Üst"]]);
+const matchResultAndOverUnderSelections=()=>selections([["1-under","1 & Alt"],["X-under","0 & Alt"],["2-under","2 & Alt"],["1-over","1 & Üst"],["X-over","0 & Üst"],["2-over","2 & Üst"]]);
+const goalsOverUnderAndBttsSelections=()=>selections([["under-yes","Alt & Var"],["over-yes","Üst & Var"],["under-no","Alt & Yok"],["over-no","Üst & Yok"]]);
 const hftEvidence = [
  {bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-mac-sonucu-244",checkedAt:"2026-12-05T00:00:00Z",notes:"Resmî yardım sayfası dokuz İY/MS kombinasyonunu tek tek tanımlar."},
  {bookmaker:"bilyoner" as const,sourceUrl:"https://yardim.bilyoner.com/hc/tr/articles/22942299548049-%C4%B0lk-Yar%C4%B1-Ma%C3%A7-Sonucu",checkedAt:"2026-12-05T00:00:00Z",sourceVersion:"28 Şubat 2024",notes:"Resmî ve doğrudan İY/MS yardım sayfası dokuz kombinasyonun tamamını 0 beraberlik gösterimiyle tanımlar."},
@@ -146,7 +148,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"first-goal-team-and-period",family:"first_last_goal",labelTr:"İlk Golü Atan Takım ve Golün Atıldığı Yarı",verification:"unverified",selections:[]},
  {id:"last-goal-team-and-period",family:"first_last_goal",labelTr:"Son Golü Atan Takım ve Golün Atıldığı Yarı",verification:"unverified",selections:[]},
  {id:"handicap-match-result",family:"match_result",labelTr:"Handikaplı Maç Sonucu (kaynak handikapı ve seçenekleri dinamik)",verification:"unverified",selections:[]},
- {id:"match-result-and-total-goals",family:"goals",labelTr:"Maç Sonucu ve Toplam Gol Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
+ {id:"match-result-and-total-goals",family:"goals",labelTr:"Maç Sonucu ve Toplam Gol Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:matchResultAndOverUnderSelections()},
  {id:"second-half-result",family:"match_result",labelTr:"İkinci Yarı Sonucu",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1","1 (Ev Sahibi)"],["X","0 (Beraberlik)"],["2","2 (Deplasman)"]])},
  {id:"home-team-total-goals-over-under",family:"team_goals",labelTr:"Ev Sahibi Toplam Gol Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
  {id:"away-team-total-goals-over-under",family:"team_goals",labelTr:"Deplasman Toplam Gol Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
@@ -155,7 +157,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"first-half-double-chance",family:"double_chance",labelTr:"İlk Yarı Çifte Şans",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
  {id:"second-half-double-chance",family:"double_chance",labelTr:"İkinci Yarı Çifte Şans",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
  {id:"match-result-and-btts",family:"both_teams_to_score",labelTr:"Maç Sonucu ve Karşılıklı Gol",verification:"unverified",selections:[]},
- {id:"total-goals-over-under-and-btts",family:"goals",labelTr:"Toplam Gol Alt/Üst ve Karşılıklı Gol",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
+ {id:"total-goals-over-under-and-btts",family:"goals",labelTr:"Toplam Gol Alt/Üst ve Karşılıklı Gol",verification:"unverified",linePolicy:"european_half",selections:goalsOverUnderAndBttsSelections()},
  {id:"which-team-scores",family:"team_goals",labelTr:"Hangi Takım Gol Atar",verification:"unverified",selections:[]},
  {id:"most-goals-half",family:"goals",labelTr:"Hangi Yarıda Daha Çok Gol Olur",verification:"unverified",selections:[]},
  {id:"home-team-most-goals-half",family:"team_goals",labelTr:"Ev Sahibi Hangi Yarıda Daha Çok Gol Atar",verification:"unverified",selections:[]},
