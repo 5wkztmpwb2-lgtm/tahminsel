@@ -11,6 +11,14 @@ export type BsdArchiveSection =
   | "odds"
   | "heatmaps";
 
+export type BsdSectionFetchState = "fetched" | "unavailable" | "unknown" | "failed";
+
+export interface BsdSectionFetchStatus {
+  state: BsdSectionFetchState;
+  /** Stable machine-readable reason; never stores credentials or raw provider responses. */
+  reason?: string;
+}
+
 export interface BsdArchivedEventInput {
   eventId: number;
   leagueId?: number;
@@ -19,6 +27,7 @@ export interface BsdArchivedEventInput {
   event: Record<string, unknown>;
   coverage: BsdEventCoverageSnapshot;
   sections?: Partial<Record<Exclude<BsdArchiveSection, "event">, unknown>>;
+  sectionFetchStatus?: Partial<Record<Exclude<BsdArchiveSection, "event">, BsdSectionFetchStatus>>;
 }
 
 export interface BsdArchivedEventRecord {
@@ -33,6 +42,7 @@ export interface BsdArchivedEventRecord {
   coverage: BsdEventCoverageSnapshot;
   sections: Partial<Record<BsdArchiveSection, unknown>>;
   presentSections: BsdArchiveSection[];
+  sectionFetchStatus: Partial<Record<Exclude<BsdArchiveSection, "event">, BsdSectionFetchStatus>>;
 }
 
 /**
@@ -74,6 +84,7 @@ export function createBsdArchivedEventRecord(input: BsdArchivedEventInput): BsdA
     matchStatus: input.coverage.matchStatus,
     coverage: input.coverage,
     sections,
-    presentSections
+    presentSections,
+    sectionFetchStatus: { ...(input.sectionFetchStatus ?? {}) }
   };
 }
