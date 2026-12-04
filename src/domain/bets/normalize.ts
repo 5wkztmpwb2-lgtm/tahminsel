@@ -24,7 +24,7 @@ export function normalizeEuropeanHalfLine(raw:string|number):number|null {
 /** Extracts exactly one half-point line from a source market label such as "2,5 Gol Alt/Üst". */
 export function extractEuropeanHalfLineFromMarketLabel(raw:string):number|null {
  if(typeof raw!=="string" || raw.trim().length===0)return null;
- const matches=[...raw.matchAll(/(\\d+(?:[.,]\\d+)?)\\s*(?:(?:gol|korner|kart|şut|sut|faul|pas)\\s*)?alt\\s*\\/\\s*üst/giu)];
+ const matches=[...raw.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:(?:gol|korner|kart|şut|sut|faul|pas)\s*)?alt\s*\/\s*üst/giu)];
  if(matches.length!==1 || !matches[0]?.[1])return null;
  return normalizeEuropeanHalfLine(matches[0][1]);
 }
