@@ -43,8 +43,15 @@ const iddaaMatchResultAndTotalEvidence = [{bookmaker:"iddaa" as const,sourceUrl:
 const iddaaPlayerMarketEvidence = [{
  bookmaker:"iddaa" as const,
  sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/oyuncu-bahisleri-17034",
- checkedAt:"2026-12-05T00:00:00Z",
- notes:"Resmî oyuncu bahisleri açıklaması; oyuncu golü, ilk gol, her iki yarıda gol, hat-trick, gol+galibiyet, kafa/ceza sahası dışı/frikik golü, kart, asist, şut, isabetli şut, faul ve pas marketlerinin anlamını ve süre/oyuncu uygunluk kurallarını açıklar. Dinamik oyuncu seçenekleri ve çizgiler ayrıca doğrulanmadıkça üretim marketi olarak etkinleştirilmez."
+ checkedAt:"2026-12-05T02:34:00+03:00",
+ notes:"Resmî oyuncu bahisleri açıklaması; golcü, ilk/son gol, her iki yarıda gol, hat-trick, gol+galibiyet, kafa/ceza sahası dışı/frikik golü, kart, asist, şut, isabetli şut, faul, pas, top çalma, ofsayt ve kaleci kurtarışı marketlerinin anlamını, süre ve ilk 11 uygunluğunu tanımlar. İlk/son gol ve normal oyuncu golü 90 dakika+kayıp zaman; bazı özel gol marketleri ve maç önü oyuncu istatistikleri 90 dakika+uzatmalar; canlı istatistikler 90 dakika ile sınırlıdır. Oyuncu kurtarışı yardım sayfasında canlı bahis olarak tanımlıdır."
+}];
+const iddaaPlayerStatsRuleEvidence = [{
+ bookmaker:"iddaa" as const,
+ sourceUrl:"https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf",
+ checkedAt:"2026-12-05T02:34:00+03:00",
+ sourceVersion:"Sabit İhtimalli Bahis Oyun Kuralları, futbol oyuncu istatistikleri",
+ notes:"Resmî oyun kuralları oyuncu şut/kaleyi bulan şut/faul/asist/pas/isabetli pas/ofsayt/top çalma/kurtarış/kart ve benzeri istatistikler için bültende ilan edilen sayıya ulaşma, alt/üst limit veya aralık seçeneklerini tanımlar. Maç önü istatistikleri 90 dakika+uzatmalar; canlı istatistikler 90 dakika içindir. İlk 11'de başlamayan oyuncuya maç önü istatistik bahsi geçersizdir. Bu genel kural dinamik bülten çizgisini veya oyuncu bazlı mevcut seçeneği tek başına doğrulamaz."
 }];
 const binary=(id:string,labelTr:string)=>({id,labelTr,...u});
 const selections=(pairs:readonly (readonly [string,string])[])=>pairs.map(([id,labelTr])=>({id,labelTr,...u}));
@@ -275,15 +282,15 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"remaining-first-half-result",family:"live_match",labelTr:"İlk Yarı Kalanını Kim Kazanır",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
  {id:"next-goal-player",family:"player",labelTr:"Sıradaki Golü Atan Oyuncu",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
  {id:"anytime-goal-player",family:"player",labelTr:"Herhangi Bir Gol Atan Oyuncu",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
- {id:"player-shots-over-under",family:"player",labelTr:"Oyuncu Şut Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
- {id:"player-shots-on-target-over-under",family:"player",labelTr:"Oyuncu İsabetli Şut Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
- {id:"player-fouls-over-under",family:"player",labelTr:"Oyuncu Yaptığı Faul Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
- {id:"player-fouls-won-over-under",family:"player",labelTr:"Oyuncu Kazandığı Faul Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
- {id:"player-assists-over-under",family:"player",labelTr:"Oyuncu Asist Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
- {id:"player-accurate-passes-over-under",family:"player",labelTr:"Oyuncu İsabetli Pas Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
- {id:"player-saves-over-under",family:"player",labelTr:"Oyuncu Kaleci Kurtarışı Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
- {id:"player-offsides-over-under",family:"player",labelTr:"Oyuncu Ofsayt Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
- {id:"player-tackles-over-under",family:"player",labelTr:"Oyuncu Top Çalma Alt/Üst",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
+ {id:"player-shots-over-under",family:"player",labelTr:"Oyuncu Şut Alt/Üst (bülten çizgisi dinamik)",verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",evidence:[...iddaaPlayerMarketEvidence,...iddaaPlayerStatsRuleEvidence],selections:[]},
+ {id:"player-shots-on-target-over-under",family:"player",labelTr:"Oyuncu İsabetli Şut Alt/Üst (bülten çizgisi dinamik)",verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",evidence:[...iddaaPlayerMarketEvidence,...iddaaPlayerStatsRuleEvidence],selections:[]},
+ {id:"player-fouls-over-under",family:"player",labelTr:"Oyuncu Yaptığı Faul Alt/Üst (bülten çizgisi dinamik)",verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",evidence:[...iddaaPlayerMarketEvidence,...iddaaPlayerStatsRuleEvidence],selections:[]},
+ {id:"player-fouls-won-over-under",family:"player",labelTr:"Oyuncu Kazandığı Faul Alt/Üst (bülten çizgisi dinamik)",verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",evidence:[...iddaaPlayerMarketEvidence,...iddaaPlayerStatsRuleEvidence],selections:[]},
+ {id:"player-assists-over-under",family:"player",labelTr:"Oyuncu Asist Alt/Üst (bülten çizgisi dinamik)",verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",evidence:[...iddaaPlayerMarketEvidence,...iddaaPlayerStatsRuleEvidence],selections:[]},
+ {id:"player-accurate-passes-over-under",family:"player",labelTr:"Oyuncu İsabetli Pas Alt/Üst (bülten çizgisi dinamik)",verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",evidence:[...iddaaPlayerMarketEvidence,...iddaaPlayerStatsRuleEvidence],selections:[]},
+ {id:"player-saves-over-under",family:"player",labelTr:"Oyuncu Kaleci Kurtarışı Alt/Üst (kaynakta canlı bahis olarak tanımlı)",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-offsides-over-under",family:"player",labelTr:"Oyuncu Ofsayt Alt/Üst (bülten çizgisi dinamik)",verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",evidence:[...iddaaPlayerMarketEvidence,...iddaaPlayerStatsRuleEvidence],selections:[]},
+ {id:"player-tackles-over-under",family:"player",labelTr:"Oyuncu Top Çalma Alt/Üst (bülten çizgisi dinamik)",verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",evidence:[...iddaaPlayerMarketEvidence,...iddaaPlayerStatsRuleEvidence],selections:[]},
  {id:"second-half-goals-odd-even",family:"odd_even",labelTr:"İkinci Yarı Toplam Gol Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"home-team-goals-odd-even",family:"odd_even",labelTr:"Ev Sahibi Toplam Gol Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"away-team-goals-odd-even",family:"odd_even",labelTr:"Deplasman Toplam Gol Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
@@ -306,5 +313,5 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"player-fouls-committed",family:"player",labelTr:"Oyuncu Faul Yapar",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
  {id:"player-fouls-drawn",family:"player",labelTr:"Oyuncu Faul Alır",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
  {id:"player-offside",family:"player",labelTr:"Oyuncu Ofsayta Düşer",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
- {id:"player-passes",family:"player",labelTr:"Oyuncu Pas Sayısı",verification:"unverified",evidence:iddaaPlayerMarketEvidence,selections:[]},
+ {id:"player-passes",family:"player",labelTr:"Oyuncu Pas Sayısı (bülten çizgisi dinamik)",verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",evidence:[...iddaaPlayerMarketEvidence,...iddaaPlayerStatsRuleEvidence],selections:[]},
 ];
