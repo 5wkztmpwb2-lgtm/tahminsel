@@ -226,17 +226,6 @@ describe("canonical betting vocabulary",()=>{
  it("attaches official source evidence to additional market definitions without falsely verifying them",()=>{
   const evidenceByMarket:Record<string,string>={
    "second-half-goals-over-under":"iddaa-oyun-kurallari.pdf",
-   "first-half-offsides-over-under":"karsilasma-ozel-bahisleri-20393",
-   "first-half-shots-over-under":"karsilasma-ozel-bahisleri-20393",
-   "first-half-shots-on-target-over-under":"karsilasma-ozel-bahisleri-20393",
-   "first-half-throw-ins":"karsilasma-ozel-bahisleri-20393",
-   "second-half-throw-ins":"karsilasma-ozel-bahisleri-20393",
-   "first-half-fouls-committed":"karsilasma-ozel-bahisleri-20393",
-   "second-half-fouls-committed":"karsilasma-ozel-bahisleri-20393",
-   "first-half-team-possession":"karsilasma-ozel-bahisleri-20393",
-   "second-half-team-possession":"karsilasma-ozel-bahisleri-20393",
-   "first-half-goalkeeper-saves":"karsilasma-ozel-bahisleri-20393",
-   "second-half-goalkeeper-saves":"karsilasma-ozel-bahisleri-20393",
    "var-review":"karsilasma-ozel-bahisleri-20393",
    "most-cards-team":"iddaa-oyun-kurallari.pdf",
    "total-penalties-over-under":"iddaa-oyun-kurallari.pdf",
@@ -251,6 +240,15 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market).toBeDefined();
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
+   expect(market.verification).toBe("unverified");
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+ });
+
+ it("does not reuse full-match stat definitions as proof for half-specific markets",()=>{
+  for(const id of ["first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-team-possession","second-half-team-possession","first-half-goalkeeper-saves","second-half-goalkeeper-saves"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toBeDefined();
    expect(market.verification).toBe("unverified");
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
