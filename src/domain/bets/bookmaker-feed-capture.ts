@@ -151,7 +151,7 @@ export function captureBookmakerSnapshot(
         ? { status: "unknown" as const, reason: "Provider bookmaker key does not match the declared bookmaker" }
         : snapshot.labelProvenance === "aggregator_normalized"
           ? { status: "unknown" as const, reason: "Aggregator-normalized labels are not operator-native evidence" }
-          : registry.resolve(snapshot.bookmaker, market.name, selection.name);
+          : { status: "unknown" as const, reason: "Operator-native provenance cannot be asserted at the generic capture boundary" };
       const oddsDecimal = parseDecimalOdds(selection.odds);
       if (mapping.status !== "matched" || !mapping.marketId || !mapping.selectionId || oddsDecimal === undefined) {
         quarantined.push({
