@@ -40,12 +40,25 @@ CREATE TABLE IF NOT EXISTS bsd_archive_checkpoints (
   page_size INTEGER NOT NULL CHECK (page_size BETWEEN 1 AND 200),
   next_offset BIGINT NOT NULL DEFAULT 0 CHECK (next_offset >= 0),
   completed_pages INTEGER NOT NULL DEFAULT 0 CHECK (completed_pages >= 0),
-  processed_event_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
   status TEXT NOT NULL CHECK (status IN ('pending', 'complete')),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   PRIMARY KEY (source_id, league_id, season_id),
   CHECK (next_offset <= expected_finished_count)
 );
+CREATE TABLE IF NOT EXISTS bsd_archive_checkpoint_events (
+  source_id TEXT NOT NULL CHECK (source_id = 'bsd'),
+  league_id BIGINT NOT NULL CHECK (league_id > 0),
+  season_id BIGINT NOT NULL CHECK (season_id > 0),
+  event_id BIGINT NOT NULL CHECK (event_id > 0),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (source_id, league_id, season_id, event_id),
+  FOREIGN KEY (source_id, league_id, season_id)
+    REFERENCES bsd_archive_checkpoints (source_id, league_id, season_id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS bsd_archive_checkpoint_events_event_idx
+  ON bsd_archive_checkpoint_events (event_id);
 
 -- Persistence adapter contract:
 -- 1) Upsert each event by record_key (or source_id + source_event_id).
