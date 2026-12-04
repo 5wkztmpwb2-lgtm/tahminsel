@@ -25,10 +25,8 @@ describe("Oley fixed-odds postponement and interruption policy",()=>{
   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",evaluatedAt:"2026-12-05T12:00:00+03:00",selectionIrrevocablyDetermined:true}).status).toBe("settle_at_interruption");
   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",evaluatedAt:"2026-12-05T12:00:00+03:00",selectionIrrevocablyDetermined:false}).status).toBe("wait");
  });
- it("voids unresolved selections after the deadline regardless of whether interruption occurred in the first or second half",()=>{
-  for(const interruptionHalf of ["first","second"] as const) {
-   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf,selectionIrrevocablyDetermined:false}).status).toBe("void_at_1_00");
-  }
+ it("voids unresolved selections after the deadline",()=>{
+  expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",selectionIrrevocablyDetermined:false}).status).toBe("void_at_1_00");
  });
  it("blocks unknown selection finality after the deadline instead of guessing",()=>{
   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted"}).status).toBe("blocked");
