@@ -178,7 +178,7 @@ export type CatalogAuditIssueCode =
   | "invalid_market_identity" | "duplicate_market_id" | "invalid_market_verification"
   | "verified_market_missing_evidence" | "verified_market_missing_selections"
   | "duplicate_selection_id" | "invalid_selection_identity" | "invalid_selection_verification"
-  | "verified_selection_missing_evidence" | "invalid_line_policy" | "invalid_settlement_policy" | "invalid_official_evidence";
+  | "verified_selection_missing_evidence" | "invalid_line_policy" | "invalid_settlement_policy" | "invalid_selection_model" | "invalid_threshold_policy" | "dynamic_market_has_static_selections" | "dynamic_market_missing_threshold_policy" | "invalid_official_evidence";
 
 export interface CatalogAuditIssue {
   code: CatalogAuditIssueCode;
@@ -215,6 +215,21 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if ((counts.get(marketId) ?? 0) > 1) issues.push({ code: "duplicate_market_id", marketId, message: "Canonical market ID is duplicated" });
     if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
       issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
+    }
+    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold"];
+    if (market.selectionModel !== undefined && !dynamicSelectionModels.includes(market.selectionModel)) {
+      issues.push({ code: "invalid_selection_model", marketId, message: "Dynamic selection model is unsupported" });
+    }
+    if (market.thresholdPolicy !== undefined && !["integer_at_least", "percentage_point"].includes(market.thresholdPolicy)) {
+      issues.push({ code: "invalid_threshold_policy", marketId, message: "Threshold policy is unsupported" });
+    }
+    if (market.selectionModel !== undefined) {
+      if (Array.isArray(market.selections) && market.selections.length > 0) {
+        issues.push({ code: "dynamic_market_has_static_selections", marketId, message: "Dynamic threshold market cannot invent a static selection list" });
+      }
+      if (market.thresholdPolicy === undefined) {
+        issues.push({ code: "dynamic_market_missing_threshold_policy", marketId, message: "Dynamic threshold market requires an explicit threshold policy" });
+      }
     }
     if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {
       issues.push({ code: "invalid_settlement_policy", marketId, message: "Market settlement policy is unsupported" });
