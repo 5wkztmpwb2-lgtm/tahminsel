@@ -144,12 +144,22 @@ export function runGoalsAndResultBot(
       continue;
     }
 
-    const prediction = model.predict({
-      match: input.match,
-      observations: eligibleObservations,
-      marketId: selection.marketId,
-      selectionId: selection.selectionId,
-    });
+    let prediction: GoalResultModelPrediction | null;
+    try {
+      prediction = model.predict({
+        match: input.match,
+        observations: eligibleObservations,
+        marketId: selection.marketId,
+        selectionId: selection.selectionId,
+      });
+    } catch {
+      forecasts.push(blockedForecast(
+        selection.marketId,
+        selection.selectionId,
+        "model_execution_failed",
+      ));
+      continue;
+    }
 
     if (prediction === null) {
       forecasts.push(insufficientForecast(
