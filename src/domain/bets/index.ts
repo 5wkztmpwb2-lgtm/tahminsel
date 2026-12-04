@@ -7,3 +7,5 @@ export * from "./numeric-settlement.js";
 export * from "./mapping-registry.js";
 export * from "./goal-event-reconciliation.js";
 export * from "./verified-goal-settlement.js";
+export * from "./stat-count-reconciliation.js";
+export * from "./verified-stat-settlement.js";
