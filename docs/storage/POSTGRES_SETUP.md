@@ -20,6 +20,7 @@ The archive adapter is provider-neutral. Use a managed PostgreSQL service or a s
 - Verify event rows and the checkpoint after commit, then simulate a failed page and confirm the checkpoint does not advance.
 - Confirm the worker resumes from the stored checkpoint.
 - Check provider rate limits and storage growth before increasing the event budget.
+- Checkpoint event IDs are stored in a normalized per-season ledger table, not a growing JSONB array. Each page inserts its IDs and advances the offset in the same transaction.
 
 ## Current boundary
 
