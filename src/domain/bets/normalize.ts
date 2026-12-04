@@ -33,8 +33,8 @@ export function extractEuropeanHalfLineFromMarketLabel(raw:string):number|null {
 export function normalizeOverUnderSelection(raw:string):"under"|"over"|null {
  if(typeof raw!=="string" || raw.trim().length===0)return null;
  const key=raw.trim().toLocaleLowerCase("tr-TR");
- if(key==="alt" || key==="under")return "under";
- if(key==="üst" || key==="ust" || key==="over")return "over";
+ if(key==="alt" || key==="altı" || key==="under")return "under";
+ if(key==="üst" || key==="üstü" || key==="ust" || key==="ustu" || key==="over")return "over";
  return null;
 }
 /** Canonical match-result parser. Both feed tokens 0 and X resolve to the same draw ID; production authorization remains registry-gated. */
