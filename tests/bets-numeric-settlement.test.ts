@@ -36,8 +36,8 @@ describe("total goals range",()=>{
  it("rejects invalid score values",()=>expect(settleTotalGoalsRange(-1,2).status).toBe("invalid"));
 });
 describe("period-specific shots and shots-on-target settlement",()=>{
- const totalShots={firstHalf:8,fullTime:15};
- const shotsOnTarget={firstHalf:3,fullTime:6};
+ const totalShots={metric:"shots" as const,firstHalf:8,fullTime:15};
+ const shotsOnTarget={metric:"shots_on_target" as const,firstHalf:3,fullTime:6};
  it("settles total shots independently for each period",()=>{
   expect(settleFirstHalfShotsOverUnder(totalShots,7.5,"over")).toEqual({status:"settled",outcome:"win"});
   expect(settleSecondHalfShotsOverUnder(totalShots,6.5,"over")).toEqual({status:"settled",outcome:"win"});
@@ -50,9 +50,9 @@ describe("period-specific shots and shots-on-target settlement",()=>{
   expect(settleFullTimeShotsOnTargetOverUnder(shotsOnTarget,5.5,"over")).toEqual({status:"settled",outcome:"win"});
  });
  it("rejects invalid or inconsistent shot snapshots",()=>{
-  expect(settleFirstHalfShotsOverUnder({firstHalf:-1,fullTime:4},0.5,"over").status).toBe("invalid");
-  expect(settleSecondHalfShotsOverUnder({firstHalf:4.5,fullTime:8},0.5,"over").status).toBe("invalid");
-  expect(settleFullTimeShotsOnTargetOverUnder({firstHalf:7,fullTime:6},0.5,"over").status).toBe("invalid");
+  expect(settleFirstHalfShotsOverUnder({metric:"shots" as const,firstHalf:-1,fullTime:4},0.5,"over").status).toBe("invalid");
+  expect(settleSecondHalfShotsOverUnder({metric:"shots" as const,firstHalf:4.5,fullTime:8},0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeShotsOnTargetOverUnder({metric:"shots_on_target" as const,firstHalf:7,fullTime:6},0.5,"over").status).toBe("invalid");
  });
 });
 
