@@ -23,6 +23,23 @@ describe("score-based settlement outcomes",()=>{
   expect(settleSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0}).winningSelectionId).toBe("no");
  });
  it("settles first-half result plus BTTS",()=>expect(settleFirstHalfResultAndBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"1-yes"}));
+ it("maps every first-half score with either side reaching three goals to Other",()=>{
+  const scores=[
+   {halfTimeHome:3,halfTimeAway:0,fullTimeHome:3,fullTimeAway:0},
+   {halfTimeHome:3,halfTimeAway:1,fullTimeHome:3,fullTimeAway:1},
+   {halfTimeHome:0,halfTimeAway:3,fullTimeHome:0,fullTimeAway:3},
+   {halfTimeHome:1,halfTimeAway:3,fullTimeHome:1,fullTimeAway:3},
+   {halfTimeHome:4,halfTimeAway:2,fullTimeHome:4,fullTimeAway:2}
+  ];
+  for(const score of scores) expect(settleFirstHalfExactOrOther(score,new Set(["0-0","1-0","0-1","2-0","0-2","1-1","2-1","1-2","2-2"])).winningSelectionId).toBe("other");
+ });
+ it("keeps listed scores below three and maps unlisted low scores to Other",()=>{
+  const listed={halfTimeHome:2,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1};
+  const unlisted={halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:0};
+  const options=new Set(["0-0","1-0","0-1","2-0","0-2","1-1","2-1","1-2","2-2"]);
+  expect(settleFirstHalfExactOrOther(listed,options).winningSelectionId).toBe("2-1");
+  expect(settleFirstHalfExactOrOther(unlisted,new Set(["1-0","0-1"])).winningSelectionId).toBe("other");
+ });
  it("returns Other for unlisted first-half score",()=>expect(settleFirstHalfExactOrOther({halfTimeHome:2,halfTimeAway:2,fullTimeHome:2,fullTimeAway:2},new Set(["0-0","1-0","0-1"]))).toEqual({status:"settled",winningSelectionId:"other"}));
  it("settles each team's own both-halves scoring independently",()=>{
   const homeOnly={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0};
