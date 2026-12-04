@@ -73,13 +73,17 @@ function eventIdsFrom(result: unknown): number[] {
  * after a partial page commit safely overwrites the same BSD source/event keys.
  */
 export function createPostgresBsdArchivePersistence(
-  executor: BsdPostgresExecutor
+  executor: BsdPostgresExecutor,
+  repairLockEnabled = true
 ): BsdArchivePersistence & {
   loadCheckpoint(leagueId: number, seasonId: number): Promise<BsdArchiveCheckpoint | null>;
   commitPage(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint, expectedCheckpoint: BsdArchiveCheckpoint): Promise<void>;
   createCheckpointIfAbsent(checkpoint: BsdArchiveCheckpoint): Promise<BsdArchiveCheckpoint>;
   listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
-  runRepairExclusive<T>(work: () => Promise<T>): Promise<T>;
+  runRepairExclusive?<T>(work: (lockedPersistence: {
+    listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
+    upsertEvent(record: BsdArchivedEventRecord): Promise<void>;
+  }) => Promise<T>): Promise<T>;
   createCoverageAndIntegrityReport(leagueId: number, seasonId: number): Promise<BsdArchiveDatabaseReport>;
 } {
   const upsertEvent = async (target: BsdPostgresExecutor, record: BsdArchivedEventRecord) => {
@@ -130,14 +134,7 @@ export function createPostgresBsdArchivePersistence(
     );
   };
 
-  return {
-    async runRepairExclusive<T>(work: () => Promise<T>): Promise<T> {
-      if (!executor.withAdvisoryLock) {
-        throw new Error("BSD archive repair requires a session advisory-lock capable PostgreSQL executor");
-      }
-      return executor.withAdvisoryLock(1112757330, work);
-    },
-
+  const persistence = {
     async loadCheckpoint(leagueId, seasonId) {
       if (!Number.isSafeInteger(leagueId) || leagueId <= 0 ||
           !Number.isSafeInteger(seasonId) || seasonId <= 0) {
@@ -414,6 +411,22 @@ export function createPostgresBsdArchivePersistence(
       await executor.transaction(writePage);
     }
   };
+
+  if (repairLockEnabled) {
+    persistence.runRepairExclusive = async <T>(work: (lockedPersistence: {
+      listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
+      upsertEvent(record: BsdArchivedEventRecord): Promise<void>;
+    }) => Promise<T>): Promise<T> => {
+      if (!executor.withAdvisoryLock) {
+        throw new Error("BSD archive repair requires a session advisory-lock capable PostgreSQL executor");
+      }
+      return executor.withAdvisoryLock(1112757330, lockedExecutor => {
+        const lockedPersistence = createPostgresBsdArchivePersistence(lockedExecutor, false);
+        return work(lockedPersistence);
+      });
+    };
+  }
+  return persistence;
 }
 
 
