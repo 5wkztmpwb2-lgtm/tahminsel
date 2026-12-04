@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {BettingMappingRegistry} from "../src/domain/bets/index.js";
+import {BettingMappingRegistry,INITIAL_MARKET_CATALOG} from "../src/domain/bets/index.js";
 import type {CanonicalMarket,SourceMarketLabel} from "../src/domain/bets/index.js";
 const ev={bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol",checkedAt:"2026-12-04T00:00:00Z"};
 const market:CanonicalMarket={id:"match-result",family:"match_result",labelTr:"Maç Sonucu",verification:"verified",evidence:[ev],selections:[{id:"1",labelTr:"Ev Sahibi",verification:"verified",evidence:[ev]}]};
@@ -11,6 +11,21 @@ describe("exact bookmaker mapping registry",()=>{
  it("detects conflicting exact mappings",()=>{const other:SourceMarketLabel={...row,selectionId:"X"};expect(new BettingMappingRegistry([row,other],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("conflicted");});
  it("detects conflicts even when raw labels differ only by whitespace",()=>{const other:SourceMarketLabel={...row,rawMarketName:"Maç   Sonucu",selectionId:"X"};expect(new BettingMappingRegistry([row,other],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("conflicted");});
 
+ it("requires an explicit European half line for dynamic Alt/Üst markets",()=>{
+  const dynamic=INITIAL_MARKET_CATALOG.find(item=>item.id==="total-goals-over-under")!;
+  const nesineEvidence={bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-05T00:00:00Z"};
+  const rows:SourceMarketLabel[]=["under","over"].map(selectionId=>({bookmaker:"nesine",rawMarketName:"Toplam Gol Alt/Üst",rawSelectionName:selectionId==="under"?"Alt":"Üst",marketId:"total-goals-over-under",selectionId,verification:"verified",evidence:[nesineEvidence]}));
+  const registry=new BettingMappingRegistry(rows,[dynamic]);
+  expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt").status).toBe("unknown");
+  expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",0.5)).toEqual({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:0.5});
+  expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Üst",2.5)).toEqual({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:2.5});
+  expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",1.75).status).toBe("unknown");
+  expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",2).status).toBe("unknown");
+ });
+ it("rejects line values on markets without an explicit dynamic-line policy",()=>{
+  const registry=new BettingMappingRegistry([row], [market]);
+  expect(registry.resolve("iddaa","Maç Sonucu","1",1.5).status).toBe("unknown");
+ });
  it("keeps every HFT outcome blocked until its canonical market and selection are verified",()=>{
   const hft:CanonicalMarket={
    id:"half-time-full-time",family:"half_time_full_time",labelTr:"İlk Yarı / Maç Sonucu",verification:"unverified",
