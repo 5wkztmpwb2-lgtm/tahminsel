@@ -8,7 +8,8 @@ export type BsdArchiveSection =
   | "commentary"
   | "playerStats"
   | "shotmap"
-  | "odds";
+  | "odds"
+  | "heatmaps";
 
 export interface BsdArchivedEventInput {
   eventId: number;
