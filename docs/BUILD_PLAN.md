@@ -36,6 +36,7 @@
 - [x] Bounded BSD archive ingestion worker: finished-event pages, availability-gated sections, provenance envelopes and checkpoint-last commits.
 - [x] Per-invocation hard API request budget reserves the worst-case endpoint count; no request is sent beyond the cap.
 - [x] Parse BSD RateLimit remaining-request metadata and stop archive ingestion/pagination before another call when the server reports zero daily quota.
+- [x] Add PostgreSQL-backed shared quota reservations and provider-header reconciliation across workers.
 - [x] Failed page/section requests leave the archive checkpoint unchanged; reruns resume from the same offset without blind automatic retries.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
@@ -44,7 +45,8 @@
 - [x] Checkpoint processed-event IDs use a normalized unique-key ledger instead of a growing JSONB array; restart validates ledger count against the committed offset.
 - [x] Structural node-postgres Pool adapter with client checkout, BEGIN/COMMIT/ROLLBACK and guaranteed release.
 - [x] Provider-neutral PostgreSQL setup runbook and rollback-safe SQL smoke test prepared.
-- [ ] Provision PostgreSQL, configure DATABASE_URL securely, apply the schema and execute the live insert/read/rollback cycle.
+- [ ] Provision PostgreSQL, configure DATABASE_URL securely, apply archive and quota schemas, and execute the live insert/read/rollback cycle.
+- [ ] Configure the provider-defined quota-window key and bootstrap the first remaining-quota observation before parallel workers start.
 - [ ] Source adapters and per-field provenance for all match, odds and player data.
 - [x] Stable BSD source-event upsert key; cross-provider match identity resolution and source conflict handling remain pending.
 - [ ] Odds/statistics completeness, freshness and plausibility checks.
