@@ -3,3 +3,4 @@ export * from "./catalog.js";
 export * from "./normalize.js";
 export * from "./settlement.js";
 export * from "./validation.js";
+export * from "./numeric-settlement.js";
