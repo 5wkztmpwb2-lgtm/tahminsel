@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -132,4 +132,26 @@ describe("operator-configured card points",()=>{
   {id:"a",type:"yellow",period:"first_half",isPlayingParticipant:false,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
   {id:"b",type:"yellow",period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:true}
  ],{yellow:1,directRed:2,secondYellowRed:3})).toBe(0));
+});
+
+
+describe("period-specific pass settlement",()=>{
+ const attempted={metric:"passes_attempted" as const,firstHalf:100,fullTime:220};
+ const completed={metric:"passes_completed" as const,firstHalf:82,fullTime:185};
+ const failed={metric:"passes_failed" as const,firstHalf:18,fullTime:35};
+ it("settles attempted, completed and failed passes separately by period",()=>{
+  expect(settlePassesOverUnder(attempted,"first_half",99.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settlePassesOverUnder(completed,"second_half",102.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settlePassesOverUnder(failed,"full_time",34.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settlePassesOverUnder(failed,"second_half",17.5,"over")).toEqual({status:"settled",outcome:"loss"});
+ });
+ it("checks completed plus failed equals attempted in each period",()=>{
+  expect(arePassCountsConsistent(attempted,completed,failed)).toBe(true);
+  expect(arePassCountsConsistent(attempted,completed,{...failed,fullTime:34})).toBe(false);
+  expect(arePassCountsConsistent(attempted,failed,completed)).toBe(false);
+ });
+ it("rejects invalid pass counts",()=>{
+  expect(settlePassesOverUnder({...attempted,firstHalf:-1},"first_half",0.5,"over").status).toBe("invalid");
+  expect(settlePassesOverUnder({...completed,fullTime:80},"full_time",0.5,"over").status).toBe("invalid");
+ });
 });
