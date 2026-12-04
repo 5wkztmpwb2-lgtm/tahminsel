@@ -69,7 +69,7 @@ export function createPostgresBsdArchivePersistence(
   executor: BsdPostgresExecutor
 ): BsdArchivePersistence & {
   loadCheckpoint(leagueId: number, seasonId: number): Promise<BsdArchiveCheckpoint | null>;
-  commitPage(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint): Promise<void>;
+  commitPage(records: BsdArchivedEventRecord[], checkpoint: BsdArchiveCheckpoint, expectedCheckpoint: BsdArchiveCheckpoint): Promise<void>;
   createCheckpointIfAbsent(checkpoint: BsdArchiveCheckpoint): Promise<BsdArchiveCheckpoint>;
 } {
   const upsertEvent = async (target: BsdPostgresExecutor, record: BsdArchivedEventRecord) => {
@@ -168,10 +168,39 @@ export function createPostgresBsdArchivePersistence(
       return authoritative;
     },
 
-    async commitPage(records, checkpoint) {
+    async commitPage(records, checkpoint, expectedCheckpoint) {
       const writePage = async (target: BsdPostgresExecutor) => {
         for (const record of records) await upsertEvent(target, record);
-        await saveCheckpoint(target, checkpoint);
+        const result = await target.query(
+          `UPDATE bsd_archive_checkpoints SET
+            expected_finished_count = $1,
+            page_size = $2,
+            next_offset = $3,
+            completed_pages = $4,
+            processed_event_ids = $5::jsonb,
+            status = $6,
+            updated_at = NOW()
+          WHERE source_id = $7 AND league_id = $8 AND season_id = $9
+            AND expected_finished_count = $10 AND page_size = $11
+            AND next_offset = $12 AND completed_pages = $13
+            AND processed_event_ids = $14::jsonb`,
+          [
+            checkpoint.expectedFinishedCount, checkpoint.pageSize, checkpoint.nextOffset,
+            checkpoint.completedPages, JSON.stringify(checkpoint.processedEventIds),
+            checkpoint.status, checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId,
+            expectedCheckpoint.expectedFinishedCount, expectedCheckpoint.pageSize,
+            expectedCheckpoint.nextOffset, expectedCheckpoint.completedPages,
+            JSON.stringify(expectedCheckpoint.processedEventIds)
+          ]
+        );
+        const affected = result && typeof result === "object" && "rowCount" in result
+          ? Number((result as { rowCount: unknown }).rowCount)
+          : result && typeof result === "object" && "rows" in result && Array.isArray((result as { rows: unknown }).rows)
+            ? (result as { rows: unknown[] }).rows.length
+            : Number.NaN;
+        if (affected !== 1) {
+          throw new Error("BSD archive checkpoint conflict: another worker advanced this league-season page");
+        }
       };
       if (executor.transaction) await executor.transaction(writePage);
       else await writePage(executor);
