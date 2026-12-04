@@ -18,6 +18,7 @@ export type VerifiedStatSettlement =
       reason: string;
       cause: "unknown" | "conflicted" | "invalid";
       sourceIds?: string[];
+      outcome?: never;
     };
 
 /** Statistical markets can settle only from an accepted, metric-scoped source reconciliation. */
