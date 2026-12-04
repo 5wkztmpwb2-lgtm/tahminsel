@@ -19,3 +19,4 @@ export * from "./bsd-commentary-adapter.js";
 export * from "./bsd-incidents-adapter.js";
 export * from "./bsd-archive-scan.js";
 export * from "./bsd-league-catalog.js";
+export * from "./bsd-data-coverage.js";
