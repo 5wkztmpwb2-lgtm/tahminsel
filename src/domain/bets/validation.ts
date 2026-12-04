@@ -135,7 +135,6 @@ export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[])
     mapping.bookmaker,
     mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "),
     mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " "),
-    mapping.line === undefined ? "*" : String(mapping.line),
   ].join("::");
   const destinations = new Map<string, Set<string>>();
   for (const mapping of validMappings) {
