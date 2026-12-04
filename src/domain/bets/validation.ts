@@ -18,7 +18,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   if (evidence.some((item) => {
     try {
       const url = new URL(item.sourceUrl);
-      return !["https:", "http:"].includes(url.protocol) || !item.checkedAt;
+      return !["https:", "http:"].includes(url.protocol) || !Number.isFinite(Date.parse(item.checkedAt)) || item.bookmaker !== mapping.bookmaker;
     } catch { return true; }
   })) return { ready: false, reason: "Evidence URL or checked-at timestamp is invalid" };
   return { ready: true };
@@ -28,8 +28,8 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
 export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[]): SourceMarketLabel[] {
   const destinations = new Map<string, Set<string>>();
   for (const mapping of mappings) {
-    const key = [mapping.bookmaker, mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR"),
-      mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR")].join("::");
+    const key = [mapping.bookmaker, mapping.rawMarketName.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " "),
+      mapping.rawSelectionName.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " ")].join("::");
     const destination = `${mapping.marketId}::${mapping.selectionId}`;
     const set = destinations.get(key) ?? new Set<string>();
     set.add(destination);
