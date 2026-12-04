@@ -21,6 +21,7 @@
 - [x] Record Nesine-hosted official İddaa rulebook semantics for normal-time/half-result scopes, BTTS own-goal inclusion and corner counting; raw feed labels remain unverified.
 - [x] Correct Misli BTTS own-goal treatment from its official rulebook: own goals count for team-level BTTS; player-scorer exclusions are a separate market rule.
 - [ ] Verify every market's raw feed labels separately for Nesine, İddaa, Bilyoner, Oley and Misli.
+- [x] Add a provider-neutral raw bookmaker snapshot capture boundary that preserves source event, timestamp, payload version, raw labels and odds; only exact verified mappings enter accepted output and all unknown/conflicted labels are quarantined.
 - [ ] Add exact operator-specific settlement evidence and void rules.
 - [ ] Add tests for cards, corners, offsides, shots, player participation, own goals, extra time, postponement and abandoned matches.
 - [ ] Do not release any mapping as production-verified until evidence-backed tests pass.
