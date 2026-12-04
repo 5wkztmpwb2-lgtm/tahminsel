@@ -104,4 +104,6 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"away-team-win-to-nil",family:"team_goals",labelTr:"Deplasman Gol Yemeden Kazanır",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
  {id:"first-goal-team",family:"first_last_goal",labelTr:"İlk Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]},
  {id:"last-goal-team",family:"first_last_goal",labelTr:"Son Golü Atan Takım (Ev Sahibi / Deplasman / Gol Yok)",verification:"unverified",selections:[]}
+ ,{id:"first-goal-team-and-period",family:"first_last_goal",labelTr:"İlk Golü Atan Takım ve Golün Atıldığı Yarı",verification:"unverified",selections:[]}
+ ,{id:"last-goal-team-and-period",family:"first_last_goal",labelTr:"Son Golü Atan Takım ve Golün Atıldığı Yarı",verification:"unverified",selections:[]}
 ];
