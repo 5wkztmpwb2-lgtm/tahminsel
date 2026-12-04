@@ -69,9 +69,9 @@
 - [ ] Completed-match archive lifecycle (retain all available match, stats and market data).
 
 ## Gate 3 — Expert engines
-- [ ] Goals and match-result engine.
-- [ ] Match-statistics engine.
-- [ ] Player-performance engine.
+- [x] Experimental goals and match-result baseline: independent Poisson for match result, BTTS and European half-goal totals; requires at least five distinct official prior matches per team/metric, rejects conflicting same-match history, and remains blocked from production because calibration is experimental.
+- [ ] Match-statistics prediction model and market/metric-specific validation.
+- [ ] Player-performance prediction model with participation and event-period validation.
 
 ## Gate 4 — Central decision and coupons
 - [x] Add the central cross-engine consistency gate: validates each bot envelope, match identity, meaning-verified selection, bot market ownership and provenance; duplicate/invalid bot outputs are rejected. Focused tests and TypeScript checks passed in run `47417032193`.\n- [ ] Calibrated probabilities and out-of-sample market-specific validation.
