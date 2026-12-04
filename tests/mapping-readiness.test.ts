@@ -77,6 +77,24 @@ describe("market mapping readiness audit", () => {
     });
   });
 
+  it("surfaces source-label conflicts even when canonical semantics are unverified", () => {
+    const unverified = catalog.map((market) => ({
+      ...market,
+      verification: "unverified" as const,
+      selections: market.selections.map((selection) => ({
+        ...selection, verification: "unverified" as const, evidence: [],
+      })),
+    }));
+    const report = buildMarketMappingReadiness(unverified, [
+      row("1", "1"), row("1", "X"),
+    ], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "conflicted",
+      catalogVerified: false,
+      conflictCount: 2,
+    });
+  });
+
   it("keeps the entire market blocked when canonical semantics are unverified", () => {
     const unverified = catalog.map((market) => ({
       ...market,
