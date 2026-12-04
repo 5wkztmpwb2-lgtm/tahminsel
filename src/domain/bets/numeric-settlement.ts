@@ -32,6 +32,26 @@ export function settleSecondHalfCornersOverUnder(s:CornerCountSnapshot,line:numb
  return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
 }
 
+export interface OffsideCountSnapshot {firstHalf:number;fullTime:number}
+function validOffsideSnapshot(s:OffsideCountSnapshot):boolean {
+ return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+}
+/** Full-time offside markets use the complete match count. */
+export function settleFullTimeOffsidesOverUnder(s:OffsideCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(!validOffsideSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent offside-count snapshot"};
+ return settleEuropeanOverUnder(s.fullTime,line,side);
+}
+/** First-half offside markets use only the first-half count. */
+export function settleFirstHalfOffsidesOverUnder(s:OffsideCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(!validOffsideSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent offside-count snapshot"};
+ return settleEuropeanOverUnder(s.firstHalf,line,side);
+}
+/** Second-half offsides are the full-time count minus the first-half count. */
+export function settleSecondHalfOffsidesOverUnder(s:OffsideCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(!validOffsideSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent offside-count snapshot"};
+ return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
+}
+
 export type CardEventType="yellow"|"direct_red"|"second_yellow_red";
 export type CardPeriod="first_half"|"second_half";
 export type CardMarketPeriod=CardPeriod|"full_time";
