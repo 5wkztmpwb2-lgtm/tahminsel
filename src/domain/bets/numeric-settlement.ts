@@ -70,6 +70,37 @@ export function settleSecondHalfShotsOnTargetOverUnder(s:ShotsOnTargetCountSnaps
  return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
 }
 
+export interface FoulsCommittedSnapshot {metric:"fouls_committed";firstHalf:number;fullTime:number}
+export interface FoulsWonSnapshot {metric:"fouls_won";firstHalf:number;fullTime:number}
+function validFoulSnapshot(s:{firstHalf:number;fullTime:number}):boolean {
+ return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+}
+/** Fouls committed and fouls won are distinct statistics and use separate inputs. */
+export function settleFullTimeFoulsCommittedOverUnder(s:FoulsCommittedSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(s.metric!=="fouls_committed"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-committed snapshot"};
+ return settleEuropeanOverUnder(s.fullTime,line,side);
+}
+export function settleFirstHalfFoulsCommittedOverUnder(s:FoulsCommittedSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(s.metric!=="fouls_committed"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-committed snapshot"};
+ return settleEuropeanOverUnder(s.firstHalf,line,side);
+}
+export function settleSecondHalfFoulsCommittedOverUnder(s:FoulsCommittedSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(s.metric!=="fouls_committed"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-committed snapshot"};
+ return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
+}
+export function settleFullTimeFoulsWonOverUnder(s:FoulsWonSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(s.metric!=="fouls_won"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-won snapshot"};
+ return settleEuropeanOverUnder(s.fullTime,line,side);
+}
+export function settleFirstHalfFoulsWonOverUnder(s:FoulsWonSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(s.metric!=="fouls_won"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-won snapshot"};
+ return settleEuropeanOverUnder(s.firstHalf,line,side);
+}
+export function settleSecondHalfFoulsWonOverUnder(s:FoulsWonSnapshot,line:number,side:OverUnderSide):BinarySettlement {
+ if(s.metric!=="fouls_won"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-won snapshot"};
+ return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
+}
+
 export interface OffsideCountSnapshot {firstHalf:number;fullTime:number}
 function validOffsideSnapshot(s:OffsideCountSnapshot):boolean {
  return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
