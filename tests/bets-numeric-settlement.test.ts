@@ -1,10 +1,27 @@
 import {describe,expect,it} from "vitest";
-import {calculateCardPoints,settleEuropeanOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
+import {calculateCardPoints,settleEuropeanOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter, integer, negative lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,2,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,-0.5,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
  it("handles first-half and second-half totals as independent inputs",()=>{expect(settleEuropeanOverUnder(1,0.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(0,0.5,"under")).toEqual({status:"settled",outcome:"win"});});
 });
+
+describe("period-specific corner over/under settlement",()=>{
+ const s={firstHalf:4,fullTime:7};
+ it("keeps first-half, second-half and full-time corner counts separate",()=>{
+  expect(settleFirstHalfCornersOverUnder(s,3.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfCornersOverUnder(s,2.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfCornersOverUnder(s,3.5,"over")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleFullTimeCornersOverUnder(s,6.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFullTimeCornersOverUnder(s,7.5,"under")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects negative, fractional or inconsistent corner counts",()=>{
+  expect(settleFirstHalfCornersOverUnder({firstHalf:-1,fullTime:2},0.5,"over").status).toBe("invalid");
+  expect(settleSecondHalfCornersOverUnder({firstHalf:2.5,fullTime:4},0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeCornersOverUnder({firstHalf:5,fullTime:4},0.5,"over").status).toBe("invalid");
+ });
+});
+
 describe("total goals range",()=>{
  it.each([[0,0,"0-1"],[0,1,"0-1"],[1,1,"2-3"],[2,1,"2-3"],[3,2,"4-5"],[3,3,"6-plus"],[4,3,"6-plus"]] as const)("maps %i-%i to %s", (home,away,expected)=>expect(settleTotalGoalsRange(home,away)).toEqual({status:"settled",winningSelectionId:expected}));
  it.each([[0,2,"2-3"],[0,3,"2-3"],[2,2,"4-5"],[1,4,"4-5"],[0,6,"6-plus"],[5,1,"6-plus"]] as const)("checks exact range boundary %i-%i => %s",(home,away,expected)=>{
