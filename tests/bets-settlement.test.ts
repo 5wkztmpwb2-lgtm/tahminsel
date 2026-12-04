@@ -17,9 +17,10 @@ describe("score-based settlement outcomes",()=>{
   const s={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
   expect(settleFullTimeBtts(s)).toEqual({status:"settled",winningSelectionId:"yes"});
   expect(settleFirstHalfBtts(s)).toEqual({status:"settled",winningSelectionId:"no"});
-  expect(settleSecondHalfBtts(s)).toEqual({status:"settled",winningSelectionId:"no"});
+  expect(settleSecondHalfBtts(s)).toEqual({status:"settled",winningSelectionId:"yes"});
   const secondHalfBoth={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
-  expect(settleSecondHalfBtts(secondHalfBoth).winningSelectionId).toBe("no");
+  expect(settleSecondHalfBtts(secondHalfBoth).winningSelectionId).toBe("yes");
+  expect(settleSecondHalfBtts({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0}).winningSelectionId).toBe("no");
  });
  it("settles first-half result plus BTTS",()=>expect(settleFirstHalfResultAndBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"1-yes"}));
  it("returns Other for unlisted first-half score",()=>expect(settleFirstHalfExactOrOther({halfTimeHome:2,halfTimeAway:2,fullTimeHome:2,fullTimeAway:2},new Set(["0-0","1-0","0-1"]))).toEqual({status:"settled",winningSelectionId:"other"}));
