@@ -10,102 +10,146 @@ jobs:
   discovery:
     runs-on: ubuntu-latest
     steps:
-      - name: Discover league catalogue and sample seasons
+      - name: Discover BSD leagues and available season metadata
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
         run: |
           node --input-type=module <<'NODE'
-          const token = process.env.BSD_API_KEY?.trim();
-          if (!token) {
-            console.error("BSD_API_KEY secret is missing or empty.");
-            process.exit(1);
-          }
+          import { writeFile, appendFile } from "node:fs/promises";
 
-          const base = "https://sports.bzzoiro.com/api/v2/";
+          const token = process.env.BSD_API_KEY?.trim();
+          if (!token) throw new Error("BSD_API_KEY secret is missing or empty.");
+
+          const base = new URL("https://sports.bzzoiro.com/api/v2/");
           const headers = { Authorization: `Token ${token}`, Accept: "application/json" };
 
           async function get(path) {
-          const url = new URL(path, base);
-            if (url.origin !== new URL(base).origin || !url.pathname.startsWith("/api/v2/")) {
+            const url = new URL(path.replace(/^\\//, ""), base);
+            if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) {
               throw new Error("Refusing an out-of-scope BSD URL.");
             }
             const response = await fetch(url, { method: "GET", headers });
+            const body = await response.json().catch(() => null);
             if (!response.ok) {
-              throw new Error(`BSD request failed: HTTP ${response.status} for ${url.pathname}`);
+              const error = new Error(`HTTP ${response.status} for ${url.pathname}`);
+              error.status = response.status;
+              error.body = body;
+              throw error;
             }
-            return response.json();
+            return body;
           }
 
-          const catalogue = await get("/api/v2/leagues/?limit=200&offset=0");
-          if (!catalogue || !Number.isSafeInteger(catalogue.count) || !Array.isArray(catalogue.results)) {
-            throw new Error("Unexpected BSD league catalogue response shape.");
+          const allLeagues = [];
+          let offset = 0;
+          const pageSize = 200;
+          let reportedCount = null;
+          for (let page = 0; page < 10; page += 1) {
+            const payload = await get(`leagues/?limit=${pageSize}&offset=${offset}`);
+            if (!payload || !Number.isSafeInteger(payload.count) || !Array.isArray(payload.results)) {
+              throw new Error("Unexpected BSD league catalogue response shape.");
+            }
+            reportedCount = payload.count;
+            allLeagues.push(...payload.results);
+            if (payload.results.length < pageSize || allLeagues.length >= reportedCount) break;
+            offset += payload.results.length;
+            await new Promise((resolve) => setTimeout(resolve, 350));
           }
 
-          const leagues = catalogue.results.map((item) => ({
+          const leagues = allLeagues.map((item) => ({
             id: Number(item.id),
-            name: typeof item.name === "string" ? item.name : null
+            name: typeof item.name === "string" ? item.name : null,
+            country: typeof item.country === "string" ? item.country : null
           })).filter((item) => Number.isSafeInteger(item.id) && item.id > 0);
 
-          if (leagues.length === 0) throw new Error("No valid league IDs were returned by BSD.");
+          if (!leagues.length) throw new Error("BSD returned no valid league IDs.");
 
-          const samples = [];
-          for (const league of leagues.slice(0, 5)) {
-            await new Promise((resolve) => setTimeout(resolve, 500));
-            const seasonsPayload = await get(`/api/v2/leagues/${league.id}/seasons/`);
-            const seasons = Array.isArray(seasonsPayload)
-              ? seasonsPayload
-              : Array.isArray(seasonsPayload?.results) ? seasonsPayload.results
-              : Array.isArray(seasonsPayload?.seasons) ? seasonsPayload.seasons : null;
-            if (!seasons) {
-              const shape = seasonsPayload && typeof seasonsPayload === "object" ? Object.keys(seasonsPayload).join(",") : typeof seasonsPayload;
-              throw new Error(`Unexpected seasons response shape for league ${league.id}; top-level shape: ${shape}.`);
+          const seasonResults = [];
+          for (const league of leagues) {
+            try {
+              await new Promise((resolve) => setTimeout(resolve, 400));
+              const payload = await get(`leagues/${league.id}/seasons/`);
+              let seasons;
+              let responseMode;
+              if (Array.isArray(payload)) {
+                seasons = payload;
+                responseMode = "array";
+              } else if (Array.isArray(payload?.results)) {
+                seasons = payload.results;
+                responseMode = "results";
+              } else if (Array.isArray(payload?.seasons)) {
+                seasons = payload.seasons;
+                responseMode = "seasons";
+              } else if (payload && Number.isSafeInteger(Number(payload.id))) {
+                seasons = [payload];
+                responseMode = "single-season-object";
+              } else {
+                const shape = payload && typeof payload === "object" ? Object.keys(payload).join(",") : typeof payload;
+                seasonResults.push({ ...league, status: "unknown-shape", response_keys: shape, seasons: [] });
+                continue;
+              }
+
+              seasonResults.push({
+                ...league,
+                status: "ok",
+                response_mode: responseMode,
+                season_count: seasons.length,
+                seasons: seasons.map((season) => ({
+                  id: Number(season.id),
+                  name: typeof season.name === "string" ? season.name : null,
+                  year: season.year ?? null,
+                  start_date: season.start_date ?? null,
+                  end_date: season.end_date ?? null,
+                  is_current: typeof season.is_current === "boolean" ? season.is_current : null
+                })).filter((season) => Number.isSafeInteger(season.id) && season.id > 0)
+              });
+            } catch (error) {
+              seasonResults.push({
+                ...league,
+                status: error.status === 404 ? "no-season-data" : "request-error",
+                http_status: error.status ?? null,
+                seasons: []
+              });
             }
-            }
-            samples.push({
-              league_id: league.id,
-              league_name: league.name,
-              season_count: seasons.length,
-              seasons: seasons.map((season) => ({
-                id: Number(season.id),
-                name: typeof season.name === "string" ? season.name : null
-              })).filter((season) => Number.isSafeInteger(season.id) && season.id > 0)
-            });
           }
 
           const summary = {
             source: "BSD Football API v2",
-            league_count_reported: catalogue.count,
-            league_records_received: catalogue.results.length,
-            valid_league_ids: leagues.length,
-            sample_seasons_checked: samples.length,
-            samples
+            league_count_reported: reportedCount,
+            league_records_received: allLeagues.length,
+            valid_league_count: leagues.length,
+            league_pages_read: Math.ceil(allLeagues.length / pageSize) || 1,
+            season_endpoints_checked: seasonResults.length,
+            successful_league_season_responses: seasonResults.filter((x) => x.status === "ok").length,
+            leagues_without_season_data: seasonResults.filter((x) => x.status === "no-season-data").length,
+            season_response_errors: seasonResults.filter((x) => x.status === "request-error" || x.status === "unknown-shape").length,
+            total_season_records: seasonResults.reduce((sum, x) => sum + x.seasons.length, 0),
+            leagues: seasonResults
           };
 
-          await import("node:fs/promises").then(({ writeFile }) =>
-            writeFile("bsd-catalog-discovery.json", JSON.stringify(summary, null, 2))
-          );
-
+          await writeFile("bsd-catalog-discovery.json", JSON.stringify(summary, null, 2));
           const lines = [
-            "## BSD catalogue discovery",
+            "## BSD league and season discovery",
             "",
-            `- Leagues reported by API: **${catalogue.count}**`,
-            `- League records received in first page: **${catalogue.results.length}**`,
-            `- Valid league IDs: **${leagues.length}**`,
-            `- Season endpoints checked: **${samples.length}**`,
+            `- Leagues reported by API: **${reportedCount}**`,
+            `- League records received: **${allLeagues.length}**`,
+            `- Valid leagues checked: **${leagues.length}**`,
+            `- Season endpoints checked: **${seasonResults.length}**`,
+            `- Successful season responses: **${summary.successful_league_season_responses}**`,
+            `- No season data (404): **${summary.leagues_without_season_data}**`,
+            `- Errors / unknown shapes: **${summary.season_response_errors}**`,
+            `- Season records received: **${summary.total_season_records}**`,
             "",
-            "| League ID | League | Seasons found |",
-            "|---:|---|---:|",
-            ...samples.map((s) => `| ${s.league_id} | ${s.league_name ?? "Name not supplied"} | ${s.season_count} |`),
+            "| League ID | Country | League | Status | Seasons |",
+            "|---:|---|---|---|---:|",
+            ...seasonResults.map((x) => `| ${x.id} | ${x.country ?? "—"} | ${x.name ?? "—"} | ${x.status} | ${x.seasons.length} |`),
             "",
-            "Only catalogue metadata was requested; no match archive was downloaded.",
-            "API credentials and raw response bodies were not printed."
+            "This is catalogue discovery only; historical match data has not been downloaded.",
+            "Credentials and raw response bodies are not printed."
           ];
-          await import("node:fs/promises").then(({ appendFile }) =>
-            appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n")
-          );
-          console.log("BSD league catalogue and sample season discovery succeeded.");
+          await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\\n") + "\\n");
+          console.log("BSD league and season metadata discovery completed.");
           NODE
-      - name: Save discovery summary
+      - name: Save discovery report
         uses: actions/upload-artifact@v4
         with:
           name: bsd-catalog-discovery
