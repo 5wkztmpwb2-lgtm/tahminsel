@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
+import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter, integer, negative lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,2,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,-0.5,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
@@ -35,6 +35,26 @@ describe("total goals range",()=>{
  });
  it("rejects invalid score values",()=>expect(settleTotalGoalsRange(-1,2).status).toBe("invalid"));
 });
+describe("period-specific fouls settlement",()=>{
+ const committed={metric:"fouls_committed" as const,firstHalf:7,fullTime:13};
+ const won={metric:"fouls_won" as const,firstHalf:6,fullTime:11};
+ it("settles committed fouls independently by period",()=>{
+  expect(settleFirstHalfFoulsCommittedOverUnder(committed,6.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfFoulsCommittedOverUnder(committed,5.5,"over")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleFullTimeFoulsCommittedOverUnder(committed,12.5,"over")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("settles fouls won separately from fouls committed",()=>{
+  expect(settleFirstHalfFoulsWonOverUnder(won,5.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleSecondHalfFoulsWonOverUnder(won,4.5,"over")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFullTimeFoulsWonOverUnder(won,10.5,"over")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects invalid counts and cross-metric inputs",()=>{
+  expect(settleFirstHalfFoulsCommittedOverUnder({metric:"fouls_committed",firstHalf:-1,fullTime:4},0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeFoulsCommittedOverUnder(won,0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeFoulsWonOverUnder(committed,0.5,"over").status).toBe("invalid");
+ });
+});
+
 describe("period-specific shots and shots-on-target settlement",()=>{
  const totalShots={metric:"shots" as const,firstHalf:8,fullTime:15};
  const shotsOnTarget={metric:"shots_on_target" as const,firstHalf:3,fullTime:6};
