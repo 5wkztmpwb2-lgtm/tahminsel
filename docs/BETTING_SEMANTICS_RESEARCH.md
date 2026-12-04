@@ -38,7 +38,9 @@ Research checked: 2026-12-04. This is a catalogue and rule research register, no
 - Shots, shots on target, goalkeeper saves, offsides, fouls, passes, throw-ins and possession are separate statistical event families.
 - Player markets require per-market participation, starting-XI, time-window, extra-time, own-goal, and event-definition metadata.
 - Asian quarter lines are excluded from the user-required European line catalogue; never silently convert a quarter line to a half line.
-- The +6 goals label must not be inferred: store exact operator selection text and formal threshold after source verification.
+- Total goals range is a four-way market: 0–1, 2–3, 4–5, 6+. Six goals belongs to 6+; this is not an over-6.5 or over-6 selection. Source evidence: https://www.iddaa.com/yardim/futbol/detay/toplam-gol-sayisi-241 and Bilyoner football rules https://yardim.bilyoner.com/hc/tr/articles/14820679057937-Futbol-Bahisleri-Nelerdir.
+- The user-priority label “İlk Yarı Gol Var 1 & 2” remains unresolved until its exact operator display name, selection options and period/team scope are obtained. No prediction or mapping may use it yet.
+- Source mapping is exact-match and bookmaker-scoped; no fuzzy aliases or cross-operator label leakage. Unverified labels fail closed.
 
 ## Unverified
 - Oley and Misli official rules/market help pages.
