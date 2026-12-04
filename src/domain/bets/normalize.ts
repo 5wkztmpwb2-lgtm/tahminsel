@@ -4,13 +4,14 @@ const HFT: Record<string,string> = {
  "X/1":"X-1","X/X":"X-X","X/2":"X-2",
  "2/1":"2-1","2/X":"2-X","2/2":"2-2"
 };
-const BILYONER_HFT_ZERO: Record<string,string> = {
+const ZERO_DRAW_HFT: Record<string,string> = {
  "1/0":"1-X","0/1":"X-1","0/0":"X-X","0/2":"X-2","2/0":"2-X"
 };
-/** Syntactic HFT parser: 0 and X both represent a draw. Production acceptance remains source-specific via BettingMappingRegistry. */
+/** Syntactic HFT parser. Zero-draw aliases are enabled only for operators whose official rules publish 0 for a draw. */
 export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  const key=raw.trim().toUpperCase().replace(/\s+/g,"");
- const selectionId=bookmaker==="bilyoner"?(HFT[key]??BILYONER_HFT_ZERO[key]):HFT[key];
+ const supportsZeroDraw=bookmaker==="iddaa"||bookmaker==="bilyoner";
+ const selectionId=HFT[key]??(supportsZeroDraw?ZERO_DRAW_HFT[key]:undefined);
  return selectionId?{status:"matched",marketId:"half-time-full-time",selectionId}:{status:"unknown",reason:"Unrecognized HFT selection for "+bookmaker+": "+raw};
 }
 export function normalizeBinaryYesNo(raw:string):"yes"|"no"|null {
