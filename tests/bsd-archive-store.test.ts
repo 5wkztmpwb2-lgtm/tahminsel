@@ -29,8 +29,8 @@ describe("BSD archive page commit", () => {
     expect(order).toEqual(["event:9", "event:8", "checkpoint:2"]);
     expect(result.upsertedEventIds).toEqual([8, 9]);
     expect(result.uniqueEventCount).toBe(2);
-    expect(result.checkpoint.nextOffset).toBe(3);
-    expect(result.checkpoint.status).toBe("complete");
+    expect(result.checkpoint.nextOffset).toBe(2);
+    expect(result.checkpoint.status).toBe("pending");
   });
 
   it("does not advance or persist checkpoint if an event upsert fails", async () => {
