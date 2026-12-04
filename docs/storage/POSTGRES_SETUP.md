@@ -1,0 +1,26 @@
+# PostgreSQL setup gate for the BSD archive
+
+The archive adapter is provider-neutral. Use a managed PostgreSQL service or a self-hosted PostgreSQL 15+ instance; no provider is selected by this repository.
+
+## Provisioning checklist
+
+1. Create a dedicated database and a dedicated application role. Do not use a provider's owner/admin account for the application.
+2. Require TLS for remote connections. Keep the connection string in the deployment platform's secret manager as `DATABASE_URL`; never commit it to Git, a workflow file, or an issue.
+3. Restrict network access to the application runner/runtime. Do not expose PostgreSQL to the public internet.
+4. Take a backup or snapshot before applying schema changes.
+5. Apply `001_bsd_archive_postgres.sql` with the provider's SQL console or `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/001_bsd_archive_postgres.sql`.
+6. Run the rollback-safe smoke test with `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/002_bsd_archive_smoke_test.sql`. It inserts a test event and checkpoint, verifies both can be read, then rolls the transaction back.
+7. Verify the application role can SELECT, INSERT and UPDATE both archive tables. Keep schema ownership and migration privileges separate from runtime privileges where practical.
+
+## Before enabling ingestion
+
+- Configure `DATABASE_URL` only in the runtime secret store.
+- Configure the BSD API token in the same secret store; never print either secret in logs.
+- Run one league-season page with a deliberately small event budget.
+- Verify event rows and the checkpoint after commit, then simulate a failed page and confirm the checkpoint does not advance.
+- Confirm the worker resumes from the stored checkpoint.
+- Check provider rate limits and storage growth before increasing the event budget.
+
+## Current boundary
+
+The repository contains the schema, persistence adapter, node-postgres Pool adapter, and rollback-safe SQL smoke test. It does **not** contain a database endpoint, credentials, provisioned database, or live connection verification. Full historical ingestion must remain disabled until those checks pass.
