@@ -216,7 +216,10 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
       issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
     }
-    if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {\n      issues.push({ code: "invalid_settlement_policy", marketId, message: "Market settlement policy is unsupported" });\n    }\n    if (market.linePolicy !== undefined && market.linePolicy !== "european_half") {
+    if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {
+      issues.push({ code: "invalid_settlement_policy", marketId, message: "Market settlement policy is unsupported" });
+    }
+    if (market.linePolicy !== undefined && market.linePolicy !== "european_half") {
       issues.push({ code: "invalid_line_policy", marketId, message: "Market line policy is unsupported" });
     }
     if (market.verification === "verified") {
