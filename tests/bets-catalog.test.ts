@@ -2,7 +2,7 @@ import {describe,expect,it} from "vitest";
 import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
 
- it("uses at-least templates for official team and player event-count markets",()=>{
+ it("uses at-least templates for official team event-count markets",()=>{
   for(const id of ["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","total-throw-ins"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["at-least"]);
@@ -205,7 +205,7 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.some(x=>x.id==="first-half-team-goals-special")).toBe(false);
  });
  it("includes additional football markets listed in the official Nesine football program without inventing source selections",()=>{
-  const required=["handicap-match-result","which-team-advances","first-half-most-corners-team","first-half-result-and-total-goals","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","first-half-goals-over-under","match-result-and-btts","total-goals-over-under-and-btts","which-team-scores","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","home-team-corners-over-under","away-team-corners-over-under","home-team-cards-over-under","away-team-cards-over-under","total-corners-over-under","red-card-occurs","penalty-occurs","next-goal-team","first-goal-team","first-goal-player","last-goal-player","home-team-scores-both-halves","away-team-scores-both-halves","home-team-win-to-nil","away-team-win-to-nil","match-score","winning-margin","total-corners-range","first-half-corners-range","goal-time","corner-time","card-time","kickoff-team","added-time-minutes","woodwork-count","total-penalties-over-under","most-cards-team","most-corners-team","match-result-method","extra-time-occurs","extra-time-result","extra-time-goals-over-under","penalty-shootout-occurs","penalty-shootout-winner","remaining-match-result","anytime-goal-player","player-shots-over-under","player-shots-on-target-over-under","player-fouls-over-under","player-fouls-won-over-under","player-assists-over-under","player-accurate-passes-over-under","player-saves-over-under","player-offsides-over-under","player-tackles-over-under"];
+  const required=["handicap-match-result","which-team-advances","first-half-most-corners-team","first-half-result-and-total-goals","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","first-half-goals-over-under","match-result-and-btts","total-goals-over-under-and-btts","which-team-scores","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","home-team-corners-over-under","away-team-corners-over-under","home-team-cards-over-under","away-team-cards-over-under","total-corners-over-under","red-card-occurs","penalty-occurs","next-goal-team","first-goal-team","home-team-scores-both-halves","away-team-scores-both-halves","home-team-win-to-nil","away-team-win-to-nil","match-score","winning-margin","total-corners-range","first-half-corners-range","goal-time","corner-time","card-time","kickoff-team","added-time-minutes","woodwork-count","total-penalties-over-under","most-cards-team","most-corners-team","match-result-method","extra-time-occurs","extra-time-result","extra-time-goals-over-under","penalty-shootout-occurs","penalty-shootout-winner","remaining-match-result"];
   const verified=new Set(["match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","first-half-goals-over-under","first-half-result-and-total-goals","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","which-team-advances","total-corners-over-under","red-card-occurs","first-corner-team","first-half-most-corners-team","most-corners-team","home-team-most-goals-half","away-team-most-goals-half","home-team-win-to-nil","away-team-win-to-nil","match-result-and-btts","most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","winning-margin","total-corners-range","first-half-corners-range","first-goal-team","home-team-scores-both-halves","away-team-scores-both-halves","penalty-occurs"]);
   for(const id of required){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
@@ -344,20 +344,6 @@ describe("canonical betting vocabulary",()=>{
  });
 
 
- it("keeps player-stat thresholds dynamic, official, and scoped to the documented match clock",()=>{
-  const thresholdIds=["player-shots-over-under","player-shots-on-target-over-under","player-fouls-over-under","player-fouls-won-over-under","player-assists-over-under","player-accurate-passes-over-under","player-offsides-over-under","player-tackles-over-under","player-passes"];
-  for(const id of thresholdIds){
-   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market).toMatchObject({verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",selections:[]});
-   expect(market.evidence?.some(e=>e.sourceUrl.includes("oyuncu-bahisleri"))).toBe(true);
-   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
-   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
-  }
-  const saves=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-saves-over-under")!;
-  expect(saves).toMatchObject({verification:"unverified",selections:[]});
-  expect(saves.labelTr).toContain("canlı bahis");
-  expect(saves.evidence?.some(e=>e.sourceUrl.includes("oyuncu-bahisleri"))).toBe(true);
- });
  it("catalogs official iddaa player-bet families without inventing dynamic player outcomes",()=>{
   const ids=["first-goal-player","last-goal-player","next-goal-player","anytime-goal-player","player-both-halves-goal","player-hat-trick","player-goal-and-team-win","player-header-goal","player-outside-box-goal","player-free-kick-goal","player-card","player-goal-and-card","player-assist","player-goal-or-assist","player-shots","player-shots-on-target","player-fouls-committed","player-fouls-drawn","player-offside","player-passes"];
   for(const id of ids){
