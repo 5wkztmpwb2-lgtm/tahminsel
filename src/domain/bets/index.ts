@@ -28,3 +28,4 @@ export * from "./bsd-data-coverage.js";
 export * from "./bsd-archive-coverage-report.js";
 export * from "./bsd-api-client.js";
 export * from "./bsd-api-pagination.js";
+export * from "./bsd-node-postgres-executor.js";
