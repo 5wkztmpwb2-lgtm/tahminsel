@@ -145,6 +145,8 @@ export function hasVerifiedCatalogEvidence(
   if (typeof market !== "object" || market === null ||
       market.verification !== "verified" || !Array.isArray(market.selections) ||
       market.selections.length === 0 ||
+      market.selections.some((selection) => typeof selection.id !== "string" || !selection.id.trim()) ||
+      new Set(market.selections.map((selection) => selection.id)).size !== market.selections.length ||
       (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
   const marketEvidence = (market.evidence ?? []).filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
   if (marketEvidence.length === 0) return false;
