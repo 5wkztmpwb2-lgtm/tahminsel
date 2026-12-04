@@ -49,7 +49,7 @@ export function createBsdNodePostgresExecutor(pool: BsdNodePostgresPool): BsdPos
       }
     },
 
-    async withAdvisoryLock<T>(lockKey: number, work: () => Promise<T>) {
+    async withAdvisoryLock<T>(lockKey: number, work: (lockedExecutor: BsdPostgresExecutor) => Promise<T>) {
       if (!Number.isSafeInteger(lockKey) || lockKey < -2147483648 || lockKey > 2147483647) {
         throw new Error("PostgreSQL advisory lock key must be a signed 32-bit integer");
       }
@@ -64,7 +64,11 @@ export function createBsdNodePostgresExecutor(pool: BsdNodePostgresPool): BsdPos
           throw new Error("BSD archive repair is already running in another worker");
         }
         acquired = true;
-        return await work();
+        return await work({
+          async query(sql, values) {
+            return client.query(sql, values ? [...values] : undefined);
+          }
+        });
       } finally {
         try {
           if (acquired) await client.query("SELECT pg_advisory_unlock($1)", [lockKey]);
