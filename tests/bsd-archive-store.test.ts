@@ -50,6 +50,32 @@ describe("BSD archive page commit", () => {
     expect(checkpointSaved).toBe(false);
   });
 
+  it("rejects duplicate event IDs within a page and across resumed pages", async () => {
+    const checkpoint = createBsdArchiveCheckpoint({
+      leagueId: 1, seasonId: 2026, expectedFinishedCount: 3, pageSize: 2
+    });
+    let writes = 0;
+    const persistence = {
+      async upsertEvent() { writes++; },
+      async saveCheckpoint() { writes++; }
+    };
+
+    await expect(commitBsdArchivePage(checkpoint, {
+      offset: 0, reportedCount: 3, events: [event(9), event(9)]
+    }, persistence)).rejects.toThrow("duplicate event ID 9");
+
+    const progressed = {
+      ...checkpoint,
+      nextOffset: 2,
+      completedPages: 1,
+      processedEventIds: [8, 9]
+    };
+    await expect(commitBsdArchivePage(progressed, {
+      offset: 2, reportedCount: 3, events: [event(9)]
+    }, persistence)).rejects.toThrow("previously processed event ID 9");
+    expect(writes).toBe(0);
+  });
+
   it("rejects count drift and offset mismatch before writing", async () => {
     const checkpoint = createBsdArchiveCheckpoint({
       leagueId: 1, seasonId: 2026, expectedFinishedCount: 2
