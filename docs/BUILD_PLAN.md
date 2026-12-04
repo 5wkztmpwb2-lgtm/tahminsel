@@ -74,11 +74,11 @@
 - [ ] Player-performance engine.
 
 ## Gate 4 — Central decision and coupons
-- [x] Add the central cross-engine consistency gate: validates each bot envelope, match identity, meaning-verified selection, bot market ownership and provenance; duplicate/invalid bot outputs are rejected. Focused tests and TypeScript checks passed in run `47416775445`.\n- [ ] Calibrated probabilities and out-of-sample market-specific validation.
+- [x] Add the central cross-engine consistency gate: validates each bot envelope, match identity, meaning-verified selection, bot market ownership and provenance; duplicate/invalid bot outputs are rejected. Focused tests and TypeScript checks passed in run `47417032193`.\n- [ ] Calibrated probabilities and out-of-sample market-specific validation.
 - [ ] System coupon construction, freeze, settlement and ledger (blocked until verified operator odds and calibrated forecasts are available).
 
 ## Gate 5 — Product interface and operations
-- [ ] Four main tabs: System Status, Prediction Bot, Ready Coupons, Data Pool.
+- [x] Four main tabs: System Status, Prediction Bot, Ready Coupons, Data Pool (static dashboard shell deployed successfully to GitHub Pages; live backend data binding remains pending).
 - [ ] Monitoring, scheduled jobs, recovery procedures and verified end-to-end tests.
 
 
@@ -140,3 +140,9 @@
 - [x] Add an experimental independent-Poisson goals baseline using only prior, complete official team goals-for/goals-against observations; require at least five distinct prior matches per team metric and preserve evidence IDs.
 - [x] Support only canonical full-time match-result (1/0/2), BTTS (yes/no) and European half-goal total selections; reject unknown labels and Asian quarter-goal lines.
 - [ ] Keep the baseline blocked from production pricing until out-of-sample backtesting, calibration and market-specific validation are completed. The engine remains explicitly marked experimental.
+
+
+## Archive checkpoint note (2026-12-04)
+- [x] Supabase live schema and rollback-safe smoke test verified; BSD archive run persisted 170 of 380 LaLiga 2021/22 finished matches with checkpoint/read-after-write counts matching.
+- [ ] Resume the same checkpoint after BSD's daily 7,500-request quota resets at 00:00 UTC; the 429 stop did not advance the checkpoint beyond the last committed event.
+- [x] Limit catalogue-discovery and credential-check workflows to relevant file changes so ordinary UI/engine commits do not repeatedly consume BSD API requests.
