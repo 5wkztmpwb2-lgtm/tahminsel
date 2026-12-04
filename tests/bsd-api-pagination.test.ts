@@ -45,6 +45,18 @@ describe("BSD quota-bounded collection pagination", () => {
     await expect(fetchBsdCollectionPages(client, "/events/", { maxPages: 1, pageSize: 201 })).rejects.toThrow();
   });
 
+  it("stops on inconsistent counts or an empty page before the reported end", async () => {
+    const changedCount = vi.fn()
+      .mockResolvedValueOnce({ data: { count: 3, results: [1, 2] }, rateLimit: null, rateLimitPolicy: null })
+      .mockResolvedValueOnce({ data: { count: 4, results: [3, 4] }, rateLimit: null, rateLimitPolicy: null });
+    await expect(fetchBsdCollectionPages({ get: changedCount }, "/events/", { maxPages: 3, pageSize: 2 })).rejects.toThrow(/count changed/);
+
+    const earlyEmpty = vi.fn().mockResolvedValue({
+      data: { count: 5, results: [] }, rateLimit: null, rateLimitPolicy: null
+    });
+    await expect(fetchBsdCollectionPages({ get: earlyEmpty }, "/events/", { maxPages: 1 })).rejects.toThrow(/empty page/);
+  });
+
   it("replaces existing pagination parameters rather than duplicating them", async () => {
     const get = vi.fn().mockResolvedValue({
       data: { count: 1, results: [{ id: 1 }] }, rateLimit: null, rateLimitPolicy: null
