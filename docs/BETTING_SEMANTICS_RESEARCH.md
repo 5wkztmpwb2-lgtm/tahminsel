@@ -13,6 +13,15 @@ Research checked: 2026-12-04. This is a catalogue and rule research register, no
   - Uses corners taken during 90 minutes plus referee-added time; awarded but untaken corners are excluded; a retaken corner counts once.
 - İddaa player markets: https://www.iddaa.com/yardim/futbol/detay/oyuncu-bahisleri-17034
   - Player-specific markets have special starting-XI, participation, time-window and event-definition rules; these cannot be generalized from one player market to another.
+- Misli match-specific markets and settlement help: https://www.misli.com/misli-yardim-webview/karsilasma_ozel_bahisleri
+  - Team shots on target and team possession are measured within 90 minutes including added time; extra time and penalty shootouts are excluded for these listed markets.
+  - Post-hit markets count only a ball that hits a goalpost/crossbar and returns into the field without scoring; a post hit resulting in a goal or going out is excluded.
+  - VAR monitor market requires the referee to review a replay on the pitch-side monitor; a VAR check without monitor review is not the same event.
+  - Weekly markets may be voided/settled at odds 1.00 when a covered match is postponed, cancelled, or not completed within the stated period; this rule is specific to the weekly market.
+- Misli official football game plan: https://images.misli.com/OyunKurallari/Iddaa_Oyun_Kurallari.pdf
+  - Provides the underlying official İddaa game plan. It does not by itself prove that every Misli feed label or special market is identical to another operator.
+- Oley corporate/legal pages: https://www.oley.com/hakkimizda
+  - Confirms Oley's operator identity and regulatory context only; this is not a football market settlement rulebook.
 - Bilyoner new market catalogue: https://yardim.bilyoner.com/hc/tr/articles/20499263696017-Yeni-Bahis-Marketleri
   - Lists newer goalkeeper-save and VAR-review markets, showing the catalogue changes over time.
 - Nesine football catalogue: https://www.nesine.com/iddaa/futbol
