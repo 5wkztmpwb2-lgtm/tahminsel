@@ -23,6 +23,11 @@ describe("canonical betting vocabulary",()=>{
   expect(hasVerifiedCatalogEvidence(hft,"bilyoner")).toBe(true);
   expect(hasVerifiedCatalogEvidence(hft,"nesine")).toBe(true);
  });
+ it("declares European half-line policy for verified total goals Alt/Üst",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under");
+  expect(market).toMatchObject({verification:"verified",linePolicy:"european_half"});
+  expect(hasVerifiedCatalogEvidence(market!,"nesine")).toBe(true);
+ });
  it("uses iddaa 0 as the displayed draw while retaining canonical X",()=>{
   const match=INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result");
   expect(match?.selections.map(x=>[x.id,x.labelTr])).toEqual([["1","1 (Ev Sahibi)"],["X","0 (Beraberlik)"],["2","2 (Deplasman)"]]);
@@ -81,6 +86,6 @@ describe("canonical betting vocabulary",()=>{
  it("does not fabricate +6 goals semantics or fixed market lines",()=>{
   const goalsRange=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-range");
   expect(goalsRange?.selections.map(x=>x.id)).toEqual(["0-1","2-3","4-5","6-plus"]);
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under")?.selections).toEqual([]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under")?.selections.map(x=>x.id)).toEqual(["under","over"]);
  });
 });
