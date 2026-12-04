@@ -139,13 +139,12 @@ export function hasVerifiedCatalogEvidence(
   if (marketEvidence.length === 0) return false;
   return marketEvidence.every((item: EvidenceRecord) =>
     isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
-  ) && market.selections.every((selection) =>
-    typeof selection === "object" && selection !== null &&
-    selection.verification === "verified" && isEvidenceList(selection.evidence) &&
-    selection.evidence.some((item: EvidenceRecord) =>
-      item.bookmaker === bookmaker &&
-      isOfficialBookmakerUrl(bookmaker, item.sourceUrl) &&
-      Number.isFinite(Date.parse(item.checkedAt))
-    )
-  );
+  ) && market.selections.every((selection) => {
+    if (typeof selection !== "object" || selection === null ||
+        selection.verification !== "verified" || !isEvidenceList(selection.evidence)) return false;
+    const selectionEvidence = selection.evidence.filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
+    return selectionEvidence.length > 0 && selectionEvidence.every((item: EvidenceRecord) =>
+      isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
+    );
+  });
 }
