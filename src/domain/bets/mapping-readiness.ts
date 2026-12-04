@@ -17,8 +17,8 @@ export interface MarketMappingReadiness {
 
 /**
  * Audits source-specific market coverage without promoting or mutating mappings.
- * Dynamic-line markets remain partial until their observed line/selection set
- * can be checked against an actual source snapshot.
+ * Dynamic-line markets require reusable Alt/Üst source mappings here; each
+ * actual requested line is separately validated by BettingMappingRegistry.
  */
 export function buildMarketMappingReadiness(
   catalog: readonly CanonicalMarket[],
