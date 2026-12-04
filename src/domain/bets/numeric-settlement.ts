@@ -217,3 +217,27 @@ export function settlePossessionOverUnder(s:PossessionSnapshot,period:Possession
  const over=value>line;
  return {status:"settled",outcome:(side==="over"?over:!over)?"win":"loss"};
 }
+
+
+export type GoalkeeperSavePeriod="first_half"|"second_half"|"full_time";
+export type GoalkeeperSide="home"|"away";
+export interface GoalkeeperSavesSnapshot {
+ metric:"goalkeeper_saves";
+ firstHalf:{home:number;away:number};
+ fullTime:{home:number;away:number};
+}
+function validSavePair(pair:{home:number;away:number}):boolean {
+ return Number.isInteger(pair.home)&&pair.home>=0&&Number.isInteger(pair.away)&&pair.away>=0;
+}
+function validGoalkeeperSavesSnapshot(s:GoalkeeperSavesSnapshot):boolean {
+ return s.metric==="goalkeeper_saves"&&validSavePair(s.firstHalf)&&validSavePair(s.fullTime)&&s.fullTime.home>=s.firstHalf.home&&s.fullTime.away>=s.firstHalf.away;
+}
+/** Goalkeeper saves are separate from blocked shots and shots on target. */
+export function settleGoalkeeperSavesOverUnder(s:GoalkeeperSavesSnapshot,period:GoalkeeperSavePeriod,team:GoalkeeperSide,line:number,side:OverUnderSide):BinarySettlement {
+ if(!validGoalkeeperSavesSnapshot(s))return {status:"invalid",reason:"Invalid goalkeeper-saves snapshot"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown goalkeeper-saves period"};
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown goalkeeper side"};
+ if(side!=="over"&&side!=="under")return {status:"invalid",reason:"Unknown over/under side"};
+ const value=period==="first_half"?s.firstHalf[team]:period==="second_half"?s.fullTime[team]-s.firstHalf[team]:s.fullTime[team];
+ return settleEuropeanOverUnder(value,line,side);
+}
