@@ -517,3 +517,9 @@ describe("card event schema validation",()=>{
    expect(calculateCardPointsForPeriod([{id:"c1",type:"yellow",period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:"yes",afterFinalWhistle:false}] as any,{yellow:1,directRed:2,secondYellowRed:3},"first_half")).toBe(Number.NaN);
  });
 });
+
+describe("pass settlement period validation",()=>{
+ it("rejects an unknown runtime period instead of treating it as full time",()=>{
+  expect(settlePassesOverUnder({metric:"passes_attempted",firstHalf:10,fullTime:20},"extra" as any,5,"over").status).toBe("invalid");
+ });
+});
