@@ -145,3 +145,29 @@ describe("score-based settlement outcomes",()=>{
  });
  it("rejects inconsistent score snapshots",()=>expect(settleHalfTimeFullTime({halfTimeHome:2,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0}).status).toBe("invalid"));
 });
+
+describe("exhaustive half-time/full-time and first-half combined outcomes",()=>{
+ it.each([
+  [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0},"1-1"],
+  [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"1-X"],
+  [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:0,fullTimeAway:2},"1-2"],
+  [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0},"X-1"],
+  [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1},"X-X"],
+  [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:2},"X-2"],
+  [{halfTimeHome:0,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1},"2-1"],
+  [{halfTimeHome:0,halfTimeAway:1,fullTimeHome:1,fullTimeAway:1},"2-X"],
+  [{halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:2},"2-2"]
+ ] as const)("settles HFT outcome %s", (score,expected)=>{
+  expect(settleHalfTimeFullTime(score)).toEqual({status:"settled",winningSelectionId:expected});
+ });
+ it.each([
+  [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0},"1-no"],
+  [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1},"X-yes"],
+  [{halfTimeHome:1,halfTimeAway:1,fullTimeHome:1,fullTimeAway:1},"X-yes"],
+  [{halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:2},"2-no"],
+  [{halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0},"X-no"],
+  [{halfTimeHome:1,halfTimeAway:0,fullTimeHome:0,fullTimeAway:1},"1-no"]
+ ] as const)("settles first-half result + BTTS outcome %s", (score,expected)=>{
+  expect(settleFirstHalfResultAndBtts(score)).toEqual({status:"settled",winningSelectionId:expected});
+ });
+});
