@@ -195,6 +195,7 @@ function passValueForPeriod(s:PassCountSnapshot,period:"first_half"|"second_half
 /** Pass attempts, completions and failures are separate metrics. */
 export function settlePassesOverUnder(s:PassCountSnapshot,period:"first_half"|"second_half"|"full_time",line:number,side:OverUnderSide):BinarySettlement {
  if(!s||typeof s!=="object"||!["passes_attempted","passes_completed","passes_failed"].includes(s.metric)||!validPassSnapshot(s))return {status:"invalid",reason:"Invalid pass-count snapshot"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown pass-count period"};
  return settleEuropeanOverUnder(passValueForPeriod(s,period),line,side);
 }
 /** Checks that completed + failed passes reconcile to attempts for each half and full time. */
