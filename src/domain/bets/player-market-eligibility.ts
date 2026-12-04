@@ -21,6 +21,8 @@ export interface PlayerMarketEligibilityInput {
  participatedAtFirstGoal?:boolean;
  /** Official event feed: whether this player was on the field when the final goal was scored. */
  onFieldAtLastGoal?:boolean;
+ /** Live event feed: whether this player is currently on the field. */
+ currentlyOnField?:boolean;
 }
 
 /**
@@ -51,6 +53,16 @@ export function decidePlayerMarketEligibility(input:PlayerMarketEligibilityInput
  }
  if(input.matchState==="in_progress") {
   if(input.participation==="starting_lineup"||input.participation==="substitute_played") {
+   if(input.marketKind==="first_goal_scorer") {
+    if(input.participatedAtFirstGoal===true) return {status:"eligible",reason:"The player was on the field when the first goal was scored"};
+    if(input.participatedAtFirstGoal===false) return {status:"void_at_1_00",reason:"The player was not on the field when the first goal was scored"};
+    return {status:"pending",reason:"Wait for the first-goal event and official player participation chronology"};
+   }
+   if(input.marketKind==="last_goal_scorer") {
+    if(input.currentlyOnField===true) return {status:"eligible",reason:"The player is on the field and remains eligible for the eventual final goal"};
+    if(input.currentlyOnField===false) return {status:"void_at_1_00",reason:"The player has left the field before the eventual final goal"};
+    return {status:"blocked",reason:"Current on-field status is unknown"};
+   }
    return {status:"eligible",reason:"The player has participated in the live match; live player-market rules do not require a starting-XI place"};
   }
   if(input.participation==="unknown") return {status:"blocked",reason:"Player participation is unknown; do not infer live-market eligibility"};
