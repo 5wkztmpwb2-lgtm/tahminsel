@@ -94,8 +94,8 @@ export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:strin
 export function normalizeBinaryYesNo(raw:string):"yes"|"no"|null {
  if(typeof raw !== "string" || raw.trim().length === 0) return null;
  const key=raw.trim().toLocaleLowerCase("tr-TR");
- if(["var","evet","yes"].includes(key))return "yes";
- if(["yok","hayır","hayir","no"].includes(key))return "no";
+ if(["var","evet","e","yes"].includes(key))return "yes";
+ if(["yok","hayır","hayir","h","no"].includes(key))return "no";
  return null;
 }
 /** Syntactic parser for the six-way first-half result + first-half BTTS market. This does not authorize a source mapping; production acceptance is gated by BettingMappingRegistry. */
