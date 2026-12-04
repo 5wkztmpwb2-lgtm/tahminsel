@@ -1,6 +1,10 @@
 import {describe,expect,it} from "vitest";
-import {normalizeBinaryYesNo,normalizeDoubleChanceSelection,normalizeDrawNoBetSelection,normalizeFirstHalfDoubleChanceSelection,normalizeSecondHalfDoubleChanceSelection,normalizeFirstHalfResultSelection,normalizeSecondHalfResultSelection,normalizeMatchResultSelection,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
+import {normalizeBinaryYesNo,normalizeEuropeanHalfLine,normalizeOverUnderSelection,normalizeDoubleChanceSelection,normalizeDrawNoBetSelection,normalizeFirstHalfDoubleChanceSelection,normalizeSecondHalfDoubleChanceSelection,normalizeFirstHalfResultSelection,normalizeSecondHalfResultSelection,normalizeMatchResultSelection,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("source label normalization",()=>{
+ it.each([["0.5",0.5],["1.5",1.5],["2,5",2.5],["3.5",3.5],["4.5",4.5]] as const)("parses European half line %s", (raw,expected)=>expect(normalizeEuropeanHalfLine(raw)).toBe(expected));
+ it.each(["1","1.75","2.25","0","-0.5","NaN","1,25",""] as const)("rejects non-European line %s",raw=>expect(normalizeEuropeanHalfLine(raw)).toBeNull());
+ it.each([["Alt","under"],["Under","under"],["Üst","over"],["Ust","over"],["Over","over"]] as const)("normalizes Alt/Üst label %s",(raw,expected)=>expect(normalizeOverUnderSelection(raw)).toBe(expected));
+ it("rejects unknown Alt/Üst labels",()=>expect(normalizeOverUnderSelection("Push")).toBeNull());
  it("normalizes first-half and second-half result markets without mixing market identities",()=>{
   expect(normalizeFirstHalfResultSelection("nesine","0")).toEqual({status:"matched",marketId:"first-half-result",selectionId:"X"});
   expect(normalizeFirstHalfResultSelection("iddaa","X").selectionId).toBe("X");
