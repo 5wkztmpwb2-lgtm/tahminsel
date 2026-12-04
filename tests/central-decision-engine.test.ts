@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { runCentralDecisionEngine } from "../src/domain/engines/central-decision-engine.js";
+import { runCentralDecisionEngine, runExpertPredictionPipeline } from "../src/domain/engines/central-decision-engine.js";
 import type { ExpertBotOutput, SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
 
 const input: SharedExpertBotInput = {
@@ -67,6 +67,49 @@ function output(
 }
 
 describe("central decision engine", () => {
+  it("runs all three specialist bots through the central gate", () => {
+    const pipelineInput: SharedExpertBotInput = {
+      ...input,
+      selections: input.selections.map((selection) =>
+        selection.marketId === "player-goals"
+          ? { ...selection, playerSubjectId: "p1" }
+          : selection,
+      ),
+    };
+    const makeModel = (marketId: string) => ({
+      modelId: `validated-${marketId}`,
+      modelVersion: "1.0.0",
+      calibrationStatus: "validated" as const,
+      supportedMarketIds: [marketId],
+      predict: (context: { observations: readonly { evidenceId: string }[] }) => ({
+        probability: 0.6,
+        confidence: "medium" as const,
+        rationaleCodes: ["integration_test_signal"],
+        evidenceIds: context.observations.map((item) => item.evidenceId),
+      }),
+    });
+    const result = runExpertPredictionPipeline(pipelineInput, {
+      goalsAndResult: {
+        generatedAt: "2026-12-04T12:00:00Z",
+        model: makeModel("match-result"),
+      },
+      matchStatistics: {
+        generatedAt: "2026-12-04T12:00:00Z",
+        model: makeModel("total-corners-over-under"),
+      },
+      playerPerformance: {
+        generatedAt: "2026-12-04T12:00:00Z",
+        model: makeModel("player-goals"),
+      },
+    });
+
+    expect(result.status).toBe("ready");
+    expect(result.candidates.map((item) => item.marketId).sort()).toEqual([
+      "match-result", "player-goals", "total-corners-over-under",
+    ]);
+    expect(result.rejected).toHaveLength(0);
+  });
+
   it("accepts only valid forecasts from the owning specialist bot", () => {
     const result = runCentralDecisionEngine(input, [
       output("goals-and-result", "match-result", "1"),
