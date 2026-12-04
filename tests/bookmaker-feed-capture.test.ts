@@ -6,7 +6,7 @@ const evidence={bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yard
 const market:CanonicalMarket={id:"match-result",family:"match_result",labelTr:"Maç Sonucu",verification:"verified",selections:[{id:"1",labelTr:"Ev Sahibi",verification:"verified",evidence:[evidence]}]};
 const mapping:SourceMarketLabel={bookmaker:"iddaa",rawMarketName:"Maç Sonucu",rawSelectionName:"1",marketId:"match-result",selectionId:"1",verification:"verified",evidence:[evidence]};
 const registry=new BettingMappingRegistry([mapping],[market]);
-const snapshot={bookmaker:"iddaa" as const,sourceEventId:"event-42",fetchedAt:"2026-12-04T10:00:00Z",payloadVersion:"feed-v1",sourceUrl:"https://feed.example.test/v1/odds",payloadHash:"a".repeat(64),markets:[{name:"Maç Sonucu",sourceBookmakerKey:"Iddaa",sourceMarketId:"market-1x2",period:"full_time",shape:"moneyline",selections:[{name:"1",sourceSelectionId:"outcome-home",odds:"2.15"},{name:"2",sourceSelectionId:"outcome-away",odds:"3.20"},{name:"X",sourceSelectionId:"outcome-draw",odds:3.1}]}]};
+const snapshot={labelProvenance:"operator_native" as const,bookmaker:"iddaa" as const,sourceEventId:"event-42",fetchedAt:"2026-12-04T10:00:00Z",payloadVersion:"feed-v1",sourceUrl:"https://feed.example.test/v1/odds",payloadHash:"a".repeat(64),markets:[{name:"Maç Sonucu",sourceBookmakerKey:"Iddaa",sourceMarketId:"market-1x2",period:"full_time",shape:"moneyline",selections:[{name:"1",sourceSelectionId:"outcome-home",odds:"2.15"},{name:"2",sourceSelectionId:"outcome-away",odds:"3.20"},{name:"X",sourceSelectionId:"outcome-draw",odds:3.1}]}]};
 
 describe("raw bookmaker snapshot capture",()=>{
  it("accepts only exact verified mappings and retains raw provenance",()=>{
@@ -14,7 +14,7 @@ describe("raw bookmaker snapshot capture",()=>{
   expect(result.status).toBe("captured");
   if(result.status!=="captured")return;
   expect(result.accepted).toHaveLength(1);
-  expect(result.accepted[0]).toMatchObject({bookmaker:"iddaa",sourceEventId:"event-42",payloadVersion:"feed-v1",sourceUrl:"https://feed.example.test/v1/odds",payloadHash:"a".repeat(64),rawMarketName:"Maç Sonucu",rawSelectionName:"1",rawOdds:"2.15",sourceBookmakerKey:"Iddaa",sourceMarketId:"market-1x2",sourceSelectionId:"outcome-home",period:"full_time",shape:"moneyline",oddsDecimal:2.15,marketId:"match-result",selectionId:"1"});
+  expect(result.accepted[0]).toMatchObject({bookmaker:"iddaa",sourceEventId:"event-42",payloadVersion:"feed-v1",sourceUrl:"https://feed.example.test/v1/odds",payloadHash:"a".repeat(64),labelProvenance:"operator_native",rawMarketName:"Maç Sonucu",rawSelectionName:"1",rawOdds:"2.15",sourceBookmakerKey:"Iddaa",sourceMarketId:"market-1x2",sourceSelectionId:"outcome-home",period:"full_time",shape:"moneyline",oddsDecimal:2.15,marketId:"match-result",selectionId:"1"});
   expect(result.quarantined.map(x=>x.rawSelectionName)).toEqual(["2","X"]);
   expect(result.quarantined.every(x=>x.mappingStatus==="unknown")).toBe(true);
   expect(result.quarantined.every(x=>x.sourceUrl===snapshot.sourceUrl && x.payloadHash===snapshot.payloadHash)).toBe(true);
