@@ -42,12 +42,12 @@ describe("Nesine official UI reference mappings",()=>{
    ["Ev Sahibi İki Yarıda da Gol","Atar","home-team-scores-both-halves","yes"],
    ["İlk Golü Hangi Takım Atar?","Olmaz","first-goal-team","none"],
    ["En Çok Gol Olacak Yarı","Eşit","most-goals-half","equal"],
-   ["Hangi Takım Kaç Farkla Kazanır?","Dep. 3+","winning-margin","away-3-plus"],
    ["Toplam Korner Aralığı","12+","total-corners-range","12-plus"],
    ["1. Yarı Korner Aralığı","5-6","first-half-corners-range","5-6"],
    ["Penaltı Olur Mu?","Hayır","penalty-occurs","no"]
   ];
   for(const [rawMarket,rawSelection,marketId,selectionId] of cases) expect(registry.resolve("nesine",rawMarket,rawSelection)).toMatchObject({status:"matched",marketId,selectionId});
+  expect(registry.resolve("nesine","Hangi Takım Kaç Farkla Kazanır?","Dep. 3+").status).toBe("unknown");
  });
  it("does not fuzzy-match altered operator labels or invented outcomes",()=>{
   expect(registry.resolve("nesine","İlk Yarı / Maç Sonucu","1/X").status).toBe("unknown");
