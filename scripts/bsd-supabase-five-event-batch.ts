@@ -11,8 +11,9 @@ if (!databaseUrl || !token) throw new Error("DATABASE_URL and BSD_API_KEY must b
 
 const leagueId = 3;
 const seasonId = 290;
-const targetOffset = 5;
-const initialEventIds = [319973, 319974];
+const startingOffsetRequired = 5;
+const targetOffset = 8;
+const initialEventIds = [319970, 319971, 319972, 319973, 319974];
 const ca = readFileSync(new URL("./certs/supabase-prod-ca-2021.crt", import.meta.url), "utf8");
 const connectionUrl = new URL(databaseUrl);
 for (const key of ["sslmode", "sslrootcert", "sslcert", "sslkey"]) connectionUrl.searchParams.delete(key);
@@ -59,10 +60,9 @@ try {
   const checkpoint = await persistence.loadCheckpoint(leagueId, seasonId);
   if (!checkpoint || checkpoint.pageSize !== 1 ||
       checkpoint.expectedFinishedCount < targetOffset ||
-      checkpoint.nextOffset < initialEventIds.length ||
-      checkpoint.nextOffset > targetOffset ||
+      checkpoint.nextOffset !== startingOffsetRequired ||
       initialEventIds.some(id => !checkpoint.processedEventIds.includes(id))) {
-    throw new Error("Unexpected checkpoint; refusing to start or alter a different archive scan.");
+    throw new Error("Expected the exact five-event checkpoint; refusing duplicate or unrelated archive work.");
   }
 
   const quotaGuard = createPostgresBsdApiQuotaGuard(executor, {
@@ -96,13 +96,12 @@ try {
   if (!persistedCheckpoint || persistedCheckpoint.nextOffset !== targetOffset ||
       persistedCheckpoint.processedEventIds.length !== targetOffset ||
       addedEventIds.some(id => !persistedCheckpoint.processedEventIds.includes(id))) {
-    throw new Error("Final checkpoint and event ledger do not match the five-event bounded batch.");
+    throw new Error("Final checkpoint and event ledger do not match the eight-event bounded sample.");
   }
 
   const verify = await pool.query(
     `SELECT source_event_id, match_status, present_sections,
-       coverage->'oddsMarkets' AS odds_markets,
-       raw_record->'sectionFetchStatus' AS section_fetch_status
+       coverage->'oddsMarkets' AS odds_markets
      FROM bsd_archive_events
      WHERE source_id = 'bsd' AND league_id = $1 AND season_id = $2
        AND source_event_id = ANY($3::bigint[])
@@ -112,7 +111,7 @@ try {
   if (verify.rowCount !== targetOffset || verify.rows.length !== targetOffset ||
       verify.rows.some(row => row.match_status !== "finished" ||
         !Array.isArray(row.present_sections) || !row.present_sections.includes("event"))) {
-    throw new Error("Read-after-write verification failed for the complete five-event archive sample.");
+    throw new Error("Read-after-write verification failed for the complete eight-event archive sample.");
   }
 
   const integrity = await persistence.createCoverageAndIntegrityReport(leagueId, seasonId);
@@ -137,7 +136,7 @@ try {
       .map(row => ({ eventId: row.source_event_id, marketCount: row.odds_markets.length })),
     apiRequestsForNewEvents: totalApiRequests,
     integrityIssueCount: integrity.integrity.integrityIssueCount,
-    note: "At most three additional finished events; resumable from persisted checkpoint; no full-season import or schedule."
+    note: "At most three additional finished events; requires exact five-event checkpoint; no full-season import or schedule."
   }, null, 2));
 } finally {
   await pool.end();
