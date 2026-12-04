@@ -82,11 +82,13 @@ describe("central decision engine", () => {
       botId: "goals-and-result", reason: "duplicate_bot_output",
     });
 
-    const conflict = runCentralDecisionEngine(input, [
-      output("goals-and-result", "match-result", "1"),
-      output("goals-and-result", "match-result", "1"),
-    ]);
+    const conflictingOutput = output("goals-and-result", "match-result", "1");
+    const conflict = runCentralDecisionEngine(input, [{
+      ...conflictingOutput,
+      forecasts: [...conflictingOutput.forecasts, ...conflictingOutput.forecasts],
+    }]);
     expect(conflict.candidates).toHaveLength(0);
+    expect(conflict.warnings).toContain("duplicate_forecast_conflict:match-result::1");
   });
 
   it("does not claim a coupon or value bet because odds are not part of this contract", () => {
