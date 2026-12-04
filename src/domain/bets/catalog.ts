@@ -2,8 +2,8 @@ import type { CanonicalMarket } from "./types.js";
 const u={verification:"unverified" as const,evidence:[]};
 const binary=(id:string,labelTr:string)=>({id,labelTr,...u});
 const selections=(pairs:readonly (readonly [string,string])[])=>pairs.map(([id,labelTr])=>({id,labelTr,...u}));
-export const HALF_TIME_FULL_TIME_MARKET:CanonicalMarket={id:"half-time-full-time",family:"half_time_full_time",labelTr:"İlk Yarı / Maç Sonucu",verification:"unverified" as const,selections:selections([["1-1","1/1"],["1-X","1/X"],["1-2","1/2"],["X-1","X/1"],["X-X","X/X"],["X-2","X/2"],["2-1","2/1"],["2-X","2/X"],["2-2","2/2"]])};
-export const FIRST_HALF_RESULT_AND_BTTS:CanonicalMarket={id:"first-half-result-and-btts",family:"half_result_and_btts" as const,labelTr:"İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol",verification:"unverified" as const,selections:selections([["1-yes","1 ve Var"],["1-no","1 ve Yok"],["X-yes","X ve Var"],["X-no","X ve Yok"],["2-yes","2 ve Var"],["2-no","2 ve Yok"]])};
+export const HALF_TIME_FULL_TIME_MARKET:CanonicalMarket={id:"half-time-full-time",family:"half_time_full_time",labelTr:"İlk Yarı / Maç Sonucu",verification:"unverified" as const,selections:selections([["1-1","1/1"],["1-X","1/0"],["1-2","1/2"],["X-1","0/1"],["X-X","0/0"],["X-2","0/2"],["2-1","2/1"],["2-X","2/0"],["2-2","2/2"]])};
+export const FIRST_HALF_RESULT_AND_BTTS:CanonicalMarket={id:"first-half-result-and-btts",family:"half_result_and_btts" as const,labelTr:"İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol",verification:"unverified" as const,selections:selections([["1-yes","1 ve Var"],["1-no","1 ve Yok"],["X-yes","0 ve Var"],["X-no","0 ve Yok"],["2-yes","2 ve Var"],["2-no","2 ve Yok"]])};
 export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  HALF_TIME_FULL_TIME_MARKET,FIRST_HALF_RESULT_AND_BTTS,
  {id:"match-result",family:"match_result",labelTr:"Maç Sonucu",verification:"unverified",selections:selections([["1","Ev sahibi"],["X","Beraberlik"],["2","Deplasman"]])},
