@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import { findConflictingRawLabels, validateProductionMapping } from "../src/domain/bets/index.js";
+import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/index.js";
+
+const evidence = { bookmaker: "iddaa" as const, sourceUrl: "https://www.iddaa.com/yardim/futbol", checkedAt: "2026-12-04T00:00:00Z" };
+const catalog: CanonicalMarket[] = [{
+  id: "match-result", family: "match_result", labelTr: "Maç Sonucu", verification: "verified",
+  selections: [{ id: "1", labelTr: "1", verification: "verified", evidence: [evidence] }]
+}];
+const mapping: SourceMarketLabel = {
+  bookmaker: "iddaa", rawMarketName: "Maç Sonucu", rawSelectionName: "1",
+  marketId: "match-result", selectionId: "1", verification: "verified", evidence: [evidence]
+};
+
+describe("production mapping gate", () => {
+  it("accepts a verified mapping with evidence at every level", () => {
+    expect(validateProductionMapping(mapping, catalog)).toEqual({ ready: true });
+  });
+  it("blocks unverified mappings", () => {
+    expect(validateProductionMapping({ ...mapping, verification: "unverified" }, catalog).ready).toBe(false);
+  });
+  it("blocks missing canonical markets and selections", () => {
+    expect(validateProductionMapping({ ...mapping, marketId: "missing" }, catalog).ready).toBe(false);
+    expect(validateProductionMapping({ ...mapping, selectionId: "missing" }, catalog).ready).toBe(false);
+  });
+  it("blocks mappings without source evidence", () => {
+    expect(validateProductionMapping({ ...mapping, evidence: [] }, catalog).ready).toBe(false);
+  });
+  it("detects raw source labels mapped to different canonical selections", () => {
+    const conflicting: SourceMarketLabel[] = [mapping, { ...mapping, selectionId: "X" }];
+    expect(findConflictingRawLabels(conflicting)).toHaveLength(2);
+  });
+  it("does not flag repeated identical mappings", () => {
+    expect(findConflictingRawLabels([mapping, mapping])).toHaveLength(0);
+  });
+});

@@ -2,11 +2,16 @@
 
 ## Gate 1 — Betting semantics (current)
 - [x] Establish canonical market/selection data types.
-- [x] Encode the nine half-time/full-time labels.
-- [x] Make unverified rules explicit instead of guessing.
-- [ ] Collect primary rule evidence from Nesine, İddaa, Bilyoner, Oley, and Misli.
-- [ ] Add bookmaker-specific raw-label mappings.
-- [ ] Add settlement examples and contradiction tests.
+- [x] Encode all nine half-time/full-time outcomes.
+- [x] Separate first-half result + first-half BTTS as a six-outcome market.
+- [x] Normalize known 0/X draw labels without guessing unknown labels.
+- [x] Implement score outcome evaluation for HFT and first-half result + BTTS.
+- [x] Implement first-half score Other and both-teams-score-in-both-halves evaluation.
+- [x] Add a fail-closed production mapping gate and raw-label conflict detection.
+- [x] Add a GitHub Actions test/typecheck workflow.
+- [ ] Confirm automated workflow execution and fix any failures.
+- [ ] Complete source-by-source raw feed mapping for Nesine, İddaa, Bilyoner, Oley, and Misli.
+- [ ] Verify special settlement cases and attach evidence to every production mapping.
 - [ ] Pass all semantics tests before any prediction engine consumes the catalog.
 
 ## Gate 2 — Data integrity
