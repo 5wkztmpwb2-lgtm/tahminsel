@@ -370,6 +370,17 @@ function validTeamGoalEvents(events:readonly TeamGoalEvent[]):boolean {
  }
  return true;
 }
+/** Team goals are credited to the scoringSide supplied by the official event feed, including own goals. */
+export type TeamGoalCountPeriod="first_half"|"second_half"|"full_time";
+export function settleTeamGoalsOverUnder(events:readonly TeamGoalEvent[],team:GoalScoringSide,period:TeamGoalCountPeriod,line:number,side:OverUnderSide):BinarySettlement {
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown team-goal period"};
+ if(!validTeamGoalEvents(events))return {status:"invalid",reason:"Invalid or inconsistent goal event data"};
+ const unique=events.filter((event,index)=>events.findIndex(other=>other.goalId===event.goalId)===index);
+ const actual=unique.filter(event=>event.scoringSide===team&&(period==="full_time"||event.period===period)).length;
+ return settleEuropeanOverUnder(actual,line,side);
+}
+
 /** Uses match period, displayed minute and provider event sequence; never guesses order from array position. */
 export function settleFirstOrLastGoalTeam(events:readonly TeamGoalEvent[],kind:FirstLastGoalKind,selection:FirstLastGoalSelection):BinarySettlement {
  if(kind!=="first"&&kind!=="last")return {status:"invalid",reason:"Unknown first/last goal market"};
