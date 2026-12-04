@@ -34,7 +34,7 @@
 - [ ] Implement production provider adapters for BSD, SofaScore, Livesport and Maçkolik with separate metric definition IDs.
 - [x] BSD archive envelope with stable source:event identity, fetch timestamp, section presence and coverage provenance.\n- [x] Bounded BSD archive ingestion worker: finished-event pages, availability-gated sections, provenance envelopes and checkpoint-last commits.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
-- [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts and checkpoint recovery; actual database credentials/connection and live write verification remain pending.\n- [ ] Source adapters and per-field provenance for all match, odds and player data.
+- [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery and safe create-or-resume initialization; actual database credentials/connection and live write verification remain pending.\n- [ ] Source adapters and per-field provenance for all match, odds and player data.
 - [x] Stable BSD source-event upsert key; cross-provider match identity resolution and source conflict handling remain pending.
 - [ ] Odds/statistics completeness, freshness and plausibility checks.
 - [ ] Validate provider-specific shot and shots-on-target definitions; never merge non-equivalent metrics.
