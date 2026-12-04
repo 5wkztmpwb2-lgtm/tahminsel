@@ -189,6 +189,20 @@ describe("canonical betting vocabulary",()=>{
  });
 
 
+ it("keeps player-stat thresholds dynamic, official, and scoped to the documented match clock",()=>{
+  const thresholdIds=["player-shots-over-under","player-shots-on-target-over-under","player-fouls-over-under","player-fouls-won-over-under","player-assists-over-under","player-accurate-passes-over-under","player-offsides-over-under","player-tackles-over-under","player-passes"];
+  for(const id of thresholdIds){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"unverified",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",timeScope:"regulation_plus_extra_time",selections:[]});
+   expect(market.evidence?.some(e=>e.sourceUrl.includes("oyuncu-bahisleri"))).toBe(true);
+   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+  const saves=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-saves-over-under")!;
+  expect(saves).toMatchObject({verification:"unverified",selections:[]});
+  expect(saves.labelTr).toContain("canlı bahis");
+  expect(saves.evidence?.some(e=>e.sourceUrl.includes("oyuncu-bahisleri"))).toBe(true);
+ });
  it("catalogs official iddaa player-bet families without inventing dynamic player outcomes",()=>{
   const ids=["first-goal-player","last-goal-player","next-goal-player","anytime-goal-player","player-both-halves-goal","player-hat-trick","player-goal-and-team-win","player-header-goal","player-outside-box-goal","player-free-kick-goal","player-card","player-goal-and-card","player-assist","player-goal-or-assist","player-shots","player-shots-on-target","player-fouls-committed","player-fouls-drawn","player-offside","player-passes"];
   for(const id of ids){
