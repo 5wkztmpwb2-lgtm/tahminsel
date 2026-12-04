@@ -1,8 +1,8 @@
-export type MisliWeeklyEventState =
-  | "completed"
-  | "postponed"
-  | "cancelled"
-  | "not_completed_in_scheduled_period";
+export type MisliWeeklyStatus =
+  | "all_fixtures_completed"
+  | "at_least_one_postponed"
+  | "at_least_one_cancelled"
+  | "at_least_one_not_completed_in_scheduled_period";
 
 export type MisliWeeklySettlementDecision =
   | {status:"wait"; reason:string}
@@ -14,7 +14,7 @@ export type MisliWeeklySettlementDecision =
 export interface MisliWeeklySettlementInput {
   /** Only use after the market is confirmed as a Misli weekly special market. */
   productScope:"confirmed_weekly_special"|"single_match"|"unknown";
-  eventState:MisliWeeklyEventState;
+  weeklyStatus:MisliWeeklyStatus;
   /** True only when this exact selection's outcome is already final and cannot change. */
   selectionOutcomeDetermined?:boolean|null;
 }
@@ -29,14 +29,14 @@ export function decideMisliWeeklySettlement(input:MisliWeeklySettlementInput):Mi
   if(input.productScope!=="confirmed_weekly_special") {
     return {status:"blocked",reason:"This rule applies only to a confirmed Misli weekly special market"};
   }
-  if(input.eventState==="completed") {
+  if(input.weeklyStatus==="all_fixtures_completed") {
     return {
       status:"normal_completion_settlement",
       reason:"All covered fixtures completed; settle using the published weekly-market result definition",
       period:"scheduled_normal_time"
     };
   }
-  if(input.eventState==="postponed"||input.eventState==="cancelled"||input.eventState==="not_completed_in_scheduled_period") {
+  if(input.weeklyStatus==="at_least_one_postponed"||input.weeklyStatus==="at_least_one_cancelled"||input.weeklyStatus==="at_least_one_not_completed_in_scheduled_period") {
     if(input.selectionOutcomeDetermined===true) {
       return {
         status:"settle_determined_selection",
