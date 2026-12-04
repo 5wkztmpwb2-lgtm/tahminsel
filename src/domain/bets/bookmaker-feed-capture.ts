@@ -62,6 +62,7 @@ export interface CapturedBookmakerSelection {
 }
 
 export interface QuarantinedBookmakerSelection {
+  labelProvenance: LabelProvenance;
   bookmaker: Bookmaker;
   sourceEventId: string;
   fetchedAt: string;
