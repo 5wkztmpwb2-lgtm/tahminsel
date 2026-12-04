@@ -123,4 +123,30 @@ describe("BSD archive ingestion", () => {
     expect(writes).toEqual(["event:78", "checkpoint:1"]);
   });
 
+
+  it("stops before the next request when BSD reports zero daily quota", async () => {
+    const checkpoint = createBsdArchiveCheckpoint({
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 1, pageSize: 1
+    });
+    const requests: string[] = [];
+    let writes = 0;
+    const api = {
+      async get<T>(path: string) {
+        requests.push(path);
+        return {
+          data: { count: 1, results: [{ id: 79 }] } as T,
+          rateLimit: '"football";r=0;t=600',
+          rateLimitPolicy: '"football";q=7500;w=86400'
+        };
+      }
+    };
+    await expect(ingestBsdArchivePage(checkpoint, api, {
+      async upsertEvent() { writes++; },
+      async saveCheckpoint() { writes++; }
+    }, { maxEvents: 1, maxApiRequests: 10 })).rejects.toThrow(/daily API quota exhausted/);
+    expect(requests).toHaveLength(1);
+    expect(writes).toBe(0);
+    expect(checkpoint.nextOffset).toBe(0);
+  });
+
 });
