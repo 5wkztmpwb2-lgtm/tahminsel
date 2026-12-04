@@ -89,3 +89,11 @@
 - [ ] Reconcile Bilyoner help wording with the current official fixed-odds programme rules before implementing any Bilyoner-specific second-half interruption exception.
 - [ ] Verify the exact Bilyoner, Misli and Oley product/feed identities and official settlement payloads before production activation.
 - [ ] Add a separately modeled handicap match-result family to Oley's second-half interruption exception only after the market catalogue and official rule scope are reconciled.
+
+
+## Gate 1 — Current-rule correction and latest verification (2026-12-04)
+- [x] Locate the current 26.11.2024 Spor Toto official İddaa plan linked by Bilyoner; it supersedes the older PDF wording previously used for Oley's second-half interruption exception.
+- [x] Correct Oley policy: remove the unsupported second-half market exception; settle only explicitly irrevocably-determined selections after interruption, void explicitly unresolved selections at 1.00 after the local calendar-day deadline, and block unknown finality.
+- [x] Add a fail-closed test for unknown interruption-selection finality.
+- [x] Model Misli weekly market fixture status as an aggregate across all fixtures, not as a single-match status.
+- [ ] Run and verify CI for the current branch head after the Oley correction and Misli weekly policy changes.
