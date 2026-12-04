@@ -21,6 +21,7 @@ export interface BsdPlayerStatObservation {
   playerId: string;
   metric: BsdPlayerMetric;
   definitionId: string;
+  fetchedAt: string;
   fullTimeCount: number;
   minutesPlayed: number;
   periodScope: "full_time_only";
@@ -119,6 +120,7 @@ export function normalizeBsdPlayerStats(
         playerId: String(row.player_id),
         metric: mapping.metric,
         definitionId: mapping.definitionId,
+        fetchedAt: context.fetchedAt,
         fullTimeCount: count as number,
         minutesPlayed: row.minutes_played as number,
         periodScope: "full_time_only",
