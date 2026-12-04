@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090f1d"><title>Tahminsel V2</title>
+<style>
+:root{color-scheme:dark;--bg:#090f1d;--panel:#111b2d;--panel2:#17243a;--line:#263752;--muted:#91a3bd;--text:#edf4ff;--blue:#62a6ff;--green:#43d6a0;--amber:#f2bd62}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#19365b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.shell{max-width:1180px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#2777d5,#42d7ad);display:grid;place-items:center;font-size:23px;font-weight:900;color:#061323}.brand h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:12px}.pill{border:1px solid #73582c;background:#302617;color:#ffd58b;padding:7px 11px;border-radius:99px;font-size:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:5px 0 15px;border-bottom:1px solid var(--line)}nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid transparent;padding:10px 14px;border-radius:11px;font:inherit;cursor:pointer}nav button.active{background:#1b3150;border-color:#31547d;color:#fff}
+main{padding-top:22px}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.heading h2{margin:0;font-size:24px}.heading p{margin:5px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:linear-gradient(160deg,#15233a,#101a2a);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.metric{font-size:27px;font-weight:750;letter-spacing:-1px}.label{color:var(--muted);font-size:12px}.card h3{font-size:15px;margin:0 0 9px}.wide{grid-column:span 2}.full{grid-column:1/-1}.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--amber)}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}.list{display:grid;gap:10px}.item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #22314a}.item:last-child{border:0}.muted{color:var(--muted)}.notice{padding:14px 15px;border:1px solid #71562b;background:#2b2418;border-radius:12px;color:#f5d79f;margin:14px 0}.ok{color:var(--green)}.blocked{color:#ff9a91}.tag{font-size:11px;padding:4px 8px;border-radius:7px;background:#263750;color:#c9dcf6}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #344966;border-radius:13px}.small{font-size:12px;color:var(--muted)}footer{margin-top:28px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:760px){.shell{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 2}.heading h2{font-size:21px}}@media(max-width:420px){.grid{grid-template-columns:1fr}.wide{grid-column:span 1}.top{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body><div class="shell">
+<header class="top"><div class="brand"><div class="logo">T</div><div><h1>TAHMİNSEL <span class="sub">V2</span></h1><div class="sub">Futbol analiz ve karar platformu</div></div></div><div class="pill">● Canlı veri bağlantısı doğrulanmadı</div></header>
+<nav aria-label="Ana menü"><button class="active" data-tab="system">Sistem Durumu</button><button data-tab="bot">Tahmin Botu</button><button data-tab="coupons">Hazır Kuponlar</button><button data-tab="pool">Veri Havuzu</button></nav>
+<main>
+<section id="system" class="page"><div class="heading"><div><h2>Sistem Durumu</h2><p>Gerçekleşen geliştirme ve bağlantı kontrolleri</p></div><span class="tag">Geliştirme ortamı</span></div>
+<div class="grid">
+<div class="card"><div class="label">Bahis anlamlandırma</div><div class="metric ok">Hazır çekirdek</div><div class="small">Normalizasyon, eşleşme ve doğrulama kuralları</div></div>
+<div class="card"><div class="label">Otomatik testler</div><div class="metric ok">Başarılı</div><div class="small">Son GitHub kalite kontrolleri yeşil</div></div>
+<div class="card"><div class="label">Supabase</div><div class="metric blocked">Doğrulanmadı</div><div class="small">Canlı veritabanı bağlantısı henüz test edilmedi</div></div>
+<div class="card"><div class="label">Gerçek bahis akışı</div><div class="metric blocked">Bekliyor</div><div class="small">Operatör ham verisi ve kaynak eşlemesi eksik</div></div>
+<div class="card wide"><h3>Modül ilerlemesi</h3><div class="list">
+<div class="item"><span>Bahis Anlamlandırma Motoru</span><span class="status ok"><i class="dot"></i> Çekirdek + testler</span></div>
+<div class="item"><span>Gol ve maç sonucu botu</span><span class="status"><i class="dot"></i> Deneysel model</span></div>
+<div class="item"><span>Maç istatistikleri botu</span><span class="status"><i class="dot"></i> Henüz geliştirilmedi</span></div>
+<div class="item"><span>Oyuncu ve performans botu</span><span class="status"><i class="dot"></i> Henüz geliştirilmedi</span></div>
+<div class="item"><span>Merkez karar ve kupon motoru</span><span class="status"><i class="dot"></i> Henüz geliştirilmedi</span></div>
+</div></div>
+<div class="card wide"><h3>Bir sonraki zorunlu kapılar</h3><div class="list">
+<div class="item"><span>Gerçek operatör ham bahis verisi</span><span class="tag">Bekliyor</span></div>
+<div class="item"><span>Supabase canlı yazma/okuma testi</span><span class="tag">Bekliyor</span></div>
+<div class="item"><span>Uzman botların gerçek uygulaması</span><span class="tag">Bekliyor</span></div>
+<div class="item"><span>Uçtan uca uygulama ve yayın</span><span class="tag">Bekliyor</span></div>
+</div></div>
+<div class="card full"><h3>Önemli not</h3><p class="muted">Bu ekran mevcut geliştirme durumunu gösterir. Canlı maç, oran veya tahmin verisi üretmez. Kaynağı doğrulanmamış hiçbir veri gerçekmiş gibi gösterilmez.</p></div>
+</div></section>
+<section id="bot" class="page" hidden><div class="heading"><div><h2>Tahmin Botu</h2><p>Üç uzman botun ortak çalışma alanı</p></div></div><div class="notice">Tahmin üretimi şu anda kapalı. Gerçek kaynak verisi ve doğrulanmış bahis eşleşmeleri gelmeden tahmin gösterilmeyecek.</div><div class="grid"><div class="card"><h3>⚽ Gol ve maç sonucu</h3><p class="muted">Deneysel Poisson temel modeli mevcut. Üretim tahmini için kalibrasyon ve geçmiş testler eksik.</p><span class="tag">Deneysel / Kapalı</span></div><div class="card"><h3>📊 Maç istatistikleri</h3><p class="muted">Resmî ve eksiksiz istatistik verisi bekleniyor.</p><span class="tag">Geliştirilmedi</span></div><div class="card"><h3>👤 Oyuncu ve performans</h3><p class="muted">Oyuncu uygunluğu ve istatistik doğrulama kuralları var; uzman tahmin motoru henüz yok.</p><span class="tag">Geliştirilmedi</span></div><div class="card"><h3>🧠 Merkez karar</h3><p class="muted">Bot çıktıları için ortak sözleşme tanımlı. Karar birleştirme motoru henüz yok.</p><span class="tag">Geliştirilmedi</span></div></div></section>
+<section id="coupons" class="page" hidden><div class="heading"><div><h2>Hazır Kuponlar</h2><p>Yalnızca doğrulanmış bot seçimleriyle oluşturulacak</p></div></div><div class="empty"><h3>Henüz kupon yok</h3>Uzman botlar ve merkez karar motoru tamamlanmadığı için kupon üretilmiyor.</div></section>
+<section id="pool" class="page" hidden><div class="heading"><div><h2>Veri Havuzu</h2><p>Arşiv, kaynak kapsamı ve veri bütünlüğü</p></div></div><div class="grid"><div class="card"><div class="label">Arşiv altyapısı</div><div class="metric ok">Hazır</div><div class="small">PostgreSQL kayıt ve devam noktası katmanı</div></div><div class="card"><div class="label">Canlı veritabanı</div><div class="metric blocked">Bağlı değil*</div><div class="small">Canlı bağlantı testi bekliyor</div></div><div class="card"><div class="label">BSD geçmiş verisi</div><div class="metric">Doğrulanmadı</div><div class="small">Canlı yetkili örnek ve kapsama raporu bekliyor</div></div><div class="card"><div class="label">Arşiv sayısı</div><div class="metric">—</div><div class="small">Canlı veritabanından okunmadı</div></div><div class="card full"><h3>Veri güvenliği</h3><p class="muted">Eksik alanlar tahmin edilmez. Kaynağı, zamanı veya anlamı doğrulanamayan kayıtlar karantinada kalır. Tamamlanan maçların arşivlenmesi canlı veritabanı bağlantısı doğrulandıktan sonra devreye alınacak.</p></div></div><p class="small">* Proje panelinin sağlıklı görünmesi, uygulamanın PostgreSQL bağlantısının doğrulandığı anlamına gelmez.</p></section>
+</main><footer>Tahminsel V2 · Güvenilir veri yoksa tahmin yok.</footer></div>
+<script>
+const buttons=[...document.querySelectorAll("nav button")];const pages=[...document.querySelectorAll(".page")];
+buttons.forEach(b=>b.addEventListener("click",()=>{buttons.forEach(x=>x.classList.toggle("active",x===b));pages.forEach(p=>p.hidden=p.id!==b.dataset.tab);}));
+</script></body></html>
