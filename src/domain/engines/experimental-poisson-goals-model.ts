@@ -7,7 +7,7 @@ import type {
 const GOALS_FOR = "team_goals_scored";
 const GOALS_AGAINST = "team_goals_conceded";
 const MINIMUM_MATCHES_PER_SERIES = 5;
-const MAX_GOALS = 12;
+const MAX_GOALS = 50;
 
 interface GoalRates {
   homeExpected: number;
@@ -55,22 +55,24 @@ function deriveGoalRates(context: GoalResultModelContext): GoalRates | null {
   });
 
   const teamValues = (teamId: string, metric: string) => {
-    const seenMatches = new Set<string>();
-    return validHistory
+    const byMatch = new Map<string, (typeof validHistory)[number]>();
+    const rows = validHistory
       .filter((item) => item.subjectId === teamId && item.metric === metric)
-      .sort((a, b) => Date.parse(b.observedAt) - Date.parse(a.observedAt))
-      .filter((item) => {
-        if (seenMatches.has(item.matchId)) return false;
-        seenMatches.add(item.matchId);
-        return true;
-      })
-      .slice(0, 10);
+      .sort((a, b) => Date.parse(b.observedAt) - Date.parse(a.observedAt));
+
+    for (const item of rows) {
+      const existing = byMatch.get(item.matchId);
+      if (existing && existing.value !== item.value) return null;
+      if (!existing) byMatch.set(item.matchId, item);
+    }
+    return [...byMatch.values()].slice(0, 10);
   };
 
   const homeScored = teamValues(homeTeamId, GOALS_FOR);
   const homeConceded = teamValues(homeTeamId, GOALS_AGAINST);
   const awayScored = teamValues(awayTeamId, GOALS_FOR);
   const awayConceded = teamValues(awayTeamId, GOALS_AGAINST);
+  if (!homeScored || !homeConceded || !awayScored || !awayConceded) return null;
 
   const homeAttack = mean(homeScored.map((item) => item.value));
   const homeDefence = mean(homeConceded.map((item) => item.value));
