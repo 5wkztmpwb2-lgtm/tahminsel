@@ -18,6 +18,7 @@ export * from "./verified-card-settlement.js";
 export * from "./bsd-commentary-adapter.js";
 export * from "./bsd-incidents-adapter.js";
 export * from "./bsd-archive-scan.js";
+export * from "./bsd-archive-checkpoint.js";
 export * from "./bsd-league-catalog.js";
 export * from "./bsd-data-coverage.js";
 export * from "./bsd-archive-coverage-report.js";
