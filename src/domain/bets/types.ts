@@ -18,10 +18,10 @@ export interface CanonicalMarket {
   /** Explicit operator settlement semantics; never inferred from a market label. */
   settlementPolicy?: "iddaa_card_count";
   /** Dynamic operator choices (team/total thresholds, percentages or handicaps) are not fabricated as static outcomes. */
-  selectionModel?: "team_or_total_threshold" | "team_threshold" | "match_threshold" | "percentage_threshold";
+  selectionModel?: "team_or_total_threshold" | "team_threshold" | "match_threshold" | "percentage_threshold" | "player_threshold";
   thresholdPolicy?: "integer_at_least" | "percentage_point";
   /** Official settlement clock; the provider may expose a different period only with separate evidence. */
-  timeScope?: "regulation_90_plus_stoppage" | "first_half_plus_stoppage" | "regulation_plus_extra_time_and_shootout";
+  timeScope?: "regulation_90_plus_stoppage" | "first_half_plus_stoppage" | "regulation_plus_extra_time" | "regulation_plus_extra_time_and_shootout";
 }
 export interface SourceMarketLabel {
   bookmaker: Bookmaker; rawMarketName: string; rawSelectionName: string;
