@@ -4,6 +4,10 @@ const HFT: Record<string,string> = {
  "X/1":"X-1","X/X":"X-X","X/2":"X-2",
  "2/1":"2-1","2/X":"2-X","2/2":"2-2"
 };
+const SUPPORTED_BOOKMAKERS = ["nesine","iddaa","bilyoner","oley","misli"] as const;
+function validBookmaker(value: unknown): value is Bookmaker {
+ return typeof value === "string" && (SUPPORTED_BOOKMAKERS as readonly string[]).includes(value);
+}
 const ZERO_DRAW_HFT: Record<string,string> = {
  "1/0":"1-X","0/1":"X-1","0/0":"X-X","0/2":"X-2","2/0":"2-X"
 };
@@ -15,7 +19,7 @@ export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:strin
  return selectionId?{status:"matched",marketId:"half-time-full-time",selectionId}:{status:"unknown",reason:"Unrecognized HFT selection for "+bookmaker+": "+raw};
 }
 export function normalizeBinaryYesNo(raw:string):"yes"|"no"|null {
- const key=raw.trim().toLocaleLowerCase("tr-TR");
+ if(typeof raw !== "string" || raw.trim().length === 0) return null;\n const key=raw.trim().toLocaleLowerCase("tr-TR");
  if(["var","evet","yes"].includes(key))return "yes";
  if(["yok","hayır","hayir","no"].includes(key))return "no";
  return null;
@@ -33,7 +37,7 @@ export function normalizeFirstHalfResultAndBttsSelection(bookmaker:Bookmaker,raw
 }
 /** Bilyoner-specific four-way first/second-half BTTS market parser. */
 export function normalizeFirstSecondHalfBttsSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
- if(bookmaker!=="bilyoner")return {status:"unknown",reason:"This four-way market parser is currently verified only for Bilyoner"};
+ if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0)return {status:"unknown",reason:"Invalid bookmaker or first/second-half BTTS label"};\n if(bookmaker!=="bilyoner")return {status:"unknown",reason:"This four-way market parser is currently verified only for Bilyoner"};
  const parts=raw.trim().toLocaleLowerCase("tr-TR").split(/[\\/|]+|\s+ve\s+/).map(x=>x.trim());
  if(parts.length!==2)return {status:"unknown",reason:"Unrecognized first/second-half BTTS selection: "+raw};
  const yesNo=(x:string)=>["evet","var","yes"].includes(x)?"yes":["hayır","hayir","yok","no"].includes(x)?"no":null;
