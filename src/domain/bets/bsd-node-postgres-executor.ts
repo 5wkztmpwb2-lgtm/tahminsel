@@ -47,7 +47,7 @@ export function createBsdNodePostgresExecutor(pool: BsdNodePostgresPool): BsdPos
       } finally {
         client.release();
       }
-    }
+    },
 
     async withAdvisoryLock<T>(lockKey: number, work: () => Promise<T>) {
       if (!Number.isSafeInteger(lockKey) || lockKey < -2147483648 || lockKey > 2147483647) {
