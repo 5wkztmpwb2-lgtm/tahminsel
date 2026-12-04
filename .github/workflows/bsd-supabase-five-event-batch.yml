@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/bsd-supabase-five-event-batch.ts"
       - "src/domain/bets/bsd-api-client.ts"
+      - "src/domain/bets/bsd-archive-ingest.ts"
       - ".github/workflows/bsd-supabase-five-event-batch.yml"
   workflow_dispatch:
 
@@ -19,6 +20,7 @@ permissions:
 jobs:
   bounded-batch:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Checkout v2-clean-start
         uses: actions/checkout@v4
