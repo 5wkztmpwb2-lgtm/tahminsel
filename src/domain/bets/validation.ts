@@ -172,7 +172,7 @@ export function hasVerifiedCatalogEvidence(
   if (typeof market !== "object" || market === null ||
       market.verification !== "verified" ||
       (market.selectionModel === undefined && !Array.isArray(market.selections)) ||
-      (market.selectionModel !== undefined && (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0 || market.selections.length !== 0)) ||
+      (market.selectionModel !== undefined && (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0 || !Array.isArray(market.selections) || market.selections.length !== 0)) ||
       (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
   const canonicalSelections = market.selectionModel !== undefined ? market.selectionTemplates! : market.selections;
   if (canonicalSelections.length === 0 ||
