@@ -157,6 +157,38 @@ describe("goals and result bot", () => {
     expect(result.forecasts.every((item) => item.status === "insufficient_data")).toBe(true);
   });
 
+
+  it("does not pass same-match or post-kickoff observations to the model", () => {
+    const predict = vi.fn(() => ({
+      probability: 0.5,
+      confidence: "low" as const,
+      rationaleCodes: ["signal"],
+      evidenceIds: ["evidence-1"],
+    }));
+    const future = {
+      ...baseInput.observations[0]!,
+      matchId: "future-match",
+      evidenceId: "future-evidence",
+      observedAt: "2026-12-06T12:00:00.000Z",
+    };
+    const sameMatch = {
+      ...baseInput.observations[0]!,
+      matchId: baseInput.match.matchId,
+      evidenceId: "same-match-evidence",
+    };
+    const result = runGoalsAndResultBot({
+      ...baseInput,
+      observations: [...baseInput.observations, future, sameMatch],
+    }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: { ...model, predict },
+    });
+
+    expect(predict).toHaveBeenCalledTimes(2);
+    expect(predict.mock.calls[0]?.[0].observations).toHaveLength(1);
+    expect(result.forecasts.every((item) => item.status === "priced")).toBe(true);
+  });
+
   it("ignores markets owned by other specialist bots", () => {
     const result = runGoalsAndResultBot(baseInput, {
       generatedAt: "2026-12-04T12:00:00.000Z",
