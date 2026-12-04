@@ -212,7 +212,8 @@ export function createPostgresBsdArchivePersistence(
               OR jsonb_typeof(raw_record->'coverage'->'availability') IS DISTINCT FROM 'array'
               OR jsonb_typeof(raw_record->'coverage'->'statKeys') IS DISTINCT FROM 'array'
               OR jsonb_typeof(raw_record->'coverage'->'oddsMarkets') IS DISTINCT FROM 'array'
-              OR jsonb_typeof(raw_record->'coverage'->'completeness') NOT IN ('number', 'null')
+              OR (jsonb_typeof(raw_record->'coverage'->'completeness') IS DISTINCT FROM 'number'
+                AND jsonb_typeof(raw_record->'coverage'->'completeness') IS DISTINCT FROM 'null')
           )::integer AS coverage_shape_mismatch_count,
           COUNT(*) FILTER (
             WHERE raw_record->'coverage'->>'sourceId' IS DISTINCT FROM source_id
