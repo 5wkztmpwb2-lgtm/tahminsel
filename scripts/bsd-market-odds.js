@@ -73,6 +73,19 @@ async function getAllPaginatedRows(requestPage, pageSize = 200, maxPages = 100) 
   throw new Error("BSD sayfalama güvenlik sınırını aştı; eksik veri kaydedilmesin diye işlem durduruldu.");
 }
 
+function isExpectedPendingFailure(failure) {
+  return /BSD henüz bu maç için oran yayımlamadı/i.test(String(failure?.error || ""));
+}
+function annotateBsdFailure(failure) {
+  if (isExpectedPendingFailure(failure)) return { ...failure };
+  return { ...failure, sourceProvider: failure?.sourceProvider || "BSD" };
+}
+function filterBsdFailures(failures) {
+  return (Array.isArray(failures) ? failures : []).filter(row =>
+    !row?.sourceProvider || String(row.sourceProvider).toLowerCase() === "bsd"
+  );
+}
+
 function languageKey(value) {
   return String(value || "").trim().toLowerCase()
     .replace(/[ı]/g, "i").replace(/[ø]/g, "o").replace(/[æ]/g, "ae").replace(/[å]/g, "aa").replace(/[ä]/g, "a").replace(/[ö]/g, "o").replace(/[ð]/g, "d").replace(/[þ]/g, "th").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -260,7 +273,7 @@ async function main() {
 
   const oldResults = (previousOdds.results || []).filter(row => row.sourceProvider === "BSD");
   const otherProviderResults = (previousOdds.results || []).filter(row => row.sourceProvider && row.sourceProvider !== "BSD");
-  const oldFailures = previousOdds.failures || [];
+  const oldFailures = filterBsdFailures(previousOdds.failures || []);
   const parserChanged = Number(previousOdds.parserVersion || 0) !== PARSER_VERSION;
   const resultMap = new Map(oldResults.map(row => [String(row.eventId), row]));
   const failureMap = new Map(oldFailures.map(row => [String(row.eventId || ""), row]));
@@ -291,7 +304,7 @@ async function main() {
           kickoff: match.date, marketKeys: old.returnedMarkets || []
         });
       } else if (priorFailure) {
-        failures.push(priorFailure);
+        failures.push(annotateBsdFailure(priorFailure));
       }
       continue;
     }
@@ -350,10 +363,10 @@ async function main() {
       }
     } catch (error) {
       if (Number.isFinite(Number(error.quota?.remaining))) quotaRemaining = Number(error.quota.remaining);
-      failures.push({
+      failures.push(annotateBsdFailure({
         eventId, league: match.leagueSlug, match: match.home + " - " + match.away,
         error: error.message, attemptedAt: new Date().toISOString()
-      });
+      }));
       console.log(match.home + " - " + match.away + ": " + error.message);
       if (old) availabilityResults.push({
         league: match.leagueSlug, match: old.match, home: match.home,
@@ -438,5 +451,8 @@ module.exports = {
   languageKey,
   normalizeMarket,
   toBookmakers,
-  getAllPaginatedRows
+  getAllPaginatedRows,
+  isExpectedPendingFailure,
+  annotateBsdFailure,
+  filterBsdFailures
 };
