@@ -24,3 +24,10 @@ export function calculateCardPoints(events:readonly CardEvent[],policy:CardPoint
  }
  return points;
 }
+
+export function settleTotalGoalsRange(homeGoals:number,awayGoals:number):{status:"settled";winningSelectionId:string}|{status:"invalid";reason:string} {
+ if(!Number.isInteger(homeGoals)||!Number.isInteger(awayGoals)||homeGoals<0||awayGoals<0)return {status:"invalid",reason:"Scores must be non-negative integers"};
+ const total=homeGoals+awayGoals;
+ const winningSelectionId=total<=1?"0-1":total<=3?"2-3":total<=5?"4-5":"6-plus";
+ return {status:"settled",winningSelectionId};
+}
