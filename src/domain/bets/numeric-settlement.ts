@@ -51,7 +51,7 @@ export function settleFirstHalfShotsOverUnder(s:ShotCountSnapshot,line:number,si
 }
 /** Second-half total shots are full-time shots minus first-half shots. */
 export function settleSecondHalfShotsOverUnder(s:ShotCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(!validShotSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent shot-count snapshot"};
+ if(!s||s.metric!=="shots"||!validShotSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent shot-count snapshot"};
  return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
 }
 /** Full-time shots on target; the caller must supply the shots-on-target feed, not total shots. */
@@ -66,7 +66,7 @@ export function settleFirstHalfShotsOnTargetOverUnder(s:ShotsOnTargetCountSnapsh
 }
 /** Second-half shots on target are full-time shots on target minus first-half shots on target. */
 export function settleSecondHalfShotsOnTargetOverUnder(s:ShotsOnTargetCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(!validShotSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent shots-on-target snapshot"};
+ if(!s||s.metric!=="shots_on_target"||!validShotSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent shots-on-target snapshot"};
  return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
 }
 
