@@ -272,7 +272,7 @@ describe("canonical betting vocabulary",()=>{
    ["total-fouls","match_threshold","integer_at_least"],
    ["team-offsides","team_threshold","integer_at_least"],
    ["total-offsides-over-under","match_threshold","integer_at_least"],
-   ["team-throw-ins","team_threshold","integer_at_least"],
+   ["team-throw-ins","team_or_total_threshold","integer_at_least"],
    ["total-throw-ins","match_threshold","integer_at_least"],
    ["team-goal-kicks","team_or_total_threshold","integer_at_least"],
    ["total-goal-kicks","match_threshold","integer_at_least"],
