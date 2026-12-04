@@ -54,6 +54,8 @@ describe("source label normalization",()=>{
   expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Hayır / Evet").selectionId).toBe("no-yes");
   expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Hayır / Hayır").selectionId).toBe("no-no");
   expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Evet / Hayır").selectionId).toBe("yes-no");
+  expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Evet ve Evet").selectionId).toBe("yes-yes");
+  expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Hayır ve Evet").selectionId).toBe("no-yes");
   expect(normalizeFirstSecondHalfBttsSelection("nesine","Evet / Evet").status).toBe("unknown");
  });
  it("rejects ambiguous market labels",()=>{expect(normalizeBinaryYesNo("Olabilir")).toBeNull();expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","1 & 2").status).toBe("unknown");});
