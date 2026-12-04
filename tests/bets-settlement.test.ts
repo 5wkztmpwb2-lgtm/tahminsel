@@ -7,10 +7,10 @@ describe("score-based settlement outcomes",()=>{
   expect(settleMatchResult({halfTimeHome:0,halfTimeAway:1,fullTimeHome:0,fullTimeAway:2})).toEqual({status:"settled",winningSelectionId:"2"});
  });
  it("settles the three double-chance outcomes",()=>{
-  expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"1x"});
-  expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"x2"});
-  expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"x2"});
-  expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0})).toEqual({status:"settled",winningSelectionId:"12"});
+  expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionIds:["1x","12"]});
+  expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:1,fullTimeAway:1})).toEqual({status:"settled",winningSelectionIds:["1x","x2"]});
+  expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:0,fullTimeAway:1})).toEqual({status:"settled",winningSelectionIds:["x2","12"]});
+  expect(settleDoubleChance({halfTimeHome:0,halfTimeAway:0,fullTimeHome:2,fullTimeAway:0})).toEqual({status:"settled",winningSelectionIds:["1x","12"]});
  });
   it("settles HFT from half-time and full-time results",()=>expect(settleHalfTimeFullTime({halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"1-1"}));
  it("settles first-half result plus BTTS",()=>expect(settleFirstHalfResultAndBtts({halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1})).toEqual({status:"settled",winningSelectionId:"1-yes"}));
