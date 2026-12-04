@@ -10,6 +10,12 @@ const nesineFootballRulesEvidence = [{
 const binary=(id:string,labelTr:string)=>({id,labelTr,...u});
 const selections=(pairs:readonly (readonly [string,string])[])=>pairs.map(([id,labelTr])=>({id,labelTr,...u}));
 const verifiedNesineRulebookSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballRulesEvidence}));
+const iddaaFootballMarketDirectoryEvidence = [{
+ bookmaker:"iddaa" as const,
+ sourceUrl:"https://www.iddaa.com/yardim/futbol",
+ checkedAt:"2026-12-05T00:00:00Z",
+ notes:"Resmî futbol yardım dizini market adlarını listeler; tek başına seçim etiketlerini veya çizgileri doğrulamaz."
+}];
 const iddaaBulletinEvidence = [{
  bookmaker:"iddaa" as const,
  sourceUrl:"https://www.iddaa.com/dosyalar/bayimalzemeleri/20_23_eylul_bulten.pdf",
@@ -78,6 +84,18 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"total-corners-range",family:"corners",labelTr:"Toplam Korner Aralığı",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["0-8","0–8"],["9-11","9–11"],["12-plus","12+"]])},
  {id:"first-half-corners-range",family:"corners",labelTr:"İlk Yarı Korner Aralığı",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["0-4","0–4"],["5-6","5–6"],["7-plus","7+"]])},
  {id:"total-cards-over-under",family:"cards",labelTr:"Toplam Kart Alt/Üst (çizgiler dinamik)",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
+ {id:"first-half-total-cards-over-under",family:"cards",labelTr:"İlk Yarı Toplam Kart Alt/Üst",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,linePolicy:"european_half",selections:overUnderSelections()},
+ {id:"referee-var-review-count-over-under",family:"var",labelTr:"Hakemin VAR Monitörüne Gitme Sayısı Alt/Üst",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,linePolicy:"european_half",selections:overUnderSelections()},
+ {id:"team-goal-kicks",family:"team_stats",labelTr:"Takım Kale Vuruşu (seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"team-tackles",family:"team_stats",labelTr:"Takım Top Çalma (seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"team-interceptions",family:"team_stats",labelTr:"Takım Pas Arası (seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"team-throw-ins",family:"throw_ins",labelTr:"Takım Taç Atışı (seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"team-offsides",family:"offsides",labelTr:"Takım Ofsayt (seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"home-team-fouls",family:"fouls",labelTr:"Ev Sahibi Takım Faul (seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"away-team-fouls",family:"fouls",labelTr:"Deplasman Takım Faul (seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"which-team-advances",family:"match_result",labelTr:"Hangi Takım Tur Atlar (seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"both-halves-over",family:"goals",labelTr:"İki Yarı da Üst (çizgi ve seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
+ {id:"both-halves-under",family:"goals",labelTr:"İki Yarı da Alt (çizgi ve seçenek sözleşmesi bekleniyor)",verification:"unverified",evidence:iddaaFootballMarketDirectoryEvidence,selections:[]},
  {id:"first-half-offsides-over-under",family:"offsides",labelTr:"İlk Yarı Ofsayt Alt/Üst (çizgiler dinamik)",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
  {id:"total-offsides-over-under",family:"offsides",labelTr:"Toplam Ofsayt Alt/Üst (çizgiler dinamik)",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
  {id:"first-half-shots-over-under",family:"shots",labelTr:"İlk Yarı Toplam Şut Alt/Üst (çizgiler dinamik)",verification:"unverified",linePolicy:"european_half",selections:overUnderSelections()},
