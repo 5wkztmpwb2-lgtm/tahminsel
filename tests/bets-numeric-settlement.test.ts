@@ -452,3 +452,20 @@ describe("first and last goal team plus half settlement",()=>{
   expect(settleFirstOrLastGoalTeamAndPeriod([events[0]!,{...events[0]!,matchMinute:89}],"last","away-second_half").status).toBe("invalid");
  });
 });
+
+describe("null snapshot runtime guards",()=>{
+ it("returns invalid instead of throwing for null numeric snapshots",()=>{
+  const nil=null as any;
+  expect(settleFirstHalfCornersOverUnder(nil,0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeShotsOverUnder(nil,0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeFoulsCommittedOverUnder(nil,0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeFoulsWonOverUnder(nil,0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeOffsidesOverUnder(nil,0.5,"over").status).toBe("invalid");
+  expect(settlePassesOverUnder(nil,"full_time",0.5,"over").status).toBe("invalid");
+  expect(arePassCountsConsistent(nil,nil,nil)).toBe(false);
+  expect(settlePossessionOverUnder(nil,"full_time","home",50.5,"over").status).toBe("invalid");
+  expect(settleGoalkeeperSavesOverUnder(nil,"full_time","home",0.5,"over").status).toBe("invalid");
+  expect(settleThrowInsOverUnder(nil,"full_time",0.5,"over").status).toBe("invalid");
+  expect(settleOddEven(nil,"full_time","even").status).toBe("invalid");
+ });
+});
