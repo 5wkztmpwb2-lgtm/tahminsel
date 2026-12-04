@@ -30,6 +30,33 @@ export function settleDoubleChance(s:FootballScoreSnapshot):MultiSettlementResul
  const winningSelectionIds=outcome==="1"?["1x","12"]:outcome==="X"?["1x","x2"]:["x2","12"];
  return {status:"settled",winningSelectionIds};
 }
+export type TeamWinMargin="win_by_1"|"win_by_2"|"win_by_3_plus"|"draw"|"lose_by_1"|"lose_by_2"|"lose_by_3_plus";
+/** Team perspective: goal margin is calculated from the final regulation-time score. */
+export function settleTeamWinMargin(s:FootballScoreSnapshot,team:"home"|"away"):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
+ const own=team==="home"?s.fullTimeHome:s.fullTimeAway;
+ const opponent=team==="home"?s.fullTimeAway:s.fullTimeHome;
+ const margin=own-opponent;
+ const winningSelectionId:TeamWinMargin=margin===0?"draw":margin>0?(margin===1?"win_by_1":margin===2?"win_by_2":"win_by_3_plus"):(margin===-1?"lose_by_1":margin===-2?"lose_by_2":"lose_by_3_plus");
+ return {status:"settled",winningSelectionId};
+}
+/** Team's full-time goal count paired with the canonical full-time result (1/X/2). */
+export function settleTeamGoalsAndMatchResult(s:FootballScoreSnapshot,team:"home"|"away"):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
+ const goals=team==="home"?s.fullTimeHome:s.fullTimeAway;
+ return {status:"settled",winningSelectionId:`${goals}-${result(s.fullTimeHome,s.fullTimeAway)}`};
+}
+/** A clean-sheet win requires the selected team to win and concede zero goals. */
+export function settleTeamWinToNil(s:FootballScoreSnapshot,team:"home"|"away"):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
+ const own=team==="home"?s.fullTimeHome:s.fullTimeAway;
+ const opponent=team==="home"?s.fullTimeAway:s.fullTimeHome;
+ return {status:"settled",winningSelectionId:own>opponent&&opponent===0?"yes":"no"};
+}
+
 /** Combines a team's first/second-half scoring or conceding pattern with the regulation-time match result. */
 export type TeamHalfGoalResultMetric="scored"|"conceded";
 export function settleTeamHalfGoalsAndMatchResult(s:FootballScoreSnapshot,team:"home"|"away",metric:TeamHalfGoalResultMetric):SettlementResult {
