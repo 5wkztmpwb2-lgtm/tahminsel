@@ -39,7 +39,8 @@
 - [x] Add PostgreSQL-backed shared quota reservations and provider-header reconciliation across workers.
 - [x] Mandatory event/availability failures, quota exhaustion and HTTP 429 leave the archive checkpoint unchanged; no blind automatic retries.
 - [x] Optional section failures are isolated and persisted as explicit `failed` status while successful sections and the page checkpoint commit.
-- [ ] Add a scheduled repair worker that reloads archived events with failed sections and retries only those sections under the shared quota guard.
+- [x] Add a bounded repair worker that selects archived events with failed sections and retries only those sections under the shared quota guard; page checkpoints are untouched.
+- [ ] Schedule the repair worker in production and verify a live PostgreSQL repair cycle, including provider 429 handling.
 - [x] PostgreSQL baseline schema for archive records and resumable league-season checkpoints; provider-neutral until a database is provisioned.
 - [x] Driver-neutral PostgreSQL persistence adapter with idempotent event/checkpoint upserts, checkpoint recovery, safe create-or-resume initialization and transaction-aware page commits.
 - [x] Concurrent checkpoint initialization uses insert-if-absent and reloads the authoritative row.
