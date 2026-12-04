@@ -5,6 +5,19 @@ function valid(s:FootballScoreSnapshot):boolean {
  return Object.values(s).every(v=>Number.isInteger(v)&&v>=0)&&s.fullTimeHome>=s.halfTimeHome&&s.fullTimeAway>=s.halfTimeAway;
 }
 function result(h:number,a:number):ResultCode{return h>a?"1":h<a?"2":"X";}
+
+/** Full-time result and double chance use regulation time plus referee-added time only. */
+export function settleMatchResult(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ return {status:"settled",winningSelectionId:result(s.fullTimeHome,s.fullTimeAway)};
+}
+export function settleDoubleChance(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const outcome=result(s.fullTimeHome,s.fullTimeAway);
+ const winningSelectionId=outcome==="1"?"1x":outcome==="X"?"1x":"";
+ const selection=outcome==="2"?"x2":outcome==="X"?"x2":outcome==="1"?"12":"";
+ return {status:"settled",winningSelectionId:selection || winningSelectionId};
+}
 export function settleHalfTimeFullTime(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return {status:"settled",winningSelectionId:`${result(s.halfTimeHome,s.halfTimeAway)}-${result(s.fullTimeHome,s.fullTimeAway)}`};
