@@ -13,6 +13,25 @@ const ZERO_DRAW_HFT: Record<string,string> = {
  "1/0":"1-X","0/1":"X-1","0/0":"X-X","0/2":"X-2","2/0":"2-X"
 };
 
+/** Canonical match-result parser. Both feed tokens 0 and X resolve to the same draw ID; production authorization remains registry-gated. */
+export function normalizeMatchResultSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
+ if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
+  return {status:"unknown",reason:"Invalid bookmaker or match-result selection"};
+ }
+ const key=raw.trim().toUpperCase().replace(/\\s+/g,"");
+ const selectionId=key==="1"?"1":key==="2"?"2":key==="0"||key==="X"?"X":undefined;
+ return selectionId?{status:"matched",marketId:"match-result",selectionId}:{status:"unknown",reason:"Unrecognized match-result selection: "+raw};
+}
+/** Syntactic double-chance parser. Draw aliases 0 and X share canonical selection IDs. */
+export function normalizeDoubleChanceSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
+ if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
+  return {status:"unknown",reason:"Invalid bookmaker or double-chance selection"};
+ }
+ const key=raw.trim().toUpperCase().replace(/\\s+/g,"").replace(/VEYA|VE/g,"").replace(/[\\/|+]/g,"");
+ const aliases:Record<string,string>={"1X":"1x","10":"1x","X2":"x2","02":"x2","12":"12"};
+ const selectionId=aliases[key];
+ return selectionId?{status:"matched",marketId:"double-chance",selectionId}:{status:"unknown",reason:"Unrecognized double-chance selection: "+raw};
+}
 /** Syntactic HFT parser. Zero-draw aliases are enabled only for operators whose official rules publish 0 for a draw. */
 export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
