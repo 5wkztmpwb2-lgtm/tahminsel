@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,hasVerifiedCatalogEvidence} from "../src/domain/bets/index.js";
+import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
  it("keeps canonical market IDs globally unique",()=>expect(new Set(INITIAL_MARKET_CATALOG.map(x=>x.id)).size).toBe(INITIAL_MARKET_CATALOG.length));
  it("contains all nine HFT outcomes",()=>expect(HALF_TIME_FULL_TIME_MARKET.selections.map(x=>x.id)).toEqual(["1-1","1-X","1-2","X-1","X-X","X-2","2-1","2-X","2-2"]));
@@ -139,4 +139,18 @@ describe("canonical betting vocabulary",()=>{
   expect(goalsRange?.selections.map(x=>x.id)).toEqual(["0-1","2-3","4-5","6-plus"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under")?.selections.map(x=>x.id)).toEqual(["under","over"]);
  });
+
+ it("passes a whole-catalog integrity audit before production mapping readiness",()=>{
+  expect(auditCanonicalMarketCatalog(INITIAL_MARKET_CATALOG)).toEqual([]);
+ });
+ it("detects duplicate markets, duplicate selections, and incomplete verified evidence",()=>{
+  const original=INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result")!;
+  const broken={...original,selections:[{...original.selections[0]!},{...original.selections[0]!},{...original.selections[1]!,evidence:[]}],evidence:[]};
+  const issues=auditCanonicalMarketCatalog([broken,broken]);
+  expect(issues.map(x=>x.code)).toContain("duplicate_market_id");
+  expect(issues.map(x=>x.code)).toContain("duplicate_selection_id");
+  expect(issues.map(x=>x.code)).toContain("verified_market_missing_evidence");
+  expect(issues.map(x=>x.code)).toContain("verified_selection_missing_evidence");
+ });
+
 });
