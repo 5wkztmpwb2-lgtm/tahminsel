@@ -103,7 +103,8 @@ describe("PostgreSQL BSD archive persistence", () => {
     expect(checkpoint.status).toBe("pending");
     expect(statements).toHaveLength(3);
     expect(statements[0]).toContain("SELECT");
-    expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoints");
+    expect(statements[1]).toContain("UPDATE bsd_archive_checkpoints");
+    expect(statements[1]).toContain("AND next_offset = $12");
     expect(statements[1]).toContain("DO NOTHING");
     expect(statements[2]).toContain("SELECT");
   });
@@ -145,7 +146,10 @@ describe("PostgreSQL BSD archive persistence", () => {
       async transaction(work) {
         transactionUsed = true;
         return work({
-          async query(sql) { statements.push(sql); return {}; }
+          async query(sql) {
+            statements.push(sql);
+            return sql.includes("UPDATE bsd_archive_checkpoints") ? { rowCount: 1 } : {};
+          }
         });
       }
     });
@@ -164,11 +168,51 @@ describe("PostgreSQL BSD archive persistence", () => {
     await persistence.commitPage([record], {
       ...checkpoint, nextOffset: 1, completedPages: 1,
       processedEventIds: [77], status: "complete"
-    });
+    }, checkpoint);
     expect(transactionUsed).toBe(true);
     expect(statements).toHaveLength(2);
     expect(statements[0]).toContain("INSERT INTO bsd_archive_events");
     expect(statements[1]).toContain("INSERT INTO bsd_archive_checkpoints");
+  });
+
+  it("rejects a stale worker page instead of overwriting an advanced checkpoint", async () => {
+    const statements: string[] = [];
+    let rolledBack = false;
+    const persistence = createPostgresBsdArchivePersistence({
+      async query() { throw new Error("Page writes must use the transaction client"); },
+      async transaction(work) {
+        try {
+          return await work({
+            async query(sql) {
+              statements.push(sql);
+              return sql.includes("UPDATE bsd_archive_checkpoints") ? { rowCount: 0 } : {};
+            }
+          });
+        } catch (error) {
+          rolledBack = true;
+          throw error;
+        }
+      }
+    });
+    const record = createBsdArchivedEventRecord({
+      eventId: 77, leagueId: 4, seasonId: 2026,
+      fetchedAt: "2026-12-04T02:00:00Z",
+      event: { id: 77, status: "finished" },
+      coverage: createBsdEventCoverageSnapshot({
+        event_id: 77, status: "finished", available: { stats: true }
+      }),
+      sections: { stats: { corners: 4 } }
+    });
+    const expected = createBsdArchiveCheckpoint({
+      leagueId: 4, seasonId: 2026, expectedFinishedCount: 2, pageSize: 1
+    });
+    await expect(persistence.commitPage([record], {
+      ...expected, nextOffset: 1, completedPages: 1, processedEventIds: [77]
+    }, expected)).rejects.toThrow("checkpoint conflict");
+    expect(rolledBack).toBe(true);
+    expect(statements).toHaveLength(2);
+    expect(statements[0]).toContain("INSERT INTO bsd_archive_events");
+    expect(statements[1]).toContain("UPDATE bsd_archive_checkpoints");
   });
 
   it("refuses to resume when the upstream finished count has changed", async () => {
