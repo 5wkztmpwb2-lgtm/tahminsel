@@ -155,7 +155,6 @@ export function createPostgresBsdArchivePersistence(
       if (executor.transaction) await executor.transaction(writePage);
       else await writePage(executor);
     }
-    }
   };
 }
 
