@@ -112,3 +112,13 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - The rulebook defines first-half result, second-half result (first-half score excluded), and first-half/match-result as separate markets. It also defines HFT as the combined first-half and match result; the exact operator feed aliases and separators remain unverified.
 - The official game plan is published on Misli's own rules page/PDF: https://images.misli.com/OyunKurallari/Iddaa_Oyun_Kurallari.pdf. Relevant clauses: football match/half/HFT at PDF page 7; BTTS and own-goal treatment at PDF page 11; corner counting at PDF page 12.
 - This replaces the earlier incorrect Misli BTTS own-goal exclusion note. No production feed mapping should be inferred from a rulebook alone.
+
+
+## Nesine / İddaa official football rulebook findings (checked 2026-12-04)
+- The official İddaa game plan hosted by Nesine defines match result as normal time only, excluding extra time and penalties unless the programme explicitly says otherwise. First-half result includes referee-added time; second-half result is settled on the second-half score alone and explicitly ignores the first-half result.
+- First-half / match-result is a distinct combined market using the official first-half and match results. This supports the canonical separation already modeled; it does not establish the actual raw feed strings or selection delimiters.
+- The rulebook defines BTTS for first half, second half or full match and explicitly says own goals count. This is directly relevant to Nesine/İddaa rulebook semantics and differs from player-goalscorer markets, where own goals have separate exclusions.
+- Corner totals count corners actually taken, not awarded-but-unused corners; a retaken corner counts once. This is an important settlement rule for the corner event model.
+- Official source: https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf (football clauses 2–5, 21, 22 and corner clauses 22–28). Nesine's catalogue confirms market availability, including first-half result + BTTS, first-half BTTS and first-half result and goals as distinct offerings: https://www.nesine.com/iddaa/futbol.
+- This evidence supports the official İddaa game-plan semantics surfaced through Nesine. It does not prove that Nesine's proprietary odds feed uses identical raw market labels, aliases or every special-market settlement; capture and verify those separately.
+- Oley's official public “about” page confirms the operator identity only; no official Oley football settlement document or exact feed label has yet been verified. Do not inherit Nesine/İddaa rules for Oley without evidence.
