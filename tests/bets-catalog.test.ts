@@ -38,6 +38,18 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-and-total-goals")?.selections.map(x=>x.id)).toEqual(["1-under","X-under","2-under","1-over","X-over","2-over"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")?.selections.map(x=>x.id)).toEqual(["under-yes","over-yes","under-no","over-no"]);
  });
+ it("records iddaa directory-only markets without promoting their unknown selections",()=>{
+  for(const id of ["team-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","which-team-advances","both-halves-over","both-halves-under"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.selections).toEqual([]);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+  const firstHalfCards=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-total-cards-over-under")!;
+  expect(firstHalfCards.verification).toBe("unverified");
+  expect(firstHalfCards.selections.map(x=>x.id)).toEqual(["under","over"]);
+  expect(firstHalfCards.selections.every(x=>x.verification==="unverified")).toBe(true);
+ });
  it("verifies iddaa bulletin evidence for mapped result, total and card markets",()=>{
   for(const id of ["match-result","double-chance","match-result-and-total-goals","total-goals-over-under","first-half-goals-over-under","red-card-occurs","total-corners-over-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
