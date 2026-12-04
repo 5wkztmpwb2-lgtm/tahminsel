@@ -236,7 +236,7 @@ describe("market-specific odd-even settlement",()=>{
   const goals={metric:"goals" as const,firstHalf:1,fullTime:4};
   const corners={metric:"corners" as const,firstHalf:5,fullTime:8};
   expect(settleOddEven(goals,"first_half","odd")).toEqual({status:"settled",outcome:"win"});
-  expect(settleOddEven(goals,"second_half","odd")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleOddEven(goals,"second_half","odd")).toEqual({status:"settled",outcome:"win"});
   expect(settleOddEven(goals,"full_time","even")).toEqual({status:"settled",outcome:"win"});
   expect(settleOddEven(corners,"full_time","even")).toEqual({status:"settled",outcome:"win"});
   expect(settleOddEven(corners,"first_half","odd")).toEqual({status:"settled",outcome:"win"});
@@ -311,7 +311,7 @@ describe("team first/second-half goal patterns",()=>{
  });
  it("settles conceded-goal patterns independently from scoring patterns",()=>{
   expect(settleTeamHalfGoalPattern(events,"home","conceded","no_yes")).toEqual({status:"settled",outcome:"win"});
-  expect(settleTeamHalfGoalPattern(events,"away","conceded","yes_no")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamHalfGoalPattern(events,"away","conceded","yes_yes")).toEqual({status:"settled",outcome:"win"});
   expect(settleTeamHalfGoalPattern(events,"home","conceded","yes_yes")).toEqual({status:"settled",outcome:"loss"});
  });
  it("rejects unknown team, metric, pattern and inconsistent events",()=>{
