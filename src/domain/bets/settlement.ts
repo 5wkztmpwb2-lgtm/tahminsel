@@ -3,6 +3,7 @@ export type ResultCode="1"|"X"|"2";
 export interface FootballScoreSnapshot {halfTimeHome:number;halfTimeAway:number;fullTimeHome:number;fullTimeAway:number}
 export type SettlementResult={status:"settled";winningSelectionId:string}|{status:"invalid";reason:string;winningSelectionId?:never};
 function valid(s:FootballScoreSnapshot):boolean {
+ if(!s || typeof s !== "object")return false;
  return Object.values(s).every(v=>Number.isInteger(v)&&v>=0)&&s.fullTimeHome>=s.halfTimeHome&&s.fullTimeAway>=s.halfTimeAway;
 }
 function result(h:number,a:number):ResultCode{return h>a?"1":h<a?"2":"X";}
