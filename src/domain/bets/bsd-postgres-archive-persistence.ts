@@ -135,6 +135,21 @@ export function createPostgresBsdArchivePersistence(
   };
 
   const persistence = {
+    runRepairExclusive: repairLockEnabled
+      ? async <T>(work: (lockedPersistence: {
+          listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
+          upsertEvent(record: BsdArchivedEventRecord): Promise<void>;
+        }) => Promise<T>): Promise<T> => {
+          if (!executor.withAdvisoryLock) {
+            throw new Error("BSD archive repair requires a session advisory-lock capable PostgreSQL executor");
+          }
+          return executor.withAdvisoryLock(1112757330, lockedExecutor => {
+            const lockedPersistence = createPostgresBsdArchivePersistence(lockedExecutor, false);
+            return work(lockedPersistence);
+          });
+        }
+      : undefined,
+
     async loadCheckpoint(leagueId, seasonId) {
       if (!Number.isSafeInteger(leagueId) || leagueId <= 0 ||
           !Number.isSafeInteger(seasonId) || seasonId <= 0) {
@@ -412,20 +427,6 @@ export function createPostgresBsdArchivePersistence(
     }
   };
 
-  if (repairLockEnabled) {
-    persistence.runRepairExclusive = async <T>(work: (lockedPersistence: {
-      listEventsWithFailedSections(limit: number): Promise<BsdArchivedEventRecord[]>;
-      upsertEvent(record: BsdArchivedEventRecord): Promise<void>;
-    }) => Promise<T>): Promise<T> => {
-      if (!executor.withAdvisoryLock) {
-        throw new Error("BSD archive repair requires a session advisory-lock capable PostgreSQL executor");
-      }
-      return executor.withAdvisoryLock(1112757330, lockedExecutor => {
-        const lockedPersistence = createPostgresBsdArchivePersistence(lockedExecutor, false);
-        return work(lockedPersistence);
-      });
-    };
-  }
   return persistence;
 }
 
