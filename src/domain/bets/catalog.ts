@@ -13,7 +13,7 @@ const verifiedIddaaSelections=(pairs:readonly (readonly [string,string])[])=>sel
 const hftEvidence = [
  {bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-mac-sonucu-244",checkedAt:"2026-12-05T00:00:00Z",notes:"Resmî yardım sayfası dokuz İY/MS kombinasyonunu tek tek tanımlar."},
  {bookmaker:"bilyoner" as const,sourceUrl:"https://yardim.bilyoner.com/hc/tr/articles/22942299548049-%C4%B0lk-Yar%C4%B1-Ma%C3%A7-Sonucu",checkedAt:"2026-12-05T00:00:00Z",sourceVersion:"28 Şubat 2024",notes:"Resmî ve doğrudan İY/MS yardım sayfası dokuz kombinasyonun tamamını 0 beraberlik gösterimiyle tanımlar."},
- {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3349005",checkedAt:"2026-12-05T00:00:00Z",notes:"Nesine resmî futbol programı dokuz İY/MS seçeneğini X beraberlik gösterimiyle listeler."},
+ {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-05T00:00:00Z",notes:"Nesine resmî futbol programı dokuz İY/MS seçeneğini X beraberlik gösterimiyle listeler."},
 ];
 export const HALF_TIME_FULL_TIME_MARKET:CanonicalMarket={
  id:"half-time-full-time",family:"half_time_full_time",labelTr:"İlk Yarı / Maç Sonucu",
