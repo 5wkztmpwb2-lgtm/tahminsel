@@ -26,7 +26,7 @@ export function extractEuropeanHalfLineFromMarketLabel(raw:string):number|null {
  if(typeof raw!=="string" || raw.trim().length===0)return null;
  const numbers=[...raw.matchAll(/(\d+(?:[.,]\d+)?)/g)];
  if(numbers.length!==1 || !numbers[0]?.[1])return null;
- if(!/(alt\s*\/\s*üst|gol|korner|kart|şut|sut|faul|pas)/iu.test(raw))return null;
+ if(!/(alt(?:ı)?\s*\/\s*üst(?:ü)?|a\s*\/\s*ü|gol|korner|kart|şut|sut|faul|pas)/iu.test(raw))return null;
  return normalizeEuropeanHalfLine(numbers[0][1]);
 }
 /** Syntactic Alt/Üst selection parser; source-specific production use remains registry-gated. */
