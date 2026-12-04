@@ -72,7 +72,8 @@ export function buildMarketMappingReadiness(
       const missingSelectionIds = requiredSelectionIds.filter((id) => !mappedSelectionIds.includes(id));
       const invalidMappingCount = sourceRows.length - validRows.length;
       let status: MappingReadiness;
-      const catalogVerified = hasVerifiedCatalogEvidence(market, bookmaker);
+      const catalogVerified = !ambiguousMarketIds.has(market.id) &&
+        hasVerifiedCatalogEvidence(market, bookmaker);
 
       // Surface source-label conflicts even while catalog semantics remain unverified.
       if (conflictRows.length > 0) {
