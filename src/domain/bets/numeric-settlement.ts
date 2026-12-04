@@ -136,25 +136,30 @@ function eligibleCardEvents(events:readonly CardEvent[],period?:CardMarketPeriod
 }
 /** Counts distinct eligible card events; it does not convert cards into points. */
 export function calculateCardCount(events:readonly CardEvent[]):number {
+ if(!Array.isArray(events))return Number.NaN;
  return eligibleCardEvents(events).length;
 }
 /** Counts eligible cards in one period; full_time aggregates both halves. */
 export function calculateCardCountForPeriod(events:readonly CardEvent[],period:CardMarketPeriod):number {
+ if(!Array.isArray(events))return Number.NaN;
  if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return Number.NaN;
  return eligibleCardEvents(events,period).length;
 }
 /** Card points are policy-injected because operator scoring rules can differ. */
 export function isValidCardPointPolicy(policy:CardPointPolicy):boolean {
+ if(!policy||typeof policy!=="object")return false;
  return [policy.yellow,policy.directRed,policy.secondYellowRed].every(value=>Number.isFinite(value)&&value>=0);
 }
 /** Calculates operator-defined card points for one period; full_time aggregates both halves. */
 export function calculateCardPointsForPeriod(events:readonly CardEvent[],policy:CardPointPolicy,period:CardMarketPeriod):number {
+ if(!Array.isArray(events))return Number.NaN;
  if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return Number.NaN;
  if(!isValidCardPointPolicy(policy))return Number.NaN;
  return eligibleCardEvents(events,period).reduce((sum,event)=>sum+(event.type==="yellow"?policy.yellow:event.type==="direct_red"?policy.directRed:policy.secondYellowRed),0);
 }
 /** Returns NaN for an invalid operator policy so callers can fail closed. */
 export function calculateCardPoints(events:readonly CardEvent[],policy:CardPointPolicy):number {
+ if(!Array.isArray(events))return Number.NaN;
  if(!isValidCardPointPolicy(policy))return Number.NaN;
  return eligibleCardEvents(events).reduce((sum,event)=>sum+(event.type==="yellow"?policy.yellow:event.type==="direct_red"?policy.directRed:policy.secondYellowRed),0);
 }
@@ -262,6 +267,7 @@ export interface GoalMethodEvent {goalId:string;method:GoalMethod;period:"first_
 const GOAL_METHODS:readonly GoalMethod[]=["header","right_foot","left_foot","other_body_part","own_goal","penalty","direct_free_kick"];
 /** Counts provider-mapped primary goal categories only. Each goal must map to exactly one category (e.g. penalty is not also counted as right_foot); no category is inferred. Duplicate goal IDs are ignored; unknown methods fail closed. */
 export function calculateGoalMethodCount(events:readonly GoalMethodEvent[],method:GoalMethod,period:GoalMethodPeriod):number {
+ if(!Array.isArray(events))return Number.NaN;
  if(!GOAL_METHODS.includes(method)||(period!=="first_half"&&period!=="second_half"&&period!=="full_time"))return Number.NaN;
  const ids=new Set<string>();
  let count=0;
@@ -300,6 +306,7 @@ export type VarMarketPeriod=VarEventPeriod|"full_time";
 const VAR_EVENT_TYPES:readonly VarEventType[]=["check","monitor_review","decision_changed"];
 /** A VAR check is not automatically a monitor review or a changed decision. Count only explicit provider-classified events. */
 export function settleVarEventOccurred(events:readonly VarEvent[],eventType:VarEventType,period:VarMarketPeriod,selection:YesNoSelection):BinarySettlement {
+ if(!Array.isArray(events))return {status:"invalid",reason:"Invalid VAR event list"};
  if(!VAR_EVENT_TYPES.includes(eventType))return {status:"invalid",reason:"Unknown VAR event type"};
  if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown VAR period"};
  if(selection!=="yes"&&selection!=="no")return {status:"invalid",reason:"Unknown VAR yes/no selection"};
@@ -319,6 +326,7 @@ export interface TimedGoalEvent {goalId:string;matchMinute:number;addedTime?:num
 export type GoalTimeSelection="yes"|"no";
 /** Added-time goals use their displayed base minute (45+ => 45, 90+ => 90). Minute ranges are inclusive. */
 export function settleGoalInMinuteRange(events:readonly TimedGoalEvent[],startMinute:number,endMinute:number,selection:GoalTimeSelection):BinarySettlement {
+ if(!Array.isArray(events))return {status:"invalid",reason:"Invalid goal event list"};
  if(!Number.isInteger(startMinute)||!Number.isInteger(endMinute)||startMinute<1||endMinute>90||startMinute>endMinute)return {status:"invalid",reason:"Invalid inclusive goal-minute range"};
  if(selection!=="yes"&&selection!=="no")return {status:"invalid",reason:"Unknown goal-time selection"};
  const ids=new Set<string>();
@@ -345,6 +353,7 @@ export type FirstLastGoalSelection=GoalScoringSide|"no_goal";
 export type FirstLastGoalKind="first"|"last";
 export interface TeamGoalEvent {goalId:string;scoringSide:GoalScoringSide;matchMinute:number;addedTime?:number;period:"first_half"|"second_half";sequence:number}
 function validTeamGoalEvents(events:readonly TeamGoalEvent[]):boolean {
+ if(!Array.isArray(events))return false;
  const ids=new Map<string,TeamGoalEvent>();
  for(const event of events){
   if(!event.goalId)return false;
