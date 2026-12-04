@@ -48,6 +48,20 @@ export function settleDoubleChance(s:FootballScoreSnapshot):MultiSettlementResul
 }
 export type TeamWinMargin="win_by_1"|"win_by_2"|"win_by_3_plus"|"draw"|"lose_by_1"|"lose_by_2"|"lose_by_3_plus";
 /** Team perspective: goal margin is calculated from the final regulation-time score. */
+export function settleFirstHalfDoubleChance(s:FootballScoreSnapshot):MultiSettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const outcome=result(s.halfTimeHome,s.halfTimeAway);
+ const winningSelectionIds=outcome==="1"?["1x","12"]:outcome==="X"?["1x","x2"]:["x2","12"];
+ return {status:"settled",winningSelectionIds};
+}
+export function settleSecondHalfDoubleChance(s:FootballScoreSnapshot):MultiSettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const home=s.fullTimeHome-s.halfTimeHome;
+ const away=s.fullTimeAway-s.halfTimeAway;
+ const outcome=result(home,away);
+ const winningSelectionIds=outcome==="1"?["1x","12"]:outcome==="X"?["1x","x2"]:["x2","12"];
+ return {status:"settled",winningSelectionIds};
+}
 export function settleTeamWinMargin(s:FootballScoreSnapshot,team:"home"|"away"):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown team side"};
