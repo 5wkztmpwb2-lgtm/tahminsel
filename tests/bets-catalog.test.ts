@@ -13,7 +13,7 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="away-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
  });
  it("preserves four distinct first-half and second-half BTTS outcomes",()=>expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-second-half-btts-combination")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]));
- it("verifies only markets backed by official operator sources",()=>{expect(HALF_TIME_FULL_TIME_MARKET.verification).toBe("verified");expect(HALF_TIME_FULL_TIME_MARKET.selections.every(x=>x.verification==="verified" && x.evidence.length>=2)).toBe(true);for(const m of INITIAL_MARKET_CATALOG.filter(x=>!["half-time-full-time","first-half-result","first-half-result-and-btts","match-result","double-chance","both-teams-to-score","first-half-btts","second-half-btts","second-half-result","first-half-double-chance","second-half-double-chance","draw-no-bet","total-goals-over-under","goal-method","corner-odd-even","first-half-score-odd-even","total-goals-odd-even","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","first-half-corners-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"].includes(x.id))){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");} expect(FIRST_HALF_RESULT_AND_BTTS.verification).toBe("verified"); expect(FIRST_HALF_RESULT_AND_BTTS.selections.every(s=>s.verification==="verified" && s.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("ilk-yari-sonucu-ve-karsilikli-gol")))).toBe(true);});
+ it("verifies only markets backed by official operator sources",()=>{expect(HALF_TIME_FULL_TIME_MARKET.verification).toBe("verified");expect(HALF_TIME_FULL_TIME_MARKET.selections.every(x=>x.verification==="verified" && x.evidence.length>=2)).toBe(true);for(const m of INITIAL_MARKET_CATALOG.filter(x=>!["half-time-full-time","first-half-result","first-half-result-and-btts","match-result","double-chance","both-teams-to-score","first-half-btts","second-half-btts","second-half-result","first-half-double-chance","second-half-double-chance","draw-no-bet","total-goals-over-under","total-goals-range","goal-method","corner-odd-even","first-half-score-odd-even","total-goals-odd-even","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","first-half-corners-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"].includes(x.id))){expect(m.verification).toBe("unverified");for(const s of m.selections)expect(s.verification).toBe("unverified");} expect(FIRST_HALF_RESULT_AND_BTTS.verification).toBe("verified"); expect(FIRST_HALF_RESULT_AND_BTTS.selections.every(s=>s.verification==="verified" && s.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("ilk-yari-sonucu-ve-karsilikli-gol")))).toBe(true);});
  it("keeps evidence restricted to the bookmaker that hosts the official rules",()=>{
   const match=INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result")!;
   const hft=HALF_TIME_FULL_TIME_MARKET;
@@ -26,6 +26,12 @@ describe("canonical betting vocabulary",()=>{
  it("keeps composite line markets complete instead of flattening their outcomes",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-and-total-goals")?.selections.map(x=>x.id)).toEqual(["1-under","X-under","2-under","1-over","X-over","2-over"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")?.selections.map(x=>x.id)).toEqual(["under-yes","over-yes","under-no","over-no"]);
+ });
+ it("verifies the four official Nesine total-goal range selections",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-range")!;
+  expect(market.verification).toBe("verified");
+  expect(market.selections.map(x=>x.id)).toEqual(["0-1","2-3","4-5","6-plus"]);
+  expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
  });
  it("declares European half-line policy for verified total goals Alt/Üst",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under");
