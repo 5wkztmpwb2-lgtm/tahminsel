@@ -28,6 +28,7 @@ describe("Oley fixed-odds postponement and interruption policy",()=>{
  });
  it("settles only match-result, double-chance and HFT families from a second-half interruption after expiry",()=>{
   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"second",marketFamily:"match_result"}).status).toBe("settle_at_interruption");
+  expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"second",marketFamily:"double_chance"}).status).toBe("settle_at_interruption");
   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"second",marketFamily:"half_time_full_time"}).status).toBe("settle_at_interruption");
   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"second",marketFamily:"goals"}).status).toBe("void_at_1_00");
   expect(decideOleyFixedOddsSettlement({...base,eventState:"interrupted",interruptionHalf:"first",marketFamily:"match_result"}).status).toBe("void_at_1_00");
