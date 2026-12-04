@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {calculateCardPoints,settleEuropeanOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
+import {calculateCardCount,calculateCardPoints,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter, integer, negative lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,2,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,-0.5,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
@@ -34,6 +34,24 @@ describe("total goals range",()=>{
   expect(settleTotalGoalsRange(1,-1).status).toBe("invalid");
  });
  it("rejects invalid score values",()=>expect(settleTotalGoalsRange(-1,2).status).toBe("invalid"));
+});
+describe("card counts and card point policy",()=>{
+ const events=[
+  {id:"y1",type:"yellow" as const,isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
+  {id:"r1",type:"direct_red" as const,isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
+  {id:"s1",type:"second_yellow_red" as const,isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
+  {id:"late",type:"yellow" as const,isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:true},
+  {id:"staff",type:"yellow" as const,isPlayingParticipant:false,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
+  {id:"outside",type:"yellow" as const,isPlayingParticipant:true,occurredDuringMarketPeriod:false,afterFinalWhistle:false},
+  {id:"y1",type:"yellow" as const,isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false}
+ ];
+ it("counts distinct eligible card events, not card points",()=>expect(calculateCardCount(events)).toBe(3));
+ it("validates operator card-point policies",()=>{
+  expect(isValidCardPointPolicy({yellow:1,directRed:2,secondYellowRed:3})).toBe(true);
+  expect(isValidCardPointPolicy({yellow:1,directRed:-1,secondYellowRed:3})).toBe(false);
+  expect(isValidCardPointPolicy({yellow:1,directRed:Number.NaN,secondYellowRed:3})).toBe(false);
+  expect(calculateCardPoints(events,{yellow:1,directRed:-1,secondYellowRed:3})).toBe(Number.NaN);
+ });
 });
 describe("operator-configured card points",()=>{
  it("uses explicit policy rather than assuming universal card scoring",()=>expect(calculateCardPoints([
