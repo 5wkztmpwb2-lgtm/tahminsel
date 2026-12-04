@@ -91,8 +91,15 @@ export function runCentralDecisionEngine(
       rejected.push({ botId: output.botId, reason: validation.errors.join(",") });
       continue;
     }
-    if (output.status !== "complete" && output.status !== "partial") {
+    if (output.status === "blocked") {
       warnings.push(`${output.botId}:no_usable_forecasts`);
+      continue;
+    }
+    if (output.status === "partial") {
+      warnings.push(`${output.botId}:partial_output`);
+    }
+    if (output.forecasts.length === 0) {
+      warnings.push(`${output.botId}:empty_forecast_set`);
       continue;
     }
 
