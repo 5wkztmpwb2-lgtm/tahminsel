@@ -3,7 +3,7 @@ import {
   normalizeStatProviderSnapshot,
   type StatProviderMapping
 } from "../src/domain/bets/stat-provider-adapter.js";
-import { getBsdStatMappingCandidate } from "../src/domain/bets/stat-provider-catalog.js";
+import { getBsdStatMapping } from "../src/domain/bets/stat-provider-catalog.js";
 
 const mapping: StatProviderMapping = {
   providerId: "sofascore",
@@ -124,21 +124,45 @@ describe("evidence-gated statistic provider adapter", () => {
     })).toMatchObject({ status: "blocked", cause: "invalid_payload" });
   });
 
-  it("keeps BSD field candidates blocked until a real raw response verifies their schema", () => {
+  it("normalizes BSD statistics using the OpenAPI-verified field paths", () => {
+    const payload = {
+      stats: {
+        first_half: {
+          home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2 },
+          away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1 }
+        },
+        home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4 },
+        away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3 }
+      }
+    };
+    const expected = {
+      corners: { firstHalf: 5, fullTime: 10 },
+      shots: { firstHalf: 9, fullTime: 18 },
+      shots_on_target: { firstHalf: 3, fullTime: 7 }
+    };
     for (const metric of ["corners", "shots", "shots_on_target"] as const) {
-      const candidate = getBsdStatMappingCandidate(metric)!;
-      expect(candidate.verification).toBe("unverified");
-      expect(normalizeStatProviderSnapshot(candidate, context, {
-        stats: {
-          first_half: {
-            home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2 },
-            away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1 }
-          },
-          home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4 },
-          away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3 }
-        }
-      })).toMatchObject({ status: "blocked", cause: "unverified_mapping" });
+      const verified = getBsdStatMapping(metric)!;
+      expect(verified.verification).toBe("verified");
+      expect(normalizeStatProviderSnapshot(verified, context, payload)).toMatchObject({
+        status: "accepted",
+        feed: { metric, definitionId: verified.definitionId, ...expected[metric] }
+      });
     }
+  });
+
+  it("blocks nullable or missing BSD counters rather than treating them as zero", () => {
+    const verified = getBsdStatMapping("corners")!;
+    const payload = {
+      stats: {
+        first_half: { home: { corner_kicks: 3 }, away: { corner_kicks: 2 } },
+        home: { corner_kicks: 6 },
+        away: { corner_kicks: null }
+      }
+    };
+    expect(normalizeStatProviderSnapshot(verified, context, payload)).toMatchObject({
+      status: "blocked",
+      cause: "invalid_payload"
+    });
   });
 
   it("keeps shots and shots on target as distinct metric definitions", () => {
