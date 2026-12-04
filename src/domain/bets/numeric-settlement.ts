@@ -41,7 +41,7 @@ function validShotSnapshot(s:{firstHalf:number;fullTime:number}):boolean {
 
 /** Full-time total shots. */
 export function settleFullTimeShotsOverUnder(s:ShotCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(!validShotSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent shot-count snapshot"};
+ if(!s||s.metric!=="shots"||!validShotSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent shot-count snapshot"};
  return settleEuropeanOverUnder(s.fullTime,line,side);
 }
 /** First-half total shots. */
@@ -56,7 +56,7 @@ export function settleSecondHalfShotsOverUnder(s:ShotCountSnapshot,line:number,s
 }
 /** Full-time shots on target; the caller must supply the shots-on-target feed, not total shots. */
 export function settleFullTimeShotsOnTargetOverUnder(s:ShotsOnTargetCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(!validShotSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent shots-on-target snapshot"};
+ if(!s||s.metric!=="shots_on_target"||!validShotSnapshot(s))return {status:"invalid",reason:"Invalid or inconsistent shots-on-target snapshot"};
  return settleEuropeanOverUnder(s.fullTime,line,side);
 }
 /** First-half shots on target. */
@@ -73,7 +73,7 @@ export function settleSecondHalfShotsOnTargetOverUnder(s:ShotsOnTargetCountSnaps
 export interface FoulsCommittedSnapshot {metric:"fouls_committed";firstHalf:number;fullTime:number}
 export interface FoulsWonSnapshot {metric:"fouls_won";firstHalf:number;fullTime:number}
 function validFoulSnapshot(s:{firstHalf:number;fullTime:number}):boolean {
- return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+ return !!s&&typeof s==="object"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
 }
 /** Fouls committed and fouls won are distinct statistics and use separate inputs. */
 export function settleFullTimeFoulsCommittedOverUnder(s:FoulsCommittedSnapshot,line:number,side:OverUnderSide):BinarySettlement {
@@ -232,7 +232,7 @@ export interface GoalkeeperSavesSnapshot {
  fullTime:{home:number;away:number};
 }
 function validSavePair(pair:{home:number;away:number}):boolean {
- return Number.isInteger(pair.home)&&pair.home>=0&&Number.isInteger(pair.away)&&pair.away>=0;
+ return !!pair&&typeof pair==="object"&&Number.isInteger(pair.home)&&pair.home>=0&&Number.isInteger(pair.away)&&pair.away>=0;
 }
 function validGoalkeeperSavesSnapshot(s:GoalkeeperSavesSnapshot):boolean {
  return !!s&&typeof s==="object"&&s.metric==="goalkeeper_saves"&&validSavePair(s.firstHalf)&&validSavePair(s.fullTime)&&s.fullTime.home>=s.firstHalf.home&&s.fullTime.away>=s.firstHalf.away;
