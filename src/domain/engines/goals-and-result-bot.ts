@@ -132,11 +132,15 @@ export function runGoalsAndResultBot(
         observation.metric === "team_goals_conceded";
       const teamSubject = observation.subjectId === input.match.homeTeamId ||
         observation.subjectId === input.match.awayTeamId;
-      const periodMatches = selection.period === "first_half"
-        ? observation.period === "first_half"
-        : selection.period === "second_half"
-          ? observation.period === "second_half"
-          : observation.period === "full_time" || observation.period === "match";
+      const requiresBothHalves = selection.marketId === "first-second-half-btts-combination" ||
+        selection.marketId === "both-halves-btts";
+      const periodMatches = requiresBothHalves
+        ? observation.period === "first_half" || observation.period === "second_half"
+        : selection.period === "first_half"
+          ? observation.period === "first_half"
+          : selection.period === "second_half"
+            ? observation.period === "second_half"
+            : observation.period === "full_time" || observation.period === "match";
       return observation.matchId !== input.match.matchId &&
         observation.matchId.trim().length > 0 &&
         teamSubject && goalMetric && periodMatches &&
