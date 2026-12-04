@@ -1,5 +1,5 @@
--- Safe BSD archive schema smoke test.
--- Run only after applying 001_bsd_archive_postgres.sql.
+-- Safe BSD archive schema smoke test for the current normalized checkpoint ledger.
+-- Apply 001_bsd_archive_postgres.sql and 004_bsd_api_quota_ledger.sql first.
 -- Every inserted test row is rolled back; no persistent data is created.
 
 BEGIN;
@@ -18,10 +18,12 @@ INSERT INTO bsd_archive_events (
 
 INSERT INTO bsd_archive_checkpoints (
   source_id, league_id, season_id, expected_finished_count, page_size,
-  next_offset, completed_pages, processed_event_ids, status
-) VALUES (
-  'bsd', 1, 1, 1, 200, 1, 1, '[9223372036854770000]'::jsonb, 'complete'
-);
+  next_offset, completed_pages, status
+) VALUES ('bsd', 1, 1, 1, 200, 1, 1, 'complete');
+
+INSERT INTO bsd_archive_checkpoint_events (
+  source_id, league_id, season_id, event_id
+) VALUES ('bsd', 1, 1, 9223372036854770000);
 
 DO $$
 BEGIN
@@ -39,6 +41,21 @@ BEGIN
       AND next_offset = 1 AND status = 'complete'
   ) THEN
     RAISE EXCEPTION 'BSD archive checkpoint smoke-test row was not readable';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM bsd_archive_checkpoint_events
+    WHERE source_id = 'bsd' AND league_id = 1 AND season_id = 1
+      AND event_id = 9223372036854770000
+  ) THEN
+    RAISE EXCEPTION 'BSD checkpoint event ledger smoke-test row was not readable';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM bsd_api_quota_windows WHERE FALSE
+  ) THEN
+    -- Confirm the quota ledger relation exists without creating persistent data.
+    PERFORM 1 FROM bsd_api_quota_windows LIMIT 0;
   END IF;
 END $$;
 
