@@ -207,6 +207,24 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
  });
+ it("uses official iddaa definitions for score, remaining-match, next-goal and event-time markets",()=>{
+  const cases=[
+   ["first-half-score","ilk-yari-skoru-7434"],
+   ["match-score","mac-skoru-274"],
+   ["remaining-match-result","macin-kalanini-kim-kazanir-277"],
+  ] as const;
+  for(const [id,urlPart] of cases){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
+   expect(market.verification).toBe("unverified");
+  }
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")?.selections.map(x=>x.id)).toEqual(["1","X","2"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")?.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
+  for(const id of ["goal-time","corner-time","card-time"]){
+   expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
+  }
+  expect(INITIAL_MARKET_CATALOG.some(x=>x.id==="goal-minute-interval")).toBe(false);
+ });
  it("keeps one canonical market identity for each home/away team-goal Alt/Üst period",()=>{
   const ids=["home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","home-team-total-goals-over-under","away-team-total-goals-over-under"];
   for(const id of ids) expect(INITIAL_MARKET_CATALOG.filter(x=>x.id===id)).toHaveLength(1);
