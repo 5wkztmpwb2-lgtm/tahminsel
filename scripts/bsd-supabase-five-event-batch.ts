@@ -134,6 +134,7 @@ try {
       .filter(row => Array.isArray(row.odds_markets) && row.odds_markets.length > 0)
       .map(row => ({ eventId: row.source_event_id, marketCount: row.odds_markets.length })),
     apiRequestsForNewEvents: totalApiRequests,
+    coverage: integrity.coverage,
     integrityIssueCount: integrity.integrity.integrityIssueCount,
     note: "Resumes from the current committed checkpoint and archives up to thirty-one finished events; no full-season import or schedule."
   }, null, 2));
