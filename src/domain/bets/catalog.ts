@@ -1,15 +1,15 @@
 import type { CanonicalMarket } from "./types.js";
 const u={verification:"unverified" as const,evidence:[]};
-const iddaaFootballRulesEvidence = [{
- bookmaker:"iddaa" as const,
+const nesineFootballRulesEvidence = [{
+ bookmaker:"nesine" as const,
  sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
  checkedAt:"2026-12-05T00:00:00Z",
  sourceVersion:"İddaa Oyun Planı, Futbol",
- notes:"Resmî futbol bahis kuralları; gol türü, tek/çift ve korner tek/çift seçeneklerinin anlamını tanımlar."
+ notes:"Nesine üzerinde yayımlanan resmî İddaa futbol oyun planı; gol türü, tek/çift ve korner tek/çift seçeneklerinin anlamını tanımlar."
 }];
 const binary=(id:string,labelTr:string)=>({id,labelTr,...u});
 const selections=(pairs:readonly (readonly [string,string])[])=>pairs.map(([id,labelTr])=>({id,labelTr,...u}));
-const verifiedIddaaSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:iddaaFootballRulesEvidence}));
+const verifiedIddaaSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballRulesEvidence}));
 const hftEvidence = [
  {bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-mac-sonucu-244",checkedAt:"2026-12-05T00:00:00Z",notes:"Resmî yardım sayfası dokuz İY/MS kombinasyonunu tek tek tanımlar."},
  {bookmaker:"bilyoner" as const,sourceUrl:"https://yardim.bilyoner.com/hc/tr/articles/22942299548049-%C4%B0lk-Yar%C4%B1-Ma%C3%A7-Sonucu",checkedAt:"2026-12-05T00:00:00Z",sourceVersion:"28 Şubat 2024",notes:"Resmî ve doğrudan İY/MS yardım sayfası dokuz kombinasyonun tamamını 0 beraberlik gösterimiyle tanımlar."},
@@ -26,7 +26,7 @@ const firstHalfResultBttsEvidence = [
 ];
 export const FIRST_HALF_RESULT_MARKET:CanonicalMarket={
  id:"first-half-result",family:"match_result",labelTr:"İlk Yarı Sonucu",
- verification:"verified",evidence:iddaaFootballRulesEvidence,
+ verification:"verified",evidence:nesineFootballRulesEvidence,
  selections:verifiedIddaaSelections([["1","1 (Ev Sahibi)"],["X","0 (Beraberlik)"],["2","2 (Deplasman)"]]),
 };
 export const FIRST_HALF_RESULT_AND_BTTS:CanonicalMarket={
@@ -36,11 +36,11 @@ export const FIRST_HALF_RESULT_AND_BTTS:CanonicalMarket={
 };
 export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  HALF_TIME_FULL_TIME_MARKET,FIRST_HALF_RESULT_MARKET,FIRST_HALF_RESULT_AND_BTTS,
- {id:"match-result",family:"match_result",labelTr:"Maç Sonucu",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["1","1 (Ev Sahibi)"],["X","0 (Beraberlik)"],["2","2 (Deplasman)"]])},
- {id:"double-chance",family:"double_chance",labelTr:"Çifte Şans",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
- {id:"both-teams-to-score",family:"both_teams_to_score",labelTr:"Karşılıklı Gol",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["yes","Var"],["no","Yok"]])},
- {id:"first-half-btts",family:"both_teams_to_score",labelTr:"İlk Yarı Karşılıklı Gol",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["yes","Var"],["no","Yok"]])},
- {id:"second-half-btts",family:"both_teams_to_score",labelTr:"İkinci Yarı Karşılıklı Gol",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["yes","Var"],["no","Yok"]])},
+ {id:"match-result",family:"match_result",labelTr:"Maç Sonucu",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1","1 (Ev Sahibi)"],["X","0 (Beraberlik)"],["2","2 (Deplasman)"]])},
+ {id:"double-chance",family:"double_chance",labelTr:"Çifte Şans",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
+ {id:"both-teams-to-score",family:"both_teams_to_score",labelTr:"Karşılıklı Gol",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["yes","Var"],["no","Yok"]])},
+ {id:"first-half-btts",family:"both_teams_to_score",labelTr:"İlk Yarı Karşılıklı Gol",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["yes","Var"],["no","Yok"]])},
+ {id:"second-half-btts",family:"both_teams_to_score",labelTr:"İkinci Yarı Karşılıklı Gol",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["yes","Var"],["no","Yok"]])},
  {id:"first-second-half-btts-combination",family:"both_teams_to_score",labelTr:"İlk Yarıda / İkinci Yarıda Karşılıklı Gol Olur",verification:"unverified",selections:selections([["no-no","Hayır / Hayır"],["yes-no","Evet / Hayır"],["yes-yes","Evet / Evet"],["no-yes","Hayır / Evet"]])},
  {id:"both-halves-btts",family:"both_teams_to_score",labelTr:"Her İki Yarıda da Karşılıklı Gol Var (iki takım da iki yarıda gol atar)",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
  {id:"home-team-scores-both-halves",family:"goals",labelTr:"Ev Sahibi Her İki Yarıda Gol Atar",verification:"unverified",selections:[binary("yes","Evet"),binary("no","Hayır")]},
@@ -89,10 +89,10 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"var-check",family:"var",labelTr:"VAR Kontrolü (kaynakça doğrulanacak)",verification:"unverified",selections:[]},
  {id:"var-review",family:"var",labelTr:"VAR Monitör İncelemesi (kaynakça doğrulanacak)",verification:"unverified",selections:[]},
  {id:"var-decision-changed",family:"var",labelTr:"VAR Sonrası Hakem Kararı Değişti (kaynakça doğrulanacak)",verification:"unverified",selections:[]},
- {id:"goal-method",family:"goal_method",labelTr:"Golün Atılış Şekli",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["free-kick","Serbest Vuruş (korner dahil)"],["penalty","Penaltı"],["own-goal","Kendi Kalesine"],["header","Kafa"],["shot","Şut"],["none","Hiçbiri"]])},
- {id:"corner-odd-even",family:"odd_even",labelTr:"Korner Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
- {id:"first-half-score-odd-even",family:"odd_even",labelTr:"İlk Yarı Toplam Gol Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
- {id:"total-goals-odd-even",family:"odd_even",labelTr:"Maç Geneli Toplam Gol Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
+ {id:"goal-method",family:"goal_method",labelTr:"Golün Atılış Şekli",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["free-kick","Serbest Vuruş (korner dahil)"],["penalty","Penaltı"],["own-goal","Kendi Kalesine"],["header","Kafa"],["shot","Şut"],["none","Hiçbiri"]])},
+ {id:"corner-odd-even",family:"odd_even",labelTr:"Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
+ {id:"first-half-score-odd-even",family:"odd_even",labelTr:"İlk Yarı Toplam Gol Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
+ {id:"total-goals-odd-even",family:"odd_even",labelTr:"Maç Geneli Toplam Gol Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
  {id:"goal-minute-interval",family:"goal_time",labelTr:"Gol Dakika Aralığı (başlangıç/bitiş dakikası kaynakta doğrulanacak)",verification:"unverified",selections:[]},
  {id:"home-team-first-half-goals",family:"team_goals",labelTr:"Ev Sahibi İlk Yarı Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
  {id:"away-team-first-half-goals",family:"team_goals",labelTr:"Deplasman İlk Yarı Gol Sayısı Alt/Üst (çizgiler dinamik)",verification:"unverified",selections:[]},
@@ -138,12 +138,12 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"last-goal-team-and-period",family:"first_last_goal",labelTr:"Son Golü Atan Takım ve Golün Atıldığı Yarı",verification:"unverified",selections:[]},
  {id:"handicap-match-result",family:"match_result",labelTr:"Handikaplı Maç Sonucu (kaynak handikapı ve seçenekleri dinamik)",verification:"unverified",selections:[]},
  {id:"match-result-and-total-goals",family:"goals",labelTr:"Maç Sonucu ve Toplam Gol Alt/Üst",verification:"unverified",selections:[]},
- {id:"second-half-result",family:"match_result",labelTr:"İkinci Yarı Sonucu",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["1","1 (Ev Sahibi)"],["X","0 (Beraberlik)"],["2","2 (Deplasman)"]])},
+ {id:"second-half-result",family:"match_result",labelTr:"İkinci Yarı Sonucu",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1","1 (Ev Sahibi)"],["X","0 (Beraberlik)"],["2","2 (Deplasman)"]])},
  {id:"home-team-total-goals-over-under",family:"team_goals",labelTr:"Ev Sahibi Toplam Gol Alt/Üst",verification:"unverified",selections:[]},
  {id:"away-team-total-goals-over-under",family:"team_goals",labelTr:"Deplasman Toplam Gol Alt/Üst",verification:"unverified",selections:[]},
  {id:"home-team-first-half-goals-over-under",family:"team_goals",labelTr:"Ev Sahibi İlk Yarı Gol Alt/Üst",verification:"unverified",selections:[]},
  {id:"away-team-first-half-goals-over-under",family:"team_goals",labelTr:"Deplasman İlk Yarı Gol Alt/Üst",verification:"unverified",selections:[]},
- {id:"first-half-double-chance",family:"double_chance",labelTr:"İlk Yarı Çifte Şans",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
+ {id:"first-half-double-chance",family:"double_chance",labelTr:"İlk Yarı Çifte Şans",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1x","1 veya 0"],["x2","0 veya 2"],["12","1 veya 2"]])},
  {id:"match-result-and-btts",family:"both_teams_to_score",labelTr:"Maç Sonucu ve Karşılıklı Gol",verification:"unverified",selections:[]},
  {id:"total-goals-over-under-and-btts",family:"goals",labelTr:"Toplam Gol Alt/Üst ve Karşılıklı Gol",verification:"unverified",selections:[]},
  {id:"which-team-scores",family:"team_goals",labelTr:"Hangi Takım Gol Atar",verification:"unverified",selections:[]},
@@ -163,7 +163,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"next-goal-team",family:"first_last_goal",labelTr:"Sıradaki Golü Hangi Takım Atar",verification:"unverified",selections:[]},
  {id:"first-goal-player",family:"player",labelTr:"İlk Golü Atan Oyuncu",verification:"unverified",selections:[]},
  {id:"last-goal-player",family:"player",labelTr:"Son Golü Atan Oyuncu",verification:"unverified",selections:[]},
- {id:"draw-no-bet",family:"match_result",labelTr:"Beraberlikte İade (Beraberlikte Bahis Yok)",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["1","Ev Sahibi"],["2","Deplasman"]])},
+ {id:"draw-no-bet",family:"match_result",labelTr:"Beraberlikte İade (Beraberlikte Bahis Yok)",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["1","Ev Sahibi"],["2","Deplasman"]])},
  {id:"match-score",family:"other_score",labelTr:"Maç Skoru",verification:"unverified",selections:[]},
  {id:"winning-margin",family:"match_result",labelTr:"Kazanma Farkı",verification:"unverified",selections:[]},
  {id:"goal-time",family:"goal_time",labelTr:"Golün Zamanı (kaynak zaman aralığı)",verification:"unverified",selections:[]},
@@ -193,11 +193,11 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"player-saves-over-under",family:"player",labelTr:"Oyuncu Kaleci Kurtarışı Alt/Üst",verification:"unverified",selections:[]},
  {id:"player-offsides-over-under",family:"player",labelTr:"Oyuncu Ofsayt Alt/Üst",verification:"unverified",selections:[]},
  {id:"player-tackles-over-under",family:"player",labelTr:"Oyuncu Top Çalma Alt/Üst",verification:"unverified",selections:[]},
- {id:"second-half-goals-odd-even",family:"odd_even",labelTr:"İkinci Yarı Toplam Gol Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
- {id:"home-team-goals-odd-even",family:"odd_even",labelTr:"Ev Sahibi Toplam Gol Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
- {id:"away-team-goals-odd-even",family:"odd_even",labelTr:"Deplasman Toplam Gol Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
- {id:"first-half-corners-odd-even",family:"odd_even",labelTr:"İlk Yarı Korner Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
- {id:"second-half-corners-odd-even",family:"odd_even",labelTr:"İkinci Yarı Korner Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
- {id:"home-team-corners-odd-even",family:"odd_even",labelTr:"Ev Sahibi Korner Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
- {id:"away-team-corners-odd-even",family:"odd_even",labelTr:"Deplasman Korner Tek/Çift",verification:"verified",evidence:iddaaFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])}
+ {id:"second-half-goals-odd-even",family:"odd_even",labelTr:"İkinci Yarı Toplam Gol Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
+ {id:"home-team-goals-odd-even",family:"odd_even",labelTr:"Ev Sahibi Toplam Gol Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
+ {id:"away-team-goals-odd-even",family:"odd_even",labelTr:"Deplasman Toplam Gol Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
+ {id:"first-half-corners-odd-even",family:"odd_even",labelTr:"İlk Yarı Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
+ {id:"second-half-corners-odd-even",family:"odd_even",labelTr:"İkinci Yarı Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
+ {id:"home-team-corners-odd-even",family:"odd_even",labelTr:"Ev Sahibi Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])},
+ {id:"away-team-corners-odd-even",family:"odd_even",labelTr:"Deplasman Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedIddaaSelections([["odd","Tek"],["even","Çift"]])}
 ];
