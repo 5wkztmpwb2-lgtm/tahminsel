@@ -17,7 +17,7 @@ const ZERO_DRAW_HFT: Record<string,string> = {
 /** Parses decimal-comma or decimal-point lines and rejects integer/Asian quarter lines. */
 export function normalizeEuropeanHalfLine(raw:string|number):number|null {
  if(typeof raw!=="string" && typeof raw!=="number")return null;
- if(typeof raw==="string" && !/^\\d+(?:[.,]\\d+)?$/.test(raw.trim()))return null;
+ if(typeof raw==="string" && !/^\d+(?:[.,]\d+)?$/.test(raw.trim()))return null;
  const line=typeof raw==="number"?raw:Number(raw.trim().replace(",", "."));
  return isEuropeanHalfLine(line)?line:null;
 }
