@@ -19,9 +19,9 @@ describe("Misli weekly special-market settlement policy",()=>{
   }
  });
  it("preserves already determined selections but blocks unknown finality",()=>{
-  const determined=decideMisliWeeklySettlement({...base,eventState:"postponed",selectionOutcomeDetermined:true});
+  const determined=decideMisliWeeklySettlement({...base,weeklyStatus:"at_least_one_postponed",selectionOutcomeDetermined:true});
   expect(determined.status).toBe("settle_determined_selection");
   if(determined.status==="settle_determined_selection") expect(determined.period).toBe("scheduled_normal_time");
-  expect(decideMisliWeeklySettlement({...base,eventState:"cancelled"}).status).toBe("blocked");
+  expect(decideMisliWeeklySettlement({...base,weeklyStatus:"at_least_one_cancelled"}).status).toBe("blocked");
  });
 });
