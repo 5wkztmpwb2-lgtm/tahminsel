@@ -58,5 +58,13 @@ describe("source label normalization",()=>{
   expect(normalizeFirstSecondHalfBttsSelection("bilyoner","Hayır ve Evet").selectionId).toBe("no-yes");
   expect(normalizeFirstSecondHalfBttsSelection("nesine","Evet / Evet").status).toBe("unknown");
  });
+ it("fails closed on malformed runtime labels and bookmaker values",()=>{
+  expect(normalizeHalfTimeFullTimeSelection("invalid" as never,"1/1").status).toBe("unknown");
+  expect(normalizeHalfTimeFullTimeSelection("iddaa",null as never).status).toBe("unknown");
+  expect(normalizeFirstHalfResultAndBttsSelection("iddaa",null as never).status).toBe("unknown");
+  expect(normalizeFirstHalfResultAndBttsSelection("invalid" as never,"1 ve Var").status).toBe("unknown");
+  expect(normalizeFirstSecondHalfBttsSelection("bilyoner",null as never).status).toBe("unknown");
+  expect(normalizeBinaryYesNo(null as never)).toBeNull();
+ });
  it("rejects ambiguous market labels",()=>{expect(normalizeBinaryYesNo("Olabilir")).toBeNull();expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","1 & 2").status).toBe("unknown");});
 });
