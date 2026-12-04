@@ -11,7 +11,7 @@ export const HALF_TIME_FULL_TIME_MARKET:CanonicalMarket={
  verification:"verified",evidence:hftEvidence,
  selections:[
   ["1-1","1/1"],["1-X","1/0"],["1-2","1/2"],["X-1","0/1"],["X-X","0/0"],["X-2","0/2"],["2-1","2/1"],["2-X","2/0"],["2-2","2/2"],
- ].map(([id,labelTr])=>({id,labelTr,verification:"verified" as const,evidence:hftEvidence})),
+ ].map((pair)=>({id:pair[0],labelTr:pair[1],verification:"verified" as const,evidence:hftEvidence})),
 };
 export const FIRST_HALF_RESULT_AND_BTTS:CanonicalMarket={id:"first-half-result-and-btts",family:"half_result_and_btts" as const,labelTr:"İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol",verification:"unverified" as const,selections:selections([["1-yes","1 ve Var"],["1-no","1 ve Yok"],["X-yes","0 ve Var"],["X-no","0 ve Yok"],["2-yes","2 ve Var"],["2-no","2 ve Yok"]])};
 export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
