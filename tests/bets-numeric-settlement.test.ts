@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet,settleTeamHalfGoalPattern} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleFirstOrLastGoalTeamAndPeriod,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet,settleTeamHalfGoalPattern} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -416,5 +416,37 @@ describe("first and last goal scoring-team settlement",()=>{
   expect(settleFirstOrLastGoalTeam([{...events[0],scoringSide:"draw" as "away"}],"last","away").status).toBe("invalid");
   expect(settleFirstOrLastGoalTeam([events[1],{...events[1],scoringSide:"away"}],"first","home").status).toBe("invalid");
   expect(settleFirstOrLastGoalTeam([events[1],{...events[1],matchMinute:13}],"first","home").status).toBe("invalid");
+ });
+});
+
+describe("first and last goal team plus half settlement",()=>{
+ const events=[
+  {goalId:"late",scoringSide:"away" as const,matchMinute:90,addedTime:4,period:"second_half" as const,sequence:4},
+  {goalId:"early",scoringSide:"home" as const,matchMinute:12,period:"first_half" as const,sequence:1},
+  {goalId:"middle",scoringSide:"away" as const,matchMinute:45,addedTime:2,period:"first_half" as const,sequence:2},
+  {goalId:"early",scoringSide:"home" as const,matchMinute:12,period:"first_half" as const,sequence:1}
+ ];
+ it("settles scorer and half together using chronology, not array order",()=>{
+  expect(settleFirstOrLastGoalTeamAndPeriod(events,"first","home-first_half")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFirstOrLastGoalTeamAndPeriod(events,"first","away-first_half")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleFirstOrLastGoalTeamAndPeriod(events,"last","away-second_half")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFirstOrLastGoalTeamAndPeriod(events,"last","away-first_half")).toEqual({status:"settled",outcome:"loss"});
+ });
+ it("uses provider sequence to resolve same-minute events and retains stoppage-time ordering",()=>{
+  const tied=[
+   {goalId:"second",scoringSide:"away" as const,matchMinute:20,period:"first_half" as const,sequence:2},
+   {goalId:"first",scoringSide:"home" as const,matchMinute:20,period:"first_half" as const,sequence:1}
+  ];
+  expect(settleFirstOrLastGoalTeamAndPeriod(tied,"first","home-first_half").outcome).toBe("win");
+  expect(settleFirstOrLastGoalTeamAndPeriod(tied,"last","away-first_half").outcome).toBe("win");
+  expect(settleFirstOrLastGoalTeamAndPeriod(events,"last","away-second_half").outcome).toBe("win");
+ });
+ it("settles no-goal matches and rejects invalid selections or event records",()=>{
+  expect(settleFirstOrLastGoalTeamAndPeriod([],"first","no_goal")).toEqual({status:"settled",outcome:"win"});
+  expect(settleFirstOrLastGoalTeamAndPeriod([],"last","home-first_half")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleFirstOrLastGoalTeamAndPeriod(events,"first","no_goal")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleFirstOrLastGoalTeamAndPeriod(events,"first","home" as "no_goal").status).toBe("invalid");
+  expect(settleFirstOrLastGoalTeamAndPeriod([{...events[0],period:"first_half" as "second_half"}],"first","away-second_half").status).toBe("invalid");
+  expect(settleFirstOrLastGoalTeamAndPeriod([events[0],{...events[0],matchMinute:89}],"last","away-second_half").status).toBe("invalid");
  });
 });
