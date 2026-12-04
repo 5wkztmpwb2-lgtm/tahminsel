@@ -66,6 +66,7 @@ describe("raw bookmaker response adapter", () => {
   it("does not invent accepted selections for unverified labels", () => {
     const result = captureRawBookmakerResponse({
       bookmaker: "iddaa",
+      labelProvenance: "operator_native",
       sourceEventId: "event-42",
       fetchedAt: "2026-12-04T10:00:00Z",
       payloadVersion: "provider-v1",
