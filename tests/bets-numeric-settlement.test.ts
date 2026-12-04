@@ -1,4 +1,4 @@
-import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleTeamGoalsOverUnder,settleTeamGoalBand} from "../src/domain/bets/index.js";
+import {describe,expect,it} from "vitest";\nimport {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -293,6 +293,33 @@ describe("inclusive goal-minute interval settlement",()=>{
 
 
 
+
+
+describe("team scoring and clean sheet settlement",()=>{
+ const events=[
+  {goalId:"home-1",scoringSide:"home" as const,matchMinute:22,period:"first_half" as const,sequence:1},
+  {goalId:"away-1",scoringSide:"away" as const,matchMinute:58,period:"second_half" as const,sequence:2}
+ ];
+ it("settles team-to-score separately by team and period",()=>{
+  expect(settleTeamToScore(events,"home","first_half","yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamToScore(events,"home","second_half","no")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamToScore(events,"away","full_time","yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamToScore(events,"home","full_time","no")).toEqual({status:"settled",outcome:"loss"});
+  expect(settleTeamToScore([],"away","full_time","no")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("settles clean sheets from opponent goals, not the team's own goals",()=>{
+  expect(settleTeamCleanSheet(events,"home","first_half","yes")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamCleanSheet(events,"home","full_time","no")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamCleanSheet(events,"away","first_half","no")).toEqual({status:"settled",outcome:"win"});
+  expect(settleTeamCleanSheet([],"away","full_time","yes")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("rejects unknown team, period, selection and inconsistent goal events",()=>{
+  expect(settleTeamToScore(events,"draw" as "home","full_time","yes").status).toBe("invalid");
+  expect(settleTeamToScore(events,"home","extra" as "full_time","yes").status).toBe("invalid");
+  expect(settleTeamToScore(events,"home","full_time","maybe" as "yes").status).toBe("invalid");
+  expect(settleTeamCleanSheet([events[0],{...events[0],scoringSide:"away"}],"home","full_time","yes").status).toBe("invalid");
+ });
+});
 
 describe("team goal band settlement",()=>{
  const events=[
