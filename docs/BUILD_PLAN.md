@@ -18,6 +18,8 @@
 - [x] GitHub Actions test/typecheck workflow file.
 - [x] Confirm GitHub Actions executes successfully: current test and typecheck workflow verified on the active V2 branch.
 - [x] Record Misli official rulebook scope for normal time, first-half/second-half result, HFT and BTTS own-goal exclusion; exact feed labels remain unverified.
+- [x] Record Nesine-hosted official İddaa rulebook semantics for normal-time/half-result scopes, BTTS own-goal inclusion and corner counting; raw feed labels remain unverified.
+- [x] Correct Misli BTTS own-goal treatment from its official rulebook: own goals count for team-level BTTS; player-scorer exclusions are a separate market rule.
 - [ ] Verify every market's raw feed labels separately for Nesine, İddaa, Bilyoner, Oley and Misli.
 - [ ] Add exact operator-specific settlement evidence and void rules.
 - [ ] Add tests for cards, corners, offsides, shots, player participation, own goals, extra time, postponement and abandoned matches.
