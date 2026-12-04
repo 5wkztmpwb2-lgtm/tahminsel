@@ -18,7 +18,7 @@ export function normalizeMatchResultSelection(bookmaker:Bookmaker,raw:string):Ma
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
   return {status:"unknown",reason:"Invalid bookmaker or match-result selection"};
  }
- const key=raw.trim().toUpperCase().replace(/\\s+/g,"");
+ const key=raw.trim().toUpperCase().replace(/\s+/g,"");
  const selectionId=key==="1"?"1":key==="2"?"2":key==="0"||key==="X"?"X":undefined;
  return selectionId?{status:"matched",marketId:"match-result",selectionId}:{status:"unknown",reason:"Unrecognized match-result selection: "+raw};
 }
@@ -27,7 +27,7 @@ export function normalizeDoubleChanceSelection(bookmaker:Bookmaker,raw:string):M
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
   return {status:"unknown",reason:"Invalid bookmaker or double-chance selection"};
  }
- const key=raw.trim().toUpperCase().replace(/\\s+/g,"").replace(/VEYA|VE/g,"").replace(/[\\/|+]/g,"");
+ const key=raw.trim().toUpperCase().replace(/\s+/g,"").replace(/VEYA|VE/g,"").replace(/[\\/|+]/g,"");
  const aliases:Record<string,string>={"1X":"1x","10":"1x","X2":"x2","02":"x2","12":"12"};
  const selectionId=aliases[key];
  return selectionId?{status:"matched",marketId:"double-chance",selectionId}:{status:"unknown",reason:"Unrecognized double-chance selection: "+raw};
