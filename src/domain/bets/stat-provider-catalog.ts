@@ -6,9 +6,9 @@ import type { StatProviderMapping } from "./stat-provider-adapter.js";
  */
 const bsdEvidence = {
   sourceUrl: "https://sports.bzzoiro.com/api/schema/?format=json",
-  checkedAt: "2026-12-04T00:00:00Z",
+  checkedAt: "2026-12-05T00:00:00Z",
   schemaVersion: "BSD OpenAPI 3.0.3 / Bzzoiro Sports Data API 1.0.0 / EventStatsV2Schema",
-  notes: "OpenAPI defines _StatsByPeriodV2Schema.first_half as home/away _SideStatsV2Schema objects; _SideStatsV2Schema explicitly declares corner_kicks, total_shots and shots_on_target as nullable integers. Runtime null/missing values remain blocked."
+  notes: "BSD Football v2 stats documentation and OpenAPI define per-side count fields for corner_kicks, total_shots, shots_on_target, fouls, yellow_cards, red_cards and offsides. Values may be null when unreported; runtime null/missing values remain blocked."
 } as const;
 
 export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
@@ -33,6 +33,54 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
     fields: {
       firstHalf: ["stats.first_half.home.total_shots", "stats.first_half.away.total_shots"],
       fullTime: ["stats.home.total_shots", "stats.away.total_shots"]
+    },
+    evidence: bsdEvidence
+  },
+  {
+    providerId: "sports_bzzoiro",
+    metric: "fouls",
+    definitionId: "bsd-fouls-count-v2",
+    authority: "secondary",
+    verification: "verified",
+    fields: {
+      firstHalf: ["stats.first_half.home.fouls", "stats.first_half.away.fouls"],
+      fullTime: ["stats.home.fouls", "stats.away.fouls"]
+    },
+    evidence: bsdEvidence
+  },
+  {
+    providerId: "sports_bzzoiro",
+    metric: "yellow_cards",
+    definitionId: "bsd-yellow-cards-count-v2",
+    authority: "secondary",
+    verification: "verified",
+    fields: {
+      firstHalf: ["stats.first_half.home.yellow_cards", "stats.first_half.away.yellow_cards"],
+      fullTime: ["stats.home.yellow_cards", "stats.away.yellow_cards"]
+    },
+    evidence: bsdEvidence
+  },
+  {
+    providerId: "sports_bzzoiro",
+    metric: "red_cards",
+    definitionId: "bsd-red-cards-count-v2",
+    authority: "secondary",
+    verification: "verified",
+    fields: {
+      firstHalf: ["stats.first_half.home.red_cards", "stats.first_half.away.red_cards"],
+      fullTime: ["stats.home.red_cards", "stats.away.red_cards"]
+    },
+    evidence: bsdEvidence
+  },
+  {
+    providerId: "sports_bzzoiro",
+    metric: "offsides",
+    definitionId: "bsd-offsides-count-v2",
+    authority: "secondary",
+    verification: "verified",
+    fields: {
+      firstHalf: ["stats.first_half.home.offsides", "stats.first_half.away.offsides"],
+      fullTime: ["stats.home.offsides", "stats.away.offsides"]
     },
     evidence: bsdEvidence
   },
