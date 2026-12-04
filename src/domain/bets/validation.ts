@@ -49,7 +49,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   if (!mapping.rawMarketName.trim() || !mapping.rawSelectionName.trim()) {
     return { ready: false, reason: "Raw source market and selection labels are required" };
   }
-  const matchingMarkets = catalog.filter((item) =>
+  const matchingMarkets = catalog.filter((item: CanonicalMarket) =>
     typeof item === "object" && item !== null && item.id === mapping.marketId
   );
   if (matchingMarkets.length !== 1) {
@@ -59,7 +59,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   }
   const market = matchingMarkets[0]!;
   if (!Array.isArray(market.selections)) return { ready: false, reason: "Canonical market does not exist or is malformed" };
-  const matchingSelections = market.selections.filter((item) =>
+  const matchingSelections = market.selections.filter((item: CanonicalMarket["selections"][number]) =>
     typeof item === "object" && item !== null && item.id === mapping.selectionId
   );
   if (matchingSelections.length !== 1) {
