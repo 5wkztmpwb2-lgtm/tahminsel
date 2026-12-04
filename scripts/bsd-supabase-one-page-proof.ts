@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { Pool } from "pg";
 import { createBsdApiClient } from "../src/domain/bets/bsd-api-client.ts";
 import { ingestBsdArchivePage } from "../src/domain/bets/bsd-archive-ingest.ts";
@@ -11,9 +12,15 @@ if (!databaseUrl || !token) throw new Error("DATABASE_URL and BSD_API_KEY must b
 const leagueId = 3;
 const seasonId = 290;
 const pageSize = 1;
+const ca = readFileSync("/tmp/prod-ca-2021.crt", "utf8");
+const connectionUrl = new URL(databaseUrl);
+connectionUrl.searchParams.delete("sslmode");
+connectionUrl.searchParams.delete("sslrootcert");
+connectionUrl.searchParams.delete("sslcert");
+connectionUrl.searchParams.delete("sslkey");
 const pool = new Pool({
-  connectionString: databaseUrl,
-  ssl: { rejectUnauthorized: true },
+  connectionString: connectionUrl.toString(),
+  ssl: { ca, rejectUnauthorized: true },
   max: 2,
   connectionTimeoutMillis: 15_000,
   idleTimeoutMillis: 10_000
