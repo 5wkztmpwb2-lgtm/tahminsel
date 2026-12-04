@@ -191,3 +191,10 @@ No prediction engine may consume a mapping marked unverified or conflicted.
 - Oley's membership agreement clause 5.2.2 points its offered games to Spor Toto rules. Accordingly, the current plan is the governing baseline for confirmed Oley fixed-odds İddaa products, subject to any programme-specific instruction.
 - Corrective implementation: `src/domain/bets/oley-settlement-policy.ts` now exposes a shared `decideSportotoFixedOddsSettlement` core with explicit Oley, Bilyoner, Nesine and direct İddaa wrappers. It no longer grants a second-half result-market exception. After the deadline, only explicitly irrevocably-determined selections settle; explicitly unresolved selections void at 1.00; unknown finality is blocked pending official settlement evidence. The calendar-day timezone logic and product-scope guard remain.
 - Official sources: Spor Toto current game plan, https://www.sportoto.gov.tr/document/pdf2.pdf (general rules 11(19)–(21), PDF pages 5–6); Bilyoner rule-help page, https://yardim.bilyoner.com/hc/tr/articles/13883753355793-%C4%B0ddaa-Oyun-Kurallar%C4%B1-Nelerdir; Bilyoner postponement/interruption help, https://yardim.bilyoner.com/hc/tr/articles/13884746983569-Ma%C3%A7-%C4%B0ptal-Olur-Veya-Ertelenirse-Kuponum-Nas%C4%B1l-De%C4%9Ferlendirilir.
+
+
+## Misli ordinary fixed-odds settlement baseline
+- Misli also publishes a hosted copy of the “Sabit İhtimalli Bahis Oyunları (İddaa) Oyun Planı” at https://www.misli.com/oyun_kurallari.pdf. Its general rules 11(19)–(21) match the current Spor Toto baseline for restart-from-beginning, postponed/cancelled fixtures and interrupted fixtures.
+- Ordinary Misli fixed-odds İddaa products can therefore use the shared Spor Toto settlement core only after product scope is confirmed. The separate Misli weekly special-market policy remains distinct and must take precedence only for confirmed weekly special products.
+- Implementation entry point: `decideMisliFixedOddsSettlement`; weekly special entry point: `decideMisliWeeklySettlement`.
+- Source: https://www.misli.com/oyun_kurallari.pdf (general rules 11(19)–(21), football market definitions in article 14).
