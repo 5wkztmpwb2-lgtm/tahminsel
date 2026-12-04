@@ -16,6 +16,10 @@ export interface RawBookmakerSnapshot {
   sourceEventId: string;
   fetchedAt: string;
   payloadVersion: string;
+  /** Sanitized HTTPS endpoint URL; query strings and credentials are forbidden. */
+  sourceUrl: string;
+  /** SHA-256 of the exact raw response bytes, computed by the source adapter. */
+  payloadHash: string;
   markets: readonly RawBookmakerMarket[];
 }
 
@@ -24,6 +28,8 @@ export interface CapturedBookmakerSelection {
   sourceEventId: string;
   fetchedAt: string;
   payloadVersion: string;
+  sourceUrl: string;
+  payloadHash: string;
   rawMarketName: string;
   rawSelectionName: string;
   rawOdds: string | number;
@@ -54,6 +60,14 @@ function validText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+function validSourceUrl(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password && !url.search && !url.hash;
+  } catch { return false; }
+}
+
 function parseDecimalOdds(value: string | number): number | undefined {
   if (typeof value !== "string" && typeof value !== "number") return undefined;
   if (typeof value === "string" && !/^\d+(?:\.\d+)?$/.test(value.trim())) return undefined;
@@ -73,6 +87,8 @@ export function captureBookmakerSnapshot(
   if (!snapshot || !BOOKMAKERS.includes(snapshot.bookmaker) ||
       !validText(snapshot.sourceEventId) ||
       !validText(snapshot.payloadVersion) ||
+      !validSourceUrl(snapshot.sourceUrl) ||
+      !/^[a-f0-9]{64}$/i.test(snapshot.payloadHash) ||
       !validText(snapshot.fetchedAt) || !Number.isFinite(Date.parse(snapshot.fetchedAt)) ||
       !Array.isArray(snapshot.markets) || snapshot.markets.length === 0) {
     return { status: "invalid_snapshot", reason: "Snapshot identity, timestamp, version or markets are invalid", accepted: [], quarantined: [] };
@@ -99,6 +115,8 @@ export function captureBookmakerSnapshot(
           sourceEventId: snapshot.sourceEventId,
           fetchedAt: snapshot.fetchedAt,
           payloadVersion: snapshot.payloadVersion,
+          sourceUrl: snapshot.sourceUrl,
+          payloadHash: snapshot.payloadHash,
           rawMarketName: market.name,
           rawSelectionName: selection.name,
           rawOdds: selection.odds,
@@ -113,6 +131,8 @@ export function captureBookmakerSnapshot(
         sourceEventId: snapshot.sourceEventId,
         fetchedAt: snapshot.fetchedAt,
         payloadVersion: snapshot.payloadVersion,
+        sourceUrl: snapshot.sourceUrl,
+        payloadHash: snapshot.payloadHash,
         rawMarketName: market.name,
         rawSelectionName: selection.name,
         rawOdds: selection.odds,
