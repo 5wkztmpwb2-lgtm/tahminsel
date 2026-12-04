@@ -9,7 +9,7 @@ const BILYONER_HFT_ZERO: Record<string,string> = {
 };
 /** HFT parser: 0 means draw only for Bilyoner, whose official HFT rules document that convention. */
 export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
- const key=raw.trim().toUpperCase().replace(/\\s+/g,"");
+ const key=raw.trim().toUpperCase().replace(/\s+/g,"");
  const selectionId=HFT[key] ?? (bookmaker==="bilyoner" ? BILYONER_HFT_ZERO[key] : undefined);
  return selectionId?{status:"matched",marketId:"half-time-full-time",selectionId}:{status:"unknown",reason:"Unrecognized or unverified HFT selection for "+bookmaker+": "+raw};
 }
@@ -21,7 +21,7 @@ export function normalizeBinaryYesNo(raw:string):"yes"|"no"|null {
 }
 /** Source-scoped parser for Bilyoner's six-way first-half result + first-half BTTS market. */
 export function normalizeFirstHalfResultAndBttsSelection(bookmaker:Bookmaker,raw:string):MarketMappingResult {
- const value=raw.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g," ").replace(/\\+/g," ve ");
+ const value=raw.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g," ").replace(/\\+/g," ve ");
  const match=value.match(/^(1|0|x|2) ve (var|yok|evet|hayır|hayir)$/);
  if(!match)return {status:"unknown",reason:"Unrecognized first-half result + BTTS selection: "+raw};
  if(match[1]==="0" && bookmaker!=="bilyoner")return {status:"unknown",reason:"0-to-draw is not verified for "+bookmaker+" in this market"};
