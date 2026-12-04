@@ -43,6 +43,8 @@ export interface QuarantinedBookmakerSelection {
   sourceEventId: string;
   fetchedAt: string;
   payloadVersion: string;
+  sourceUrl: string;
+  payloadHash: string;
   rawMarketName: string;
   rawSelectionName: string;
   rawOdds: string | number;
