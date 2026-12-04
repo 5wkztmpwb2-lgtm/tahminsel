@@ -95,3 +95,15 @@ Sources:
 - Full current bookmaker directory, exact API names and last-updated timestamp: https://odds-api.io/sportsbooks
 - Iddaa-specific page, market claims and non-affiliation disclosure: https://odds-api.io/sportsbooks/iddaa
 - API data scope and bookmaker-native ID mappings: https://odds-api.io/sports-data-api
+
+## Iddaa page detail review — market and live-status caveats (2026-12-04)
+
+A closer read of the dedicated Iddaa page gives a more specific football market list: **19 football markets** are shown, grouped as 8 main-line markets, 2 corner markets and 9 halves/period markets. The named examples include Corners Totals, Corners Totals HT, Totals HT, Both Teams To Score HT, Double Chance HT, Half Time / Full Time, Half With Most Goals, ML 2H and ML HT. The page's “+1 more” entry is not named in the visible list. **Cards are not in the published football list**; cards appear only in the page's “request more markets” form. Player props are advertised in the general coverage header, but this does not prove football player-market availability for Iddaa.
+
+There is also an internal live-status inconsistency on the provider page: the coverage table says live football odds can be requested, while the FAQ explicitly says Iddaa is currently pre-match only and live odds are not yet available. Treat Iddaa as **pre-match only unless the provider confirms otherwise in writing and a live payload is tested**. Likewise, the page's top-level “25 markets” figure conflicts with the football-specific list of 19; use 19 as the visible football count and do not infer the other six are football markets.
+
+The published sample JSON uses normalized market names (Moneyline, Spread, Totals) and normalized outcome fields (home, draw, away, over, under). It does not show upstream raw market/selection IDs. Thus it is useful for checking the aggregator's response shape, but it is not sufficient to verify Tahminsel's exact raw-label mapping requirement.
+
+Updated decision: keep Odds-API.io as an **Iddaa pre-match trial candidate only**. Require a real Turkish fixture sample with exact event/bookmaker/market/outcome IDs, especially the nine-way HT/FT and first-half-plus-BTTS combinations, before writing its parser. Do not assume cards, player props or live Iddaa coverage.
+
+Source: https://odds-api.io/sportsbooks/iddaa
