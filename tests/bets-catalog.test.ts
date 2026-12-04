@@ -209,4 +209,38 @@ describe("canonical betting vocabulary",()=>{
   }
  });
 
+
+ it("keeps bookmaker threshold markets dynamic instead of fabricating Alt/Üst selections",()=>{
+  const cases=[
+   ["team-shots","team_or_total_threshold","integer_at_least"],
+   ["team-shots-on-target","team_or_total_threshold","integer_at_least"],
+   ["total-shots-over-under","match_threshold","integer_at_least"],
+   ["total-shots-on-target-over-under","match_threshold","integer_at_least"],
+   ["home-team-fouls","team_threshold","integer_at_least"],
+   ["away-team-fouls","team_threshold","integer_at_least"],
+   ["total-fouls","match_threshold","integer_at_least"],
+   ["team-offsides","team_threshold","integer_at_least"],
+   ["total-offsides-over-under","match_threshold","integer_at_least"],
+   ["team-throw-ins","team_threshold","integer_at_least"],
+   ["total-throw-ins","match_threshold","integer_at_least"],
+   ["team-goal-kicks","team_or_total_threshold","integer_at_least"],
+   ["team-possession","percentage_threshold","percentage_point"],
+   ["goalkeeper-saves","match_threshold","integer_at_least"],
+  ] as const;
+  for(const [id,selectionModel,thresholdPolicy] of cases){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"unverified",selectionModel,thresholdPolicy,selections:[]});
+  }
+ });
+ it("blocks dynamic threshold markets that carry guessed static selections or omit their threshold policy",()=>{
+  const original=INITIAL_MARKET_CATALOG.find(x=>x.id==="team-shots")!;
+  const broken=[
+   {...original,selections:[{id:"over",labelTr:"Üst",verification:"unverified" as const,evidence:[]}]},
+   {...original,thresholdPolicy:undefined},
+  ];
+  const issues=auditCanonicalMarketCatalog(broken);
+  expect(issues.map(x=>x.code)).toContain("dynamic_market_has_static_selections");
+  expect(issues.map(x=>x.code)).toContain("dynamic_market_missing_threshold_policy");
+ });
+
 });
