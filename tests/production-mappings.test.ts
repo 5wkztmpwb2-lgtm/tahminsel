@@ -18,6 +18,9 @@ describe("production bookmaker mapping registry", () => {
     expect(readiness.find(row=>row.bookmaker==="iddaa" && row.marketId==="match-result")).toMatchObject({catalogVerified:false,status:"catalog_unverified"});
     expect(readiness.find(row=>row.bookmaker==="nesine" && row.marketId==="goal-method")).toMatchObject({catalogVerified:true,status:"missing"});
   });
+  it("keeps verified dynamic line semantics unmapped until exact Nesine labels are promoted",()=>{
+    expect(getProductionMarketMappingReadiness(["nesine"]).find(row=>row.marketId==="total-goals-over-under")).toMatchObject({catalogVerified:true,status:"missing",requiredSelectionIds:["under","over"],mappedSelectionIds:[]});
+  });
   it("reports verified market definitions separately from missing raw source mappings", () => {
     const readiness = getProductionMarketMappingReadiness(["nesine", "iddaa", "bilyoner"]);
     for (const bookmaker of ["nesine", "iddaa", "bilyoner"] as const) {
