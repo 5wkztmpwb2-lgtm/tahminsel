@@ -313,3 +313,28 @@ export function settleVarEventOccurred(events:readonly VarEvent[],eventType:VarE
  }
  return {status:"settled",outcome:(selection==="yes"?occurred:!occurred)?"win":"loss"};
 }
+
+
+export interface TimedGoalEvent {goalId:string;matchMinute:number;addedTime?:number;period:"first_half"|"second_half"}
+export type GoalTimeSelection="yes"|"no";
+/** Added-time goals use their displayed base minute (45+ => 45, 90+ => 90). Minute ranges are inclusive. */
+export function settleGoalInMinuteRange(events:readonly TimedGoalEvent[],startMinute:number,endMinute:number,selection:GoalTimeSelection):BinarySettlement {
+ if(!Number.isInteger(startMinute)||!Number.isInteger(endMinute)||startMinute<1||endMinute>90||startMinute>endMinute)return {status:"invalid",reason:"Invalid inclusive goal-minute range"};
+ if(selection!=="yes"&&selection!=="no")return {status:"invalid",reason:"Unknown goal-time selection"};
+ const ids=new Set<string>();
+ let found=false;
+ for(const event of events){
+  if(!event.goalId||ids.has(event.goalId))continue;
+  ids.add(event.goalId);
+  if(!Number.isInteger(event.matchMinute)||event.matchMinute<1||event.matchMinute>90||
+     (event.period!=="first_half"&&event.period!=="second_half")||
+     (event.period==="first_half"&&event.matchMinute>45)||
+     (event.period==="second_half"&&event.matchMinute<46)||
+     (event.addedTime!==undefined&&(!Number.isInteger(event.addedTime)||event.addedTime<0))||
+     (event.addedTime!==undefined&&event.matchMinute!==45&&event.matchMinute!==90)){
+   return {status:"invalid",reason:"Invalid timed-goal event"};
+  }
+  if(event.matchMinute>=startMinute&&event.matchMinute<=endMinute)found=true;
+ }
+ return {status:"settled",outcome:(selection==="yes"?found:!found)?"win":"loss"};
+}
