@@ -86,15 +86,17 @@ describe("node-postgres executor adapter", () => {
       }
     });
     let workRan = false;
-    const result = await executor.withAdvisoryLock!(1112757330, async () => {
+    const result = await executor.withAdvisoryLock!(1112757330, async lockedExecutor => {
       workRan = true;
       expect(statements).toHaveLength(1);
+      await lockedExecutor.query("SELECT repair_payload");
       return "exclusive";
     });
     expect(result).toBe("exclusive");
     expect(workRan).toBe(true);
     expect(statements[0]).toContain("pg_try_advisory_lock");
-    expect(statements[1]).toContain("pg_advisory_unlock");
+    expect(statements[1]).toBe("SELECT repair_payload");
+    expect(statements[2]).toContain("pg_advisory_unlock");
     expect(released).toBe(1);
   });
 
