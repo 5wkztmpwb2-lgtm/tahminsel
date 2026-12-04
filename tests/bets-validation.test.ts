@@ -32,6 +32,17 @@ describe("production mapping gate", () => {
   it("blocks mappings without source evidence", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [] }, catalog).ready).toBe(false);
   });
+  it("blocks a verified market without bookmaker-specific canonical evidence", () => {
+    const withoutMarketEvidence = catalog.map(({ evidence: _evidence, ...market }) => market);
+    expect(validateProductionMapping(mapping, withoutMarketEvidence).ready).toBe(false);
+  });
+  it("blocks canonical market evidence attributed to another bookmaker", () => {
+    const mismatched = catalog.map((market) => ({
+      ...market,
+      evidence: [{ ...evidence, bookmaker: "bilyoner" as const, sourceUrl: "https://www.bilyoner.com/rules" }],
+    }));
+    expect(validateProductionMapping(mapping, mismatched).ready).toBe(false);
+  });
   it("rejects evidence attributed to a different bookmaker", () => {
     expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, bookmaker: "bilyoner" }] }, catalog).ready).toBe(false);
   });
