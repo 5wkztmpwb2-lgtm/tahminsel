@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {getMarketUiCategory,INITIAL_MARKET_CATALOG} from "../src/domain/bets/index.js";
+import {getMarketUiCategory,INITIAL_MARKET_CATALOG,MARKET_UI_CATEGORY_LABELS} from "../src/domain/bets/index.js";
 
 describe("market UI categories",()=>{
  it("assigns every canonical market to a supported category",()=>{
@@ -18,6 +18,9 @@ describe("market UI categories",()=>{
  ] as const)("routes %s to %s", (id,expected)=>{
   const market=INITIAL_MARKET_CATALOG.find(item=>item.id===id)!;
   expect(getMarketUiCategory(market)).toBe(expected);
+ });
+ it("preserves the nine Turkish market tab labels",()=>{
+  expect(Object.values(MARKET_UI_CATEGORY_LABELS)).toEqual(["Genel","Yeni","Taraf","Alt Üst","Goller","Korner/Kart","Skor","Oyuncu/Özel","Takım"]);
  });
  it("uses the New tab only when the source explicitly marks a market as new",()=>{
   const market=INITIAL_MARKET_CATALOG.find(item=>item.id==="match-result")!;
