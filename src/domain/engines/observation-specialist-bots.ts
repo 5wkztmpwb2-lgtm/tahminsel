@@ -1,0 +1,145 @@
+import {
+  validateExpertBotOutput,
+  type ExpertBotOutput,
+  type ExpertBotId,
+  type ExpertDataObservation,
+  type ExpertForecast,
+  type SharedExpertBotInput,
+} from "./bot-contracts.js";
+
+export interface ObservationBotPrediction {
+  probability: number;
+  confidence: "low" | "medium" | "high";
+  rationaleCodes: readonly string[];
+  evidenceIds: readonly string[];
+}
+
+export interface ObservationBotModel {
+  modelId: string;
+  modelVersion: string;
+  calibrationStatus: "validated" | "experimental" | "unavailable";
+  supportedMarketIds: readonly string[];
+  predict(context: {
+    match: SharedExpertBotInput["match"];
+    selection: SharedExpertBotInput["selections"][number];
+    observations: readonly ExpertDataObservation[];
+  }): ObservationBotPrediction | null;
+}
+
+export interface ObservationBotOptions {
+  generatedAt: string;
+  model?: ObservationBotModel;
+}
+
+const MATCH_STAT_MARKETS = new Set([
+  "total-corners-over-under", "first-half-corners-over-under",
+  "total-cards-over-under", "first-half-offsides-over-under",
+  "total-offsides-over-under", "first-half-shots-over-under",
+  "total-shots-over-under", "shots-on-target-over-under",
+  "team-corners-over-under", "team-cards-over-under",
+]);
+const PLAYER_MARKETS = new Set([
+  "player-goals", "player-assists", "player-shots",
+  "player-shots-on-target", "player-passes", "player-tackles",
+  "player-cards", "player-offsides", "player-saves",
+  "first-goalscorer", "last-goalscorer",
+]);
+
+function blocked(marketId: string, selectionId: string, reason: string): ExpertForecast {
+  return { marketId, selectionId, status: "blocked", rationaleCodes: [],
+    sourceIds: [], evidenceIds: [], blockedReason: reason };
+}
+function insufficient(marketId: string, selectionId: string, reason: string): ExpertForecast {
+  return { marketId, selectionId, status: "insufficient_data",
+    rationaleCodes: [reason], sourceIds: [], evidenceIds: [] };
+}
+
+function runObservationBot(
+  input: SharedExpertBotInput,
+  options: ObservationBotOptions,
+  botId: ExpertBotId,
+  supportedMarkets: ReadonlySet<string>,
+  requirePlayerSubject: boolean,
+): ExpertBotOutput {
+  const forecasts: ExpertForecast[] = [];
+  const model = options.model;
+  for (const selection of input.selections) {
+    if (!supportedMarkets.has(selection.marketId)) continue;
+    if (!model || model.calibrationStatus === "unavailable") {
+      forecasts.push(insufficient(selection.marketId, selection.selectionId, "validated_model_unavailable"));
+      continue;
+    }
+    if (model.calibrationStatus !== "validated") {
+      forecasts.push(blocked(selection.marketId, selection.selectionId, "model_not_calibrated"));
+      continue;
+    }
+    if (!model.supportedMarketIds.includes(selection.marketId)) {
+      forecasts.push(blocked(selection.marketId, selection.selectionId, "market_not_supported_by_model"));
+      continue;
+    }
+    const kickoffMs = Date.parse(input.match.kickoffAt);
+    const observations = input.observations.filter((item) => {
+      const observedAt = Date.parse(item.observedAt);
+      const validSubject = requirePlayerSubject
+        ? item.subjectId.trim().length > 0 &&
+          item.subjectId !== input.match.homeTeamId && item.subjectId !== input.match.awayTeamId
+        : item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId;
+      return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
+        validSubject && item.authority === "official" && item.completeness === "complete" &&
+        Number.isFinite(item.value) && item.value >= 0 &&
+        Number.isFinite(observedAt) && Number.isFinite(kickoffMs) && observedAt < kickoffMs &&
+        item.sourceId.trim().length > 0 && item.evidenceId.trim().length > 0 &&
+        item.metricDefinitionId.trim().length > 0;
+    });
+    if (observations.length === 0) {
+      forecasts.push(insufficient(selection.marketId, selection.selectionId, "no_complete_official_observations"));
+      continue;
+    }
+    let prediction: ObservationBotPrediction | null;
+    try {
+      prediction = model.predict({ match: input.match, selection, observations });
+    } catch {
+      forecasts.push(blocked(selection.marketId, selection.selectionId, "model_execution_failed"));
+      continue;
+    }
+    if (prediction === null) {
+      forecasts.push(insufficient(selection.marketId, selection.selectionId, "model_declined_insufficient_features"));
+      continue;
+    }
+    const allowedEvidence = new Set(observations.map((item) => item.evidenceId));
+    const evidenceIds = [...new Set(prediction.evidenceIds)];
+    if (evidenceIds.length === 0 || evidenceIds.some((id) => !allowedEvidence.has(id))) {
+      forecasts.push(blocked(selection.marketId, selection.selectionId, "model_evidence_not_in_input"));
+      continue;
+    }
+    const cited = observations.filter((item) => evidenceIds.includes(item.evidenceId));
+    forecasts.push({
+      marketId: selection.marketId, selectionId: selection.selectionId, status: "priced",
+      probability: prediction.probability, confidence: prediction.confidence,
+      rationaleCodes: prediction.rationaleCodes,
+      sourceIds: [...new Set(cited.map((item) => item.sourceId))], evidenceIds,
+    });
+  }
+  const status = forecasts.length === 0 ? "blocked"
+    : forecasts.every((item) => item.status === "priced") ? "complete"
+    : forecasts.every((item) => item.status === "blocked") ? "blocked" : "partial";
+  const output: ExpertBotOutput = {
+    contractVersion: "1", botId, matchId: input.match.matchId,
+    generatedAt: options.generatedAt, status, forecasts,
+    warnings: model ? [`model:${model.modelId}@${model.modelVersion}`] : ["validated_model_unavailable"],
+  };
+  const validation = validateExpertBotOutput(input, output);
+  if (validation.valid) return output;
+  return {
+    ...output, status: "blocked",
+    forecasts: forecasts.map((item) => blocked(item.marketId, item.selectionId, validation.errors.join(","))),
+    warnings: ["engine_output_validation_failed"],
+  };
+}
+
+export function runMatchStatisticsBot(input: SharedExpertBotInput, options: ObservationBotOptions): ExpertBotOutput {
+  return runObservationBot(input, options, "match-statistics", MATCH_STAT_MARKETS, false);
+}
+export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: ObservationBotOptions): ExpertBotOutput {
+  return runObservationBot(input, options, "player-performance", PLAYER_MARKETS, true);
+}
