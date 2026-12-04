@@ -7,10 +7,10 @@ describe("BSD finished archive scan planner", () => {
     expect(plan.pages.map(({ offset, limit }) => ({ offset, limit }))).toEqual([
       { offset: 0, limit: 200 }, { offset: 200, limit: 200 }, { offset: 400, limit: 200 }
     ]);
-    expect(plan.pages[0].url).toContain("league_id=85");
-    expect(plan.pages[0].url).toContain("season_id=1635");
-    expect(plan.pages[0].url).toContain("status=finished");
-    expect(plan.pages[2].url).toContain("offset=400");
+    expect(plan.pages[0]!.url).toContain("league_id=85");
+    expect(plan.pages[0]!.url).toContain("season_id=1635");
+    expect(plan.pages[0]!.url).toContain("status=finished");
+    expect(plan.pages[2]!.url).toContain("offset=400");
   });
 
   it("returns no pages for an empty season without inventing a request", () => {
