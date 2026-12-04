@@ -81,6 +81,16 @@ describe("production mapping gate", () => {
   it("does not flag repeated identical mappings", () => {
     expect(findConflictingRawLabels([mapping, mapping])).toHaveLength(0);
   });
+  it("ignores malformed runtime rows while checking raw-label conflicts", () => {
+    const malformed = [
+      null,
+      { ...mapping, rawMarketName: null },
+      { ...mapping, bookmaker: "unknown" },
+    ] as unknown as SourceMarketLabel[];
+    expect(() => findConflictingRawLabels(malformed)).not.toThrow();
+    expect(findConflictingRawLabels(malformed)).toHaveLength(0);
+    expect(findConflictingRawLabels(null as unknown as SourceMarketLabel[])).toEqual([]);
+  });
   it("rejects malformed runtime mapping objects without throwing", () => {
     expect(() => validateProductionMapping(null as unknown as SourceMarketLabel, catalog)).not.toThrow();
     expect(validateProductionMapping(null as unknown as SourceMarketLabel, catalog).ready).toBe(false);
