@@ -254,3 +254,22 @@ export function settleThrowInsOverUnder(s:ThrowInCountSnapshot,period:"first_hal
  const value=period==="first_half"?s.firstHalf:period==="second_half"?s.fullTime-s.firstHalf:s.fullTime;
  return settleEuropeanOverUnder(value,line,side);
 }
+
+
+export type GoalMethod="header"|"right_foot"|"left_foot"|"other_body_part"|"own_goal"|"penalty"|"direct_free_kick";
+export type GoalMethodPeriod="first_half"|"second_half"|"full_time";
+export interface GoalMethodEvent {goalId:string;method:GoalMethod;period:"first_half"|"second_half"}
+const GOAL_METHODS:readonly GoalMethod[]=["header","right_foot","left_foot","other_body_part","own_goal","penalty","direct_free_kick"];
+/** Counts only explicitly classified goals. Duplicate goal IDs are ignored; unknown methods fail closed. */
+export function calculateGoalMethodCount(events:readonly GoalMethodEvent[],method:GoalMethod,period:GoalMethodPeriod):number {
+ if(!GOAL_METHODS.includes(method)||(period!=="first_half"&&period!=="second_half"&&period!=="full_time"))return Number.NaN;
+ const ids=new Set<string>();
+ let count=0;
+ for(const event of events){
+  if(!event.goalId||ids.has(event.goalId))continue;
+  ids.add(event.goalId);
+  if(!GOAL_METHODS.includes(event.method)||(event.period!=="first_half"&&event.period!=="second_half"))return Number.NaN;
+  if(event.method===method&&(period==="full_time"||event.period===period))count++;
+ }
+ return count;
+}
