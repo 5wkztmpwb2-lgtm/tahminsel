@@ -55,5 +55,10 @@ CREATE TABLE IF NOT EXISTS bsd_archive_checkpoints (
 -- 4) Initialize a checkpoint with INSERT ... ON CONFLICT DO NOTHING, then read
 --    the authoritative row. Never initialize with an unconditional upsert: two
 --    workers racing to start must not reset a checkpoint already advanced by one.
--- 5) Without transaction support, idempotent event upserts make a retry safe;
+-- 5) Page commits use compare-and-swap: UPDATE the checkpoint only when its
+--    previous expected count, page size, offset, completed-page count and
+--    processed-event list still match the worker's starting checkpoint.
+--    If zero rows are updated, another worker won; abort the page. With a
+--    transaction, all event upserts roll back with that conflict.
+-- 6) Without transaction support, idempotent event upserts make a retry safe;
 --    never advance the checkpoint before the event writes complete.
