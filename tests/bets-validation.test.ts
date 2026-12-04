@@ -53,6 +53,12 @@ describe("production mapping gate", () => {
       reason: "Evidence must use the bookmaker's official domain and a valid checked-at timestamp",
     });
   });
+  it("rejects official-looking URLs containing embedded credentials", () => {
+    expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, sourceUrl: "https://attacker@www.iddaa.com/rules" }] }, catalog).ready).toBe(false);
+  });
+  it("rejects non-standard ports on official domains", () => {
+    expect(validateProductionMapping({ ...mapping, evidence: [{ ...evidence, sourceUrl: "https://www.iddaa.com:8443/rules" }] }, catalog).ready).toBe(false);
+  });
   it("detects raw source labels mapped to different canonical selections", () => {
     const conflicting: SourceMarketLabel[] = [mapping, { ...mapping, selectionId: "X" }];
     expect(findConflictingRawLabels(conflicting)).toHaveLength(2);
