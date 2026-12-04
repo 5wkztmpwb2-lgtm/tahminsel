@@ -5,6 +5,7 @@ const path = require("node:path");
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DEFAULT_THRESHOLD_BYTES = 25 * 1024 * 1024;
+const MAX_SAFE_GITHUB_FILE_BYTES = 95 * 1024 * 1024;
 
 function compactJsonFile(filePath) {
   const original = fs.readFileSync(filePath, "utf8");
@@ -53,6 +54,11 @@ function compactDataDirectory(directory = DATA_DIR, thresholdBytes = DEFAULT_THR
     if (size < thresholdBytes) continue;
     results.push(compactJsonFile(filePath));
   }
+  const oversized = results.filter(result => result.afterBytes >= MAX_SAFE_GITHUB_FILE_BYTES);
+  if (oversized.length) {
+    throw new Error("JSON dosyaları GitHub güvenli dosya sınırını aşıyor: " +
+      oversized.map(item => item.file + " (" + item.afterBytes + " bytes)").join(", "));
+  }
   return {
     filesChecked: findJsonFiles(directory).length,
     filesCompacted: results.filter(result => result.changed).length,
@@ -78,4 +84,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { compactJsonFile, compactDataDirectory, findJsonFiles, DEFAULT_THRESHOLD_BYTES };
+module.exports = { compactJsonFile, compactDataDirectory, findJsonFiles, DEFAULT_THRESHOLD_BYTES, MAX_SAFE_GITHUB_FILE_BYTES };
