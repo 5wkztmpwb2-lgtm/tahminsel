@@ -1,8 +1,12 @@
 import {describe,expect,it} from "vitest";
-import {calculateCardPoints,settleEuropeanOverUnder} from "../src/domain/bets/index.js";
+import {calculateCardPoints,settleEuropeanOverUnder,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
+});
+describe("total goals range",()=>{
+ it.each([[0,0,"0-1"],[0,1,"0-1"],[1,1,"2-3"],[2,1,"2-3"],[3,2,"4-5"],[3,3,"6-plus"],[4,3,"6-plus"]] as const)("maps %i-%i to %s", (home,away,expected)=>expect(settleTotalGoalsRange(home,away)).toEqual({status:"settled",winningSelectionId:expected}));
+ it("rejects invalid score values",()=>expect(settleTotalGoalsRange(-1,2).status).toBe("invalid"));
 });
 describe("operator-configured card points",()=>{
  it("uses explicit policy rather than assuming universal card scoring",()=>expect(calculateCardPoints([
