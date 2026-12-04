@@ -139,7 +139,18 @@ export function createPostgresBsdArchivePersistence(
       const found = rowsFrom<BsdPostgresCheckpointRow>(result);
       if (found.length === 0) return null;
       if (found.length !== 1) throw new Error("Duplicate BSD archive checkpoints returned");
-      return parseCheckpoint(found[0]!);
+      const checkpoint = parseCheckpoint(found[0]!);
+      const ledger = await executor.query(
+        `SELECT event_id FROM bsd_archive_checkpoint_events
+        WHERE source_id = 'bsd' AND league_id = $1 AND season_id = $2
+        ORDER BY event_id`,
+        [leagueId, seasonId]
+      );
+      checkpoint.processedEventIds = eventIdsFrom(ledger);
+      if (checkpoint.processedEventIds.length !== checkpoint.nextOffset) {
+        throw new Error("BSD checkpoint event ledger does not match its committed offset");
+      }
+      return checkpoint;
     },
 
     async upsertEvent(record) {
@@ -147,6 +158,14 @@ export function createPostgresBsdArchivePersistence(
     },
 
     async saveCheckpoint(checkpoint) {
+      for (const eventId of checkpoint.processedEventIds) {
+        await executor.query(
+          `INSERT INTO bsd_archive_checkpoint_events (source_id, league_id, season_id, event_id)
+          VALUES ($1, $2, $3, $4)
+          ON CONFLICT (source_id, league_id, season_id, event_id) DO NOTHING`,
+          [checkpoint.sourceId, checkpoint.leagueId, checkpoint.seasonId, eventId]
+        );
+      }
       await saveCheckpoint(executor, checkpoint);
     },
 
