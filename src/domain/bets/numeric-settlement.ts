@@ -14,7 +14,7 @@ export function settleEuropeanOverUnder(actual:number,line:number,side:OverUnder
 
 export interface CornerCountSnapshot {firstHalf:number;fullTime:number}
 function validCornerSnapshot(s:CornerCountSnapshot):boolean {
- return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+ return !!s&&typeof s==="object"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
 }
 /** Full-time corner markets use the match's complete corner count. */
 export function settleFullTimeCornersOverUnder(s:CornerCountSnapshot,line:number,side:OverUnderSide):BinarySettlement {
@@ -35,7 +35,7 @@ export function settleSecondHalfCornersOverUnder(s:CornerCountSnapshot,line:numb
 export interface ShotCountSnapshot {metric:"shots";firstHalf:number;fullTime:number}
 export interface ShotsOnTargetCountSnapshot {metric:"shots_on_target";firstHalf:number;fullTime:number}
 function validShotSnapshot(s:{firstHalf:number;fullTime:number}):boolean {
- return Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+ return !!s&&typeof s==="object"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
 }
 /** Total shots and shots on target use separate snapshots and must never be interchanged. */
 
@@ -77,27 +77,27 @@ function validFoulSnapshot(s:{firstHalf:number;fullTime:number}):boolean {
 }
 /** Fouls committed and fouls won are distinct statistics and use separate inputs. */
 export function settleFullTimeFoulsCommittedOverUnder(s:FoulsCommittedSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(s.metric!=="fouls_committed"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-committed snapshot"};
+ if(!s||typeof s!=="object"||s.metric!=="fouls_committed"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-committed snapshot"};
  return settleEuropeanOverUnder(s.fullTime,line,side);
 }
 export function settleFirstHalfFoulsCommittedOverUnder(s:FoulsCommittedSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(s.metric!=="fouls_committed"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-committed snapshot"};
+ if(!s||typeof s!=="object"||s.metric!=="fouls_committed"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-committed snapshot"};
  return settleEuropeanOverUnder(s.firstHalf,line,side);
 }
 export function settleSecondHalfFoulsCommittedOverUnder(s:FoulsCommittedSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(s.metric!=="fouls_committed"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-committed snapshot"};
+ if(!s||typeof s!=="object"||s.metric!=="fouls_committed"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-committed snapshot"};
  return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
 }
 export function settleFullTimeFoulsWonOverUnder(s:FoulsWonSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(s.metric!=="fouls_won"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-won snapshot"};
+ if(!s||typeof s!=="object"||s.metric!=="fouls_won"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-won snapshot"};
  return settleEuropeanOverUnder(s.fullTime,line,side);
 }
 export function settleFirstHalfFoulsWonOverUnder(s:FoulsWonSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(s.metric!=="fouls_won"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-won snapshot"};
+ if(!s||typeof s!=="object"||s.metric!=="fouls_won"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-won snapshot"};
  return settleEuropeanOverUnder(s.firstHalf,line,side);
 }
 export function settleSecondHalfFoulsWonOverUnder(s:FoulsWonSnapshot,line:number,side:OverUnderSide):BinarySettlement {
- if(s.metric!=="fouls_won"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-won snapshot"};
+ if(!s||typeof s!=="object"||s.metric!=="fouls_won"||!validFoulSnapshot(s))return {status:"invalid",reason:"Invalid fouls-won snapshot"};
  return settleEuropeanOverUnder(s.fullTime-s.firstHalf,line,side);
 }
 
@@ -180,12 +180,12 @@ function passValueForPeriod(s:PassCountSnapshot,period:"first_half"|"second_half
 }
 /** Pass attempts, completions and failures are separate metrics. */
 export function settlePassesOverUnder(s:PassCountSnapshot,period:"first_half"|"second_half"|"full_time",line:number,side:OverUnderSide):BinarySettlement {
- if(!["passes_attempted","passes_completed","passes_failed"].includes(s.metric)||!validPassSnapshot(s))return {status:"invalid",reason:"Invalid pass-count snapshot"};
+ if(!s||typeof s!=="object"||!["passes_attempted","passes_completed","passes_failed"].includes(s.metric)||!validPassSnapshot(s))return {status:"invalid",reason:"Invalid pass-count snapshot"};
  return settleEuropeanOverUnder(passValueForPeriod(s,period),line,side);
 }
 /** Checks that completed + failed passes reconcile to attempts for each half and full time. */
 export function arePassCountsConsistent(attempted:PassCountSnapshot,completed:PassCountSnapshot,failed:PassCountSnapshot):boolean {
- if(attempted.metric!=="passes_attempted"||completed.metric!=="passes_completed"||failed.metric!=="passes_failed")return false;
+ if(!attempted||typeof attempted!=="object"||!completed||typeof completed!=="object"||!failed||typeof failed!=="object"||attempted.metric!=="passes_attempted"||completed.metric!=="passes_completed"||failed.metric!=="passes_failed")return false;
  if(!validPassSnapshot(attempted)||!validPassSnapshot(completed)||!validPassSnapshot(failed))return false;
  return attempted.firstHalf===completed.firstHalf+failed.firstHalf&&attempted.fullTime===completed.fullTime+failed.fullTime;
 }
@@ -199,10 +199,10 @@ export interface PossessionSnapshot {
  fullTime:{home:number;away:number};
 }
 function validPossessionPair(pair:{home:number;away:number}):boolean {
- return Number.isFinite(pair.home)&&Number.isFinite(pair.away)&&pair.home>=0&&pair.home<=100&&pair.away>=0&&pair.away<=100&&Math.abs(pair.home+pair.away-100)<=1.5;
+ return !!pair&&typeof pair==="object"&&Number.isFinite(pair.home)&&Number.isFinite(pair.away)&&pair.home>=0&&pair.home<=100&&pair.away>=0&&pair.away<=100&&Math.abs(pair.home+pair.away-100)<=1.5;
 }
 function validPossessionSnapshot(s:PossessionSnapshot):boolean {
- return validPossessionPair(s.firstHalf)&&validPossessionPair(s.secondHalf)&&validPossessionPair(s.fullTime);
+ return !!s&&typeof s==="object"&&!!s.firstHalf&&!!s.secondHalf&&!!s.fullTime&&validPossessionPair(s.firstHalf)&&validPossessionPair(s.secondHalf)&&validPossessionPair(s.fullTime);
 }
 /** Possession is a percentage, not an event count. Each period must come from its own provider value. */
 export type PossessionSettlement={status:"settled";outcome:"win"|"loss"|"push"}|{status:"invalid";reason:string};
@@ -230,7 +230,7 @@ function validSavePair(pair:{home:number;away:number}):boolean {
  return Number.isInteger(pair.home)&&pair.home>=0&&Number.isInteger(pair.away)&&pair.away>=0;
 }
 function validGoalkeeperSavesSnapshot(s:GoalkeeperSavesSnapshot):boolean {
- return s.metric==="goalkeeper_saves"&&validSavePair(s.firstHalf)&&validSavePair(s.fullTime)&&s.fullTime.home>=s.firstHalf.home&&s.fullTime.away>=s.firstHalf.away;
+ return !!s&&typeof s==="object"&&s.metric==="goalkeeper_saves"&&validSavePair(s.firstHalf)&&validSavePair(s.fullTime)&&s.fullTime.home>=s.firstHalf.home&&s.fullTime.away>=s.firstHalf.away;
 }
 /** Goalkeeper saves are separate from blocked shots and shots on target. */
 export function settleGoalkeeperSavesOverUnder(s:GoalkeeperSavesSnapshot,period:GoalkeeperSavePeriod,team:GoalkeeperSide,line:number,side:OverUnderSide):BinarySettlement {
@@ -245,7 +245,7 @@ export function settleGoalkeeperSavesOverUnder(s:GoalkeeperSavesSnapshot,period:
 
 export interface ThrowInCountSnapshot {metric:"throw_ins";firstHalf:number;fullTime:number}
 function validThrowInSnapshot(s:ThrowInCountSnapshot):boolean {
- return s.metric==="throw_ins"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+ return !!s&&typeof s==="object"&&s.metric==="throw_ins"&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
 }
 /** Throw-ins are counted separately from corners, fouls and free kicks. */
 export function settleThrowInsOverUnder(s:ThrowInCountSnapshot,period:"first_half"|"second_half"|"full_time",line:number,side:OverUnderSide):BinarySettlement {
@@ -279,7 +279,7 @@ export type OddEvenSide="odd"|"even";
 export type OddEvenPeriod="first_half"|"second_half"|"full_time";
 export interface OddEvenCountSnapshot {metric:"goals"|"corners";firstHalf:number;fullTime:number}
 function validOddEvenSnapshot(s:OddEvenCountSnapshot):boolean {
- return (s.metric==="goals"||s.metric==="corners")&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
+ return !!s&&typeof s==="object"&&(s.metric==="goals"||s.metric==="corners")&&Number.isInteger(s.firstHalf)&&s.firstHalf>=0&&Number.isInteger(s.fullTime)&&s.fullTime>=s.firstHalf;
 }
 /** Parity applies to the numeric event total, never to a score string (e.g. 1-0). */
 export function settleOddEven(s:OddEvenCountSnapshot,period:OddEvenPeriod,selection:OddEvenSide):BinarySettlement {
