@@ -4,11 +4,23 @@ import { BettingMappingRegistry } from "./mapping-registry.js";
 export interface RawBookmakerSelection {
   name: string;
   odds: string | number;
+  /** Provider-native selection/outcome ID, when supplied. */
+  sourceSelectionId?: string;
 }
 
 export interface RawBookmakerMarket {
   name: string;
   selections: readonly RawBookmakerSelection[];
+  /** Provider-native market ID, when supplied. */
+  sourceMarketId?: string;
+  /** Provider's market period, e.g. full_time or first_half; never inferred. */
+  period?: string;
+  /** Provider's market shape, e.g. moneyline, line, yesno or labelled. */
+  shape?: string;
+  /** Exact line/handicap value, kept separate from the selection label. */
+  line?: string | number;
+  /** Exact provider bookmaker key, e.g. Iddaa; not assumed to be a native operator ID. */
+  sourceBookmakerKey?: string;
 }
 
 export interface RawBookmakerSnapshot {
@@ -33,6 +45,12 @@ export interface CapturedBookmakerSelection {
   rawMarketName: string;
   rawSelectionName: string;
   rawOdds: string | number;
+  sourceBookmakerKey?: string;
+  sourceMarketId?: string;
+  sourceSelectionId?: string;
+  period?: string;
+  shape?: string;
+  line?: string | number;
   oddsDecimal: number;
   marketId: string;
   selectionId: string;
@@ -48,6 +66,12 @@ export interface QuarantinedBookmakerSelection {
   rawMarketName: string;
   rawSelectionName: string;
   rawOdds: string | number;
+  sourceBookmakerKey?: string;
+  sourceMarketId?: string;
+  sourceSelectionId?: string;
+  period?: string;
+  shape?: string;
+  line?: string | number;
   reason: string;
   mappingStatus: MarketMappingResult["status"];
 }
@@ -122,6 +146,12 @@ export function captureBookmakerSnapshot(
           rawMarketName: market.name,
           rawSelectionName: selection.name,
           rawOdds: selection.odds,
+          ...(market.sourceBookmakerKey !== undefined ? { sourceBookmakerKey: market.sourceBookmakerKey } : {}),
+          ...(market.sourceMarketId !== undefined ? { sourceMarketId: market.sourceMarketId } : {}),
+          ...(selection.sourceSelectionId !== undefined ? { sourceSelectionId: selection.sourceSelectionId } : {}),
+          ...(market.period !== undefined ? { period: market.period } : {}),
+          ...(market.shape !== undefined ? { shape: market.shape } : {}),
+          ...(market.line !== undefined ? { line: market.line } : {}),
           reason: oddsDecimal === undefined ? "Odds must be a finite decimal price greater than 1" : mapping.reason ?? "No verified canonical mapping",
           mappingStatus: mapping.status
         });
@@ -138,6 +168,12 @@ export function captureBookmakerSnapshot(
         rawMarketName: market.name,
         rawSelectionName: selection.name,
         rawOdds: selection.odds,
+        ...(market.sourceBookmakerKey !== undefined ? { sourceBookmakerKey: market.sourceBookmakerKey } : {}),
+        ...(market.sourceMarketId !== undefined ? { sourceMarketId: market.sourceMarketId } : {}),
+        ...(selection.sourceSelectionId !== undefined ? { sourceSelectionId: selection.sourceSelectionId } : {}),
+        ...(market.period !== undefined ? { period: market.period } : {}),
+        ...(market.shape !== undefined ? { shape: market.shape } : {}),
+        ...(market.line !== undefined ? { line: market.line } : {}),
         oddsDecimal,
         marketId: mapping.marketId,
         selectionId: mapping.selectionId
