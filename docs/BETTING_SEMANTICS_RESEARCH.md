@@ -30,6 +30,15 @@ Research checked: 2026-12-04. This is a catalogue and rule research register, no
   - Rule-specific scope includes normal time, added time, extra time, penalties and own-goal treatment. Do not assume one rule applies to every market.
 
 
+
+### Verified outcome definitions added in this review
+- Official İddaa help defines “İlk Yarıda/İkinci Yarıda Karşılıklı Gol Olur” as two independent half-specific BTTS questions and explicitly documents all four combinations. “Evet/Evet” requires both teams to score in each half; the other combinations independently describe each half. This supports the existing four-outcome canonical market and its separate settlement helper. Evidence: https://www.iddaa.com/yardim/futbol/detay/ilk-yarida-ikinci-yarida-karsilikli-gol-olur-35346
+- Bilyoner's official football help also distinguishes “İlk Yarı Sonucu ve İY Karşılıklı Gol” from “İlk Yarı Karşılıklı Gol” and describes the six-way combined market as first-half result plus whether both teams score in that half. This supports keeping the six-outcome first-half result + BTTS market separate from HFT. Evidence: https://yardim.bilyoner.com/hc/tr/articles/14820679057937-Futbol-Bahisleri-Nelerdir
+- Bilyoner's official “Yeni Bahis Marketleri” help explicitly defines all nine HFT outcomes and states that 0 means a draw in this HFT market (e.g. 1/0, 0/1, 0/0). Therefore the existing 0-to-X HFT normalization is supported for this specific operator/market context; it must not be generalized to unrelated market labels. Evidence: https://yardim.bilyoner.com/hc/tr/articles/20499263696017-Yeni-Bahis-Marketleri
+- Nesine's football catalogue lists “İlk Yarı Sonucu ve Karşılıklı Gol”, “İlk Yarı Karşılıklı Gol”, and home/away first-half goal totals as distinct markets. Catalogue presence does not establish the exact raw feed label or all settlement edge cases. Evidence: https://www.nesine.com/iddaa/futbol?code=906533
+
+These references establish market meaning/catalogue definitions only. They do not verify the live feed's exact raw market/selection strings for every bookmaker, nor do they authorize cross-operator alias reuse.
+
 ## Statistic-provider schema findings (checked 2026-12-04)
 - BSD Football API v2 documents the match statistics endpoint as `GET /api/v2/events/{id}/stats/`. The response example exposes full-time team blocks under `stats.home` / `stats.away` and period blocks under `stats.first_half.home/away` and `stats.second_half.home/away`.
 - BSD explicitly names the full-time statistic keys `corner_kicks`, `total_shots`, and `shots_on_target`. An unavailable finished-match value is `null`, not zero; a live `null` can mean no event yet. Availability and completion state must be checked before settlement.
