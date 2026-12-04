@@ -14,6 +14,7 @@ describe("market UI categories",()=>{
   ["match-score","score"],
   ["player-shots-over-under","player_special"],
   ["team-shots","team"],
+  ["home-team-goals-odd-even","team"],
   ["var-check","general"]
  ] as const)("routes %s to %s", (id,expected)=>{
   const market=INITIAL_MARKET_CATALOG.find(item=>item.id===id)!;
