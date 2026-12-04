@@ -1,0 +1,168 @@
+import { describe, expect, it, vi } from "vitest";
+import { runGoalsAndResultBot, type GoalResultModel } from "../src/domain/engines/goals-and-result-bot.js";
+import type { SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
+
+const baseInput: SharedExpertBotInput = {
+  contractVersion: "1",
+  match: {
+    matchId: "match-1",
+    competitionId: "league-1",
+    competitionName: "Test League",
+    homeTeamId: "home",
+    homeTeamName: "Home",
+    awayTeamId: "away",
+    awayTeamName: "Away",
+    kickoffAt: "2026-12-05T18:00:00+03:00",
+    timezone: "Europe/Istanbul",
+  },
+  selections: [
+    {
+      marketId: "match-result",
+      selectionId: "1",
+      marketLabelTr: "Maç Sonucu",
+      selectionLabelTr: "Ev sahibi",
+      semanticVersion: "1",
+      period: "match",
+    },
+    {
+      marketId: "both-teams-to-score",
+      selectionId: "yes",
+      marketLabelTr: "Karşılıklı Gol",
+      selectionLabelTr: "Var",
+      semanticVersion: "1",
+      period: "match",
+    },
+    {
+      marketId: "player-goals",
+      selectionId: "scorer",
+      marketLabelTr: "Oyuncu Golü",
+      selectionLabelTr: "Gol atar",
+      semanticVersion: "1",
+      period: "match",
+    },
+  ],
+  observations: [{
+    observationId: "obs-1",
+    matchId: "match-1",
+    subjectId: "home",
+    metricDefinitionId: "team-goals-v1",
+    metric: "goals",
+    value: 2,
+    unit: "goals",
+    period: "full_time",
+    authority: "official",
+    completeness: "complete",
+    sourceId: "official-feed",
+    evidenceId: "evidence-1",
+    observedAt: "2026-12-04T10:00:00.000Z",
+  }],
+  sources: [],
+};
+
+const model: GoalResultModel = {
+  modelId: "test-model",
+  modelVersion: "1.0.0",
+  calibrationStatus: "validated",
+  supportedMarketIds: ["match-result", "both-teams-to-score"],
+  predict: vi.fn(() => ({
+    probability: 0.61,
+    confidence: "medium" as const,
+    rationaleCodes: ["test_signal"],
+    evidenceIds: ["evidence-1"],
+  })),
+};
+
+describe("goals and result bot", () => {
+  it("prices only meaning-verified markets explicitly supported by a validated model", () => {
+    const result = runGoalsAndResultBot(baseInput, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model,
+    });
+
+    expect(result.status).toBe("complete");
+    expect(result.botId).toBe("goals-and-result");
+    expect(result.forecasts).toHaveLength(2);
+    expect(result.forecasts[0]).toMatchObject({
+      marketId: "match-result",
+      selectionId: "1",
+      status: "priced",
+      probability: 0.61,
+      sourceIds: ["official-feed"],
+      evidenceIds: ["evidence-1"],
+    });
+    expect(model.predict).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not invent probabilities when no validated model is configured", () => {
+    const result = runGoalsAndResultBot(baseInput, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+    });
+
+    expect(result.status).toBe("partial");
+    expect(result.forecasts).toHaveLength(2);
+    expect(result.forecasts.every((item) =>
+      item.status === "insufficient_data" && item.probability === undefined,
+    )).toBe(true);
+  });
+
+  it("blocks experimental models rather than treating them as calibrated", () => {
+    const result = runGoalsAndResultBot(baseInput, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: { ...model, calibrationStatus: "experimental" },
+    });
+
+    expect(result.forecasts.every((item) =>
+      item.status === "blocked" && item.blockedReason === "model_not_calibrated",
+    )).toBe(true);
+  });
+
+  it("blocks a model that cites evidence not present in the accepted input", () => {
+    const result = runGoalsAndResultBot(baseInput, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: {
+        ...model,
+        predict: () => ({
+          probability: 0.8,
+          confidence: "high",
+          rationaleCodes: ["unsupported"],
+          evidenceIds: ["invented-evidence"],
+        }),
+      },
+    });
+
+    expect(result.forecasts.every((item) =>
+      item.status === "blocked" && item.blockedReason === "model_evidence_not_in_input",
+    )).toBe(true);
+  });
+
+  it("does not pass secondary or incomplete observations into the model", () => {
+    const predict = vi.fn(() => ({
+      probability: 0.5,
+      confidence: "low" as const,
+      rationaleCodes: ["signal"],
+      evidenceIds: ["evidence-1"],
+    }));
+    const result = runGoalsAndResultBot({
+      ...baseInput,
+      observations: baseInput.observations.map((item) => ({
+        ...item,
+        authority: "secondary" as const,
+      })),
+    }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: { ...model, predict },
+    });
+
+    expect(predict).not.toHaveBeenCalled();
+    expect(result.forecasts.every((item) => item.status === "insufficient_data")).toBe(true);
+  });
+
+  it("ignores markets owned by other specialist bots", () => {
+    const result = runGoalsAndResultBot(baseInput, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model,
+    });
+
+    expect(result.forecasts.some((item) => item.marketId === "player-goals")).toBe(false);
+  });
+});
