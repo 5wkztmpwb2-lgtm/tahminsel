@@ -67,6 +67,16 @@ describe("market mapping readiness audit", () => {
     expect(report[0]).toMatchObject({ status: "conflicted", conflictCount: 2 });
   });
 
+  it("distinguishes present but unverified source labels from absent mappings", () => {
+    const unverifiedRow = { ...row("1", "1"), verification: "unverified" as const };
+    const report = buildMarketMappingReadiness(catalog, [unverifiedRow], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "unverified",
+      mappedSelectionIds: [],
+      invalidMappingCount: 1,
+    });
+  });
+
   it("keeps the entire market blocked when canonical semantics are unverified", () => {
     const unverified = catalog.map((market) => ({
       ...market,
