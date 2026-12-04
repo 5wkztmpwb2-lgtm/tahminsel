@@ -22,7 +22,8 @@ BEGIN
   IF EXISTS (
     SELECT 1
     FROM information_schema.columns
-    WHERE table_name = 'bsd_archive_checkpoints'
+    WHERE table_schema = current_schema()
+      AND table_name = 'bsd_archive_checkpoints'
       AND column_name = 'processed_event_ids'
   ) THEN
     EXECUTE $copy$
