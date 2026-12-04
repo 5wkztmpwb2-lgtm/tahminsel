@@ -95,14 +95,17 @@ export function hasVerifiedCatalogEvidence(
   market: CanonicalMarket,
   bookmaker: SourceMarketLabel["bookmaker"],
 ): boolean {
-  if (market.verification !== "verified") return false;
+  if (typeof market !== "object" || market === null ||
+      market.verification !== "verified" || !Array.isArray(market.selections) ||
+      market.selections.length === 0 ||
+      (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
   const marketEvidence = (market.evidence ?? []).filter(item => item.bookmaker === bookmaker);
   if (marketEvidence.length === 0) return false;
-  if (market.selections.length === 0) return false;
   return marketEvidence.every(item =>
     isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && Number.isFinite(Date.parse(item.checkedAt))
   ) && market.selections.every(selection =>
-    selection.verification === "verified" &&
+    typeof selection === "object" && selection !== null &&
+    selection.verification === "verified" && isEvidenceList(selection.evidence) &&
     selection.evidence.some(item =>
       item.bookmaker === bookmaker &&
       isOfficialBookmakerUrl(bookmaker, item.sourceUrl) &&
