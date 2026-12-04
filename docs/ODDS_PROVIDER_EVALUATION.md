@@ -107,3 +107,18 @@ The published sample JSON uses normalized market names (Moneyline, Spread, Total
 Updated decision: keep Odds-API.io as an **Iddaa pre-match trial candidate only**. Require a real Turkish fixture sample with exact event/bookmaker/market/outcome IDs, especially the nine-way HT/FT and first-half-plus-BTTS combinations, before writing its parser. Do not assume cards, player props or live Iddaa coverage.
 
 Source: https://odds-api.io/sportsbooks/iddaa
+
+## API documentation review — catalogue, IDs and plan constraints (2026-12-04)
+
+The developer documentation exposes a public `GET /markets?sport=football` catalogue (no authentication) that returns the provider's exact normalized market names, shapes, periods and prematch/live availability. This is useful for building a read-only capability check and avoiding guessed normalized market names. It does **not** by itself expose the upstream bookmaker's original raw market/selection labels.
+
+The documented `/mappings` endpoint is described as mapping the service's event/market/side identifiers to a bookmaker's own identifiers, but the examples and documented native identifiers are specifically for Polymarket and Kalshi. Do not assume this feature provides Iddaa-native market or outcome IDs. Require the vendor to demonstrate this for Iddaa with a real sample.
+
+Commercial and quota constraints from the docs: new free API keys are paused; existing free keys have 100 requests/hour and 500/day; paid plans start at GBP 49/month for 2 selected bookmakers, with 5,000 requests/hour. The dedicated Iddaa page itself says live Iddaa odds are not yet available, despite broader API marketing for live odds. Keep the Iddaa candidate pre-match only until directly confirmed.
+
+Potential next technical check (without credentials): query the public football market catalogue and compare its normalized market names/shapes against Tahminsel's canonical catalog. This is a capability inventory only, not proof of Iddaa availability or source-label mapping.
+
+Sources:
+- API docs index and endpoint/plan notes: https://docs.odds-api.io/llms.txt
+- API documentation overview: https://docs.odds-api.io/
+- Iddaa-specific market and live-status page: https://odds-api.io/sportsbooks/iddaa
