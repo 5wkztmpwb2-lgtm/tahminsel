@@ -196,6 +196,11 @@ function eligibleCardEvents(events:readonly CardEvent[],period?:CardMarketPeriod
  });
 }
 /** Counts distinct eligible card events; it does not convert cards into points. */
+export function settleRedCardOccurs(events:readonly CardEvent[]):{status:"settled";winningSelectionId:"yes"|"no"}|{status:"invalid";reason:string} {
+ if(!validCardEventList(events))return {status:"invalid",reason:"Invalid or incomplete card events"};
+ const occurred=eligibleCardEvents(events).some(event=>event.type==="direct_red"||event.type==="second_yellow_red");
+ return {status:"settled",winningSelectionId:occurred?"yes":"no"};
+}
 export function calculateCardCount(events:readonly CardEvent[]):number {
  if(!validCardEventList(events))return Number.NaN;
  return eligibleCardEvents(events).length;
