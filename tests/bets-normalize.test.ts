@@ -39,10 +39,11 @@ describe("source label normalization",()=>{
   expect(normalizeDrawNoBetSelection("iddaa","0").status).toBe("unknown");
   expect(normalizeDrawNoBetSelection("iddaa","X").status).toBe("unknown");
  });
- it.each([["1/0","1x"],["1/X","1x"],["1 veya 0","1x"],["1 ve 0","1x"],["0/2","x2"],["X/2","x2"],["0 veya 2","x2"],["0 ve 2","x2"],["1/2","12"],["1 veya 2","12"]])("normalizes double-chance token %s", (raw,expected)=>expect(normalizeDoubleChanceSelection("iddaa",raw)).toEqual({status:"matched",marketId:"double-chance",selectionId:expected}));
+ it.each([["1/0","1x"],["0/1","1x"],["1/X","1x"],["X/1","1x"],["1 veya 0","1x"],["1 ve 0","1x"],["0/2","x2"],["2/0","x2"],["X/2","x2"],["2/X","x2"],["0 veya 2","x2"],["0 ve 2","x2"],["1/2","12"],["2/1","12"],["1 veya 2","12"]])("normalizes double-chance token %s", (raw,expected)=>expect(normalizeDoubleChanceSelection("iddaa",raw)).toEqual({status:"matched",marketId:"double-chance",selectionId:expected}));
  it("rejects unknown match-result and double-chance selections",()=>{
   expect(normalizeMatchResultSelection("iddaa","3").status).toBe("unknown");
   expect(normalizeDoubleChanceSelection("iddaa","1/1").status).toBe("unknown");
+  expect(normalizeDoubleChanceSelection("iddaa","0/X").status).toBe("unknown");
   expect(normalizeDoubleChanceSelection("invalid" as never,"1/X").status).toBe("unknown");
  });
  it.each([["1/1","1-1"],["1/X","1-X"],["1/2","1-2"],["X/1","X-1"],["X/X","X-X"],["X/2","X-2"],["2/1","2-1"],["2/X","2-X"],["2/2","2-2"]])("normalizes explicit HFT draw labels %s", (raw,expected)=>expect(normalizeHalfTimeFullTimeSelection("iddaa",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected}));
