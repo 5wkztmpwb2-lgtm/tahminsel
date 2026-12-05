@@ -82,9 +82,21 @@ export function normalizeDoubleChanceSelection(bookmaker:Bookmaker,raw:string):M
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
   return {status:"unknown",reason:"Invalid bookmaker or double-chance selection"};
  }
- const key=raw.trim().toUpperCase().replace(/\s+/g,"").replace(/VEYA|VE/g,"").replace(/[\\/|+]/g,"");
- const aliases:Record<string,string>={"1X":"1x","10":"1x","X2":"x2","02":"x2","12":"12"};
- const selectionId=aliases[key];
+ const normalized=raw.trim().toUpperCase().replace(/\s+/g,"").replace(/VEYA|VE/g,"/");
+ const tokens=/[\/|+]/.test(normalized)
+  ? normalized.split(/[\/|+]/)
+  : normalized.length===2 ? [...normalized] : [];
+ if(tokens.length!==2 || !tokens.every(token=>["1","0","X","2"].includes(token))) {
+  return {status:"unknown",reason:"Unrecognized double-chance selection: "+raw};
+ }
+ const outcomes=tokens.map(token=>token==="0"?"X":token);
+ if(outcomes[0]===outcomes[1]) {
+  return {status:"unknown",reason:"Double-chance selection must contain two different outcomes: "+raw};
+ }
+ const pair=new Set(outcomes);
+ const selectionId=pair.has("1")&&pair.has("X")?"1x"
+  :pair.has("X")&&pair.has("2")?"x2"
+  :pair.has("1")&&pair.has("2")?"12":undefined;
  return selectionId?{status:"matched",marketId:"double-chance",selectionId}:{status:"unknown",reason:"Unrecognized double-chance selection: "+raw};
 }
 /** First-half double chance is a separate market identity from full-time double chance. */
