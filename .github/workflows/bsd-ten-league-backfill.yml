@@ -1,11 +1,6 @@
 name: BSD ten-league historical data pool
 
 on:
-  push:
-    branches: [v2-clean-start]
-    paths:
-      - "scripts/bsd-supabase-ten-league-backfill.ts"
-      - ".github/workflows/bsd-ten-league-backfill.yml"
   workflow_dispatch:
   schedule:
     # 03:05 Türkiye time (00:05 UTC); BSD quota resets at 03:00 Türkiye.
