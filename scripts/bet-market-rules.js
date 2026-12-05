@@ -385,7 +385,7 @@
       totals[result+"_"+(btts?"yes":"no")]+=probability;
     }
     return Object.entries(totals).map(([key,probability])=>({
-      name:key.replace("_yes"," ve Var").replace("_no"," ve Yok").replace(/^x /,"X ").replace(/^x ve/,"X ve"),
+      name:key.replace("_yes"," ve Var").replace("_no"," ve Yok").replace(/^x /,"0 ").replace(/^x ve/,"0 ve"),
       p:probability
     }));
   }
