@@ -22,6 +22,7 @@ jobs:
       - run: node --check scripts/build-match-features.js
       - run: node --check scripts/update-bot-performance.js
       - run: node --check scripts/system-status.js
+      - run: node --check scripts/navigation.js
       - run: node --check scripts/mackolik-fixtures.js
       - run: node --check scripts/nesine-market-odds.js
       - run: node --check scripts/generate-coupons.js
