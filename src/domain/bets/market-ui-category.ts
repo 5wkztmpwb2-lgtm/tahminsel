@@ -8,6 +8,7 @@ export type MarketUiCategory =
  | "goals"
  | "corners_cards"
  | "score"
+ | "player_special"
  | "team";
 
 export const MARKET_UI_CATEGORY_LABELS: Readonly<Record<MarketUiCategory,string>> = {
@@ -18,6 +19,7 @@ export const MARKET_UI_CATEGORY_LABELS: Readonly<Record<MarketUiCategory,string>
  goals:"Goller",
  corners_cards:"Korner/Kart",
  score:"Skor",
+ player_special:"Oyuncu/Özel",
  team:"Takım",
 };
 
@@ -33,6 +35,7 @@ export function getMarketUiCategory(
 ): MarketUiCategory {
  if(!market || typeof market.id!=="string" || typeof market.family!=="string") return "general";
  if(isNewFromSource) return "new";
+ if(market.family==="player_stats") return "player_special";
  if(["match_result","double_chance","half_time_full_time"].includes(market.family)) return "side";
  if(market.family==="other_score") return "score";
  if(market.family==="corners" || market.family==="cards") return "corners_cards";
