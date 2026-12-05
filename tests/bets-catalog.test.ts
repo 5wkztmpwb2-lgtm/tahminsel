@@ -203,9 +203,15 @@ describe("canonical betting vocabulary",()=>{
   };
   for(const [id,urlPart] of Object.entries(evidenceById)){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe("unverified");
+   if(id==="first-half-corners-over-under"){
+    expect(market.verification).toBe("verified");
+    expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
+    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+   }else{
+    expect(market.verification).toBe("unverified");
+    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+   }
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
-   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-tackles")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-interceptions")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
