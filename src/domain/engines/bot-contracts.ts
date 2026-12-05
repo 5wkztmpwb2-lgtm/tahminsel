@@ -1,3 +1,5 @@
+import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
+
 /**
  * Stable boundary between the shared, meaning-verified match input and the
  * two specialist prediction engines. This module contains contracts only;
@@ -120,6 +122,10 @@ export function validateExpertBotOutput(
   ]);
 
   for (const selection of input.selections) {
+    if (!isRuntimeIssuedMeaningSelection(selection)) {
+      errors.push("selection_not_runtime_issued");
+      continue;
+    }
     const key = `${selection.marketId}::${selection.selectionId}`;
     if (!selection.marketId.trim() || !selection.selectionId.trim() ||
         !selection.marketLabelTr.trim() || !selection.selectionLabelTr.trim() ||
