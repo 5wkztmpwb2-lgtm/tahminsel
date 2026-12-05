@@ -104,7 +104,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       (market.thresholdPolicy === "percentage_point" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0 && mapping.threshold <= 100)
     );
     if (mapping.line !== undefined || market.thresholdPolicy === undefined || !thresholdIsValid) {
-      return { ready: false, reason: "Dynamic mapping threshold must match the market threshold policy when specified" };
+      return { ready: false, reason: "Dynamic mapping requires an explicit threshold matching the market policy" };
     }
   } else if (mapping.threshold !== undefined) {
     return { ready: false, reason: "Static market does not accept a dynamic threshold" };
