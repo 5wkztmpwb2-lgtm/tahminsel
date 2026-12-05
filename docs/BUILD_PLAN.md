@@ -1,5 +1,12 @@
 # Tahminsel V2 build gates
 
+## Product scope clarification (2026-12-05)
+- Player betting markets are excluded from the product: do not display, price, recommend, or add player-prop selections to system coupons.
+- The player-performance specialist may remain as an analysis-only engine for non-betting match context; its output must not become a player-market forecast or coupon leg.
+- Player-market eligibility, settlement and statistical code retained in the repository is dormant/reference-only until explicitly re-approved; it does not authorize product activation.
+- The active betting engines remain goals/match-result and match-statistics, behind the shared betting-semantics and central-decision gates.
+
+
 ## Gate 1 — Betting semantics
 - [x] Canonical market and selection types.
 - [x] Nine half-time/full-time outcomes.
