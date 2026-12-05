@@ -12,6 +12,19 @@ export function settleEuropeanOverUnder(actual:number,line:number,side:OverUnder
 }
 
 
+/**
+ * Settles a football 1/X/2 handicap result.
+ * homeHandicap is signed from the home team's perspective; the caller must
+ * normalize an away-team handicap to the equivalent signed home value.
+ * Only integer and European half-point handicaps are accepted.
+ */
+export function settleEuropeanHandicapResult(homeGoals:number,awayGoals:number,homeHandicap:number):{status:"settled";winningSelectionId:"1"|"X"|"2"}|{status:"invalid";reason:string} {
+ if(!Number.isInteger(homeGoals)||homeGoals<0||!Number.isInteger(awayGoals)||awayGoals<0)return {status:"invalid",reason:"Home and away goals must be non-negative integers"};
+ if(!Number.isFinite(homeHandicap)||!Number.isInteger(homeHandicap*2))return {status:"invalid",reason:"Only integer and European half-point handicaps are supported"};
+ const adjustedHome=homeGoals+homeHandicap;
+ return {status:"settled",winningSelectionId:adjustedHome>awayGoals?"1":adjustedHome<awayGoals?"2":"X"};
+}
+
 export interface CornerCountSnapshot {metric:"corners";firstHalf:number;fullTime:number}
 export interface CornerTeamSnapshot {metric:"corners";home:number;away:number}
 function validCornerTeamSnapshot(s:CornerTeamSnapshot):boolean {
