@@ -23,30 +23,105 @@ jobs:
           node-version: 22
       - name: Install PostgreSQL client
         run: npm install --no-save pg
-      - name: Audit archive progress without writing
+      - name: Audit archive progress and API quota (strictly read-only)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           node --input-type=module <<'NODE'
-          import { readFileSync } from "node:fs";
+          import { readFileSync, writeFileSync } from "node:fs";
           import { Pool } from "pg";
           const url = process.env.DATABASE_URL?.trim();
           if (!url) throw new Error("DATABASE_URL secret missing.");
           const ca = readFileSync("scripts/certs/supabase-prod-ca-2021.crt", "utf8");
           const u = new URL(url);
           for (const k of ["sslmode","sslrootcert","sslcert","sslkey"]) u.searchParams.delete(k);
-          const pool = new Pool({ connectionString:u.toString(), ssl:{ca,rejectUnauthorized:true}, max:1, connectionTimeoutMillis:15000 });
+          const pool = new Pool({ connectionString:u.toString(), ssl:{ca,rejectUnauthorized:true}, max:1, connectionTimeoutMillis:15000, statement_timeout:15000 });
           try {
-            const cp = await pool.query(`SELECT league_id, season_id, expected_finished_count, next_offset, completed_pages, status, updated_at FROM bsd_archive_checkpoints WHERE source_id='bsd' ORDER BY updated_at DESC LIMIT 10`);
-            const rows = [];
-            for (const x of cp.rows) {
-              const count = await pool.query(`SELECT COUNT(*)::int AS archived_count, COUNT(*) FILTER (WHERE match_status='finished')::int AS finished_count FROM bsd_archive_events WHERE source_id='bsd' AND league_id=$1 AND season_id=$2`, [x.league_id,x.season_id]);
-              rows.push({...x, ...count.rows[0]});
-            }
-            const report = {status:"success", readOnly:true, checkpoints:rows};
-            console.log(JSON.stringify(report,null,2));
-            await import("node:fs/promises").then(({appendFile})=>appendFile(process.env.GITHUB_STEP_SUMMARY,
-              ["## BSD archive progress (read-only; checkpoint and row-count verification)","", "| League | Season | Checkpoint | Expected | Archived | Finished | Status | Updated |","|---:|---:|---:|---:|---:|---:|---|---|",
-              ...rows.map(x=>`| ${x.league_id} | ${x.season_id} | ${x.next_offset} | ${x.expected_finished_count} | ${x.archived_count} | ${x.finished_count} | ${x.status} | ${x.updated_at} |`)].join("\n")+"\n"));
+            const quotaWindowKey = "utc-" + new Date().toISOString().slice(0,10);
+            const [quotaResult, totalsResult, cpResult, leagueResult] = await Promise.all([
+              pool.query(`SELECT quota_window_key, daily_limit, consumed_count, server_remaining, blocked, updated_at
+                FROM bsd_api_quota_windows
+                WHERE source_id='bsd' AND quota_window_key=$1`, [quotaWindowKey]),
+              pool.query(`SELECT COUNT(*)::int AS season_count,
+                COALESCE(SUM(expected_finished_count),0)::bigint AS expected_matches,
+                COALESCE(SUM(next_offset),0)::bigint AS checkpoint_processed_matches,
+                COUNT(*) FILTER (WHERE status='complete')::int AS completed_seasons,
+                COUNT(*) FILTER (WHERE status='pending')::int AS pending_seasons,
+                MAX(updated_at) AS last_checkpoint_update
+                FROM bsd_archive_checkpoints WHERE source_id='bsd'`),
+              pool.query(`SELECT league_id, season_id, expected_finished_count, next_offset, completed_pages, status, updated_at
+                FROM bsd_archive_checkpoints WHERE source_id='bsd'
+                ORDER BY updated_at DESC LIMIT 20`),
+              pool.query(`SELECT league_id, COUNT(*)::int AS archived_rows,
+                COUNT(*) FILTER (WHERE match_status='finished')::int AS finished_rows
+                FROM bsd_archive_events WHERE source_id='bsd' GROUP BY league_id ORDER BY league_id`)
+            ]);
+            const q = quotaResult.rows[0] ?? null;
+            const t = totalsResult.rows[0];
+            const quota = q ? {
+              window:q.quota_window_key, dailyLimit:Number(q.daily_limit),
+              consumed:Number(q.consumed_count),
+              localBudget:7000, localBudgetRemaining:Math.max(0,7000-Number(q.consumed_count)),
+              providerRemaining:q.server_remaining === null ? null : Number(q.server_remaining),
+              blocked:q.blocked, updatedAt:q.updated_at
+            } : {window:quotaWindowKey, ledgerRowFound:false, localBudget:7000, localBudgetRemaining:null, providerRemaining:null};
+            const checkpoints = cpResult.rows.map(x => ({
+              ...x, expected_finished_count:Number(x.expected_finished_count),
+              next_offset:Number(x.next_offset), completed_pages:Number(x.completed_pages)
+            }));
+            const report = {
+              generatedAt:new Date().toISOString(), status:"success", readOnly:true,
+              apiQuota:quota,
+              archiveTotals:{
+                seasons:Number(t.season_count), expectedMatches:Number(t.expected_matches),
+                checkpointProcessedMatches:Number(t.checkpoint_processed_matches),
+                remainingByCheckpoint:Math.max(0,Number(t.expected_matches)-Number(t.checkpoint_processed_matches)),
+                completedSeasons:Number(t.completed_seasons), pendingSeasons:Number(t.pending_seasons),
+                lastCheckpointUpdate:t.last_checkpoint_update
+              },
+              leagues:leagueResult.rows,
+              recentCheckpoints:checkpoints
+            };
+            const json = JSON.stringify(report,null,2);
+            console.log(json);
+            writeFileSync("bsd-supabase-progress-audit.json",json+"\n");
+            const md = [
+              "## BSD archive progress + API quota",
+              "**Read-only audit:** no BSD API requests; no database writes.",
+              "",
+              "| API quota | Value |",
+              "|---|---:|",
+              "| Current UTC window | "+quota.window+" |",
+              "| Consumed | "+(quota.consumed ?? "unknown")+" |",
+              "| Remaining of 7,000 local budget | "+(quota.localBudgetRemaining ?? "unknown")+" |",
+              "| Provider remaining | "+(quota.providerRemaining ?? "unknown")+" |",
+              "| Quota blocked | "+(quota.blocked ?? "unknown")+" |",
+              "",
+              "| Archive totals | Value |",
+              "|---|---:|",
+              "| Seasons | "+report.archiveTotals.seasons+" |",
+              "| Expected finished matches | "+report.archiveTotals.expectedMatches+" |",
+              "| Checkpoint processed | "+report.archiveTotals.checkpointProcessedMatches+" |",
+              "| Remaining by checkpoint | "+report.archiveTotals.remainingByCheckpoint+" |",
+              "| Completed seasons | "+report.archiveTotals.completedSeasons+" |",
+              "| Pending seasons | "+report.archiveTotals.pendingSeasons+" |",
+              "| Last checkpoint update | "+(report.archiveTotals.lastCheckpointUpdate ?? "none")+" |",
+              "",
+              "| League | Archived rows | Finished rows |",
+              "|---:|---:|---:|",
+              ...report.leagues.map(x=>"| "+x.league_id+" | "+x.archived_rows+" | "+x.finished_rows+" |"),
+              "",
+              "| League | Season | Checkpoint | Expected | Pages | Status | Updated |",
+              "|---:|---:|---:|---:|---:|---|---|",
+              ...checkpoints.map(x=>"| "+x.league_id+" | "+x.season_id+" | "+x.next_offset+" | "+x.expected_finished_count+" | "+x.completed_pages+" | "+x.status+" | "+x.updated_at+" |")
+            ].join("\n")+"\n";
+            await import("node:fs/promises").then(({appendFile})=>appendFile(process.env.GITHUB_STEP_SUMMARY,md));
           } finally { await pool.end(); }
           NODE
+      - name: Upload read-only progress report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsd-supabase-progress-audit
+          path: bsd-supabase-progress-audit.json
+          if-no-files-found: error
+          retention-days: 7
