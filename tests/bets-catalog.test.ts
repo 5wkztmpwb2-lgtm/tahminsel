@@ -87,8 +87,10 @@ describe("canonical betting vocabulary",()=>{
     expect(market.evidence?.length ?? 0).toBeGreaterThan(0);
     expect(market.selections.length).toBeGreaterThan(0);
     expect(market.selections.every(selection=>selection.verification==="verified" && selection.evidence.length>0)).toBe(true);
-   } else {
+   } else if(market.verification==="unverified") {
     expect(market.selections.every(selection=>selection.verification==="unverified")).toBe(true);
+   } else {
+    expect(market.selections.every(selection=>["verified","conflicted"].includes(selection.verification))).toBe(true);
    }
   }
   expect(FIRST_HALF_RESULT_AND_BTTS.verification).toBe("conflicted");
