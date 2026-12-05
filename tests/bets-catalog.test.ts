@@ -99,6 +99,12 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["under","over"]);
   }
  });
+ it("limits extra-time goals market to extra time and excludes penalty shootouts",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-goals-over-under")!;
+  expect(market.timeScope).toBe("extra_time_only");
+  expect(market.labelTr).toContain("Yalnızca Uzatma Devreleri");
+  expect(market.evidence?.some(e=>(e.notes ?? "").includes("yalnızca uzatma devrelerinde") && (e.notes ?? "").includes("Seri penaltı"))).toBe(true);
+ });
  it("keeps undocumented provider markets hidden until a rule source is verified",()=>{
   for(const id of ["first-half-passes-attempted","second-half-passes-attempted","total-passes","first-half-passes-failed","second-half-passes-failed","total-passes-failed","total-cards-points","var-check","var-decision-changed","total-goals-over-under-and-btts"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
