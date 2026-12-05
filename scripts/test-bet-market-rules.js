@@ -353,3 +353,35 @@ for (const [name, expected] of [
     "Pazar adı genel sağlayıcı anahtarından öncelikli olmalı: " + name
   );
 }
+
+
+// 0 is the iddaa draw label; X is an accepted provider alias.
+// Both must resolve to the same internal draw condition for first-half result + BTTS.
+for (const [selection, expected] of [
+  ["İY 0 ve Var", "x_yes"],
+  ["İY 0 ve Yok", "x_no"],
+  ["İY X ve Var", "x_yes"],
+  ["İY X ve Yok", "x_no"],
+  ["0 & BTTS Yes", "x_yes"],
+  ["X + KG Yok", "x_no"]
+]) {
+  assert.equal(rules.normalizeSelection(selection, "firstHalfCombo", match), expected, selection);
+}
+const drawLabelAudit = rules.auditMarkets([{
+  sourceProvider: "Nesine",
+  providerMarketId: "first-half-result-btts-0-label",
+  key: "first_half_result_btts",
+  name: "İlk Yarı Sonucu ve Karşılıklı Gol",
+  period: "IY",
+  outcomes: [
+    {name:"1 ve Var"}, {name:"1 ve Yok"},
+    {name:"0 ve Var"}, {name:"0 ve Yok"},
+    {name:"2 ve Var"}, {name:"2 ve Yok"}
+  ]
+}], match);
+assert.equal(drawLabelAudit.recognizedCount, 1);
+assert.equal(drawLabelAudit.recognized[0].valid, true);
+assert.equal(drawLabelAudit.recognized[0].normalizedOutcomes[2].canonical, "x_yes");
+assert.deepEqual(drawLabelAudit.recognized[0].normalizedOutcomes[2].conditions,
+  {period:"IY",firstHalfResult:"x",firstHalfBtts:true});
+console.log("iddaa 0 / provider X first-half combo compatibility tests: PASS");
