@@ -1,19 +1,10 @@
 import type { Bookmaker, MarketMappingResult } from "./types.js";
 import { isEuropeanHalfLine } from "./validation.js";
 
-const HFT: Record<string,string> = {
- "1/1":"1-1","1/X":"1-X","1/2":"1-2",
- "X/1":"X-1","X/X":"X-X","X/2":"X-2",
- "2/1":"2-1","2/X":"2-X","2/2":"2-2"
-};
 const SUPPORTED_BOOKMAKERS = ["nesine","iddaa","bilyoner","oley","misli"] as const;
 function validBookmaker(value: unknown): value is Bookmaker {
  return typeof value === "string" && (SUPPORTED_BOOKMAKERS as readonly string[]).includes(value);
 }
-const ZERO_DRAW_HFT: Record<string,string> = {
- "1/0":"1-X","0/1":"X-1","0/0":"X-X","0/2":"X-2","2/0":"2-X"
-};
-
 /** Parses decimal-comma or decimal-point lines and rejects integer/Asian quarter lines. */
 export function normalizeEuropeanHalfLine(raw:string|number):number|null {
  if(typeof raw!=="string" && typeof raw!=="number")return null;
@@ -112,8 +103,15 @@ export function normalizeHalfTimeFullTimeSelection(bookmaker:Bookmaker,raw:strin
   return {status:"unknown",reason:"Invalid bookmaker or HFT selection label"};
  }
  const key=raw.trim().toUpperCase().replace(/\s+/g,"");
- const selectionId=HFT[key]??ZERO_DRAW_HFT[key];
- return selectionId?{status:"matched",marketId:"half-time-full-time",selectionId}:{status:"unknown",reason:"Unrecognized HFT selection for "+bookmaker+": "+raw};
+ const parts=key.split("/");
+ if(parts.length!==2 || !parts.every(part=>part==="1" || part==="0" || part==="X" || part==="2")) {
+  return {status:"unknown",reason:"Unrecognized HFT selection for "+bookmaker+": "+raw};
+ }
+ // Normalize each half independently so mixed feed aliases (0/X or X/0)
+ // resolve to the same canonical draw identity as X/X.
+ const canonical=parts.map(part=>part==="0"?"X":part);
+ const selectionId=canonical[0]+"-"+canonical[1];
+ return {status:"matched",marketId:"half-time-full-time",selectionId};
 }
 export function normalizeBinaryYesNo(raw:string):"yes"|"no"|null {
  if(typeof raw !== "string" || raw.trim().length === 0) return null;
