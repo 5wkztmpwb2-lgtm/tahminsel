@@ -187,6 +187,13 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
  });
+ it("verifies the official iddaa full-match corner range and settlement rules",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-corners-range")!;
+  expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage"});
+  expect(market.selections.map(x=>x.id)).toEqual(["0-8","9-11","12-plus"]);
+  expect(market.evidence?.some(e=>e.sourceUrl.endsWith("korner-sayisi-261"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+ });
  it("verifies the official iddaa first-half corner range and settlement rules",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-corners-range")!;
   expect(market).toMatchObject({verification:"verified",timeScope:"first_half_plus_stoppage"});
