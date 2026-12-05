@@ -14,6 +14,12 @@ export type ForecastStatus = "priced" | "insufficient_data" | "blocked";
 export type ForecastConfidence = "low" | "medium" | "high";
 export type ObservationAuthority = "official" | "secondary";
 export type ObservationCompleteness = "complete" | "partial" | "unknown";
+const DISABLED_PLAYER_BETTING_MARKET_IDS = new Set([
+  "player-goals", "player-assists", "player-shots", "player-shots-on-target",
+  "player-passes", "player-tackles", "player-cards", "player-offsides",
+  "player-saves", "first-goalscorer", "last-goalscorer",
+]);
+
 export type ObservationPeriod =
   | "first_half"
   | "second_half"
@@ -222,6 +228,7 @@ export function validateExpertBotOutput(
     }
     const key = `${forecast.marketId}::${forecast.selectionId}`;
     if (!allowedSelections.has(key)) errors.push("selection_not_meaning_verified");
+    if (DISABLED_PLAYER_BETTING_MARKET_IDS.has(forecast.marketId)) errors.push("player_betting_disabled_analysis_only");
     if (seen.has(key)) errors.push("duplicate_forecast");
     seen.add(key);
 
