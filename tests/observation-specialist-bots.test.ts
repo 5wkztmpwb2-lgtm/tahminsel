@@ -4,7 +4,7 @@ import {
   runPlayerPerformanceBot,
   type ObservationBotModel,
 } from "../src/domain/engines/observation-specialist-bots.js";
-import type { SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
+import type { ExpertDataObservation, SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
 
 const base: SharedExpertBotInput = {
   contractVersion: "1",
@@ -113,7 +113,7 @@ describe("statistics and player specialist bots", () => {
         evidenceId: `evidence-${index}-${side}`,
       })),
     );
-    const predict = vi.fn(({ observations: rows }) => ({
+    const predict = vi.fn(({ observations: rows }: { observations: readonly ExpertDataObservation[] }) => ({
       probability: 0.57, confidence: "medium" as const,
       rationaleCodes: ["matching_stat_history"],
       evidenceIds: rows.map((item) => item.evidenceId),
