@@ -164,6 +164,11 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
  });
+ it("keeps unverified conceded-in-both-halves combinations hidden without source selections",()=>{
+  for(const id of ["home-team-concede-half-pattern","away-team-concede-half-pattern"]){
+   expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)).toMatchObject({verification:"unverified",selections:[]});
+  }
+ });
  it("verifies home and away full-match clean-sheet meanings separately from clean-sheet wins",()=>{
   for(const [id,urlPart] of [["home-full_time-clean-sheet","ev-sahibi-takim-maci-gol-yemeden-bitirir-mi-251"],["away-full_time-clean-sheet","deplasman-takimi-maci-gol-yemeden-bitirir-mi-252"]] as const){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
