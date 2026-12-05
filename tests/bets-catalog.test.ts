@@ -187,6 +187,14 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
  });
+ it("uses the official iddaa rules and full-match scope for first corner",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-corner-team")!;
+  expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage"});
+  expect(market.selections.map(x=>x.id)).toEqual(["1","none","2"]);
+  expect(market.selections.map(x=>x.labelTr)).toEqual(["Ev Sahibi","Korner Olmaz","Deplasman"]);
+  expect(market.evidence?.some(e=>e.sourceUrl.endsWith("ilk-korneri-hangi-takim-kullanir-267"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+ });
  it("separates the live next-corner market from the first-corner market",()=>{
   const next=INITIAL_MARKET_CATALOG.find(x=>x.id==="next-corner-team")!;
   const first=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-corner-team")!;
