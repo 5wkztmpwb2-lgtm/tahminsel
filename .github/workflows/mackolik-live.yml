@@ -6,6 +6,7 @@ on:
       - ".github/workflows/mackolik-live.yml"
       - "scripts/mackolik-live.js"
       - "scripts/mackolik-fixtures.js"
+      - "package.json"
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
