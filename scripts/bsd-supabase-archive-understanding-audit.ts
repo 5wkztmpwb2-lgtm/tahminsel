@@ -78,29 +78,52 @@ try {
   }
 
   const totals = await pool.query(
-    `SELECT league_id, COUNT(*)::int AS archived_matches
+    `SELECT league_id,
+       COUNT(*)::int AS total_finished_matches,
+       COUNT(*) FILTER (WHERE present_sections @> ARRAY['stats']::text[])::int AS finished_matches_with_stats
      FROM bsd_archive_events
      WHERE source_id = 'bsd' AND match_status = 'finished'
-       AND present_sections @> ARRAY['stats']::text[]
      GROUP BY league_id ORDER BY league_id`
   );
-  for (const row of totals.rows as Array<{ league_id: number | string; archived_matches: number | string }>) {
-    leagues.set(String(row.league_id), Number(row.archived_matches));
+  const leagueCoverage: Record<string, { totalFinishedMatches: number; finishedMatchesWithStats: number; statsCoveragePercent: number }> = {};
+  let totalFinishedArchiveRows = 0;
+  let totalFinishedWithStats = 0;
+  for (const row of totals.rows as Array<{
+    league_id: number | string | null;
+    total_finished_matches: number | string;
+    finished_matches_with_stats: number | string;
+  }>) {
+    const total = Number(row.total_finished_matches);
+    const withStats = Number(row.finished_matches_with_stats);
+    const leagueId = String(row.league_id ?? "unknown");
+    totalFinishedArchiveRows += total;
+    totalFinishedWithStats += withStats;
+    leagueCoverage[leagueId] = {
+      totalFinishedMatches: total,
+      finishedMatchesWithStats: withStats,
+      statsCoveragePercent: total === 0 ? 0 : Number((withStats / total * 100).toFixed(2))
+    };
+    leagues.set(leagueId, withStats);
   }
 
   console.log(JSON.stringify({
     status: "success",
     mode: "read-only-archive-understanding-audit",
+    totalFinishedArchiveRows,
+    finishedMatchesWithStats: totalFinishedWithStats,
+    finishedMatchStatsCoveragePercent: totalFinishedArchiveRows === 0 ? 0 :
+      Number((totalFinishedWithStats / totalFinishedArchiveRows * 100).toFixed(2)),
     archiveRowsScanned: scannedRecords,
     rowsMappedToObservations: mappedRecords,
     mappingCoveragePercent: scannedRecords === 0 ? 0 : Number((mappedRecords / scannedRecords * 100).toFixed(2)),
     normalizedObservationRows: observationCount,
-    sourceAuthority: "primary_provider",
+    sourceAuthority: "secondary",
     metricObservationCounts: Object.fromEntries([...metrics].sort(([a], [b]) => a.localeCompare(b))),
     periodObservationCounts: Object.fromEntries([...periods].sort(([a], [b]) => a.localeCompare(b))),
     finishedMatchesWithStatsByLeagueId: Object.fromEntries(leagues),
+    finishedArchiveCoverageByLeagueId: leagueCoverage,
     writesPerformed: 0,
-    note: "Read-only projection; no archive rows, checkpoints, or quotas are modified. Null/missing stats remain unmapped."
+    note: "BSD remains the canonical fixture/archive provider. These BSD stat mappings are secondary-authority diagnostic observations and are not production pricing evidence."
   }, null, 2));
 } finally {
   await pool.end();
