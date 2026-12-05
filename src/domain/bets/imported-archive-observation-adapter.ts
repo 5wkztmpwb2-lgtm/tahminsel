@@ -65,6 +65,8 @@ const METRIC_DEFINITIONS: Readonly<Record<ImportedArchiveMetric, { definitionId:
 };
 
 const PERIODS: readonly ObservationPeriod[] = ["first_half", "second_half", "full_time"];
+const ARCHIVE_STAT_METRICS = (Object.keys(METRIC_DEFINITIONS) as ImportedArchiveMetric[])
+  .filter((metric) => metric !== "team_goals_scored" && metric !== "team_goals_conceded");
 
 function validText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
@@ -190,7 +192,7 @@ export function mapImportedArchiveToObservations(
       for (const period of PERIODS) {
         const values = row.stats[period];
         if (!values || typeof values !== "object") continue;
-        for (const metric of Object.keys(METRIC_DEFINITIONS) as ImportedArchiveMetric[]) {
+        for (const metric of ARCHIVE_STAT_METRICS) {
           const value = values[metric];
           if (value === undefined) continue;
           if (!validCount(value, metric)) {
