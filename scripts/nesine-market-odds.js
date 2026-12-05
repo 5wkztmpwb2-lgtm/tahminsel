@@ -422,11 +422,11 @@ async function main() {
     console.log("Kayıt pazar kimliği örnekleri:", JSON.stringify(storedNesineMarketIds.slice(0, 40)));
     console.log("Eşleşen pazar kimlikleri:", JSON.stringify(matchedNesineMarketIds));
   }
-  const results = (odds.results || []).filter(row => row.sourceProvider !== "Nesine");
+  const results = [];
   const existingNesineIds = new Set(existingNesine.map(row => String(row.eventId || "")));
   const now = Date.now();
   const matched = [];
-  let footballEvents = 0, marketCount = 0, outcomeCount = 0, addedFixtures = 0;
+  let footballEvents = 0, marketCount = 0, outcomeCount = 0, unmatchedOddsEvents = 0;
   let refreshedExistingNesine = 0;
   const metadataDiagnostics = [];
 
@@ -462,7 +462,9 @@ async function main() {
       normalize(item.away) === away &&
       Math.abs(Date.parse(item.date) - kickoff) < 4 * 60 * 60 * 1000
     );
+    const matchedMackolikFixture = Boolean(match);
     if (!match) {
+      unmatchedOddsEvents++;
       const country = eventCountry;
       const leagueName = eventLeagueName;
       const displayLeague = leagueName || "Lig adı doğrulanıyor";
@@ -485,8 +487,7 @@ async function main() {
         winner: null,
         markets: []
       };
-      matches.push(match);
-      addedFixtures++;
+      // Keep the event only as an odds record. Nesine never creates an upcoming fixture.
     }
     match.nesineEventId = String(event.C || event.NID);
     // Metadata her çalışmada güncellenir; mevcut oran bulundu diye ülke/lig
@@ -495,7 +496,7 @@ async function main() {
     const resolvedLeagueName = eventLeagueName;
     if (resolvedCountry) match.country = resolvedCountry;
     if (resolvedLeagueName) match.leagueName = resolvedLeagueName;
-    if (match.country || match.leagueName) {
+    if (!matchedMackolikFixture && (match.country || match.leagueName)) {
       const displayLeague = match.leagueName || "Lig adı doğrulanıyor";
       match.league = match.country ? match.country + " · " + displayLeague : displayLeague;
       match.leagueSlug = "nesine-" + normalize(match.country || "unresolved") + "-" +
@@ -563,7 +564,7 @@ async function main() {
   latest.matches = matches;
   latest.updatedAt = latest.updatedAt || new Date().toISOString();
   odds.updatedAt = new Date().toISOString();
-  odds.source = "BSD + iddaa.com + Nesine";
+  odds.source = "Nesine";
   odds.results = [...existingNesine, ...results];
   const genericNesineMarketNamesRemaining = existingNesine.reduce((total, row) =>
     total + (row.bookmakers || []).reduce((bookTotal, book) =>
@@ -578,7 +579,7 @@ async function main() {
     fetchedAt: new Date().toISOString(),
     footballEvents,
     matchedEvents: matched.length,
-    addedFixtures,
+    unmatchedOddsEvents,
     markets: marketCount,
     outcomes: outcomeCount,
     fallbackMarketNamesApplied,
@@ -609,7 +610,7 @@ async function main() {
   console.log("Gerçek adı çözülemeyen genel Nesine pazar etiketi:", genericNesineMarketNamesRemaining);
   console.log("ID eşleştirmesiyle adlandırılan Nesine pazarları:", fallbackMarketNamesApplied);
   console.log("Pazar sözlüğüyle yeniden işlenen eski Nesine maçları:", refreshedExistingNesine);
-  console.log("Oranlı maç:", matched.length, "yeni fikstür:", addedFixtures);
+  console.log("Oranlı maç:", matched.length, "yeni fikstür:", unmatchedOddsEvents);
   if (metadataDiagnostics.length) console.log("NESİNE ÜLKE/LİG ALANI TEŞHİS ÖRNEKLERİ:", JSON.stringify(metadataDiagnostics, null, 2));
   for (const row of matched.slice(0, 12)) {
     const count = row.bookmakers[0].markets.reduce((sum, market) => sum + market.outcomes.length, 0);
