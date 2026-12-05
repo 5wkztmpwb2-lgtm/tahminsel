@@ -84,7 +84,7 @@ export function isBsdOddsKeyCatalogCompatible(
   if (!Array.isArray(selections) || selections.length === 0 || selections.some(selection => selection.verification !== "verified" || selection.evidence.length === 0)) return false;
   if (!selections.some(selection => selection.id === resolution.selectionId)) return false;
   if (market.linePolicy === "european_half") {
-    return resolution.line !== undefined && Number.isInteger(resolution.line * 2) && resolution.line > 0;
+    return resolution.line !== undefined && Number.isInteger(resolution.line * 2) && !Number.isInteger(resolution.line) && resolution.line > 0;
   }
   return resolution.line === undefined;
 }
