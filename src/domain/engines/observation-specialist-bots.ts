@@ -201,7 +201,7 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Ob
     botId: "player-performance",
     matchId: input.match.matchId,
     generatedAt: options.generatedAt,
-    status: forecasts.length > 0 ? "blocked" : "blocked",
+    status: "blocked",
     forecasts,
     warnings: ["player_performance_analysis_only"],
   };
