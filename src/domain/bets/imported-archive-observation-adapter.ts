@@ -1,6 +1,8 @@
 import type { ExpertDataObservation, ObservationPeriod } from "../engines/bot-contracts.js";
 
 export type ImportedArchiveMetric =
+  | "team_goals_scored"
+  | "team_goals_conceded"
   | "corners"
   | "shots"
   | "shots_on_target"
@@ -46,6 +48,8 @@ export interface ImportedArchiveObservationResult {
 }
 
 const METRIC_DEFINITIONS: Readonly<Record<ImportedArchiveMetric, { definitionId: string; unit: string }>> = {
+  team_goals_scored: { definitionId: "team-goals-scored-v1", unit: "goals" },
+  team_goals_conceded: { definitionId: "team-goals-conceded-v1", unit: "goals" },
   corners: { definitionId: "team-corners-v1", unit: "count" },
   shots: { definitionId: "team-shots-v1", unit: "count" },
   shots_on_target: { definitionId: "team-shots-on-target-v1", unit: "count" },
@@ -112,7 +116,9 @@ export function mapImportedArchiveToObservations(
         !validText(record.playedAt) || !Number.isFinite(Date.parse(record.playedAt)) ||
         !validScore(record.fullTimeScore) ||
         (record.halfTimeScore !== undefined && record.halfTimeScore !== null &&
-          !validScore(record.halfTimeScore))) {
+          !validScore(record.halfTimeScore)) ||
+        (record.halfTimeScore !== undefined && record.halfTimeScore !== null &&
+          (record.halfTimeScore.home > record.fullTimeScore.home || record.halfTimeScore.away > record.fullTimeScore.away))) {
       rejectedRecords.push({
         ...(validText(record?.sourceEventId) ? { sourceEventId: record.sourceEventId } : {}),
         reason: "archive_record_identity_date_or_score_invalid",
@@ -156,10 +162,21 @@ export function mapImportedArchiveToObservations(
 
     const homeGoals = record.fullTimeScore.home;
     const awayGoals = record.fullTimeScore.away;
-    add(record.homeTeamId, "home", "team_goals_scored" as ImportedArchiveMetric, homeGoals, "full_time");
-    add(record.homeTeamId, "home", "team_goals_conceded" as ImportedArchiveMetric, awayGoals, "full_time");
-    add(record.awayTeamId, "away", "team_goals_scored" as ImportedArchiveMetric, awayGoals, "full_time");
-    add(record.awayTeamId, "away", "team_goals_conceded" as ImportedArchiveMetric, homeGoals, "full_time");
+    const goalPeriods: Array<{ period: ObservationPeriod; home: number; away: number }> = [
+      ...(record.halfTimeScore ? [{ period: "first_half" as const, home: record.halfTimeScore.home, away: record.halfTimeScore.away }] : []),
+      ...(record.halfTimeScore ? [{
+        period: "second_half" as const,
+        home: homeGoals - record.halfTimeScore.home,
+        away: awayGoals - record.halfTimeScore.away,
+      }] : []),
+      { period: "full_time", home: homeGoals, away: awayGoals },
+    ];
+    for (const goals of goalPeriods) {
+      add(record.homeTeamId, "home", "team_goals_scored", goals.home, goals.period);
+      add(record.homeTeamId, "home", "team_goals_conceded", goals.away, goals.period);
+      add(record.awayTeamId, "away", "team_goals_scored", goals.away, goals.period);
+      add(record.awayTeamId, "away", "team_goals_conceded", goals.home, goals.period);
+    }
 
     const statRows = [
       { side: "home" as const, teamId: record.homeTeamId, stats: record.stats?.home },
