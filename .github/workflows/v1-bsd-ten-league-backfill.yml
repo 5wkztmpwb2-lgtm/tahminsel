@@ -2,6 +2,11 @@ name: Tahminsel V1 - BSD On Lig Tarihsel Arşiv
 
 on:
   workflow_dispatch:
+  push:
+    branches: [v1-revival]
+    paths:
+      - .github/workflows/v1-bsd-ten-league-backfill.yml
+      - scripts/bsd-supabase-ten-league-backfill.ts
   schedule:
     # 03:05 Türkiye time; BSD daily quota resets at 03:00 Türkiye.
     - cron: "5 0 * * *"
