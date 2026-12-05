@@ -36,6 +36,8 @@ const MATCH_STAT_MARKETS = new Set([
   "first-half-shots-over-under", "total-shots-over-under",
   "total-shots-on-target-over-under", "first-half-shots-on-target-over-under",
   "team-shots", "team-shots-on-target",
+  "total-offsides-over-under", "first-half-offsides-over-under",
+  "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
 ]);
 const PLAYER_MARKETS = new Set([
   "player-goals", "player-assists", "player-shots",
@@ -62,6 +64,11 @@ const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
   "first-half-shots-on-target-over-under": "shots_on_target",
   "team-shots": "shots",
   "team-shots-on-target": "shots_on_target",
+  "total-offsides-over-under": "offsides",
+  "first-half-offsides-over-under": "offsides",
+  "total-fouls": "fouls",
+  "first-half-fouls-committed": "fouls",
+  "second-half-fouls-committed": "fouls",
 };
 const PLAYER_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
   "player-goals": "goals",
