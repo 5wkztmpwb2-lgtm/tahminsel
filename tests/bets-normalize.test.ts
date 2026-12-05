@@ -57,6 +57,9 @@ describe("source label normalization",()=>{
    }
   }
  });
+ it.each([["0/X","X-X"],["X/0","X-X"],["1/0","1-X"],["0/2","X-2"],["2/0","2-X"]])("normalizes mixed HFT draw aliases %s", (raw,expected)=>{
+  expect(normalizeHalfTimeFullTimeSelection("iddaa",raw)).toEqual({status:"matched",marketId:"half-time-full-time",selectionId:expected});
+ });
  it("does not guess unknown HFT labels",()=>expect(normalizeHalfTimeFullTimeSelection("bilyoner","1/3").status).toBe("unknown"));
  it("normalizes whitespace around HFT separators",()=>expect(normalizeHalfTimeFullTimeSelection("iddaa"," 1 / 1 ").selectionId).toBe("1-1"));
  it.each([["Var","yes"],["Evet","yes"],["Yok","no"],["Hayır","no"]])("normalizes binary label %s",(raw,expected)=>expect(normalizeBinaryYesNo(raw)).toBe(expected));
