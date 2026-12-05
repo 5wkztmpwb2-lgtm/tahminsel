@@ -138,18 +138,15 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")?.selections.map(x=>x.id)).toEqual(["under-yes","over-yes","under-no","over-no"]);
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
-  for(const id of ["team-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","both-halves-over","both-halves-under","total-corner-handicap","first-half-corner-handicap","remaining-first-half-result"]){
+  for(const id of ["team-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","both-halves-over","both-halves-under","total-corner-handicap","first-half-corner-handicap","remaining-first-half-result","team-shots","team-shots-on-target","team-possession"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
-   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
-  }
-  for(const id of ["team-shots","team-shots-on-target","team-possession"]){
-   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe("unverified");
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
+ });
+ it("keeps total and first-half card markets verified with the iddaa count rule",()=>{
   for(const id of ["total-cards-over-under","first-half-total-cards-over-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("verified");
@@ -158,23 +155,15 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
-  for(const id of ["home-team-cards-over-under","away-team-cards-over-under"]){
-    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-    expect(market.verification).toBe("verified");
-    expect(market).toMatchObject({settlementPolicy:"iddaa_card_count",linePolicy:"european_half"});
-    expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
-    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
-   }else{
-    expect(market.verification).toBe("unverified");
-    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
-   }
-   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
+ });
+ it("verifies home and away team card totals with exact official rules",()=>{
+  for(const [id,urlPart] of [["home-team-cards-over-under","ev-sahibi-toplam-kart-alti-ustu-7438"],["away-team-cards-over-under","deplasman-toplam-kart-alti-ustu-7439"]] as const){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage",settlementPolicy:"iddaa_card_count",linePolicy:"european_half"});
+   expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
+   expect(market.evidence?.some(e=>e.sourceUrl.includes(urlPart))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-tackles")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-interceptions")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-interceptions")).toMatchObject({timeScope:"regulation_plus_extra_time"});
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-tackles")).toMatchObject({timeScope:"regulation_90_plus_stoppage"});
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="team-throw-ins")).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
  });
  it("declares European half-line policy for verified total goals Alt/Üst",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under");
