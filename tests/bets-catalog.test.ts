@@ -215,6 +215,15 @@ describe("canonical betting vocabulary",()=>{
    "team-tackles":"takim-top-calma-43413",
    "team-interceptions":"takim-pas-arasi-43414",
   };
+ it("verifies home and away team corner Alt/Üst semantics from official iddaa rules",()=>{
+  for(const [id,urlPart] of [["home-team-corners-over-under","ev-sahibi-toplam-korner-alti-ustu-7436"],["away-team-corners-over-under","deplasman-toplam-korner-alti-ustu-7437"]] as const){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage",linePolicy:"european_half"});
+   expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
+   expect(market.evidence?.some(e=>e.sourceUrl.includes(urlPart))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+  }
+ });
   for(const [id,urlPart] of Object.entries(evidenceById)){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    if(id==="first-half-corners-over-under"){
