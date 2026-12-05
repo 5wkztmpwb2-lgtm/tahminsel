@@ -64,6 +64,18 @@ describe("source label normalization",()=>{
  it("does not guess unknown HFT labels",()=>expect(normalizeHalfTimeFullTimeSelection("bilyoner","1/3").status).toBe("unknown"));
  it("normalizes whitespace around HFT separators",()=>expect(normalizeHalfTimeFullTimeSelection("iddaa"," 1 / 1 ").selectionId).toBe("1-1"));
  it.each([["Var","yes"],["Evet","yes"],["Yok","no"],["Hayır","no"]])("normalizes binary label %s",(raw,expected)=>expect(normalizeBinaryYesNo(raw)).toBe(expected));
+ it.each(["1 + Var","1+Var","1  +  Var","0 + Yok","X+Hayır","2 + Evet"])("normalizes spaced plus aliases in first-half result + BTTS: %s",(raw)=>{
+  expect(normalizeFirstHalfResultAndBttsSelection("iddaa",raw).status).toBe("matched");
+ });
+ it.each(["nesine","iddaa","bilyoner","oley","misli"] as const)("normalizes all six first-half result + BTTS outcomes and 0/X aliases for %s",(bookmaker)=>{
+  const expected=["1-yes","1-no","X-yes","X-no","2-yes","2-no"];
+  const labels=["1 ve Var","1 ve Yok","0 ve Var","0 ve Yok","2 ve Var","2 ve Yok"];
+  labels.forEach((label,index)=>{
+   expect(normalizeFirstHalfResultAndBttsSelection(bookmaker,label)).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:expected[index]});
+  });
+  expect(normalizeFirstHalfResultAndBttsSelection(bookmaker,"X ve Var").selectionId).toBe("X-yes");
+  expect(normalizeFirstHalfResultAndBttsSelection(bookmaker,"X ve Yok").selectionId).toBe("X-no");
+ });
  it("normalizes six first-half result + BTTS selections with bookmaker context",()=>{
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","0 ve Var").selectionId).toBe("X-yes");
   expect(normalizeFirstHalfResultAndBttsSelection("bilyoner","X ve Var").selectionId).toBe("X-yes");
