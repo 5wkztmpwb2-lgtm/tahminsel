@@ -138,6 +138,15 @@ export function runGoalsAndResultBot(
 
     const kickoffMs = Date.parse(input.match.kickoffAt);
     const generatedAtMs = Date.parse(options.generatedAt);
+    const sourceCounts = new Map<string, number>();
+    for (const source of input.sources) {
+      sourceCounts.set(source.sourceId, (sourceCounts.get(source.sourceId) ?? 0) + 1);
+    }
+    const healthySources = new Set(input.sources.filter((source) => {
+      const checkedAt = Date.parse(source.checkedAt);
+      return source.status === "available" && sourceCounts.get(source.sourceId) === 1 &&
+        Number.isFinite(checkedAt) && checkedAt <= generatedAtMs;
+    }).map((source) => source.sourceId));
     const eligibleObservations = input.observations.filter((observation) => {
       const observedAtMs = Date.parse(observation.observedAt);
       const goalMetric = observation.metric === "goals" ||
@@ -167,11 +176,23 @@ export function runGoalsAndResultBot(
         observedAtMs < kickoffMs &&
         observedAtMs <= generatedAtMs &&
         observation.sourceId.trim().length > 0 &&
+        healthySources.has(observation.sourceId) &&
         observation.evidenceId.trim().length > 0 &&
+        observation.observationId.trim().length > 0 &&
         observation.metricDefinitionId.trim().length > 0;
     });
 
-    if (eligibleObservations.length === 0) {
+    const evidenceCounts = new Map<string, number>();
+    const observationCounts = new Map<string, number>();
+    for (const observation of eligibleObservations) {
+      evidenceCounts.set(observation.evidenceId, (evidenceCounts.get(observation.evidenceId) ?? 0) + 1);
+      observationCounts.set(observation.observationId, (observationCounts.get(observation.observationId) ?? 0) + 1);
+    }
+    const acceptedObservations = eligibleObservations.filter((observation) =>
+      evidenceCounts.get(observation.evidenceId) === 1 &&
+      observationCounts.get(observation.observationId) === 1,
+    );
+    if (acceptedObservations.length === 0) {
       forecasts.push(insufficientForecast(
         selection.marketId,
         selection.selectionId,
@@ -183,8 +204,8 @@ export function runGoalsAndResultBot(
     const requiresBothHalves = selection.marketId === "first-second-half-btts-combination" ||
       selection.marketId === "both-halves-btts";
     if (requiresBothHalves) {
-      const hasFirstHalf = eligibleObservations.some((item) => item.period === "first_half");
-      const hasSecondHalf = eligibleObservations.some((item) => item.period === "second_half");
+      const hasFirstHalf = acceptedObservations.some((item) => item.period === "first_half");
+      const hasSecondHalf = acceptedObservations.some((item) => item.period === "second_half");
       if (!hasFirstHalf || !hasSecondHalf) {
         forecasts.push(insufficientForecast(
           selection.marketId,
@@ -199,7 +220,7 @@ export function runGoalsAndResultBot(
     try {
       prediction = model.predict({
         match: input.match,
-        observations: eligibleObservations,
+        observations: acceptedObservations,
         marketId: selection.marketId,
         selectionId: selection.selectionId,
       });
@@ -221,7 +242,7 @@ export function runGoalsAndResultBot(
       continue;
     }
 
-    const validEvidenceIds = new Set(eligibleObservations.map((item) => item.evidenceId));
+    const validEvidenceIds = new Set(acceptedObservations.map((item) => item.evidenceId));
     const evidenceIds = [...new Set(prediction.evidenceIds)];
     if (evidenceIds.length === 0 || evidenceIds.some((id) => !validEvidenceIds.has(id))) {
       forecasts.push(blockedForecast(
@@ -232,7 +253,7 @@ export function runGoalsAndResultBot(
       continue;
     }
 
-    const citedObservations = eligibleObservations.filter((item) =>
+    const citedObservations = acceptedObservations.filter((item) =>
       evidenceIds.includes(item.evidenceId),
     );
     if (requiresBothHalves) {
