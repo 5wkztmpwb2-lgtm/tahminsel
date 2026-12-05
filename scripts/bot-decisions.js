@@ -273,13 +273,7 @@
       }
     };
 
-    const playerKeys = {
-      player_goal: { key: "player_goal", keys: [], type: "binary" },
-      player_assist: { key: "player_assist", keys: [], type: "binary" },
-      player_card: { key: "player_card", keys: [], type: "binary" }
-    };
-    const marketKey = String(model.market_key || model.marketKey || "");
-    return playerKeys[marketKey] || definitions[name] || null;
+    return definitions[name] || null;
   }
 
   function isFresh(stamp, config) {
