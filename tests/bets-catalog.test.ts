@@ -255,7 +255,7 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.some(x=>x.id==="first-half-team-goals-special")).toBe(false);
  });
  it("includes additional football markets listed in the official Nesine football program without inventing source selections",()=>{
-  const required=["handicap-match-result","which-team-advances","first-half-most-corners-team","first-half-result-and-total-goals","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","first-half-goals-over-under","match-result-and-btts","total-goals-over-under-and-btts","which-team-scores","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","home-team-corners-over-under","away-team-corners-over-under","home-team-cards-over-under","away-team-cards-over-under","total-corners-over-under","red-card-occurs","penalty-occurs","next-goal-team","first-goal-team","home-team-scores-both-halves","away-team-scores-both-halves","home-team-win-to-nil","away-team-win-to-nil","match-score","winning-margin","total-corners-range","first-half-corners-range","goal-time","corner-time","card-time","kickoff-team","added-time-minutes","woodwork-count","total-penalties-over-under","most-cards-team","most-corners-team","match-result-method","extra-time-occurs","extra-time-result","extra-time-goals-over-under","penalty-shootout-occurs","penalty-shootout-winner","remaining-match-result"];
+  const required=["handicap-match-result","which-team-advances","first-half-most-corners-team","first-half-result-and-total-goals","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","first-half-goals-over-under","match-result-and-btts","total-goals-over-under-and-btts","which-team-scores","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","home-team-corners-over-under","away-team-corners-over-under","home-team-cards-over-under","away-team-cards-over-under","total-corners-over-under","red-card-occurs","penalty-occurs","next-goal-team","first-goal-team","remaining-match-result","home-team-scores-both-halves","away-team-scores-both-halves","home-team-win-to-nil","away-team-win-to-nil","match-score","winning-margin","total-corners-range","first-half-corners-range","goal-time","corner-time","card-time","kickoff-team","added-time-minutes","woodwork-count","total-penalties-over-under","most-cards-team","most-corners-team","match-result-method","extra-time-occurs","extra-time-result","extra-time-goals-over-under","penalty-shootout-occurs","penalty-shootout-winner","remaining-match-result"];
   const verified=new Set(["match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","first-half-goals-over-under","first-half-result-and-total-goals","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","which-team-advances","next-goal-team","total-corners-over-under","first-half-corners-over-under","next-corner-team","red-card-occurs","first-corner-team","first-half-most-corners-team","most-corners-team","home-team-most-goals-half","away-team-most-goals-half","home-team-win-to-nil","away-team-win-to-nil","match-result-and-btts","match-result-method","extra-time-occurs","extra-time-result","most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","winning-margin","total-corners-range","first-half-corners-range","which-team-scores","home-team-corners-over-under","away-team-corners-over-under","home-team-cards-over-under","away-team-cards-over-under","first-goal-team","home-team-scores-both-halves","away-team-scores-both-halves","penalty-occurs"]);
   for(const id of required){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
@@ -355,7 +355,6 @@ describe("canonical betting vocabulary",()=>{
   const cases=[
    ["first-half-score","ilk-yari-skoru-7434"],
    ["match-score","mac-skoru-274"],
-   ["remaining-match-result","macin-kalanini-kim-kazanir-277"],
   ] as const;
   for(const [id,urlPart] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
@@ -364,6 +363,11 @@ describe("canonical betting vocabulary",()=>{
   }
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")).toMatchObject({verification:"unverified",selections:[]});
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")?.evidence?.some(e=>e.sourceUrl.endsWith("siradaki-golu-kim-atar-278"))).toBe(true);
+  const remaining=INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")!;
+  expect(remaining).toMatchObject({verification:"verified"});
+  expect(remaining.selections.map(x=>x.id)).toEqual(["1","X","2"]);
+  expect(remaining.evidence?.some(e=>e.sourceUrl.endsWith("macin-kalanini-kim-kazanir-277"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(remaining,"iddaa")).toBe(true);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")).toMatchObject({verification:"verified",selections:[{id:"home"},{id:"no-goal"},{id:"away"}]});
   for(const id of ["goal-time","corner-time","card-time"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
