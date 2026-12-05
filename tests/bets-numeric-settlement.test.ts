@@ -458,6 +458,7 @@ describe("first and last goal scoring-team settlement",()=>{
   expect(settleFirstOrLastGoalTeam([{...events[0]!,scoringSide:"draw" as "away"}],"last","away").status).toBe("invalid");
   expect(settleFirstOrLastGoalTeam([events[1]!,{...events[1]!,scoringSide:"away"}],"first","home").status).toBe("invalid");
   expect(settleFirstOrLastGoalTeam([events[1]!,{...events[1]!,matchMinute:13}],"first","home").status).toBe("invalid");
+  expect(settleFirstOrLastGoalTeam([events[0]!,{...events[1]!,sequence:events[0]!.sequence}],"last","home").status).toBe("invalid");
  });
 });
 
