@@ -16,7 +16,7 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
     providerId: "sports_bzzoiro",
     metric: "corners",
     definitionId: "bsd-corner-kicks-count-v2",
-    authority: "secondary",
+    authority: "primary_provider",
     verification: "verified",
     fields: {
       firstHalf: ["stats.first_half.home.corner_kicks", "stats.first_half.away.corner_kicks"],
@@ -28,7 +28,7 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
     providerId: "sports_bzzoiro",
     metric: "shots",
     definitionId: "bsd-total-shots-count-v2",
-    authority: "secondary",
+    authority: "primary_provider",
     verification: "verified",
     fields: {
       firstHalf: ["stats.first_half.home.total_shots", "stats.first_half.away.total_shots"],
@@ -40,7 +40,7 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
     providerId: "sports_bzzoiro",
     metric: "fouls",
     definitionId: "bsd-fouls-count-v2",
-    authority: "secondary",
+    authority: "primary_provider",
     verification: "verified",
     fields: {
       firstHalf: ["stats.first_half.home.fouls", "stats.first_half.away.fouls"],
@@ -52,7 +52,7 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
     providerId: "sports_bzzoiro",
     metric: "yellow_cards",
     definitionId: "bsd-yellow-cards-count-v2",
-    authority: "secondary",
+    authority: "primary_provider",
     verification: "verified",
     fields: {
       firstHalf: ["stats.first_half.home.yellow_cards", "stats.first_half.away.yellow_cards"],
@@ -64,7 +64,7 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
     providerId: "sports_bzzoiro",
     metric: "red_cards",
     definitionId: "bsd-red-cards-count-v2",
-    authority: "secondary",
+    authority: "primary_provider",
     verification: "verified",
     fields: {
       firstHalf: ["stats.first_half.home.red_cards", "stats.first_half.away.red_cards"],
@@ -76,7 +76,7 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
     providerId: "sports_bzzoiro",
     metric: "offsides",
     definitionId: "bsd-offsides-count-v2",
-    authority: "secondary",
+    authority: "primary_provider",
     verification: "verified",
     fields: {
       firstHalf: ["stats.first_half.home.offsides", "stats.first_half.away.offsides"],
@@ -88,7 +88,7 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
     providerId: "sports_bzzoiro",
     metric: "shots_on_target",
     definitionId: "bsd-shots-on-target-count-v2",
-    authority: "secondary",
+    authority: "primary_provider",
     verification: "verified",
     fields: {
       firstHalf: ["stats.first_half.home.shots_on_target", "stats.first_half.away.shots_on_target"],
