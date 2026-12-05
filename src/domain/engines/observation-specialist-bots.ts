@@ -1,4 +1,5 @@
 import {
+  isPredictionEligibleAuthority,
   validateExpertBotOutput,
   type ExpertBotOutput,
   type ExpertBotId,
@@ -113,7 +114,7 @@ function runObservationBot(
       const observedAt = Date.parse(item.observedAt);
       return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
         (item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId) && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
-        item.authority === "official" && item.completeness === "complete" &&
+        isPredictionEligibleAuthority(item.authority) && item.completeness === "complete" &&
         Number.isFinite(item.value) && item.value >= 0 &&
         Number.isFinite(observedAt) && Number.isFinite(kickoffMs) &&
         Number.isFinite(generatedAtMs) && observedAt < kickoffMs && observedAt <= generatedAtMs &&
