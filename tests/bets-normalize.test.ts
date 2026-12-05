@@ -1,8 +1,8 @@
 import {describe,expect,it} from "vitest";
 import {normalizeBinaryYesNo,normalizeEuropeanHalfLine,extractEuropeanHalfLineFromMarketLabel,normalizeOverUnderSelection,normalizeDoubleChanceSelection,normalizeDrawNoBetSelection,normalizeFirstHalfDoubleChanceSelection,normalizeSecondHalfDoubleChanceSelection,normalizeFirstHalfResultSelection,normalizeSecondHalfResultSelection,normalizeMatchResultSelection,normalizeFirstHalfResultAndBttsSelection,normalizeFirstSecondHalfBttsSelection,normalizeHalfTimeFullTimeSelection,normalizeDynamicThreshold} from "../src/domain/bets/index.js";
 describe("source label normalization",()=>{
- it.each([["1",1],["10",10],["10+",10],["En az 10",10],["10 ve üzeri",10],["1000+",1000]] as const)("parses integer dynamic threshold %s",(raw,expected)=>expect(normalizeDynamicThreshold(raw,"integer_at_least")).toBe(expected));
- it.each(["1.5","1,5","-1","1.75","", "1001+"] as const)("rejects invalid integer dynamic threshold %s",raw=>expect(normalizeDynamicThreshold(raw,"integer_at_least")).toBeNull());
+ it.each([["1",1],["10",10],["10+",10],["En az 10",10],["10 ve üzeri",10],["1000+",1000],["1001+",1001]] as const)("parses integer dynamic threshold %s",(raw,expected)=>expect(normalizeDynamicThreshold(raw,"integer_at_least")).toBe(expected));
+ it.each(["1.5","1,5","-1","1.75",""] as const)("rejects invalid integer dynamic threshold %s",raw=>expect(normalizeDynamicThreshold(raw,"integer_at_least")).toBeNull());
  it.each([["0%",0],["55",55],["55%",55],["100%",100]] as const)("parses percentage threshold %s",(raw,expected)=>expect(normalizeDynamicThreshold(raw,"percentage_point")).toBe(expected));
  it.each(["101%","55.5%","-1%","abc"] as const)("rejects invalid percentage threshold %s",raw=>expect(normalizeDynamicThreshold(raw,"percentage_point")).toBeNull());
  it.each([["0.5",0.5],["1.5",1.5],["2,5",2.5],["3.5",3.5],["4.5",4.5]] as const)("parses European half line %s", (raw,expected)=>expect(normalizeEuropeanHalfLine(raw)).toBe(expected));
