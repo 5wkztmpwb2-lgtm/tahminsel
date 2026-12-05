@@ -237,12 +237,14 @@ try {
   // Fair round-robin: no one league consumes the whole daily budget.
   let archivedThisRun = 0;
   let madeProgress = true;
+  const blockedSeasonKeys = new Set<string>();
   while (!quotaStopped && apiRequests + 10 <= MAX_API_REQUESTS && madeProgress) {
     madeProgress = false;
     for (const target of seasonTargets) {
       if (quotaStopped || apiRequests + 10 > MAX_API_REQUESTS) break;
       let checkpoint = target.checkpoint!;
-      if (checkpoint.status === "complete") continue;
+      const seasonKey = `${target.leagueId}:${target.seasonId}`;
+      if (checkpoint.status === "complete" || blockedSeasonKeys.has(seasonKey)) continue;
       try {
         const result = await ingestBsdArchivePage(checkpoint, trackedApi, persistence, {
           maxEvents: 1,
@@ -262,10 +264,24 @@ try {
           offset: checkpoint.nextOffset,
           error: error instanceof Error ? error.message : String(error)
         });
-        // A failed page never advances its checkpoint; skip it until the next run.
+        // A failed page never advances its checkpoint. Quarantine this season for
+        // the rest of this run so a persistent provider/page error cannot burn quota
+        // on the same offset repeatedly; the next scheduled run can retry it.
+        blockedSeasonKeys.add(seasonKey);
         target.checkpoint = { ...checkpoint, status: "pending" };
       }
     }
+  }
+
+  // Re-read durable checkpoints before building the report. The in-memory
+  // round-robin targets may be stale if another authorized worker advanced a
+  // checkpoint while this run was active.
+  for (const target of seasonTargets) {
+    const latestCheckpoint = await persistence.loadCheckpoint(target.leagueId, target.seasonId);
+    if (!latestCheckpoint) {
+      throw new Error(`BSD checkpoint disappeared for league ${target.leagueId}, season ${target.seasonId}`);
+    }
+    target.checkpoint = latestCheckpoint;
   }
 
   const totals = rowsOf<Record<string, unknown>>(await executor.query(
@@ -303,7 +319,10 @@ try {
     database_totals_by_league: totals,
     season_results: seasonReport,
     finished_match_count_total: seasonTargets.reduce((sum, x) => sum + x.finishedCount, 0),
-    archived_checkpoint_total: seasonTargets.reduce((sum, x) => sum + (x.checkpoint?.nextOffset ?? 0), 0)
+    archived_checkpoint_total: totals.reduce((sum, row) => sum + Number(row.checkpoint_archived_matches ?? 0), 0),
+    season_report_offset_total: seasonReport.reduce((sum, row) => sum + row.archived_offset, 0),
+    season_report_offset_mismatch: seasonReport.reduce((sum, row) => sum + row.archived_offset, 0) !==
+      totals.reduce((sum, row) => sum + Number(row.checkpoint_archived_matches ?? 0), 0)
   });
 
   await writeFile("bsd-ten-league-backfill.json", JSON.stringify(report, null, 2));
