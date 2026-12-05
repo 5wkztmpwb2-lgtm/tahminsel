@@ -106,6 +106,24 @@ try {
     leagues.set(leagueId, withStats);
   }
 
+  const quotaResult = await pool.query(
+    `SELECT quota_window_key, daily_limit, consumed_count, server_remaining,
+       blocked, updated_at, next_allowed_at
+     FROM bsd_api_quota_windows
+     WHERE source_id = 'bsd'
+     ORDER BY updated_at DESC
+     LIMIT 5`
+  );
+  const quotaWindows = quotaResult.rows.map((row: Record<string, unknown>) => ({
+    quotaWindowKey: String(row.quota_window_key),
+    dailyLimit: Number(row.daily_limit),
+    consumedCount: Number(row.consumed_count),
+    serverRemaining: row.server_remaining === null ? null : Number(row.server_remaining),
+    blocked: Boolean(row.blocked),
+    updatedAt: row.updated_at instanceof Date ? row.updated_at.toISOString() : String(row.updated_at),
+    nextAllowedAt: row.next_allowed_at instanceof Date ? row.next_allowed_at.toISOString() : String(row.next_allowed_at)
+  }));
+
   const checkpointResult = await pool.query(
     `SELECT c.league_id,
        COUNT(*)::int AS season_count,
@@ -151,6 +169,7 @@ try {
     status: "success",
     mode: "read-only-archive-understanding-audit",
     totalFinishedArchiveRows,
+    quotaWindows,
     backfillCheckpointTotals: backfillTotals,
     backfillCheckpointByLeague: backfillByLeague,
     finishedMatchesWithStats: totalFinishedWithStats,
