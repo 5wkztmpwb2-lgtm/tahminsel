@@ -526,7 +526,6 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 @media(max-width:520px){.app-header{padding:10px 12px;min-height:66px}.brand-mark{width:36px;height:36px}.logo{font-size:17px}.brand-caption{font-size:8px}.version{display:none}.install-app{font-size:8px;padding:8px 9px}}
 
 
-.player-insight-panel{margin-top:18px;padding:16px;border:1px solid rgba(218,180,99,.2);border-radius:14px;background:linear-gradient(145deg,rgba(17,31,47,.92),rgba(7,17,29,.96))}.player-insight-heading{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#e7c779;margin-bottom:13px}.player-insight-team{padding:12px 0;border-top:1px solid rgba(149,177,211,.13)}.player-insight-team-title{font-size:12px;font-weight:850;color:#eaf0f8;margin-bottom:10px}.player-insight-group{margin:10px 0}.player-insight-group>b,.player-insight-recent>b{display:block;font-size:10px;color:#aebed0;letter-spacing:.5px;margin-bottom:7px}.player-insight-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px}.player-insight-candidate{padding:9px 10px;border:1px solid rgba(149,177,211,.12);border-radius:9px;background:rgba(3,11,20,.5)}.player-insight-candidate strong{font-size:11px;color:#f2f5fa}.player-insight-candidate>span{float:right;color:#e7c779;font-size:11px;font-weight:850}.player-insight-candidate small,.player-insight-match small{display:block;margin-top:5px;color:#8298ae;font-size:9px;line-height:1.45}.player-insight-recent{margin-top:12px}.player-insight-match{padding:7px 0;border-top:1px solid rgba(149,177,211,.1);font-size:10px;color:#c9d5e2}.player-insight-footnote,.player-insight-empty{margin-top:10px;color:#8fa4b9;font-size:10px;line-height:1.5}.player-insight-empty{padding:14px;border:1px dashed rgba(149,177,211,.22);border-radius:12px;background:rgba(7,16,27,.65)}
 
 /* Kupon merkezi */
 .coupon-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -635,7 +634,6 @@ let archiveDatabase = { matches: [] };
 let archiveDatabaseLoadedAt = 0;
 let marketOddsData = { results: [] };
 let matchFeatureData = { features: {} };
-let playerInsightData = { matches: {} };
 let matchFeatureDataLoadedAt = 0;
 let bsdHealthData = null;
 let botPerformanceData = { snapshots: [], summary: {} };
@@ -2123,7 +2121,6 @@ function getOddsMarkets(match, modelMarkets) {
         /goal.?kick|kale vuruş/.test(categorySource) ? "Kale Vuruşu" :
         /save|kurtarış/.test(categorySource) ? "Kurtarış" :
         /btts|both.?teams|karşılıklı.?gol|karsilikli.?gol|(^|[_\s])kg([_\s]|$)/.test(categorySource) ? "KG" :
-        /player|oyuncu|assists|scorer|anytime.*scorer/.test(categorySource) ? "Oyuncu" :
         /team.?total|team.?to.?score|to.?score.*team|home.?team|away.?team|takım|ev sahibi|deplasman/.test(categorySource) ? "Takım" :
         /correct.?score|doğru skor|dogru skor|scoreline/.test(categorySource) ? "Skor" :
         /goal|gol|score|total/.test(categorySource) ? "Gol" :
@@ -2303,48 +2300,6 @@ function getOddsMarkets(match, modelMarkets) {
 }
 
 
-function buildPlayerBetMarkets(match, insightData) {
-  const reference = insightData?.matches?.[String(match?.id)];
-  if (!reference) return [];
-  const definitions = [
-    { key: "player_goal", list: "goalCandidates", field: "goalProbability", title: "Gol Atar", yes: "Gol Atar", no: "Gol Atmaz" },
-    { key: "player_assist", list: "assistCandidates", field: "assistProbability", title: "Asist Yapar", yes: "Asist Yapar", no: "Asist Yapmaz" },
-    { key: "player_card", list: "cardCandidates", field: "cardProbability", title: "Kart Görür", yes: "Kart Görür", no: "Kart Görmez" }
-  ];
-  const output = [];
-  for (const side of ["home", "away"]) {
-    const teamKey = reference[side + "Key"];
-    const team = teamKey ? insightData.teams?.[teamKey] : null;
-    if (!team) continue;
-    for (const definition of definitions) {
-      for (const player of team[definition.list] || []) {
-        const rawProbability = player?.[definition.field];
-        if (rawProbability === null || rawProbability === undefined || !Number.isFinite(Number(rawProbability))) continue;
-        const probability = Math.max(0, Math.min(100, Number(rawProbability)));
-        const samples = Number(player.appearances ?? player.matchesWithEvent) || 0;
-        if (!player.name || samples < 1) continue;
-        output.push({
-          category: "Oyuncu Bahisleri",
-          name: player.name + " · " + definition.title,
-          source: "Oyuncu geçmişi · " + (player.team || team.team),
-          market_key: definition.key,
-          source_market_key: definition.key,
-          description: player.name,
-          playerName: player.name,
-          bookmaker: null,
-          modelOnly: true,
-          samples,
-          outcomeCount: 2,
-          outcomes: [
-            makeOutcome(definition.yes, probability / 100),
-            makeOutcome(definition.no, 1 - probability / 100)
-          ]
-        });
-      }
-    }
-  }
-  return output;
-}
 
 function getMarkets(match) {
   const original = Array.isArray(match.markets)
@@ -2464,7 +2419,6 @@ function getMarkets(match) {
   }
 
   markets.push(...statsMarkets(match, rows, feature, goalDistribution));
-  markets.push(...buildPlayerBetMarkets(match, playerInsightData));
   markets.push(...original);
 
   const oddsMarkets = getOddsMarkets(match, markets);
@@ -2833,9 +2787,7 @@ function renderMatch() {
     if ((Number(market.samples) || 0) < 1) return [];
     const identity = normalizeTeam(market.name);
     const covered = coveredModelMarkets.get(identity) || new Set();
-    const isPlayerMarket = market.category === "Oyuncu Bahisleri" ||
-      /^player_/.test(String(market.market_key || market.marketKey || ""));
-    const isLineMarket = !isPlayerMarket &&
+    const isLineMarket =
       /toplam|corners?|korner|shots?|şut|cards?|kart|fouls?|faul|throw.?ins?|taç|offside|ofsayt|goal.?kicks?|kale vuruş|saves?|kurtarış/i.test(String(market.name || "")) &&
       !/doğru skor/i.test(String(market.name || ""));
 
@@ -2889,52 +2841,9 @@ function renderMatch() {
   // Bot kararları yalnızca API'nin sunduğu gerçek pazarların seçimlerini işaretlemek için kullanılır.
   // Bot kararları, API pazarlarının veya seçeneklerinin ekranda görünmesini filtrelemez.
   const visibleBotDecisions = botDecisions;
-  const playerInsightRef = playerInsightData.matches?.[String(match.id)] || null;
-  const playerInsight = playerInsightRef ? {
-    home: playerInsightRef.homeKey ? playerInsightData.teams?.[playerInsightRef.homeKey] || null : null,
-    away: playerInsightRef.awayKey ? playerInsightData.teams?.[playerInsightRef.awayKey] || null : null,
-    available: playerInsightRef.available === true
-  } : null;
-  const savedMatchReview = (botPerformanceData?.matchReviews || []).find(item => String(item.matchId) === String(match.id));
-  const completedReviewHtml = savedMatchReview
-    ? '<section class="bot-overview-category"><div class="bot-overview-category-title">MAÇ SONU BOT KONTROLÜ · ' + safe(savedMatchReview.finalScore) + '</div>' +
-      (savedMatchReview.picks.length
-        ? '<div class="bot-overview-grid">' + savedMatchReview.picks.map(row => {
-            const state = row.result === "correct" ? "DOĞRU" : row.result === "wrong" ? "YANLIŞ" : "SONUÇ BEKLİYOR";
-            const line = row.point === null || row.point === undefined ? "" : " · " + row.point;
-            return '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(row.market || row.marketKey) + safe(line) + '</div><div class="bot-overview-pick">' + safe(row.selection) + '</div><div class="bot-overview-status">' + state + '</div><div class="bot-overview-reason">' + safe(row.sourceProvider) + (row.bookmaker ? " · " + safe(row.bookmaker) : "") + '</div></div>';
-          }).join("") + '</div>'
-        : '<div class="bot-overview-empty">Bu maç için kayıtlı bot tercihi bulunamadı.</div>') +
-      '</section>'
-    : "";
-  const showPlayerInsights = selectedCategory === "Tümü" || selectedCategory === "Oyuncu";
-  const playerInsightHtml = (() => {
-    if (!showPlayerInsights) return "";
-    if (!playerInsight?.available) {
-      return '<div class="player-insight-empty">OYUNCU SEÇİMİ YOK</div>';
-    }
-    const renderTeam = team => {
-      if (!team) return "";
-      const groups = [
-        ["Gol atabilir", team.goalCandidates || []],
-        ["Asist yapabilir", team.assistCandidates || []],
-        ["Kart görebilir", team.cardCandidates || []]
-      ];
-      return '<section class="player-insight-team"><div class="player-insight-team-title">' + safe(team.team) + '</div>' +
-        groups.map(([heading, players]) =>
-          '<div class="player-insight-group"><b>' + heading + '</b><div class="player-insight-candidates">' +
-          (players.length
-            ? '<div class="player-insight-candidate"><strong>' + safe(players[0].name) + '</strong><span>BOTUN SON SEÇİMİ</span></div>'
-            : '<div class="player-insight-candidate"><strong>SEÇİM YOK</strong></div>') +
-          '</div></div>'
-        ).join("") + '</section>';
-    };
-    return '<section class="player-insight-panel"><div class="player-insight-heading">OYUNCU SON SEÇİMLERİ</div>' +
-      renderTeam(playerInsight.home) + renderTeam(playerInsight.away) + '</section>';
-  })();
+
   function botDecisionCategory(decision) {
     const source = (String(decision.category || "") + " " + String(decision.market || "")).toLocaleLowerCase("tr");
-    if (/player|oyuncu|assists|scorer/.test(source)) return "Oyuncu";
     if (/corner|korner/.test(source)) return "Korner";
     if (/throw.?in|throwins|taç|taç atışı/.test(source)) return "Taç";
     if (/shots?|shots.?on.?target|sot|şut|sut/.test(source)) return "Şut";
@@ -2947,7 +2856,7 @@ function renderMatch() {
     if (/goal|gol|score|total|üst|alt/.test(source)) return "Gol";
     return decision.category || "Diğer";
   }
-  const botCategoryOrder = ["İY/MS", "Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış", "Oyuncu"];
+  const botCategoryOrder = ["İY/MS", "Korner", "Taç", "Şut", "Kart", "Gol", "KG", "Faul", "Ofsayt", "Kale Vuruşu", "Kurtarış"];
   // Yalnızca modelin gerçek seçim ürettiği pazarlar listeye alınır.
   const botMarketRows = botDecisions
     .filter(decision => decision.pick && decision.pick.selection)
@@ -2972,8 +2881,8 @@ function renderMatch() {
   );
 
   // Yalnızca API tarafından döndürülen gerçek bahis pazarları gösterilir.
-  const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...botDecisionGroups.map(group => group.category), ...(playerInsight?.available ? ["Oyuncu"] : [])])];
-  const priorityCategories = ["Tümü", "İY/MS", "Gol", "KG", "Skor", "Oyuncu", "Takım", "Korner", "Kart", "Şut"];
+  const availableCategories = [...new Set([...visibleMarkets.map(market => market.category || "Diğer"), ...botDecisionGroups.map(group => group.category)])];
+  const priorityCategories = ["Tümü", "İY/MS", "Gol", "KG", "Skor", "Takım", "Korner", "Kart", "Şut"];
   const categories = [...priorityCategories, ...availableCategories.filter(category => !priorityCategories.includes(category)).sort((a,b) => a.localeCompare(b,"tr"))];
   if (!categories.includes(selectedCategory)) selectedCategory = "Tümü";
   const filtered = selectedCategory === "Tümü" ? visibleMarkets : visibleMarkets.filter(market => (market.category || "Diğer") === selectedCategory);
@@ -3163,7 +3072,6 @@ ${
   <!-- BOTUN BAĞIMSIZ BAHİS SEÇİMLERİ: tüm tercihleri kategori çatısı altında tut -->
   <div class="bot-overview-heading"><span class="bot-spark">✦</span>BAHİS BOTU TERCİHLERİ</div>
   ${filteredBotGroups.length ? filteredBotGroups.map(group => '<div class="bot-overview-category"><div class="bot-overview-category-title">' + safe(group.category) + '</div><div class="bot-overview-grid">' + group.decisions.map(decision => '<div class="bot-overview-card"><div class="bot-overview-market">' + safe(decision.category) + ' · ' + safe(decision.market.replace(/^Model · /, "")) + '</div>' + '<div class="bot-overview-final-label">BOTUN SON SEÇİMİ</div><div class="bot-overview-pick">' + safe(decision.pick.selection) + '</div>' + '</div>').join("") + '</div></div>').join("") : '<div class="bot-overview-empty">Bu kategoride bot tercihi bulunmuyor.</div>'}
-  ${playerInsightHtml}
   ${completedReviewHtml}
 </section>
 
@@ -3354,7 +3262,7 @@ function renderSystemStatus() {
         ${freshness.map(item => '<article class="system-status-card"><b>' + safe(item.label) + '</b><small>Son veri: ' + safe(item.updatedAt ? new Date(item.updatedAt).toLocaleString("tr-TR") : "Kayıt yok") + '</small><small>' + (item.ageMinutes !== null && Number.isFinite(Number(item.ageMinutes)) ? "Güncellik: " + Math.floor(Number(item.ageMinutes) / 60) + " sa " + (Number(item.ageMinutes) % 60) + " dk" : "Güncellik ölçülemedi") + '</small>' + badge(item.status) + '</article>').join("")}
       </div>
       <div class="market-browser-heading"><span>ZAMAN DAMGALI İŞLEM GÜNLÜĞÜ</span><b>${operations.length} kayıt</b></div>
-      ${operations.map(item => '<div class="system-operation"><div><b>' + safe(item.label || item.name) + '</b><small>' + safe(item.createdAt ? new Date(item.createdAt).toLocaleString("tr-TR") : "Tarih yok") + ' · ' + safe(item.event || "işlem") + '</small></div><div>' + badge(item.status === "completed" ? item.conclusion : item.status) + (item.url ? '<br><a href="' + safe(item.url) + '" target="_blank" rel="noopener">İşlem ayrıntısı</a>' : '') + '</div></div>').join("") || '<div class="player-insight-empty">Henüz işlem kaydı yok. İlk durum denetimi tamamlandığında burada görünecek.</div>'}
+      ${operations.map(item => '<div class="system-operation"><div><b>' + safe(item.label || item.name) + '</b><small>' + safe(item.createdAt ? new Date(item.createdAt).toLocaleString("tr-TR") : "Tarih yok") + ' · ' + safe(item.event || "işlem") + '</small></div><div>' + badge(item.status === "completed" ? item.conclusion : item.status) + (item.url ? '<br><a href="' + safe(item.url) + '" target="_blank" rel="noopener">İşlem ayrıntısı</a>' : '') + '</div></div>').join("") || '<div class="system-operation-empty">Henüz işlem kaydı yok. İlk durum denetimi tamamlandığında burada görünecek.</div>'}
       <div class="coupon-toolbar"><button class="coupon-tab" type="button" onclick="refreshSystemStatus()">DURUMU YENİLE</button></div>
     </section>`;
 }
