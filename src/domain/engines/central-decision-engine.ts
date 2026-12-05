@@ -90,7 +90,7 @@ export function runCentralDecisionEngine(
   ];
 
   for (const output of outputs) {
-    if (!OWNED_MARKETS[output.botId]) {
+    if (!Object.prototype.hasOwnProperty.call(OWNED_MARKETS, output.botId)) {
       rejected.push({ botId: output.botId, reason: "unknown_bot_identity" });
       continue;
     }
