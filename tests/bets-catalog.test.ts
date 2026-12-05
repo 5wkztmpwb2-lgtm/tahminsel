@@ -2,6 +2,21 @@ import {describe,expect,it} from "vitest";
 import {describeFirstHalfResultAndBttsSelection} from "../src/domain/bets/first-half-result-btts-semantics.js";
 import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence,normalizeMatchResultSelection,normalizeFirstHalfResultSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
+ it("defines exact-score meanings and settlement periods without inventing score options",()=>{
+  const firstHalf=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-score")!;
+  expect(firstHalf.verification).toBe("unverified");
+  expect(firstHalf.timeScope).toBe("first_half_plus_stoppage");
+  expect(firstHalf.selections).toEqual([]);
+  expect(firstHalf.labelTr).toContain("listelenmeyen skorlar");
+  expect(firstHalf.labelTr).toContain("3+ gol");
+  expect(firstHalf.evidence?.some(e=>e.sourceUrl.endsWith("/ilk-yari-skoru-7434"))).toBe(true);
+  const fullTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="match-score")!;
+  expect(fullTime.verification).toBe("unverified");
+  expect(fullTime.timeScope).toBe("regulation_90_plus_stoppage");
+  expect(fullTime.selections).toEqual([]);
+  expect(fullTime.labelTr).toContain("uzatma ve penaltılar hariç");
+  expect(fullTime.evidence?.some(e=>e.sourceUrl.endsWith("/mac-skoru-274"))).toBe(true);
+ });
  it("keeps the complete market catalog structurally unambiguous and fail-closed",()=>{
   const issues=auditCanonicalMarketCatalog(INITIAL_MARKET_CATALOG);
   const critical=new Set(["duplicate_market_id","invalid_market_identity","invalid_selection_identity","duplicate_selection_id","invalid_selection_model","invalid_threshold_policy","dynamic_market_missing_threshold_policy","dynamic_market_missing_selection_templates","dynamic_market_has_static_selections","invalid_line_policy"]);
