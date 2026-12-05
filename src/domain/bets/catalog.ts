@@ -317,7 +317,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"goal-time",family:"goal_time",labelTr:"Golün Zamanı (kaynak zaman aralığı)",verification:"unverified",evidence:iddaaGoalEventTimeEvidence,selections:[]},
  {id:"corner-time",family:"goal_time",labelTr:"Kornerin Zamanı (kaynak zaman aralığı)",verification:"unverified",evidence:iddaaGoalEventTimeEvidence,selections:[]},
  {id:"card-time",family:"goal_time",labelTr:"Kartın Zamanı (kaynak zaman aralığı)",verification:"unverified",evidence:iddaaGoalEventTimeEvidence,selections:[]},
- {id:"kickoff-team",family:"match_events",labelTr:"Santrayı Hangi Takım Yapar",verification:"unverified",evidence:iddaaKickoffEvidence,selections:[]},
+ {id:"kickoff-team",family:"match_events",labelTr:"Santrayı Hangi Takım Yapar",verification:"verified",evidence:iddaaKickoffEvidence,selections:selections([["home","Ev Sahibi"],["away","Deplasman"]]).map(selection=>({...selection,verification:"verified" as const,evidence:iddaaKickoffEvidence}))},
  {id:"added-time-minutes",family:"match_events",labelTr:"Tabelada Gösterilen İlave Süre",verification:"unverified",evidence:iddaaAddedTimeEvidence,selections:[]},
  {id:"woodwork-count",family:"team_stats",labelTr:"Direkten Dönen Top Sayısı",verification:"unverified",timeScope:"regulation_90_plus_stoppage",evidence:iddaaWoodworkEvidence,selections:[]},
  {id:"total-penalties-over-under",family:"team_stats",labelTr:"Toplam Penaltı Sayısı Alt/Üst",verification:"unverified",linePolicy:"european_half",evidence:iddaaPenaltiesEvidence,selectionModel:"match_threshold",thresholdPolicy:"integer_at_least",selectionTemplates:dynamicUnderOverTemplates(),selections:[]},
