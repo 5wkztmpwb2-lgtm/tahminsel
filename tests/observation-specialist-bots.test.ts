@@ -16,7 +16,6 @@ const base: SharedExpertBotInput = {
   selections: [
     { marketId: "total-corners-over-under", selectionId: "over:8.5",
       marketLabelTr: "Toplam korner", selectionLabelTr: "Üst 8.5", semanticVersion: "1", period: "match" },
-      marketLabelTr: "Oyuncu golü", selectionLabelTr: "Gol atar", semanticVersion: "1", period: "match" },
     { marketId: "match-result", selectionId: "1",
       marketLabelTr: "Maç sonucu", selectionLabelTr: "1", semanticVersion: "1", period: "match" },
   ],
@@ -25,9 +24,6 @@ const base: SharedExpertBotInput = {
       metricDefinitionId: "corners-v1", metric: "corners", value: 6, unit: "count",
       period: "full_time", authority: "official", completeness: "complete",
       sourceId: "official-stats", evidenceId: "team-evidence", observedAt: "2026-12-04T10:00:00Z" },
-      metricDefinitionId: "player-goals-v1", metric: "goals", value: 1, unit: "count",
-      period: "full_time", authority: "official", completeness: "complete",
-      sourceId: "official-player-feed", evidenceId: "player-evidence", observedAt: "2026-12-04T10:00:00Z" },
   ],
   sources: [
     { sourceId: "official-stats", status: "available", checkedAt: "2026-12-04T11:00:00Z" },
