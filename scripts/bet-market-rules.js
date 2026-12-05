@@ -80,7 +80,15 @@
     {key:"home_total_fouls",name:"Ev Sahibi Faul",type:"total",meaning:"Ev sahibinin yaptığı faul sayısının çizgiyle karşılaştırılması."},
     {key:"away_total_fouls",name:"Deplasman Faul",type:"total",meaning:"Deplasmanın yaptığı faul sayısının çizgiyle karşılaştırılması."},
     {key:"home_total_offsides",name:"Ev Sahibi Ofsayt",type:"total",meaning:"Ev sahibinin ofsayt sayısının çizgiyle karşılaştırılması."},
-    {key:"away_total_offsides",name:"Deplasman Ofsayt",type:"total",meaning:"Deplasmanın ofsayt sayısının çizgiyle karşılaştırılması."}
+    {key:"away_total_offsides",name:"Deplasman Ofsayt",type:"total",meaning:"Deplasmanın ofsayt sayısının çizgiyle karşılaştırılması."},
+    {key:"home_total_red_cards",name:"Ev Sahibi Kırmızı Kart",type:"total",meaning:"Ev sahibinin gördüğü kırmızı kart sayısının çizgiyle karşılaştırılması."},
+    {key:"away_total_red_cards",name:"Deplasman Kırmızı Kart",type:"total",meaning:"Deplasmanın gördüğü kırmızı kart sayısının çizgiyle karşılaştırılması."},
+    {key:"home_total_throw_ins",name:"Ev Sahibi Taç Atışı",type:"total",meaning:"Ev sahibinin kullandığı taç atışı sayısının çizgiyle karşılaştırılması."},
+    {key:"away_total_throw_ins",name:"Deplasman Taç Atışı",type:"total",meaning:"Deplasmanın kullandığı taç atışı sayısının çizgiyle karşılaştırılması."},
+    {key:"home_total_goal_kicks",name:"Ev Sahibi Aut Atışı",type:"total",meaning:"Ev sahibinin kullandığı kale vuruşu sayısının çizgiyle karşılaştırılması."},
+    {key:"away_total_goal_kicks",name:"Deplasman Aut Atışı",type:"total",meaning:"Deplasmanın kullandığı kale vuruşu sayısının çizgiyle karşılaştırılması."},
+    {key:"home_total_saves",name:"Ev Sahibi Kaleci Kurtarışı",type:"total",meaning:"Ev sahibi kalecisinin kurtarış sayısının çizgiyle karşılaştırılması."},
+    {key:"away_total_saves",name:"Deplasman Kaleci Kurtarışı",type:"total",meaning:"Deplasman kalecisinin kurtarış sayısının çizgiyle karşılaştırılması."}
   ];
   const KEY_ALIASES={
     "h2h_3_way":["h2h_3_way"],"h2h_3_way_h1":["h2h_3_way_h1"],"h2h_3_way_h2":["h2h_3_way_h2"],
@@ -130,7 +138,15 @@
     "home_total_fouls":["home_total_fouls"],
     "away_total_fouls":["away_total_fouls"],
     "home_total_offsides":["home_total_offsides"],
-    "away_total_offsides":["away_total_offsides"]
+    "away_total_offsides":["away_total_offsides"],
+    "home_total_red_cards":["home_total_red_cards"],
+    "away_total_red_cards":["away_total_red_cards"],
+    "home_total_throw_ins":["home_total_throw_ins"],
+    "away_total_throw_ins":["away_total_throw_ins"],
+    "home_total_goal_kicks":["home_total_goal_kicks"],
+    "away_total_goal_kicks":["away_total_goal_kicks"],
+    "home_total_saves":["home_total_saves"],
+    "away_total_saves":["away_total_saves"]
   };
   function normalize(value){
     return String(value||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9/+.-]+/g," ").trim().replace(/\s+/g," ");
@@ -317,10 +333,14 @@
       const stat=/isabetli sut|shots on target|shots on goal/.test(name)?"total_shots_on_target":
         /sut|shots/.test(name)?"total_shots":
         /sari kart|yellow card/.test(name)?"total_yellow_cards":
+        /kirmizi kart|red card/.test(name)?"total_red_cards":
         /kart|card/.test(name)?"total_cards":
         /korner|corner/.test(name)?"total_corners":
         /faul|foul/.test(name)?"total_fouls":
-        /ofsayt|offside/.test(name)?"total_offsides":null;
+        /ofsayt|offside/.test(name)?"total_offsides":
+        /tac atisi|throw in/.test(name)?"total_throw_ins":
+        /aut atisi|kale vurusu|goal kick/.test(name)?"total_goal_kicks":
+        /kurtaris|save/.test(name)?"total_saves":null;
       if(stat)return DEFINITIONS.find(x=>x.key===teamSide+"_"+stat);
     }
     // Explicit market names take precedence over generic provider keys.
@@ -375,7 +395,7 @@
     if(rule.key.startsWith("player_")||["penalty_awarded","penalty_scored","red_card","own_goal","comeback_win","home_win_both_halves","away_win_both_halves","home_score_both_halves","away_score_both_halves"].includes(rule.key))return "MS";
     if(["h2h_3_way_h1","btts_h1","totals_h1","alternate_totals_h1","correct_score_h1","first_half_result_btts","first_half_home_goal","first_half_away_goal","first_half_home_total_goals","first_half_away_total_goals"].includes(rule.key))return "IY";
     if(["h2h_3_way_h2","btts_h2","totals_h2","alternate_totals_h2"].includes(rule.key))return "2Y";
-    if(["halftime_fulltime","both_halves_btts","total_goals_6_plus","correct_score","h2h_3_way","btts","totals","alternate_totals","alternate_totals_corners","alternate_totals_cards","alternate_totals_yellow_cards","alternate_totals_red_cards","alternate_totals_shots","alternate_totals_shots_on_target","alternate_totals_fouls","alternate_totals_offsides","alternate_totals_throw_ins","alternate_totals_goal_kicks","alternate_totals_saves","home_team_total_goals","away_team_total_goals","home_total_corners","away_total_corners","home_total_cards","away_total_cards","home_total_yellow_cards","away_total_yellow_cards","home_total_shots","away_total_shots","home_total_shots_on_target","away_total_shots_on_target","home_total_fouls","away_total_fouls","home_total_offsides","away_total_offsides"].includes(rule.key))return "MS";
+    if(["halftime_fulltime","both_halves_btts","total_goals_6_plus","correct_score","h2h_3_way","btts","totals","alternate_totals","alternate_totals_corners","alternate_totals_cards","alternate_totals_yellow_cards","alternate_totals_red_cards","alternate_totals_shots","alternate_totals_shots_on_target","alternate_totals_fouls","alternate_totals_offsides","alternate_totals_throw_ins","alternate_totals_goal_kicks","alternate_totals_saves","home_team_total_goals","away_team_total_goals","home_total_corners","away_total_corners","home_total_cards","away_total_cards","home_total_yellow_cards","away_total_yellow_cards","home_total_shots","away_total_shots","home_total_shots_on_target","away_total_shots_on_target","home_total_fouls","away_total_fouls","home_total_offsides","away_total_offsides","home_total_red_cards","away_total_red_cards","home_total_throw_ins","away_total_throw_ins","home_total_goal_kicks","away_total_goal_kicks","home_total_saves","away_total_saves"].includes(rule.key))return "MS";
     return null;
   }
   function selectionConditions(rule,selection,match,market={}){
