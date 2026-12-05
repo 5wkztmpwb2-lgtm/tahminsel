@@ -39,7 +39,9 @@ describe("BSD odds key adapter", () => {
 
   it("quarantines ambiguous or unsupported BSD market keys", () => {
     expect(resolveBsdCoverageMarketKey("asian_handicap").status).toBe("quarantined");
-    expect(resolveBsdCoverageMarketKey("total_red_cards").status).toBe("unknown");
+    expect(resolveBsdCoverageMarketKey("total_red_cards").status).toBe("quarantined");
+    expect(resolveBsdCoverageMarketKey("corners_1x2")).toMatchObject({status:"recognized",marketId:"most-corners-team"});
+    expect(resolveBsdCoverageMarketKey("red_card")).toMatchObject({status:"recognized",marketId:"red-card-occurs"});
     expect(resolveBsdCoverageMarketKey("unseen_market").status).toBe("unknown");
     expect(resolveBsdOddsKey("home_wins")).toMatchObject({ status: "unknown" });
   });
