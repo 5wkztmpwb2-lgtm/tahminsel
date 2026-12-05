@@ -159,4 +159,6 @@
 - [x] Reject ambiguous duplicate expert-source health rows and source-health timestamps later than the bot output generation time.
 - [x] Validate bot and forecast status enums, forecast confidence values, and reject an empty forecast set marked complete.
 - [x] Surface catalog selections without an active specialist owner in central-decision warnings; explicitly identify the known disabled player-betting markets.
+- [x] Require every specialist output to include a result (priced, insufficient or blocked) for every meaning-verified selection owned by that specialist; missing selections are rejected.
+- [x] Reject bot IDs that collide with inherited JavaScript object properties; malformed runtime identities are handled as unknown bots without throwing.
 - [ ] Market coverage remains incomplete: the canonical catalog currently contains 167 market definitions, while the active specialist ownership tables explicitly route 14 goal/result and 8 match-statistics market IDs. The remaining markets require reviewed ownership, source semantics and settlement/model support before production use.
