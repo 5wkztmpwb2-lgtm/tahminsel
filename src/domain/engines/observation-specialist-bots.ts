@@ -108,6 +108,7 @@ function runObservationBot(
       continue;
     }
     const kickoffMs = Date.parse(input.match.kickoffAt);
+    const generatedAtMs = Date.parse(options.generatedAt);
     if (requirePlayerSubject && (!selection.playerSubjectId || !selection.playerSubjectId.trim())) {
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_identity_not_verified"));
       continue;
@@ -128,7 +129,8 @@ function runObservationBot(
         validSubject && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
         item.authority === "official" && item.completeness === "complete" &&
         Number.isFinite(item.value) && item.value >= 0 &&
-        Number.isFinite(observedAt) && Number.isFinite(kickoffMs) && observedAt < kickoffMs &&
+        Number.isFinite(observedAt) && Number.isFinite(kickoffMs) &&
+        Number.isFinite(generatedAtMs) && observedAt < kickoffMs && observedAt <= generatedAtMs &&
         item.sourceId.trim().length > 0 && item.evidenceId.trim().length > 0 &&
         item.metricDefinitionId.trim().length > 0;
     });
