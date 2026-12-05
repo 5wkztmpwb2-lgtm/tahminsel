@@ -28,8 +28,10 @@ function readCount(root: unknown, path: string): number | null {
     if (!row || !Object.prototype.hasOwnProperty.call(row, part)) return null;
     current = row[part];
   }
-  return typeof current === "number" && Number.isSafeInteger(current) && current >= 0
-    ? current : null;
+  const value = typeof current === "number" ? current
+    : typeof current === "string" && /^\\d+$/.test(current.trim()) ? Number(current.trim())
+      : NaN;
+  return Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
 
 function matchDate(event: JsonObject): string | null {
@@ -52,19 +54,85 @@ export function mapBsdArchiveRecordToObservations(
 ): ExpertDataObservation[] {
   if (record.sourceId !== "bsd" || record.matchStatus !== "finished" ||
       record.coverage.sourceId !== "bsd" || record.coverage.eventId !== record.sourceEventId ||
-      !record.presentSections.includes("stats") ||
-      record.sectionFetchStatus.stats?.state === "failed" ||
-      record.sectionFetchStatus.stats?.state === "unavailable") return [];
+      !record.presentSections.includes("event")) return [];
 
   const event = object(record.sections.event);
   const stats = object(record.sections.stats);
-  if (!event || !stats) return [];
+  if (!event) return [];
   const homeId = teamId(event, "home");
   const awayId = teamId(event, "away");
   const observedAt = matchDate(event);
   if (!homeId || !awayId || homeId === awayId || !observedAt) return [];
 
   const output: ExpertDataObservation[] = [];
+
+  const fullHome = readCount(event, "home_score");
+  const fullAway = readCount(event, "away_score");
+  if (fullHome !== null && fullAway !== null) {
+    const halfHome = readCount(event, "home_score_ht");
+    const halfAway = readCount(event, "away_score_ht");
+    const goalPeriods: Array<{
+      period: ObservationPeriod;
+      homeScored: number;
+      homeConceded: number;
+      awayScored: number;
+      awayConceded: number;
+    }> = [{
+      period: "full_time",
+      homeScored: fullHome,
+      homeConceded: fullAway,
+      awayScored: fullAway,
+      awayConceded: fullHome,
+    }];
+    if (halfHome !== null && halfAway !== null && halfHome <= fullHome && halfAway <= fullAway) {
+      goalPeriods.push({
+        period: "first_half",
+        homeScored: halfHome,
+        homeConceded: halfAway,
+        awayScored: halfAway,
+        awayConceded: halfHome,
+      }, {
+        period: "second_half",
+        homeScored: fullHome - halfHome,
+        homeConceded: fullAway - halfAway,
+        awayScored: fullAway - halfAway,
+        awayConceded: fullHome - halfHome,
+      });
+    }
+    for (const period of goalPeriods) {
+      for (const [side, subjectId, scored, conceded] of [
+        ["home", homeId, period.homeScored, period.homeConceded],
+        ["away", awayId, period.awayScored, period.awayConceded],
+      ] as const) {
+        for (const [metric, value] of [
+          ["team_goals_scored", scored],
+          ["team_goals_conceded", conceded],
+        ] as const) {
+          const key = `bsd:event:${record.sourceEventId}:${metric}:${period.period}:${side}`;
+          output.push({
+            observationId: key,
+            matchId: `bsd:event:${record.sourceEventId}`,
+            subjectId,
+            teamSide: side,
+            metricDefinitionId: `bsd:event:${metric}:v1`,
+            metric,
+            value,
+            unit: "goals",
+            period: period.period,
+            authority: "primary_provider",
+            completeness: "complete",
+            sourceId: "bsd-archive",
+            evidenceId: key,
+            observedAt,
+          });
+        }
+      }
+    }
+  }
+
+  if (!stats || record.sectionFetchStatus.stats?.state === "failed" ||
+      record.sectionFetchStatus.stats?.state === "unavailable") return output;
+
   const metrics = BSD_STAT_MAPPINGS.filter(mapping =>
     ["corners", "shots", "shots_on_target", "fouls", "offsides", "yellow_cards", "red_cards"].includes(mapping.metric)
   );
