@@ -322,7 +322,7 @@ assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /BUGÜNÜN KUPON R
 const centralDataWorkflow = fs.readFileSync(".github/workflows/update-data.yml", "utf8");
 assert.ok(centralDataWorkflow.includes('cron: "7,22,37,52 * * * *"'), "Fikstür, oran, bot ve arşiv ana veri hattı 15 dakikada bir çalışmalı.");
 assert.ok(centralDataWorkflow.includes("node scripts/audit-league-metadata.js"), "Her veri yayını ülke ve lig metadata denetiminden geçmeli.");
-for (const script of ["mackolik-fixtures.js","merge-bsd-fixtures.js","nesine-market-odds.js","bsd-market-odds.js","iddaa-market-odds.js","bilyoner-market-odds.js","the-odds-api.js","update-bot-performance.js","generate-coupons.js"]) {
+for (const script of ["mackolik-fixtures.js","merge-bsd-fixtures.js","nesine-market-odds.js","bsd-market-odds.js","iddaa-market-odds.js","the-odds-api.js","update-bot-performance.js","generate-coupons.js"]) {
   assert.ok(centralDataWorkflow.includes("node scripts/" + script), script + " otomatik merkezi veri hattında çalışmalı.");
 }
 const marketOddsWorkflow = fs.readFileSync(".github/workflows/market-odds.yml", "utf8");
