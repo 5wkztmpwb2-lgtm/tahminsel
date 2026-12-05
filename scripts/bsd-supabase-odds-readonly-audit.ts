@@ -14,6 +14,21 @@ const pool = new Pool({
   idleTimeoutMillis: 10_000
 });
 
+function describeShape(value: unknown, depth = 0): unknown {
+  if (Array.isArray(value)) {
+    return { type: "array", length: value.length, sample: value.length && depth < 5 ? describeShape(value[0], depth + 1) : undefined };
+  }
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value as Record<string, unknown>);
+    return {
+      type: "object",
+      keys: entries.map(([key]) => key),
+      fields: depth < 5 ? Object.fromEntries(entries.slice(0, 30).map(([key, child]) => [key, describeShape(child, depth + 1)])) : undefined
+    };
+  }
+  return value === null ? "null" : typeof value;
+}
+
 try {
   // Read-only check of the previously captured odds-positive event; no API requests or writes.
   const result = await pool.query(
@@ -55,6 +70,7 @@ try {
     marketKeyCount: row.odds_markets.length,
     oddsContainerType: Array.isArray(oddsRoot) ? "array" : typeof oddsRoot,
     oddsEntryCount,
+    oddsShape: describeShape(oddsRoot),
     firstOddsEntryKeys: firstEntryKeys,
     note: "Read-only Supabase query; no BSD API calls and no database writes. Raw odds values are intentionally not printed."
   }, null, 2));
