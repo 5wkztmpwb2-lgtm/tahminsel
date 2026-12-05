@@ -18,7 +18,10 @@ export interface FirstHalfResultBttsMeaning {
 export function describeFirstHalfResultAndBttsSelection(
   selectionId: string
 ): FirstHalfResultBttsMeaning | null {
-  const normalizedSelectionId = selectionId.trim().toUpperCase().replace(/^0(?=-)/, "X");
+  const normalizedSelectionId = selectionId.trim()
+    .replace(/^0(?=-)/, "X")
+    .replace(/^x(?=-)/i, "X")
+    .replace(/-(YES|NO)$/i, (_match, side: string) => `-${side.toLowerCase()}`);
   const meanings: Record<FirstHalfResultBttsSelectionId, FirstHalfResultBttsMeaning> = {
     "1-yes": {
       selectionId: "1-yes",
