@@ -102,7 +102,7 @@ describe("statistics and player specialist bots", () => {
       model: { ...model, predict },
     });
     expect(predict).toHaveBeenCalledTimes(1);
-    expect(predict.mock.calls[0]?.[0].observations.map(item => item.evidenceId)).toEqual(["team-evidence"]);
+    expect(predict.mock.calls[0]?.[0].observations.map((item: (typeof base.observations)[number]) => item.evidenceId)).toEqual(["team-evidence"]);
   });
 
   it("does not use a different metric or period as evidence for a statistic market", () => {
