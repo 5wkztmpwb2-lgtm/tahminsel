@@ -165,6 +165,24 @@ describe("central decision engine", () => {
     expect(result.rejected).toHaveLength(0);
   });
 
+  it("rejects a specialist output that omits one of its own meaning-verified selections", () => {
+    const multiSelectionInput: SharedExpertBotInput = {
+      ...input,
+      selections: [
+        ...input.selections,
+        { marketId: "match-result", selectionId: "X", marketLabelTr: "Maç Sonucu",
+          selectionLabelTr: "Beraberlik", semanticVersion: "1", period: "match" },
+      ],
+    };
+    const result = runCentralDecisionEngine(multiSelectionInput, [
+      output("goals-and-result", "match-result", "1"),
+    ]);
+    expect(result.candidates).toHaveLength(0);
+    expect(result.rejected).toContainEqual({
+      botId: "goals-and-result", reason: "missing_owned_selection_forecasts",
+    });
+  });
+
   it("rejects a bot output that tries to price another bot's market", () => {
     const result = runCentralDecisionEngine(input, [
       output("goals-and-result", "player-goals", "p1"),
