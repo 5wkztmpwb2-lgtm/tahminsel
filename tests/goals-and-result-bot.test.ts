@@ -245,15 +245,15 @@ describe("goals and result bot", () => {
     };
     issueTestSelections([selection]);
     const firstHalfGoal = {
-      ...baseInput.observations[0]!, metric: "team_goals_scored",
+      ...baseInput.observations[0]!, observationId: "obs-first-half-goal", metric: "team_goals_scored",
       metricDefinitionId: "team-goals-first-half-v1", period: "first_half" as const,
       evidenceId: "first-half-goal",
     };
     const fullTimeGoal = {
-      ...baseInput.observations[0]!, evidenceId: "full-time-goal",
+      ...baseInput.observations[0]!, observationId: "obs-full-time-goal", evidenceId: "full-time-goal",
     };
     const irrelevantCorners = {
-      ...baseInput.observations[0]!, metric: "corners",
+      ...baseInput.observations[0]!, observationId: "obs-irrelevant-corners", metric: "corners",
       metricDefinitionId: "corners-v1", evidenceId: "corners-evidence",
     };
     const predict = vi.fn((context: GoalResultModelContext) => {
