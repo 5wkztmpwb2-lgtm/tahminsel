@@ -2,6 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { readJson: readStoredJson } = require("./performance-storage.js");
+const { PROVIDERS } = require("./provider-registry.js");
 
 const ROOT = path.join(process.cwd(), "data");
 const LABELS = {
@@ -91,10 +92,12 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   });
 
   const providerStatuses = data.providerHealth?.providers;
-  const expectedProviders = ["nesine","bsd","iddaa","bilyoner","oley","misli"];
+  const expectedProviders = ["nesine","bsd"];
   const recordedProviderKeys = new Set();
   if (providerStatuses && typeof providerStatuses === "object") {
     for (const [key, provider] of Object.entries(providerStatuses)) {
+      if (key !== "bsd" && !PROVIDERS[key]?.enabled) continue;
+      if (key !== "bsd" && PROVIDERS[key]?.role !== "bookmaker_markets_odds") continue;
       recordedProviderKeys.add(key);
       const status = provider?.status === "success" ? "success" :
         provider?.status === "warning" ? "warning" : "unknown";
