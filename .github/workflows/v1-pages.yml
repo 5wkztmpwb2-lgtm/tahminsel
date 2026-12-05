@@ -1,0 +1,36 @@
+name: Tahminsel V1 - GitHub Pages yayınlama
+
+on:
+  push:
+    branches: [v1-revival]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tahminsel-v1-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: V1 kodunu indir
+        uses: actions/checkout@v4
+        with:
+          ref: v1-revival
+      - name: GitHub Pages ayarlarını yapılandır
+        uses: actions/configure-pages@v5
+      - name: Uygulamayı yayın paketi yap
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Tahminsel V1 uygulamasını yayınla
+        id: deployment
+        uses: actions/deploy-pages@v4
