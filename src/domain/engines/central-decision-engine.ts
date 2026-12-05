@@ -106,6 +106,17 @@ export function runCentralDecisionEngine(
       rejected.push({ botId: output.botId, reason: validation.errors.join(",") });
       continue;
     }
+    const forecastKeys = new Set(
+      output.forecasts.map((forecast) => `${forecast.marketId}::${forecast.selectionId}`),
+    );
+    const missingOwnedSelection = input.selections.some((selection) =>
+      OWNED_MARKETS[output.botId].has(selection.marketId) &&
+      !forecastKeys.has(`${selection.marketId}::${selection.selectionId}`),
+    );
+    if (missingOwnedSelection) {
+      rejected.push({ botId: output.botId, reason: "missing_owned_selection_forecasts" });
+      continue;
+    }
     if (output.status === "blocked") {
       warnings.push(`${output.botId}:no_usable_forecasts`);
       continue;
