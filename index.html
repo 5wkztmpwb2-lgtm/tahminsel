@@ -3334,6 +3334,29 @@ async function loadData() {
     if (!response.ok) throw new Error("Veri dosyası HTTP " + response.status);
 
     const data = await response.json();
+    let liveOverlay = [];
+    try {
+      const liveResponse = await fetch("data/mackolik-live.json", { cache: "no-cache" });
+      if (liveResponse.ok) {
+        const liveData = await liveResponse.json();
+        liveOverlay = Array.isArray(liveData.matches) ? liveData.matches : [];
+      }
+    } catch (liveError) {
+      console.warn("Maçkolik canlı skor katmanı yüklenemedi; fikstür verisi korunuyor.", liveError);
+    }
+    const liveByMatchId = new Map(liveOverlay.map(item => [String(item.matchId || ""), item]));
+    const matchesWithLiveScores = (Array.isArray(data.matches) ? data.matches : []).map(match => {
+      const live = liveByMatchId.get(String(match.id || ""));
+      if (!live || live.status !== "LIVE") return match;
+      return {
+        ...match,
+        status: "LIVE",
+        homeScore: live.homeScore,
+        awayScore: live.awayScore,
+        liveProvider: "Maçkolik",
+        liveUpdatedAt: live.checkedAt || null
+      };
+    });
     // Kupon, performans ve arşiv verileri yalnızca ilgili sekme/ekran açıldığında yüklenir.
 
     // Arşiv ana ekranda indirilmez; Veri Havuzu veya maç ayrıntısında gecikmeli yüklenir.
@@ -3342,7 +3365,7 @@ async function loadData() {
 
     database = {
       ...data,
-      matches: Array.isArray(data.matches) ? data.matches : [],
+      matches: matchesWithLiveScores,
       history: [],
       stats_history: {}
     };
