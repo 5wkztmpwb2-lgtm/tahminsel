@@ -1,5 +1,6 @@
 name: Tahminsel V2 quality gate
 # Re-run quality gate after player market catalog validation fix.
+# Validate expanded player-special and player-combo market catalog.
 on:
   push:
     branches: ["v2-clean-start"]
