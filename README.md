@@ -3,7 +3,7 @@
 ## Veri ve oran kaynağı
 
 - Fikstür, başlama saati ve maç durumu için BSD kanonik kaynaktır.
-- Bahis pazarları ve oranlarda Nesine birincil kaynaktır; Bilyoner ve iddaa.com doğrulanmış destekleyici kaynaklardır. Oley ve Misli, doğrulanmış ve izinli toplayıcıları tamamlanana kadar devre dışıdır.
+- Bahis pazarları ve oranlarda yalnızca Nesine kullanılır. Bilyoner, Misli, Oley ve iddaa.com devre dışıdır; yeni bahis oranı çekimi yapmaz.
 - Kaynaklar birbirine karıştırılmaz; her bahis seçeneği ve oran kendi sağlayıcı kimliğiyle saklanır. BSD odds gözlemleri bookmaker fiyatlarının yerine geçmez.
 - Fikstürler 30 günlük ufukta tutulur. Oranlar sağlayıcıda yayımlandığında, özellikle maç başlangıcına yakın 72 saatlik pencerede otomatik güncellenir.
 - Sağlayıcının henüz oran yayımlamadığı maçlar eksik veri olarak işaretlenir; tahmin motoru bunlara sahte oran atamaz.
@@ -38,7 +38,7 @@ Ayrıntılı sahiplik, eşleştirme, çakışma çözümü ve yayın güvenliği
 
 ## Bahis anlamlandırma ve sağlayıcı eşleştirme
 
-Tahminsel, Nesine, İddaa, Bilyoner, Oley ve Misli kaynaklarından gelen pazar adlarını doğrudan tahmin seçeneği olarak kabul etmez. Önce \`scripts/bet-market-rules.js\` içindeki ortak pazar sözlüğüne göre pazarın anlamını ve seçim biçimini doğrular.
+Tahminsel, Nesine kaynağından gelen pazar adlarını doğrudan tahmin seçeneği olarak kabul etmez. Önce \`scripts/bet-market-rules.js\` içindeki ortak pazar sözlüğüne göre pazarın anlamını ve seçim biçimini doğrular.
 
 - İY/MS, ilk yarı sonucu ve maç sonucu sırasıyla değerlendirilir; dokuz sonuç (1/1, 1/X, 1/2, X/1, X/X, X/2, 2/1, 2/X, 2/2) ayrı ayrı tutulur.
 - İlk yarı sonucu + KG, ilk yarı sonucu (1/X/2) ile ilk yarı KG Var/Yok seçimini birlikte taşır.
