@@ -260,18 +260,8 @@ function fallbackMarketName(marketId) {
     "603": "Ev Sahibi Gol",
     "604": "Deplasman Gol",
     "717": "İlk Yarı Doğru Skor",
-    "792": "Oyuncu Bahisleri",
-    "794": "Oyuncu Bahisleri",
-    "797": "Oyuncu Bahisleri",
-    "798": "Oyuncu Bahisleri",
-    "799": "Oyuncu Bahisleri",
     "830": "Maç Özel Bahisleri",
-    "855": "Oyuncu Bahisleri",
-    "858": "Oyuncu Bahisleri",
-    "859": "Oyuncu Bahisleri",
-    "890": "Oyuncu Bahisleri",
     "937": "Kombine İstatistik Bahisleri",
-    "942": "Oyuncu Bahisleri"
   };
   return names[id] || null;
 }
