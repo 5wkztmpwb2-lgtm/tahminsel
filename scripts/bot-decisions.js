@@ -55,7 +55,7 @@
     const text = normalize([
       market?.key, market?.name, market?.category, market?.description
     ].filter(Boolean).join(" "));
-    return /\\b(player|players|scorer|scorers|assist|assists|oyuncu|golcu|asist)\\b/.test(text);
+    return /\b(player|players|scorer|scorers|assist|assists|oyuncu|golcu|asist)\b/.test(text);
   }
 
   function numberIn(value) {
