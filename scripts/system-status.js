@@ -198,10 +198,7 @@ async function main() {
   const target = path.join(ROOT, "system-status.json");
   let previous = {};
   try { previous = JSON.parse(fs.readFileSync(target, "utf8")); } catch {}
-  if (previous.signature === next.signature) {
-    console.log("Sistem durumunda değişiklik yok; gereksiz commit oluşturulmadı.");
-    return;
-  }
+  // Her beş dakikalık kontrol çevriminde güncelleme zamanını görünür kıl.
   fs.writeFileSync(target, JSON.stringify(next, null, 2) + "\n");
   console.log("Sistem durum kaydı güncellendi:", JSON.stringify({
     overallStatus: next.overallStatus,
