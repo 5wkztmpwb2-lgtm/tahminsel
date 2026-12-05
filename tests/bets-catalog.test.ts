@@ -165,6 +165,13 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
  });
+ it("verifies first-goal team options, timing and own-goal attribution",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-goal-team")!;
+  expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage"});
+  expect(market.selections.map(x=>x.id)).toEqual(["1","none","2"]);
+  expect(market.evidence?.some(e=>e.sourceUrl.endsWith("ilk-golu-kim-atar-235"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+ });
  it("verifies red-card yes/no and its regulation-time scope from iddaa",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="red-card-occurs")!;
   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage"});
