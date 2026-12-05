@@ -197,3 +197,20 @@ Sources:
 - BSD odds endpoint documentation and consensus example: https://sports.bzzoiro.com/docs/football/events/
 - BSD conventions and Football Unlimited entitlement: https://sports.bzzoiro.com/docs/conventions/
 - BSD current plan comparison: https://sports.bzzoiro.com/pricing/
+
+
+## Additional Turkish-market data-source lead — Zporsdata (2026-12-05)
+
+A public repository maintained by Zporsdata describes source-labelled product feeds for **Iddaa, Bwin, Bet3000, Hititbet and Betradar**, with pre-match/live fixtures, 100+ odds markets (source-dependent), match details and a market-selection result-checking feature. Its README also explicitly says that source feeds are exposed through a **standardized common data template**, with source-dependent fields added or omitted. Access to the API key and detailed API documentation is activated through a product/demo order.
+
+Assessment:
+- This is a relevant Turkish-market lead because it explicitly lists an Iddaa source product and offers a demo workflow.
+- It does **not** list Nesine, Bilyoner, Oley or Misli in the public source list checked.
+- A source product named “Iddaa” does not yet prove that the payload preserves Iddaa's original market/selection IDs and labels. The common normalized schema may translate those labels.
+- The advertised “100+ markets” and market result-checking feature are not proof of coverage for Tahminsel's exact nine-way HT/FT, first-half result + BTTS, corners/cards/stat markets, or of bookmaker settlement authority.
+- No credentials, package purchase, API request or integration has been made.
+
+Decision: add Zporsdata as an **Iddaa demo/sample-payload candidate only**. Before any adapter is written, obtain a demo payload for one Turkish fixture and ask the vendor to identify, field by field, which values are original upstream Iddaa IDs/names and which are normalized. Require raw market/selection IDs, exact Turkish source labels, bookmaker identity, event identity, timestamps, market period/line/state, and permission to store/display the data. Also request explicit samples for all nine HT/FT outcomes and the six first-half-result-plus-BTTS outcomes. If the provider only supplies normalized names without original source identity, keep it quarantined just like BSD consensus odds.
+
+Source:
+- Zporsdata public API repository README: https://github.com/zporsdata/SportsDataFeedAPI — lists the named source products, common normalized template, market/data scope and demo/key activation process.
