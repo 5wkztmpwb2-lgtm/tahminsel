@@ -56,6 +56,19 @@ for (const [row, expectedName, expectedKey] of expandedCases) {
   assert.equal(normalized.key, expectedKey);
 }
 
+const encodedGoalLines = [
+  ["over_under_05", 0.5],
+  ["over_under_15", 1.5],
+  ["over_under_25", 2.5],
+  ["over_under_35", 3.5],
+  ["over_under_105", 10.5]
+];
+for (const [market, expectedLine] of encodedGoalLines) {
+  const normalized = normalizeMarket({ market, outcome: "Over", price: 1.9 }, match);
+  assert.equal(normalized.point, expectedLine,
+    "BSD kodlanmış gol çizgisi doğru ondalık değere çevrilmeli: " + market);
+}
+
 // Every parser key must resolve to a semantic rule, except deliberately unsupported
 // markets whose names are preserved but must not be guessed by the prediction engine.
 for (const [row, , expectedKey] of expandedCases) {
