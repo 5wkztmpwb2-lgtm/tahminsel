@@ -41,62 +41,23 @@ jobs:
             return body;
           }
 
-          const allLeagues = [];
-          let offset = 0;
-          const pageSize = 200;
-          let reportedCount = null;
-          for (let page = 0; page < 10; page += 1) {
-            const payload = await get(`leagues/?limit=${pageSize}&offset=${offset}`);
-            if (!payload || !Number.isSafeInteger(payload.count) || !Array.isArray(payload.results)) {
-              throw new Error("Unexpected BSD league catalogue response shape.");
-            }
-            reportedCount = payload.count;
-            allLeagues.push(...payload.results);
-            if (payload.results.length < pageSize || allLeagues.length >= reportedCount) break;
-            offset += payload.results.length;
-            await new Promise((resolve) => setTimeout(resolve, 350));
-          }
-
-          const leagues = allLeagues.map((item) => ({
-            id: Number(item.id),
-            name: typeof item.name === "string" ? item.name : null,
-            country: typeof item.country === "string" ? item.country : null
-          })).filter((item) => Number.isSafeInteger(item.id) && item.id > 0);
-
-          if (!leagues.length) throw new Error("BSD returned no valid league IDs.");
-
-          // First pass is quota-bounded: discover the six requested top-tier competitions,
-          // then inspect only their season metadata. Other divisions follow after this report.
-          const priorityTargets = [
-            { label: "Türkiye", countries: ["turkey", "türkiye"], pattern: /super\s*lig/i },
-            { label: "England", countries: ["england"], pattern: /^premier\s*league$/i },
-            { label: "Spain", countries: ["spain"], pattern: /la\s*liga/i },
-            { label: "Germany", countries: ["germany"], pattern: /^bundesliga$/i },
-            { label: "Italy", countries: ["italy"], pattern: /serie\s*a/i },
-            { label: "France", countries: ["france"], pattern: /ligue\s*1/i }
+          // Strict quota policy: inspect only Nesine-relevant top-tier leagues.
+          // IDs were verified from the BSD catalogue; never enumerate other leagues here.
+          const leagues = [
+            { id: 11, country: "Turkey", name: "Trendyol Super Lig", label: "Türkiye Süper Lig" },
+            { id: 1, country: "England", name: "Premier League", label: "İngiltere Premier League" },
+            { id: 3, country: "Spain", name: "La Liga", label: "İspanya La Liga" },
+            { id: 5, country: "Germany", name: "Bundesliga", label: "Almanya Bundesliga" },
+            { id: 4, country: "Italy", name: "Serie A", label: "İtalya Serie A" },
+            { id: 6, country: "France", name: "Ligue 1", label: "Fransa Ligue 1" }
           ];
-          const normalizeCountry = (value) => String(value ?? "")
-            .toLocaleLowerCase("en")
-            .normalize("NFD")
-            .replace(/\p{Diacritic}/gu, "");
-          const prioritySelections = priorityTargets.map((target) => ({
-            target,
-            league: leagues.find((league) =>
-              target.countries.includes(normalizeCountry(league.country)) &&
-              target.pattern.test(league.name ?? "")
-            ) ?? null
-          }));
-          const priorityLeagues = prioritySelections
-            .filter((selection) => selection.league !== null)
-            .map((selection) => selection.league);
-          const missingPriorityLeagues = prioritySelections
-            .filter((selection) => selection.league === null)
-            .map((selection) => selection.target.label);
+          const priorityLeagues = leagues;
+          const missingPriorityLeagues = [];
+          const priorityLeagueIds = new Set(leagues.map((league) => league.id));
 
-          const priorityLeagueIds = new Set(priorityLeagues.map((league) => league.id));
           const seasonResults = [];
           let quotaExhausted = false;
-          // Check all 110 catalogue leagues, but stop immediately on provider quota exhaustion.
+          // Only the six explicitly approved leagues are queried.
           for (const league of leagues) {
             try {
               await new Promise((resolve) => setTimeout(resolve, 400));
@@ -153,10 +114,8 @@ jobs:
 
           const summary = {
             source: "BSD Football API v2",
-            league_count_reported: reportedCount,
-            league_records_received: allLeagues.length,
-            valid_league_count: leagues.length,
-            league_pages_read: Math.ceil(allLeagues.length / pageSize) || 1,
+            scope: "six Nesine-relevant top-tier leagues only",
+            league_count_requested: leagues.length,
             season_endpoints_checked: seasonResults.length,
             quota_exhausted: quotaExhausted,
             successful_league_season_responses: seasonResults.filter((x) => x.status === "ok").length,
@@ -165,17 +124,12 @@ jobs:
             total_season_records: seasonResults.reduce((sum, x) => sum + x.seasons.length, 0),
             leagues: seasonResults
           };
-
           await writeFile("bsd-catalog-discovery.json", JSON.stringify(summary, null, 2));
           const lines = [
             "## BSD league and season discovery",
             "",
-            `- Leagues reported by API: **${reportedCount}**`,
-            `- League records received: **${allLeagues.length}**`,
-            `- Valid leagues discovered: **${leagues.length}**`,
-            `- Priority leagues selected: **${priorityLeagues.length}**`,
-            `- Priority leagues not found in catalogue: **${missingPriorityLeagues.join(", ") || "none"}**`,
-            `- Season endpoints checked: **${seasonResults.length} / ${leagues.length}**`,
+            "- Approved league scope: **6 top-tier leagues only**",
+            `- Season endpoints checked: **${seasonResults.length} / 6**`,
             `- Provider quota exhausted: **${quotaExhausted ? "yes — stopped safely" : "no"}**`,
             `- Successful season responses: **${summary.successful_league_season_responses}**`,
             `- No season data (404): **${summary.leagues_without_season_data}**`,
@@ -186,8 +140,8 @@ jobs:
             "|---:|---|---|---|---:|",
             ...seasonResults.map((x) => `| ${x.id} | ${x.country ?? "—"} | ${x.name ?? "—"} | ${x.status} | ${x.seasons.length} |`),
             "",
-            "Priority top-tier leagues are tagged in the report; season metadata discovery covers every catalogue league unless the provider quota is exhausted.",
-            "This is catalogue discovery only; historical match data has not been downloaded.",
+            "Only the six approved top-tier leagues are queried. No other league or country season endpoint is called.",
+            "This is season metadata discovery only; historical match data has not been downloaded.",
             "Credentials and raw response bodies are not printed."
           ];
           await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
