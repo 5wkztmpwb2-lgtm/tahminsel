@@ -17,6 +17,15 @@ describe("canonical betting vocabulary",()=>{
   expect(fullTime.labelTr).toContain("uzatma ve penaltılar hariç");
   expect(fullTime.evidence?.some(e=>e.sourceUrl.endsWith("/mac-skoru-274"))).toBe(true);
  });
+ it("limits event-time markets to regulation and stoppage while keeping intervals bulletin-driven",()=>{
+  for(const id of ["goal-time","corner-time","card-time"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.timeScope).toBe("regulation_90_plus_stoppage");
+   expect(market.selections).toEqual([]);
+   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
+  }
+ });
  it("keeps the complete market catalog structurally unambiguous and fail-closed",()=>{
   const issues=auditCanonicalMarketCatalog(INITIAL_MARKET_CATALOG);
   const critical=new Set(["duplicate_market_id","invalid_market_identity","invalid_selection_identity","duplicate_selection_id","invalid_selection_model","invalid_threshold_policy","dynamic_market_missing_threshold_policy","dynamic_market_missing_selection_templates","dynamic_market_has_static_selections","invalid_line_policy"]);
