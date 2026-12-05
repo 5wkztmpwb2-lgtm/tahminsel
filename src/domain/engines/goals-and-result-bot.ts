@@ -125,6 +125,7 @@ export function runGoalsAndResultBot(
     }
 
     const kickoffMs = Date.parse(input.match.kickoffAt);
+    const generatedAtMs = Date.parse(options.generatedAt);
     const eligibleObservations = input.observations.filter((observation) => {
       const observedAtMs = Date.parse(observation.observedAt);
       const goalMetric = observation.metric === "goals" ||
@@ -150,7 +151,9 @@ export function runGoalsAndResultBot(
         observation.value >= 0 &&
         Number.isFinite(observedAtMs) &&
         Number.isFinite(kickoffMs) &&
+        Number.isFinite(generatedAtMs) &&
         observedAtMs < kickoffMs &&
+        observedAtMs <= generatedAtMs &&
         observation.sourceId.trim().length > 0 &&
         observation.evidenceId.trim().length > 0 &&
         observation.metricDefinitionId.trim().length > 0;
