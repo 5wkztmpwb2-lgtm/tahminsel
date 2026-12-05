@@ -13,7 +13,7 @@ function observations(): ExpertDataObservation[] {
         teamSide: side,
         metricDefinitionId: "bsd-corner-kicks-count-v2",
         metric: "corners", value: side === "home" ? 6 : 4,
-        unit: "count", period: "full_time", authority: "secondary",
+        unit: "count", period: "full_time", authority: "primary_provider",
         completeness: "complete", sourceId: "bsd-archive",
         evidenceId: `bsd:${match}:corners:${side}`,
         observedAt: `2026-11-${String(match + 1).padStart(2, "0")}T12:00:00Z`,
@@ -30,14 +30,14 @@ const selection: MeaningVerifiedSelection = {
 };
 
 describe("BSD archive statistics diagnostic preview", () => {
-  it("interprets ten paired historical BSD matches without promoting secondary evidence", () => {
+  it("interprets ten paired historical BSD matches with primary BSD source authority and experimental calibration", () => {
     const result = previewBsdArchiveStatistics({
       matchId: "upcoming", homeTeamId: "new-home", awayTeamId: "new-away",
     }, [selection], observations());
     expect(result).toHaveLength(1);
     expect(result[0]).toMatchObject({
       status: "interpreted", probability: 1, sampleSize: 10,
-      authority: "secondary", calibrationStatus: "experimental",
+      authority: "primary_provider", calibrationStatus: "experimental",
       sourceId: "bsd-archive",
     });
     expect(result[0]!.evidenceIds).toHaveLength(20);
