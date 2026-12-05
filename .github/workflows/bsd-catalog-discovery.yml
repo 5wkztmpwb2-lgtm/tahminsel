@@ -71,7 +71,7 @@ jobs:
             { label: "Türkiye", countries: ["turkey", "türkiye"], pattern: /super\s*lig/i },
             { label: "England", countries: ["england"], pattern: /^premier\s*league$/i },
             { label: "Spain", countries: ["spain"], pattern: /la\s*liga/i },
-            { label: "Germany", countries: ["germany"], pattern: /bundesliga/i },
+            { label: "Germany", countries: ["germany"], pattern: /^bundesliga$/i },
             { label: "Italy", countries: ["italy"], pattern: /serie\s*a/i },
             { label: "France", countries: ["france"], pattern: /ligue\s*1/i }
           ];
