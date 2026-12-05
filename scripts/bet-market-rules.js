@@ -390,6 +390,8 @@
   function canonicalPeriod(value){
     const period=normalize(value);
     if(!period)return null;
+    // Combined half-time/full-time markets span both periods; audit them as full-match markets.
+    if(/^(iy\s*\/\s*ms|1y\s*\/\s*ms|ht\s*\/\s*ft|half time\s*\/\s*full time|ilk yari\s*\/\s*mac sonucu)$/.test(period))return "MS";
     if(/^(iy|1y|1 yari|ilk yari|first half|1st half|1h|h1|ht|half time|half 1)$/.test(period))return "IY";
     if(/^(2y|2 yari|ikinci yari|second half|2nd half|2h|h2|half 2)$/.test(period))return "2Y";
     if(/^(ms|mac sonu|mac sonu normal sure|full time|fulltime|ft|ft90|match)$/.test(period))return "MS";
@@ -409,7 +411,7 @@
     if(!canonical)return null;
     const period=expectedPeriod(rule)||canonicalPeriod(market.period ?? market.periodName ?? market.period_name);
     const rawLine=market.point ?? market.line;
-    const line=rawLine===null||rawLine===undefined||rawLine===""?null:Number(rawLine);
+    const line=rawLine===null||rawLine===undefined||rawLine===""?null:Number(String(rawLine).replace(",", "."));
     if(rule.type==="combo")return {period:"MS",firstHalfResult:canonical[0],fullTimeResult:canonical[1]};
     if(rule.type==="firstHalfCombo"){
       const [result,btts]=canonical.split("_");
@@ -453,7 +455,7 @@
       const canonicalSuppliedPeriod=canonicalPeriod(suppliedPeriod);
       const requiredPeriod=expectedPeriod(rule);
       const rawLine=market?.point ?? market?.line ?? market?.handicap ?? null;
-      const parsedLine=rawLine===null||rawLine===undefined||rawLine===""?null:Number(rawLine);
+      const parsedLine=rawLine===null||rawLine===undefined||rawLine===""?null:Number(String(rawLine).replace(",", "."));
       const lineRequired=Boolean(rule&&(rule.type==="total"||rule.type==="playerTotal"));
       const missingLine=lineRequired&&!Number.isFinite(parsedLine);
       const goalLineKeys=new Set(["totals","totals_h1","totals_h2","alternate_totals","alternate_totals_h1","alternate_totals_h2","home_team_total_goals","away_team_total_goals","first_half_home_total_goals","first_half_away_total_goals"]);
