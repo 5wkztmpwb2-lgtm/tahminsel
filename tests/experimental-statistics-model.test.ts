@@ -8,8 +8,8 @@ function makeObservations(): ExpertDataObservation[] {
   for (let i = 0; i < 10; i += 1) {
     for (const [side, value] of [["home", 5 + (i % 2)], ["away", 4]] as const) {
       rows.push({
-        observationId: `obs-${i}-${side}`, matchId: `past-${i}`,
-        subjectId: side === "home" ? "historical-home" : "historical-away",
+        observationId: `obs-${i}-${side}`, matchId: `${side}-past-${i}`,
+        subjectId: side,
         teamSide: side, metricDefinitionId: "bsd-corners-v2", metric: "corners",
         value, unit: "count", period: "full_time", authority: "official",
         completeness: "complete", sourceId: "verified-source",
@@ -26,16 +26,16 @@ describe("experimental historical statistics model", () => {
     const model: ObservationBotModel = createExperimentalStatisticsModel();
     expect(model.calibrationStatus).toBe("experimental");
     const result = model.predict({
-      match: { matchId: "upcoming", homeTeamId: "home", awayTeamId: "away" } as never,
+      match: { matchId: "upcoming", homeTeamId: "home", awayTeamId: "away", kickoffAt: "2026-12-10T18:00:00Z" } as never,
       selection: { marketId: "total-corners-over-under", selectionId: "over:8.5" } as never,
       observations: makeObservations(),
     });
     expect(result?.probability).toBe(1);
     expect(result?.evidenceIds).toHaveLength(20);
-    expect(result?.rationaleCodes).toContain("sample_size_10");
+    expect(result?.rationaleCodes).toContain("sample_size_100");
   });
 
-  it("refuses fewer than ten paired matches and malformed quarter lines", () => {
+  it("refuses fewer than ten samples per team and malformed quarter lines", () => {
     const model = createExperimentalStatisticsModel();
     const context = {
       match: { matchId: "upcoming", homeTeamId: "home", awayTeamId: "away" } as never,
