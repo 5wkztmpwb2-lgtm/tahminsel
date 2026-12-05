@@ -137,6 +137,9 @@ export function validateExpertBotOutput(
   if (output.matchId !== input.match.matchId) {
     errors.push("match_identity_mismatch");
   }
+  if (!["complete", "partial", "blocked"].includes(output.status)) {
+    errors.push("invalid_bot_status");
+  }
   if (!Number.isFinite(Date.parse(output.generatedAt))) {
     errors.push("invalid_generated_at");
   }
@@ -207,6 +210,13 @@ export function validateExpertBotOutput(
   const seen = new Set<string>();
 
   for (const forecast of output.forecasts) {
+    if (!["priced", "insufficient_data", "blocked"].includes(forecast.status)) {
+      errors.push("invalid_forecast_status");
+    }
+    if (forecast.confidence !== undefined &&
+        !["low", "medium", "high"].includes(forecast.confidence)) {
+      errors.push("invalid_confidence");
+    }
     const key = `${forecast.marketId}::${forecast.selectionId}`;
     if (!allowedSelections.has(key)) errors.push("selection_not_meaning_verified");
     if (seen.has(key)) errors.push("duplicate_forecast");
@@ -253,6 +263,9 @@ export function validateExpertBotOutput(
     }
   }
 
+  if (output.status === "complete" && output.forecasts.length === 0) {
+    errors.push("complete_output_without_forecasts");
+  }
   if (output.status === "complete" &&
       output.forecasts.some((forecast) => forecast.status !== "priced")) {
     errors.push("complete_output_contains_unpriced_forecast");
