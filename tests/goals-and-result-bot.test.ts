@@ -135,6 +135,23 @@ describe("goals and result bot", () => {
     )).toBe(true);
   });
 
+  it("accepts complete, provenance-backed BSD primary-provider history", () => {
+    const predict = vi.fn(() => ({
+      probability: 0.54, confidence: "medium" as const,
+      rationaleCodes: ["bsd_history"], evidenceIds: ["evidence-1"],
+    }));
+    const result = runGoalsAndResultBot({
+      ...baseInput,
+      observations: baseInput.observations.map(item => ({ ...item, authority: "primary_provider" as const, sourceId: "bsd-archive" })),
+      sources: [{ sourceId: "bsd-archive", status: "available", checkedAt: "2026-12-04T11:00:00.000Z" }],
+    }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: { ...model, predict },
+    });
+    expect(predict).toHaveBeenCalledTimes(2);
+    expect(result.forecasts.every(item => item.status === "priced")).toBe(true);
+  });
+
   it("does not pass secondary or incomplete observations into the model", () => {
     const predict = vi.fn(() => ({
       probability: 0.5,
