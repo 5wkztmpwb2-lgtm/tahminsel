@@ -33,7 +33,7 @@ function readCount(root: unknown, path: string): number | null {
 }
 
 function matchDate(event: JsonObject): string | null {
-  for (const key of ["kickoff_at", "start_at", "start_time", "start_datetime", "date_time", "date", "scheduled_at"]) {
+  for (const key of ["event_date", "kickoff_at", "start_at", "start_time", "start_datetime", "date_time", "date", "scheduled_at"]) {
     const value = event[key];
     if (typeof value === "string" && Number.isFinite(Date.parse(value))) {
       return new Date(value).toISOString();
