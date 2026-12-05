@@ -83,6 +83,28 @@ describe("statistics and player specialist bots", () => {
     expect(predict).toHaveBeenCalledTimes(2);
   });
 
+  it("excludes observations recorded after generation even when they precede kickoff", () => {
+    const predict = vi.fn(({ observations }) => ({
+      probability: 0.58, confidence: "medium" as const,
+      rationaleCodes: ["verified_history"], evidenceIds: [observations[0]!.evidenceId],
+    }));
+    const afterGeneration = {
+      ...base.observations[0]!,
+      matchId: "later-but-before-kickoff",
+      evidenceId: "after-generation-evidence",
+      observedAt: "2026-12-04T12:30:00Z",
+    };
+    runMatchStatisticsBot({
+      ...base,
+      observations: [...base.observations, afterGeneration],
+    }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, predict },
+    });
+    expect(predict).toHaveBeenCalledTimes(1);
+    expect(predict.mock.calls[0]?.[0].observations.map(item => item.evidenceId)).toEqual(["team-evidence"]);
+  });
+
   it("does not use a different metric or period as evidence for a statistic market", () => {
     const predict = vi.fn(model.predict);
     const result = runMatchStatisticsBot({
