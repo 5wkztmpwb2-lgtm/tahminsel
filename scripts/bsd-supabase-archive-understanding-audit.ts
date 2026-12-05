@@ -106,10 +106,53 @@ try {
     leagues.set(leagueId, withStats);
   }
 
+  const checkpointResult = await pool.query(
+    `SELECT c.league_id,
+       COUNT(*)::int AS season_count,
+       COALESCE(SUM(c.expected_finished_count), 0)::bigint AS expected_finished_matches,
+       COALESCE(SUM(c.next_offset), 0)::bigint AS checkpoint_archived_matches,
+       COUNT(*) FILTER (WHERE c.status = 'complete')::int AS completed_seasons,
+       COUNT(*) FILTER (WHERE c.status = 'pending')::int AS pending_seasons,
+       COALESCE(SUM(e.archived_count), 0)::bigint AS stored_event_rows
+     FROM bsd_archive_checkpoints c
+     LEFT JOIN (
+       SELECT league_id, season_id, COUNT(*)::bigint AS archived_count
+       FROM bsd_archive_events
+       WHERE source_id = 'bsd'
+       GROUP BY league_id, season_id
+     ) e ON e.league_id = c.league_id AND e.season_id = c.season_id
+     WHERE c.source_id = 'bsd'
+       AND c.league_id = ANY(ARRAY[11,1,3,5,4,6,14,10,84,55]::bigint[])
+     GROUP BY c.league_id
+     ORDER BY c.league_id`
+  );
+  const backfillByLeague = (checkpointResult.rows as Array<Record<string, number | string>>).map(row => ({
+    leagueId: Number(row.league_id),
+    seasonCount: Number(row.season_count),
+    expectedFinishedMatches: Number(row.expected_finished_matches),
+    checkpointArchivedMatches: Number(row.checkpoint_archived_matches),
+    completedSeasons: Number(row.completed_seasons),
+    pendingSeasons: Number(row.pending_seasons),
+    storedEventRows: Number(row.stored_event_rows)
+  }));
+  const backfillTotals = backfillByLeague.reduce((sum, row) => ({
+    seasonCount: sum.seasonCount + row.seasonCount,
+    expectedFinishedMatches: sum.expectedFinishedMatches + row.expectedFinishedMatches,
+    checkpointArchivedMatches: sum.checkpointArchivedMatches + row.checkpointArchivedMatches,
+    completedSeasons: sum.completedSeasons + row.completedSeasons,
+    pendingSeasons: sum.pendingSeasons + row.pendingSeasons,
+    storedEventRows: sum.storedEventRows + row.storedEventRows
+  }), {
+    seasonCount: 0, expectedFinishedMatches: 0, checkpointArchivedMatches: 0,
+    completedSeasons: 0, pendingSeasons: 0, storedEventRows: 0
+  });
+
   console.log(JSON.stringify({
     status: "success",
     mode: "read-only-archive-understanding-audit",
     totalFinishedArchiveRows,
+    backfillCheckpointTotals: backfillTotals,
+    backfillCheckpointByLeague: backfillByLeague,
     finishedMatchesWithStats: totalFinishedWithStats,
     finishedMatchStatsCoveragePercent: totalFinishedArchiveRows === 0 ? 0 :
       Number((totalFinishedWithStats / totalFinishedArchiveRows * 100).toFixed(2)),
