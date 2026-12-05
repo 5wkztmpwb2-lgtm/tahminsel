@@ -16,12 +16,12 @@
   "awayScore": 3,
   "winner": "draw",
   "markets": [],
-  "completedAt": "2026-12-05T20:06:36.793Z",
-  "archivedAt": "2026-12-05T20:06:36.793Z",
+  "completedAt": "2026-12-05T20:36:58.136Z",
+  "archivedAt": "2026-12-05T20:36:58.136Z",
   "archived": true,
   "statistics": {
     "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-12-05T20:06:39.217Z",
+    "fetchedAt": "2026-12-05T20:37:00.392Z",
     "available": true,
     "teamStatistics": [
       {
@@ -301,11 +301,11 @@
           {
             "name": "yellowCards",
             "abbreviation": null,
-            "displayValue": "1",
+            "displayValue": "2",
             "value": null,
             "raw": {
               "name": "yellowCards",
-              "displayValue": "1",
+              "displayValue": "2",
               "label": "Yellow Cards"
             }
           },
@@ -2280,7 +2280,7 @@
           },
           {
             "name": "yellowCards",
-            "value": 0
+            "value": 1
           },
           {
             "name": "goalsConceded",
@@ -3531,13 +3531,27 @@
         "clock": "90'+4'",
         "period": 2,
         "text": "Tomas Nemcik (Rosenborg) Yellow Card at 90'+4'"
+      },
+      {
+        "type": "yellow_card",
+        "rawType": "yellow-card",
+        "team": "Rosenborg",
+        "isHome": false,
+        "player": "Ole Selnaes",
+        "assist": null,
+        "playerIn": null,
+        "playerOut": null,
+        "minute": 96,
+        "clock": "90'+6'",
+        "period": 2,
+        "text": "Ole Selnaes (Rosenborg) Yellow Card at 90'+6'"
       }
     ],
     "playerDataStatus": "available",
     "statisticsStatus": "available"
   },
-  "firstSeenAt": "2026-12-05T20:06:36.793Z",
-  "lastUpdatedAt": "2026-12-05T20:06:39.221Z",
-  "lastStatisticsAttemptAt": "2026-12-05T20:06:39.217Z",
-  "lastPlayerStatisticsAttemptAt": "2026-12-05T20:06:39.217Z"
+  "firstSeenAt": "2026-12-05T20:36:58.136Z",
+  "lastUpdatedAt": "2026-12-05T20:37:00.511Z",
+  "lastStatisticsAttemptAt": "2026-12-05T20:37:00.392Z",
+  "lastPlayerStatisticsAttemptAt": "2026-12-05T20:37:00.392Z"
 }
