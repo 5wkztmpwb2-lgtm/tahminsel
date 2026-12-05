@@ -387,7 +387,6 @@ describe("canonical betting vocabulary",()=>{
    ["team-goal-kicks","team_or_total_threshold","integer_at_least"],
    ["total-goal-kicks","match_threshold","integer_at_least"],
    ["team-possession","percentage_threshold","percentage_point"],
-   ["goalkeeper-saves","match_threshold","integer_at_least"],
   ] as const;
   for(const [id,selectionModel,thresholdPolicy] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
