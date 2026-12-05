@@ -35,6 +35,7 @@ export class BettingMappingRegistry {
   const mapping=matching[0]!;
   const market=this.catalog.find(item=>item.id===mapping.marketId);
   if(!market)return {status:"unknown",reason:"Canonical market does not exist"};
+  if(market.family==="player")return {status:"unknown",reason:"Player betting markets are disabled; player performance is analysis-only"};
   if(market.linePolicy==="european_half" && line===undefined)return {status:"unknown",reason:"Dynamic European half-line value is required"};
   if(market.selectionModel!==undefined){
    const validThreshold=market.thresholdPolicy==="integer_at_least"
