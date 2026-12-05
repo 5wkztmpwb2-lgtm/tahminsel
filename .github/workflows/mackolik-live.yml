@@ -1,54 +1,42 @@
-name: Tahminsel Maçkolik Canlı Maç Güncelleme
-
+name: Tahminsel V1 - Maçkolik Canlı Ek Katmanı
 on:
   push:
-    branches: [main]
+    branches: [v1-revival]
     paths:
       - ".github/workflows/mackolik-live.yml"
       - "scripts/mackolik-live.js"
+      - "scripts/mackolik-fixtures.js"
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
-
 permissions:
   contents: write
-
 concurrency:
-  group: tahminsel-market-pipeline
+  group: tahminsel-v1-mackolik-live
   cancel-in-progress: false
-
 jobs:
   live:
     runs-on: ubuntu-latest
     steps:
-      - name: Depoyu indir
+      - name: V1 deposunu indir
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: v1-revival
       - name: Node.js kur
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Maçkolik canlı maçlarını ve skorlarını yenile
+      - name: Maçkolik canlı ek katmanını yenile
         run: node scripts/mackolik-live.js
-      - name: Yinelenen maç kimliklerini temizle
-        run: node scripts/dedupe-latest-matches.js
-      - name: İstemci için hafif maç ve lig bazlı geçmiş veri paketlerini üret
-        run: node scripts/build-client-data.js
-      - name: Canlı maç verilerini kaydet
+      - name: Yalnızca canlı ek katmanını kaydet
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/
+          git config user.email "41898282+actions@users.noreply.github.com"
+          git add data/mackolik-live.json
           if git diff --cached --quiet; then
-            echo "Maçkolik verisinde değişiklik yok."
+            echo "Canlı ek katmanında değişiklik yok."
             exit 0
           fi
-          git commit -m "Maçkolik canlı maç ve skor güncellemesi"
-          for attempt in 1 2 3 4 5; do
-            git pull --rebase origin main
-            if git push; then exit 0; fi
-            echo "Push çakışması; yeniden denenecek ($attempt/5)."
-            sleep $((attempt * 3))
-          done
-          exit 1
+          git commit -m "V1 Maçkolik canlı ek katmanı"
+          git pull --rebase origin v1-revival
+          git push origin HEAD:v1-revival
