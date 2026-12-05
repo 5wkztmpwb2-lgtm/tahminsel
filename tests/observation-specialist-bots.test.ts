@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   runMatchStatisticsBot,
-  runPlayerPerformanceBot,
   type ObservationBotModel,
 } from "../src/domain/engines/observation-specialist-bots.js";
 import type { ExpertDataObservation, SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
@@ -17,7 +16,6 @@ const base: SharedExpertBotInput = {
   selections: [
     { marketId: "total-corners-over-under", selectionId: "over:8.5",
       marketLabelTr: "Toplam korner", selectionLabelTr: "Üst 8.5", semanticVersion: "1", period: "match" },
-    { marketId: "player-goals", selectionId: "player-1", playerSubjectId: "player-1",
       marketLabelTr: "Oyuncu golü", selectionLabelTr: "Gol atar", semanticVersion: "1", period: "match" },
     { marketId: "match-result", selectionId: "1",
       marketLabelTr: "Maç sonucu", selectionLabelTr: "1", semanticVersion: "1", period: "match" },
@@ -27,28 +25,26 @@ const base: SharedExpertBotInput = {
       metricDefinitionId: "corners-v1", metric: "corners", value: 6, unit: "count",
       period: "full_time", authority: "official", completeness: "complete",
       sourceId: "official-stats", evidenceId: "team-evidence", observedAt: "2026-12-04T10:00:00Z" },
-    { observationId: "player-observation", matchId: "past-match", subjectId: "player-1",
       metricDefinitionId: "player-goals-v1", metric: "goals", value: 1, unit: "count",
       period: "full_time", authority: "official", completeness: "complete",
       sourceId: "official-player-feed", evidenceId: "player-evidence", observedAt: "2026-12-04T10:00:00Z" },
   ],
   sources: [
     { sourceId: "official-stats", status: "available", checkedAt: "2026-12-04T11:00:00Z" },
-    { sourceId: "official-player-feed", status: "available", checkedAt: "2026-12-04T11:00:00Z" },
   ],
 };
 
 const model: ObservationBotModel = {
   modelId: "test-observation-model", modelVersion: "1",
   calibrationStatus: "validated",
-  supportedMarketIds: ["total-corners-over-under", "player-goals"],
+  supportedMarketIds: ["total-corners-over-under"],
   predict: vi.fn(({ observations }) => ({
     probability: 0.58, confidence: "medium" as const,
     rationaleCodes: ["verified_history"], evidenceIds: [observations[0]!.evidenceId],
   })),
 };
 
-describe("statistics and player specialist bots", () => {
+describe("match statistics bot", () => {
   it("statistics bot only considers its own markets and team observations", () => {
     const result = runMatchStatisticsBot(base, { generatedAt: "2026-12-04T12:00:00Z", model });
     expect(result.botId).toBe("match-statistics");
@@ -214,26 +210,11 @@ describe("statistics and player specialist bots", () => {
     expect(result.forecasts[0]?.status).toBe("insufficient_data");
   });
 
-  it("player bot never prices player betting markets; it is analysis-only", () => {
-    const predict = vi.fn(model.predict);
-    const result = runPlayerPerformanceBot(base, {
-      generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict },
-    });
-    expect(result.botId).toBe("player-performance");
-    expect(result.forecasts).toHaveLength(0);
-    expect(result.status).toBe("blocked");
-    expect(predict).not.toHaveBeenCalled();
-    expect(result.warnings).toContain("player_performance_analysis_only");
-  });
-
   it("never invents a probability when no validated model is configured", () => {
     const stats = runMatchStatisticsBot(base, { generatedAt: "2026-12-04T12:00:00Z" });
-    const players = runPlayerPerformanceBot(base, { generatedAt: "2026-12-04T12:00:00Z" });
     expect(stats.forecasts.every((item) =>
       item.status === "insufficient_data" && item.probability === undefined,
     )).toBe(true);
-    expect(players.forecasts).toHaveLength(0);
-    expect(players.status).toBe("blocked");
   });
 
   it("blocks experimental models and evidence not present in accepted observations", () => {
@@ -247,34 +228,6 @@ describe("statistics and player specialist bots", () => {
       probability: 0.9, confidence: "high" as const,
       rationaleCodes: ["signal"], evidenceIds: ["not-in-input"],
     }));
-    const player = runPlayerPerformanceBot(base, {
-      generatedAt: "2026-12-04T12:00:00Z",
-      model: { ...model, predict },
-    });
-    expect(player.forecasts).toHaveLength(0);
-    expect(player.status).toBe("blocked");
-    expect(predict).not.toHaveBeenCalled();
   });
 
-  it("refuses player forecasts without an exact player identity", () => {
-    const selections = base.selections.map(({ playerSubjectId: _playerSubjectId, ...item }) => item);
-    const predict = vi.fn(model.predict);
-    const result = runPlayerPerformanceBot({ ...base, selections }, {
-      generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict },
-    });
-    expect(result.forecasts).toHaveLength(0);
-    expect(result.status).toBe("blocked");
-    expect(predict).not.toHaveBeenCalled();
-  });
-
-  it("keeps player betting blocked even when player observations are present", () => {
-    const predict = vi.fn(model.predict);
-    const result = runPlayerPerformanceBot(base, {
-      generatedAt: "2026-12-04T12:00:00Z",
-      model: { ...model, predict },
-    });
-    expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts).toHaveLength(0);
-    expect(result.status).toBe("blocked");
-  });
 });
