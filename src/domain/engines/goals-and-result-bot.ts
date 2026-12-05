@@ -1,4 +1,5 @@
 import {
+  isPredictionEligibleAuthority,
   validateExpertBotOutput,
   type ExpertBotOutput,
   type ExpertDataObservation,
@@ -145,7 +146,7 @@ export function runGoalsAndResultBot(
       return observation.matchId !== input.match.matchId &&
         observation.matchId.trim().length > 0 &&
         teamSubject && goalMetric && periodMatches &&
-        observation.authority === "official" &&
+        isPredictionEligibleAuthority(observation.authority) &&
         observation.completeness === "complete" &&
         Number.isFinite(observation.value) &&
         observation.value >= 0 &&
