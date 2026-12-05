@@ -68,6 +68,18 @@ describe("expert bot contracts", () => {
     expect(validateExpertBotOutput(input, output)).toEqual({ valid: true });
   });
 
+  it("accepts provenance-backed observations from Tahminsel's canonical BSD provider", () => {
+    const result = validateExpertBotOutput({
+      ...input,
+      observations: input.observations.map(item => ({ ...item, authority: "primary_provider" as const, sourceId: "bsd-archive" })),
+      sources: [{ sourceId: "bsd-archive", status: "available", checkedAt: "2026-12-04T11:00:00.000Z" }],
+    }, {
+      ...output,
+      forecasts: [{ ...output.forecasts[0]!, sourceIds: ["bsd-archive"] }],
+    });
+    expect(result).toEqual({ valid: true });
+  });
+
   it("rejects observations recorded after forecast generation even when they precede kickoff", () => {
     const futureObservation = {
       ...input.observations[0]!,
