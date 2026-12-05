@@ -148,6 +148,7 @@ export function validateExpertBotOutput(
     input.selections.map(({ marketId, selectionId }) => `${marketId}::${selectionId}`),
   );
   const kickoffMs = Date.parse(input.match.kickoffAt);
+  const generatedAtMs = Date.parse(output.generatedAt);
   const eligibleObservations = input.observations
       .filter((observation) => {
         const observedAtMs = Date.parse(observation.observedAt);
@@ -158,8 +159,10 @@ export function validateExpertBotOutput(
           Number.isFinite(observation.value) &&
           observation.value >= 0 &&
           Number.isFinite(kickoffMs) &&
+          Number.isFinite(generatedAtMs) &&
           Number.isFinite(observedAtMs) &&
           observedAtMs < kickoffMs &&
+          observedAtMs <= generatedAtMs &&
           observation.sourceId.trim().length > 0 &&
           observation.evidenceId.trim().length > 0 &&
           observation.metricDefinitionId.trim().length > 0;
