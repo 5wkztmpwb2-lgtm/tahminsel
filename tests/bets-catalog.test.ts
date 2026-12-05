@@ -187,6 +187,13 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
  });
+ it("verifies the official iddaa first-half corner range and settlement rules",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-corners-range")!;
+  expect(market).toMatchObject({verification:"verified",timeScope:"first_half_plus_stoppage"});
+  expect(market.selections.map(x=>x.id)).toEqual(["0-4","5-6","7-plus"]);
+  expect(market.evidence?.some(e=>e.sourceUrl.endsWith("ilk-yari-korner-sayisi-262"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+ });
  it("verifies the four official Nesine total-goal range selections",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-range")!;
   expect(market.verification).toBe("verified");
