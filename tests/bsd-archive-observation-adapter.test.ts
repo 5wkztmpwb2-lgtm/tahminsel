@@ -18,12 +18,15 @@ function makeRecord() {
     coverage,
     sections: {
       stats: {
-        first_half: {
-          home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 4, offsides: 1 },
-          away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 3, offsides: 0 }
-        },
-        home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 8, offsides: 2 },
-        away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3, fouls: 7, offsides: 1 }
+        event_id: eventId,
+        stats: {
+          first_half: {
+            home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 4, offsides: 1 },
+            away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 3, offsides: 0 }
+          },
+          home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 8, offsides: 2 },
+          away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3, fouls: 7, offsides: 1 }
+        }
       }
     },
     sectionFetchStatus: { stats: { state: "fetched" } }
@@ -44,8 +47,8 @@ describe("BSD archive observation adapter", () => {
 
   it("does not invent zero for null or missing counters", () => {
     const record = makeRecord();
-    const stats = record.sections.stats as { home: { corner_kicks: number | null } };
-    stats.home.corner_kicks = null;
+    const stats = record.sections.stats as { stats: { home: { corner_kicks: number | null } } };
+    stats.stats.home.corner_kicks = null;
     const observations = mapBsdArchiveRecordToObservations(record);
     expect(observations.some(item => item.metric === "corners" && item.period === "full_time")).toBe(false);
     expect(observations.some(item => item.metric === "shots" && item.period === "full_time")).toBe(true);
