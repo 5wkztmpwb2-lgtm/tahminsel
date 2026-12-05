@@ -4,7 +4,7 @@
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   root.TahminselBetRules=api;
 })(typeof globalThis!=="undefined"?globalThis:this,function(){
-  const PROVIDERS=["Nesine","İddaa","Bilyoner","Oley","Misli"];
+  const PROVIDERS=["Nesine"];
   const DEFINITIONS=[
     {key:"h2h_3_way",name:"Maç Sonucu",type:"threeway",meaning:"Maçın normal süresi sonunda ev sahibi, beraberlik veya deplasman sonucu."},
     {key:"h2h_3_way_h1",name:"İlk Yarı Maç Sonucu",type:"threeway",meaning:"İlk 45 dakika ve hakemin eklediği süre sonunda oluşan sonuç."},
