@@ -486,4 +486,24 @@ describe("canonical betting vocabulary",()=>{
   }
  });
 
+
+ it("catalogs player markets separately without fabricating live player selections",()=>{
+  const ids=[
+   "player-to-score","player-first-goalscorer","player-last-goalscorer","player-scores-both-halves",
+   "player-hat-trick","player-to-score-and-team-win","player-header-goal","player-outside-box-goal",
+   "player-free-kick-goal","player-to-be-carded","player-to-score-and-carded","player-to-assist",
+   "player-to-score-or-assist","player-shots-on-target","player-shots","player-fouls-won",
+   "player-special-action","player-combo"
+  ];
+  for(const id of ids){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toBeDefined();
+   expect(market.family).toBe("player_stats");
+   expect(market.selectionModel).toBe("player_threshold");
+   expect(market.verification).toBe("unverified");
+   expect(market.selections).toEqual([]);
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
+  }
+  expect(INITIAL_MARKET_CATALOG.filter(x=>x.family==="player_stats").length).toBeGreaterThanOrEqual(ids.length);
+ });
 });
