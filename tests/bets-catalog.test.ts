@@ -144,7 +144,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selections).toEqual([]);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
-  for(const id of ["team-shots","team-shots-on-target","team-possession","home-team-corners-over-under","away-team-corners-over-under"]){
+  for(const id of ["team-shots","team-shots-on-target","team-possession"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
@@ -214,6 +214,16 @@ describe("canonical betting vocabulary",()=>{
   expect(hasVerifiedCatalogEvidence(next,"iddaa")).toBe(true);
   expect(first.id).not.toBe(next.id);
  });
+ it("verifies home and away team corner Alt/Üst semantics from official iddaa rules",()=>{
+  for(const [id,urlPart] of [["home-team-corners-over-under","ev-sahibi-toplam-korner-alti-ustu-7436"],["away-team-corners-over-under","deplasman-toplam-korner-alti-ustu-7437"]] as const){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage",linePolicy:"european_half"});
+   expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
+   expect(market.evidence?.some(e=>e.sourceUrl.includes(urlPart))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+  }
+ });
+  
  it("verifies the official iddaa full-match corner range and settlement rules",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-corners-range")!;
   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage"});
@@ -242,18 +252,9 @@ describe("canonical betting vocabulary",()=>{
    "team-tackles":"takim-top-calma-43413",
    "team-interceptions":"takim-pas-arasi-43414",
   };
- it("verifies home and away team corner Alt/Üst semantics from official iddaa rules",()=>{
-  for(const [id,urlPart] of [["home-team-corners-over-under","ev-sahibi-toplam-korner-alti-ustu-7436"],["away-team-corners-over-under","deplasman-toplam-korner-alti-ustu-7437"]] as const){
+for(const [id,urlPart] of Object.entries(evidenceById)){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage",linePolicy:"european_half"});
-   expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
-   expect(market.evidence?.some(e=>e.sourceUrl.includes(urlPart))).toBe(true);
-   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
-  }
- });
-  for(const [id,urlPart] of Object.entries(evidenceById)){
-   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   if(id==="first-half-corners-over-under"){
+   if(["first-half-corners-over-under","home-team-corners-over-under","away-team-corners-over-under"].includes(id)){
     expect(market.verification).toBe("verified");
     expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
     expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
