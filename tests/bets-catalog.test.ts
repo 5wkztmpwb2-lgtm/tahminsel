@@ -34,8 +34,9 @@ describe("canonical betting vocabulary",()=>{
    if(market.selectionModel!==undefined){
     expect(market.selections).toEqual([]);
     expect(market.selectionTemplates?.length).toBeGreaterThan(0);
-    if(market.selectionModel==="player_selection") expect(market.thresholdPolicy).toBeUndefined();
+    if(market.selectionModel==="player_selection" || market.selectionModel==="over_under_line") expect(market.thresholdPolicy).toBeUndefined();
     else expect(market.thresholdPolicy).toBeDefined();
+    if(market.selectionModel==="over_under_line") expect(market.linePolicy).toBe("european_half");
    }
    if(market.linePolicy!==undefined) expect(market.linePolicy).toBe("european_half");
   }
@@ -515,20 +516,12 @@ describe("canonical betting vocabulary",()=>{
 
  it("keeps bookmaker threshold markets dynamic instead of fabricating Alt/Üst selections",()=>{
   const cases=[
-   ["team-shots","team_threshold","integer_at_least"],
-   ["team-shots-on-target","team_threshold","integer_at_least"],
-   ["total-shots-over-under","match_threshold","integer_at_least"],
-   ["total-shots-on-target-over-under","match_threshold","integer_at_least"],
-   ["home-team-fouls","team_threshold","integer_at_least"],
-   ["away-team-fouls","team_threshold","integer_at_least"],
-   ["total-fouls","match_threshold","integer_at_least"],
    ["team-offsides","team_threshold","integer_at_least"],
-   ["total-offsides-over-under","match_threshold","integer_at_least"],
    ["team-throw-ins","team_or_total_threshold","integer_at_least"],
    ["total-throw-ins","match_threshold","integer_at_least"],
    ["team-goal-kicks","team_or_total_threshold","integer_at_least"],
    ["total-goal-kicks","match_threshold","integer_at_least"],
-   ["team-possession","percentage_threshold","percentage_point"],
+   ["total-goalkeeper-saves","match_threshold","integer_at_least"],
   ] as const;
   for(const [id,selectionModel,thresholdPolicy] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
@@ -536,7 +529,7 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("blocks dynamic threshold markets that carry guessed static selections or omit their threshold policy",()=>{
-  const original=INITIAL_MARKET_CATALOG.find(x=>x.id==="team-shots")!;
+  const original=INITIAL_MARKET_CATALOG.find(x=>x.id==="team-goal-kicks")!;
   const missingThresholdPolicy=Object.fromEntries(Object.entries(original).filter(([key])=>key!=="thresholdPolicy")) as typeof original;
   const broken=[
    {...original,selections:[{id:"over",labelTr:"Üst",verification:"unverified" as const,evidence:[]}]},
@@ -561,16 +554,14 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="which-team-advances")?.timeScope).toBe("regulation_plus_extra_time_and_shootout");
  });
  it("keeps first-half stat thresholds dynamic and unverified until first-half-specific operator evidence exists",()=>{
-  for(const [id,selectionModel,thresholdPolicy] of [
-   ["first-half-offsides-over-under","match_threshold","integer_at_least"],
-   ["first-half-shots-over-under","match_threshold","integer_at_least"],
-   ["first-half-shots-on-target-over-under","match_threshold","integer_at_least"],
-   ["first-half-throw-ins","match_threshold","integer_at_least"],
-   ["first-half-fouls-committed","match_threshold","integer_at_least"],
-   ["first-half-team-possession","percentage_threshold","percentage_point"]
-  ] as const){
+  for(const id of [
+   "first-half-offsides-over-under","first-half-shots-over-under",
+   "first-half-shots-on-target-over-under","first-half-throw-ins",
+   "first-half-fouls-committed","first-half-team-possession"
+  ]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market).toMatchObject({verification:"unverified",selectionModel,thresholdPolicy,selections:[]});
+   expect(market).toMatchObject({verification:"unverified",selectionModel:"over_under_line",linePolicy:"european_half",selections:[]});
+   expect(market.thresholdPolicy).toBeUndefined();
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
  });
