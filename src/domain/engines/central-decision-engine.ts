@@ -45,12 +45,8 @@ const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
     "total-shots-on-target-over-under", "first-half-shots-on-target-over-under",
     "team-shots", "team-shots-on-target",
   ]),
-  "player-performance": new Set([
-    "player-goals", "player-assists", "player-shots",
-    "player-shots-on-target", "player-passes", "player-tackles",
-    "player-cards", "player-offsides", "player-saves",
-    "first-goalscorer", "last-goalscorer",
-  ]),
+  // Player performance is analysis-only. Player betting markets are disabled.
+  "player-performance": new Set([]),
 };
 
 /**
