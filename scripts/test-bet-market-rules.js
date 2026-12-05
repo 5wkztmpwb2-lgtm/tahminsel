@@ -490,3 +490,9 @@ assert.equal(missingTotalLineAudit.recognized[0].valid,false,
 
 assert.equal(rules.identifyMarket({name:"Goals",player_name:"Robert Lewandowski"})?.key,"player_goals",
   "Oyuncu kimliği verilmiş pazar, kategori etiketi olmasa da oyuncu pazarı olarak tanınmalı.");
+
+
+assert.equal(rules.identifyMarket({category:"Player",name:"Player Yellow Cards"})?.key,"player_yellow_cards");
+assert.equal(rules.identifyMarket({category:"Player",name:"Player Red Cards"})?.key,"player_red_cards");
+assert.equal(rules.identifyMarket({category:"Player",name:"Player to be booked"})?.key,"player_to_be_booked",
+  "Oyuncu kart görür mü pazarı kart adedinden ayrı tutulmalı.");
