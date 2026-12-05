@@ -33,6 +33,8 @@ export interface ImportedArchiveMatch {
   stats?: {
     home?: ImportedArchiveTeamStats;
     away?: ImportedArchiveTeamStats;
+    /** Match totals are retained for archive QA; specialist team models do not treat them as team observations. */
+    match?: ImportedArchiveTeamStats;
   };
 }
 
@@ -135,7 +137,7 @@ export function mapImportedArchiveToObservations(
     const matchId = `archive:${eventKey}:${record.matchId.trim()}`;
     const add = (
       subjectId: string,
-      teamSide: "home" | "away",
+      teamSide: "home" | "away" | "match",
       metric: ImportedArchiveMetric,
       value: number,
       period: ObservationPeriod,
@@ -146,7 +148,7 @@ export function mapImportedArchiveToObservations(
         observationId,
         matchId,
         subjectId,
-        teamSide,
+        ...(teamSide !== "match" ? { teamSide } : {}),
         metricDefinitionId: definition.definitionId,
         metric,
         value,
@@ -181,6 +183,7 @@ export function mapImportedArchiveToObservations(
     const statRows = [
       { side: "home" as const, teamId: record.homeTeamId, stats: record.stats?.home },
       { side: "away" as const, teamId: record.awayTeamId, stats: record.stats?.away },
+      { side: "match" as const, teamId: matchId, stats: record.stats?.match },
     ];
     for (const row of statRows) {
       if (!row.stats || typeof row.stats !== "object") continue;
