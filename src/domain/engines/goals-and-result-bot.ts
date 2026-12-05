@@ -118,20 +118,20 @@ export function runGoalsAndResultBot(
       continue;
     }
 
-    if (model.calibrationStatus !== "validated") {
-      forecasts.push(blockedForecast(
-        selection.marketId,
-        selection.selectionId,
-        "model_not_calibrated",
-      ));
-      continue;
-    }
-
     if (!model.supportedMarketIds.includes(selection.marketId)) {
       forecasts.push(blockedForecast(
         selection.marketId,
         selection.selectionId,
         "market_not_supported_by_model",
+      ));
+      continue;
+    }
+
+    if (model.calibrationStatus !== "validated") {
+      forecasts.push(blockedForecast(
+        selection.marketId,
+        selection.selectionId,
+        "model_not_calibrated",
       ));
       continue;
     }
