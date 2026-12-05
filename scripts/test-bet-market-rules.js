@@ -486,3 +486,7 @@ const missingTotalLineAudit=rules.auditMarkets([{
 assert.equal(missingTotalLineAudit.recognized[0].missingLine,true);
 assert.equal(missingTotalLineAudit.recognized[0].valid,false,
   "Çizgisi olmayan alt/üst pazarı tahmine hazır sayılmamalı.");
+
+
+assert.equal(rules.identifyMarket({name:"Goals",player_name:"Robert Lewandowski"})?.key,"player_goals",
+  "Oyuncu kimliği verilmiş pazar, kategori etiketi olmasa da oyuncu pazarı olarak tanınmalı.");
