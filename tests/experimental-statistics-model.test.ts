@@ -22,7 +22,7 @@ function makeObservations(): ExpertDataObservation[] {
 }
 
 describe("experimental historical statistics model", () => {
-  it("is experimental and calculates a frequency from paired match samples", () => {
+  it("is experimental and combines each target team’s own recent samples", () => {
     const model: ObservationBotModel = createExperimentalStatisticsModel();
     expect(model.calibrationStatus).toBe("experimental");
     const result = model.predict({
@@ -38,7 +38,7 @@ describe("experimental historical statistics model", () => {
   it("refuses fewer than ten samples per team and malformed quarter lines", () => {
     const model = createExperimentalStatisticsModel();
     const context = {
-      match: { matchId: "upcoming", homeTeamId: "home", awayTeamId: "away" } as never,
+      match: { matchId: "upcoming", homeTeamId: "home", awayTeamId: "away", kickoffAt: "2026-12-10T18:00:00Z" } as never,
       selection: { marketId: "total-corners-over-under", selectionId: "over:8.5" } as never,
     };
     expect(model.predict({ ...context, observations: makeObservations().slice(0, 18) })).toBeNull();
