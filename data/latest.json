@@ -23117,7 +23117,7 @@
       "status": "LIVE",
       "completed": false,
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 2,
       "winner": null,
       "markets": [],
       "mackolikId": "4495857",
@@ -50883,11 +50883,11 @@
       "mackolikLeague": "Serie A",
       "season": "2026/2027",
       "date": "2026-12-05T18:30:00.000Z",
-      "status": "LIVE",
-      "completed": false,
+      "status": "FT",
+      "completed": true,
       "homeScore": 53,
       "awayScore": 36,
-      "winner": null,
+      "winner": "home",
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
       "league": "İtalya · Serie A",
@@ -101158,6 +101158,39 @@
       "leagueName": "La Liga",
       "leagueSlug": "esp.1",
       "markets": []
+    },
+    {
+      "id": "mackolik-4578373",
+      "eventId": null,
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "mackolikId": "4578373",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4578373",
+      "home": "Reyer Venezia",
+      "away": "Derthona Basket",
+      "country": "İtalya",
+      "mackolikLeague": "Serie A",
+      "season": "2026/2027",
+      "date": "2026-12-05T18:30:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 53,
+      "awayScore": 36,
+      "winner": "home",
+      "halfTimeHomeScore": 0,
+      "halfTimeAwayScore": 0,
+      "league": "İtalya · Serie A",
+      "leagueName": "Serie A",
+      "leagueSlug": "ita.1",
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     }
   ],
   "stats_history": {
@@ -231963,6 +231996,17 @@
         "away": "Inter",
         "ft_home": 4,
         "ft_away": 1,
+        "ht_home": 0,
+        "ht_away": 0,
+        "source": "Maçkolik"
+      },
+      {
+        "leagueSlug": "ita.1",
+        "date": "2026-12-05T18:30:00.000Z",
+        "home": "Reyer Venezia",
+        "away": "Derthona Basket",
+        "ft_home": 53,
+        "ft_away": 36,
         "ht_home": 0,
         "ht_away": 0,
         "source": "Maçkolik"
