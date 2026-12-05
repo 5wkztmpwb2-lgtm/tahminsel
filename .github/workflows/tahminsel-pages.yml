@@ -6,6 +6,7 @@ on:
       - v2-clean-start
     paths:
       - index.html
+      - scripts/publish-pool-stats.mjs
       - .github/workflows/tahminsel-pages.yml
   workflow_dispatch:
 
@@ -29,12 +30,22 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: v2-clean-start
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install PostgreSQL client
+        run: npm install --no-save pg
+      - name: Read live Supabase archive counts
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/publish-pool-stats.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Prepare dashboard-only site
+      - name: Prepare dashboard site
         run: |
           mkdir -p _site
-          cp index.html _site/index.html
+          cp index.html pool-stats.json _site/
       - name: Upload dashboard
         uses: actions/upload-pages-artifact@v3
         with:
