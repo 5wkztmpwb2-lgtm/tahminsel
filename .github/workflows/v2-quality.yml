@@ -59,3 +59,5 @@ jobs:
       - name: Run rollback-safe live database smoke test
         if: ${{ env.DATABASE_URL != '' }}
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/002_bsd_archive_smoke_test.sql
+
+# Run whole-catalog integrity regression gate.
