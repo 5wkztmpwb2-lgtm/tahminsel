@@ -64,20 +64,6 @@ const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
   "first-half-fouls-committed": "fouls",
   "second-half-fouls-committed": "fouls",
 };
-const PLAYER_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
-  "player-goals": "goals",
-  "player-assists": "assists",
-  "player-shots": "shots",
-  "player-shots-on-target": "shots_on_target",
-  "player-passes": "passes",
-  "player-tackles": "tackles",
-  "player-cards": "cards",
-  "player-offsides": "offsides",
-  "player-saves": "saves",
-  "first-goalscorer": "goals",
-  "last-goalscorer": "goals",
-};
-
 function periodMatches(selectionPeriod: string, observationPeriod: string): boolean {
   if (selectionPeriod === "first_half") return observationPeriod === "first_half";
   if (selectionPeriod === "second_half") return observationPeriod === "second_half";
@@ -90,7 +76,6 @@ function runObservationBot(
   options: ObservationBotOptions,
   botId: ExpertBotId,
   supportedMarkets: ReadonlySet<string>,
-  requirePlayerSubject: boolean,
 ): ExpertBotOutput {
   const forecasts: ExpertForecast[] = [];
   const model = options.model;
@@ -119,24 +104,15 @@ function runObservationBot(
       return source.status === "available" && sourceCounts.get(source.sourceId) === 1 &&
         Number.isFinite(checkedAt) && checkedAt <= generatedAtMs;
     }).map((source) => source.sourceId));
-    if (requirePlayerSubject && (!selection.playerSubjectId || !selection.playerSubjectId.trim())) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_identity_not_verified"));
-      continue;
-    }
-    const expectedMetric = (requirePlayerSubject ? PLAYER_METRIC_BY_MARKET : STAT_METRIC_BY_MARKET)[selection.marketId];
+    const expectedMetric = STAT_METRIC_BY_MARKET[selection.marketId];
     if (!expectedMetric) {
       forecasts.push(blocked(selection.marketId, selection.selectionId, "market_metric_mapping_missing"));
       continue;
     }
     const observations = input.observations.filter((item) => {
       const observedAt = Date.parse(item.observedAt);
-      const validSubject = requirePlayerSubject
-        ? item.subjectId.trim().length > 0 &&
-          item.subjectId !== input.match.homeTeamId && item.subjectId !== input.match.awayTeamId &&
-          item.subjectId === selection.playerSubjectId
-        : item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId;
       return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
-        validSubject && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
+        (item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId) && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
         item.authority === "official" && item.completeness === "complete" &&
         Number.isFinite(item.value) && item.value >= 0 &&
         Number.isFinite(observedAt) && Number.isFinite(kickoffMs) &&
@@ -201,24 +177,5 @@ function runObservationBot(
 }
 
 export function runMatchStatisticsBot(input: SharedExpertBotInput, options: ObservationBotOptions): ExpertBotOutput {
-  return runObservationBot(input, options, "match-statistics", MATCH_STAT_MARKETS, false);
-}
-/**
- * Player betting is disabled by product policy. Player performance is handled
- * by runPlayerPerformanceAnalysis(), which returns evidence-backed summaries
- * without probabilities, selections, or coupon candidates.
- */
-export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: ObservationBotOptions): ExpertBotOutput {
-  // This bot contributes analysis through the separate performance-analysis
-  // contract. It must not emit betting forecasts: the shared forecast contract
-  // intentionally rejects player-betting markets.
-  return {
-    contractVersion: "1",
-    botId: "player-performance",
-    matchId: input.match.matchId,
-    generatedAt: options.generatedAt,
-    status: "blocked",
-    forecasts: [],
-    warnings: ["player_performance_analysis_only"],
-  };
+  return runObservationBot(input, options, "match-statistics", MATCH_STAT_MARKETS);
 }
