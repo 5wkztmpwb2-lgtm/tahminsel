@@ -1,11 +1,25 @@
 import {describe,expect,it} from "vitest";
 import type {CardEvent} from "../src/domain/bets/numeric-settlement.js";
 import {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleFirstOrLastGoalTeamAndPeriod,settleFirstGoalTeam,settleLastGoalTeam,settlePenaltyOccurs,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet,settleTeamHalfGoalPattern} from "../src/domain/bets/index.js";
-import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalCornersRange,settleFirstHalfCornersRange,settleMostCornersTeam,settleFirstCornerTeam,settleRedCardOccurs,settleTotalGoalsRange} from "../src/domain/bets/index.js";
+import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleEuropeanHandicapResult,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalCornersRange,settleFirstHalfCornersRange,settleMostCornersTeam,settleFirstCornerTeam,settleRedCardOccurs,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter, integer, negative lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,2,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,-0.5,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
  it("handles first-half and second-half totals as independent inputs",()=>{expect(settleEuropeanOverUnder(1,0.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(0,0.5,"under")).toEqual({status:"settled",outcome:"win"});});
+});
+
+describe("European football handicap result settlement",()=>{
+ it("settles 1/X/2 using the accepted signed home handicap",()=>{
+  expect(settleEuropeanHandicapResult(2,1,-1)).toEqual({status:"settled",winningSelectionId:"X"});
+  expect(settleEuropeanHandicapResult(2,1,-0.5)).toEqual({status:"settled",winningSelectionId:"1"});
+  expect(settleEuropeanHandicapResult(1,2,1)).toEqual({status:"settled",winningSelectionId:"X"});
+  expect(settleEuropeanHandicapResult(1,2,0.5)).toEqual({status:"settled",winningSelectionId:"2"});
+ });
+ it("rejects quarter handicaps and invalid score snapshots",()=>{
+  expect(settleEuropeanHandicapResult(2,1,0.25).status).toBe("invalid");
+  expect(settleEuropeanHandicapResult(-1,1,0.5).status).toBe("invalid");
+  expect(settleEuropeanHandicapResult(2,1,Number.NaN).status).toBe("invalid");
+ });
 });
 
 describe("period-specific corner over/under settlement",()=>{
