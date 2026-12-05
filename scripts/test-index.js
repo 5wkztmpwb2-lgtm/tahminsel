@@ -148,7 +148,9 @@ assert.ok(navigationSource.includes('onclick="window.selectMatch(this.dataset.ma
 assert.match(html, /function goBack\(\)[\s\S]*?selectedMatch = null;[\s\S]*?render\(\);/, "Maç detayından geri dönüş etkin navigasyon renderını kullanmalı.");
 assert.doesNotMatch(navigationSource, /root\.renderLeagues\(/, "Navigasyon kaldırılmış lig kataloğunu çağırıp ana renderı durdurmamalı.");
 assert.ok(navigationSource.includes("ensureDetailData(match).then"), "Maç detayında bahis ve istatistik verileri gecikmeli yüklenmeli.");
-assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
+assert.ok(navigationSource.includes("function renderLeagueGroups(rows)"), "Tahmin Botu ana görünümünde bayraklı ve açılır lig grupları korunmalı.");
+assert.ok(navigationSource.includes("countryFlag(group.country)"), "Tahmin Botu lig başlıklarında ülke bayrağı gösterilmeli.");
+assert.ok(navigationSource.includes("bot-league-group"), "Lig seçildiğinde maçlar aynı bayraklı lig kartının altında açılmalı.");
 assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
 assert.ok(navigationSource.includes("database.matches.push(syntheticMatch)"),
   "Nesine açık fikstüründen oluşturulan maç ana maç deposuna eklenmeli ki detay ekranı aynı kimlikle bulabilsin.");
