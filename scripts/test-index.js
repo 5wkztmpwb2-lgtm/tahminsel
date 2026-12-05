@@ -24,7 +24,7 @@ const serviceWorkerSource = fs.readFileSync("sw.js", "utf8");
 assert.match(serviceWorkerSource, /tahminsel-shell-v15/, "Yeni arayüz ve maç detay düzeltmesi için istemci önbelleği yenilenmeli.");
 assert.ok(serviceWorkerSource.includes('new URL("./scripts/navigation.js", BASE).href'), "Navigasyon katmanı yeni servis çalışanı önbelleğine alınmalı.");
 assert.ok(html.indexOf("scripts/bet-market-rules.js") < html.indexOf("scripts/prediction-engine-v3.js"), "Bahis kuralları V3 tahmin motorundan önce yüklenmeli.");
-assert.ok(betRulesSource.includes('["Nesine","İddaa","Bilyoner","Oley","Misli"]'), "Beş bahis sağlayıcısının tümü sözlükte bulunmalı.");
+assert.ok(betRulesSource.includes('const PROVIDERS=["Nesine"];'), "Yalnızca Nesine aktif bahis sağlayıcısı olarak tanımlanmalı.");
 const oddsMarketStart = html.indexOf("function getOddsMarkets");
 const oddsMarketEnd = html.indexOf("function buildPlayerBetMarkets", oddsMarketStart);
 const oddsMarketSource = html.slice(oddsMarketStart, oddsMarketEnd);
