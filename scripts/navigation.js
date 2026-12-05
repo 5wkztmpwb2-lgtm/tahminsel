@@ -246,6 +246,8 @@
   // Maç kartları yerel onclick ile window.selectMatch çağırır.
   // Capture aşamasında pointer/touch olayını iptal etmek iOS'ta click'i yutabiliyordu.
   activeMainView="bot";
+  // Signal that the final navigation renderer is installed before data loading can paint.
+  root.tahminselNavigationReady=true;
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{setActive();root.render();});
   else{setActive();root.render();}
   if(new URLSearchParams(window.location.search).get("view")==="coupons")root.openMainView("coupons");
