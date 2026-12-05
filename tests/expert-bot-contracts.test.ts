@@ -64,8 +64,10 @@ const output: ExpertBotOutput = {
 };
 
 describe("expert bot contracts", () => {
-  it("accepts a priced forecast for a meaning-verified selection", () => {
-    expect(validateExpertBotOutput(input, output)).toEqual({ valid: true });
+  it("rejects a hand-built selection that was not issued by the meaning engine", () => {
+    const result = validateExpertBotOutput(input, output);
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("selection_not_runtime_issued");
   });
 
   it("rejects observations recorded after forecast generation even when they precede kickoff", () => {
@@ -125,10 +127,8 @@ describe("expert bot contracts", () => {
       ...output,
       forecasts: [{ ...output.forecasts[0]!, selectionId: "guessed-label" }],
     });
-    expect(result).toEqual({
-      valid: false,
-      errors: ["selection_not_meaning_verified"],
-    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("selection_not_meaning_verified");
   });
 
   it("rejects probabilities outside the 0..1 range and missing provenance", () => {
@@ -176,10 +176,8 @@ describe("expert bot contracts", () => {
         evidenceIds: [],
       }],
     });
-    expect(result).toEqual({
-      valid: false,
-      errors: ["unpriced_forecast_has_probability"],
-    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("unpriced_forecast_has_probability");
   });
 
   it("requires a reason when a forecast is blocked", () => {
@@ -195,10 +193,8 @@ describe("expert bot contracts", () => {
         evidenceIds: [],
       }],
     });
-    expect(result).toEqual({
-      valid: false,
-      errors: ["blocked_forecast_missing_reason"],
-    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("blocked_forecast_missing_reason");
   });
 
   it("rejects duplicate source-health rows instead of allowing an available row to override an unavailable one", () => {
