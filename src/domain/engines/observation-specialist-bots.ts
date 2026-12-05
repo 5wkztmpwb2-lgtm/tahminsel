@@ -215,20 +215,16 @@ export function runMatchStatisticsBot(input: SharedExpertBotInput, options: Obse
  * without probabilities, selections, or coupon candidates.
  */
 export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: ObservationBotOptions): ExpertBotOutput {
-  const forecasts = input.selections
-    .filter((selection) => PLAYER_MARKETS.has(selection.marketId))
-    .map((selection) => blocked(
-      selection.marketId,
-      selection.selectionId,
-      "player_betting_disabled_analysis_only",
-    ));
+  // This bot contributes analysis through the separate performance-analysis
+  // contract. It must not emit betting forecasts: the shared forecast contract
+  // intentionally rejects player-betting markets.
   return {
     contractVersion: "1",
     botId: "player-performance",
     matchId: input.match.matchId,
     generatedAt: options.generatedAt,
     status: "blocked",
-    forecasts,
+    forecasts: [],
     warnings: ["player_performance_analysis_only"],
   };
 }
