@@ -7,7 +7,7 @@
   }
   async function ensureArchive(){
     if(archiveDatabaseLoadedAt && Date.now()-archiveDatabaseLoadedAt < 15*60*1000) return;
-    const response=await fetch("data/match-archive-lite.json",{cache:"no-cache"});
+    const response=await fetch("data/mackolik-archive-lite.json",{cache:"no-cache"});
     if(!response.ok) throw new Error("Arşiv HTTP "+response.status);
     archiveDatabase=await response.json(); archiveDatabaseLoadedAt=Date.now();
   }
@@ -19,7 +19,6 @@
     }
     if(!archiveDatabaseLoadedAt || Date.now()-archiveDatabaseLoadedAt>=15*60*1000) tasks.push(ensureArchive().catch(error=>console.warn("Arşiv ayrıntısı yüklenemedi.",error)));
     if(!matchFeatureDataLoadedAt || Date.now()-matchFeatureDataLoadedAt>=6*60*60*1000) tasks.push(fetch("data/match-features.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){matchFeatureData=data;matchFeatureDataLoadedAt=Date.now();}}));
-    if(!playerInsightData.loadedAt || Date.now()-playerInsightData.loadedAt>=6*60*60*1000) tasks.push(fetch("data/player-insights.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data){playerInsightData=data;playerInsightData.loadedAt=Date.now();}}));
     await Promise.allSettled(tasks);
   }
   function ensurePerformanceData(){
@@ -122,14 +121,14 @@
   };
   root.renderDataPool=function(){
     activeMainView="dataPool";setActive();$("rightTitle").textContent="VERİ HAVUZU";
-    $("content").innerHTML='<div class="data-pool-note"><b>Geçmiş maç analizleri</b><br>Maçkolik geçmiş maç verileri ve tamamlanmış maç analizleri burada saklanır. Büyük arşiv ana ekran açılışında yüklenmez.<div class="main-view-actions"><button type="button" onclick="loadDataPool()">ARŞİVİ AÇ</button></div><div id="dataPoolResults"></div></div>';
+    $("content").innerHTML='<div class="data-pool-note"><b>Geçmiş maç analizleri</b><br>Maçkolik fikstür ve tamamlanan maçları kendi arşivinde saklanır. BSD geçmiş maçları ve istatistikleri Supabase’de ayrı tutulur; iki havuz birbirine yazılmaz.<div class="main-view-actions"><button type="button" onclick="loadDataPool()">ARŞİVİ AÇ</button></div><div id="dataPoolResults"></div></div>';
   };
   root.loadDataPool=async function(){
     const host=$("dataPoolResults");if(host)host.innerHTML='<div class="empty">Arşiv yükleniyor...</div>';
     try{
       await ensureArchive();
       const rows=(archiveDatabase.matches||[]).slice().sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0)).slice(0,30);
-      if(host)host.innerHTML='<div class="match-section-head"><strong>SON TAMAMLANAN MAÇLAR</strong><span>'+(archiveDatabase.matches||[]).length+' kayıt · son 30</span></div><div class="data-pool-list">'+rows.map(match=>'<div class="data-pool-row"><span>'+safe(match.home)+" – "+safe(match.away)+'</span><b>'+safe((match.homeScore??"—")+" - "+(match.awayScore??"—"))+'</b></div>').join("")+'</div>';
+      if(host)host.innerHTML='<div class="match-section-head"><strong>MAÇKOLİK AYRI GEÇMİŞ ARŞİVİ</strong><span>'+(archiveDatabase.matches||[]).length+' kayıt · son 30</span></div><div class="data-pool-list">'+rows.map(match=>'<div class="data-pool-row"><span>'+safe(match.home)+" – "+safe(match.away)+'</span><b>'+safe((match.homeScore??"—")+" - "+(match.awayScore??"—"))+'</b></div>').join("")+'</div>';
     }catch(error){if(host)host.innerHTML='<div class="empty">Arşiv şu anda yüklenemedi. Daha sonra tekrar deneyebilirsin.</div>';}
   };
   root.render=function(){
