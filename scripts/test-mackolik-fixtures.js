@@ -59,7 +59,7 @@ const baseMatch={
  date:"2026-12-01T17:00:00.000Z",completed:false,status:"Scheduled",
  homeScore:null,awayScore:null,sourceProvider:"ESPN",sourceProviders:["ESPN"]
 };
-const latest={matches:[baseMatch],history:[{id:"old-history",leagueSlug:"tur.1",home:"A",away:"B",date:"2026-11-01T17:00:00.000Z"}],stats_history:{}};
+const latest={matches:[baseMatch,{...baseMatch,id:"unrelated-espn",home:"Ajax",away:"PSV"}],history:[{id:"old-history",leagueSlug:"tur.1",home:"A",away:"B",date:"2026-11-01T17:00:00.000Z"}],stats_history:{}};
 const archive={matches:[],total_matches:0,matches_with_statistics:0};
 const publicArchive={matches:[],total_matches:0};
 const result=applyFixtures({latest,archive,publicArchive,rawMatches:[parsed],leagues});
@@ -67,7 +67,8 @@ assert.equal(result.mapped,1);
 assert.equal(result.merged,1);
 assert.equal(result.added,0);
 assert.equal(result.archivedAdded,1);
-assert.equal(result.latest.matches[0].id,"espn-123","Canonical match ID must remain stable.");
+assert.equal(result.latest.matches.length,1,"Yaklaşan maç havuzunda yalnızca Maçkolik fikstürleri kalmalı.");
+assert.equal(result.latest.matches[0].id,"espn-123","Eşleşen Maçkolik maçında mevcut kanonik kimlik korunmalı.");
 assert.equal(result.latest.matches[0].fixtureSource,"Maçkolik");
 assert.equal(result.latest.matches[0].sourceProvider,"Maçkolik");
 assert.equal(result.latest.matches[0].halfTimeScore.home,1);
