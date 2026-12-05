@@ -526,10 +526,12 @@ describe("canonical betting vocabulary",()=>{
   expect(varCount.verification).toBe("unverified");
   expect(varCount.timeScope).toBeUndefined();
   expect(varCount.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
-  for(const id of ["first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-offsides-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-team-possession"]){
+  for(const id of ["first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-offsides-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","fouls-won","first-half-fouls-won","second-half-fouls-won","first-half-team-possession","second-half-team-possession"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("unverified");
-   expect((market?.evidence ?? []).some(e=>e.sourceUrl.includes("karsilasma-ozel-bahisleri"))).toBe(false);
+   expect(market?.selections).toEqual([]);
+   expect(market?.evidence?.some(e=>e.bookmaker==="iddaa" && (e.notes ?? "").includes("ayrıca"))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market!,"iddaa")).toBe(false);
   }
  });
 
