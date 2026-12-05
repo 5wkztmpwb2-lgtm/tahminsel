@@ -19,7 +19,7 @@ export interface BsdArchiveStatisticsPreview {
  * This deliberately does not create ExpertBotOutput or production-ready forecasts.
  */
 export function previewBsdArchiveStatistics(
-  match: Pick<ExpertMatchIdentity, "matchId" | "homeTeamId" | "awayTeamId">,
+  match: Pick<ExpertMatchIdentity, "matchId" | "homeTeamId" | "awayTeamId" | "kickoffAt">,
   selections: readonly MeaningVerifiedSelection[],
   observations: readonly ExpertDataObservation[],
 ): BsdArchiveStatisticsPreview[] {
