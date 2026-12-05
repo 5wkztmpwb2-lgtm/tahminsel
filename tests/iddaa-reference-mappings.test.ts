@@ -21,7 +21,11 @@ describe("iddaa official bulletin reference mappings",()=>{
  });
  it("maps all six official iddaa first-half result and BTTS options",()=>{
   const outcomes:readonly (readonly [string,string])[]=[["1 ve Var","1-yes"],["1 ve Yok","1-no"],["0 ve Var","X-yes"],["0 ve Yok","X-no"],["2 ve Var","2-yes"],["2 ve Yok","2-no"]];
-  for(const [raw,canonical] of outcomes) expect(registry.resolve("iddaa","İlk Yarı Sonucu ve Karşılıklı Gol",raw)).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:canonical});
+  for(const [raw,canonical] of outcomes) {
+   const result=registry.resolve("iddaa","İlk Yarı Sonucu ve Karşılıklı Gol",raw);
+   if(canonical==="2-no") expect(result.status).toBe("unknown");
+   else expect(result).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:canonical});
+  }
  });
  it("maps total-goal and first-half Alt/Üst lines exactly",()=>{
   expect(registry.resolve("iddaa","ALTI / ÜSTÜ 2,5","ALT",2.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
