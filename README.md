@@ -1,26 +1,37 @@
 # Tahminsel V2
 
-Clean-slate rebuild of Tahminsel on an isolated branch. The legacy default branch is not modified.
+Tahminsel V2 is a clean rebuild on the isolated `v2-clean-start` branch.
 
-## First development gate
-The first deliverable is the shared betting-language and settlement-semantics layer. Prediction engines must not consume raw bookmaker labels directly.
+## Product scope
 
-## Architecture
-- `src/domain/bets`: canonical market and selection vocabulary; source-specific mappings; settlement-rule provenance.
-- `src/domain/matches`: canonical match identity and source reconciliation.
-- `src/engines`: three independent expert engines (goals/results, match statistics, player performance).
-- `src/decision`: cross-engine consistency and central decision logic.
-- `src/coupons`: system coupon construction and settlement.
-- `src/quality`: validation, provenance, completeness, and test gates.
+The prediction system has exactly two specialist bots:
 
-## Non-negotiable data rules
-- Never invent missing markets, odds, statistics, or settlement rules.
-- Preserve source and retrieval provenance for every imported fact.
-- Keep unknown or conflicting data explicitly unknown/conflicted; do not silently guess.
-- A market mapping is not production-ready until its meaning and settlement rule are source-verified and tested.
+1. **Goals and match result** — goals, BTTS, scores, half-time/full-time and match-result markets.
+2. **Match statistics** — team and match statistics such as corners, cards, shots, offsides, fouls and possession.
+
+They feed a shared central decision and coupon engine. Betting-market meaning and source verification are shared data prerequisites, not a separate prediction bot.
+
+**Out of scope:** player betting, player statistics, player-performance analysis and any player-specific bot or market. Do not reintroduce these under another name.
+
+## Core areas
+
+- `src/domain/bets`: canonical market vocabulary, bookmaker mappings, source evidence, settlement and validation.
+- `src/domain/engines`: the two specialist bots and central decision engine.
+- `scripts` and `.github/workflows`: BSD historical archive ingestion, quota controls, read-only audits and dashboard publishing.
+- `docs/storage`: PostgreSQL/Supabase archive schema, migrations and setup instructions.
+- `tests`: unit, integration and quality-gate coverage.
+
+## Data integrity rules
+
+- Never invent missing fixtures, markets, odds, statistics or settlement rules.
+- Preserve source identity, retrieval time and evidence provenance.
+- Keep unknown, incomplete and conflicting data explicit; fail closed rather than guessing.
+- Archive completed-match data idempotently and resume from durable checkpoints.
+- Do not spend BSD API quota on requests beyond the configured budget.
 - Predictions are probabilities, not guarantees.
 
 ## Development
+
 Node.js 20+.
 
 ```sh
