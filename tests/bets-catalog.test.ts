@@ -368,6 +368,7 @@ describe("canonical betting vocabulary",()=>{
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
+   expect(market.selections).toEqual([]);
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl==="https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf")).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
