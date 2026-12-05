@@ -17,6 +17,12 @@ function makeRecord() {
     },
     coverage,
     sections: {
+      odds: {
+        markets: {
+          "1x2": [{ name: "Home", odds: 1.8 }],
+          "btts": [{ name: "Yes", odds: 1.9 }]
+        }
+      },
       stats: {
         event_id: eventId,
         stats: {
@@ -61,6 +67,21 @@ describe("BSD archive observation adapter", () => {
     expect(after).toEqual(before);
     expect(after).toHaveLength(28);
     expect(after.every(item => item.metric !== "goals" && item.metric !== "odds")).toBe(true);
+  });
+
+  it("keeps archived odds separate from expert statistical observations", () => {
+    const record = makeRecord();
+    expect(record.presentSections).toContain("odds");
+    expect(record.sections.odds).toEqual({
+      markets: {
+        "1x2": [{ name: "Home", odds: 1.8 }],
+        "btts": [{ name: "Yes", odds: 1.9 }]
+      }
+    });
+    const observations = mapBsdArchiveRecordToObservations(record);
+    expect(observations).toHaveLength(28);
+    expect(observations.every(item => !String(item.metric).includes("odds"))).toBe(true);
+    expect(observations.every(item => item.sourceId === "bsd-archive")).toBe(true);
   });
 
   it("does not invent zero for null or missing counters", () => {
