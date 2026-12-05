@@ -60,6 +60,25 @@ describe("canonical betting vocabulary",()=>{
   }
   expect(auditCanonicalMarketCatalog(INITIAL_MARKET_CATALOG).filter(x=>x.code==="dynamic_market_missing_selection_templates")).toEqual([]);
  });
+ it("keeps official completed-pass markets as at-least thresholds and half variants unverified",()=>{
+  for(const id of ["team-passes-completed","total-passes-completed"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.selectionModel).toBe(id==="team-passes-completed"?"team_threshold":"match_threshold");
+   expect(market.thresholdPolicy).toBe("integer_at_least");
+   expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["at-least"]);
+   expect(market.timeScope).toBe("regulation_90_plus_stoppage");
+   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("karsilasma-ozel-bahisleri-20393") && (e.notes ?? "").includes("en az X"))).toBe(true);
+   expect(market.selections).toEqual([]);
+  }
+  for(const id of ["first-half-passes-completed","second-half-passes-completed"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.selections).toEqual([]);
+   expect(market.evidence?.some(e=>(e.notes ?? "").includes("yarı başarılı pas marketi"))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+ });
  it("models every dynamic Alt/Üst market as a European half line, not an integer threshold",()=>{
   const ids=[
    "second-half-goals-over-under","referee-var-review-count-over-under",
@@ -69,7 +88,7 @@ describe("canonical betting vocabulary",()=>{
    "first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed",
    "total-fouls","fouls-won","first-half-fouls-won","second-half-fouls-won",
    "first-half-passes-attempted","second-half-passes-attempted","total-passes",
-   "first-half-passes-completed","second-half-passes-completed","total-passes-completed",
+   "first-half-passes-completed","second-half-passes-completed",
    "first-half-passes-failed","second-half-passes-failed","total-passes-failed",
    "first-half-team-possession","second-half-team-possession","team-possession","total-penalties-over-under","extra-time-goals-over-under"
   ];
@@ -545,6 +564,8 @@ describe("canonical betting vocabulary",()=>{
    ["team-goal-kicks","team_or_total_threshold","integer_at_least"],
    ["total-goal-kicks","match_threshold","integer_at_least"],
    ["total-goalkeeper-saves","match_threshold","integer_at_least"],
+   ["total-passes-completed","match_threshold","integer_at_least"],
+   ["team-passes-completed","team_threshold","integer_at_least"],
   ] as const;
   for(const [id,selectionModel,thresholdPolicy] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
