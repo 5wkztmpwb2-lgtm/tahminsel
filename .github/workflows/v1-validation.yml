@@ -18,6 +18,7 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: node --check scripts/update-data.js
+      - run: node --check scripts/bot-decisions.js
       - run: npm test
       - run: npm run typecheck
       - name: BSD Supabase arşiv anlama denetimi (salt okunur)
