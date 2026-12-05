@@ -247,4 +247,40 @@ describe("match statistics bot", () => {
     }));
   });
 
+
+  it("blocks the conflicted first-half result + BTTS outcome before any specialist model can run", () => {
+    const conflictedSelection = {
+      marketId: "first-half-result-and-btts",
+      selectionId: "2-no",
+      marketLabelTr: "İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol",
+      selectionLabelTr: "2 ve Yok",
+      semanticVersion: "catalog-unverified",
+      period: "first_half" as const,
+    };
+    const predict = vi.fn(() => ({
+      probability: 0.7, confidence: "high" as const,
+      rationaleCodes: ["must_not_run"], evidenceIds: ["team-evidence"],
+    }));
+
+    const result = runMatchStatisticsBot({
+      ...base,
+      selections: [conflictedSelection],
+    }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: [conflictedSelection.marketId], predict },
+    });
+
+    expect(predict).not.toHaveBeenCalled();
+    expect(result).toMatchObject({
+      status: "blocked",
+      warnings: ["meaning_selection_provenance_failed"],
+      forecasts: [{
+        marketId: "first-half-result-and-btts",
+        selectionId: "2-no",
+        status: "blocked",
+        blockedReason: "selection_not_runtime_issued",
+      }],
+    });
+  });
+
 });
