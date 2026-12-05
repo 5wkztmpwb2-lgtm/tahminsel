@@ -18,6 +18,7 @@ export interface FirstHalfResultBttsMeaning {
 export function describeFirstHalfResultAndBttsSelection(
   selectionId: string
 ): FirstHalfResultBttsMeaning | null {
+  const normalizedSelectionId = selectionId.trim().toUpperCase().replace(/^0(?=-)/, "X");
   const meanings: Record<FirstHalfResultBttsSelectionId, FirstHalfResultBttsMeaning> = {
     "1-yes": {
       selectionId: "1-yes",
@@ -68,7 +69,7 @@ export function describeFirstHalfResultAndBttsSelection(
       exampleHalfTimeScores: ["0-1", "0-2"]
     }
   };
-  return Object.prototype.hasOwnProperty.call(meanings, selectionId)
-    ? meanings[selectionId as FirstHalfResultBttsSelectionId]
+  return Object.prototype.hasOwnProperty.call(meanings, normalizedSelectionId)
+    ? meanings[normalizedSelectionId as FirstHalfResultBttsSelectionId]
     : null;
 }
