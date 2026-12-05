@@ -168,6 +168,26 @@ describe("whole canonical market catalog audit", () => {
     expect(codes).toContain("dynamic_market_missing_selection_templates");
   });
 
+  it("audits and validates dynamic European over-under lines without integer thresholds", () => {
+    const dynamic: CanonicalMarket = {
+      id: "dynamic-line-shots", family: "shots", labelTr: "Toplam Şut Alt/Üst", verification: "verified",
+      linePolicy: "european_half", selectionModel: "over_under_line", selections: [], evidence: [evidence],
+      selectionTemplates: [
+        { id: "under", labelTr: "Alt", verification: "verified", evidence: [evidence] },
+        { id: "over", labelTr: "Üst", verification: "verified", evidence: [evidence] },
+      ],
+    };
+    expect(auditCanonicalMarketCatalog([dynamic])).toEqual([]);
+    const valid: SourceMarketLabel = {
+      ...mapping, rawMarketName: "Toplam Şut", rawSelectionName: "Üst",
+      marketId: dynamic.id, selectionId: "over", line: 22.5,
+    };
+    expect(validateProductionMapping(valid, [dynamic]).ready).toBe(true);
+    expect(validateProductionMapping({ ...valid, line: 22.25 }, [dynamic]).ready).toBe(false);
+    expect(validateProductionMapping({ ...valid, threshold: 22 }, [dynamic]).ready).toBe(false);
+    expect(validateProductionMapping({ ...valid, line: undefined }, [dynamic]).ready).toBe(false);
+  });
+
   it("rejects static selections attached to a dynamic threshold market", () => {
     const dynamic: CanonicalMarket = {
       id: "dynamic-shots", family: "shots", labelTr: "Şut eşiği", verification: "unverified",
