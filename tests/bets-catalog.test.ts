@@ -635,6 +635,12 @@ describe("canonical betting vocabulary",()=>{
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_90_plus_stoppage");
   }
  });
+ it("requires an explicit settlement clock for every verified market except kickoff",()=>{
+  const missing=INITIAL_MARKET_CATALOG.filter(m=>m.verification==="verified" && m.id!=="kickoff-team" && m.timeScope===undefined).map(m=>m.id);
+  expect(missing).toEqual([]);
+  const halfMarkets=INITIAL_MARKET_CATALOG.filter(m=>m.id.startsWith("first-half-") || m.id.startsWith("second-half-"));
+  expect(halfMarkets.every(m=>m.timeScope!==undefined)).toBe(true);
+ });
  it("assigns regulation, live-remaining, extra-time and shootout scopes explicitly",()=>{
   const regulation=["match-result","double-chance","both-teams-to-score","first-second-half-btts-combination","both-halves-btts","total-goals-over-under","total-goals-range","total-corners-over-under","goal-method","corner-odd-even","total-goals-odd-even","home-team-win-to-nil","away-team-win-to-nil","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","match-result-and-btts","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","penalty-occurs","draw-no-bet","home-team-goals-odd-even","away-team-goals-odd-even","home-team-corners-odd-even","away-team-corners-odd-even","extra-time-occurs"];
   for(const id of regulation)expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_90_plus_stoppage");
