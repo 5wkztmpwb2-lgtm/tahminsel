@@ -68,4 +68,24 @@ describe("raw bookmaker snapshot capture",()=>{
   expect(result.quarantined).toHaveLength(1);
   expect(result.quarantined[0]).toMatchObject({labelProvenance:"aggregator_normalized",rawMarketName:"Maç Sonucu",rawSelectionName:"1",mappingStatus:"unknown",reason:"Aggregator-normalized labels are not operator-native evidence"});
  });
+
+ it("keeps BSD consensus odds quarantined instead of attributing them to Nesine",()=>{
+  const bsdConsensusSnapshot={
+   ...snapshot,
+   labelProvenance:"aggregator_normalized" as const,
+   bookmaker:"nesine" as const,
+   sourceUrl:"https://sports.bzzoiro.com/api/v2/events/9081/odds/",
+   payloadVersion:"bsd-football-v2",
+   markets:[{name:"1X2",selections:[{name:"Home",odds:1.8},{name:"Draw",odds:3.4},{name:"Away",odds:4.2}]}]
+  };
+  const result=captureBookmakerSnapshot(bsdConsensusSnapshot,createProductionBettingMappingRegistry());
+  expect(result.status).toBe("captured");
+  if(result.status!=="captured")return;
+  expect(result.accepted).toHaveLength(0);
+  expect(result.quarantined).toHaveLength(3);
+  expect(result.quarantined.every(item=>item.bookmaker==="nesine")).toBe(true);
+  expect(result.quarantined.every(item=>item.labelProvenance==="aggregator_normalized")).toBe(true);
+  expect(result.quarantined.every(item=>item.reason==="Aggregator-normalized labels are not operator-native evidence")).toBe(true);
+ });
+
 });
