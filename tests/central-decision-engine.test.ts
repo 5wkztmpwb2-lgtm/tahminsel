@@ -184,7 +184,11 @@ describe("central decision engine", () => {
   });
 
   it("rejects a bot output that tries to price another bot's market", () => {
-    const result = runCentralDecisionEngine(input, [
+    const playerOnlyInput: SharedExpertBotInput = {
+      ...input,
+      selections: input.selections.filter((selection) => selection.marketId === "player-goals"),
+    };
+    const result = runCentralDecisionEngine(playerOnlyInput, [
       output("goals-and-result", "player-goals", "p1"),
     ]);
     expect(result.candidates).toHaveLength(0);
