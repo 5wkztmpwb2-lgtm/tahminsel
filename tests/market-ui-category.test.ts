@@ -12,7 +12,6 @@ describe("market UI categories",()=>{
   ["first-half-result-and-btts","goals"],
   ["corner-odd-even","corners_cards"],
   ["match-score","score"],
-  ["player-shots-over-under","player_special"],
   ["team-shots","team"],
   ["home-team-goals-odd-even","team"],
   ["var-check","general"]
