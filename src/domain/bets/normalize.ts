@@ -137,7 +137,7 @@ export function normalizeFirstHalfResultAndBttsSelection(bookmaker:Bookmaker,raw
  if(!validBookmaker(bookmaker) || typeof raw !== "string" || raw.trim().length === 0) {
   return {status:"unknown",reason:"Invalid bookmaker or first-half result + BTTS label"};
  }
- const value=raw.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g," ").replace(/\+/g," ve ");
+ const value=raw.trim().toLocaleLowerCase("tr-TR").replace(/\s*\+\s*/g," ve ").replace(/\s+/g," ");
  const match=value.match(/^(1|0|x|2) ve (var|yok|evet|hayır|hayir)$/);
  if(!match)return {status:"unknown",reason:"Unrecognized first-half result + BTTS selection: "+raw};
  // 0 and X are equivalent draw tokens in this market; source-specific production
