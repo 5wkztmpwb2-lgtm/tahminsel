@@ -190,6 +190,21 @@ describe("whole canonical market catalog audit", () => {
     expect(validateProductionMapping(withoutLine, [dynamic]).ready).toBe(false);
   });
 
+  it("requires an explicit numeric threshold for every threshold-based market mapping", () => {
+    const dynamic: CanonicalMarket = {
+      id: "dynamic-shots", family: "shots", labelTr: "Takım şut eşiği", verification: "verified",
+      evidence: [evidence], selectionModel: "match_threshold", thresholdPolicy: "integer_at_least", selections: [],
+      selectionTemplates: [{ id: "at-least", labelTr: "En az", verification: "verified", evidence: [evidence] }],
+    };
+    const base: SourceMarketLabel = {
+      ...mapping, rawMarketName: "Toplam Şut", rawSelectionName: "En az", marketId: dynamic.id, selectionId: "at-least",
+    };
+    expect(validateProductionMapping(base, [dynamic])).toMatchObject({ ready: false });
+    expect(validateProductionMapping({ ...base, threshold: 18 }, [dynamic])).toEqual({ ready: true });
+    expect(validateProductionMapping({ ...base, threshold: -1 }, [dynamic]).ready).toBe(false);
+    expect(validateProductionMapping({ ...base, threshold: 18.5 }, [dynamic]).ready).toBe(false);
+  });
+
   it("rejects static selections attached to a dynamic threshold market", () => {
     const dynamic: CanonicalMarket = {
       id: "dynamic-shots", family: "shots", labelTr: "Şut eşiği", verification: "unverified",
