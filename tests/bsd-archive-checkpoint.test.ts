@@ -7,9 +7,9 @@ describe("BSD archive checkpoint", () => {
     const second = advanceBsdArchiveCheckpoint(first, { offset: 0, eventIds: [9, 8], reportedCount: 3 });
     expect(second.nextOffset).toBe(2);
     expect(second.status).toBe("pending");
-    const final = advanceBsdArchiveCheckpoint(second, { offset: 2, eventIds: [9], reportedCount: 3 });
+    const final = advanceBsdArchiveCheckpoint(second, { offset: 2, eventIds: [7], reportedCount: 3 });
     expect(final.nextOffset).toBe(3);
-    expect(final.processedEventIds).toEqual([8, 9]);
+    expect(final.processedEventIds).toEqual([7, 8, 9]);
     expect(final.status).toBe("complete");
   });
 
@@ -23,6 +23,15 @@ describe("BSD archive checkpoint", () => {
     expect(() => advanceBsdArchiveCheckpoint(cp, { offset: 0, eventIds: [1], reportedCount: 4 })).toThrow();
     expect(() => advanceBsdArchiveCheckpoint(cp, { offset: 0, eventIds: [], reportedCount: 3 })).toThrow();
     expect(() => advanceBsdArchiveCheckpoint(cp, { offset: 0, eventIds: [0], reportedCount: 3 })).toThrow();
+  });
+
+  it("rejects duplicate IDs within a page and IDs already present in the checkpoint", () => {
+    const cp = createBsdArchiveCheckpoint({ leagueId: 1, seasonId: 2, expectedFinishedCount: 4, pageSize: 2 });
+    const first = advanceBsdArchiveCheckpoint(cp, { offset: 0, eventIds: [8, 9], reportedCount: 4 });
+    expect(() => advanceBsdArchiveCheckpoint(first, { offset: 2, eventIds: [9, 10], reportedCount: 4 }))
+      .toThrow("repeats previously processed event ID");
+    expect(() => advanceBsdArchiveCheckpoint(first, { offset: 2, eventIds: [10, 10], reportedCount: 4 }))
+      .toThrow("duplicate event ID");
   });
 
   it("rejects changes after completion", () => {
