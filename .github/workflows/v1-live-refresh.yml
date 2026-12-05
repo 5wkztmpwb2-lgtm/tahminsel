@@ -1,0 +1,33 @@
+name: Tahminsel V1 - Beş Dakikalık Maçkolik Canlı Akış
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: tahminsel-v1-data-refresh
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: V1 kodunu indir
+        uses: actions/checkout@v4
+        with:
+          ref: v1-revival
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Maçkolik canlı skorlarını yenile
+        run: node scripts/mackolik-live.js
+      - name: Yalnızca canlı katmanı kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions@users.noreply.github.com"
+          git add data/mackolik-live.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "V1 Maçkolik canlı skor güncellemesi"
+          git pull --rebase origin v1-revival
+          git push origin HEAD:v1-revival
