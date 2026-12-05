@@ -51,6 +51,13 @@
       .replace(/\s+/g, " ");
   }
 
+  function isPlayerMarket(market) {
+    const text = normalize([
+      market?.key, market?.name, market?.category, market?.description
+    ].filter(Boolean).join(" "));
+    return /\\b(player|players|scorer|scorers|assist|assists|oyuncu|golcu|asist)\\b/.test(text);
+  }
+
   function numberIn(value) {
     const match = String(value || "").match(/\d+(?:[.,]\d+)?/);
     return match ? Number(match[0].replace(",", ".")) : null;
@@ -456,6 +463,7 @@
   }
 
   function buildModelOnlyMarkets(model, def) {
+    if (isPlayerMarket(model)) return [];
     const outcomes = Array.isArray(model.outcomes) ? model.outcomes : [];
     const groups = new Map();
     const lineTypes = ["total", "team"];
@@ -472,7 +480,7 @@
       groups.get(key).push({
         name: outcome.name,
         point,
-        description: outcome.description || model.description || model.playerName || null,
+        description: outcome.description || model.description || null,
         odds: null,
         model_probability: outcome.model_probability
       });
@@ -509,6 +517,7 @@
     const joined = [];
 
     for (const model of models) {
+      if (isPlayerMarket(model)) continue;
       const def = definition(model);
       if (!def) continue;
 
@@ -526,6 +535,7 @@
 
         for (const book of result.bookmakers || []) {
           for (const realMarket of book.markets || []) {
+            if (isPlayerMarket(realMarket)) continue;
             if (!acceptedKeys.includes(realMarket.key) && betRules?.identifyMarket(realMarket)?.key !== def.key) continue;
 
             if (def.type === "correctscore") {
@@ -677,6 +687,7 @@
       if (!matchOddsResult(result, match)) continue;
       for (const book of result.bookmakers || []) {
         for (const realMarket of book.markets || []) {
+          if (isPlayerMarket(realMarket)) continue;
           const recognizedModel = models.some(model => {
             const def = definition(model);
             return def && ((def.keys || [def.key]).includes(realMarket.key) || betRules?.identifyMarket(realMarket)?.key === def.key);
@@ -752,7 +763,6 @@
               /goal.?kick|kale.?vur/.test(categoryText) ? "Kale Vuruşu" :
               /save|kurtaris/.test(categoryText) ? "Kurtarış" :
               /btts|both.?teams|karsilikli.?gol|kg/.test(categoryText) ? "KG" :
-              /player|oyuncu|assists|scorer/.test(categoryText) ? "Oyuncu" :
               /team.?total|team.?to.?score|home.?team|away.?team/.test(categoryText) ? "Takım" :
               /correct.?score|dogru.?skor|scoreline/.test(categoryText) ? "Skor" :
               /goal|gol|score|total|totals/.test(categoryText) ? "Gol" :
