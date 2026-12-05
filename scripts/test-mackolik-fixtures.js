@@ -71,8 +71,9 @@ assert.equal(result.latest.matches[0].id,"espn-123","Canonical match ID must rem
 assert.equal(result.latest.matches[0].fixtureSource,"Maçkolik");
 assert.equal(result.latest.matches[0].sourceProvider,"Maçkolik");
 assert.equal(result.latest.matches[0].halfTimeScore.home,1);
-assert.equal(result.latest.history.length,2,"Existing completed history must be preserved.");
-assert.equal(result.latest.stats_history["tur.1"].length,1);
+assert.equal(result.latest.history.length,1,"Maçkolik geçmişi BSD/ana geçmiş alanına yazılmamalı.");
+assert.equal(result.latest.stats_history["tur.1"],undefined,"Maçkolik geçmişi BSD istatistik havuzuna yazılmamalı.");
+assert.equal(result.archive.matches[0].sourceProvider,"Maçkolik","Maçkolik geçmişi kendi arşivinde kalmalı.");
 assert.equal(result.archive.matches[0].statistics.statisticsStatus,"missing");
 assert.equal(result.publicArchive.matches.length,1);
 
