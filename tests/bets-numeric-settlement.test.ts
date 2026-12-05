@@ -109,6 +109,11 @@ describe("period-specific offside over/under settlement",()=>{
   expect(settleSecondHalfOffsidesOverUnder(s,3.5,"over")).toEqual({status:"settled",outcome:"loss"});
   expect(settleFullTimeOffsidesOverUnder(s,4.5,"over")).toEqual({status:"settled",outcome:"win"});
  });
+ it("fails closed when an offside snapshot is missing or malformed",()=>{
+  expect(settleFirstHalfOffsidesOverUnder(null as never,0.5,"over").status).toBe("invalid");
+  expect(settleSecondHalfOffsidesOverUnder(undefined as never,0.5,"over").status).toBe("invalid");
+  expect(settleFullTimeOffsidesOverUnder({firstHalf:1} as never,0.5,"over").status).toBe("invalid");
+ });
  it("rejects negative, fractional or inconsistent offside counts",()=>{
   expect(settleFirstHalfOffsidesOverUnder({firstHalf:-1,fullTime:2},0.5,"over").status).toBe("invalid");
   expect(settleSecondHalfOffsidesOverUnder({firstHalf:2.5,fullTime:4},0.5,"over").status).toBe("invalid");
