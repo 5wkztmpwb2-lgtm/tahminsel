@@ -93,4 +93,32 @@ describe("raw bookmaker response adapter", () => {
     expect(captureRawBookmakerResponse({ ...base, responseBody: new Uint8Array() }, registry).status).toBe("invalid_snapshot");
     expect(captureRawBookmakerResponse({ ...base, responseBody: bytes, parseMarkets: () => { throw new Error("bad payload"); } }, registry)).toMatchObject({ status: "invalid_snapshot", accepted: [], quarantined: [] });
   });
+  it("preserves raw 0 and X draw aliases in quarantine instead of silently rewriting feed labels", () => {
+    const result = captureRawBookmakerResponse({
+      bookmaker: "iddaa",
+      sourceEventId: "event-draw-aliases",
+      fetchedAt: "2026-12-04T10:00:00Z",
+      payloadVersion: "provider-v1",
+      sourceUrl: "https://feed.example.test/v1/odds",
+      responseBody: bytes,
+      parseMarkets: () => [{
+        name: "Maç Sonucu",
+        selections: [
+          { name: "0", odds: "3.10" },
+          { name: "X", odds: "3.10" }
+        ]
+      }]
+    }, registry);
+
+    expect(result.status).toBe("captured");
+    if (result.status !== "captured") return;
+    expect(result.accepted).toHaveLength(0);
+    expect(result.quarantined).toHaveLength(2);
+    expect(result.quarantined.map(item => item.rawSelectionName)).toEqual(["0", "X"]);
+    expect(result.quarantined.every(item =>
+      item.mappingStatus === "unknown" &&
+      item.reason === "Aggregator-normalized labels are not operator-native evidence"
+    )).toBe(true);
+  });
+
 });
