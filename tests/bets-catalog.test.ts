@@ -71,7 +71,7 @@ describe("canonical betting vocabulary",()=>{
    "first-half-passes-attempted","second-half-passes-attempted","total-passes",
    "first-half-passes-completed","second-half-passes-completed","total-passes-completed",
    "first-half-passes-failed","second-half-passes-failed","total-passes-failed",
-   "first-half-team-possession","team-possession","total-penalties-over-under","extra-time-goals-over-under"
+   "first-half-team-possession","second-half-team-possession","team-possession","total-penalties-over-under","extra-time-goals-over-under"
   ];
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
