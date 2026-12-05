@@ -95,7 +95,7 @@ export function mapBsdArchiveRecordToObservations(
           value,
           unit: "count",
           period: period.period,
-          authority: "primary_provider",
+          authority: mapping.authority,
           completeness: "complete",
           sourceId: "bsd-archive",
           evidenceId: key,
