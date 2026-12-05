@@ -636,7 +636,7 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("requires an explicit settlement clock for every verified market except kickoff",()=>{
-  const missing=INITIAL_MARKET_CATALOG.filter(m=>m.verification==="verified" && m.id!=="kickoff-team" && m.timeScope===undefined).map(m=>m.id);
+  const missing=INITIAL_MARKET_CATALOG.filter(m=>m.verification==="verified" && m.timeScope===undefined).map(m=>m.id);
   expect(missing).toEqual([]);
   const halfMarkets=INITIAL_MARKET_CATALOG.filter(m=>m.id.startsWith("first-half-") || m.id.startsWith("second-half-"));
   expect(halfMarkets.every(m=>m.timeScope!==undefined)).toBe(true);
@@ -647,7 +647,7 @@ describe("canonical betting vocabulary",()=>{
   for(const id of ["next-corner-team","remaining-match-result"])expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("remaining_match_only");
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-result")?.timeScope).toBe("extra_time_only");
   for(const id of ["penalty-shootout-occurs","penalty-shootout-winner"])expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_plus_extra_time_and_shootout");
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="kickoff-team")?.timeScope).toBeUndefined();
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="kickoff-team")?.timeScope).toBe("pre_match_only");
  });
  it("pins official operator settlement clocks to the documented match period",()=>{
   const regulation=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","total-cards-over-under","most-cards-team","total-penalties-over-under","home-team-most-goals-half","winning-margin"];
