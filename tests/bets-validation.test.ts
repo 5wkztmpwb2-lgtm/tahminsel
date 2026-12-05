@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findConflictingRawLabels, validateProductionMapping } from "../src/domain/bets/index.js";
+import { auditCanonicalMarketCatalog, findConflictingRawLabels, validateProductionMapping } from "../src/domain/bets/index.js";
 import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/index.js";
 
 const evidence = { bookmaker: "iddaa" as const, sourceUrl: "https://www.iddaa.com/yardim/futbol", checkedAt: "2026-12-04T00:00:00Z" };
@@ -141,4 +141,71 @@ describe("production mapping gate", () => {
     expect(() => validateProductionMapping(mapping, malformedSelection)).not.toThrow();
     expect(validateProductionMapping(mapping, malformedSelection).ready).toBe(false);
   });
+
+describe("whole canonical market catalog audit", () => {
+  it("accepts a fully verified catalog with official evidence at market and selection levels", () => {
+    expect(auditCanonicalMarketCatalog(catalog)).toEqual([]);
+  });
+
+  it("rejects duplicate market IDs and duplicate selection IDs", () => {
+    const duplicateMarket = [...catalog, { ...catalog[0]!, labelTr: "Kopya market" }];
+    expect(auditCanonicalMarketCatalog(duplicateMarket).map(issue => issue.code)).toContain("duplicate_market_id");
+
+    const duplicateSelection: CanonicalMarket[] = [{
+      ...catalog[0]!,
+      selections: [...catalog[0]!.selections, { ...catalog[0]!.selections[0]!, labelTr: "Kopya seçim" }]
+    }];
+    expect(auditCanonicalMarketCatalog(duplicateSelection).map(issue => issue.code)).toContain("duplicate_selection_id");
+  });
+
+  it("requires dynamic markets to use templates and an explicit threshold policy", () => {
+    const dynamic: CanonicalMarket = {
+      id: "dynamic-shots", family: "shots", labelTr: "Şut eşiği", verification: "unverified",
+      selections: [], selectionModel: "match_threshold", selectionTemplates: [],
+    };
+    const codes = auditCanonicalMarketCatalog([dynamic]).map(issue => issue.code);
+    expect(codes).toContain("dynamic_market_missing_threshold_policy");
+    expect(codes).toContain("dynamic_market_missing_selection_templates");
+  });
+
+  it("rejects static selections attached to a dynamic threshold market", () => {
+    const dynamic: CanonicalMarket = {
+      id: "dynamic-shots", family: "shots", labelTr: "Şut eşiği", verification: "unverified",
+      selectionModel: "match_threshold", thresholdPolicy: "integer_at_least",
+      selections: [{ id: "10+", labelTr: "10+", verification: "unverified", evidence: [] }],
+      selectionTemplates: [{ id: "at-least", labelTr: "En az eşik", verification: "unverified", evidence: [] }],
+    };
+    expect(auditCanonicalMarketCatalog([dynamic]).map(issue => issue.code)).toContain("dynamic_market_has_static_selections");
+  });
+
+  it("requires verified markets and selections to carry valid official evidence", () => {
+    const missingEvidence: CanonicalMarket = {
+      ...catalog[0]!, evidence: [],
+      selections: [{ ...catalog[0]!.selections[0]!, evidence: [] }]
+    };
+    const codes = auditCanonicalMarketCatalog([missingEvidence]).map(issue => issue.code);
+    expect(codes).toContain("verified_market_missing_evidence");
+    expect(codes).toContain("verified_selection_missing_evidence");
+  });
+
+  it("rejects unsupported settlement, time-scope and line policies", () => {
+    const invalid = {
+      ...catalog[0]!,
+      settlementPolicy: "asian_cards",
+      timeScope: "full_match_including_penalties",
+      linePolicy: "asian_quarter",
+    } as unknown as CanonicalMarket;
+    const codes = auditCanonicalMarketCatalog([invalid]).map(issue => issue.code);
+    expect(codes).toContain("invalid_settlement_policy");
+    expect(codes).toContain("invalid_time_scope");
+    expect(codes).toContain("invalid_line_policy");
+  });
+
+  it("fails safely when the catalog is not an array", () => {
+    expect(auditCanonicalMarketCatalog(null as unknown as CanonicalMarket[])).toEqual([{
+      code: "invalid_market_identity", message: "Catalog must be an array"
+    }]);
+  });
+});
+
 });
