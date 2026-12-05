@@ -23,7 +23,7 @@ export interface MarketMappingReadiness {
 export function buildMarketMappingReadiness(
   catalog: readonly CanonicalMarket[],
   mappings: readonly SourceMarketLabel[],
-  bookmakers: readonly Bookmaker[] = ["nesine", "iddaa", "bilyoner", "oley", "misli"],
+  bookmakers: readonly Bookmaker[] = ["nesine"],
 ): MarketMappingReadiness[] {
   const safeCatalog = Array.isArray(catalog)
     ? catalog.filter((market): market is CanonicalMarket =>
