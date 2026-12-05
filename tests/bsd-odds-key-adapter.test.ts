@@ -51,6 +51,8 @@ describe("BSD odds key adapter", () => {
     };
     expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"over_25",marketId:"dynamic-line",selectionId:"over",line:2.5},[dynamic])).toBe(true);
     expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"over_25",marketId:"dynamic-line",selectionId:"over"},[dynamic])).toBe(false);
+    expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"over_20",marketId:"dynamic-line",selectionId:"over",line:2},[dynamic])).toBe(false);
+    expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"over_225",marketId:"dynamic-line",selectionId:"over",line:2.25},[dynamic])).toBe(false);
   });
 
   it("recognizes coverage keys as availability only, never as a quoted selection", () => {
