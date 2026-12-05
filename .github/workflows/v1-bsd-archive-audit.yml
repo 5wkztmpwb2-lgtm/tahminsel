@@ -7,6 +7,9 @@ on:
     paths:
       - scripts/bsd-supabase-archive-understanding-audit.ts
       - scripts/bsd-supabase-observation-reader.ts
+      - src/domain/bets/bsd-archive-observation-adapter.ts
+      - src/domain/bets/stat-provider-catalog.ts
+      - tests/bsd-archive-observation-adapter.test.ts
       - scripts/certs/supabase-prod-ca-2021.crt
       - .github/workflows/v1-bsd-archive-audit.yml
 
