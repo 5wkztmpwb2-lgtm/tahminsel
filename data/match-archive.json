@@ -2,7 +2,7 @@
   "updated_at": "2026-12-05T17:20:43.903Z",
   "source": "ESPN public soccer API",
   "description": "Tamamlanmış maçların kalıcı skor ve istatistik arşivi",
-  "total_matches": 1875,
+  "total_matches": 1876,
   "matches_with_statistics": 1420,
   "matches_waiting_for_statistics": 451,
   "matches": [
@@ -2058384,6 +2058384,42 @@
       "homeScore": 0,
       "awayScore": 0,
       "winner": "draw",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "statistics": {
+        "available": false,
+        "statisticsStatus": "missing",
+        "source": null,
+        "teamStatistics": [],
+        "playerStatistics": [],
+        "playerEvents": []
+      }
+    },
+    {
+      "id": "mackolik-4493282",
+      "eventId": null,
+      "mackolikId": "4493282",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4493282",
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "league": "İspanya · La Liga",
+      "country": "İspanya",
+      "leagueName": "La Liga",
+      "leagueSlug": "esp.1",
+      "home": "Barakaldo",
+      "away": "Athletic Bilbao II",
+      "date": "2026-12-05T15:30:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 1,
+      "winner": "away",
       "halfTimeScore": {
         "home": 0,
         "away": 0,
