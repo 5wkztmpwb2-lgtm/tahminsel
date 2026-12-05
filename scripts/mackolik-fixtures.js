@@ -185,6 +185,7 @@ function applyFixtures(args){
  }
  if(Array.isArray(latest.history))latest.history=latest.history.filter(item=>!isMackolikHistory(item));
  // Maçkolik completed matches are stored only in the Maçkolik archive files above.
+ // The public upcoming feed is Maçkolik-only; BSD remains historical-only.
  // Never append Maçkolik history into the BSD/Supabase history fields in latest.
  archive.matches=archived;archive.total_matches=archived.length;archive.matches_with_statistics=archived.filter(item=>item.statistics&&item.statistics.available===true).length;
  publicArchive.matches=publicRows;publicArchive.total_matches=publicRows.length;
