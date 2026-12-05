@@ -1,4 +1,5 @@
 import {describe,expect,it} from "vitest";
+import {describeFirstHalfResultAndBttsSelection} from "../src/domain/bets/first-half-result-btts-semantics.js";
 import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence,normalizeMatchResultSelection,normalizeFirstHalfResultSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
 
@@ -48,6 +49,27 @@ describe("canonical betting vocabulary",()=>{
   expect(normalizeHalfTimeFullTimeSelection("iddaa","1/X/2").status).toBe("unknown");
  });
  it("keeps first-half result + first-half BTTS separate with six outcomes",()=>expect(FIRST_HALF_RESULT_AND_BTTS.selections).toHaveLength(6));
+
+ it("describes all six first-half result + BTTS outcomes with exact 0/X draw display",()=>{
+  const expected=[
+   ["1-yes","1 ve Var","2-1"],
+   ["1-no","1 ve Yok","1-0"],
+   ["X-yes","0 ve Var","1-1"],
+   ["X-no","0 ve Yok","0-0"],
+   ["2-yes","2 ve Var","1-2"],
+   ["2-no","2 ve Yok","0-1"]
+  ] as const;
+  for(const [id,label,example] of expected){
+   const meaning=describeFirstHalfResultAndBttsSelection(id);
+   expect(meaning).not.toBeNull();
+   expect(meaning).toMatchObject({selectionId:id,displayLabel:label});
+   expect(meaning?.exampleHalfTimeScores).toContain(example);
+   expect(meaning?.fullMeaning.length).toBeGreaterThan(10);
+  }
+  expect(describeFirstHalfResultAndBttsSelection("0-yes")).toBeNull();
+  expect(describeFirstHalfResultAndBttsSelection("X-unknown")).toBeNull();
+ });
+
  it("covers documented major match and statistics families",()=>{
   const families=new Set(INITIAL_MARKET_CATALOG.map(x=>x.family));
   for(const family of ["match_result","double_chance","half_time_full_time","half_result_and_btts","both_teams_to_score","goals","half_goals","other_score","corners","cards","offsides","shots","throw_ins","fouls","passes","possession","var","goal_method","odd_even","team_stats","match_events","live_match"]) expect(families.has(family as never)).toBe(true);
