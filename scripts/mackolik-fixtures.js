@@ -204,7 +204,7 @@ async function fetchDate(dateValue,fetchImpl=fetch){
  return parseLivedata(await response.json());
 }
 async function main(){
- const started=new Date(),health={version:1,checkedAt:started.toISOString(),provider:"Maçkolik",preferredRole:"fixtures_live_and_separate_mackolik_history",status:"checking",httpStatus:null,matchesFetched:0,matchesMapped:0,matchesMerged:0,matchesAdded:0,archiveAdded:0,fallbackActive:true,fallbackSources:["ESPN","BSD"],error:null};
+ const started=new Date(),health={version:1,checkedAt:started.toISOString(),provider:"Maçkolik",preferredRole:"fixtures_live_and_separate_mackolik_history",status:"checking",httpStatus:null,matchesFetched:0,matchesMapped:0,matchesMerged:0,matchesAdded:0,archiveAdded:0,fallbackActive:true,fallbackSources:[],error:null};
  const leagues=readJson(FILES.leagues,{leagues:[]}).leagues||[];
  const latest=readJson(FILES.latest,{matches:[],history:[],stats_history:{}});
  const archive=readJson(FILES.archive,{matches:[]}),publicArchive=readJson(FILES.publicArchive,{matches:[]});
