@@ -43,6 +43,12 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   const bsdRows = Object.values(data.latest?.stats_history || {}).flat().filter(row =>
     row && (row.bsd_stats_source === "BSD" || row.sourceProvider === "BSD" || row.source === "BSD")
   ).length;
+  const bsdAudit = data.bsdArchive || {};
+  const bsdBackfill = bsdAudit.backfillCheckpointTotals || {};
+  const bsdArchiveCount = Number(bsdAudit.archiveRowsScanned || 0);
+  const bsdStatsCount = Number(bsdAudit.finishedMatchesWithStats || 0);
+  const bsdCoverage = Number(bsdAudit.finishedMatchStatsCoveragePercent || 0);
+  const bsdPendingSeasons = Number(bsdBackfill.pendingSeasons || 0);
   const sources = [
     {
       id: "mackolik",
@@ -61,10 +67,12 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
     },
     {
       id: "bsd",
-      label: "BSD tarihsel maç verisi",
-      status: bsdRows > 0 ? "success" : "unknown",
-      checkedAt: data.latest?.updated_at || data.latest?.generatedAt || null,
-      detail: String(bsdRows) + " BSD kaynaklı yerel istatistik kaydı; ana Supabase arşivi ayrı tutulur."
+      label: "BSD Supabase tarihsel arşivi",
+      status: bsdArchiveCount > 0 ? (bsdPendingSeasons > 0 ? "warning" : "success") : bsdRows > 0 ? "success" : "unknown",
+      checkedAt: bsdAudit.generatedAt || data.latest?.updated_at || data.latest?.generatedAt || null,
+      detail: bsdArchiveCount > 0
+        ? bsdArchiveCount.toLocaleString("tr-TR") + " arşiv maçı · " + bsdStatsCount.toLocaleString("tr-TR") + " istatistikli (%" + bsdCoverage.toFixed(2) + ") · backfill " + Number(bsdBackfill.checkpointArchivedMatches || bsdArchiveCount).toLocaleString("tr-TR") + " / " + Number(bsdBackfill.expectedFinishedMatches || 0).toLocaleString("tr-TR") + " · " + bsdPendingSeasons + " sezon bekliyor."
+        : String(bsdRows) + " BSD kaynaklı yerel istatistik kaydı; Supabase denetim özeti bekleniyor."
     },
     {
       id: "nesine",
@@ -106,7 +114,8 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   );
   const staleData = freshness.some(item => item.status === "stale");
   const unknownData = freshness.some(item => item.status === "unknown");
-  const overallStatus = recentFailure || staleData ? "warning" : unknownData ? "unknown" : "success";
+  const sourceWarning = sources.some(item => item.status === "warning");
+  const overallStatus = recentFailure || staleData || sourceWarning ? "warning" : unknownData ? "unknown" : "success";
   const signature = JSON.stringify({
     freshness: freshness.map(item => [item.id, item.updatedAt, item.status]),
     sources: sources.map(item => [item.id, item.status, item.checkedAt, item.detail]),
@@ -143,6 +152,7 @@ async function main() {
     performance: readJson("bot-performance.json"),
     coupons: readJson("coupons.json"),
     mackolik: readJson("mackolik-health.json"),
+    bsdArchive: readJson("bsd-archive-status.json"),
   };
   const next = buildStatus({ runs: payload.workflow_runs || [], data });
   const target = path.join(ROOT, "system-status.json");
