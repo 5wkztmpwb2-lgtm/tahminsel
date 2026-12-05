@@ -52,8 +52,8 @@ export async function ingestBsdArchivePage(
   const maxEvents = options.maxEvents ?? 10;
   const maxApiRequests = options.maxApiRequests ?? 91;
   if (!Number.isSafeInteger(maxEvents) || maxEvents <= 0) throw new Error("maxEvents must be a positive safe integer");
-  if (!Number.isSafeInteger(maxApiRequests) || maxApiRequests < 10) throw new Error("maxApiRequests must be at least 10");
-  const boundedEvents = Math.min(maxEvents, checkpoint.pageSize, Math.floor((maxApiRequests - 1) / 9));
+  if (!Number.isSafeInteger(maxApiRequests) || maxApiRequests < 9) throw new Error("maxApiRequests must be at least 10");
+  const boundedEvents = Math.min(maxEvents, checkpoint.pageSize, Math.floor((maxApiRequests - 1) / 8));
   if (boundedEvents <= 0) throw new Error("API request budget is too small for one event");
   const fetchedAt = options.fetchedAt ?? new Date().toISOString();
   if (!Number.isFinite(new Date(fetchedAt).getTime())) throw new Error("fetchedAt must be a valid date");
