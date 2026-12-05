@@ -80,7 +80,8 @@ export function createBsdArchivedEventRecord(input: BsdArchivedEventInput): BsdA
     seasonId: input.seasonId ?? null,
     recordKey: `bsd:event:${input.eventId}`,
     fetchedAt: fetchedAt.toISOString(),
-    matchStatus: input.coverage.matchStatus,
+    matchStatus: input.coverage.matchStatus ??
+      (typeof input.event.status === "string" ? input.event.status : null),
     coverage: input.coverage,
     sections,
     presentSections,
