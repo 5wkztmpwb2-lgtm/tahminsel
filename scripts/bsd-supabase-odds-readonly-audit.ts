@@ -87,6 +87,35 @@ try {
     ? Object.keys(firstEntry as Record<string, unknown>)
     : [];
   const marketLabels = collectMarketLabels(oddsRoot);
+  const archiveMarketKeysResult = await pool.query(
+    `SELECT DISTINCT market_key
+       FROM bsd_archive_events AS event
+       CROSS JOIN LATERAL jsonb_object_keys(
+         CASE
+           WHEN jsonb_typeof(event.raw_record->'sections'->'odds'->'odds') = 'object'
+           THEN event.raw_record->'sections'->'odds'->'odds'
+           ELSE '{}'::jsonb
+         END
+       ) AS market_key
+      WHERE event.source_id = 'bsd'
+        AND event.raw_record->'sectionFetchStatus'->'odds'->>'state' = 'fetched'
+      ORDER BY market_key
+      LIMIT 5000`
+  );
+  const archiveCoverageKeysResult = await pool.query(
+    `SELECT DISTINCT market_key
+       FROM bsd_archive_events AS event
+       CROSS JOIN LATERAL jsonb_array_elements_text(
+         CASE
+           WHEN jsonb_typeof(event.coverage->'oddsMarkets') = 'array'
+           THEN event.coverage->'oddsMarkets'
+           ELSE '[]'::jsonb
+         END
+       ) AS market_key
+      WHERE event.source_id = 'bsd'
+      ORDER BY market_key
+      LIMIT 5000`
+  );
 
   console.log(JSON.stringify({
     status: "success",
@@ -102,6 +131,10 @@ try {
     firstOddsEntryKeys: firstEntryKeys,
     marketLabels,
     marketLabelCount: marketLabels.length,
+    archiveDistinctOddsKeys: archiveMarketKeysResult.rows.map((entry: { market_key: string }) => entry.market_key),
+    archiveDistinctOddsKeyCount: archiveMarketKeysResult.rowCount,
+    archiveDistinctCoverageMarketKeys: archiveCoverageKeysResult.rows.map((entry: { market_key: string }) => entry.market_key),
+    archiveDistinctCoverageMarketKeyCount: archiveCoverageKeysResult.rowCount,
     note: "Read-only Supabase query; no BSD API calls and no database writes. Odds/prices are intentionally not printed."
   }, null, 2));
 } finally {
