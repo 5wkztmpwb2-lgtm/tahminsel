@@ -57,7 +57,8 @@ try {
   const persistence = createPostgresBsdArchivePersistence(executor);
   const checkpoint = await persistence.loadCheckpoint(leagueId, seasonId);
   if (!checkpoint) throw new Error("No verified BSD archive checkpoint exists for this league-season.");
-  const targetOffset = checkpoint.expectedFinishedCount;
+  // Keep this workflow genuinely bounded: archive at most five new finished events per run.
+  const targetOffset = Math.min(checkpoint.nextOffset + 5, checkpoint.expectedFinishedCount);
   if (checkpoint.pageSize !== 1 ||
       checkpoint.nextOffset < 11 || checkpoint.nextOffset > targetOffset ||
       initialEventIds.some(id => !checkpoint.processedEventIds.includes(id))) {
@@ -121,7 +122,7 @@ try {
     status: "success",
     source: "BSD Football API v2",
     destination: "Supabase PostgreSQL",
-    mode: "full-season-resumable-archive",
+    mode: "five-event-resumable-batch",
     leagueId,
     seasonId,
     startingOffset,
@@ -136,7 +137,7 @@ try {
     apiRequestsForNewEvents: totalApiRequests,
     coverage: integrity.coverage,
     integrityIssueCount: integrity.integrity.integrityIssueCount,
-    note: "Archives every finished match in this league-season, one checkpointed event at a time; quota guard remains active."
+    note: "Archives at most five new finished matches per run; rerun to continue from the persisted checkpoint. Quota guard remains active."
   }, null, 2));
 } finally {
   await pool.end();
