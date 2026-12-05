@@ -174,7 +174,6 @@ export async function ingestBsdArchivePage(
     await optionalFetch("lineups", "lineups", available.lineups);
     await optionalFetch("incidents", "incidents", available.incidents);
     await optionalFetch("commentary", "commentary", detail.has_play_by_play === true ? true : detail.has_play_by_play === false ? false : undefined);
-    await optionalFetch("playerStats", "player-stats", available.player_stats);
     await optionalFetch("odds", "odds", available.odds);
     await optionalFetch("heatmaps", "heatmaps", available.heatmaps);
 
@@ -190,7 +189,6 @@ export async function ingestBsdArchivePage(
         lineups: sections.lineups,
         incidents: sections.incidents,
         commentary: sections.commentary,
-        playerStats: sections.playerStats,
         shotmap: sections.shotmap,
         odds: sections.odds,
         heatmaps: sections.heatmaps
