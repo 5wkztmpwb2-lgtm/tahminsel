@@ -12,7 +12,8 @@ function archivedRecord(eventId: number) {
     fetchedAt: "2026-12-05T01:00:00Z",
     event: {
       id: eventId, status: "finished", kickoff_at: "2026-11-30T18:00:00Z",
-      home_team_id: eventId * 10 + 1, away_team_id: eventId * 10 + 2
+      home_team_id: eventId * 10 + 1, away_team_id: eventId * 10 + 2,
+      home_score: 2, away_score: 1, home_score_ht: 1, away_score_ht: 0
     },
     coverage,
     sections: {
@@ -46,7 +47,7 @@ describe("read-only BSD archive observation reader", () => {
     expect(result).toMatchObject({
       scannedRecords: 1, mappedRecords: 1, nextOffset: null
     });
-    expect(result.observations).toHaveLength(4);
+    expect(result.observations).toHaveLength(16);
     expect(result.observations.every(row => row.authority === "primary_provider")).toBe(true);
   });
 
