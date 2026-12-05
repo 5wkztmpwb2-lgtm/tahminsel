@@ -397,3 +397,41 @@ assert.ok(firstHalfComboLabels.some(x => x.name === "0 ve Yok"));
 assert.ok(firstHalfComboLabels.some(x => x.name === "0 ve Var"));
 assert.ok(!firstHalfComboLabels.some(x => /^X ve /.test(x.name)));
 console.log("first-half draw display label 0 tests: PASS");
+
+
+const playerMarkets = [
+  [{key:"player_goals",category:"Player",name:"Player Goals",playerName:"Robert Lewandowski"}, "player_goals", "playerTotal"],
+  [{key:"player_shots_on_target",category:"Oyuncu",name:"Oyuncu İsabetli Şut",player_id:"p-7"}, "player_shots_on_target", "playerTotal"],
+  [{key:"player_assists",category:"Player",name:"Player Assists"}, "player_assists", "playerTotal"],
+  [{key:"player_to_score",category:"Player",name:"Anytime Goalscorer"}, "player_to_score", "playerBinary"],
+  [{key:"player_to_be_booked",category:"Player",name:"Player to be booked"}, "player_to_be_booked", "playerBinary"]
+];
+for (const [market, key, type] of playerMarkets) {
+  const rule=rules.identifyMarket(market);
+  assert.equal(rule?.key,key,"Oyuncu pazarı tanınmalı: "+key);
+  assert.equal(rule?.type,type);
+}
+const playerTotalRule=rules.identifyMarket(playerMarkets[0][0]);
+assert.equal(rules.normalizeSelection("2.5 Üst",playerTotalRule.type,match),"over");
+assert.deepEqual(rules.selectionConditions(playerTotalRule,"2.5 Üst",match,{line:2.5,playerName:"Robert Lewandowski"}),{
+  period:"MS",entityType:"player",playerId:null,playerName:"Robert Lewandowski",metric:"player_goals",operator:"over",line:2.5
+});
+const playerBinaryRule=rules.identifyMarket(playerMarkets[3][0]);
+assert.equal(rules.normalizeSelection("Evet",playerBinaryRule.type,match),"yes");
+assert.equal(rules.validateOutcomes(playerBinaryRule,[{name:"Evet"},{name:"Hayır"}],match),true);
+assert.equal(rules.identifyMarket({key:"player_shots",category:"Player",name:"Player Shots"}).key,"player_shots");
+assert.equal(rules.identifyMarket({key:"player_shots",category:"Player",name:"Player Shots"}).type,"playerTotal");
+assert.equal(rules.identifyMarket({key:"alternate_totals_shots",name:"Player Shots",category:"Player"}).key,"player_shots",
+  "Oyuncu şutu takım şut pazarına karışmamalı.");
+
+for (const [market,key] of [
+  [{key:"penalty_awarded",name:"Penalty awarded"}, "penalty_awarded"],
+  [{name:"Penaltı Verilir"}, "penalty_awarded"],
+  [{key:"penalty_scored",name:"Penaltıdan Gol"}, "penalty_scored"],
+  [{name:"Kendi Kalesine Gol"}, "own_goal"],
+  [{name:"Geri Dönüş Galibiyeti"}, "comeback_win"],
+  [{name:"Ev Sahibi İki Yarıyı da Kazanır"}, "home_win_both_halves"],
+  [{name:"Deplasman İki Yarıda da Gol Atar"}, "away_score_both_halves"]
+]) assert.equal(rules.identifyMarket(market)?.key,key,"Özel pazar tanınmalı: "+key);
+
+console.log("player and special market interpretation tests: PASS");
