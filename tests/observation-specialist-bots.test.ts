@@ -133,6 +133,54 @@ describe("statistics and player specialist bots", () => {
     }
   });
 
+
+  it("requires a unique healthy source and unambiguous observation evidence", () => {
+    const predict = vi.fn(({ observations: rows }) => ({
+      probability: 0.54, confidence: "low" as const,
+      rationaleCodes: ["verified_stat_history"],
+      evidenceIds: rows.map((item) => item.evidenceId),
+    }));
+    const selection = {
+      marketId: "total-fouls", selectionId: "over:20.5",
+      marketLabelTr: "Toplam faul", selectionLabelTr: "Üst 20.5",
+      semanticVersion: "1", period: "match" as const,
+    };
+    const duplicateEvidence = {
+      ...base.observations[0]!,
+      observationId: "different-observation",
+      evidenceId: base.observations[0]!.evidenceId,
+      metric: "fouls",
+      metricDefinitionId: "fouls-v1",
+    };
+    const validFouls = {
+      ...base.observations[0]!,
+      observationId: "fouls-observation",
+      evidenceId: "fouls-evidence",
+      metric: "fouls",
+      metricDefinitionId: "fouls-v1",
+    };
+    const result = runMatchStatisticsBot({
+      ...base, selections: [selection], observations: [validFouls, duplicateEvidence],
+    }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+    expect(predict).toHaveBeenCalledTimes(1);
+    expect(predict.mock.calls[0]?.[0].observations).toHaveLength(1);
+    expect(predict.mock.calls[0]?.[0].observations[0]?.evidenceId).toBe("fouls-evidence");
+    expect(result.forecasts[0]?.status).toBe("priced");
+
+    const unhealthy = runMatchStatisticsBot({
+      ...base, selections: [selection],
+      sources: [{ sourceId: "official-feed", status: "unavailable", checkedAt: "2026-12-04T11:00:00Z" }],
+      observations: [validFouls],
+    }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+    expect(unhealthy.forecasts[0]?.status).toBe("insufficient_data");
+  });
+
   it("excludes observations recorded after generation even when they precede kickoff", () => {
     const predict = vi.fn(({ observations }) => ({
       probability: 0.58, confidence: "medium" as const,
