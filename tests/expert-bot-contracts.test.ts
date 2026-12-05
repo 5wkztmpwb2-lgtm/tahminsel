@@ -250,4 +250,30 @@ describe("expert bot contracts", () => {
     if (!result.valid) expect(result.errors).toContain("complete_output_without_forecasts");
   });
 
+  it("rejects duplicate observation IDs even when evidence IDs differ", () => {
+    const duplicate = {
+      ...input.observations[0]!,
+      evidenceId: "evidence-duplicate-row",
+    };
+    const result = validateExpertBotOutput({
+      ...input,
+      observations: [...input.observations, duplicate],
+    }, output);
+    expect(result.valid).toBe(false);
+    if (!result.valid) {
+      expect(result.errors).toContain("ambiguous_observation_id");
+      expect(result.errors).toContain("priced_forecast_evidence_not_in_input");
+    }
+  });
+
+  it("requires every cited observation to have a non-empty unit", () => {
+    const missingUnit = { ...input.observations[0]!, unit: " " };
+    const result = validateExpertBotOutput({
+      ...input,
+      observations: [missingUnit],
+    }, output);
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("priced_forecast_evidence_not_in_input");
+  });
+
 });
