@@ -668,10 +668,18 @@ describe("canonical betting vocabulary",()=>{
   const playerPasses=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-passes-completed")!;
   const playerPassesTotal=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-passes")!;
   const playerTackles=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-tackles")!;
+  const playerFoulsCommitted=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-fouls-committed")!;
+  const playerFoulsWon=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-fouls-won")!;
+  const playerOffside=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-offside")!;
   expect(playerPasses.labelTr).toContain("Orta, Kale Vuruşu ve Taç Hariç");
   expect(playerPassesTotal.labelTr).toContain("Başarılı + Başarısız");
   expect(playerTackles.labelTr).toContain("Pas Arası Hariç");
+  expect(playerFoulsCommitted.selectionModel).toBe("player_selection");
+  expect(playerFoulsWon.selectionModel).toBe("player_selection");
+  expect(playerOffside.selectionModel).toBe("player_selection");
   expect(playerPasses.evidence?.some(e=>(e.notes ?? "").includes("orta, kale vuruşu ve taç atışı") && (e.notes ?? "").includes("pas arası sayılmaz"))).toBe(true);
+  expect(playerFoulsCommitted.evidence?.some(e=>(e.notes ?? "").includes("serbest vuruş veya penaltıyla sonuçlanan") && (e.notes ?? "").includes("ofsayt faul değildir"))).toBe(true);
+  expect(playerOffside.evidence?.some(e=>(e.notes ?? "").includes("en aktif pozisyona dahil olan oyuncu"))).toBe(true);
   expect(INITIAL_MARKET_CATALOG.filter(x=>x.family==="player_stats").length).toBeGreaterThanOrEqual(ids.length);
  });
 });
