@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { runCentralDecisionEngine, runExpertPredictionPipeline } from "../src/domain/engines/central-decision-engine.js";
 import type { ExpertBotOutput, SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
+import { issueTestSelections } from "./helpers/meaning-selection-fixtures.js";
 
 const input: SharedExpertBotInput = {
   contractVersion: "1",
@@ -32,6 +33,7 @@ const input: SharedExpertBotInput = {
     checkedAt: "2026-12-04T11:00:00Z",
   })),
 };
+issueTestSelections(input.selections);
 
 function output(botId: ExpertBotOutput["botId"], marketId: string, selectionId: string): ExpertBotOutput {
   return {
@@ -84,6 +86,7 @@ describe("central decision engine", () => {
       { marketId: "first-half-shots-on-target-over-under", selectionId: "over:1.5",
         marketLabelTr: "İlk yarı isabetli şut", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
     ];
+    issueTestSelections(selections);
     const statsInput: SharedExpertBotInput = { ...input, selections, observations: [
       { observationId: "shot-evidence", matchId: "past-shots", subjectId: "h",
         metricDefinitionId: "shots-on-target-v1", metric: "shots_on_target", value: 5, unit: "count",
@@ -110,6 +113,7 @@ describe("central decision engine", () => {
       { marketId: "match-result", selectionId: "X", marketLabelTr: "Maç Sonucu",
         selectionLabelTr: "Beraberlik", semanticVersion: "1", period: "match" },
     ] };
+    issueTestSelections([multiSelectionInput.selections[2]!]);
     const result = runCentralDecisionEngine(multiSelectionInput, [output("goals-and-result", "match-result", "1")]);
     expect(result.candidates).toHaveLength(0);
     expect(result.rejected).toContainEqual({ botId: "goals-and-result", reason: "missing_owned_selection_forecasts" });
