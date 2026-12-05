@@ -90,7 +90,11 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
     return { ready: false, reason: "Mapping line must follow the canonical European half-line policy" };
   }
   const dynamic = market.selectionModel !== undefined;
-  if (dynamic) {
+  if (market.selectionModel === "player_selection") {
+    if (mapping.line !== undefined || mapping.threshold !== undefined) {
+      return { ready: false, reason: "Player-name selections do not accept numeric thresholds or lines" };
+    }
+  } else if (dynamic) {
     const thresholdIsValid = mapping.threshold === undefined ||
       (market.thresholdPolicy === "integer_at_least" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0) ||
       (market.thresholdPolicy === "percentage_point" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0 && mapping.threshold <= 100);
@@ -236,7 +240,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
       issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
     }
-    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold"];
+    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold", "player_selection"];
     if (market.selectionModel !== undefined && !dynamicSelectionModels.includes(market.selectionModel)) {
       issues.push({ code: "invalid_selection_model", marketId, message: "Dynamic selection model is unsupported" });
     }
@@ -247,8 +251,11 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
       if (Array.isArray(market.selections) && market.selections.length > 0) {
         issues.push({ code: "dynamic_market_has_static_selections", marketId, message: "Dynamic threshold market cannot invent a static selection list" });
       }
-      if (market.thresholdPolicy === undefined) {
+      if (market.selectionModel !== "player_selection" && market.thresholdPolicy === undefined) {
         issues.push({ code: "dynamic_market_missing_threshold_policy", marketId, message: "Dynamic threshold market requires an explicit threshold policy" });
+      }
+      if (market.selectionModel === "player_selection" && market.thresholdPolicy !== undefined) {
+        issues.push({ code: "invalid_threshold_policy", marketId, message: "Player-name selection markets must not declare a numeric threshold policy" });
       }
       if (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0) {
         issues.push({ code: "dynamic_market_missing_selection_templates", marketId, message: "Dynamic threshold market requires reusable semantic selection templates" });
