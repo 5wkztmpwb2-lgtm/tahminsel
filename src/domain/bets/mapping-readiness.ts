@@ -114,3 +114,52 @@ export function buildMarketMappingReadiness(
 
   return rows;
 }
+
+
+export interface MarketMappingReadinessSummary {
+  bookmaker: Bookmaker;
+  totalMarkets: number;
+  ready: number;
+  partial: number;
+  missing: number;
+  unverified: number;
+  conflicted: number;
+  catalogUnverified: number;
+  productionReady: boolean;
+}
+
+/** Summarizes the detailed audit without weakening any market-level gate. */
+export function summarizeMarketMappingReadiness(
+  rows: readonly MarketMappingReadiness[],
+): MarketMappingReadinessSummary[] {
+  const summaries = new Map<Bookmaker, MarketMappingReadinessSummary>();
+  for (const row of rows) {
+    if (!row || !["nesine", "iddaa", "bilyoner", "oley", "misli"].includes(row.bookmaker) ||
+        !["ready", "partial", "missing", "unverified", "conflicted", "catalog_unverified"].includes(row.status)) {
+      continue;
+    }
+    let summary = summaries.get(row.bookmaker);
+    if (!summary) {
+      summary = {
+        bookmaker: row.bookmaker,
+        totalMarkets: 0,
+        ready: 0,
+        partial: 0,
+        missing: 0,
+        unverified: 0,
+        conflicted: 0,
+        catalogUnverified: 0,
+        productionReady: false,
+      };
+      summaries.set(row.bookmaker, summary);
+    }
+    summary.totalMarkets += 1;
+    if (row.status === "catalog_unverified") summary.catalogUnverified += 1;
+    else summary[row.status] += 1;
+  }
+  for (const summary of summaries.values()) {
+    summary.productionReady = summary.totalMarkets > 0 &&
+      summary.ready === summary.totalMarkets;
+  }
+  return [...summaries.values()];
+}
