@@ -33,7 +33,7 @@ function readCount(root: unknown, path: string): number | null {
 }
 
 function matchDate(event: JsonObject): string | null {
-  for (const key of ["kickoff_at", "start_at", "date", "scheduled_at"]) {
+  for (const key of ["kickoff_at", "start_at", "start_time", "start_datetime", "date_time", "date", "scheduled_at"]) {
     const value = event[key];
     if (typeof value === "string" && Number.isFinite(Date.parse(value))) {
       return new Date(value).toISOString();
@@ -78,8 +78,10 @@ export function mapBsdArchiveRecordToObservations(
     for (const period of periodPaths) {
       const [homePath, awayPath] = period.fields;
       if (!homePath || !awayPath) continue;
-      const homeValue = readCount(record.sections.stats, homePath);
-      const awayValue = readCount(record.sections.stats, awayPath);
+      const normalizedHomePath = homePath.replace(/^stats\\./, "");
+      const normalizedAwayPath = awayPath.replace(/^stats\\./, "");
+      const homeValue = readCount(record.sections.stats, normalizedHomePath);
+      const awayValue = readCount(record.sections.stats, normalizedAwayPath);
       if (homeValue === null || awayValue === null) continue;
       for (const [side, subjectId, value] of [
         ["home", homeId, homeValue], ["away", awayId, awayValue],
