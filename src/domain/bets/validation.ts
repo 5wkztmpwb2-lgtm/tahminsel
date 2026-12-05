@@ -50,6 +50,10 @@ export function isEuropeanHalfLine(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0.5 &&
     Number.isInteger(value * 2) && Math.abs(value * 2 % 2) === 1;
 }
+export function isEuropeanHandicapLine(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && Number.isInteger(value * 2);
+}
+
 function isEvidenceRecord(value: unknown): value is EvidenceRecord {
   if (typeof value !== "object" || value === null) return false;
   const item = value as Record<string, unknown>;
@@ -83,11 +87,11 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       : "Canonical market ID is ambiguous" };
   }
   const market = matchingMarkets[0]!;
-  if (market.linePolicy !== undefined && market.linePolicy !== "european_half") {
+  if (market.linePolicy !== undefined && market.linePolicy !== "european_half" && market.linePolicy !== "european_handicap") {
     return { ready: false, reason: "Canonical market line policy is unsupported" };
   }
-  if (mapping.line !== undefined && (!isEuropeanHalfLine(mapping.line) || market.linePolicy !== "european_half")) {
-    return { ready: false, reason: "Mapping line must follow the canonical European half-line policy" };
+  if (mapping.line !== undefined && !(market.linePolicy === "european_half" ? isEuropeanHalfLine(mapping.line) : market.linePolicy === "european_handicap" ? isEuropeanHandicapLine(mapping.line) : false)) {
+    return { ready: false, reason: "Mapping line must follow the canonical European line policy" };
   }
   const dynamic = market.selectionModel !== undefined;
   if (market.selectionModel === "player_selection") {
@@ -97,6 +101,12 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   } else if (market.selectionModel === "over_under_line") {
     if (mapping.threshold !== undefined || mapping.line === undefined || market.linePolicy !== "european_half") {
       return { ready: false, reason: "Over/under line mappings require a European half line and no separate threshold" };
+    }
+  } else if (market.selectionModel === "handicap_result") {
+    if (mapping.threshold !== undefined || mapping.line === undefined || market.linePolicy !== "european_handicap" ||
+        !["1", "X", "2"].includes(mapping.selectionId) ||
+        (mapping.selectionId === "X" && !Number.isInteger(mapping.line))) {
+      return { ready: false, reason: "Handicap result mappings require an integer/half handicap; draw is unavailable on half lines" };
     }
   } else if (dynamic) {
     const thresholdIsValid = mapping.threshold !== undefined && (
