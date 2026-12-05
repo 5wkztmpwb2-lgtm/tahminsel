@@ -5,10 +5,10 @@ const path = require("node:path");
 const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const STATS_BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data";
 
-const DAYS_BACK = 30;
-const DAYS_AHEAD = 30; // Fixtures are cached ahead of the 72-hour odds window.
+const DAYS_BACK = 3; // CSV statistics history handles older results; only recent finals need ESPN archiving.
+const DAYS_AHEAD = 7; // Keep a one-week fixture cache; odds are refreshed separately.
 // BSD fallback fixtures are merged by the update-data workflow.
-const CONCURRENCY = 8;
+const CONCURRENCY = 16;
 const ARCHIVE_STATS_RETRY_DAYS = 30;
 const PLAYER_STATS_BACKFILL_DAYS = 30;
 
@@ -30,7 +30,7 @@ async function getJSON(url) {
     try {
       const response = await fetch(url, {
         headers: { "User-Agent": "Tahminsel/5.4" },
-        signal: AbortSignal.timeout(25000)
+        signal: AbortSignal.timeout(12000)
       });
 
       if (!response.ok) {
