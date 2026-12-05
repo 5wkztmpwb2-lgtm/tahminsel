@@ -1,4 +1,5 @@
 import { runGoalsAndResultBot, type GoalsAndResultBotOptions } from "./goals-and-result-bot.js";
+import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
 import {
   runMatchStatisticsBot,
   runPlayerPerformanceBot,
@@ -61,6 +62,18 @@ export function runCentralDecisionEngine(
 ): CentralDecisionResult {
   const rejected: { botId: ExpertBotId; reason: string }[] = [];
   const warnings: string[] = [];
+  const catalogById = new Map(INITIAL_MARKET_CATALOG.map((market) => [market.id, market]));
+  const unownedMarketIds = new Set(
+    input.selections
+      .filter((selection) => !Object.values(OWNED_MARKETS).some((owned) => owned.has(selection.marketId)))
+      .map((selection) => selection.marketId),
+  );
+  for (const marketId of unownedMarketIds) {
+    const market = catalogById.get(marketId);
+    warnings.push(market?.family === "player"
+      ? `player_betting_market_disabled:${marketId}`
+      : `market_without_specialist_owner:${marketId}`);
+  }
   const seenBots = new Set<ExpertBotId>();
   const duplicateBots = new Set<ExpertBotId>();
   const candidates = new Map<string, CentralDecisionCandidate>();
