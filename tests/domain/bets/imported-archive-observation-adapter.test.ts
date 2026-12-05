@@ -39,6 +39,23 @@ describe("mapImportedArchiveToObservations", () => {
     }));
   });
 
+  it("does not allow imported stat fields to duplicate score-derived goal observations", () => {
+    const result = mapImportedArchiveToObservations([{
+      ...baseRecord,
+      stats: {
+        home: { full_time: { team_goals_scored: 99 } },
+      },
+    }]);
+
+    const homeFullTimeGoals = result.observations.filter((item) =>
+      item.subjectId === "team-home" &&
+      item.metric === "team_goals_scored" &&
+      item.period === "full_time",
+    );
+    expect(homeFullTimeGoals).toHaveLength(1);
+    expect(homeFullTimeGoals[0]?.value).toBe(3);
+  });
+
   it("preserves match-total statistics separately from team statistics", () => {
     const result = mapImportedArchiveToObservations([{
       ...baseRecord,
