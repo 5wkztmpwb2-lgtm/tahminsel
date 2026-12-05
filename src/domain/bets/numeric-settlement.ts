@@ -293,13 +293,6 @@ export function settlePossessionOverUnder(s:PossessionSnapshot,period:Possession
 }
 
 
- if(!validGoalkeeperSavesSnapshot(s))return {status:"invalid",reason:"Invalid goalkeeper-saves snapshot"};
- if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown goalkeeper-saves period"};
- if(team!=="home"&&team!=="away")return {status:"invalid",reason:"Unknown goalkeeper side"};
- if(side!=="over"&&side!=="under")return {status:"invalid",reason:"Unknown over/under side"};
- const value=period==="first_half"?s.firstHalf[team]:period==="second_half"?s.fullTime[team]-s.firstHalf[team]:s.fullTime[team];
- return settleEuropeanOverUnder(value,line,side);
-}
 
 
 export interface ThrowInCountSnapshot {metric:"throw_ins";firstHalf:number;fullTime:number}
