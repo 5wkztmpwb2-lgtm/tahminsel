@@ -31,6 +31,22 @@ function archivedRecord(eventId: number) {
   });
 }
 
+function archivedGoalOnlyRecord(eventId: number) {
+  return createBsdArchivedEventRecord({
+    eventId, leagueId: 4, seasonId: 2026,
+    fetchedAt: "2026-12-05T01:00:00Z",
+    event: {
+      id: eventId, status: "finished", kickoff_at: "2026-11-30T18:00:00Z",
+      home_team_id: eventId * 10 + 1, away_team_id: eventId * 10 + 2,
+      home_score: 3, away_score: 2, home_score_ht: 2, away_score_ht: 1
+    },
+    coverage: createBsdEventCoverageSnapshot({
+      event_id: eventId, status: "finished", available: { stats: false }
+    }),
+    sectionFetchStatus: { stats: { state: "unavailable" } }
+  });
+}
+
 describe("read-only BSD archive observation reader", () => {
   it("reads a page of raw archived records and projects paired observations", async () => {
     const record = archivedRecord(77);
@@ -38,16 +54,18 @@ describe("read-only BSD archive observation reader", () => {
     const result = await readBsdArchiveObservationPage({
       async query(sql) {
         query = sql;
-        return { rows: [{ raw_record: record }] };
+        return { rows: [{ raw_record: record }, { raw_record: archivedGoalOnlyRecord(79) }] };
       }
     }, { limit: 20, offset: 0 });
 
     expect(query).toContain("FROM bsd_archive_events");
     expect(query).toContain("raw_record");
+    expect(query).toContain("present_sections @> ARRAY['event']::text[]");
     expect(result).toMatchObject({
-      scannedRecords: 1, mappedRecords: 1, nextOffset: null
+      scannedRecords: 2, mappedRecords: 2, nextOffset: null
     });
-    expect(result.observations).toHaveLength(16);
+    expect(result.observations).toHaveLength(28);
+    expect(result.observations.some(row => row.matchId === "bsd:event:79" && row.metric === "team_goals_scored")).toBe(true);
     expect(result.observations.every(row => row.authority === "primary_provider")).toBe(true);
   });
 
