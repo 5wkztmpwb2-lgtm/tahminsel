@@ -1,0 +1,41 @@
+name: Tahminsel V1 - Otomatik Pages Yayını
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/v1-pages-deploy.yml"
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - "Tahminsel V1 - Saatlik Maçkolik ve BSD Veri Yenileme"
+      - "Tahminsel V1 - Beş Dakikalık Maçkolik Canlı Akış"
+      - "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi"
+    types: [completed]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: tahminsel-v1-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' || github.event_name == 'push'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: V1 uygulamasını indir
+        uses: actions/checkout@v4
+        with:
+          ref: v1-revival
+      - name: GitHub Pages ayarlarını yükle
+        uses: actions/configure-pages@v5
+      - name: Uygulamayı yayın paketi yap
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+      - name: Tahminsel V1 uygulamasını yayınla
+        id: deployment
+        uses: actions/deploy-pages@v4
