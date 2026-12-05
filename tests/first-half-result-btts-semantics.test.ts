@@ -1,0 +1,28 @@
+import { describe, expect, it } from "vitest";
+import { describeFirstHalfResultAndBttsSelection } from "../src/domain/bets/first-half-result-btts-semantics.js";
+
+describe("first-half result + first-half BTTS exact meanings", () => {
+  it.each([
+    ["1-yes", "1 ve Var", "Ev sahibi ilk yarıyı önde bitirir ve iki takım da ilk yarıda gol atar", ["2-1", "3-1"]],
+    ["1-no", "1 ve Yok", "Ev sahibi ilk yarıyı önde bitirir; deplasman takımı ilk yarıda gol atmaz", ["1-0", "2-0"]],
+    ["X-yes", "0 ve Var", "İlk yarı berabere biter ve iki takım da ilk yarıda gol atar", ["1-1", "2-2"]],
+    ["X-no", "0 ve Yok", "İlk yarı 0-0 berabere biter", ["0-0"]],
+    ["2-yes", "2 ve Var", "Deplasman ilk yarıyı önde bitirir ve iki takım da ilk yarıda gol atar", ["1-2", "1-3"]],
+    ["2-no", "2 ve Yok", "Deplasman ilk yarıyı önde bitirir; ev sahibi ilk yarıda gol atmaz", ["0-1", "0-2"]]
+  ] as const)("describes %s without changing its exact meaning", (id, label, meaning, scores) => {
+    expect(describeFirstHalfResultAndBttsSelection(id)).toMatchObject({
+      selectionId: id, displayLabel: label, fullMeaning: meaning, exampleHalfTimeScores: scores
+    });
+  });
+
+  it("uses 0 as the canonical Turkish display label for the draw", () => {
+    expect(describeFirstHalfResultAndBttsSelection("X-yes")?.displayLabel).toBe("0 ve Var");
+    expect(describeFirstHalfResultAndBttsSelection("X-no")?.displayLabel).toBe("0 ve Yok");
+  });
+
+  it("does not guess unknown or malformed canonical selections", () => {
+    expect(describeFirstHalfResultAndBttsSelection("0-yes")).toBeNull();
+    expect(describeFirstHalfResultAndBttsSelection("1-X")).toBeNull();
+    expect(describeFirstHalfResultAndBttsSelection("")).toBeNull();
+  });
+});
