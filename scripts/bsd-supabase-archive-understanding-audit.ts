@@ -22,6 +22,30 @@ const archiveExecutor = {
 };
 
 try {
+  const sampleResult = await pool.query(
+    `SELECT raw_record FROM bsd_archive_events
+     WHERE source_id = 'bsd' AND match_status = 'finished'
+       AND present_sections @> ARRAY['stats']::text[]
+     ORDER BY source_event_id LIMIT 1`
+  );
+  const sampleRaw = sampleResult.rows[0]?.raw_record;
+  const sample = typeof sampleRaw === "string" ? JSON.parse(sampleRaw) : sampleRaw;
+  const sampleObject = sample && typeof sample === "object" ? sample as Record<string, unknown> : {};
+  const sampleSections = sampleObject.sections && typeof sampleObject.sections === "object"
+    ? sampleObject.sections as Record<string, unknown> : {};
+  const sampleEvent = sampleSections.event && typeof sampleSections.event === "object"
+    ? sampleSections.event as Record<string, unknown> : {};
+  const sampleStats = sampleSections.stats && typeof sampleSections.stats === "object"
+    ? sampleSections.stats as Record<string, unknown> : {};
+  console.log(JSON.stringify({
+    archiveEnvelopeKeys: Object.keys(sampleObject).sort(),
+    sectionKeys: Object.keys(sampleSections).sort(),
+    eventKeys: Object.keys(sampleEvent).sort(),
+    statsKeys: Object.keys(sampleStats).sort(),
+    sectionFetchStatusKeys: sampleObject.sectionFetchStatus && typeof sampleObject.sectionFetchStatus === "object"
+      ? Object.keys(sampleObject.sectionFetchStatus as Record<string, unknown>).sort() : []
+  }));
+
   const metrics = new Map<string, number>();
   const periods = new Map<string, number>();
   const leagues = new Map<string, number>();
