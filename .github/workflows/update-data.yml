@@ -75,10 +75,6 @@ jobs:
         continue-on-error: true
         env:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
-      - name: iddaa futbol pazarlarını ve oranlarını yenile
-        id: iddaa_odds
-        run: node scripts/iddaa-market-odds.js
-        continue-on-error: true
       - name: The Odds API Danimarka ve Norveç oranlarını tamamla
         run: node scripts/the-odds-api.js
         continue-on-error: true
@@ -89,7 +85,6 @@ jobs:
         env:
           NESINE_OUTCOME: ${{ steps.nesine_odds.outcome }}
           BSD_OUTCOME: ${{ steps.bsd_odds.outcome }}
-          IDDAA_OUTCOME: ${{ steps.iddaa_odds.outcome }}
         run: node scripts/record-provider-health.js
       - name: Maç başına benzersiz bahis seçeneklerini raporla
         run: node scripts/report-market-counts.js
