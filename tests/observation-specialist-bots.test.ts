@@ -3,6 +3,7 @@ import {
   runMatchStatisticsBot,
   type ObservationBotModel,
 } from "../src/domain/engines/observation-specialist-bots.js";
+import { createExperimentalStatisticsModel } from "../src/domain/engines/experimental-statistics-model.js";
 import type { ExpertDataObservation, SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
 import { issueTestSelections } from "./helpers/meaning-selection-fixtures.js";
 
@@ -283,4 +284,24 @@ describe("match statistics bot", () => {
     });
   });
 
+
+
+  it("blocks team-specific shot markets when the model only supports match totals", () => {
+    const selections = [
+      { marketId: "team-shots", selectionId: "over:4.5", marketLabelTr: "Takım şut",
+        selectionLabelTr: "Ev sahibi 5+ şut", semanticVersion: "1", period: "match" as const },
+      { marketId: "team-shots-on-target", selectionId: "over:1.5", marketLabelTr: "Takım isabetli şut",
+        selectionLabelTr: "Ev sahibi 2+ isabetli şut", semanticVersion: "1", period: "match" as const },
+    ];
+    issueTestSelections(selections);
+    const predict = vi.fn();
+    const result = runMatchStatisticsBot({ ...base, selections }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...createExperimentalStatisticsModel(), predict },
+    });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result.forecasts).toHaveLength(2);
+    expect(result.forecasts.every(item => item.status === "blocked" &&
+      item.blockedReason === "market_not_supported_by_model")).toBe(true);
+  });
 });
