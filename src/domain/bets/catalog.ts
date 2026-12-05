@@ -161,7 +161,7 @@ const hftEvidence = [
  {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-05T00:00:00Z",notes:"Nesine resmî futbol programı dokuz İY/MS seçeneğini X beraberlik gösterimiyle listeler."},
 ];
 export const HALF_TIME_FULL_TIME_MARKET:CanonicalMarket={
- id:"half-time-full-time",family:"half_time_full_time",labelTr:"İlk Yarı / Maç Sonucu",
+ id:"half-time-full-time",family:"half_time_full_time",labelTr:"İlk Yarı / Maç Sonucu",timeScope:"regulation_90_plus_stoppage",
  verification:"verified",evidence:hftEvidence,
  selections:([
   ["1-1","1/1"],["1-X","1/0"],["1-2","1/2"],["X-1","0/1"],["X-X","0/0"],["X-2","0/2"],["2-1","2/1"],["2-X","2/0"],["2-2","2/2"],
@@ -327,7 +327,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"goal-time",family:"goal_time",labelTr:"Golün Zaman Aralığı (90 dakika + ilave süre; aralık bültenden alınır)",verification:"unverified",timeScope:"regulation_90_plus_stoppage",evidence:iddaaGoalEventTimeEvidence,selections:[]},
  {id:"corner-time",family:"goal_time",labelTr:"Kornerin Kullanıldığı Zaman Aralığı (90 dakika + ilave süre; aralık bültenden alınır)",verification:"unverified",timeScope:"regulation_90_plus_stoppage",evidence:iddaaGoalEventTimeEvidence,selections:[]},
  {id:"card-time",family:"goal_time",labelTr:"Kartın Gösterildiği Zaman Aralığı (90 dakika + ilave süre; aralık bültenden alınır)",verification:"unverified",timeScope:"regulation_90_plus_stoppage",evidence:iddaaGoalEventTimeEvidence,selections:[]},
- {id:"kickoff-team",family:"match_events",labelTr:"Santrayı Hangi Takım Yapar",verification:"verified",evidence:iddaaKickoffEvidence,selections:selections([["home","Ev Sahibi"],["away","Deplasman"]]).map(selection=>({...selection,verification:"verified" as const,evidence:iddaaKickoffEvidence}))},
+ {id:"kickoff-team",family:"match_events",labelTr:"Santrayı Hangi Takım Yapar",verification:"verified",timeScope:"pre_match_only",evidence:iddaaKickoffEvidence,selections:selections([["home","Ev Sahibi"],["away","Deplasman"]]).map(selection=>({...selection,verification:"verified" as const,evidence:iddaaKickoffEvidence}))},
  {id:"added-time-minutes",family:"match_events",labelTr:"Tabelada Gösterilen İlave Süre",verification:"unverified",evidence:iddaaAddedTimeEvidence,selections:[]},
  {id:"woodwork-count",family:"team_stats",labelTr:"Direkten Dönen Top Sayısı",verification:"unverified",timeScope:"regulation_90_plus_stoppage",evidence:iddaaWoodworkEvidence,selections:[]},
  {id:"first-half-penalties-over-under",family:"team_stats",labelTr:"İlk Yarı Toplam Penaltı Sayısı Alt/Üst",verification:"unverified",timeScope:"first_half_plus_stoppage",linePolicy:"european_half",evidence:iddaaPenaltiesEvidence,selectionModel:"over_under_line",selectionTemplates:dynamicUnderOverTemplates(),selections:[]},
