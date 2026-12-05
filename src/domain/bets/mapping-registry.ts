@@ -37,7 +37,7 @@ export class BettingMappingRegistry {
   if(!market)return {status:"unknown",reason:"Canonical market does not exist"};
   if(!hasVerifiedCatalogEvidence(market,bookmaker))return {status:"unknown",marketId:mapping.marketId,reason:"The entire canonical market and every selection require verified bookmaker-specific evidence"};
   if(market.linePolicy==="european_half" && line===undefined)return {status:"unknown",reason:"Dynamic European half-line value is required"};
-  if(market.selectionModel!==undefined){
+  if(market.selectionModel!==undefined && market.selectionModel!=="player_selection"){
    const validThreshold=market.thresholdPolicy==="integer_at_least"
     ? Number.isInteger(threshold) && threshold! >= 0
     : market.thresholdPolicy==="percentage_point"
