@@ -7,7 +7,7 @@ const PROVIDERS = Object.freeze({
   espn: { enabled: true, role: "fixture_fallback", auth: null, production: true },
   bsd: { enabled: true, role: "fixtures_and_selected_stats", auth: "BSD_API_KEY", production: true },
   nesine: { enabled: true, role: "bookmaker_markets_odds", auth: null, production: true },
-  bilyoner: { enabled: true, role: "bookmaker_markets_odds", auth: null, production: true },
+  bilyoner: { enabled: false, role: "disabled_bookmaker_source", auth: null, production: false },
   iddaa: { enabled: true, role: "bookmaker_markets_odds", auth: null, production: true },
   oley: { enabled: false, role: "bookmaker_markets_odds_fallback", auth: null, production: false },
   misli: { enabled: false, role: "bookmaker_markets_odds_fallback", auth: null, production: false },
@@ -31,8 +31,8 @@ const FIELD_POLICY = Object.freeze({
   kickoff: ["mackolik", "espn", "bsd"],
   matchStatus: ["mackolik", "espn", "bsd"],
   // Nesine primary; fallback priority is explicit and source records remain separate.
-  market: ["nesine", "oley", "bilyoner", "iddaa", "misli"],
-  odds: ["nesine", "oley", "bilyoner", "iddaa", "misli"],
+  market: ["nesine", "iddaa"],
+  odds: ["nesine", "iddaa"],
   // Statistics remain disabled until same-match benchmark results are reviewed.
   shots: [],
   shotsOnTarget: [],
