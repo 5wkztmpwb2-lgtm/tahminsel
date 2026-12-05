@@ -274,7 +274,7 @@
     const name=normalize(market?.name||market?.market||"");
     if(name&&(/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name)))return null;
     const category=normalize(market?.category||market?.group||"");
-    const playerMarket=/oyuncu|player/.test(category)||/^(bsd_)?player[_-]/.test(key)||/player/.test(name);
+    const playerMarket=/oyuncu|player/.test(category)||/^(bsd_)?player[_-]/.test(key)||/player/.test(name)||Boolean(market?.playerId??market?.player_id??market?.playerName??market?.player_name);
     if(playerMarket){
       const playerRule=DEFINITIONS.find(item=>item.key.startsWith("player_")&&(KEY_ALIASES[item.key]||[]).includes(key));
       if(playerRule)return playerRule;
