@@ -1,0 +1,86 @@
+import type {
+  ObservationBotModel,
+} from "./observation-specialist-bots.js";
+
+const MINIMUM_MATCHES = 10;
+
+const SUPPORTED_MARKETS = [
+  "total-corners-over-under",
+  "first-half-corners-over-under",
+  "first-half-shots-over-under",
+  "total-shots-over-under",
+  "total-shots-on-target-over-under",
+  "first-half-shots-on-target-over-under",
+  "total-offsides-over-under",
+  "first-half-offsides-over-under",
+  "total-fouls",
+  "first-half-fouls-committed",
+  "second-half-fouls-committed",
+] as const;
+
+function parseSelection(selectionId: string): { side: "over" | "under"; line: number } | null {
+  const match = /^(over|under):(\d+\.5)$/.exec(selectionId);
+  if (!match) return null;
+  const line = Number(match[2]);
+  return Number.isFinite(line) && line >= 0.5 && line <= 99.5
+    ? { side: match[1] as "over" | "under", line }
+    : null;
+}
+
+/**
+ * Experimental empirical-frequency baseline for match-stat markets.
+ * A sample is admitted only when both teams have exactly one valid row for
+ * the same historical match and metric definition. It is not calibrated for
+ * production pricing; it exists for backtesting and pipeline validation.
+ */
+export function createExperimentalStatisticsModel(): ObservationBotModel {
+  return {
+    modelId: "historical-stat-frequency",
+    modelVersion: "1.0.0",
+    calibrationStatus: "experimental",
+    supportedMarketIds: [...SUPPORTED_MARKETS],
+    predict({ match, selection, observations }) {
+      const parsed = parseSelection(selection.selectionId);
+      if (!parsed) return null;
+
+      const byMatch = new Map<string, typeof observations[number][]>();
+      for (const row of observations) {
+        if (row.matchId === match.matchId ||
+            (row.subjectId !== match.homeTeamId && row.subjectId !== match.awayTeamId)) return null;
+        const rows = byMatch.get(row.matchId) ?? [];
+        rows.push(row);
+        byMatch.set(row.matchId, rows);
+      }
+
+      const samples: { total: number; evidenceIds: string[] }[] = [];
+      for (const [matchId, rows] of byMatch) {
+        if (!matchId.trim() || rows.length !== 2) continue;
+        const home = rows.filter(row => row.subjectId === match.homeTeamId);
+        const away = rows.filter(row => row.subjectId === match.awayTeamId);
+        if (home.length !== 1 || away.length !== 1) continue;
+        if (home[0]!.metricDefinitionId !== away[0]!.metricDefinitionId ||
+            home[0]!.unit !== away[0]!.unit) continue;
+        samples.push({
+          total: home[0]!.value + away[0]!.value,
+          evidenceIds: [home[0]!.evidenceId, away[0]!.evidenceId],
+        });
+      }
+
+      if (samples.length < MINIMUM_MATCHES) return null;
+      const hits = samples.filter(sample => parsed.side === "over"
+        ? sample.total > parsed.line
+        : sample.total < parsed.line).length;
+      const probability = hits / samples.length;
+      return {
+        probability,
+        confidence: "low",
+        rationaleCodes: [
+          "experimental_historical_frequency",
+          "paired_home_away_match_samples",
+          `sample_size_${samples.length}`,
+        ],
+        evidenceIds: samples.flatMap(sample => sample.evidenceIds),
+      };
+    },
+  };
+}
