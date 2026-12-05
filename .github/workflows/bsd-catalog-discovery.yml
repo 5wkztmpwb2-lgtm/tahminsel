@@ -93,8 +93,11 @@ jobs:
             .filter((selection) => selection.league === null)
             .map((selection) => selection.target.label);
 
+          const priorityLeagueIds = new Set(priorityLeagues.map((league) => league.id));
           const seasonResults = [];
-          for (const league of priorityLeagues) {
+          let quotaExhausted = false;
+          // Check all 110 catalogue leagues, but stop immediately on provider quota exhaustion.
+          for (const league of leagues) {
             try {
               await new Promise((resolve) => setTimeout(resolve, 400));
               const payload = await get(`leagues/${league.id}/seasons/`);
@@ -120,6 +123,7 @@ jobs:
 
               seasonResults.push({
                 ...league,
+                priority: priorityLeagueIds.has(league.id),
                 status: "ok",
                 response_mode: responseMode,
                 season_count: seasons.length,
@@ -135,10 +139,15 @@ jobs:
             } catch (error) {
               seasonResults.push({
                 ...league,
-                status: error.status === 404 ? "no-season-data" : "request-error",
+                priority: priorityLeagueIds.has(league.id),
+                status: error.status === 404 ? "no-season-data" : error.status === 429 ? "quota-exhausted" : "request-error",
                 http_status: error.status ?? null,
                 seasons: []
               });
+              if (error.status === 429) {
+                quotaExhausted = true;
+                break;
+              }
             }
           }
 
@@ -149,6 +158,7 @@ jobs:
             valid_league_count: leagues.length,
             league_pages_read: Math.ceil(allLeagues.length / pageSize) || 1,
             season_endpoints_checked: seasonResults.length,
+            quota_exhausted: quotaExhausted,
             successful_league_season_responses: seasonResults.filter((x) => x.status === "ok").length,
             leagues_without_season_data: seasonResults.filter((x) => x.status === "no-season-data").length,
             season_response_errors: seasonResults.filter((x) => x.status === "request-error" || x.status === "unknown-shape").length,
@@ -165,7 +175,8 @@ jobs:
             `- Valid leagues discovered: **${leagues.length}**`,
             `- Priority leagues selected: **${priorityLeagues.length}**`,
             `- Priority leagues not found in catalogue: **${missingPriorityLeagues.join(", ") || "none"}**`,
-            `- Season endpoints checked: **${seasonResults.length}**`,
+            `- Season endpoints checked: **${seasonResults.length} / ${leagues.length}**`,
+            `- Provider quota exhausted: **${quotaExhausted ? "yes — stopped safely" : "no"}**`,
             `- Successful season responses: **${summary.successful_league_season_responses}**`,
             `- No season data (404): **${summary.leagues_without_season_data}**`,
             `- Errors / unknown shapes: **${summary.season_response_errors}**`,
@@ -175,7 +186,7 @@ jobs:
             "|---:|---|---|---|---:|",
             ...seasonResults.map((x) => `| ${x.id} | ${x.country ?? "—"} | ${x.name ?? "—"} | ${x.status} | ${x.seasons.length} |`),
             "",
-            "This first pass checks season metadata for the six priority top-tier leagues by exact country match; other divisions follow after this report.",
+            "Priority top-tier leagues are tagged in the report; season metadata discovery covers every catalogue league unless the provider quota is exhausted.",
             "This is catalogue discovery only; historical match data has not been downloaded.",
             "Credentials and raw response bodies are not printed."
           ];
