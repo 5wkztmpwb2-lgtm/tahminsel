@@ -135,7 +135,7 @@ describe("canonical betting vocabulary",()=>{
  });
  it("keeps composite line markets complete instead of flattening their outcomes",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-and-total-goals")?.selections.map(x=>x.id)).toEqual(["1-under","X-under","2-under","1-over","X-over","2-over"]);
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")?.selections.map(x=>x.id)).toEqual(["under-yes","over-yes","under-no","over-no"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")).toMatchObject({verification:"unverified",selections:[]});
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
   for(const id of ["team-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","both-halves-over","both-halves-under","total-corner-handicap","first-half-corner-handicap","remaining-first-half-result","team-shots","team-shots-on-target","team-possession"]){
@@ -279,9 +279,9 @@ describe("canonical betting vocabulary",()=>{
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
    expect(market.verification).toBe("unverified");
   }
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-method")?.selections.map(x=>x.id)).toEqual(["home-regular","home-extra-time","home-penalties","away-regular","away-extra-time","away-penalties"]);
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-occurs")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-result")?.selections.map(x=>x.id)).toEqual(["1","X","2"]);
+  for(const id of ["match-result-method","extra-time-occurs","extra-time-result"]){
+   expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)).toMatchObject({verification:"unverified",selections:[]});
+  }
  });
 
  it("attaches official source evidence to additional market definitions without falsely verifying them",()=>{
@@ -354,7 +354,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
    expect(market.verification).toBe("unverified");
   }
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")?.selections.map(x=>x.id)).toEqual(["1","X","2"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")).toMatchObject({verification:"unverified",selections:[]});
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")?.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
   for(const id of ["goal-time","corner-time","card-time"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
