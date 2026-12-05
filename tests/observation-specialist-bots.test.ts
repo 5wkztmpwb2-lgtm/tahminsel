@@ -83,8 +83,8 @@ describe("match statistics bot", () => {
     ];
     issueTestSelections(selections);
     const observations = [
-      { ...base.observations[0]!, metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "full_time" as const, evidenceId: "shots-on-target-full" },
-      { ...base.observations[0]!, metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "first_half" as const, evidenceId: "shots-on-target-half" },
+      { ...base.observations[0]!, observationId: "shots-on-target-full-observation", metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "full_time" as const, evidenceId: "shots-on-target-full" },
+      { ...base.observations[0]!, observationId: "shots-on-target-half-observation", metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "first_half" as const, evidenceId: "shots-on-target-half" },
     ];
     const result = runMatchStatisticsBot({ ...base, selections, observations }, {
       generatedAt: "2026-12-04T12:00:00Z",
@@ -220,8 +220,8 @@ describe("match statistics bot", () => {
     const result = runMatchStatisticsBot({
       ...base,
       observations: [
-        { ...base.observations[0]!, metric: "shots", evidenceId: "wrong-metric" },
-        { ...base.observations[0]!, period: "first_half", evidenceId: "wrong-period" },
+        { ...base.observations[0]!, observationId: "wrong-metric-observation", metric: "shots", evidenceId: "wrong-metric" },
+        { ...base.observations[0]!, observationId: "wrong-period-observation", period: "first_half", evidenceId: "wrong-period" },
       ],
     }, { generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict } });
     expect(predict).not.toHaveBeenCalled();
