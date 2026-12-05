@@ -95,19 +95,6 @@ const iddaaAwayFirstHalfGoalsEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"
 const iddaaTeamAdvancesEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/hangi-takim-tur-atlar-7450",checkedAt:"2026-12-05T02:25:00+03:00",notes:"Ev sahibi veya deplasman takımının tur atlaması; uzatmalar ve seri penaltı atışları dahildir."}];
 const iddaaWinningMarginEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/hangi-takim-kac-farkla-kazanir-268",checkedAt:"2026-12-05T02:25:00+03:00",notes:"90 dakika ve kayıp zaman sonunda yedi sonuç: ev sahibi 3+, 2, 1; deplasman 1, 2, 3+; beraberlik."}];
 const iddaaMatchResultAndTotalEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/mac-sonucu-ve-a-u-237",checkedAt:"2026-12-05T02:25:00+03:00",notes:"90 dakika ve kayıp zaman içinde hem maç sonucu hem de toplam gol Alt/Üst koşulunun birlikte gerçekleşmesi gerekir."}];
-const iddaaPlayerMarketEvidence = [{
- bookmaker:"iddaa" as const,
- sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/oyuncu-bahisleri-17034",
- checkedAt:"2026-12-05T02:34:00+03:00",
- notes:"Resmî oyuncu bahisleri açıklaması; golcü, ilk/son gol, her iki yarıda gol, hat-trick, gol+galibiyet, kafa/ceza sahası dışı/frikik golü, kart, asist, şut, isabetli şut, faul, pas, top çalma, ofsayt ve kaleci kurtarışı marketlerinin anlamını, süre ve ilk 11 uygunluğunu tanımlar. İlk/son gol ve normal oyuncu golü 90 dakika+kayıp zaman; bazı özel gol marketleri ve maç önü oyuncu istatistikleri 90 dakika+uzatmalar; canlı istatistikler 90 dakika ile sınırlıdır. Oyuncu kurtarışı yardım sayfasında canlı bahis olarak tanımlıdır."
-}];
-const iddaaPlayerStatsRuleEvidence = [{
- bookmaker:"iddaa" as const,
- sourceUrl:"https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf",
- checkedAt:"2026-12-05T02:34:00+03:00",
- sourceVersion:"Sabit İhtimalli Bahis Oyun Kuralları, futbol oyuncu istatistikleri",
- notes:"Resmî oyun kuralları oyuncu şut/kaleyi bulan şut/faul/asist/pas/isabetli pas/ofsayt/top çalma/kurtarış/kart ve benzeri istatistikler için bültende ilan edilen sayıya ulaşma, alt/üst limit veya aralık seçeneklerini tanımlar. Maç önü istatistikleri 90 dakika+uzatmalar; canlı istatistikler 90 dakika içindir. İlk 11'de başlamayan oyuncuya maç önü istatistik bahsi geçersizdir. Bu genel kural dinamik bülten çizgisini veya oyuncu bazlı mevcut seçeneği tek başına doğrulamaz."
-}];
 const binary=(id:string,labelTr:string)=>({id,labelTr,...u});
 const selections=(pairs:readonly (readonly [string,string])[])=>pairs.map(([id,labelTr])=>({id,labelTr,...u}));
 const verifiedNesineRulebookSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballRulesEvidence}));
