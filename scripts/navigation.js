@@ -105,7 +105,7 @@
       groups.get(key).matches.push(match);
     });
     return [...groups.values()].map(group=>({...group,matches:sortMatchesByDate(group.matches)})).sort((a,b)=>matchTimestamp(a.matches[0])-matchTimestamp(b.matches[0])||a.country.localeCompare(b.country,"tr")||a.league.localeCompare(b.league,"tr")).map(group=>
-      '<section class="bot-league-group"><div class="bot-league-head"><strong>'+safe(group.country)+' · '+safe(group.league)+'</strong><span>'+group.matches.length+' maç</span></div><div class="match-list">'+renderRows(group.matches)+'</div></section>'
+      '<details class="upcoming-league bot-league-group"><summary><span>'+countryFlag(group.country)+' '+safe(group.league)+' <small>'+safe(group.country)+'</small></span><b>'+group.matches.length+' MAÇ</b></summary><div class="match-list">'+renderRows(group.matches)+'</div></details>'
     ).join("");
   }
   root.filterBotMatches=function(value){
@@ -123,8 +123,8 @@
       section.querySelectorAll(".bot-league-group").forEach(group=>{
         const count=group.querySelectorAll(".bot-match-card:not([hidden])").length;
         group.hidden=count===0;
-        const label=group.querySelector(".bot-league-head span");
-        if(label)label.textContent=count+" maç";
+        const label=group.querySelector("summary b");
+        if(label)label.textContent=count+" MAÇ";
       });
       section.hidden=sectionVisible===0;
       const countLabel=section.querySelector(".bot-section-count");
