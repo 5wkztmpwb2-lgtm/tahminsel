@@ -1,6 +1,6 @@
 // V1 release-readiness audit trigger; this script remains strictly read-only.
 // Read-only production archive audit; never writes to Supabase or requests BSD API data.
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { Pool } from "pg";
 import { readBsdArchiveObservationPage } from "../src/domain/bets/bsd-archive-observation-reader.ts";
 
@@ -166,7 +166,7 @@ try {
     completedSeasons: 0, pendingSeasons: 0, storedEventRows: 0
   });
 
-  console.log(JSON.stringify({
+  const report = {
     status: "success",
     mode: "read-only-archive-understanding-audit",
     totalFinishedArchiveRows,
@@ -187,7 +187,9 @@ try {
     finishedArchiveCoverageByLeagueId: leagueCoverage,
     writesPerformed: 0,
     note: "Maçkolik supplies upcoming fixtures and live scores. BSD Supabase is the separate historical archive; mapped observations retain BSD primary-provider provenance."
-  }, null, 2));
+  };
+  writeFileSync(new URL("../data/bsd-archive-status.json", import.meta.url), JSON.stringify(report, null, 2) + "\n", "utf8");
+  console.log(JSON.stringify(report, null, 2));
 } finally {
   await pool.end();
 }
