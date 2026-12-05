@@ -117,13 +117,13 @@ try {
     rowsMappedToObservations: mappedRecords,
     mappingCoveragePercent: scannedRecords === 0 ? 0 : Number((mappedRecords / scannedRecords * 100).toFixed(2)),
     normalizedObservationRows: observationCount,
-    sourceAuthority: "secondary",
+    sourceAuthority: "primary_provider",
     metricObservationCounts: Object.fromEntries([...metrics].sort(([a], [b]) => a.localeCompare(b))),
     periodObservationCounts: Object.fromEntries([...periods].sort(([a], [b]) => a.localeCompare(b))),
     finishedMatchesWithStatsByLeagueId: Object.fromEntries(leagues),
     finishedArchiveCoverageByLeagueId: leagueCoverage,
     writesPerformed: 0,
-    note: "BSD remains the canonical fixture/archive provider. These BSD stat mappings are secondary-authority diagnostic observations and are not production pricing evidence."
+    note: "BSD remains the canonical fixture/archive provider. BSD is the canonical licensed provider; mapped team-stat observations retain primary-provider provenance."
   }, null, 2));
 } finally {
   await pool.end();
