@@ -2,6 +2,20 @@ import {describe,expect,it} from "vitest";
 import {describeFirstHalfResultAndBttsSelection} from "../src/domain/bets/first-half-result-btts-semantics.js";
 import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence,normalizeMatchResultSelection,normalizeFirstHalfResultSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
+ it("keeps the complete market catalog structurally unambiguous and fail-closed",()=>{
+  const issues=auditCanonicalMarketCatalog(INITIAL_MARKET_CATALOG);
+  const critical=new Set(["duplicate_market_id","invalid_market_identity","invalid_selection_identity","duplicate_selection_id","invalid_selection_model","invalid_threshold_policy","dynamic_market_missing_threshold_policy","dynamic_market_missing_selection_templates","dynamic_market_has_static_selections","invalid_line_policy"]);
+  expect(issues.filter(issue=>critical.has(issue.code))).toEqual([]);
+  for(const market of INITIAL_MARKET_CATALOG){
+   if(market.selectionModel!==undefined){
+    expect(market.selections).toEqual([]);
+    expect(market.selectionTemplates?.length).toBeGreaterThan(0);
+    expect(market.thresholdPolicy).toBeDefined();
+   }
+   if(market.linePolicy!==undefined) expect(market.linePolicy).toBe("european_half");
+  }
+ });
+
 
  it("uses at-least templates for official team event-count markets",()=>{
   for(const id of ["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","total-throw-ins"]){
