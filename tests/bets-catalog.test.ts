@@ -112,6 +112,14 @@ describe("canonical betting vocabulary",()=>{
    expect(extra.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf#page=14"))).toBe(true);
   }
  });
+ it("keeps newly documented period cards, penalties and corners hidden until bulletin options are verified",()=>{
+  for(const id of ["second-half-total-cards-over-under","first-half-most-cards-team","second-half-most-cards-team","most-cards-team","first-half-penalties-over-under","second-half-penalties-over-under","total-penalties-over-under","second-half-corners-over-under","extra-time-corners-over-under","second-half-most-corners-team","extra-time-most-corners-team"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.selections).toEqual([]);
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
+  }
+ });
  it("keeps undocumented provider markets hidden until a rule source is verified",()=>{
   for(const id of ["first-half-passes-attempted","second-half-passes-attempted","total-passes","first-half-passes-failed","second-half-passes-failed","total-passes-failed","total-cards-points","var-check","var-decision-changed","total-goals-over-under-and-btts"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
