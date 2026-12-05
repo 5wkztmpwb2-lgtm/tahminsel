@@ -99,9 +99,10 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       return { ready: false, reason: "Over/under line mappings require a European half line and no separate threshold" };
     }
   } else if (dynamic) {
-    const thresholdIsValid = mapping.threshold === undefined ||
+    const thresholdIsValid = mapping.threshold !== undefined && (
       (market.thresholdPolicy === "integer_at_least" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0) ||
-      (market.thresholdPolicy === "percentage_point" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0 && mapping.threshold <= 100);
+      (market.thresholdPolicy === "percentage_point" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0 && mapping.threshold <= 100)
+    );
     if (mapping.line !== undefined || market.thresholdPolicy === undefined || !thresholdIsValid) {
       return { ready: false, reason: "Dynamic mapping threshold must match the market threshold policy when specified" };
     }
