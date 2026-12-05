@@ -99,6 +99,14 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["under","over"]);
   }
  });
+ it("keeps undocumented provider markets hidden until a rule source is verified",()=>{
+  for(const id of ["first-half-passes-attempted","second-half-passes-attempted","total-passes","first-half-passes-failed","second-half-passes-failed","total-passes-failed","total-cards-points","var-check","var-decision-changed","total-goals-over-under-and-btts"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.selections).toEqual([]);
+   expect(market.evidence ?? []).toEqual([]);
+  }
+ });
  it("keeps canonical market IDs globally unique",()=>expect(new Set(INITIAL_MARKET_CATALOG.map(x=>x.id)).size).toBe(INITIAL_MARKET_CATALOG.length));
  it("contains all nine HFT outcomes",()=>expect(HALF_TIME_FULL_TIME_MARKET.selections.map(x=>x.id)).toEqual(["1-1","1-X","1-2","X-1","X-X","X-2","2-1","2-X","2-2"]));
  it("normalizes 0 and X as the same draw for match and first-half results",()=>{
