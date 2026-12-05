@@ -153,3 +153,10 @@
 - [x] Supabase live schema and rollback-safe smoke test verified; BSD archive run persisted 170 of 380 LaLiga 2021/22 finished matches with checkpoint/read-after-write counts matching.
 - [ ] Resume the same checkpoint after BSD's daily 7,500-request quota resets at 00:00 UTC; the 429 stop did not advance the checkpoint beyond the last committed event.
 - [x] Limit catalogue-discovery and credential-check workflows to relevant file changes so ordinary UI/engine commits do not repeatedly consume BSD API requests.
+
+## 2026-12-05 — independent technical check-up
+- [x] Reject duplicate BSD event IDs both within an archive page and against IDs already present in the checkpoint; page offsets can no longer advance while silently deduplicating a repeated event.
+- [x] Reject ambiguous duplicate expert-source health rows and source-health timestamps later than the bot output generation time.
+- [x] Validate bot and forecast status enums, forecast confidence values, and reject an empty forecast set marked complete.
+- [x] Surface catalog selections without an active specialist owner in central-decision warnings; explicitly identify the known disabled player-betting markets.
+- [ ] Market coverage remains incomplete: the canonical catalog currently contains 167 market definitions, while the active specialist ownership tables explicitly route 14 goal/result and 8 match-statistics market IDs. The remaining markets require reviewed ownership, source semantics and settlement/model support before production use.
