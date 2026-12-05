@@ -65,8 +65,22 @@ jobs:
 
           if (!leagues.length) throw new Error("BSD returned no valid league IDs.");
 
+          // First pass is quota-bounded: discover the six requested top-tier competitions,
+          // then inspect only their season metadata. Other divisions follow after this report.
+          const priorityPatterns = [
+            /s[uü]per\s*lig/i,
+            /premier\s*league/i,
+            /la\s*liga|primera\s*divisi[oó]n/i,
+            /bundesliga/i,
+            /serie\s*a/i,
+            /ligue\s*1/i
+          ];
+          const priorityLeagues = priorityPatterns
+            .map((pattern) => leagues.find((league) => pattern.test(league.name ?? "")))
+            .filter((league, index, all) => league && all.findIndex((item) => item?.id === league.id) === index);
+
           const seasonResults = [];
-          for (const league of leagues) {
+          for (const league of priorityLeagues) {
             try {
               await new Promise((resolve) => setTimeout(resolve, 400));
               const payload = await get(`leagues/${league.id}/seasons/`);
@@ -134,7 +148,8 @@ jobs:
             "",
             `- Leagues reported by API: **${reportedCount}**`,
             `- League records received: **${allLeagues.length}**`,
-            `- Valid leagues checked: **${leagues.length}**`,
+            `- Valid leagues discovered: **${leagues.length}**`,
+            `- Priority leagues selected: **${priorityLeagues.length}**`,
             `- Season endpoints checked: **${seasonResults.length}**`,
             `- Successful season responses: **${summary.successful_league_season_responses}**`,
             `- No season data (404): **${summary.leagues_without_season_data}**`,
@@ -145,6 +160,7 @@ jobs:
             "|---:|---|---|---|---:|",
             ...seasonResults.map((x) => `| ${x.id} | ${x.country ?? "—"} | ${x.name ?? "—"} | ${x.status} | ${x.seasons.length} |`),
             "",
+            "This first pass checks season metadata for the six priority top-tier leagues only; other divisions follow after this report.",
             "This is catalogue discovery only; historical match data has not been downloaded.",
             "Credentials and raw response bodies are not printed."
           ];
