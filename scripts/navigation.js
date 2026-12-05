@@ -144,7 +144,9 @@
     selectedMatch=String(id);selectedCategory="Tümü";selectedDetailSection=null;
     if(typeof root.refreshOddsData==="function")root.refreshOddsData();
     const match=getMatches().find(item=>String(item.id)===String(id));
-    ensureDetailData(match).then(()=>{if(selectedMatch===String(id))renderMatch();});
+    if(typeof ensureDetailData==="function"){
+      Promise.resolve(ensureDetailData(match)).then(()=>{if(selectedMatch===String(id))renderMatch();}).catch(error=>console.warn("Maç detay verisi yüklenemedi.",error));
+    }
     renderMatch();
   };
   root.openPerformance=function(){
