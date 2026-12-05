@@ -37,11 +37,21 @@ try {
     ? sampleSections.event as Record<string, unknown> : {};
   const sampleStats = sampleSections.stats && typeof sampleSections.stats === "object"
     ? sampleSections.stats as Record<string, unknown> : {};
+  const nestedStats = sampleStats.stats && typeof sampleStats.stats === "object"
+    ? sampleStats.stats as Record<string, unknown> : {};
+  const shape = (value: unknown, depth = 0): unknown => {
+    if (depth > 3 || value === null || typeof value !== "object") return typeof value;
+    if (Array.isArray(value)) return { type: "array", sample: value.length ? shape(value[0], depth + 1) : "empty" };
+    return Object.fromEntries(Object.entries(value as Record<string, unknown>)
+      .slice(0, 80).map(([key, child]) => [key, shape(child, depth + 1)]));
+  };
   console.log(JSON.stringify({
     archiveEnvelopeKeys: Object.keys(sampleObject).sort(),
     sectionKeys: Object.keys(sampleSections).sort(),
     eventKeys: Object.keys(sampleEvent).sort(),
     statsKeys: Object.keys(sampleStats).sort(),
+    nestedStatsKeys: Object.keys(nestedStats).sort(),
+    nestedStatsShape: shape(nestedStats),
     sectionFetchStatusKeys: sampleObject.sectionFetchStatus && typeof sampleObject.sectionFetchStatus === "object"
       ? Object.keys(sampleObject.sectionFetchStatus as Record<string, unknown>).sort() : []
   }));
