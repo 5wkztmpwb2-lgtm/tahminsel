@@ -470,18 +470,7 @@ for(const result of oddsData.results||[]){
   if(!existing.country&&result.country)existing.country=result.country;
   continue;
  }
- const id=result.eventId
-  ?"odds-"+sourceProvider.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+String(result.eventId)
-  :"odds-"+sourceProvider.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+norm(home)+"-"+norm(away)+"-"+kickoff.slice(0,10);
- if(candidateMap.has(id))continue;
- // Odds-only events are not allowed to create fixtures; Maçkolik is the sole upcoming-match source.
- continue;
- candidateMap.set(id,{
-  id,eventId:result.eventId||null,league:result.leagueName||"",leagueName:result.leagueName||"",
-  country:result.country||null,leagueSlug:sourceLeague||"odds-"+sourceProvider.toLowerCase(),
-  home,away,date:kickoff,status:"scheduled",completed:false,markets:[],
-  oddsSourceLeagues:sourceLeague?[sourceLeague]:[],fixtureSource:"market-odds"
- });
+ // Unmatched odds are ignored; Maçkolik remains the sole upcoming-fixture source.;
 }
 const candidateMatches=[...candidateMap.values()];
 const matches=[...(latest.matches||[]),...(archive.matches||[]),...candidateMatches];
