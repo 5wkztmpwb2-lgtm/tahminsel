@@ -174,6 +174,12 @@ describe("goals and result bot", () => {
       evidenceId: "future-evidence",
       observedAt: "2026-12-06T12:00:00.000Z",
     };
+    const afterGeneration = {
+      ...baseInput.observations[0]!,
+      matchId: "later-but-before-kickoff",
+      evidenceId: "after-generation-evidence",
+      observedAt: "2026-12-04T12:30:00.000Z",
+    };
     const sameMatch = {
       ...baseInput.observations[0]!,
       matchId: baseInput.match.matchId,
@@ -181,7 +187,7 @@ describe("goals and result bot", () => {
     };
     const result = runGoalsAndResultBot({
       ...baseInput,
-      observations: [...baseInput.observations, future, sameMatch],
+      observations: [...baseInput.observations, future, sameMatch, afterGeneration],
     }, {
       generatedAt: "2026-12-04T12:00:00.000Z",
       model: { ...model, predict },
