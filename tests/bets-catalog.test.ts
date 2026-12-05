@@ -142,7 +142,7 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
-   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("iki-yari-da-ust-12253"))).toBe(true);
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.endsWith(id==="both-halves-over"?"iki-yari-da-ust-12253":"iki-yari-da-alt-12252"))).toBe(true);
   }
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
