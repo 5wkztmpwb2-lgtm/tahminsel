@@ -3,4 +3,3 @@ export * from "./goals-and-result-bot.js";
 export * from "./experimental-poisson-goals-model.js";
 export * from "./observation-specialist-bots.js";
 export * from "./central-decision-engine.js";
-export * from "./player-performance-analysis.js";
