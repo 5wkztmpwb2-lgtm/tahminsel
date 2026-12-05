@@ -28,7 +28,6 @@ const SUPPORTED_MARKETS = [
   "first-half-offsides-over-under",
   "total-fouls",
   "first-half-fouls-committed",
-  "second-half-fouls-committed",
 ] as const;
 
 function parseSelection(selectionId: string): { side: "over" | "under"; line: number } | null {
