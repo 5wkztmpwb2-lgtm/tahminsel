@@ -156,6 +156,15 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
  });
+ it("verifies home and away full-match clean-sheet meanings separately from clean-sheet wins",()=>{
+  for(const [id,urlPart] of [["home-full_time-clean-sheet","ev-sahibi-takim-maci-gol-yemeden-bitirir-mi-251"],["away-full_time-clean-sheet","deplasman-takimi-maci-gol-yemeden-bitirir-mi-252"]] as const){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage"});
+   expect(market.selections.map(x=>x.id)).toEqual(["yes","no"]);
+   expect(market.evidence?.some(e=>e.sourceUrl.endsWith(urlPart))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+  }
+ });
  it("verifies red-card yes/no and its regulation-time scope from iddaa",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="red-card-occurs")!;
   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage"});
@@ -244,7 +253,7 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("attaches official iddaa rulebook sections 19-22 to goal and clean-sheet markets without promoting them",()=>{
-  const ids=["home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","home-full_time-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score","away-full_time-clean-sheet"];
+  const ids=["home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score"];
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
