@@ -1,0 +1,38 @@
+name: BSD Supabase archive understanding audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read-only-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout v2-clean-start
+        uses: actions/checkout@v4
+        with:
+          ref: v2-clean-start
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Require database secret
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          test -n "$DATABASE_URL" || { echo "::error::DATABASE_URL secret is missing"; exit 1; }
+      - name: Verify bundled Supabase root CA
+        run: |
+          actual=$(openssl x509 -in scripts/certs/supabase-prod-ca-2021.crt -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')
+          expected="807025AD50D4ED219D2C9C7D299C004F824EB00CF7F65AFEF607D07B72E6CAFA"
+          echo "Supabase CA SHA-256: $actual"
+          test "$actual" = "$expected" || { echo "::error::Supabase CA fingerprint mismatch"; exit 1; }
+      - name: Read archive and report mapping coverage
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npx --yes tsx@4.19.2 scripts/bsd-supabase-archive-understanding-audit.ts
