@@ -323,8 +323,7 @@ describe("canonical betting vocabulary",()=>{
   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage"});
   expect(market.selections.map(x=>x.id)).toEqual(["home-only","away-only","both","none"]);
   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("hangi-takim-gol-atar-247"))).toBe(true);
-  expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);expect(market.selections.map(x=>x.id)).toEqual(["home-only","away-only","both","none"]);
-  expect(market.evidence?.some(e=>e.sourceUrl.endsWith("hangi-takim-gol-atar-247"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   
   expect(INITIAL_MARKET_CATALOG.filter(x=>x.id==="winning-margin")).toHaveLength(1);
   expect(INITIAL_MARKET_CATALOG.some(x=>x.id==="home-team-win-margin"||x.id==="away-team-win-margin")).toBe(false);
